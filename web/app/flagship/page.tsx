@@ -29,7 +29,7 @@ export default function Page() {
         <div className="wrap">
           <div className="sec-label reveal"><b>01</b> The problem</div>
           <p className="words wide">Fresh food that travels more than a thousand kilometres arrives <em>dearer and older.</em></p>
-          <div className="grid g3" style={{ marginTop: "clamp(48px,7vw,88px)" }}>
+          <div className="grid g3 rail" style={{ marginTop: "clamp(48px,7vw,88px)" }}>
             <div className="card reveal">
               <div className="k">Cost</div>
               <h3>Distance is priced in</h3>
@@ -73,7 +73,7 @@ export default function Page() {
             <div className="hot" style={{ left: "60%", top: "21%" }}><b></b><span>Net house, 4,500 m²</span></div>
             <div className="hot" style={{ left: "41%", top: "25%" }}><b></b><span>Solar array</span></div>
           </div>
-          <div className="steps invest" style={{ marginTop: "56px", gridTemplateColumns: "repeat(3,1fr)" }}>
+          <div className="steps invest three rail" style={{ marginTop: "56px" }}>
             <div className="step reveal">
               <h3>Hatchery</h3>
               <p>Our own red tilapia, selected for Namibian heat and cold winter nights.</p>
@@ -238,7 +238,7 @@ export default function Page() {
         <div className="wrap">
           <div className="sec-label reveal"><b>07</b> Run on data</div>
           <h2 className="reveal" style={{ maxWidth: "20ch" }}>Every batch tracked from <em>seed to pack.</em></h2>
-          <div className="grid g3" style={{ marginTop: "48px" }}>
+          <div className="grid g3 rail" style={{ marginTop: "48px" }}>
             <div className="card reveal">
               <div className="stat-big"><span data-count="1100" data-format="group">1,100</span>+</div>
               <p className="muted">batch records since April 2025, across 74 weekly batches.</p>

@@ -28,7 +28,7 @@ export default function Page() {
             <h2 className="reveal">Fresher on arrival, <em>steady all year.</em></h2>
             <p className="reveal">Imported leaf spends days on the road before it reaches a shelf. Ours is cut, packed and delivered from 70 kilometres away, to the same specification every week.</p>
           </div>
-          <div className="grid g4" style={{ marginTop: "clamp(36px,5vw,56px)" }}>
+          <div className="grid g4 rail" style={{ marginTop: "clamp(36px,5vw,56px)" }}>
             <div className="card reveal">
               <span className="k">Consistency</span>
               <h3>A programme, not a gamble</h3>
@@ -77,7 +77,7 @@ export default function Page() {
             <h2 className="reveal">The markets we serve, and <em>the ones we are building toward.</em></h2>
             <p className="reveal">Retail proved the model. The same weekly reliability is what hotels, lodges and large kitchens struggle to find, especially far from the main towns.</p>
           </div>
-          <div className="markets">
+          <div className="markets rail">
             <div className="market reveal"><span className="tag now">Supplying today</span><h3>Retail chains</h3><p>National grocery groups, supplied every week of the year, including through Freshmark.</p></div>
             <div className="market reveal" style={{ "--d": ".06s" }}><span className="tag now">Supplying today</span><h3>Wholesale and markets</h3><p>Wholesale buyers including Metro Namibia, and the Namibian Fresh Produce Market.</p></div>
             <div className="market reveal" style={{ "--d": ".12s" }}><span className="tag now">Supplying today</span><h3>Food service</h3><p>Restaurants, caterers and distributors who need consistent leaf and herbs to a fixed specification.</p></div>

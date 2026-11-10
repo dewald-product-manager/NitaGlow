@@ -43,7 +43,13 @@ Layout of the code:
 
 ### The home page film
 
-About 16 seconds, cut from the Oribi farm video (0:02 to 0:07, 0:30 to 0:35, 1:04 to 1:07, 1:41 to 1:46 and 1:48 to 1:49) with crossfades and a light grade. The last shot fades back into the first, so it loops without a jump. No sound. The site picks 1080p on wide screens and 720p elsewhere, WebM where the browser supports it and MP4 otherwise. It plays only while the hero is on screen, and is skipped for visitors who ask for reduced motion or data saving, who see the still frame instead.
+About 15 seconds, cut from the Oribi farm video (0:02 to 0:08 including the flight over the greenhouse roofs, 0:30 to 0:35, 1:04 to 1:07, 1:42 to 1:46 and 1:48 to 1:49) with crossfades and a light grade. The last shot fades back into the first, so it loops without a jump. No sound. The site picks 1080p on wide screens and 720p elsewhere, WebM where the browser supports it and MP4 otherwise. It plays only while the hero is on screen, and is skipped for visitors who ask for reduced motion or data saving, who see the still frame instead.
+
+The soundtrack (`public/assets/audio/oribi-theme`, about 45 seconds, instrumental, WebM and M4A) starts soft, holds steady and fades out. It plays once when someone lands on the home page or reloads it, never when they come back to home from another page of the site. Most browsers hold sound until the visitor's first tap or key press, so the hero shows a "Tap for sound" control until then; the same control turns it on and off.
+
+### Phones
+
+Below 860 px the site works like an app: a bottom bar with Home, The farm, Briefing, Produce and Menu; the menu opens as a sheet from the bottom; card groups become swipe rails; the gallery swipes natively. `public/manifest.webmanifest` lets visitors add the site to their home screen.
 
 ### Publishing the demo
 

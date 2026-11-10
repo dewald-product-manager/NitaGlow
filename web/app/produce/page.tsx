@@ -58,7 +58,7 @@ export default function Page() {
             <h2 className="reveal">Picked at its best, <em>roots and all.</em></h2>
             <p className="reveal">Our lettuce grows in water on floating rafts, so each head lifts out whole and clean. These are the varieties as they leave the greenhouse, before washing and packing.</p>
           </div>
-          <div className="varieties">
+          <div className="varieties rail small">
             <figure className="photo sq reveal-img" style={{ transitionDelay: "0.00s" }}>
               <img src={asset("/assets/img/variety-butter.jpg")} alt="A head of butter lettuce held up in the greenhouse, soft cupped leaves" width={450} height={450} loading="lazy" decoding="async" />
               <figcaption>Butter</figcaption>

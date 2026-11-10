@@ -103,7 +103,7 @@ export default function Page() {
             <h2 className="reveal">Two partners, at the table <em>from the start.</em></h2>
             <p className="reveal">Bravura brings structuring, governance and investor relationships. SolarSaver brings the energy. Both hold a stake in Oribi's projects, so both grow with every farm we build.</p>
           </div>
-          <div className="allies">
+          <div className="allies rail">
             <article className="ally reveal">
               <div className="logo-tile"><img src={asset("/assets/img/logo-bravura@2x.png")} alt="Bravura logo" width={520} height={170} loading="lazy" decoding="async" /></div>
               <div className="ally-body">

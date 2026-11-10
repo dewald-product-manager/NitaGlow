@@ -88,7 +88,7 @@ export default function Page() {
         <div className="wrap">
           <div className="sec-label reveal"><b>03</b> Why Namibia first</div>
           <h2 className="reveal" style={{ maxWidth: "24ch" }}>A proving ground for <em>Southern Africa.</em></h2>
-          <div className="grid g3" style={{ marginTop: "48px" }}>
+          <div className="grid g3 rail" style={{ marginTop: "48px" }}>
             <div className="card reveal">
               <h3>A real import gap</h3>
               <p className="muted">Fresh produce reaches Namibian shelves by road, often from more than a thousand kilometres away. A local producer at retail scale and standard changes the price and the freshness.</p>
@@ -130,7 +130,7 @@ export default function Page() {
       <section className="section" id="process">
         <div className="wrap">
           <div className="sec-label reveal"><b>05</b> How a conversation works</div>
-          <div className="steps invest" style={{ marginTop: "48px" }}>
+          <div className="steps invest rail" style={{ marginTop: "48px" }}>
             <div className="step reveal">
               <h3>Enquire</h3>
               <p>Tell us who you are and what you are looking at.</p>

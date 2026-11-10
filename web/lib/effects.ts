@@ -45,7 +45,7 @@ export function initEffects(): Cleanup {
   const here = currentPath();
   all<HTMLAnchorElement>('[data-nav]').forEach((a) => {
     const target = a.dataset.nav ?? '';
-    const active = here === target || here.startsWith(target + '/');
+    const active = 'exact' in a.dataset ? here === target : here === target || here.startsWith(target + '/');
     if (active) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
   });
@@ -92,7 +92,7 @@ export function initEffects(): Cleanup {
     galleries.forEach((sec) => {
       const track = sec.querySelector<HTMLElement>('.hs-track');
       if (!track) return;
-      const fits = reduce || window.innerWidth < 360;
+      const fits = reduce || window.innerWidth <= 860;
       sec.classList.toggle('hs-static', fits);
       if (fits) {
         sec.style.height = '';
@@ -305,6 +305,98 @@ export function initEffects(): Cleanup {
     }
   }
 
+  /* soundtrack: plays once when someone lands on or reloads the home page, never on a return
+     visit from another page of the site. Browsers may hold sound until the first tap or key. */
+  const toggle = document.querySelector<HTMLButtonElement>('.sound-toggle');
+  if (toggle) {
+    type SoundWindow = Window & { __oribiSound?: HTMLAudioElement; __oribiSoundTried?: boolean };
+    const w = window as SoundWindow;
+    const audio = w.__oribiSound ?? new Audio();
+    w.__oribiSound = audio;
+    if (!audio.src) {
+      const opus = audio.canPlayType('audio/webm; codecs="opus"') === 'probably';
+      audio.src = `${toggle.dataset.src ?? ''}.${opus ? 'webm' : 'm4a'}`;
+      audio.preload = 'auto';
+      audio.volume = 0.6;
+    }
+    toggle.hidden = false;
+    const label = toggle.querySelector('.st-label');
+    const show = () => {
+      const on = !audio.paused && !audio.ended;
+      toggle.setAttribute('aria-pressed', String(on));
+      toggle.classList.toggle('on', on);
+      toggle.classList.remove('waiting');
+      if (label) label.textContent = on ? 'Sound on' : 'Sound off';
+      toggle.setAttribute('aria-label', on ? 'Turn the soundtrack off' : 'Play the soundtrack');
+    };
+    let fade = 0;
+    const fadeTo = (target: number, ms: number, done?: () => void) => {
+      window.cancelAnimationFrame(fade);
+      const from = audio.volume;
+      const start = performance.now();
+      const step = (now: number) => {
+        const k = Math.min(1, (now - start) / ms);
+        audio.volume = from + (target - from) * k;
+        if (k < 1) fade = window.requestAnimationFrame(step);
+        else done?.();
+      };
+      fade = window.requestAnimationFrame(step);
+    };
+    const start = (fromTop: boolean) => {
+      if (fromTop) {
+        audio.currentTime = 0;
+        if (film && !film.paused) film.currentTime = 0;
+      }
+      audio.volume = 0;
+      return audio.play().then(() => fadeTo(0.6, 1200));
+    };
+    const stop = () => fadeTo(0, 500, () => audio.pause());
+    ['play', 'pause', 'ended'].forEach((ev) => listen(audio, ev, show));
+    listen(toggle, 'click', () => {
+      if (!audio.paused && !audio.ended) stop();
+      else start(audio.ended || audio.currentTime === 0).catch(() => undefined);
+    });
+
+    const navType = (performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined)?.type;
+    let fromSite = false;
+    try {
+      fromSite = !!document.referrer && new URL(document.referrer).origin === window.location.origin;
+    } catch {
+      fromSite = false;
+    }
+    type Conn = { saveData?: boolean };
+    const saveData = !!(navigator as Navigator & { connection?: Conn }).connection?.saveData;
+    const landing = !w.__oribiSoundTried && !saveData && (navType === 'reload' || !fromSite);
+    w.__oribiSoundTried = true;
+    if (landing) {
+      start(true).catch(() => {
+        /* held by the browser: start on the first tap or key press on this page, unless it opens a link */
+        toggle.classList.add('waiting');
+        if (label) label.textContent = 'Tap for sound';
+        const kick = (e: Event) => {
+          off();
+          const t = e.target as Element | null;
+          if (t?.closest('a, .sound-toggle')) return;
+          start(true).catch(() => undefined);
+        };
+        const opts = { capture: true } as AddEventListenerOptions;
+        const off = () => {
+          window.removeEventListener('pointerdown', kick, opts);
+          window.removeEventListener('keydown', kick, opts);
+        };
+        window.addEventListener('pointerdown', kick, opts);
+        window.addEventListener('keydown', kick, opts);
+        disposers.push(off);
+      });
+    }
+    show();
+    if (toggle.classList.contains('waiting') && label) label.textContent = 'Tap for sound';
+    disposers.push(() => {
+      window.cancelAnimationFrame(fade);
+      if (!audio.paused) fadeTo(0, 600, () => audio.pause());
+    });
+  }
+
   /* scrollytelling: the step in view drives the sticky photo */
   all('.story').forEach((story) => {
     const steps = all('.story-step', story);
@@ -344,18 +436,25 @@ export function initEffects(): Cleanup {
     spy();
   });
 
-  /* mobile menu */
-  if (menuBtn && nav && header) {
+  /* menu: the header button on tablets, the bottom bar on phones; opens as a sheet */
+  const menuBtns = all<HTMLButtonElement>('.menu-btn, .tab-menu');
+  if (menuBtns.length && nav && header) {
     const setOpen = (open: boolean) => {
       nav.classList.toggle('open', open);
       header.classList.toggle('menu-open', open);
       document.documentElement.classList.toggle('menu-lock', open);
-      menuBtn.setAttribute('aria-expanded', String(open));
-      menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      menuBtns.forEach((b) => {
+        b.setAttribute('aria-expanded', String(open));
+        b.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      });
     };
-    listen(menuBtn, 'click', () => setOpen(!nav.classList.contains('open')));
+    menuBtns.forEach((b) => listen(b, 'click', () => setOpen(!nav.classList.contains('open'))));
     listen(nav, 'click', (e) => {
       if ((e.target as Element).closest('a')) setOpen(false);
+    });
+    listen(document, 'click', (e) => {
+      const t = e.target as Element;
+      if (nav.classList.contains('open') && !t.closest('.nav, .menu-btn, .tab-menu')) setOpen(false);
     });
     listen(document, 'keydown', (e) => {
       if ((e as KeyboardEvent).key === 'Escape') setOpen(false);
@@ -381,7 +480,8 @@ export function initEffects(): Cleanup {
   } else {
     const groups = new Map<Element, Element[]>();
     revealEls.forEach((el) => {
-      const target = el.matches('h1, h2') ? (el.parentElement ?? el) : el;
+      /* cards in a swipe rail reveal together, since most of them start off screen to the side */
+      const target = el.closest('.rail') ?? (el.matches('h1, h2') ? (el.parentElement ?? el) : el);
       groups.set(target, [...(groups.get(target) ?? []), el]);
     });
     const io = new IntersectionObserver(

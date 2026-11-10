@@ -16,3 +16,13 @@ export function HeroFilm() {
     </div>
   );
 }
+
+/** Sound control for the film's soundtrack. Started once per visit by lib/effects.ts. */
+export function SoundToggle() {
+  return (
+    <button className="sound-toggle" type="button" aria-pressed="false" data-src={asset('/assets/audio/oribi-theme')} hidden>
+      <span className="eq" aria-hidden="true"><i /><i /><i /><i /></span>
+      <span className="st-label">Sound</span>
+    </button>
+  );
+}

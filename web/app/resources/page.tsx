@@ -71,7 +71,7 @@ export default function Page() {
             <h2 className="reveal">Notes from <em>the greenhouse floor.</em></h2>
             <p className="reveal">Short, sourced pieces on aquaponics, fresh supply and farming in a dry country, written for buyers, partners and anyone curious about how the food gets to the shelf.</p>
           </div>
-          <div className="articles">
+          <div className="articles rail">
             {articles.map((a, i) => (
               <Link className="article-card reveal" href={`/resources/${a.slug}`} key={a.slug} style={{ '--d': `${i * 0.1}s` }}>
                 <span className="photo std"><img src={asset(a.image)} alt="" width={1600} height={1067} loading="lazy" decoding="async" /></span>

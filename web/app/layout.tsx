@@ -4,6 +4,7 @@ import '@/styles/globals.css';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { FloatCta } from '@/components/FloatCta';
+import { TabBar } from '@/components/TabBar';
 import { Effects } from '@/components/Effects';
 import { asset, siteUrl } from '@/lib/site';
 
@@ -17,9 +18,11 @@ export const metadata: Metadata = {
     'Oribi builds and operates food production and processing in Namibia that replaces imports, and is building the next projects across Southern Africa.',
   icons: { icon: asset('/assets/img/favicon.png'), apple: asset('/assets/img/apple-touch-icon.png') },
   openGraph: { type: 'website', siteName: 'Oribi', images: [asset('/assets/img/aerial-oblique-900.jpg')] },
+  manifest: asset('/manifest.webmanifest'),
+  appleWebApp: { capable: true, title: 'Oribi', statusBarStyle: 'default' },
 };
 
-export const viewport: Viewport = { themeColor: '#04203d' };
+export const viewport: Viewport = { themeColor: '#04203d', viewportFit: 'cover' };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
@@ -38,6 +41,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <main id="main">{children}</main>
         <Footer />
         <FloatCta />
+        <TabBar />
         <Effects />
       </body>
     </html>

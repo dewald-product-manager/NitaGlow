@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { Arrow } from '@/components/Arrow';
 import { CtaBand } from '@/components/CtaBand';
 import { Distance } from '@/components/Distance';
-import { HeroFilm } from '@/components/HeroFilm';
+import { HeroFilm, SoundToggle } from '@/components/HeroFilm';
 import { NextUp } from '@/components/NextUp';
 import { PartnerWall } from '@/components/Partners';
 import { PressList } from '@/components/Press';
@@ -20,6 +20,7 @@ export default function Page() {
     <>
       <section className="hero">
         <HeroFilm />
+        <SoundToggle />
         <div className="wrap hero-inner">
           <div className="eyebrow reveal">Namibia · Okahandja · Southern Africa</div>
           <h1 className="reveal" style={{ "--d": ".08s" }}>Proven in Namibia.<br /><em>Built to repeat.</em></h1>
