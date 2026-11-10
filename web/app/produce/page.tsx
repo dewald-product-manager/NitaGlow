@@ -41,12 +41,47 @@ export default function Page() {
               <figcaption>Red oak</figcaption>
             </figure>
             <figure className="photo d px reveal-img" style={{ transitionDelay: ".1s" }}>
-              <img src={asset("/assets/img/spring-onions.jpg")} alt="Spring onions being bundled" loading="lazy" />
+              <img src={asset("/assets/img/spring-onions.jpg")} alt="Spring onions being bunched by hand at harvest" loading="lazy" />
               <figcaption>Spring onions</figcaption>
             </figure>
             <figure className="photo e px reveal-img" style={{ transitionDelay: ".2s" }}>
-              <img src={asset("/assets/img/leeks.jpg")} alt="Leeks growing in the net house" loading="lazy" />
+              <img src={asset("/assets/img/leeks.jpg")} alt="Leeks growing in soil beds in the net house" loading="lazy" />
               <figcaption>Leeks</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+      <section className="section tint" id="heads">
+        <div className="wrap">
+          <div className="sec-label reveal"><b>02</b> By the head</div>
+          <div className="p-head">
+            <h2 className="reveal">Picked at its best, <em>roots and all.</em></h2>
+            <p className="reveal">Our lettuce grows in water on floating rafts, so each head lifts out whole and clean. These are the varieties as they leave the greenhouse, before washing and packing.</p>
+          </div>
+          <div className="varieties">
+            <figure className="photo sq reveal-img" style={{ transitionDelay: "0.00s" }}>
+              <img src={asset("/assets/img/variety-butter.jpg")} alt="A head of butter lettuce held up in the greenhouse, soft cupped leaves" width={450} height={450} loading="lazy" decoding="async" />
+              <figcaption>Butter</figcaption>
+            </figure>
+            <figure className="photo sq reveal-img" style={{ transitionDelay: "0.06s" }}>
+              <img src={asset("/assets/img/variety-batavia.jpg")} alt="A batavia lettuce in the bed, crisp upright leaves with ruffled edges" width={450} height={450} loading="lazy" decoding="async" />
+              <figcaption>Batavia</figcaption>
+            </figure>
+            <figure className="photo sq reveal-img" style={{ transitionDelay: "0.12s" }}>
+              <img src={asset("/assets/img/variety-oak.jpg")} alt="A green oak leaf lettuce lifted from its raft, roots still on" width={450} height={450} loading="lazy" decoding="async" />
+              <figcaption>Oak leaf</figcaption>
+            </figure>
+            <figure className="photo sq reveal-img" style={{ transitionDelay: "0.18s" }}>
+              <img src={asset("/assets/img/variety-lollo.jpg")} alt="A frilled green lollo lettuce held above the raft beds" width={450} height={450} loading="lazy" decoding="async" />
+              <figcaption>Lollo</figcaption>
+            </figure>
+            <figure className="photo sq reveal-img" style={{ transitionDelay: "0.24s" }}>
+              <img src={asset("/assets/img/variety-red.jpg")} alt="Red lettuce heads laid out on a white table at harvest" width={450} height={450} loading="lazy" decoding="async" />
+              <figcaption>Red lettuce</figcaption>
+            </figure>
+            <figure className="photo sq reveal-img" style={{ transitionDelay: "0.30s" }}>
+              <img src={asset("/assets/img/variety-lollo-heads.jpg")} alt="Whole heads of frilled green lettuce laid out after harvest" width={450} height={450} loading="lazy" decoding="async" />
+              <figcaption>Lollo heads</figcaption>
             </figure>
           </div>
         </div>
@@ -61,7 +96,7 @@ export default function Page() {
       </section>
       <section className="section tint">
         <div className="wrap">
-          <div className="sec-label reveal"><b>02</b> The lines</div>
+          <div className="sec-label reveal"><b>03</b> The lines</div>
           <h2 className="reveal" style={{ marginBottom: "clamp(32px,4vw,52px)" }}>What we grow, <em>week in, week out.</em></h2>
         </div>
         <div className="wrap split top">
@@ -98,12 +133,12 @@ export default function Page() {
       <section className="section">
         <div className="wrap split">
           <div>
-            <div className="sec-label reveal"><b>03</b> Why a pillow pack</div>
+            <div className="sec-label reveal"><b>04</b> Why a pillow pack</div>
             <h2 className="reveal">The pack protects <em>the leaves.</em></h2>
             <p className="muted reveal">The leaves last longer in your fridge. They are already washed, so there is nothing to do but open it. And because the lettuce was cut a short drive from the store, it starts fresher than anything that crossed a border to get there.</p>
           </div>
           <div>
-            <div className="sec-label reveal"><b>04</b> Where to buy</div>
+            <div className="sec-label reveal"><b>05</b> Where to buy</div>
             <p className="lead reveal">Look for the ORIBI label at Checkers, SPAR, Food Lover's Market and Metro across Namibia.</p>
             <p className="muted reveal">Buying for a store or a kitchen? <Link href="/supply">Talk to our sales team.</Link></p>
           </div>

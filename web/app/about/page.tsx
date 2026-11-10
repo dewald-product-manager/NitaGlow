@@ -20,7 +20,7 @@ export default function Page() {
         <div className="wrap">
           <div className="eyebrow reveal">About</div>
           <h1 className="reveal" style={{ "--d": ".08s" }}>A collective building Namibia's capacity to <em>grow and process its own food.</em></h1>
-          <p className="lede reveal" style={{ "--d": ".16s" }}>Oribi brings together people from finance, farming, energy and business structuring. We find foods Namibia imports that it could make at home, and we build and run the operations that make them.</p>
+          <p className="lede reveal" style={{ "--d": ".16s" }}>Oribi brings together people from finance, farming, energy and business structuring, with Bravura and SolarSaver as stakeholders. We find foods Namibia imports that it could make at home, and we build and run the operations that make them.</p>
         </div>
       </section>
       <section className="section">
@@ -96,16 +96,37 @@ export default function Page() {
           </ul>
         </div>
       </section>
-      <section className="section tint">
+      <section className="section tint" id="partners">
         <div className="wrap">
-          <div className="sec-label reveal"><b>05</b> Founding team and stakeholders</div>
-          <div className="split">
-            <div>
-              <h2 className="reveal">Bravura, at the table <em>from the start.</em></h2>
-              <p className="muted reveal" style={{ margin: "0" }}>Bravura is a stakeholder in Oribi's projects and part of the founding team. Our chairman, Willem Bodenstein, heads Bravura Namibia, the Windhoek office of the Bravura advisory group, which supports structuring, governance and investor relationships.</p>
-            </div>
-            <div className="logo-tile reveal"><img src={asset("/assets/img/logo-bravura.png")} alt="Bravura" /></div>
+          <div className="sec-label reveal"><b>05</b> Stakeholders and strategic partners</div>
+          <div className="p-head">
+            <h2 className="reveal">Two partners, at the table <em>from the start.</em></h2>
+            <p className="reveal">Bravura brings structuring, governance and investor relationships. SolarSaver brings the energy. Both hold a stake in Oribi's projects, so both grow with every farm we build.</p>
           </div>
+          <div className="allies">
+            <article className="ally reveal">
+              <div className="logo-tile"><img src={asset("/assets/img/logo-bravura@2x.png")} alt="Bravura logo" width={520} height={170} loading="lazy" decoding="async" /></div>
+              <div className="ally-body">
+                <span className="tag">Stakeholder · Founding team</span>
+                <h3>Bravura</h3>
+                <p>Bravura is a stakeholder in Oribi's projects and part of the founding team. Our chairman, Willem Bodenstein, heads Bravura Namibia, the Windhoek office of the Bravura advisory group, which supports structuring, governance and investor relationships.</p>
+                <span className="lead">Led by Willem Bodenstein, Chairman</span>
+              </div>
+            </article>
+            <article className="ally reveal" style={{ "--d": ".1s" }}>
+              <div className="logo-tile"><img className="tall" src={asset("/assets/img/logo-solarsaver.png")} alt="SolarSaver logo" width={306} height={200} loading="lazy" decoding="async" /></div>
+              <div className="ally-body">
+                <span className="tag">Stakeholder · Strategic energy partner</span>
+                <h3>SolarSaver</h3>
+                <p>SolarSaver finances, builds and operates solar systems for businesses across southern Africa, so clients pay for the power rather than the equipment. It supplies the off-grid solar system that runs the Oribi farm, backed by a generator, and its renewable energy strategy scales with each new project.</p>
+                <span className="lead">Led by Stuart Batchelor, Director of SolarSaver</span>
+              </div>
+            </article>
+          </div>
+          <figure className="photo cine px reveal-img" style={{ marginTop: "clamp(28px,3.4vw,44px)" }}>
+            <img src={asset("/assets/img/aerial-solar.jpg")} alt="Aerial view of the Oribi farm: rows of solar panels beside the greenhouse bays, net house and packhouse, with bushveld around them" width={1080} height={608} loading="lazy" decoding="async" />
+            <figcaption>The solar field beside the greenhouses at Okahandja</figcaption>
+          </figure>
         </div>
       </section>
       <section className="section" id="press">

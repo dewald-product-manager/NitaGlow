@@ -96,7 +96,7 @@ export default function Page() {
             </div>
             <div className="step reveal" style={{ "--d": ".16s" }}>
               <h3>Own power</h3>
-              <p>An off-grid solar system built with SolarSaver, with a generator as backup.</p>
+              <p>An off-grid solar system from SolarSaver, our strategic energy partner, with a generator as backup.</p>
             </div>
           </div>
         </div>
@@ -192,8 +192,8 @@ export default function Page() {
                 <figcaption><small>Recirculating beds</small>Water tested in every system</figcaption>
               </figure>
               <figure>
-                <img src={asset("/assets/img/raft-red-900.jpg")} alt="" loading="lazy" />
-                <figcaption><small>Floating rafts</small>Red oak seedlings</figcaption>
+                <img src={asset("/assets/img/cos-roots.jpg")} alt="" loading="lazy" decoding="async" style={{ objectPosition: "50% 38%" }} />
+                <figcaption><small>Floating rafts</small>Cos lettuce, white roots grown in water</figcaption>
               </figure>
               <figure>
                 <img src={asset("/assets/img/net-house-packing-900.jpg")} alt="" loading="lazy" />
@@ -274,13 +274,17 @@ export default function Page() {
       </section>
       <section className="section">
         <div className="wrap">
+          <figure className="photo pano px reveal-img" style={{ marginBottom: "clamp(18px,2.2vw,30px)" }}>
+            <img src={asset("/assets/img/greenhouse-panorama.jpg")} alt="Inside a greenhouse bay: two long raft beds of green and red lettuce either side of a central walkway, under shade netting" width={1080} height={321} loading="lazy" decoding="async" />
+            <figcaption>One of the greenhouse bays, raft beds either side</figcaption>
+          </figure>
           <div className="grid g2">
             <figure className="photo std px reveal-img">
               <img src={asset("/assets/img/leeks.jpg")} alt="Leeks growing in the net house with bushveld beyond" loading="lazy" />
               <figcaption>Net house, soil beds</figcaption>
             </figure>
             <figure className="photo std px reveal-img" style={{ transitionDelay: ".12s" }}>
-              <img src={asset("/assets/img/aerial-oblique.jpg")} alt="Aerial view of the greenhouse bays" loading="lazy" />
+              <img src={asset("/assets/img/aerial-oblique.jpg")} alt="Aerial view of the greenhouse bays and packhouse in the bushveld" loading="lazy" />
               <figcaption>Okahandja, 70 km north of Windhoek</figcaption>
             </figure>
           </div>

@@ -26,16 +26,17 @@ Settings (build time, see `.env.example`):
 | --- | --- |
 | `NEXT_PUBLIC_BASE_PATH` | Sub-folder the site is served from. `/Oribi_Demo` for the GitHub Pages demo, empty on `www.oribi.com.na`. |
 | `NEXT_PUBLIC_SITE_URL` | Public address, used for social previews. |
-| `NEXT_PUBLIC_ENQUIRY_API` | Address of the enquiry API. While empty, the form validates but sends nothing and says so. |
+| `NEXT_PUBLIC_ENQUIRY_API` | Address of the enquiry API. While empty, the form opens a ready-written email to accounts@oribi.com.na instead. |
 
 Layout of the code:
 
 - `app/` one folder per page, plus the shared layout, page template and 404 page
 - `components/` header, footer, partner wall, team, press list, distance card, enquiry form, closing call to action
 - `lib/effects.ts` scroll, reveal and hover behaviour (no dependencies, re-runs on navigation)
-- `lib/enquiry.ts` form validation and submission
+- `lib/enquiry.ts` form validation and submission, with an email fallback to accounts@oribi.com.na
 - `styles/globals.css` the full design system: tokens, type, section openers, buttons, components, motion, responsive rules
 - `styles/cursor/` the Oribi leaf pointer, normal and hover states
+- `styles/texture/` the paper grain, as small tiling images
 - `public/assets/img/` photography, portraits and logos
 
 ### Publishing the demo
@@ -54,7 +55,7 @@ For `www.oribi.com.na` on Cloudflare Pages: build command `npm run build`, root 
 
 A small Java 21 service with no third-party runtime dependencies (JDK HTTP server and client only), so there is little to patch and it starts in milliseconds.
 
-- `POST /api/enquiries` validates the enquiry, applies a per-connection rate limit, saves it to `enquiries.jsonl` and forwards it to a webhook
+- `POST /api/enquiries` validates the enquiry, applies a per-connection rate limit, saves it to `enquiries.jsonl`, emails it to accounts@oribi.com.na and, if set, forwards it to a webhook
 - `GET /health` returns `{"status":"ok"}`
 - Cross-origin requests are accepted only from `ALLOWED_ORIGINS`
 - A hidden form field filters out most automated submissions
@@ -72,17 +73,25 @@ docker build -t oribi-api . && docker run -p 8080:8080 -e ALLOWED_ORIGINS=https:
 | `PORT` | `8080` | Listening port |
 | `ALLOWED_ORIGINS` | `http://localhost:3000` | Comma-separated site addresses allowed to post enquiries |
 | `DATA_DIR` | `data` | Folder for `enquiries.jsonl` |
-| `NOTIFY_WEBHOOK_URL` | (off) | Webhook that receives each enquiry, for example a Make or Zapier scenario that emails the partnerships inbox |
+| `SMTP_HOST` | (off) | Mail server for enquiry emails. Email is off until this is set |
+| `SMTP_PORT` | `587` | `465` with `ssl`, `25` with `none` |
+| `SMTP_SECURITY` | `starttls` | `starttls`, `ssl` or `none` |
+| `SMTP_USER`, `SMTP_PASSWORD` | (none) | Mailbox login, if the server needs one |
+| `MAIL_FROM` | `SMTP_USER` | Sender address on enquiry emails |
+| `MAIL_TO` | `accounts@oribi.com.na` | Inbox that receives every enquiry. Replies go straight to the visitor |
+| `NOTIFY_WEBHOOK_URL` | (off) | Optional webhook that also receives each enquiry, for example Slack, Teams or a Make scenario |
 | `NOTIFY_WEBHOOK_TOKEN` | (none) | Sent as a bearer token to the webhook |
 | `TRUST_PROXY` | `false` | Read the visitor address from `CF-Connecting-IP` or `X-Forwarded-For` when behind a proxy |
 | `RATE_LIMIT_REQUESTS` | `5` | Enquiries allowed per connection per window |
 | `RATE_LIMIT_WINDOW_MINUTES` | `10` | Length of the rate-limit window |
 
-Every enquiry is written to the file before the webhook is called, so nothing is lost if the webhook is down.
+Every enquiry is written to the file before it is emailed or sent to the webhook, so nothing is lost if either is down. Failed emails are retried three times.
 
 ## Before launch
 
-- Partnerships contact name and inbox; office number and general email
+- Office telephone number
+- Mailbox login for the enquiry service (`SMTP_*`), so enquiries arrive at accounts@oribi.com.na
+- Consent from the team member in the cos lettuce photo before it is used
 - Each principal's approval of their title and biography
 - Private-label and Market Share Promotion wording on the Supply page
 - Final brand green

@@ -17,7 +17,15 @@ public record Config(
         boolean trustProxy,
         int rateLimitRequests,
         Duration rateLimitWindow,
-        int maxBodyBytes) {
+        int maxBodyBytes,
+        Mail mail) {
+
+    /** Outgoing email for enquiry notifications. Off while {@code host} is null. */
+    public record Mail(String host, int port, String security, String user, String password, String from, String to) {
+        boolean enabled() {
+            return host != null;
+        }
+    }
 
     public static Config fromEnv() {
         return from(System.getenv());
@@ -37,7 +45,31 @@ public record Config(
                 Boolean.parseBoolean(env.getOrDefault("TRUST_PROXY", "false")),
                 intOf(env, "RATE_LIMIT_REQUESTS", 5),
                 Duration.ofMinutes(intOf(env, "RATE_LIMIT_WINDOW_MINUTES", 10)),
-                intOf(env, "MAX_BODY_BYTES", 16 * 1024));
+                intOf(env, "MAX_BODY_BYTES", 16 * 1024),
+                mailOf(env));
+    }
+
+    private static Mail mailOf(Map<String, String> env) {
+        String security = env.getOrDefault("SMTP_SECURITY", "starttls").trim().toLowerCase();
+        if (!Set.of("starttls", "ssl", "none").contains(security)) {
+            throw new IllegalArgumentException("SMTP_SECURITY must be starttls, ssl or none, got: " + security);
+        }
+        int fallbackPort = switch (security) {
+            case "ssl" -> 465;
+            case "none" -> 25;
+            default -> 587;
+        };
+        String user = blankToNull(env.get("SMTP_USER"));
+        String to = blankToNull(env.get("MAIL_TO"));
+        String from = blankToNull(env.get("MAIL_FROM"));
+        return new Mail(
+                blankToNull(env.get("SMTP_HOST")),
+                intOf(env, "SMTP_PORT", fallbackPort),
+                security,
+                user,
+                blankToNull(env.get("SMTP_PASSWORD")),
+                from != null ? from : user != null ? user : "website@oribi.com.na",
+                to != null ? to : "accounts@oribi.com.na");
     }
 
     private static int intOf(Map<String, String> env, String key, int fallback) {

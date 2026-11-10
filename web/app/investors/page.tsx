@@ -3,7 +3,7 @@ import { EnquiryForm } from '@/components/EnquiryForm';
 import Link from 'next/link';
 import { Arrow } from '@/components/Arrow';
 import { NextUp } from '@/components/NextUp';
-import { asset } from '@/lib/site';
+import { asset, enquiryInbox } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: "Invest with Oribi: Namibia first, Southern Africa next",
@@ -74,11 +74,11 @@ export default function Page() {
           <p className="words wide">Investors back <em>execution.</em> Oribi has built the first asset, runs it on data, and is structuring the next.</p>
           <div className="prod-grid" style={{ marginTop: "clamp(48px,7vw,96px)" }}>
             <figure className="photo a px reveal-img">
-              <img src={asset("/assets/img/beds-wide.jpg")} alt="Rows of lettuce under the greenhouse roof" loading="lazy" />
+              <img src={asset("/assets/img/beds-wide.jpg")} alt="Long rows of lettuce on raft beds under the greenhouse roof" loading="lazy" />
               <figcaption>Aquaponic greenhouse</figcaption>
             </figure>
             <figure className="photo b px reveal-img" style={{ transitionDelay: ".1s" }}>
-              <img src={asset("/assets/img/team-hairnets.jpg")} alt="Growers tending lettuce beds" loading="lazy" style={{ objectPosition: "60% 50%" }} />
+              <img src={asset("/assets/img/team-hairnets.jpg")} alt="Growers working along the lettuce raft beds in the greenhouse" loading="lazy" style={{ objectPosition: "60% 50%" }} />
               <figcaption>35 people, 22 permanent</figcaption>
             </figure>
           </div>
@@ -156,6 +156,7 @@ export default function Page() {
             <div className="sec-label reveal"><b>06</b> Partnerships and investment</div>
             <h2 className="reveal">Request the <em>investor briefing.</em></h2>
             <p className="muted reveal">This is an enquiry, not an application. A member of the Oribi team replies personally, usually with a short introductory call and, where it fits, a farm visit. Investor information is shared on request and subject to documentation.</p>
+            <p className="inbox-note reveal">Requests go to <a href={`mailto:${enquiryInbox}`}>{enquiryInbox}</a></p>
             <p className="reveal" style={{ marginTop: "28px" }}><Link className="clink" href="/contact"><span>Prefer to talk first? See all the ways to reach us</span><Arrow /></Link></p>
           </div>
           <EnquiryForm />

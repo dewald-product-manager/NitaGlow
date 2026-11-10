@@ -10,7 +10,7 @@ import java.util.UUID;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-/** POST /api/enquiries: validates, stores and forwards a website enquiry. */
+/** POST /api/enquiries: validates, stores, emails and forwards a website enquiry. */
 final class EnquiryHandler implements HttpHandler {
 
     private static final Logger LOG = Logger.getLogger(EnquiryHandler.class.getName());
@@ -19,12 +19,14 @@ final class EnquiryHandler implements HttpHandler {
     private final RateLimiter limiter;
     private final EnquiryStore store;
     private final Notifier notifier;
+    private final Mailer mailer;
 
-    EnquiryHandler(Config config, RateLimiter limiter, EnquiryStore store, Notifier notifier) {
+    EnquiryHandler(Config config, RateLimiter limiter, EnquiryStore store, Notifier notifier, Mailer mailer) {
         this.config = config;
         this.limiter = limiter;
         this.store = store;
         this.notifier = notifier;
+        this.mailer = mailer;
     }
 
     @Override
@@ -102,6 +104,7 @@ final class EnquiryHandler implements HttpHandler {
             record.putAll(enquiry.toMap());
             store.append(record);
             notifier.notifyAsync(id, receivedAt, enquiry);
+            mailer.sendAsync(id, receivedAt, enquiry);
             LOG.info("Enquiry " + id + " received (" + (enquiry.type().isEmpty() ? "no type" : enquiry.type()) + ")");
 
             Http.json(ex, 201, Map.of("id", id, "status", "received"));

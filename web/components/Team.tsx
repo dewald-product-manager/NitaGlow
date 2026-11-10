@@ -23,7 +23,7 @@ export const people = [
     slug: 'stuart-batchelor',
     name: 'Stuart Batchelor',
     role: 'Energy adviser and trustee',
-    bio: 'Director of SolarSaver, which finances and operates commercial solar systems in Namibia, South Africa and Botswana, including the system that powers the farm.',
+    bio: 'Director of SolarSaver, which finances and operates commercial solar systems in Namibia, South Africa and Botswana, including the system that powers the farm. Leads the energy partnership as Oribi grows.',
   },
 ];
 
@@ -33,7 +33,7 @@ export function Team({ bios = true }: { bios?: boolean }) {
       {people.map((p, i) => (
         <figure className="member reveal" key={p.slug} style={{ '--d': `${i * 0.08}s` }}>
           <div className="portrait">
-            <img src={asset(`/assets/img/team-${p.slug}.jpg`)} alt={`Portrait of ${p.name}`} loading="lazy" />
+            <img src={asset(`/assets/img/team-${p.slug}.jpg`)} alt={`Portrait of ${p.name}, ${p.role}`} width={820} height={983} loading="lazy" decoding="async" />
           </div>
           <figcaption className="body">
             <span className="role">{p.role}</span>

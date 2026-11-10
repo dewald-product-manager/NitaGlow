@@ -1,4 +1,10 @@
-/** Partnerships and investment form: validates in the browser, then posts to the enquiry API. */
+/**
+ * Partnerships and investment form: validates in the browser, then posts to the enquiry API,
+ * which emails accounts@oribi.com.na. Without an API address, it opens a ready-written email
+ * to the same inbox instead.
+ */
+import { enquiryInbox } from './site';
+
 
 const MESSAGES = {
   name: 'Please tell us your name.',
@@ -6,10 +12,33 @@ const MESSAGES = {
   emailFormat: 'That email address does not look complete.',
   sending: 'Sending your enquiry…',
   sent: 'Thank you. Your enquiry has reached the team, and one of us will reply personally.',
-  preview:
-    'Thank you. This preview is not connected to an inbox yet, so nothing was sent. The live site sends enquiries straight to the partnerships team.',
-  failed: 'Something went wrong on our side. Please try again in a moment, or use the contact page.',
+  mail: `Your email app should now open with the request written out. Press send and it goes to ${enquiryInbox}. If nothing opened, write to ${enquiryInbox} directly.`,
+  failed: `Something went wrong on our side. Please try again in a moment, or write to ${enquiryInbox}.`,
 };
+
+const LABELS: Record<string, string> = {
+  name: 'Name',
+  organisation: 'Organisation',
+  email: 'Email',
+  type: 'I am',
+  region: 'Interested in',
+  size: 'Indicative size',
+};
+
+/** A ready-written email to the enquiries inbox, used when no enquiry API is configured. */
+export function mailto(data: FormData): string {
+  const get = (k: string) => String(data.get(k) ?? '').trim();
+  const org = get('organisation');
+  const subject = `Investor briefing request: ${get('name')}${org ? `, ${org}` : ''}`;
+  const lines = Object.entries(LABELS)
+    .filter(([k]) => get(k))
+    .map(([k, label]) => `${label}: ${get(k)}`);
+  const message = get('message');
+  const body = [...lines, '', message ? `Message:\n${message}` : '', '', `Sent from ${window.location.href}`]
+    .join('\n')
+    .replace(/\n{3,}/g, '\n\n');
+  return `mailto:${enquiryInbox}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
 
 export function initEnquiryForm(): () => void {
   const form = document.getElementById('enquiry') as HTMLFormElement | null;
@@ -62,7 +91,9 @@ export function initEnquiryForm(): () => void {
       return;
     }
     if (!endpoint) {
-      show(MESSAGES.preview, 'ok');
+      if (String(data.get('website') ?? '')) return;
+      window.location.href = mailto(data);
+      show(MESSAGES.mail, 'ok');
       return;
     }
     const payload: Record<string, string> = { page: window.location.pathname };

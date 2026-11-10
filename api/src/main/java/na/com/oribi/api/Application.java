@@ -28,7 +28,8 @@ public final class Application {
         Application app = start(config);
         Runtime.getRuntime().addShutdownHook(new Thread(app::stop, "shutdown"));
         LOG.info("Listening on port " + app.port() + ", allowed origins " + config.allowedOrigins()
-                + ", webhook " + (config.notifyWebhookUrl() == null ? "off" : "on"));
+                + ", webhook " + (config.notifyWebhookUrl() == null ? "off" : "on")
+                + ", email " + (config.mail().enabled() ? "to " + config.mail().to() : "off"));
     }
 
     /** Starts the server; a port of 0 picks a free port, which tests rely on. */
@@ -36,9 +37,10 @@ public final class Application {
         RateLimiter limiter = new RateLimiter(config.rateLimitRequests(), config.rateLimitWindow());
         EnquiryStore store = new EnquiryStore(config.dataDir());
         Notifier notifier = new Notifier(config.notifyWebhookUrl(), config.notifyWebhookToken());
+        Mailer mailer = new Mailer(config.mail());
 
         HttpServer server = HttpServer.create(new InetSocketAddress(config.port()), 0);
-        server.createContext("/api/enquiries", new EnquiryHandler(config, limiter, store, notifier));
+        server.createContext("/api/enquiries", new EnquiryHandler(config, limiter, store, notifier, mailer));
         server.createContext("/health", ex -> {
             try {
                 Http.json(ex, 200, Map.of("status", "ok"));

@@ -7,7 +7,7 @@ import { initEnquiryForm } from './enquiry';
 
 type Cleanup = () => void;
 
-const ITEMS = '.card, .step, .numbered li, .unlock li, .route, .thesis > div, .member, .press-item, .market';
+const ITEMS = '.card, .step, .numbered li, .unlock li, .route, .thesis > div, .member, .press-item, .market, .ally';
 const REVEAL = '.reveal, .reveal-img, .bars, .dots, .distance';
 
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
@@ -104,80 +104,136 @@ export function initEffects(): Cleanup {
     });
   };
 
+  /* Only elements near the viewport are measured on scroll, and every frame reads first and
+     writes after, so the browser never has to recalculate layout mid-frame. */
+  const near = new Set<Element>();
+  const watch = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => (e.isIntersecting ? near.add(e.target) : near.delete(e.target)));
+      onScroll();
+    },
+    { rootMargin: '160px 0px' },
+  );
+  const parallaxBox = (el: HTMLElement) => el.parentElement ?? el;
+  [...heroes, ...framed, ...words, ...bigs, ...galleries, ...clashers, ...parallax.map(parallaxBox)].forEach((el) =>
+    watch.observe(el),
+  );
+  disposers.push(() => watch.disconnect());
+
+  const wordLists = new Map(words.map((el) => [el, all('.w', el)]));
+  const bigRows = new Map(bigs.map((b) => [b, all('.row', b).map((row) => ({ row, over: 0 }))]));
+  const galleryParts = new Map(
+    galleries.map((sec) => [
+      sec,
+      {
+        track: sec.querySelector<HTMLElement>('.hs-track'),
+        counter: sec.querySelector('.hs-count b'),
+        cards: sec.querySelectorAll('.hs-card').length,
+        last: '',
+      },
+    ]),
+  );
+  let docH = 0;
+  let vw = window.innerWidth;
+  const measure = () => {
+    vw = window.innerWidth;
+    docH = document.documentElement.scrollHeight - window.innerHeight;
+    bigRows.forEach((rows) => rows.forEach((r) => (r.over = Math.max(0, r.row.scrollWidth - vw))));
+  };
+
   const frame = () => {
     const y = window.scrollY;
     const vh = window.innerHeight;
-    const docH = document.documentElement.scrollHeight - vh;
-    bar.style.setProperty('--p', docH > 0 ? (y / docH).toFixed(4) : '0');
-    header?.classList.toggle('is-solid', y > 24);
+    const writes: Array<() => void> = [];
 
+    const progress = docH > 0 ? (y / docH).toFixed(4) : '0';
+    const solid = y > 24;
+    let clash = false;
     if (floatCta) {
-      const clash = clashers.some((el) => {
+      clash = clashers.some((el) => {
+        if (!near.has(el)) return false;
         const r = el.getBoundingClientRect();
         return r.top < vh && r.bottom > 0;
       });
-      floatCta.classList.toggle('show', !hasEnquiry && y > vh * 0.9 && !clash);
+    }
+    writes.push(() => {
+      bar.style.setProperty('--p', progress);
+      header?.classList.toggle('is-solid', solid);
+      floatCta?.classList.toggle('show', !hasEnquiry && y > vh * 0.9 && !clash);
+    });
+
+    if (!reduce) {
+      heroes.forEach((h) => {
+        if (!near.has(h)) return;
+        const r = h.getBoundingClientRect();
+        const p = clamp(-r.top / (r.height * 0.9), 0, 1);
+        const media = h.querySelector<HTMLElement>('.hero-media, .bg');
+        writes.push(() => {
+          h.style.setProperty('--hp', p.toFixed(3));
+          h.style.setProperty('--hd', (p * 0.55).toFixed(3));
+          if (media) media.style.transform = `translate3d(0,${(y * 0.28).toFixed(1)}px,0) scale(${(1 + p * 0.12).toFixed(4)})`;
+        });
+      });
+
+      parallax.forEach((el) => {
+        if (el.closest('.hero, .page-hero')) return;
+        const box = parallaxBox(el);
+        if (!near.has(box)) return;
+        const r = box.getBoundingClientRect();
+        const speed = parseFloat(el.dataset.parallax ?? '') || 0.15;
+        writes.push(() => (el.style.transform = `translate3d(0,${(r.top * -speed).toFixed(1)}px,0)`));
+      });
+
+      framed.forEach((f) => {
+        if (!near.has(f)) return;
+        const r = f.getBoundingClientRect();
+        const c = (r.top + r.height / 2 - vh / 2) / vh;
+        writes.push(() => f.style.setProperty('--py', `${(c * -r.height * 0.12).toFixed(1)}px`));
+      });
+
+      words.forEach((el) => {
+        if (!near.has(el)) return;
+        const r = el.getBoundingClientRect();
+        const list = wordLists.get(el) ?? [];
+        const p = clamp((vh * 0.88 - r.top) / (vh * 0.55 + r.height * 0.4), 0, 1);
+        const n = Math.round(p * list.length);
+        writes.push(() => list.forEach((w, i) => w.classList.toggle('on', i < n)));
+      });
+
+      bigs.forEach((b) => {
+        if (!near.has(b)) return;
+        const r = b.getBoundingClientRect();
+        const p = clamp((vh - r.top) / (vh + r.height), 0, 1);
+        const rows = bigRows.get(b) ?? [];
+        writes.push(() =>
+          rows.forEach(({ row, over }, i) => {
+            const x = i % 2 === 0 ? -p * over : -(1 - p) * over;
+            row.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`;
+          }),
+        );
+      });
+
+      galleries.forEach((sec) => {
+        if (!near.has(sec) || sec.classList.contains('hs-static') || sec._dist === undefined) return;
+        const parts = galleryParts.get(sec);
+        if (!parts) return;
+        const r = sec.getBoundingClientRect();
+        const p = clamp(-r.top / (r.height - vh), 0, 1);
+        const q = clamp(p / 0.92, 0, 1);
+        const dist = sec._dist;
+        writes.push(() => {
+          if (parts.track) parts.track.style.transform = `translate3d(${(-q * dist).toFixed(1)}px,0,0)`;
+          sec.style.setProperty('--hp', q.toFixed(3));
+          const label = pad(Math.min(parts.cards, Math.floor(q * (parts.cards - 0.001)) + 1));
+          if (parts.counter && label !== parts.last) {
+            parts.counter.textContent = label;
+            parts.last = label;
+          }
+        });
+      });
     }
 
-    if (reduce) return;
-
-    heroes.forEach((h) => {
-      const r = h.getBoundingClientRect();
-      if (r.bottom < -50) return;
-      const p = clamp(-r.top / (r.height * 0.9), 0, 1);
-      h.style.setProperty('--hp', p.toFixed(3));
-      h.style.setProperty('--hd', (p * 0.55).toFixed(3));
-      const media = h.querySelector<HTMLElement>('.hero-media, .bg');
-      if (media) media.style.transform = `translate3d(0,${(y * 0.28).toFixed(1)}px,0) scale(${(1 + p * 0.12).toFixed(4)})`;
-    });
-
-    parallax.forEach((el) => {
-      if (el.closest('.hero, .page-hero')) return;
-      const r = el.parentElement?.getBoundingClientRect();
-      if (!r || r.bottom < 0 || r.top > vh) return;
-      const speed = parseFloat(el.dataset.parallax ?? '') || 0.15;
-      el.style.transform = `translate3d(0,${(r.top * -speed).toFixed(1)}px,0)`;
-    });
-
-    framed.forEach((f) => {
-      const r = f.getBoundingClientRect();
-      if (r.bottom < -100 || r.top > vh + 100) return;
-      const c = (r.top + r.height / 2 - vh / 2) / vh;
-      f.style.setProperty('--py', `${(c * -f.offsetHeight * 0.12).toFixed(1)}px`);
-    });
-
-    words.forEach((el) => {
-      const r = el.getBoundingClientRect();
-      if (r.bottom < 0 || r.top > vh) return;
-      const list = all('.w', el);
-      const p = clamp((vh * 0.88 - r.top) / (vh * 0.55 + r.height * 0.4), 0, 1);
-      const n = Math.round(p * list.length);
-      list.forEach((w, i) => w.classList.toggle('on', i < n));
-    });
-
-    bigs.forEach((b) => {
-      const r = b.getBoundingClientRect();
-      if (r.bottom < 0 || r.top > vh) return;
-      const p = clamp((vh - r.top) / (vh + r.height), 0, 1);
-      all('.row', b).forEach((row, i) => {
-        const over = Math.max(0, row.scrollWidth - window.innerWidth);
-        const x = i % 2 === 0 ? -p * over : -(1 - p) * over;
-        row.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`;
-      });
-    });
-
-    galleries.forEach((sec) => {
-      if (sec.classList.contains('hs-static') || sec._dist === undefined) return;
-      const r = sec.getBoundingClientRect();
-      const p = clamp(-r.top / (r.height - vh), 0, 1);
-      const q = clamp(p / 0.92, 0, 1);
-      const track = sec.querySelector<HTMLElement>('.hs-track');
-      if (track) track.style.transform = `translate3d(${(-q * sec._dist).toFixed(1)}px,0,0)`;
-      sec.style.setProperty('--hp', q.toFixed(3));
-      const cards = sec.querySelectorAll('.hs-card').length;
-      const counter = sec.querySelector('.hs-count b');
-      if (counter) counter.textContent = pad(Math.min(cards, Math.floor(q * (cards - 0.001)) + 1));
-    });
+    writes.forEach((w) => w());
   };
 
   let ticking = false;
@@ -190,15 +246,29 @@ export function initEffects(): Cleanup {
     });
   };
   listen(window, 'scroll', onScroll, { passive: true });
+  let resizeTimer = 0;
   listen(window, 'resize', () => {
-    sizeGalleries();
-    onScroll();
+    window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(() => {
+      sizeGalleries();
+      measure();
+      onScroll();
+    }, 120);
   });
+  disposers.push(() => window.clearTimeout(resizeTimer));
   listen(window, 'load', () => {
     sizeGalleries();
+    measure();
     frame();
   });
+  const pageSize = new ResizeObserver(() => {
+    measure();
+    onScroll();
+  });
+  pageSize.observe(document.body);
+  disposers.push(() => pageSize.disconnect());
   sizeGalleries();
+  measure();
   frame();
 
   /* scrollytelling: the step in view drives the sticky photo */

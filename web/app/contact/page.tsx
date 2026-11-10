@@ -3,7 +3,7 @@ import { CtaBand } from '@/components/CtaBand';
 import Link from 'next/link';
 import { Arrow } from '@/components/Arrow';
 import { NextUp } from '@/components/NextUp';
-import { asset } from '@/lib/site';
+import { asset, enquiryInbox } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: "Contact Oribi: supply, partnerships and investment",
@@ -18,7 +18,7 @@ export default function Page() {
         <div className="wrap">
           <div className="eyebrow reveal">Contact</div>
           <h1 className="reveal" style={{ "--d": ".08s" }}>Talk to the <em>right person first.</em></h1>
-          <p className="lede reveal" style={{ "--d": ".16s" }}>Three ways in, depending on what you need. Each one goes to someone who can answer it rather than to a general inbox.</p>
+          <p className="lede reveal" style={{ "--d": ".16s" }}>Three ways in, depending on what you need. Each one goes to someone who can answer it.</p>
           <div className="hero-actions reveal" style={{ "--d": ".24s" }}><Link className="btn btn-primary" href="/investors#enquire">Request the investor briefing <Arrow /></Link><a className="btn btn-ghost" href="#routes">See all three routes</a></div>
         </div>
       </section>
@@ -39,11 +39,10 @@ export default function Page() {
               <span className="idx">02</span>
               <div>
                 <h3>Partnerships and investment</h3>
-                <p>For investors, development finance institutions and operating partners. Investor information is available on request, and participation is by conversation and subject to documentation.</p>
+                <p>For investors, development finance institutions and operating partners. The investor briefing is shared on request, and participation is by conversation and subject to documentation.</p>
               </div>
               <div className="det">
-                <Link className="clink" href="/investors#enquire"><span>Request the investor briefing</span><Arrow /></Link> <Link className="clink" href="/market"><span>The market data behind it</span><Arrow /></Link>
-                <p className="note" style={{ margin: "4px 0 0" }}>A named contact for this route is added before launch.</p>
+                <span className="who">Partnerships desk</span> <Link className="clink" href="/investors#enquire"><span>Request the investor briefing</span><Arrow /></Link> <a className="clink" href={`mailto:${enquiryInbox}?subject=Investor%20briefing%20request`}><span>{enquiryInbox}</span><Arrow /></a> <Link className="clink" href="/market"><span>The market data behind it</span><Arrow /></Link>
               </div>
             </div>
             <div className="route reveal" style={{ "--d": ".12s" }}>
@@ -53,8 +52,7 @@ export default function Page() {
                 <p>Press, careers, site visits and general enquiries. If you are not sure which route you need, start here and we will pass it on.</p>
               </div>
               <div className="det">
-                <span className="who">Head office, Windhoek</span> <a className="clink" href="#offices"><span>Office address</span><Arrow /></a>
-                <p className="note" style={{ margin: "4px 0 0" }}>The office number and general email address are confirmed before launch.</p>
+                <span className="who">Head office, Windhoek</span> <a className="clink" href={`mailto:${enquiryInbox}?subject=Website%20enquiry`}><span>{enquiryInbox}</span><Arrow /></a> <a className="clink" href="#offices"><span>Office address</span><Arrow /></a>
               </div>
             </div>
           </div>
@@ -66,7 +64,7 @@ export default function Page() {
           <div className="sec-label reveal">Come and see it</div>
           <p className="q reveal" style={{ "--d": ".06s" }}>The quickest way to understand the asset is to stand in it.</p>
           <p className="by reveal" style={{ "--d": ".12s" }}>Okahandja · 70 km north of Windhoek · visits by appointment</p>
-          <div className="hero-actions reveal" style={{ "--d": ".18s", margin: "30px 0 0" }}><a className="btn btn-primary" href="mailto:clifford.steyn@oribi.com.na?subject=Farm%20visit%20request">Arrange a visit <Arrow /></a></div>
+          <div className="hero-actions reveal" style={{ "--d": ".18s", margin: "30px 0 0" }}><a className="btn btn-primary" href={`mailto:${enquiryInbox}?subject=Farm%20visit%20request`}>Arrange a visit <Arrow /></a></div>
         </div>
       </section>
       <section className="section" id="offices">
@@ -100,7 +98,7 @@ export default function Page() {
         </div>
       </section>
       <CtaBand label="Next step" title={<>Still deciding <em>who to ask?</em></>} secondary={{ href: "/about", label: "Meet the team" }}>
-        Send the investor enquiry and we will route it. It reaches the people who built and run the farm, not a call centre.
+        Send the enquiry and we will route it. It lands in the Oribi inbox and is answered by the people who built and run the farm.
       </CtaBand>
       <NextUp href="/" title="Back to the beginning: proven in Namibia, built to repeat" />
     </>

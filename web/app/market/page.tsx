@@ -14,7 +14,7 @@ export default function Page() {
   return (
     <>
       <section className="page-hero has-img">
-        <div className="bg" data-parallax="0.1"><img src={asset("/assets/img/aerial-blue.jpg")} alt="Aerial view of the Oribi farm, greenhouse and net house" /></div>
+        <div className="bg" data-parallax="0.1"><img src={asset("/assets/img/aerial-blue.jpg")} alt="Aerial view of the Oribi farm, its greenhouse bays and net house in the bushveld" /></div>
         <div className="wrap">
           <div className="eyebrow reveal">The market</div>
           <h1 className="reveal" style={{ "--d": ".08s" }}>Africa imports <em>what it can grow.</em></h1>

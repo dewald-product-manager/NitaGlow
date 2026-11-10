@@ -43,7 +43,7 @@ export default function Page() {
             </div>
           </div>
         </div>
-        <div className="scroll-cue" aria-hidden="true">Scroll</div>
+        <div className="scroll-cue" aria-hidden="true">Scroll to explore</div>
       </section>
       <section className="partners grain" aria-labelledby="partners-h">
         <div className="wrap">
@@ -164,7 +164,7 @@ export default function Page() {
               <figcaption><small>Net house</small>4,500 m² of soil beds</figcaption>
             </figure>
             <figure className="hs-card wide">
-              <img src={asset("/assets/img/aerial-oblique-900.jpg")} alt="Aerial view of the greenhouse bays" loading="lazy" />
+              <img src={asset("/assets/img/aerial-oblique-900.jpg")} alt="Aerial view of the white-roofed greenhouse bays at Okahandja" loading="lazy" />
               <figcaption><small>The site</small>Okahandja, 70 km north of Windhoek</figcaption>
             </figure>
             <figure className="hs-card">
@@ -172,7 +172,7 @@ export default function Page() {
               <figcaption><small>Run on data</small>Every batch labelled, seed to pack</figcaption>
             </figure>
             <figure className="hs-card">
-              <img src={asset("/assets/img/net-house-packing-900.jpg")} alt="Herbs being packed in the net house" loading="lazy" />
+              <img src={asset("/assets/img/net-house-packing-900.jpg")} alt="A team member packing fresh herbs in the net house" loading="lazy" />
               <figcaption><small>Pack</small>Washed, dried, cold-chained</figcaption>
             </figure>
           </div>
