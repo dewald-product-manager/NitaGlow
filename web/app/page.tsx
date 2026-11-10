@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { Arrow } from '@/components/Arrow';
 import { CtaBand } from '@/components/CtaBand';
 import { Distance } from '@/components/Distance';
+import { HeroFilm } from '@/components/HeroFilm';
 import { NextUp } from '@/components/NextUp';
 import { PartnerWall } from '@/components/Partners';
 import { PressList } from '@/components/Press';
@@ -18,7 +19,7 @@ export default function Page() {
   return (
     <>
       <section className="hero">
-        <div className="hero-media" data-parallax="0.12"><img src={asset("/assets/img/aerial-oblique.jpg")} alt="Aerial view of the Oribi farm outside Okahandja: white-roofed greenhouse bays, a green net house and solar panels in dry Namibian bushveld" fetchPriority="high" /></div>
+        <HeroFilm />
         <div className="wrap hero-inner">
           <div className="eyebrow reveal">Namibia · Okahandja · Southern Africa</div>
           <h1 className="reveal" style={{ "--d": ".08s" }}>Proven in Namibia.<br /><em>Built to repeat.</em></h1>
@@ -67,6 +68,14 @@ export default function Page() {
             </div>
             <Distance />
           </div>
+        </div>
+      </section>
+      <section className="band home-band" aria-label="The farm from the air">
+        <img src={asset("/assets/img/aerial-oblique.jpg")} alt="Aerial view of the Oribi farm outside Okahandja: white-roofed greenhouse bays, a green net house and solar panels in dry Namibian bushveld" loading="lazy" decoding="async" />
+        <div className="wrap">
+          <div className="sec-label reveal">Okahandja, from the air</div>
+          <p className="q reveal" style={{ "--d": ".06s" }}>A few white roofs in the bushveld. Underneath them, lettuce for Namibia's biggest retailers, every week of the year.</p>
+          <p className="by reveal" style={{ "--d": ".12s" }}>9,500 m² under cover · 70 km north of Windhoek</p>
         </div>
       </section>
       <section className="section tint grain">
@@ -239,7 +248,8 @@ export default function Page() {
             <h2 className="reveal">What the trade has <em>written about us.</em></h2>
             <p className="reveal" style={{ "--d": ".08s" }}>Independent coverage of the farm and of the plans for the next projects, from the horticulture and farming press.</p>
           </div>
-          <PressList />
+          <PressList limit={3} />
+          <p className="reveal" style={{ marginTop: "28px" }}><Link className="clink" href="/resources"><span>All coverage, plus our own articles on aquaponics and fresh supply</span><Arrow /></Link></p>
         </div>
       </section>
       <CtaBand number="09" label="The invitation" title={<>The first farm is built. <em>Help build the next.</em></>} secondary={{ href: "/supply", label: "Supply enquiry" }}>

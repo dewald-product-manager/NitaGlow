@@ -23,7 +23,7 @@ export function Footer() {
               <li><Link href="/flagship">Flagship farm</Link></li>
               <li><Link href="/market">Market</Link></li>
               <li><Link href="/about">About</Link></li>
-              <li><Link href="/about#press">Press</Link></li>
+              <li><Link href="/resources">Resources and press</Link></li>
             </ul>
           </div>
           <div>

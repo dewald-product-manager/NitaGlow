@@ -136,7 +136,8 @@ export default function Page() {
             <h2 className="reveal">What the trade has <em>written about us.</em></h2>
             <p className="reveal">Independent coverage from the horticulture and farming press, in Namibia, South Africa and internationally.</p>
           </div>
-          <PressList />
+          <PressList limit={2} />
+          <p className="reveal" style={{ marginTop: "28px" }}><Link className="clink" href="/resources"><span>All press coverage and Oribi articles</span><Arrow /></Link></p>
         </div>
       </section>
       <CtaBand label="Next step" title={<>Considering a role in the <em>next</em> project?</>} secondary={{ href: "/flagship", label: "See the flagship" }}>

@@ -271,6 +271,40 @@ export function initEffects(): Cleanup {
   measure();
   frame();
 
+  /* home film: sized to the screen, playing only while the hero is in view and the tab is visible */
+  const film = document.querySelector<HTMLVideoElement>('.hero-film');
+  if (film) {
+    type Conn = { saveData?: boolean; effectiveType?: string };
+    const conn = (navigator as Navigator & { connection?: Conn }).connection;
+    const skip = reduce || !!conn?.saveData || /2g$/.test(conn?.effectiveType ?? '');
+    if (!skip) {
+      film.muted = true;
+      const size = window.innerWidth >= 1100 ? '1080' : '720';
+      const webm = film.canPlayType('video/webm; codecs="vp9"') === 'probably';
+      film.src = `${film.dataset.src ?? ''}-${size}.${webm ? 'webm' : 'mp4'}`;
+      let inView = true;
+      const play = () => {
+        if (inView && !document.hidden) film.play().catch(() => undefined);
+      };
+      const onPlaying = () => film.classList.add('playing');
+      film.addEventListener('playing', onPlaying);
+      const filmWatch = new IntersectionObserver(([e]) => {
+        inView = e.isIntersecting;
+        if (inView) play();
+        else film.pause();
+      });
+      filmWatch.observe(film.closest('.hero') ?? film);
+      const onVisibility = () => (document.hidden ? film.pause() : play());
+      document.addEventListener('visibilitychange', onVisibility);
+      disposers.push(() => {
+        filmWatch.disconnect();
+        film.removeEventListener('playing', onPlaying);
+        document.removeEventListener('visibilitychange', onVisibility);
+        film.pause();
+      });
+    }
+  }
+
   /* scrollytelling: the step in view drives the sticky photo */
   all('.story').forEach((story) => {
     const steps = all('.story-step', story);

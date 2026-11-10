@@ -38,6 +38,12 @@ Layout of the code:
 - `styles/cursor/` the Oribi leaf pointer, normal and hover states
 - `styles/texture/` the paper grain, as small tiling images
 - `public/assets/img/` photography, portraits and logos
+- `public/assets/video/` the home page film, 720p and 1080p, in WebM and MP4
+- `lib/articles.tsx` the Oribi articles shown on the Resources page
+
+### The home page film
+
+About 16 seconds, cut from the Oribi farm video (0:02 to 0:07, 0:30 to 0:35, 1:04 to 1:07, 1:41 to 1:46 and 1:48 to 1:49) with crossfades and a light grade. The last shot fades back into the first, so it loops without a jump. No sound. The site picks 1080p on wide screens and 720p elsewhere, WebM where the browser supports it and MP4 otherwise. It plays only while the hero is on screen, and is skipped for visitors who ask for reduced motion or data saving, who see the still frame instead.
 
 ### Publishing the demo
 
