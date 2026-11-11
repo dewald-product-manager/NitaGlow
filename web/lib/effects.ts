@@ -40,6 +40,8 @@ export function initEffects(): Cleanup {
   const first = page?.firstElementChild;
   const darkTop = !!first && (first.classList.contains('hero') || first.matches('.page-hero.has-img'));
   header?.classList.toggle('on-light', !darkTop);
+  /* header colours settle before any transition is allowed, so the logo never flashes between pages */
+  window.requestAnimationFrame(() => window.requestAnimationFrame(() => header?.classList.add('ready')));
 
   /* current page in the main navigation */
   const here = currentPath();

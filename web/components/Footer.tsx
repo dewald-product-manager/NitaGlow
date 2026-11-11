@@ -47,16 +47,18 @@ export function Footer() {
             </p>
           </div>
         </div>
-        <a className="made-by" href="https://www.terrahealthtech.co.za" target="_blank" rel="noopener">
-          <span>Website by</span>
-          <img src={asset('/assets/img/terrahealthtech-white.svg')} alt="Terrahealthtech" width={1197} height={816} loading="lazy" />
-        </a>
-        <p className="disclaimer">
-          This website is for information only. It is not an offer or invitation to invest, and it is not financial,
-          legal or tax advice. Participation in any Oribi project is agreed in conversation and subject to formal
-          documentation. Oribi figures describe capacity and structure, not sales results; third-party figures are
-          credited to their sources.
-        </p>
+        <div className="f-bottom">
+          <p className="disclaimer">
+            This website is for information only. It is not an offer or invitation to invest, and it is not financial,
+            legal or tax advice. Participation in any Oribi project is agreed in conversation and subject to formal
+            documentation. Oribi figures describe capacity and structure, not sales results; third-party figures are
+            credited to their sources.
+          </p>
+          <a className="made-by" href="https://www.terrahealthtech.co.za" target="_blank" rel="noopener">
+            <span>Website by</span>
+            <img src={asset('/assets/img/terrahealthtech-white.svg')} alt="Terrahealthtech" width={1197} height={816} loading="lazy" />
+          </a>
+        </div>
         <div className="legal">
           <span>
             © <span id="yr">2026</span> Oribi. All rights reserved.

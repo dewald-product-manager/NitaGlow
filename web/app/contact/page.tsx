@@ -26,35 +26,34 @@ export default function Page() {
         <div className="wrap">
           <div className="sec-label reveal"><b>01</b> How to reach us</div>
           <h2 className="reveal" style={{ maxWidth: "20ch" }}>Pick the route that <em>fits your question.</em></h2>
-          <div className="routes">
-            <div className="route reveal">
-              <span className="idx">01</span>
-              <div>
-                <h3>Supply and orders</h3>
-                <p>Weekly programmes, pack specifications, price lists and lead times for retailers, wholesalers and food service.</p>
+          <div className="articles route-cards rail">
+            <article className="article-card route-card reveal" style={{ "--d": "0.00s" }}>
+              <span className="photo std"><img src={asset("/assets/img/harvest-crates-900.jpg")} alt="Crates of freshly cut lettuce at the packhouse" loading="lazy" decoding="async" /></span>
+              <div className="ac-body">
+                <span className="ac-meta"><span>Route 01</span></span>
+                <h3 className="ac-title">Supply and orders</h3>
+                <p className="ac-sum">Weekly programmes, pack specifications, price lists and lead times for retailers, wholesalers and food service.</p>
+                <div className="det"><span className="who">Clifford Steyn, Sales</span> <a className="clink" href="tel:+264831666301"><span>+264 831 666 301</span><Arrow /></a> <a className="clink" href="mailto:clifford.steyn@oribi.com.na"><span>clifford.steyn@oribi.com.na</span><Arrow /></a> <Link className="clink" href="/supply"><span>What we supply</span><Arrow /></Link></div>
               </div>
-              <div className="det"><span className="who">Clifford Steyn, Sales</span> <a className="clink" href="tel:+264831666301"><span>+264 831 666 301</span><Arrow /></a> <a className="clink" href="mailto:clifford.steyn@oribi.com.na"><span>clifford.steyn@oribi.com.na</span><Arrow /></a> <Link className="clink" href="/supply"><span>What we supply</span><Arrow /></Link></div>
-            </div>
-            <div className="route reveal" style={{ "--d": ".06s" }}>
-              <span className="idx">02</span>
-              <div>
-                <h3>Partnerships and investment</h3>
-                <p>For investors, development finance institutions and operating partners. The investor briefing is shared on request, and participation is by conversation and subject to documentation.</p>
+            </article>
+            <article className="article-card route-card reveal" style={{ "--d": "0.08s" }}>
+              <span className="photo std"><img src={asset("/assets/img/aerial-blue-900.jpg")} alt="Aerial view of the Oribi greenhouse bays and net house" loading="lazy" decoding="async" /></span>
+              <div className="ac-body">
+                <span className="ac-meta"><span>Route 02</span></span>
+                <h3 className="ac-title">Partnerships and investment</h3>
+                <p className="ac-sum">For investors, development finance institutions and operating partners. The investor briefing is shared on request, and participation is by conversation and subject to documentation.</p>
+                <div className="det"><span className="who">Partnerships desk</span> <Link className="clink" href="/investors#enquire"><span>Request the investor briefing</span><Arrow /></Link> <Link className="clink" href="/market"><span>The market data behind it</span><Arrow /></Link></div>
               </div>
-              <div className="det">
-                <span className="who">Partnerships desk</span> <Link className="clink" href="/investors#enquire"><span>Request the investor briefing</span><Arrow /></Link> <Link className="clink" href="/market"><span>The market data behind it</span><Arrow /></Link>
+            </article>
+            <article className="article-card route-card reveal" style={{ "--d": "0.16s" }}>
+              <span className="photo std"><img src={asset("/assets/img/team-hairnets-900.jpg")} alt="Growers working along the raft beds in the greenhouse" loading="lazy" decoding="async" /></span>
+              <div className="ac-body">
+                <span className="ac-meta"><span>Route 03</span></span>
+                <h3 className="ac-title">Everything else</h3>
+                <p className="ac-sum">Press, careers, site visits and general enquiries. If you are not sure which route you need, start here and we will pass it on.</p>
+                <div className="det"><span className="who">Head office, Windhoek</span> <a className="clink" href={`mailto:${enquiryInbox}?subject=Website%20enquiry`}><span>Email the office</span><Arrow /></a> <a className="clink" href="#offices"><span>Office address</span><Arrow /></a></div>
               </div>
-            </div>
-            <div className="route reveal" style={{ "--d": ".12s" }}>
-              <span className="idx">03</span>
-              <div>
-                <h3>Everything else</h3>
-                <p>Press, careers, site visits and general enquiries. If you are not sure which route you need, start here and we will pass it on.</p>
-              </div>
-              <div className="det">
-                <span className="who">Head office, Windhoek</span> <a className="clink" href={`mailto:${enquiryInbox}?subject=Website%20enquiry`}><span>Email the office</span><Arrow /></a> <a className="clink" href="#offices"><span>Office address</span><Arrow /></a>
-              </div>
-            </div>
+            </article>
           </div>
         </div>
       </section>

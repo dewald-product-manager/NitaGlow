@@ -44,7 +44,6 @@ export default function Page() {
           <div className="sec-label reveal"><b>03</b> The people behind Oribi</div>
           <h2 className="reveal" style={{ maxWidth: "22ch" }}>Finance, structuring, farming and energy, <em>at one table.</em></h2>
           <Team />
-          <p className="note" style={{ marginTop: "8px" }}>Titles and biographies are pending each person's approval.</p>
         </div>
       </section>
       <section className="section">

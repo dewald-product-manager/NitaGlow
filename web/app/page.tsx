@@ -25,7 +25,7 @@ export default function Page() {
         <div className="wrap hero-inner">
           <div className="eyebrow reveal">Namibia · Okahandja · Southern Africa</div>
           <h1 className="reveal" style={{ "--d": ".08s" }}>Proven in Namibia.<br /><em>Built to repeat.</em></h1>
-          <p className="lede reveal" style={{ "--d": ".16s" }}>Namibia used to truck its salad in from 1,600 kilometres away. We built the farm that ended that: one of the largest commercial aquaponics facilities in Africa, with 9,500 m² under cover outside Okahandja. Now we are building the next one.</p>
+          <p className="lede reveal" style={{ "--d": ".16s" }}>Namibia used to truck its salad in from 1,600 kilometres away. We built the farm that ended that: <strong>9,500 m² under cover</strong> outside Okahandja, one of the largest commercial aquaponics facilities in Africa. Now we are building the next.</p>
           <div className="hero-actions reveal" style={{ "--d": ".24s" }}><Link className="btn btn-primary" href="/investors#enquire">Request the investor briefing <Arrow /></Link> <Link className="btn btn-ghost" href="/flagship">Explore the flagship</Link></div>
           <div className="proof">
             <div className="item">
@@ -263,7 +263,7 @@ export default function Page() {
             <h2 className="reveal">What the trade has <em>written about us.</em></h2>
             <p className="reveal" style={{ "--d": ".08s" }}>Independent coverage of the farm and of the plans for the next projects, from the horticulture and farming press.</p>
           </div>
-          <PressList limit={3} />
+          <PressList cols={4} />
           <p className="reveal" style={{ marginTop: "28px" }}><Link className="clink" href="/resources"><span>All coverage, plus our own articles on aquaponics and fresh supply</span><Arrow /></Link></p>
         </div>
       </section>

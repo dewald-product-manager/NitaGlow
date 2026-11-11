@@ -100,9 +100,18 @@ export default function Page() {
               <p>We will come back with a programme and a price list. Ordering by WhatsApp catalogue and the trade presenter are available on request.</p>
             </div>
             <div className="sc-person">
-              <span className="sc-who">Clifford Steyn<small>Sales</small></span>
-              <a className="btn btn-primary" href="tel:+264831666301">Call +264 831 666 301 <Arrow /></a>
-              <a className="btn btn-line" href="mailto:clifford.steyn@oribi.com.na">Email Clifford</a>
+              <div className="sc-id">
+                <span className="sc-avatar" aria-hidden="true">CS</span>
+                <span className="sc-who">Clifford Steyn<small>Sales, Oribi</small></span>
+              </div>
+              <dl className="sc-lines">
+                <div><dt>Phone</dt><dd><a href="tel:+264831666301">+264 831 666 301</a></dd></div>
+                <div><dt>Email</dt><dd><a href="mailto:clifford.steyn@oribi.com.na">clifford.steyn@oribi.com.na</a></dd></div>
+              </dl>
+              <div className="sc-actions">
+                <a className="btn btn-primary" href="tel:+264831666301">Call Clifford <Arrow /></a>
+                <a className="btn btn-line" href="mailto:clifford.steyn@oribi.com.na">Send an email</a>
+              </div>
             </div>
           </div>
         </div>

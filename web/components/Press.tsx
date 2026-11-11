@@ -36,7 +36,7 @@ export const coverage = [
   },
 ];
 
-export function PressList({ limit, cols }: { limit?: number; cols?: 2 | 3 }) {
+export function PressList({ limit, cols }: { limit?: number; cols?: 2 | 3 | 4 }) {
   const items = limit ? coverage.slice(0, limit) : coverage;
   const n = cols ?? (items.length % 3 === 0 ? 3 : 2);
   return (
