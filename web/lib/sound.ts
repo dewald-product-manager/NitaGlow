@@ -1,12 +1,18 @@
 /**
- * Soundtrack player. The theme is a 20-bar loop (97.5 bpm); Web Audio loops it sample-accurately,
- * so the seam is as smooth as any other bar. Compressed files carry a few milliseconds of codec
- * padding, which an <audio loop> element would play as a gap, so the loop end is set explicitly.
- * Falls back to a plain <audio loop> element where Web Audio is not available.
+ * Soundtrack player for "Desert Opportunity" (98 bpm, E major). The file starts on the song's first
+ * downbeat: bars 0-14 (the build and the first full section) play once, then bars 14-30 loop for as
+ * long as the sound is on. The last bar of the file is a crossfade back into bar 13, so the jump from
+ * bar 30 to bar 14 lands exactly where the song would go. Web Audio loops it sample-accurately;
+ * compressed files carry a few milliseconds of codec padding, which an <audio loop> element would play
+ * as a gap, so the loop points are set explicitly. Falls back to a plain <audio loop> element.
  */
-export const BPM = 97.5;
+export const BPM = 98;
 export const BAR = (4 * 60) / BPM;
-export const LOOP = 20 * BAR;
+export const LOOP_START = 14 * BAR;
+export const LOOP_END = 30 * BAR;
+const SPAN = LOOP_END - LOOP_START;
+/** a position on the song's own timeline, folded into the loop once it has passed the end */
+const fold = (t: number) => (t < LOOP_END ? Math.max(0, t) : LOOP_START + ((t - LOOP_START) % SPAN));
 
 type Listener = () => void;
 
@@ -59,9 +65,9 @@ export class Soundtrack {
 
   /** position inside the loop, in seconds */
   get time() {
-    if (this.el) return this.el.currentTime % LOOP;
+    if (this.el) return this.el.currentTime;
     if (!this.ctx || !this.playing) return 0;
-    return (((this.ctx.currentTime - this.t0) % LOOP) + LOOP) % LOOP;
+    return fold(this.ctx.currentTime - this.t0);
   }
 
   /** start at `at()` seconds into the loop (read at the moment sound begins) and fade up;
@@ -85,11 +91,11 @@ export class Soundtrack {
     const s = ctx.createBufferSource();
     s.buffer = this.buffer;
     s.loop = true;
-    s.loopStart = 0;
-    s.loopEnd = Math.min(LOOP, this.buffer!.duration);
+    s.loopStart = LOOP_START;
+    s.loopEnd = Math.min(LOOP_END, this.buffer!.duration);
     s.connect(this.gain!);
     const when = ctx.currentTime + 0.03;
-    const off = (((at() + 0.03) % LOOP) + LOOP) % LOOP;
+    const off = fold(at() + 0.03);
     s.start(when, off);
     this.t0 = when - off;
     this.source = s;

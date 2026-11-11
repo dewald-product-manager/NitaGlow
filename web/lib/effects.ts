@@ -5,6 +5,8 @@
 import { basePath } from './site';
 import { initEnquiryForm } from './enquiry';
 import { Soundtrack, BAR } from './sound';
+/** the hero film is cut on a 97.5 bpm bar grid; the song runs at 98 bpm, so the film plays about 0.5% faster while the music is on */
+const FILM_BAR = (4 * 60) / 97.5;
 
 type Cleanup = () => void;
 
@@ -400,9 +402,11 @@ export function initEffects(): Cleanup {
       toggle.setAttribute('aria-label', on ? 'Turn the soundtrack off' : 'Play the soundtrack');
     };
     disposers.push(audio.onChange(show) as () => void);
-    /* The film is cut on the soundtrack's bar grid (97.5 bpm): every dissolve lands on a bar line,
-       and the music loops on whole bars. The music starts in step with the film's bar phase instead
-       of jumping the film, and a gentle playback-rate nudge keeps the two locked together. */
+    /* The film's dissolves sit on bar lines. While the music plays, the film runs at the song's tempo
+       (about 0.5% faster than it was cut, which nobody can see) and a gentle playback-rate nudge keeps
+       each film bar starting with a bar of the music. The music starts in step with the film's bar
+       phase instead of jumping the film. */
+    const BASE = FILM_BAR / BAR;
     let lock = 0;
     const keepInStep = () => {
       window.clearInterval(lock);
@@ -412,14 +416,16 @@ export function initEffects(): Cleanup {
           film.playbackRate = 1;
           return;
         }
-        let d = ((film.currentTime - audio.time) % BAR + BAR) % BAR;
-        if (d > BAR / 2) d -= BAR;
-        film.playbackRate = Math.abs(d) < 0.03 ? 1 : 1 - Math.max(-0.06, Math.min(0.06, d * 0.6));
+        let d = (film.currentTime / FILM_BAR - audio.time / BAR) % 1;
+        if (d < -0.5) d += 1;
+        if (d >= 0.5) d -= 1;
+        const sec = d * FILM_BAR;
+        film.playbackRate = Math.abs(sec) < 0.03 ? BASE : BASE * (1 - Math.max(-0.06, Math.min(0.06, sec * 0.6)));
       }, 400);
     };
     const start = () => {
       keepInStep();
-      return audio.start(() => (film && !film.paused ? film.currentTime % BAR : 0), 0.6, 1400);
+      return audio.start(() => (film && !film.paused ? ((film.currentTime % FILM_BAR) / FILM_BAR) * BAR : 0), 0.6, 1400);
     };
     disposers.push(() => window.clearInterval(lock));
     listen(toggle, 'click', () => {
