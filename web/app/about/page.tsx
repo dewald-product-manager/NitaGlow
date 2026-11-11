@@ -145,7 +145,7 @@ export default function Page() {
       <CtaBand label="Next step" title={<>Considering a role in the <em>next</em> project?</>} secondary={{ href: "/flagship", label: "See the flagship" }}>
         Tell us what you are looking at. We reply personally and share investor information on request.
       </CtaBand>
-      <NextUp href="/contact" title="Talk to the right person first" />
+      <NextUp href="/contact" land="hz-camelthorn" title="Talk to the right person first" />
     </>
   );
 }

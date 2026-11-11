@@ -119,7 +119,7 @@ export default function Page() {
       <CtaBand label="Next step" title={<>Need a local supplier you can <em>plan around?</em></>} primary={{ href: "/contact", label: "Start a supply conversation" }} secondary={{ href: "/produce", label: "See the range" }}>
         Weekly programmes, custom packs and short lead times, from a farm 70 kilometres from Windhoek.
       </CtaBand>
-      <NextUp href="/contact" title="Talk to the right person first" />
+      <NextUp href="/contact" land="hz-dune-crest" title="Talk to the right person first" />
     </>
   );
 }

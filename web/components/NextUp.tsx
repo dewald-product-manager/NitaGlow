@@ -6,15 +6,15 @@ import { asset } from '@/lib/site';
 const lands: Record<string, string> = {
   '/flagship': 'hz-dunes-panorama',
   '/market': 'hz-dunes-soft',
-  '/investors': 'hz-plains',
+  '/investors': 'hz-sossus-panorama',
   '/about': 'hz-dunes-cloud',
-  '/contact': 'hz-deadvlei-tree',
-  '/supply': 'hz-deadvlei',
-  '/': 'hz-plains',
+  '/contact': 'hz-camelthorn',
+  '/supply': 'hz-sossus-range',
+  '/': 'hz-dunes-panorama',
 };
 
-export function NextUp({ href, title }: { href: string; title: string }) {
-  const land = lands[href] ?? (href.startsWith('/resources') ? 'hz-dunes-soft' : 'hz-dunes-panorama');
+export function NextUp({ href, title, land: pick }: { href: string; title: string; land?: string }) {
+  const land = pick ?? lands[href] ?? (href.startsWith('/resources') ? 'hz-dunes-soft' : 'hz-dunes-panorama');
   return (
     <>
       <section className="next-up">
