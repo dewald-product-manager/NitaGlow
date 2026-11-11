@@ -333,6 +333,8 @@ export function initEffects(): Cleanup {
       /* MP4 (H.264) is decoded by the graphics chip on almost every device, which keeps scrolling smooth */
       const mp4 = film.canPlayType('video/mp4; codecs="avc1.640029"') !== '';
       film.preload = 'auto';
+      /* the poster is the first clean frame of the aerial shot; the film starts on that same frame */
+      film.addEventListener('loadedmetadata', () => { if (film.currentTime < 0.1) film.currentTime = (60 / 97.5); }, { once: true });
       film.src = `${film.dataset.src ?? ''}-${size}.${mp4 ? 'mp4' : 'webm'}`;
       let inView = true;
       const play = () => {
@@ -398,14 +400,31 @@ export function initEffects(): Cleanup {
       };
       fade = window.requestAnimationFrame(step);
     };
-    const start = (fromTop: boolean) => {
-      if (fromTop) {
-        audio.currentTime = 0;
-        if (film && !film.paused) film.currentTime = 0;
-      }
-      audio.volume = 0;
-      return audio.play().then(() => fadeTo(0.6, 1200));
+    /* The film is cut on the soundtrack's bar grid (97.5 bpm): every dissolve lands on a bar line.
+       The music starts in step with the film's bar phase instead of jumping the film, and a gentle
+       playback-rate nudge keeps the two locked together without a visible jump. */
+    const BAR = (4 * 60) / 97.5;
+    let lock = 0;
+    const keepInStep = () => {
+      window.clearInterval(lock);
+      if (!film) return;
+      lock = window.setInterval(() => {
+        if (audio.paused || audio.ended || film.paused) {
+          film.playbackRate = 1;
+          return;
+        }
+        let d = ((film.currentTime - audio.currentTime) % BAR + BAR) % BAR;
+        if (d > BAR / 2) d -= BAR;
+        film.playbackRate = Math.abs(d) < 0.03 ? 1 : 1 - Math.max(-0.06, Math.min(0.06, d * 0.6));
+      }, 400);
     };
+    const start = (fromTop: boolean) => {
+      if (fromTop) audio.currentTime = film && !film.paused ? film.currentTime % BAR : 0;
+      audio.volume = 0;
+      keepInStep();
+      return audio.play().then(() => fadeTo(0.6, 1400));
+    };
+    disposers.push(() => window.clearInterval(lock));
     const stop = () => fadeTo(0, 500, () => audio.pause());
     ['play', 'pause', 'ended'].forEach((ev) => listen(audio, ev, show));
     listen(toggle, 'click', () => {
