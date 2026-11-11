@@ -104,32 +104,32 @@ export default function Page() {
           <div className="lines">
             <article className="line-card feature reveal">
               <div className="lc-body">
-                <div className="lc-top"><span className="ico-chip"><Icon name="sprout" /></span><span className="lc-pack">Pillow packs · 130 g and 200 g · whole heads</span></div>
-                <h3>Lettuce and salad mixes</h3>
+                <div className="lc-top"><span className="ico-chip"><Icon name="sprout" /></span></div>
+                <h3>Lettuce and salad mixes</h3><p className="lc-meta"><span>Packed as</span>Pillow packs · 130 g and 200 g · whole heads</p>
                 <p>Washed and ready to eat. Butter and Cos are also sold as whole heads.</p>
-                <ul className="chips"><li>Butter</li><li>Red Butter</li><li>Crisp</li><li>Frilly</li><li>Red Oak</li><li>Green Oak</li><li>Lolla Rosso</li><li>Cos</li><li>Little Gem</li><li>Mixed Leaf</li><li>Crispy Crunch</li><li>Lettuce &amp; Herb Mix</li></ul>
+                <span className="lc-label">In the range</span><ul className="lc-list"><li>Butter</li><li>Red Butter</li><li>Crisp</li><li>Frilly</li><li>Red Oak</li><li>Green Oak</li><li>Lolla Rosso</li><li>Cos</li><li>Little Gem</li><li>Mixed Leaf</li><li>Crispy Crunch</li><li>Lettuce &amp; Herb Mix</li></ul>
               </div>
               <figure className="lc-img"><img src={asset("/assets/img/variety-red.jpg")} alt="Red lettuce heads laid out at harvest" width={900} height={900} loading="lazy" decoding="async" /></figure>
             </article>
             <article className="line-card reveal" style={{ "--d": ".06s" }}>
-              <div className="lc-top"><span className="ico-chip"><Icon name="leaf" /></span><span className="lc-pack">Pillow packs</span></div>
-              <h3>Spinach</h3>
-              <ul className="chips"><li>Spinach</li><li>Cut Spinach</li><li>Baby Spinach</li></ul>
+              <div className="lc-top"><span className="ico-chip"><Icon name="leaf" /></span></div>
+              <h3>Spinach</h3><p className="lc-meta"><span>Packed as</span>Pillow packs</p>
+              <span className="lc-label">In the range</span><ul className="lc-list"><li>Spinach</li><li>Cut Spinach</li><li>Baby Spinach</li></ul>
             </article>
             <article className="line-card reveal" style={{ "--d": ".12s" }}>
-              <div className="lc-top"><span className="ico-chip"><Icon name="herb" /></span><span className="lc-pack">Clamshell packs</span></div>
-              <h3>Herbs</h3>
-              <ul className="chips"><li>Mint</li><li>Basil</li><li>Curly parsley</li><li>Italian parsley</li><li>Coriander</li><li>Dill</li><li>Chives</li><li>Rocket</li></ul>
+              <div className="lc-top"><span className="ico-chip"><Icon name="herb" /></span></div>
+              <h3>Herbs</h3><p className="lc-meta"><span>Packed as</span>Clamshell packs</p>
+              <span className="lc-label">In the range</span><ul className="lc-list"><li>Mint</li><li>Basil</li><li>Curly parsley</li><li>Italian parsley</li><li>Coriander</li><li>Dill</li><li>Chives</li><li>Rocket</li></ul>
             </article>
             <article className="line-card reveal">
-              <div className="lc-top"><span className="ico-chip"><Icon name="net" /></span><span className="lc-pack">Sleeved in bunches</span></div>
-              <h3>Greens</h3>
-              <ul className="chips"><li>Celery</li><li>Leeks</li><li>Spring onions</li></ul>
+              <div className="lc-top"><span className="ico-chip"><Icon name="net" /></span></div>
+              <h3>Greens</h3><p className="lc-meta"><span>Packed as</span>Sleeved in bunches</p>
+              <span className="lc-label">In the range</span><ul className="lc-list"><li>Celery</li><li>Leeks</li><li>Spring onions</li></ul>
             </article>
             <article className="line-card reveal" style={{ "--d": ".06s" }}>
-              <div className="lc-top"><span className="ico-chip"><Icon name="bowl" /></span><span className="lc-pack">Heat-sealed, made on the farm</span></div>
-              <h3>Salad bowls</h3>
-              <ul className="chips"><li>Single-serve</li><li>For two</li><li>For four</li></ul>
+              <div className="lc-top"><span className="ico-chip"><Icon name="bowl" /></span></div>
+              <h3>Salad bowls</h3><p className="lc-meta"><span>Packed as</span>Heat-sealed, made on the farm</p>
+              <span className="lc-label">Sizes</span><ul className="lc-list"><li>Single-serve</li><li>For two</li><li>For four</li></ul>
             </article>
           </div>
         </div>
