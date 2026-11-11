@@ -1,12 +1,16 @@
 /** Two journeys to the same shelf, drawn to scale: about 1,600 km by road against 70 km. */
 export function Distance() {
   const routes = [
-    { cls: 'far', place: 'Johannesburg, by road', km: 'about 1,600 km', from: '0%', t: '3.2s' },
-    { cls: 'near', place: 'Oribi, Okahandja', km: '70 km', from: '95.6%', t: '0.45s' },
+    { cls: 'far', place: 'Imported', from: 'Johannesburg, by road', km: 1600, kmLabel: 'about 1,600 km', start: '0%', t: '3.4s' },
+    { cls: 'near', place: 'Oribi', from: 'Okahandja', km: 70, kmLabel: '70 km', start: '95.6%', t: '0.7s' },
   ];
+  const ticks = Array.from({ length: 8 }, (_, i) => `${(i + 1) * 12.5}%`);
   return (
     <div className="distance reveal">
-      <span className="k">To a Windhoek shelf</span>
+      <div className="dist-top">
+        <span className="k">To a Windhoek shelf</span>
+        <span className="dist-chip">Drawn to scale</span>
+      </div>
       <div className="dist-ratio">
         <div className="num">
           <span data-count="23">23</span>
@@ -17,19 +21,21 @@ export function Distance() {
       {routes.map((r) => (
         <div className={`dist-route ${r.cls}`} key={r.cls}>
           <div className="dist-head">
-            <span>{r.place}</span>
-            <b>{r.km}</b>
+            <span><b>{r.place}</b> · {r.from}</span>
+            <strong>{r.kmLabel}</strong>
           </div>
-          <div className="dist-line" style={{ '--from': r.from, '--t': r.t }}>
+          <div className="dist-line" style={{ '--from': r.start, '--t': r.t }}>
             <i className="track" />
+            {r.cls === 'far' && ticks.map((l) => <i className="tick" key={l} style={{ left: l }} />)}
             <i className="start" />
+            <i className="trail" />
             <i className="truck" />
             <i className="end" />
           </div>
         </div>
       ))}
-      <div className="dist-legend">Windhoek shelf</div>
-      <p className="note">Lines drawn to scale. Distances as given by Oribi in trade press, November 2025.</p>
+      <div className="dist-legend"><span className="pin" aria-hidden="true" />Windhoek shelf</div>
+      <p className="note">Distances as given by Oribi in trade press, November 2025.</p>
     </div>
   );
 }

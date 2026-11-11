@@ -64,7 +64,7 @@ export default function Page() {
           <p className="note reveal">External links are third-party reports. Oribi is not responsible for their content.</p>
         </div>
       </section>
-      <section className="section tint" id="articles">
+      <section className="section navy" id="articles">
         <div className="wrap">
           <div className="sec-label reveal"><b>02</b> Oribi articles</div>
           <div className="p-head">

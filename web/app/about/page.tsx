@@ -61,7 +61,7 @@ export default function Page() {
           </div>
         </div>
       </section>
-      <section className="band grain" aria-label="What we grow">
+      <section className="band" aria-label="What we grow">
         <img src={asset("/assets/img/tex-microgreens.jpg")} alt="" loading="lazy" aria-hidden="true" />
         <div className="wrap">
           <div className="sec-label reveal">What this is for</div>
@@ -69,31 +69,32 @@ export default function Page() {
           <p className="by reveal" style={{ "--d": ".12s" }}>Oribi Collective</p>
         </div>
       </section>
-      <section className="section">
+      <section className="section navy">
         <div className="wrap">
           <div className="sec-label reveal"><b>04</b> Timeline</div>
-          <ul className="timeline" style={{ marginTop: "40px" }}>
-            <li className="reveal">
-              <div className="y">Late 2023</div>
+          <h2 className="reveal">Three years in, <em>and just getting started.</em></h2>
+          <ol className="stepper rail">
+            <li className="reveal" style={{ "--d": ".00s" }}>
+              <span className="tl-when">Late 2023</span>
               <h3>Market entry</h3>
               <p>Oribi begins supplying Namibian retailers.</p>
             </li>
-            <li className="reveal">
-              <div className="y">2025</div>
+            <li className="reveal" style={{ "--d": ".08s" }}>
+              <span className="tl-when">2025</span>
               <h3>Run on data</h3>
               <p>Production tracking begins in April 2025 across all six systems.</p>
             </li>
-            <li className="reveal">
-              <div className="y">2026</div>
+            <li className="reveal" style={{ "--d": ".16s" }}>
+              <span className="tl-when">2026</span>
               <h3>Phase 1B</h3>
               <p>The aquaponic growing area doubles; net house, seedling house and expanded packhouse added.</p>
             </li>
-            <li className="reveal">
-              <div className="y">Next</div>
+            <li className="reveal" style={{ "--d": ".24s" }}>
+              <span className="tl-when">Next</span>
               <h3>Further projects</h3>
               <p>In development. <Link href="/investors#enquire">Talk to us.</Link></p>
             </li>
-          </ul>
+          </ol>
         </div>
       </section>
       <section className="section tint" id="partners">
@@ -110,7 +111,8 @@ export default function Page() {
                 <span className="tag">Stakeholder · Founding team</span>
                 <h3>Bravura</h3>
                 <p>Bravura is a stakeholder in Oribi's projects and part of the founding team. Our chairman, Willem Bodenstein, heads Bravura Namibia, the Windhoek office of the Bravura advisory group, which supports structuring, governance and investor relationships.</p>
-                <span className="lead">Led by Willem Bodenstein, Chairman</span>
+                <ul className="chips"><li>Structuring</li><li>Governance</li><li>Investor relationships</li></ul>
+                <span className="lead"><img src={asset("/assets/img/team-willem-bodenstein.jpg")} alt="" width={44} height={44} loading="lazy" decoding="async" /><span>Led by Willem Bodenstein<small>Chairman, Oribi · Head of Bravura Namibia</small></span></span>
               </div>
             </article>
             <article className="ally reveal" style={{ "--d": ".1s" }}>
@@ -119,7 +121,8 @@ export default function Page() {
                 <span className="tag">Stakeholder · Strategic energy partner</span>
                 <h3>SolarSaver</h3>
                 <p>SolarSaver finances, builds and operates solar systems for businesses across southern Africa, so clients pay for the power rather than the equipment. It supplies the off-grid solar system that runs the Oribi farm, backed by a generator, and its renewable energy strategy scales with each new project.</p>
-                <span className="lead">Led by Stuart Batchelor, Director of SolarSaver</span>
+                <ul className="chips"><li>Off-grid solar</li><li>Generator backup</li><li>Renewable strategy that scales</li></ul>
+                <span className="lead"><img src={asset("/assets/img/team-stuart-batchelor.jpg")} alt="" width={44} height={44} loading="lazy" decoding="async" /><span>Led by Stuart Batchelor<small>Director of SolarSaver</small></span></span>
               </div>
             </article>
           </div>

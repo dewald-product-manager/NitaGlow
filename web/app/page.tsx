@@ -47,7 +47,7 @@ export default function Page() {
         </div>
         <div className="scroll-cue" aria-hidden="true">Scroll to explore</div>
       </section>
-      <section className="partners grain" aria-labelledby="partners-h">
+      <section className="partners" aria-labelledby="partners-h">
         <div className="wrap">
           <div className="sec-label reveal">Our distribution partners</div>
           <div className="p-head">
@@ -57,7 +57,7 @@ export default function Page() {
           <PartnerWall />
         </div>
       </section>
-      <section className="section">
+      <section className="section sky-fade">
         <div className="wrap">
           <div className="sec-label reveal"><b>01</b> The problem</div>
           <p className="words wide">A bag of salad leaves travelled 1,600 kilometres to reach a Windhoek shelf. <em>The shopper paid for every one of them.</em></p>
@@ -71,15 +71,20 @@ export default function Page() {
           </div>
         </div>
       </section>
-      <section className="band home-band" aria-label="The farm from the air">
-        <img src={asset("/assets/img/aerial-oblique.jpg")} alt="Aerial view of the Oribi farm outside Okahandja: white-roofed greenhouse bays, a green net house and solar panels in dry Namibian bushveld" loading="lazy" decoding="async" />
-        <div className="wrap">
+      <section className="land" aria-label="The farm from the air">
+        <div className="wrap land-text">
           <div className="sec-label reveal">Okahandja, from the air</div>
-          <p className="q reveal" style={{ "--d": ".06s" }}>A few white roofs in the bushveld. Underneath them, lettuce for Namibia's biggest retailers, every week of the year.</p>
+          <p className="q reveal" style={{ "--d": ".06s" }}>A few white roofs in the bushveld. Underneath them, lettuce for Namibia's biggest retailers, <em>every week of the year.</em></p>
           <p className="by reveal" style={{ "--d": ".12s" }}>9,500 m² under cover · 70 km north of Windhoek</p>
         </div>
+        <div className="land-img" data-land>
+          <picture>
+            <source media="(max-width: 900px)" srcSet={asset("/assets/img/aerial-oblique-land-1200.webp")} />
+            <img src={asset("/assets/img/aerial-oblique-land.webp")} alt="Aerial view of the Oribi farm outside Okahandja: white-roofed greenhouse bays, a green net house and solar panels in dry Namibian bushveld" width={2400} height={1178} loading="lazy" decoding="async" />
+          </picture>
+        </div>
       </section>
-      <section className="section tint grain">
+      <section className="section navy">
         <div className="wrap">
           <div className="split wide-r">
             <figure className="photo tall px reveal-img">
@@ -107,31 +112,31 @@ export default function Page() {
           <p className="reveal" style={{ marginTop: "clamp(28px,4vw,44px)" }}><Link className="clink" href="/about"><span>Meet the team behind Oribi</span><Arrow /></Link></p>
         </div>
       </section>
-      <section className="section navy grain">
+      <section className="section navy">
         <div className="wrap">
           <div className="sec-label reveal"><b>04</b> The case</div>
           <div className="p-head">
             <h2 className="reveal">An operating asset, and a <em>platform</em> behind it.</h2>
             <p className="reveal" style={{ "--d": ".08s" }}>Most agricultural pitches ask you to believe in a plan. This one asks you to inspect a business. Four reasons the first farm is the foundation for the ones that follow.</p>
           </div>
-          <div className="thesis" style={{ marginTop: "56px" }}>
+          <div className="thesis rail" style={{ marginTop: "56px" }}>
             <div className="reveal">
-              <div className="k">Track record</div>
+              <div className="k"><span className="tn">01</span>Track record</div>
               <h3>Built and trading</h3>
               <p>Supplying Namibian retailers every week since late 2023, with the growing area doubled in 2026.</p>
             </div>
             <div className="reveal" style={{ "--d": ".08s" }}>
-              <div className="k">Integration</div>
+              <div className="k"><span className="tn">02</span>Integration</div>
               <h3>Seed to shelf, one site</h3>
               <p>Hatchery, seedlings, growing and a high-care packhouse under one management.</p>
             </div>
             <div className="reveal" style={{ "--d": ".16s" }}>
-              <div className="k">Discipline</div>
+              <div className="k"><span className="tn">03</span>Discipline</div>
               <h3>Run on data</h3>
               <p>More than 1,100 batch records and 470 days of packhouse logs since April 2025.</p>
             </div>
             <div className="reveal" style={{ "--d": ".24s" }}>
-              <div className="k">Repeatability</div>
+              <div className="k"><span className="tn">04</span>Repeatability</div>
               <h3>A playbook for the next asset</h3>
               <p>The same logic applies wherever imports are costly to move and quick to spoil.</p>
             </div>
@@ -139,7 +144,7 @@ export default function Page() {
           <div className="reveal" style={{ marginTop: "56px" }}><Link className="btn btn-primary" href="/investors#enquire">Request the investor briefing <Arrow /></Link></div>
         </div>
       </section>
-      <section className="hscroll" aria-label="Gallery: the farm at work">
+      <section className="hscroll light" aria-label="Gallery: the farm at work">
         <div className="hs-pin">
           <div className="hs-head">
             <div>
@@ -189,43 +194,43 @@ export default function Page() {
           <div className="hs-bar"><i></i></div>
         </div>
       </section>
-      <section className="section tint">
+      <section className="section navy">
         <div className="wrap">
           <div className="sec-label reveal"><b>06</b> The record</div>
           <div className="p-head">
-            <h2 className="reveal" style={{ maxWidth: "16ch" }}>Five things that are <em>already true.</em></h2>
-            <p className="reveal" style={{ "--d": ".08s" }}>None of this is forecast. Each line below describes the farm as it stands today, and each can be checked on a site visit.</p>
+            <h2 className="reveal">Five things that are <em>already true.</em></h2>
+            <p className="reveal" style={{ "--d": ".08s" }}>None of this is forecast. Each card describes the farm as it stands today, and each can be checked on a site visit.</p>
           </div>
-          <ol className="numbered" style={{ marginTop: "48px" }}>
-            <li className="reveal">
-              <span className="n">01</span>
+          <div className="thesis five rail" style={{ marginTop: "56px" }}>
+            <div className="reveal" style={{ "--d": ".00s" }}>
+              <div className="k"><span className="tn">01</span>Proven</div>
               <h3>It works</h3>
               <p>A commercial agri-tech operation that reached scale and supplies retailers every week of the year. Phase 1B, which doubled the aquaponic growing area, completed in 2026.</p>
-            </li>
-            <li className="reveal">
-              <span className="n">02</span>
+            </div>
+            <div className="reveal" style={{ "--d": ".06s" }}>
+              <div className="k"><span className="tn">02</span>Import substitution</div>
               <h3>It replaces imports</h3>
               <p>Washed, packed lettuce that once came from South Africa is now grown in Namibia, at higher quality and at a price we estimate to be 30 to 50% lower.</p>
-            </li>
-            <li className="reveal">
-              <span className="n">03</span>
+            </div>
+            <div className="reveal" style={{ "--d": ".12s" }}>
+              <div className="k"><span className="tn">03</span>One site</div>
               <h3>It is integrated</h3>
               <p>Hatchery, seedlings, growing, soil herbs and packing on one site, with six independent growing systems.</p>
-            </li>
-            <li className="reveal">
-              <span className="n">04</span>
+            </div>
+            <div className="reveal" style={{ "--d": ".18s" }}>
+              <div className="k"><span className="tn">04</span>Traceable</div>
               <h3>It is run on data</h3>
               <p>Every batch is tracked from seed to pack. More than 1,100 batch records and 470 days of packhouse temperature logs since April 2025.</p>
-            </li>
-            <li className="reveal">
-              <span className="n">05</span>
+            </div>
+            <div className="reveal" style={{ "--d": ".24s" }}>
+              <div className="k"><span className="tn">05</span>Compliant</div>
               <h3>It is certified</h3>
               <p>Local GAP certified under Primary Farm Assurance, and a registered producer with the Namibian Agronomic Board. 35 people work on the farm, 22 in permanent jobs.</p>
-            </li>
-          </ol>
+            </div>
+          </div>
         </div>
       </section>
-      <section className="section navy grain" id="market-teaser">
+      <section className="section market-light" id="market-teaser">
         <div className="wrap">
           <div className="sec-label reveal"><b>07</b> The size of the gap</div>
           <div className="p-head">
@@ -238,7 +243,7 @@ export default function Page() {
             <div className="fig reveal" style={{ "--d": ".16s" }}><span className="v"><span data-count="53">53</span>%</span><span className="l">of Namibia's formal fresh-produce demand is imported.</span><span className="src">Namibian Agronomic Board</span></div>
             <div className="fig reveal" style={{ "--d": ".24s" }}><span className="v"><span className="u">US$</span><span data-count="2.1" data-decimals="1">2.1</span><span className="u">bn</span></span><span className="l">of agri-food investment cases presented for Southern Africa.</span><span className="src">SADC and FAO, Oct 2025</span></div>
           </div>
-          <p className="reveal" style={{ marginTop: "40px" }}><Link className="btn btn-ghost" href="/market">Read the market data <Arrow /></Link></p>
+          <p className="reveal" style={{ marginTop: "40px" }}><Link className="btn btn-line" href="/market">Read the market data <Arrow /></Link></p>
         </div>
       </section>
       <div className="bigtext" aria-hidden="true"><span className="row">Namibia first. <em>Southern Africa next.</em> Namibia first.</span></div>

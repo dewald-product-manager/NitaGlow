@@ -53,7 +53,7 @@ export default function Page() {
         </div>
       </section>
       <div className="bigtext" aria-hidden="true"><span className="row">Grown somewhere else. <em>Paid for here.</em> Grown somewhere else.</span></div>
-      <section className="section navy grain" id="namibia">
+      <section className="section navy" id="namibia">
         <div className="wrap">
           <div className="sec-label reveal"><b>02</b> Namibia</div>
           <h2 className="reveal" style={{ maxWidth: "20ch" }}>Ninety-seven of every hundred pieces of fruit <em>arrive by road.</em></h2>
@@ -74,7 +74,7 @@ export default function Page() {
           </div>
         </div>
       </section>
-      <section className="band grain" aria-label="Fresh produce">
+      <section className="band" aria-label="Fresh produce">
         <img src={asset("/assets/img/tex-herbs-marble.jpg")} alt="" loading="lazy" aria-hidden="true" />
         <div className="wrap">
           <div className="sec-label reveal">The opportunity</div>
@@ -117,7 +117,7 @@ export default function Page() {
           </div>
         </div>
       </section>
-      <section className="section navy grain" id="sadc">
+      <section className="section navy" id="sadc">
         <div className="wrap">
           <div className="sec-label reveal"><b>04</b> Southern Africa</div>
           <div className="p-head">
@@ -153,7 +153,7 @@ export default function Page() {
           </div>
         </div>
       </section>
-      <section className="section navy grain" id="trends">
+      <section className="section navy" id="trends">
         <div className="wrap">
           <div className="sec-label reveal"><b>06</b> The trends</div>
           <h2 className="reveal" style={{ maxWidth: "22ch" }}>Protected cropping is <em>growing fast</em> from a small base.</h2>
@@ -181,7 +181,7 @@ export default function Page() {
           </div>
         </div>
       </section>
-      <section className="band grain" aria-label="Produce detail">
+      <section className="band" aria-label="Produce detail">
         <img src={asset("/assets/img/tex-lettuce-green.jpg")} alt="" loading="lazy" aria-hidden="true" />
         <div className="wrap">
           <div className="sec-label reveal">From data to a crop</div>

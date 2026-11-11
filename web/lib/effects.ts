@@ -7,8 +7,8 @@ import { initEnquiryForm } from './enquiry';
 
 type Cleanup = () => void;
 
-const ITEMS = '.card, .step, .numbered li, .unlock li, .route, .thesis > div, .member, .press-item, .market, .ally';
-const REVEAL = '.reveal, .reveal-img, .bars, .dots, .distance';
+const ITEMS = '.card, .step, .numbered li, .unlock li, .route, .thesis > div, .member, .press-card, .market, .ally';
+const REVEAL = '.reveal, .reveal-img, .bars, .dots, .distance, .stepper';
 
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
 const all = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) =>
@@ -115,7 +115,7 @@ export function initEffects(): Cleanup {
     { rootMargin: '160px 0px' },
   );
   const parallaxBox = (el: HTMLElement) => el.parentElement ?? el;
-  [...heroes, ...framed, ...words, ...bigs, ...galleries, ...clashers, ...parallax.map(parallaxBox)].forEach((el) =>
+  [...heroes, ...framed, ...words, ...bigs, ...galleries, ...clashers, ...parallax.map(parallaxBox), ...all('[data-land]')].forEach((el) =>
     watch.observe(el),
   );
   disposers.push(() => watch.disconnect());
@@ -130,9 +130,42 @@ export function initEffects(): Cleanup {
         counter: sec.querySelector('.hs-count b'),
         cards: sec.querySelectorAll('.hs-card').length,
         last: '',
+        target: 0,
+        cur: 0,
       },
     ]),
   );
+  const lands = all('[data-land]');
+
+  /* the gallery glides toward the scroll position instead of jumping to it, so it stays smooth
+     even when the wheel or trackpad sends uneven steps */
+  let glide = 0;
+  let lastT = 0;
+  const glideStep = (now: number) => {
+    const dt = lastT ? Math.min(64, now - lastT) : 16;
+    lastT = now;
+    const k = 1 - Math.exp(-dt / 110);
+    let moving = false;
+    galleryParts.forEach((parts, sec) => {
+      if (sec.classList.contains('hs-static') || sec._dist === undefined) return;
+      const diff = parts.target - parts.cur;
+      parts.cur = Math.abs(diff) < 0.0004 ? parts.target : parts.cur + diff * k;
+      if (parts.cur !== parts.target) moving = true;
+      if (parts.track) parts.track.style.transform = `translate3d(${(-parts.cur * sec._dist).toFixed(2)}px,0,0)`;
+      sec.style.setProperty('--hp', parts.cur.toFixed(4));
+      const label = pad(Math.min(parts.cards, Math.floor(parts.cur * (parts.cards - 0.001)) + 1));
+      if (parts.counter && label !== parts.last) {
+        parts.counter.textContent = label;
+        parts.last = label;
+      }
+    });
+    if (moving) glide = window.requestAnimationFrame(glideStep);
+    else {
+      glide = 0;
+      lastT = 0;
+    }
+  };
+  disposers.push(() => window.cancelAnimationFrame(glide));
   let docH = 0;
   let vw = window.innerWidth;
   const measure = () => {
@@ -219,16 +252,17 @@ export function initEffects(): Cleanup {
         if (!parts) return;
         const r = sec.getBoundingClientRect();
         const p = clamp(-r.top / (r.height - vh), 0, 1);
-        const q = clamp(p / 0.92, 0, 1);
-        const dist = sec._dist;
+        parts.target = clamp(p / 0.92, 0, 1);
+        if (!glide) glide = window.requestAnimationFrame(glideStep);
+      });
+
+      lands.forEach((el) => {
+        if (!near.has(el)) return;
+        const r = el.getBoundingClientRect();
+        const p = clamp((vh - r.top) / (vh * 0.9), 0, 1);
         writes.push(() => {
-          if (parts.track) parts.track.style.transform = `translate3d(${(-q * dist).toFixed(1)}px,0,0)`;
-          sec.style.setProperty('--hp', q.toFixed(3));
-          const label = pad(Math.min(parts.cards, Math.floor(q * (parts.cards - 0.001)) + 1));
-          if (parts.counter && label !== parts.last) {
-            parts.counter.textContent = label;
-            parts.last = label;
-          }
+          el.style.setProperty('--ly', ((1 - p) * 70).toFixed(1));
+          el.style.setProperty('--ls', ((1 - p) * 0.05).toFixed(4));
         });
       });
     }
@@ -271,6 +305,14 @@ export function initEffects(): Cleanup {
   measure();
   frame();
 
+  /* while the mouse button is held, the leaf pointer takes the logo's colours */
+  const press = (on: boolean) => () => document.documentElement.classList.toggle('pressing', on);
+  listen(window, 'pointerdown', (e) => {
+    if ((e as PointerEvent).pointerType === 'mouse') press(true)();
+  });
+  listen(window, 'pointerup', press(false));
+  listen(window, 'blur', press(false));
+
   /* home film: sized to the screen, playing only while the hero is in view and the tab is visible */
   const film = document.querySelector<HTMLVideoElement>('.hero-film');
   if (film) {
@@ -280,8 +322,9 @@ export function initEffects(): Cleanup {
     if (!skip) {
       film.muted = true;
       const size = window.innerWidth >= 1100 ? '1080' : '720';
-      const webm = film.canPlayType('video/webm; codecs="vp9"') === 'probably';
-      film.src = `${film.dataset.src ?? ''}-${size}.${webm ? 'webm' : 'mp4'}`;
+      /* MP4 (H.264) is decoded by the graphics chip on almost every device, which keeps scrolling smooth */
+      const mp4 = film.canPlayType('video/mp4; codecs="avc1.640029"') !== '';
+      film.src = `${film.dataset.src ?? ''}-${size}.${mp4 ? 'mp4' : 'webm'}`;
       let inView = true;
       const play = () => {
         if (inView && !document.hidden) film.play().catch(() => undefined);

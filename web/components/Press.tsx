@@ -27,20 +27,24 @@ export const coverage = [
   },
 ];
 
-export function PressList({ limit }: { limit?: number }) {
+export function PressList({ limit, cols }: { limit?: number; cols?: 2 | 3 }) {
   const items = limit ? coverage.slice(0, limit) : coverage;
+  const n = cols ?? (items.length % 3 === 0 ? 3 : 2);
   return (
-    <ul className="press">
+    <ul className={`press press-${n} rail`}>
       {items.map((c, i) => (
-        <li key={c.url} className="reveal" style={{ '--d': `${i * 0.06}s` }}>
-          <a className="press-item" href={c.url} target="_blank" rel="noopener">
-            <span className="pub">
-              {c.pub}
-              <small>{c.when}</small>
+        <li key={c.url} className="reveal" style={{ '--d': `${i * 0.08}s` }}>
+          <a className="press-card" href={c.url} target="_blank" rel="noopener">
+            <span className="pc-top">
+              <span className="pub">{c.pub}</span>
+              <span className="go" aria-hidden="true">
+                <ArrowOut />
+              </span>
             </span>
             <span className="ttl">{c.title}</span>
-            <span className="go">
-              <ArrowOut />
+            <span className="pc-foot">
+              <span className="pc-chip">{c.when}</span>
+              <span className="pc-read">Read the article</span>
             </span>
           </a>
         </li>

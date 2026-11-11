@@ -3,6 +3,7 @@ import { CtaBand } from '@/components/CtaBand';
 import Link from 'next/link';
 import { Arrow } from '@/components/Arrow';
 import { NextUp } from '@/components/NextUp';
+import { Icon } from '@/components/Icon';
 import { asset } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -23,32 +24,35 @@ export default function Page() {
         </div>
       </section>
       <nav className="subnav" aria-label="On this page">
-        <div className="wrap"><a href="#problem">Problem</a><a href="#gap">Gap</a><a href="#solution">Solution</a><a href="#proof">Proof</a><a href="#opportunity">Opportunity</a><a href="#method">Method</a><a href="#data">Data</a> <Link className="cta" href="/investors#enquire">Investor briefing</Link></div>
+        <div className="wrap"><a href="#problem">Problem</a><a href="#gap">Gap</a><a href="#solution">Solution</a><a href="#proof">Proof</a><a href="#opportunity">Opportunity</a><a href="#method">Method</a><a href="#data">Data</a><a href="#record">Record</a> <Link className="cta" href="/investors#enquire">Investor briefing</Link></div>
       </nav>
       <section className="section" id="problem">
         <div className="wrap">
           <div className="sec-label reveal"><b>01</b> The problem</div>
           <p className="words wide">Fresh food that travels more than a thousand kilometres arrives <em>dearer and older.</em></p>
-          <div className="grid g3 rail" style={{ marginTop: "clamp(48px,7vw,88px)" }}>
-            <div className="card reveal">
-              <div className="k">Cost</div>
+          <div className="grid g3 rail problem-cards" style={{ marginTop: "clamp(48px,7vw,88px)" }}>
+            <div className="card pcard reveal">
+              <div className="pc-head"><span className="ico-chip"><Icon name="cost" /></span><span className="k">Cost</span></div>
+              <div className="pc-metric">1,000+ km<small>by road</small></div>
               <h3>Distance is priced in</h3>
               <p>Fresh produce crosses the border by road, often from more than a thousand kilometres away. Every kilometre shows up in the price on the shelf.</p>
             </div>
-            <div className="card reveal" style={{ "--d": ".08s" }}>
-              <div className="k">Quality</div>
+            <div className="card pcard reveal" style={{ "--d": ".08s" }}>
+              <div className="pc-head"><span className="ico-chip"><Icon name="clock" /></span><span className="k">Quality</span></div>
+              <div className="pc-metric">1,600 km<small>Johannesburg to Windhoek</small></div>
               <h3>Days lost on the way</h3>
-              <p>A bag of salad leaves used to travel about 1,600 km from Johannesburg to a Windhoek shelf, giving up days of shelf life in transit.</p>
+              <p>A bag of salad leaves used to travel about 1,600 km to a Windhoek shelf, giving up days of shelf life in transit.</p>
             </div>
-            <div className="card reveal" style={{ "--d": ".16s" }}>
-              <div className="k">Dependence</div>
+            <div className="card pcard reveal" style={{ "--d": ".16s" }}>
+              <div className="pc-head"><span className="ico-chip"><Icon name="link" /></span><span className="k">Dependence</span></div>
+              <div className="pc-metric">53%<small>of formal demand imported</small></div>
               <h3>A supply chain Namibia does not control</h3>
-              <p>Where local supply at retail scale and standard is missing, the country buys in what it could grow.</p>
+              <p>Where local supply at retail scale and standard is missing, the country buys in what it could grow (Namibian Agronomic Board).</p>
             </div>
           </div>
         </div>
       </section>
-      <section className="section tint" id="gap">
+      <section className="section navy" id="gap">
         <div className="wrap split">
           <div>
             <div className="sec-label reveal"><b>02</b> The gap</div>
@@ -73,30 +77,42 @@ export default function Page() {
             <div className="hot" style={{ left: "60%", top: "21%" }}><b></b><span>Net house, 4,500 m²</span></div>
             <div className="hot" style={{ left: "41%", top: "25%" }}><b></b><span>Solar array</span></div>
           </div>
-          <div className="steps invest three rail" style={{ marginTop: "56px" }}>
-            <div className="step reveal">
+          <div className="facilities rail" style={{ marginTop: "56px" }}>
+            <div className="card fac reveal">
+              <div className="fac-top"><span className="ico-chip"><Icon name="fish" /></span><span className="fac-no">01</span></div>
               <h3>Hatchery</h3>
               <p>Our own red tilapia, selected for Namibian heat and cold winter nights.</p>
+              <span className="fac-spec">Own stock</span>
             </div>
-            <div className="step reveal" style={{ "--d": ".08s" }}>
+            <div className="card fac reveal" style={{ "--d": ".08s" }}>
+              <div className="fac-top"><span className="ico-chip"><Icon name="sprout" /></span><span className="fac-no">02</span></div>
               <h3>Seedling house</h3>
               <p>A weekly sowing programme matched to retail orders.</p>
+              <span className="fac-spec">Weekly sowing</span>
             </div>
-            <div className="step reveal" style={{ "--d": ".16s" }}>
+            <div className="card fac reveal" style={{ "--d": ".16s" }}>
+              <div className="fac-top"><span className="ico-chip"><Icon name="greenhouse" /></span><span className="fac-no">03</span></div>
               <h3>Aquaponic greenhouse</h3>
-              <p>5,000 m² of floating-raft beds for lettuce, celery, leeks, spring onions and soft herbs.</p>
+              <p>Floating-raft beds for lettuce, celery, leeks, spring onions and soft herbs.</p>
+              <span className="fac-spec">5,000 m²</span>
             </div>
-            <div className="step reveal">
+            <div className="card fac reveal">
+              <div className="fac-top"><span className="ico-chip"><Icon name="net" /></span><span className="fac-no">04</span></div>
               <h3>Net house</h3>
-              <p>4,500 m² of soil beds for herbs and leaf crops that prefer soil, such as rocket and baby spinach.</p>
+              <p>Soil beds for herbs and leaf crops that prefer soil, such as rocket and baby spinach.</p>
+              <span className="fac-spec">4,500 m²</span>
             </div>
-            <div className="step reveal" style={{ "--d": ".08s" }}>
+            <div className="card fac reveal" style={{ "--d": ".08s" }}>
+              <div className="fac-top"><span className="ico-chip"><Icon name="pack" /></span><span className="fac-no">05</span></div>
               <h3>High-care packhouse</h3>
               <p>Temperature-controlled washing, drying and packing, with cold storage before and after.</p>
+              <span className="fac-spec">Cold chain</span>
             </div>
-            <div className="step reveal" style={{ "--d": ".16s" }}>
+            <div className="card fac reveal" style={{ "--d": ".16s" }}>
+              <div className="fac-top"><span className="ico-chip"><Icon name="sun" /></span><span className="fac-no">06</span></div>
               <h3>Own power</h3>
               <p>An off-grid solar system from SolarSaver, our strategic energy partner, with a generator as backup.</p>
+              <span className="fac-spec">Off-grid solar</span>
             </div>
           </div>
         </div>
@@ -167,7 +183,7 @@ export default function Page() {
           </ol>
         </div>
       </section>
-      <section className="band grain" aria-label="Produce detail">
+      <section className="band" aria-label="Produce detail">
         <img src={asset("/assets/img/tex-lettuce-frill.jpg")} alt="" loading="lazy" aria-hidden="true" />
         <div className="wrap">
           <div className="sec-label reveal">The product</div>
@@ -184,8 +200,8 @@ export default function Page() {
             <div className="story-media" aria-hidden="true">
               <div className="count">01 / 05</div>
               <figure>
-                <img src={asset("/assets/img/aerial-oblique-900.jpg")} alt="" loading="lazy" />
-                <figcaption><small>The system</small>Greenhouse bays at Okahandja</figcaption>
+                <img src={asset("/assets/img/fish-tilapia-900.jpg")} alt="" loading="lazy" decoding="async" />
+                <figcaption><small>Fish</small>Red tilapia, the nutrient base</figcaption>
               </figure>
               <figure>
                 <img src={asset("/assets/img/beds-wide-900.jpg")} alt="" loading="lazy" />
@@ -196,12 +212,12 @@ export default function Page() {
                 <figcaption><small>Floating rafts</small>Cos lettuce, white roots grown in water</figcaption>
               </figure>
               <figure>
-                <img src={asset("/assets/img/net-house-packing-900.jpg")} alt="" loading="lazy" />
-                <figcaption><small>On-farm packing</small>Washed and dried at harvest</figcaption>
+                <img src={asset("/assets/img/packhouse-900.jpg")} alt="" loading="lazy" decoding="async" />
+                <figcaption><small>High-care packhouse</small>Washed, dried and packed on the farm</figcaption>
               </figure>
               <figure>
-                <img src={asset("/assets/img/spring-onions-900.jpg")} alt="" loading="lazy" />
-                <figcaption><small>At harvest</small>Bunched and sleeved for the store</figcaption>
+                <img src={asset("/assets/img/shelf-shopper-900.jpg")} alt="" loading="lazy" decoding="async" />
+                <figcaption><small>On the shelf</small>Kept cold all the way to the store</figcaption>
               </figure>
             </div>
             <div className="story-steps">
@@ -234,7 +250,7 @@ export default function Page() {
           </div>
         </div>
       </section>
-      <section className="section" id="data">
+      <section className="section navy" id="data">
         <div className="wrap">
           <div className="sec-label reveal"><b>07</b> Run on data</div>
           <h2 className="reveal" style={{ maxWidth: "20ch" }}>Every batch tracked from <em>seed to pack.</em></h2>
@@ -255,20 +271,45 @@ export default function Page() {
           <p className="lead reveal" style={{ marginTop: "40px" }}>When a number drifts, we see it before the crop does.</p>
         </div>
       </section>
-      <section className="section tint">
-        <div className="wrap split">
-          <div>
-            <div className="sec-label reveal"><b>08</b> What it took</div>
+      <section className="section tint" id="record">
+        <div className="wrap">
+          <div className="sec-label reveal"><b>08</b> What it took</div>
+          <div className="p-head">
             <h2 className="reveal">We did not get this right <em>the first time.</em></h2>
-            <p className="muted reveal">Early production was inconsistent, in ways a hobby system can live with and a retail supplier cannot. We reviewed the whole process, rebuilt how we manage water and nutrients, and wrote our own production tracker.</p>
-            <p className="muted reveal">In 2026 we doubled the aquaponic growing area, added the net house and seedling house, and expanded the packhouse.</p>
+            <p className="reveal" style={{ "--d": ".08s" }}>The farm that supplies retailers today is the result of three years of building, fixing and measuring. This is how it got here.</p>
           </div>
-          <div>
-            <div className="sec-label reveal"><b>09</b> Certified</div>
-            <ul className="facts reveal">
-              <li><span>Local GAP</span><span>Primary Farm Assurance: food safety, quality, traceability</span></li>
-              <li><span>Namibian Agronomic Board</span><span>Registered producer</span></li>
-            </ul>
+          <ol className="stepper rail">
+              <li className="reveal" style={{ "--d": ".00s" }}>
+                <span className="tl-when">Late 2023</span>
+                <h3>First retail supply</h3>
+                <p>Oribi lettuce reaches Namibian retail shelves, grown 70 km from Windhoek instead of trucked in.</p>
+              </li>
+              <li className="reveal" style={{ "--d": ".08s" }}>
+                <span className="tl-when">The hard part</span>
+                <h3>Rebuilt from the water up</h3>
+                <p>Early production was inconsistent, in ways a hobby system can live with and a retail supplier cannot. We reviewed the whole process, rebuilt how we manage water and nutrients, and wrote our own production tracker.</p>
+              </li>
+              <li className="reveal" style={{ "--d": ".16s" }}>
+                <span className="tl-when">April 2025</span>
+                <h3>Every batch on record</h3>
+                <p>Batch-by-batch tracking from seed to pack begins, with packhouse temperature and wash-water records kept alongside.</p>
+              </li>
+              <li className="reveal" style={{ "--d": ".24s" }}>
+                <span className="tl-when">2026</span>
+                <h3>Phase 1B complete</h3>
+                <p>The aquaponic growing area doubled, the net house and seedling house were added, and the packhouse was expanded.</p>
+              </li>
+          </ol>
+          <div className="sec-label reveal" style={{ marginTop: "clamp(56px,7vw,88px)" }}><b>09</b> Certified</div>
+          <div className="grid g2 rail certs">
+            <div className="card cert reveal">
+              <span className="ico-chip"><Icon name="shield" /></span>
+              <div><h3>Local GAP</h3><p>Certified under Primary Farm Assurance, covering food safety, quality and traceability.</p></div>
+            </div>
+            <div className="card cert reveal" style={{ "--d": ".08s" }}>
+              <span className="ico-chip"><Icon name="check" /></span>
+              <div><h3>Namibian Agronomic Board</h3><p>A registered producer, part of the national horticulture system that sets the local share importers must buy.</p></div>
+            </div>
           </div>
         </div>
       </section>

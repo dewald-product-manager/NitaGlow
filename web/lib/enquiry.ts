@@ -12,8 +12,8 @@ const MESSAGES = {
   emailFormat: 'That email address does not look complete.',
   sending: 'Sending your enquiry…',
   sent: 'Thank you. Your enquiry has reached the team, and one of us will reply personally.',
-  mail: `Your email app should now open with the request written out. Press send and it goes to ${enquiryInbox}. If nothing opened, write to ${enquiryInbox} directly.`,
-  failed: `Something went wrong on our side. Please try again in a moment, or write to ${enquiryInbox}.`,
+  mail: 'Your email app should now open with the request written out. Press send and it reaches the Oribi team.',
+  failed: 'Something went wrong on our side. Please try again in a moment, or use the contact page.',
 };
 
 const LABELS: Record<string, string> = {

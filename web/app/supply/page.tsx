@@ -52,7 +52,7 @@ export default function Page() {
           </div>
         </div>
       </section>
-      <section className="band grain" aria-label="Harvest">
+      <section className="band" aria-label="Harvest">
         <img src={asset("/assets/img/spring-onions.jpg")} alt="" loading="lazy" aria-hidden="true" />
         <div className="wrap">
           <div className="sec-label reveal">From the net house</div>
@@ -70,7 +70,7 @@ export default function Page() {
           <PartnerWall />
         </div>
       </section>
-      <section className="section">
+      <section className="section navy">
         <div className="wrap">
           <div className="sec-label reveal"><b>03</b> Where we are heading</div>
           <div className="p-head">

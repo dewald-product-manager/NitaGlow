@@ -5,6 +5,7 @@ import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { FloatCta } from '@/components/FloatCta';
 import { TabBar } from '@/components/TabBar';
+import { InkFilter } from '@/components/Icon';
 import { Effects } from '@/components/Effects';
 import { asset, siteUrl } from '@/lib/site';
 
@@ -42,6 +43,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <Footer />
         <FloatCta />
         <TabBar />
+        <InkFilter />
         <Effects />
       </body>
     </html>

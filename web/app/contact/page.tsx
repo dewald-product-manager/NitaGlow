@@ -42,7 +42,7 @@ export default function Page() {
                 <p>For investors, development finance institutions and operating partners. The investor briefing is shared on request, and participation is by conversation and subject to documentation.</p>
               </div>
               <div className="det">
-                <span className="who">Partnerships desk</span> <Link className="clink" href="/investors#enquire"><span>Request the investor briefing</span><Arrow /></Link> <a className="clink" href={`mailto:${enquiryInbox}?subject=Investor%20briefing%20request`}><span>{enquiryInbox}</span><Arrow /></a> <Link className="clink" href="/market"><span>The market data behind it</span><Arrow /></Link>
+                <span className="who">Partnerships desk</span> <Link className="clink" href="/investors#enquire"><span>Request the investor briefing</span><Arrow /></Link> <Link className="clink" href="/market"><span>The market data behind it</span><Arrow /></Link>
               </div>
             </div>
             <div className="route reveal" style={{ "--d": ".12s" }}>
@@ -52,13 +52,13 @@ export default function Page() {
                 <p>Press, careers, site visits and general enquiries. If you are not sure which route you need, start here and we will pass it on.</p>
               </div>
               <div className="det">
-                <span className="who">Head office, Windhoek</span> <a className="clink" href={`mailto:${enquiryInbox}?subject=Website%20enquiry`}><span>{enquiryInbox}</span><Arrow /></a> <a className="clink" href="#offices"><span>Office address</span><Arrow /></a>
+                <span className="who">Head office, Windhoek</span> <a className="clink" href={`mailto:${enquiryInbox}?subject=Website%20enquiry`}><span>Email the office</span><Arrow /></a> <a className="clink" href="#offices"><span>Office address</span><Arrow /></a>
               </div>
             </div>
           </div>
         </div>
       </section>
-      <section className="band grain" aria-label="Visit the farm">
+      <section className="band" aria-label="Visit the farm">
         <img src={asset("/assets/img/aerial-oblique.jpg")} alt="" loading="lazy" aria-hidden="true" />
         <div className="wrap">
           <div className="sec-label reveal">Come and see it</div>

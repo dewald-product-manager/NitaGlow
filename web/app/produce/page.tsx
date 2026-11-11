@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { CtaBand } from '@/components/CtaBand';
 import Link from 'next/link';
 import { NextUp } from '@/components/NextUp';
+import { Icon } from '@/components/Icon';
 import { asset } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -86,7 +87,7 @@ export default function Page() {
           </div>
         </div>
       </section>
-      <section className="band grain" aria-label="Fresh herbs">
+      <section className="band" aria-label="Fresh herbs">
         <img src={asset("/assets/img/tex-herbs-dark.jpg")} alt="" loading="lazy" aria-hidden="true" />
         <div className="wrap">
           <div className="sec-label reveal">The range</div>
@@ -99,38 +100,41 @@ export default function Page() {
           <div className="sec-label reveal"><b>03</b> The lines</div>
           <h2 className="reveal" style={{ marginBottom: "clamp(32px,4vw,52px)" }}>What we grow, <em>week in, week out.</em></h2>
         </div>
-        <div className="wrap split top">
-          <div>
-            <div className="sec-label reveal">Lettuce and salad mixes</div>
-            <p className="muted reveal">Pillow packs, washed and ready to eat, in 130 g and 200 g. Butter and Cos are also sold as whole heads.</p>
-            <ul className="prod-list reveal">
-              <li>Butter</li>
-              <li>Red Butter</li>
-              <li>Crisp</li>
-              <li>Frilly</li>
-              <li>Red Oak</li>
-              <li>Green Oak</li>
-              <li>Lolla Rosso</li>
-              <li>Cos</li>
-              <li>Little Gem</li>
-              <li>Mixed Leaf</li>
-              <li>Crispy Crunch</li>
-              <li>Lettuce &amp; Herb Mix</li>
-            </ul>
-          </div>
-          <div>
-            <div className="sec-label reveal">Spinach</div>
-            <p className="muted reveal">Spinach, Cut Spinach and Baby Spinach, in pillow packs.</p>
-            <div className="sec-label reveal" style={{ marginTop: "40px" }}>Herbs</div>
-            <p className="muted reveal">Clamshell packs of mint, basil, curly parsley, Italian parsley, coriander, dill, chives and rocket.</p>
-            <div className="sec-label reveal" style={{ marginTop: "40px" }}>Greens</div>
-            <p className="muted reveal">Celery, leeks and spring onions, sleeved in bunches.</p>
-            <div className="sec-label reveal" style={{ marginTop: "40px" }}>Salad bowls</div>
-            <p className="muted reveal">Heat-sealed bowls made on the farm, in single-serve, for-two and for-four sizes.</p>
+        <div className="wrap">
+          <div className="lines">
+            <article className="line-card feature reveal">
+              <div className="lc-body">
+                <div className="lc-top"><span className="ico-chip"><Icon name="sprout" /></span><span className="lc-pack">Pillow packs · 130 g and 200 g · whole heads</span></div>
+                <h3>Lettuce and salad mixes</h3>
+                <p>Washed and ready to eat. Butter and Cos are also sold as whole heads.</p>
+                <ul className="chips"><li>Butter</li><li>Red Butter</li><li>Crisp</li><li>Frilly</li><li>Red Oak</li><li>Green Oak</li><li>Lolla Rosso</li><li>Cos</li><li>Little Gem</li><li>Mixed Leaf</li><li>Crispy Crunch</li><li>Lettuce &amp; Herb Mix</li></ul>
+              </div>
+              <figure className="lc-img"><img src={asset("/assets/img/variety-red.jpg")} alt="Red lettuce heads laid out at harvest" width={450} height={450} loading="lazy" decoding="async" /></figure>
+            </article>
+            <article className="line-card reveal" style={{ "--d": ".06s" }}>
+              <div className="lc-top"><span className="ico-chip"><Icon name="leaf" /></span><span className="lc-pack">Pillow packs</span></div>
+              <h3>Spinach</h3>
+              <ul className="chips"><li>Spinach</li><li>Cut Spinach</li><li>Baby Spinach</li></ul>
+            </article>
+            <article className="line-card reveal" style={{ "--d": ".12s" }}>
+              <div className="lc-top"><span className="ico-chip"><Icon name="herb" /></span><span className="lc-pack">Clamshell packs</span></div>
+              <h3>Herbs</h3>
+              <ul className="chips"><li>Mint</li><li>Basil</li><li>Curly parsley</li><li>Italian parsley</li><li>Coriander</li><li>Dill</li><li>Chives</li><li>Rocket</li></ul>
+            </article>
+            <article className="line-card reveal">
+              <div className="lc-top"><span className="ico-chip"><Icon name="net" /></span><span className="lc-pack">Sleeved in bunches</span></div>
+              <h3>Greens</h3>
+              <ul className="chips"><li>Celery</li><li>Leeks</li><li>Spring onions</li></ul>
+            </article>
+            <article className="line-card reveal" style={{ "--d": ".06s" }}>
+              <div className="lc-top"><span className="ico-chip"><Icon name="bowl" /></span><span className="lc-pack">Heat-sealed, made on the farm</span></div>
+              <h3>Salad bowls</h3>
+              <ul className="chips"><li>Single-serve</li><li>For two</li><li>For four</li></ul>
+            </article>
           </div>
         </div>
       </section>
-      <section className="section">
+      <section className="section navy">
         <div className="wrap split">
           <div>
             <div className="sec-label reveal"><b>04</b> Why a pillow pack</div>

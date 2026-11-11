@@ -36,16 +36,16 @@ Layout of the code:
 - `lib/enquiry.ts` form validation and submission, with an email fallback to accounts@oribi.com.na
 - `styles/globals.css` the full design system: tokens, type, section openers, buttons, components, motion, responsive rules
 - `styles/cursor/` the Oribi leaf pointer, normal and hover states
-- `styles/texture/` the paper grain, as small tiling images
+- `styles/texture/` the fine grain and the soft abstract backdrops used on dark surfaces
 - `public/assets/img/` photography, portraits and logos
 - `public/assets/video/` the home page film, 720p and 1080p, in WebM and MP4
 - `lib/articles.tsx` the Oribi articles shown on the Resources page
 
 ### The home page film
 
-About 15 seconds, cut from the Oribi farm video (0:02 to 0:08 including the flight over the greenhouse roofs, 0:30 to 0:35, 1:04 to 1:07, 1:42 to 1:46 and 1:48 to 1:49) with crossfades and a light grade. The last shot fades back into the first, so it loops without a jump. No sound. The site picks 1080p on wide screens and 720p elsewhere, WebM where the browser supports it and MP4 otherwise. It plays only while the hero is on screen, and is skipped for visitors who ask for reduced motion or data saving, who see the still frame instead.
+About 15 seconds, cut from the Oribi farm video (0:02 to 0:08 including the flight over the greenhouse roofs, 0:30 to 0:35, 1:04 to 1:07, 1:42.5 to 1:46 and 1:48 to 1:49) with crossfades and a light grade. The last shot fades back into the first, so it loops without a jump. No sound. The site picks 1080p on wide screens and 720p elsewhere, and prefers MP4 (H.264), which almost every device decodes in hardware, so scrolling stays smooth. It plays only while the hero is on screen, and is skipped for visitors who ask for reduced motion or data saving, who see the still frame instead.
 
-The soundtrack (`public/assets/audio/oribi-theme`, about 45 seconds, instrumental, WebM and M4A) starts soft, holds steady and fades out. It plays once when someone lands on the home page or reloads it, never when they come back to home from another page of the site. Most browsers hold sound until the visitor's first tap or key press, so the hero shows a "Tap for sound" control until then; the same control turns it on and off.
+The soundtrack (`public/assets/audio/oribi-theme`, about 45 seconds, instrumental, WebM and M4A) is the supplied "Sun-Warmed Groove", smoothed and given a light modern layer (a soft synth pad and a clean pluck). It opens warm and close, lifts into the full section at about 21 seconds, holds steady and fades out. It plays once when someone lands on the home page or reloads it, never when they come back to home from another page of the site. Most browsers hold sound until the visitor's first tap or key press, so the hero shows a "Tap for sound" control until then; the same control turns it on and off.
 
 ### Phones
 

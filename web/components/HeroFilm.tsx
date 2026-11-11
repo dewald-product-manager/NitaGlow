@@ -21,8 +21,18 @@ export function HeroFilm() {
 export function SoundToggle() {
   return (
     <button className="sound-toggle" type="button" aria-pressed="false" data-src={asset('/assets/audio/oribi-theme')} hidden>
-      <span className="eq" aria-hidden="true"><i /><i /><i /><i /></span>
-      <span className="st-label">Sound</span>
+      <span className="st-icon" aria-hidden="true">
+        <svg className="i-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" />
+          <path className="w1" d="M15.2 9.2a4 4 0 0 1 0 5.6" />
+          <path className="w2" d="M17.8 6.6a7.7 7.7 0 0 1 0 10.8" />
+        </svg>
+        <svg className="i-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" />
+          <path d="m16 9.5 5 5m0-5-5 5" />
+        </svg>
+      </span>
+      <span className="st-label">Sound off</span>
     </button>
   );
 }
