@@ -9,6 +9,7 @@ import { PartnerWall } from '@/components/Partners';
 import { PressList } from '@/components/Press';
 import { Team } from '@/components/Team';
 import { asset } from '@/lib/site';
+import { Columns, Ring, Stack, Waffle } from '@/components/Viz';
 
 export const metadata: Metadata = {
   title: "Oribi | Proven in Namibia, built to repeat",
@@ -151,12 +152,16 @@ export default function Page() {
               <div className="sec-label"><b>05</b> See it for yourself</div>
               <h2>Not a rendering. <em>A working farm.</em></h2>
             </div>
-            <div className="hs-count"><b>01</b>/ 10 <span className="hs-hint" style={{ marginLeft: "16px" }}>Keep scrolling</span></div>
+            <div className="hs-count"><b>01</b>/ 11 <span className="hs-hint" style={{ marginLeft: "16px" }}>Keep scrolling</span></div>
           </div>
           <div className="hs-track">
+            <figure className="hs-card wide">
+              <img src={asset("/assets/img/tilapia-school-900.jpg")} alt="A school of red tilapia crowding the surface of a fish tank" loading="lazy" decoding="async" />
+              <figcaption><small>Fish</small>The tilapia that feed the system</figcaption>
+            </figure>
             <figure className="hs-card">
               <img src={asset("/assets/img/fish-tanks-900.jpg")} alt="A grower checking the red tilapia in a tank, fresh water pouring in" loading="lazy" decoding="async" />
-              <figcaption><small>Fish</small>The tilapia that feed the system</figcaption>
+              <figcaption><small>Fish house</small>Fresh water into the tanks</figcaption>
             </figure>
             <figure className="hs-card">
               <img src={asset("/assets/img/team-fish-900.jpg")} alt="Three members of the Oribi team smiling as they lift a tilapia from a net" loading="lazy" decoding="async" style={{ objectPosition: "50% 35%" }} />
@@ -242,10 +247,10 @@ export default function Page() {
             <p className="reveal" style={{ "--d": ".08s" }}>Lettuce in Namibia was the first proof. The same imbalance, food bought far away that could be grown nearby, runs right across Southern Africa and the continent.</p>
           </div>
           <div className="figs" style={{ marginTop: "clamp(40px,5vw,64px)" }}>
-            <div className="fig reveal"><span className="v"><span className="u">US$</span><span data-count="75">75</span><span className="u">bn</span></span><span className="l">Africa's annual food import bill.</span><span className="src">African Development Bank, 2023</span></div>
-            <div className="fig reveal" style={{ "--d": ".08s" }}><span className="v"><span data-count="97">97</span>%</span><span className="l">of the fruit Namibians eat is imported.</span><span className="src">Namibian Agronomic Board, 2026</span></div>
-            <div className="fig reveal" style={{ "--d": ".16s" }}><span className="v"><span data-count="53">53</span>%</span><span className="l">of Namibia's formal fresh-produce demand is imported.</span><span className="src">Namibian Agronomic Board</span></div>
-            <div className="fig reveal" style={{ "--d": ".24s" }}><span className="v"><span className="u">US$</span><span data-count="2.1" data-decimals="1">2.1</span><span className="u">bn</span></span><span className="l">of agri-food investment cases presented for Southern Africa.</span><span className="src">SADC and FAO, Oct 2025</span></div>
+            <div className="fig reveal"><Columns size="sm" data={[{ label: "2015", v: 35 }, { label: "2023", v: 75 }]} /><span className="v"><span className="u">US$</span><span data-count="75">75</span><span className="u">bn</span></span><span className="l">Africa's annual food import bill.</span><span className="src">African Development Bank, 2023</span></div>
+            <div className="fig reveal" style={{ "--d": ".08s" }}><Waffle size="sm" on={97} accent={3} cols={20} onLabel="Imported" /><span className="v"><span data-count="97">97</span>%</span><span className="l">of the fruit Namibians eat is imported.</span><span className="src">Namibian Agronomic Board, 2026</span></div>
+            <div className="fig reveal" style={{ "--d": ".16s" }}><Ring size="sm" value={53} /><span className="v"><span data-count="53">53</span>%</span><span className="l">of Namibia's formal fresh-produce demand is imported.</span><span className="src">Namibian Agronomic Board</span></div>
+            <div className="fig reveal" style={{ "--d": ".24s" }}><Stack mini parts={[{ label: "Irrigation", v: 0.6 }, { label: "Mechanisation", v: 0.3 }, { label: "Agro-processing", v: 0.4 }, { label: "Trade facilitation", v: 0.8 }]} /><span className="v"><span className="u">US$</span><span data-count="2.1" data-decimals="1">2.1</span><span className="u">bn</span></span><span className="l">of agri-food investment cases presented for Southern Africa.</span><span className="src">SADC and FAO, Oct 2025</span></div>
           </div>
           <p className="reveal" style={{ marginTop: "40px" }}><Link className="btn btn-line" href="/market">Read the market data <Arrow /></Link></p>
         </div>

@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { Arrow } from '@/components/Arrow';
 import { NextUp } from '@/components/NextUp';
 import { asset } from '@/lib/site';
+import { Columns, Ring, Stack, StepLine, Waffle } from '@/components/Viz';
 
 export const metadata: Metadata = {
   title: "The market: Africa imports what it can grow | Oribi",
@@ -33,21 +34,12 @@ export default function Page() {
             <p className="lead muted reveal" style={{ "--d": ".08s" }}>The paradox is well documented. The land, the climate and the demand are all in place. What is missing is production close enough to the customer to compete with a truck from somewhere else.</p>
           </div>
           <div className="figs" style={{ marginTop: "clamp(40px,5vw,72px)" }}>
-            <div className="fig reveal"><span className="v"><span className="u">US$</span><span data-count="75">75</span><span className="u">bn</span></span><span className="l">spent on imported food each year, up from US$35 billion in 2015.</span><span className="src">African Development Bank figures, via Creamer Media, 25 Jan 2023</span></div>
-            <div className="fig reveal" style={{ "--d": ".08s" }}><span className="v"><span data-count="65">65</span>%</span><span className="l">of the world's uncultivated arable land sits in Africa.</span><span className="src">Dr Akinwumi Adesina, AfDB President, Borlaug Dialogue, reported 6 Nov 2023</span></div>
+            <div className="fig reveal"><Columns size="sm" data={[{ label: "2015", v: 35 }, { label: "2023", v: 75 }]} /><span className="v"><span className="u">US$</span><span data-count="75">75</span><span className="u">bn</span></span><span className="l">spent on imported food each year, up from US$35 billion in 2015.</span><span className="src">African Development Bank figures, via Creamer Media, 25 Jan 2023</span></div>
+            <div className="fig reveal" style={{ "--d": ".08s" }}><Ring size="sm" value={65} tone="green" /><span className="v"><span data-count="65">65</span>%</span><span className="l">of the world's uncultivated arable land sits in Africa.</span><span className="src">Dr Akinwumi Adesina, AfDB President, Borlaug Dialogue, reported 6 Nov 2023</span></div>
             <div className="fig reveal" style={{ "--d": ".16s" }}><span className="v"><span className="u">US$</span><span data-count="1">1</span><span className="u">trn</span></span><span className="l">projected value of Africa's food and agribusiness sector by 2030.</span><span className="src">AfDB President, as above. A projection, not a forecast we rely on</span></div>
           </div>
           <div className="split" style={{ marginTop: "clamp(48px,6vw,88px)", alignItems: "center" }}>
-            <div className="bars">
-              <div className="bar-row">
-                <div className="lbl"><span>Food import bill, 2015</span><span>US$35 bn</span></div>
-                <div className="bar alt"><i style={{ "--w": "46.7%" }}></i></div>
-              </div>
-              <div className="bar-row">
-                <div className="lbl"><span>Food import bill, early 2023</span><span>US$75 bn</span></div>
-                <div className="bar"><i style={{ "--w": "100%" }}></i></div>
-              </div>
-            </div>
+            <Columns pre="US$" unit="bn" data={[{ label: "2015", v: 35, sub: "Food import bill" }, { label: "Early 2023", v: 75, sub: "Food import bill" }]} note={<><b>2.1×</b>in about eight years</>} />
             <p className="muted reveal" style={{ margin: "0" }}>Demand grows with cities and incomes while supply chains stay long and import-dependent. Import substitution is the most direct way to capture that demand, and the shortest route to a price the shopper notices.</p>
           </div>
         </div>
@@ -59,8 +51,7 @@ export default function Page() {
           <h2 className="reveal" style={{ maxWidth: "20ch" }}>Ninety-seven of every hundred pieces of fruit <em>arrive by road.</em></h2>
           <div className="split top" style={{ marginTop: "clamp(40px,5vw,64px)", alignItems: "center" }}>
             <div>
-              <div className="dots" data-dots="97"></div>
-              <div className="dots-key"><span className="on"><i></i>Imported fruit</span> <span><i></i>Grown in Namibia</span></div>
+              <Waffle on={97} accent={3} big={<span data-count="97">97</span>} unit="of every 100 pieces of fruit eaten in Namibia are imported" onLabel="Imported" accentLabel="Grown in Namibia" />
             </div>
             <div>
               <p className="lead reveal" style={{ marginBottom: "0" }}>Namibia is not short of appetite. It is short of local supply, and the cost of starting it is the barrier: establishing a commercial fruit orchard runs to between N$300,000 and N$600,000 a hectare.</p>
@@ -68,8 +59,8 @@ export default function Page() {
             </div>
           </div>
           <div className="figs" style={{ marginTop: "clamp(44px,5vw,72px)" }}>
-            <div className="fig reveal"><span className="v"><span className="u">About</span><span data-count="70">70</span>%</span><span className="l">of potatoes are imported, roughly N$162 million a year for one staple.</span><span className="src">Namibian Agronomic Board, via The Brief, 17 Jul 2026</span></div>
-            <div className="fig reveal" style={{ "--d": ".08s" }}><span className="v"><span data-count="53">53</span>%</span><span className="l">of formal fresh-produce demand is imported, mainly from South Africa. Formal trade only.</span><span className="src">NAB, Market Share Promotion page</span></div>
+            <div className="fig reveal"><Ring size="sm" value={70} /><span className="v"><span className="u">About</span><span data-count="70">70</span>%</span><span className="l">of potatoes are imported, roughly N$162 million a year for one staple.</span><span className="src">Namibian Agronomic Board, via The Brief, 17 Jul 2026</span></div>
+            <div className="fig reveal" style={{ "--d": ".08s" }}><Ring size="sm" value={53} /><span className="v"><span data-count="53">53</span>%</span><span className="l">of formal fresh-produce demand is imported, mainly from South Africa. Formal trade only.</span><span className="src">NAB, Market Share Promotion page</span></div>
             <div className="fig reveal" style={{ "--d": ".16s" }}><span className="v"><span className="u">N$</span><span data-count="600">600</span><span className="u">k</span></span><span className="l">a hectare at the top of the range to establish a commercial orchard, which is why local supply stays thin.</span><span className="src">NAB, via The Brief, 17 Jul 2026</span></div>
           </div>
         </div>
@@ -92,28 +83,7 @@ export default function Page() {
               <p className="muted reveal" style={{ "--d": ".12s" }}>For a grower that can hold retail specification in volume, that is not a subsidy. It is a buyer with an obligation to find local supply.</p>
               <p className="src">Namibian Agronomic Board, Market Share Promotion page</p>
             </div>
-            <div className="bars">
-              <div className="bar-row">
-                <div className="lbl"><span>2005</span><span>5%</span></div>
-                <div className="bar"><i style={{ "--w": "5%" }}></i></div>
-              </div>
-              <div className="bar-row">
-                <div className="lbl"><span>2012</span><span>37.5%</span></div>
-                <div className="bar"><i style={{ "--w": "37.5%" }}></i></div>
-              </div>
-              <div className="bar-row">
-                <div className="lbl"><span>2014</span><span>41.5%</span></div>
-                <div className="bar"><i style={{ "--w": "41.5%" }}></i></div>
-              </div>
-              <div className="bar-row">
-                <div className="lbl"><span>2016 to 2018</span><span>44%</span></div>
-                <div className="bar"><i style={{ "--w": "44%" }}></i></div>
-              </div>
-              <div className="bar-row">
-                <div className="lbl"><span>2019 onward</span><span>47%</span></div>
-                <div className="bar alt"><i style={{ "--w": "47%" }}></i></div>
-              </div>
-            </div>
+            <StepLine points={[{ x: "2005", v: 5, at: 0 }, { x: "2012", v: 37.5, at: 50 }, { x: "2014", v: 41.5, at: 64.3 }, { x: "2016–18", v: 44, at: 78.6 }, { x: "2019 on", v: 47, at: 100 }]} />
           </div>
         </div>
       </section>
@@ -124,11 +94,8 @@ export default function Page() {
             <h2 className="reveal" style={{ maxWidth: "22ch" }}>The region is already <em>packaging the opportunity</em> for investors.</h2>
             <p className="lead reveal" style={{ "--d": ".08s" }}>In October 2025 the SADC Secretariat and the FAO presented regional agri-food investment cases in Rome, deliberately framed as bankable projects for investors and development finance institutions. The four themes show where the region itself sees the gap.</p>
           </div>
-          <div className="figs" style={{ marginTop: "clamp(40px,5vw,64px)" }}>
-            <div className="fig reveal"><span className="v"><span className="u">US$</span>0.6<span className="u">bn</span></span><span className="l">Irrigation</span></div>
-            <div className="fig reveal" style={{ "--d": ".06s" }}><span className="v"><span className="u">US$</span>0.3<span className="u">bn</span></span><span className="l">Mechanisation</span></div>
-            <div className="fig reveal" style={{ "--d": ".12s" }}><span className="v"><span className="u">US$</span>0.4<span className="u">bn</span></span><span className="l">Agro-processing</span></div>
-            <div className="fig reveal" style={{ "--d": ".18s" }}><span className="v"><span className="u">US$</span>0.8<span className="u">bn</span></span><span className="l">Trade facilitation</span></div>
+          <div style={{ marginTop: "clamp(40px,5vw,64px)" }}>
+            <Stack pre="US$" unit="bn" total={<><small>US$</small>2.1<small>bn</small></>} parts={[{ label: "Irrigation", v: 0.6 }, { label: "Mechanisation", v: 0.3 }, { label: "Agro-processing", v: 0.4 }, { label: "Trade facilitation", v: 0.8 }]} />
           </div>
           <div className="split" style={{ marginTop: "clamp(40px,5vw,64px)", alignItems: "center" }}>
             <p className="muted" style={{ margin: "0" }}>About US$2.1 billion in total, with 7.8 million direct beneficiaries projected across the portfolio. These are investment cases rather than committed funds, but they show an organised regional pipeline where there used to be none.</p>
@@ -160,16 +127,7 @@ export default function Page() {
           <div className="split top" style={{ marginTop: "clamp(40px,5vw,64px)" }}>
             <div>
               <div className="k">Africa, controlled-environment agriculture</div>
-              <div className="bars">
-                <div className="bar-row">
-                  <div className="lbl"><span>2025 (estimate)</span><span>US$1.80 bn</span></div>
-                  <div className="bar alt"><i style={{ "--w": "37.3%" }}></i></div>
-                </div>
-                <div className="bar-row">
-                  <div className="lbl"><span>2032 (forecast)</span><span>US$4.82 bn</span></div>
-                  <div className="bar"><i style={{ "--w": "100%" }}></i></div>
-                </div>
-              </div>
+              <Columns pre="US$" unit="bn" data={[{ label: "2025", v: 1.8, sub: "Estimate" }, { label: "2032", v: 4.82, sub: "Forecast" }]} note={<><b>2.7×</b>in seven years, if the forecast holds</>} />
               <p className="muted" style={{ marginTop: "24px" }}>Forecast growth of 15.07% a year over 2026 to 2032.</p>
               <p className="src">BlueWeave Consulting, 5 Feb 2026. Market-research estimate</p>
             </div>

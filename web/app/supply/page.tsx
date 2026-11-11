@@ -6,7 +6,7 @@ import { NextUp } from '@/components/NextUp';
 import { asset } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: "Fresh produce supplier, Namibia: Oribi supply",
+  title: "Supply: a local fresh-produce supplier in Namibia | Oribi",
   description: "Year-round weekly supply for retailers, wholesalers and food service. Local GAP certified. Custom packs and private label.",
 };
 

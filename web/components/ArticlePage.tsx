@@ -40,7 +40,7 @@ export function ArticlePage({ article }: { article: Article }) {
       <CtaBand label="Next step" title={<>See the method <em>in the water.</em></>} primary={{ href: '/flagship', label: 'Explore the flagship' }} secondary={{ href: '/investors#enquire', label: 'Request the investor briefing' }}>
         The Oribi farm outside Okahandja is open to investors and buyers by appointment.
       </CtaBand>
-      {other && <NextUp href={`/resources/${other.slug}`} title={`${other.title} ${other.titleEm}`} />}
+      {other && <NextUp href={`/resources/${other.slug}`} title={`${other.title} ${other.titleEm}`.replace(/\.$/, '')} />}
     </>
   );
 }

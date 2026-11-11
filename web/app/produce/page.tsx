@@ -6,7 +6,7 @@ import { Icon } from '@/components/Icon';
 import { asset } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: "Lettuce, herbs and greens: Oribi produce",
+  title: "Produce: lettuce, herbs and greens | Oribi",
   description: "Washed, ready-to-eat pillow packs, fresh herbs, celery, leeks, spring onions and salad bowls, grown and packed in Namibia.",
 };
 
@@ -148,7 +148,7 @@ export default function Page() {
           </div>
         </div>
         <div className="wrap">
-          <div className="grid g2" style={{ marginTop: "clamp(40px,5vw,64px)" }}>
+          <div className="grid g3" style={{ marginTop: "clamp(40px,5vw,64px)" }}>
             <figure className="photo std px reveal-img">
               <img src={asset("/assets/img/cos-pack.jpg")} alt="A hand holding a 130 g pillow pack of cos lettuce in a store fridge" width={2000} height={900} loading="lazy" decoding="async" />
               <figcaption>The pillow pack: washed, sealed, ready to eat</figcaption>
@@ -156,6 +156,10 @@ export default function Page() {
             <figure className="photo std px reveal-img" style={{ transitionDelay: ".12s" }}>
               <img src={asset("/assets/img/store-fridge.jpg")} alt="A store fridge stocked with pillow packs of lettuce and salad leaves" width={2000} height={900} loading="lazy" decoding="async" />
               <figcaption>On the store shelf, ready to eat</figcaption>
+            </figure>
+            <figure className="photo std px reveal-img" style={{ transitionDelay: ".24s" }}>
+              <img src={asset("/assets/img/shopper-fridge.jpg")} alt="A shopper choosing fresh greens from a chilled produce wall" width={1920} height={1280} loading="lazy" decoding="async" />
+              <figcaption>Chosen fresh, at the chiller</figcaption>
             </figure>
           </div>
         </div>

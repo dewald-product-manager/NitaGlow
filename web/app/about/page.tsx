@@ -8,7 +8,7 @@ import { NextUp } from '@/components/NextUp';
 import { asset } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: "About Oribi: a collective building Namibia's food capacity",
+  title: "About: a collective building Namibia's food capacity | Oribi",
   description: "A collective building Namibia's capacity to grow and process its own food, replacing imports with local supply.",
 };
 
@@ -51,7 +51,7 @@ export default function Page() {
         <div className="wrap">
           <div className="grid g2">
             <figure className="photo tall px reveal-img">
-              <img src={asset("/assets/img/batch-portrait.jpg")} alt="A grower in a green overall crouching beside a raft bed, with a hand-written batch sign" loading="lazy" style={{ objectPosition: "50% 35%" }} />
+              <img src={asset("/assets/img/batch-portrait.jpg")} alt="A grower in a green overall crouching beside a raft bed, with a hand-written batch sign" loading="lazy" style={{ objectPosition: "50% 0%" }} />
               <figcaption>On the greenhouse floor</figcaption>
             </figure>
             <figure className="photo tall px reveal-img" style={{ transitionDelay: ".12s" }}>
@@ -136,7 +136,7 @@ export default function Page() {
         <div className="wrap">
           <div className="sec-label reveal"><b>06</b> In the press</div>
           <div className="p-head">
-            <h2 className="reveal">What the trade has <em>written about us.</em></h2>
+            <h2 className="reveal">On the record, <em>in the trade press.</em></h2>
             <p className="reveal">Independent coverage from the horticulture and farming press, in Namibia, South Africa and internationally.</p>
           </div>
           <PressList limit={2} />
@@ -146,7 +146,7 @@ export default function Page() {
       <CtaBand label="Next step" title={<>Considering a role in the <em>next</em> project?</>} secondary={{ href: "/flagship", label: "See the flagship" }}>
         Tell us what you are looking at. We reply personally and share investor information on request.
       </CtaBand>
-      <NextUp href="/contact" title="Talk to the right person" />
+      <NextUp href="/contact" title="Talk to the right person first" />
     </>
   );
 }

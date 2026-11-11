@@ -8,7 +8,7 @@ import { initEnquiryForm } from './enquiry';
 type Cleanup = () => void;
 
 const ITEMS = '.card, .step, .numbered li, .unlock li, .route, .thesis > div, .press-card, .market, .ally';
-const REVEAL = '.reveal, .reveal-img, .bars, .dots, .distance, .stepper';
+const REVEAL = '.reveal, .reveal-img, .bars, .dots, .distance, .stepper, .viz';
 
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
 const all = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) =>

@@ -6,7 +6,7 @@ import { NextUp } from '@/components/NextUp';
 import { asset, enquiryInbox } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: "Contact Oribi: supply, partnerships and investment",
+  title: "Contact: supply, partnerships and investment | Oribi",
   description: "Talk to the right person first: supply and orders, partnerships and investment, or the head office in Windhoek. The farm is outside Okahandja and visits are by appointment.",
 };
 

@@ -5,9 +5,10 @@ import { Arrow } from '@/components/Arrow';
 import { NextUp } from '@/components/NextUp';
 import { Icon } from '@/components/Icon';
 import { asset } from '@/lib/site';
+import { Range, Ring, Waffle } from '@/components/Viz';
 
 export const metadata: Metadata = {
-  title: "The Oribi farm, Okahandja: a market gap, filled",
+  title: "The flagship farm, Okahandja: a market gap, filled | Oribi",
   description: "Namibia imports much of its fresh food. The Oribi farm outside Okahandja grows it locally: 9,500 m\u00b2 under cover, a hatchery, greenhouse, net house and high-care packhouse on one off-grid site.",
 };
 
@@ -124,18 +125,22 @@ export default function Page() {
           <p className="lead muted narrow reveal" style={{ "--d": ".08s", marginTop: "18px" }}>We would rather show you four numbers than ten adjectives. Each one is either a public policy fact, a company figure, or an estimate we label as ours.</p>
           <div className="grid g4" style={{ marginTop: "56px" }}>
             <div className="reveal">
+              <div className="stat-viz"><Range from={30} to={50} /></div>
               <div className="stat-big"><span data-count="30">30</span>–<span data-count="50">50</span>%</div>
               <p className="muted">estimated fall in the price of fancy lettuce since we entered the market in late 2023, with quality rising as price fell.</p>
             </div>
             <div className="reveal" style={{ "--d": ".08s" }}>
+              <div className="stat-viz"><Ring size="sm" value={90} tone="green" /></div>
               <div className="stat-big"><span className="pre">Up to</span><span data-count="90">90</span>%</div>
               <p className="muted">less water than growing the same crop in a field. Roof rainwater supplies the system.</p>
             </div>
             <div className="reveal" style={{ "--d": ".16s" }}>
+              <div className="stat-viz" style={{ "--ww": "120px" }}><Waffle size="sm" on={12} total={12} cols={6} onLabel="Plants a week, in thousands" /></div>
               <div className="stat-big"><span data-count="12000" data-format="group">12,000</span>+</div>
               <p className="muted">lettuce plants planted out every week, as capacity, to a fixed specification all year.</p>
             </div>
             <div className="reveal" style={{ "--d": ".24s" }}>
+              <div className="stat-viz" style={{ "--ww": "84px" }}><Waffle size="sm" on={22} total={35} cols={7} onLabel="Permanent jobs" /></div>
               <div className="stat-big"><span data-count="35">35</span></div>
               <p className="muted">people employed, 22 of them in permanent jobs.</p>
             </div>

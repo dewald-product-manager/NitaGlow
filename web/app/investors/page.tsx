@@ -5,9 +5,10 @@ import { Arrow, ArrowOut } from '@/components/Arrow';
 import { Icon } from '@/components/Icon';
 import { NextUp } from '@/components/NextUp';
 import { asset } from '@/lib/site';
+import { Ring } from '@/components/Viz';
 
 export const metadata: Metadata = {
-  title: "Invest with Oribi: Namibia first, Southern Africa next",
+  title: "Investors: Namibia first, Southern Africa next | Oribi",
   description: "Oribi is a collective of investors and operators building Namibia's capacity to grow and process its own food. Partnerships and investment are handled by conversation.",
 };
 
@@ -126,8 +127,8 @@ export default function Page() {
             </div>
             <div className="figs why-figs">
               <div className="fig fig-card reveal"><span className="v"><span className="u">N$</span><span data-count="2.3" data-decimals="1">2.3</span><span className="u">bn</span></span><span className="l">a year: Namibia's domestic fruit and vegetable market.</span><span className="src">Namibian Agronomic Board, via The Brief, Dec 2025</span></div>
-              <div className="fig fig-card reveal" style={{ "--d": ".06s" }}><span className="v"><span data-count="37">37</span>%</span><span className="l">projected share of formally marketed horticulture grown locally in 2025, up from 34%.</span><span className="src">Namibian Agronomic Board, via The Brief, Dec 2025</span></div>
-              <div className="fig fig-card reveal" style={{ "--d": ".12s" }}><span className="v"><span data-count="80">80</span>%</span><span className="l">reduction in imports targeted by government, in line with the Sixth National Development Plan.</span><span className="src">The Brief, May 2026</span></div>
+              <div className="fig fig-card reveal" style={{ "--d": ".06s" }}><Ring size="sm" value={37} tone="green" /><span className="v"><span data-count="37">37</span>%</span><span className="l">projected share of formally marketed horticulture grown locally in 2025, up from 34%.</span><span className="src">Namibian Agronomic Board, via The Brief, Dec 2025</span></div>
+              <div className="fig fig-card reveal" style={{ "--d": ".12s" }}><Ring size="sm" value={80} /><span className="v"><span data-count="80">80</span>%</span><span className="l">reduction in imports targeted by government, in line with the Sixth National Development Plan.</span><span className="src">The Brief, May 2026</span></div>
               <div className="fig fig-card reveal" style={{ "--d": ".18s" }}><span className="v"><span className="u">N$</span><span data-count="250">250</span><span className="u">m</span></span><span className="l">Crop Value Chain Development Strategy, aimed at 2030.</span><span className="src">Namibian Agronomic Board, via The Brief, Dec 2025</span></div>
             </div>
             <p className="note reveal">Third-party figures and targets, as reported. They describe the market and policy, not Oribi's results.</p>

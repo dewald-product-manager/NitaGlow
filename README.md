@@ -47,6 +47,10 @@ About 17 seconds, cut from the Oribi farm video (0:02 to 0:08 including the flig
 
 The soundtrack (`public/assets/audio/oribi-theme`, about 54 seconds, instrumental, WebM and M4A) is the supplied "Sun-Warmed Groove", smoothed and given a light modern layer (a soft synth pad and a clean pluck). It opens warm and close, drops into the full section at about 15 seconds, eases into a filtered breakdown, drops a second time at about 29 seconds and fades out. It is mastered without saturation or added noise, with the peaks held 2 dB below full scale so it stays clean on small speakers. It plays once when someone lands on the home page or reloads it, never when they come back to home from another page of the site. Most browsers hold sound until the visitor's first tap or key press, so the hero shows a "Tap for sound" control until then; the same control turns it on and off.
 
+### Charts
+
+`components/Viz.tsx` holds the site's charts: a waffle (share of a hundred), ring (a single share), columns (a value then and now), step line (a share over time), segmented bar (a total split into parts) and range band. They are plain HTML and SVG rendered at build time, with no chart library. Each one builds once as it scrolls into view. The style follows publication practice: flat colour, direct labels instead of legends where possible, minimal gridlines, figures in tabular numerals and every figure sourced on the page.
+
 ### Phones
 
 Below 860 px the site works like an app: a bottom bar with Home, The farm, Briefing, Produce and Menu; the menu opens as a sheet from the bottom; card groups become swipe rails; the gallery swipes natively. `public/manifest.webmanifest` lets visitors add the site to their home screen.
