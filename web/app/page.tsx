@@ -151,44 +151,48 @@ export default function Page() {
               <div className="sec-label"><b>05</b> See it for yourself</div>
               <h2>Not a rendering. <em>A working farm.</em></h2>
             </div>
-            <div className="hs-count"><b>01</b>/ 09 <span className="hs-hint" style={{ marginLeft: "16px" }}>Keep scrolling</span></div>
+            <div className="hs-count"><b>01</b>/ 10 <span className="hs-hint" style={{ marginLeft: "16px" }}>Keep scrolling</span></div>
           </div>
           <div className="hs-track">
-            <figure className="hs-card wide">
-              <img src={asset("/assets/img/beds-wide-900.jpg")} alt="Rows of green and red lettuce under the greenhouse roof" loading="lazy" />
-              <figcaption><small>Aquaponic greenhouse</small>5,000 m² of floating-raft beds</figcaption>
+            <figure className="hs-card">
+              <img src={asset("/assets/img/fish-tanks-900.jpg")} alt="A grower checking the red tilapia in a tank, fresh water pouring in" loading="lazy" decoding="async" />
+              <figcaption><small>Fish</small>The tilapia that feed the system</figcaption>
             </figure>
             <figure className="hs-card">
-              <img src={asset("/assets/img/raft-red-900.jpg")} alt="A raft of red oak lettuce seedlings being carried by a grower" loading="lazy" />
+              <img src={asset("/assets/img/team-fish-900.jpg")} alt="Three members of the Oribi team smiling as they lift a tilapia from a net" loading="lazy" decoding="async" style={{ objectPosition: "50% 35%" }} />
+              <figcaption><small>Hatchery</small>Our own fish, raised on the farm</figcaption>
+            </figure>
+            <figure className="hs-card">
+              <img src={asset("/assets/img/raft-red-900.jpg")} alt="A raft of red oak lettuce seedlings being carried by a grower" loading="lazy" decoding="async" />
               <figcaption><small>Seedling house</small>Weekly sowing programme</figcaption>
             </figure>
             <figure className="hs-card">
-              <img src={asset("/assets/img/hands-red-900.jpg")} alt="Hands planting a red lettuce seedling into a raft" loading="lazy" />
+              <img src={asset("/assets/img/hands-red-900.jpg")} alt="Hands planting a red lettuce seedling into a raft" loading="lazy" decoding="async" />
               <figcaption><small>Planting out</small>Placed by hand</figcaption>
             </figure>
             <figure className="hs-card wide">
-              <img src={asset("/assets/img/team-hairnets-900.jpg")} alt="Two growers in hairnets tending lettuce in the greenhouse" loading="lazy" />
-              <figcaption><small>The team</small>35 people, 22 permanent</figcaption>
-            </figure>
-            <figure className="hs-card">
-              <img src={asset("/assets/img/spring-onions-900.jpg")} alt="Two workers bundling spring onions beside a raft bed" loading="lazy" />
-              <figcaption><small>Spring onions</small>Sleeved in bunches</figcaption>
-            </figure>
-            <figure className="hs-card">
-              <img src={asset("/assets/img/leeks-900.jpg")} alt="Leeks growing in the net house with bushveld beyond" loading="lazy" />
-              <figcaption><small>Net house</small>4,500 m² of soil beds</figcaption>
+              <img src={asset("/assets/img/beds-wide-900.jpg")} alt="Rows of green and red lettuce under the greenhouse roof" loading="lazy" decoding="async" />
+              <figcaption><small>Aquaponic greenhouse</small>5,000 m² of floating-raft beds</figcaption>
             </figure>
             <figure className="hs-card wide">
-              <img src={asset("/assets/img/aerial-oblique-900.jpg")} alt="Aerial view of the white-roofed greenhouse bays at Okahandja" loading="lazy" />
-              <figcaption><small>The site</small>Okahandja, 70 km north of Windhoek</figcaption>
+              <img src={asset("/assets/img/harvest-crates-900.jpg")} alt="Crates of freshly cut frilly and cos lettuce at the packhouse" loading="lazy" decoding="async" />
+              <figcaption><small>Harvest</small>Cut in the morning, crated for the packhouse</figcaption>
             </figure>
             <figure className="hs-card">
-              <img src={asset("/assets/img/batch-portrait-900.jpg")} alt="A grower in a green overall crouching beside a raft bed, with a hand-written batch sign" loading="lazy" style={{ objectPosition: "50% 30%" }} />
-              <figcaption><small>Run on data</small>Every batch labelled, seed to pack</figcaption>
+              <img src={asset("/assets/img/wash-line-900.jpg")} alt="Frilly lettuce moving up the wash line in the high-care packhouse" loading="lazy" decoding="async" style={{ objectPosition: "50% 70%" }} />
+              <figcaption><small>Packhouse</small>Washed, dried and cold-chained</figcaption>
+            </figure>
+            <figure className="hs-card wide">
+              <img src={asset("/assets/img/cos-pack-900.jpg")} alt="A hand holding a 130 g pillow pack of cos lettuce in a store fridge" loading="lazy" decoding="async" />
+              <figcaption><small>Packed</small>Washed and ready to eat</figcaption>
             </figure>
             <figure className="hs-card">
-              <img src={asset("/assets/img/net-house-packing-900.jpg")} alt="A team member packing fresh herbs in the net house" loading="lazy" />
-              <figcaption><small>Pack</small>Washed, dried, cold-chained</figcaption>
+              <img src={asset("/assets/img/spinach-shelf-900.jpg")} alt="A full retail shelf of spinach pillow packs marked Proudly Namibian" loading="lazy" decoding="async" style={{ objectPosition: "50% 40%" }} />
+              <figcaption><small>On the shelf</small>Proudly Namibian</figcaption>
+            </figure>
+            <figure className="hs-card wide">
+              <img src={asset("/assets/img/herbs-shelf-900.jpg")} alt="Clamshell packs of rocket, dill, parsley, coriander and Italian parsley on a store shelf" loading="lazy" decoding="async" />
+              <figcaption><small>Herbs</small>Clamshells of fresh herbs, in store</figcaption>
             </figure>
           </div>
           <div className="hs-bar"><i></i></div>

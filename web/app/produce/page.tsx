@@ -147,6 +147,18 @@ export default function Page() {
             <p className="muted reveal">Buying for a store or a kitchen? <Link href="/supply">Talk to our sales team.</Link></p>
           </div>
         </div>
+        <div className="wrap">
+          <div className="grid g2" style={{ marginTop: "clamp(40px,5vw,64px)" }}>
+            <figure className="photo std px reveal-img">
+              <img src={asset("/assets/img/cos-pack.jpg")} alt="A hand holding a 130 g pillow pack of cos lettuce in a store fridge" width={2000} height={900} loading="lazy" decoding="async" />
+              <figcaption>The pillow pack: washed, sealed, ready to eat</figcaption>
+            </figure>
+            <figure className="photo std px reveal-img" style={{ transitionDelay: ".12s" }}>
+              <img src={asset("/assets/img/store-fridge.jpg")} alt="A store fridge stocked with pillow packs of lettuce and salad leaves" width={2000} height={900} loading="lazy" decoding="async" />
+              <figcaption>On the store shelf, ready to eat</figcaption>
+            </figure>
+          </div>
+        </div>
       </section>
       <CtaBand label="For buyers" title={<>Stock Oribi <em>in your store.</em></>} primary={{ href: "/supply", label: "Supply enquiry" }} secondary={{ href: "/contact", label: "Contact sales" }}>
         Weekly programmes for retailers, wholesalers and kitchens, packed to your specification and delivered from 70 kilometres away.

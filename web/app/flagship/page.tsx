@@ -200,23 +200,23 @@ export default function Page() {
             <div className="story-media" aria-hidden="true">
               <div className="count">01 / 05</div>
               <figure>
-                <img src={asset("/assets/img/fish-tilapia-900.jpg")} alt="" loading="lazy" decoding="async" />
+                <img src={asset("/assets/img/tilapia-hands-900.jpg")} alt="" loading="lazy" decoding="async" style={{ objectPosition: "50% 45%" }} />
                 <figcaption><small>Fish</small>Red tilapia, the nutrient base</figcaption>
               </figure>
               <figure>
-                <img src={asset("/assets/img/beds-wide-900.jpg")} alt="" loading="lazy" />
-                <figcaption><small>Recirculating beds</small>Water tested in every system</figcaption>
+                <img src={asset("/assets/img/fish-tanks-900.jpg")} alt="" loading="lazy" decoding="async" style={{ objectPosition: "50% 55%" }} />
+                <figcaption><small>Recirculating water</small>Tested in every system</figcaption>
               </figure>
               <figure>
                 <img src={asset("/assets/img/cos-roots.jpg")} alt="" loading="lazy" decoding="async" style={{ objectPosition: "50% 38%" }} />
                 <figcaption><small>Floating rafts</small>Cos lettuce, white roots grown in water</figcaption>
               </figure>
               <figure>
-                <img src={asset("/assets/img/packhouse-900.jpg")} alt="" loading="lazy" decoding="async" />
+                <img src={asset("/assets/img/wash-line-900.jpg")} alt="" loading="lazy" decoding="async" style={{ objectPosition: "50% 65%" }} />
                 <figcaption><small>High-care packhouse</small>Washed, dried and packed on the farm</figcaption>
               </figure>
               <figure>
-                <img src={asset("/assets/img/shelf-shopper-900.jpg")} alt="" loading="lazy" decoding="async" />
+                <img src={asset("/assets/img/spinach-shelf-900.jpg")} alt="" loading="lazy" decoding="async" style={{ objectPosition: "50% 40%" }} />
                 <figcaption><small>On the shelf</small>Kept cold all the way to the store</figcaption>
               </figure>
             </div>

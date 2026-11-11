@@ -7,7 +7,7 @@ import { initEnquiryForm } from './enquiry';
 
 type Cleanup = () => void;
 
-const ITEMS = '.card, .step, .numbered li, .unlock li, .route, .thesis > div, .member, .press-card, .market, .ally';
+const ITEMS = '.card, .step, .numbered li, .unlock li, .route, .thesis > div, .press-card, .market, .ally';
 const REVEAL = '.reveal, .reveal-img, .bars, .dots, .distance, .stepper';
 
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
