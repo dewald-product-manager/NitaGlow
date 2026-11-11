@@ -42,7 +42,7 @@ export default function Page() {
               <div className="pc-head"><span className="ico-chip"><Icon name="clock" /></span><span className="k">Quality</span></div>
               <div className="pc-metric">1,600 km<small>Johannesburg to Windhoek</small></div>
               <h3>Days lost on the way</h3>
-              <p>A bag of salad leaves used to travel about 1,600 km to a Windhoek shelf, giving up days of shelf life in transit.</p>
+              <p>A lettuce pillow pack used to travel about 1,600 km to a Windhoek shelf, giving up days of shelf life in transit.</p>
             </div>
             <div className="card pcard reveal" style={{ "--d": ".16s" }}>
               <div className="pc-head"><span className="ico-chip"><Icon name="link" /></span><span className="k">Dependence</span></div>
@@ -75,7 +75,7 @@ export default function Page() {
           <div className="map reveal-img" style={{ marginTop: "48px" }}>
             <img src={asset("/assets/img/site-topdown.webp")} alt="Top-down aerial of the Oribi site with its greenhouse, net house and solar array marked" loading="lazy" />
             <div className="hot" style={{ left: "50%", top: "65%" }}><b></b><span>Aquaponic greenhouse, 5,000 m²</span></div>
-            <div className="hot" style={{ left: "60%", top: "21%" }}><b></b><span>Net house, 4,500 m²</span></div>
+            <div className="hot" style={{ left: "60%", top: "21%" }}><b></b><span>Water Storage Under Net</span></div>
             <div className="hot" style={{ left: "41%", top: "25%" }}><b></b><span>Solar array</span></div>
           </div>
           <div className="facilities rail" style={{ marginTop: "56px" }}>

@@ -62,19 +62,19 @@ export default function Page() {
           <div className="varieties rail small">
             <figure className="photo sq reveal-img" style={{ transitionDelay: "0.00s" }}>
               <img src={asset("/assets/img/variety-butter.webp")} alt="A head of butter lettuce held up in the greenhouse, soft cupped leaves" width={900} height={900} loading="lazy" decoding="async" />
-              <figcaption>Butter</figcaption>
+              <figcaption>Green Butter</figcaption>
             </figure>
             <figure className="photo sq reveal-img" style={{ transitionDelay: "0.06s" }}>
-              <img src={asset("/assets/img/variety-batavia.webp")} alt="A batavia lettuce in the bed, crisp upright leaves with ruffled edges" width={900} height={900} loading="lazy" decoding="async" />
-              <figcaption>Batavia</figcaption>
+              <img src={asset("/assets/img/variety-batavia.webp")} alt="A crisp lettuce in the bed, upright leaves with ruffled edges" width={900} height={900} loading="lazy" decoding="async" />
+              <figcaption>Crisp</figcaption>
             </figure>
             <figure className="photo sq reveal-img" style={{ transitionDelay: "0.12s" }}>
               <img src={asset("/assets/img/variety-oak.webp")} alt="A green oak leaf lettuce lifted from its raft, roots still on" width={900} height={900} loading="lazy" decoding="async" />
-              <figcaption>Oak leaf</figcaption>
+              <figcaption>Green Oak</figcaption>
             </figure>
             <figure className="photo sq reveal-img" style={{ transitionDelay: "0.18s" }}>
-              <img src={asset("/assets/img/variety-lollo.webp")} alt="A frilled green lollo lettuce held above the raft beds" width={900} height={900} loading="lazy" decoding="async" />
-              <figcaption>Lollo</figcaption>
+              <img src={asset("/assets/img/variety-lollo.webp")} alt="A frilly green lettuce held above the raft beds" width={900} height={900} loading="lazy" decoding="async" />
+              <figcaption>Frilly</figcaption>
             </figure>
             <figure className="photo sq reveal-img" style={{ transitionDelay: "0.24s" }}>
               <img src={asset("/assets/img/variety-red.webp")} alt="Red lettuce heads laid out on a white table at harvest" width={900} height={900} loading="lazy" decoding="async" />
@@ -82,7 +82,19 @@ export default function Page() {
             </figure>
             <figure className="photo sq reveal-img" style={{ transitionDelay: "0.30s" }}>
               <img src={asset("/assets/img/variety-lollo-heads.webp")} alt="Whole heads of frilled green lettuce laid out after harvest" width={900} height={900} loading="lazy" decoding="async" />
-              <figcaption>Lollo heads</figcaption>
+              <figcaption>Frilly, at harvest</figcaption>
+            </figure>
+            <figure className="photo sq reveal-img" style={{ transitionDelay: "0.36s" }}>
+              <img src={asset("/assets/img/variety-butter-top.webp")} alt="Green butter lettuce heads from above, soft rosettes in the raft bed" width={900} height={900} loading="lazy" decoding="async" />
+              <figcaption>Green Butter, from above</figcaption>
+            </figure>
+            <figure className="photo sq reveal-img" style={{ transitionDelay: "0.42s" }}>
+              <img src={asset("/assets/img/variety-cos-top.webp")} alt="Salad cos lettuce from above, long upright leaves" width={900} height={900} loading="lazy" decoding="async" />
+              <figcaption>Salad Cos</figcaption>
+            </figure>
+            <figure className="photo sq reveal-img" style={{ transitionDelay: "0.48s" }}>
+              <img src={asset("/assets/img/variety-frilly-top.webp")} alt="Frilly lettuce from above, bright ruffled leaves" width={900} height={900} loading="lazy" decoding="async" />
+              <figcaption>Frilly, from above</figcaption>
             </figure>
           </div>
         </div>
@@ -106,32 +118,62 @@ export default function Page() {
             <article className="line-card feature reveal">
               <div className="lc-body">
                 <div className="lc-top"><span className="ico-chip"><Icon name="sprout" /></span></div>
-                <h3>Lettuce and salad mixes</h3><p className="lc-meta"><span>Packed as</span>Pillow packs · 130 g and 200 g · whole heads</p>
-                <p>Washed and ready to eat. Butter and Cos are also sold as whole heads.</p>
-                <span className="lc-label">In the range</span><ul className="lc-list"><li>Butter</li><li>Red Butter</li><li>Crisp</li><li>Frilly</li><li>Red Oak</li><li>Green Oak</li><li>Lolla Rosso</li><li>Cos</li><li>Little Gem</li><li>Mixed Leaf</li><li>Crispy Crunch</li><li>Lettuce &amp; Herb Mix</li></ul>
+                <h3>Lettuce and salad mixes</h3><p className="lc-meta"><span>Packed as</span>Washed pillow packs · 130 g and 200 g · whole heads</p>
+                <p>Washed and ready to eat. Little Gem comes four heads to a pack, and Butter and Cos are also sold as whole heads.</p>
+                <span className="lc-label">In the range</span><ul className="lc-list"><li>Green Butter</li><li>Red Butter</li><li>Crisp</li><li>Frilly</li><li>Green Oak</li><li>Red Oak</li><li>Lolla Rosso</li><li>Salad Cos</li><li>Little Gem</li><li>Mixed Leaf Salad</li><li>Crispy Crunch Salad Mix</li><li>Lettuce &amp; Herb Mix</li></ul>
               </div>
-              <figure className="lc-img"><img src={asset("/assets/img/variety-red.webp")} alt="Red lettuce heads laid out at harvest" width={900} height={900} loading="lazy" decoding="async" /></figure>
+              <figure className="lc-img"><img src={asset("/assets/img/pack-crisp.webp")} alt="A washed 130 g pillow pack of Oribi crisp lettuce" width={970} height={1114} loading="lazy" decoding="async" /></figure>
             </article>
             <article className="line-card reveal" style={{ "--d": ".06s" }}>
               <div className="lc-top"><span className="ico-chip"><Icon name="leaf" /></span></div>
-              <h3>Spinach</h3><p className="lc-meta"><span>Packed as</span>Pillow packs</p>
+              <figure className="lc-thumb"><img src={asset("/assets/img/spinach-greenhouse.webp")} alt="Spinach growing in a greenhouse bed" loading="lazy" decoding="async" /></figure>
+              <h3>Spinach</h3><p className="lc-meta"><span>Packed as</span>Washed pillow packs · 125 g and 200 g</p>
               <span className="lc-label">In the range</span><ul className="lc-list"><li>Spinach</li><li>Cut Spinach</li><li>Baby Spinach</li></ul>
             </article>
             <article className="line-card reveal" style={{ "--d": ".12s" }}>
               <div className="lc-top"><span className="ico-chip"><Icon name="herb" /></span></div>
-              <h3>Herbs</h3><p className="lc-meta"><span>Packed as</span>Clamshell packs</p>
-              <span className="lc-label">In the range</span><ul className="lc-list"><li>Mint</li><li>Basil</li><li>Curly parsley</li><li>Italian parsley</li><li>Coriander</li><li>Dill</li><li>Chives</li><li>Rocket</li></ul>
+              <figure className="lc-thumb"><img src={asset("/assets/img/variety-mint-basil-top.webp")} alt="Mint and basil growing side by side, seen from above" loading="lazy" decoding="async" /></figure>
+              <h3>Herbs</h3><p className="lc-meta"><span>Packed as</span>Clamshell packs · 30 g (coriander also 20 g and 40 g)</p>
+              <span className="lc-label">In the range</span><ul className="lc-list"><li>Mint</li><li>Basil</li><li>Parsley (curly)</li><li>Italian Parsley</li><li>Coriander</li><li>Dill</li><li>Chives</li><li>Rocket</li></ul>
             </article>
             <article className="line-card reveal">
               <div className="lc-top"><span className="ico-chip"><Icon name="net" /></span></div>
-              <h3>Greens</h3><p className="lc-meta"><span>Packed as</span>Sleeved in bunches</p>
-              <span className="lc-label">In the range</span><ul className="lc-list"><li>Celery</li><li>Leeks</li><li>Spring onions</li></ul>
+              <figure className="lc-thumb"><img src={asset("/assets/img/leeks-900.webp")} alt="Leeks growing in soil beds" loading="lazy" decoding="async" /></figure>
+              <h3>Greens</h3><p className="lc-meta"><span>Packed as</span>Sleeved bunches</p>
+              <span className="lc-label">In the range</span><ul className="lc-list"><li>Celery (table bunch, 300 g)</li><li>Leeks (bunch, 400 g)</li><li>Spring Onion (80 g)</li></ul>
             </article>
             <article className="line-card reveal" style={{ "--d": ".06s" }}>
               <div className="lc-top"><span className="ico-chip"><Icon name="bowl" /></span></div>
-              <h3>Salad bowls</h3><p className="lc-meta"><span>Packed as</span>Heat-sealed, made on the farm</p>
-              <span className="lc-label">Sizes</span><ul className="lc-list"><li>Single-serve</li><li>For two</li><li>For four</li></ul>
+              <figure className="lc-thumb"><img src={asset("/assets/img/pack-salad-bowl.webp")} alt="An Oribi salad bowl with lettuce, cucumber, tomato, carrot, onion and cheese, heat-sealed" loading="lazy" decoding="async" /></figure>
+              <h3>Salad bowls</h3><p className="lc-meta"><span>Packed as</span>Heat-sealed, prepared in our high-care facility</p>
+              <span className="lc-label">Sizes</span><ul className="lc-list"><li>Single serve (170 g)</li><li>For two (340 g)</li><li>For four (680 g)</li></ul>
             </article>
+          </div>
+          <div className="range-packs reveal">
+            <div className="rp-head"><span className="rp-label">The range, packed</span><span className="rp-note">Every line is washed, sorted and packed on the farm, in its own label.</span></div>
+            <div className="rp-grid">
+              <figure className="rp-tile"><img src={asset("/assets/img/pack-crisp.webp")} alt="Oribi crisp lettuce in its retail pack" loading="lazy" decoding="async" /><figcaption>Crisp Lettuce</figcaption></figure>
+              <figure className="rp-tile"><img src={asset("/assets/img/pack-little-gem.webp")} alt="Oribi little gem lettuce in its retail pack" loading="lazy" decoding="async" /><figcaption>Little Gem Lettuce</figcaption></figure>
+              <figure className="rp-tile"><img src={asset("/assets/img/pack-lolla-rosso.webp")} alt="Oribi lolla rosso in its retail pack" loading="lazy" decoding="async" /><figcaption>Lolla Rosso</figcaption></figure>
+              <figure className="rp-tile"><img src={asset("/assets/img/pack-red-butter.webp")} alt="Oribi red butter lettuce in its retail pack" loading="lazy" decoding="async" /><figcaption>Red Butter Lettuce</figcaption></figure>
+              <figure className="rp-tile"><img src={asset("/assets/img/pack-mixed-leaf.webp")} alt="Oribi mixed leaf salad in its retail pack" loading="lazy" decoding="async" /><figcaption>Mixed Leaf Salad</figcaption></figure>
+              <figure className="rp-tile"><img src={asset("/assets/img/pack-salad-cos.webp")} alt="Oribi salad cos in its retail pack" loading="lazy" decoding="async" /><figcaption>Salad Cos</figcaption></figure>
+              <figure className="rp-tile"><img src={asset("/assets/img/pack-frilly.webp")} alt="Oribi frilly lettuce in its retail pack" loading="lazy" decoding="async" /><figcaption>Frilly Lettuce</figcaption></figure>
+              <figure className="rp-tile"><img src={asset("/assets/img/pack-spinach.webp")} alt="Oribi spinach in its retail pack" loading="lazy" decoding="async" /><figcaption>Spinach</figcaption></figure>
+              <figure className="rp-tile"><img src={asset("/assets/img/pack-cut-spinach.webp")} alt="Oribi cut spinach in its retail pack" loading="lazy" decoding="async" /><figcaption>Cut Spinach</figcaption></figure>
+              <figure className="rp-tile"><img src={asset("/assets/img/pack-baby-spinach.webp")} alt="Oribi baby spinach in its retail pack" loading="lazy" decoding="async" /><figcaption>Baby Spinach</figcaption></figure>
+              <figure className="rp-tile"><img src={asset("/assets/img/pack-mint-hero.webp")} alt="Oribi mint in its retail pack" loading="lazy" decoding="async" /><figcaption>Mint</figcaption></figure>
+              <figure className="rp-tile"><img src={asset("/assets/img/pack-basil.webp")} alt="Oribi basil in its retail pack" loading="lazy" decoding="async" /><figcaption>Basil</figcaption></figure>
+              <figure className="rp-tile"><img src={asset("/assets/img/pack-parsley.webp")} alt="Oribi parsley in its retail pack" loading="lazy" decoding="async" /><figcaption>Parsley</figcaption></figure>
+              <figure className="rp-tile"><img src={asset("/assets/img/pack-italian-parsley.webp")} alt="Oribi italian parsley in its retail pack" loading="lazy" decoding="async" /><figcaption>Italian Parsley</figcaption></figure>
+              <figure className="rp-tile"><img src={asset("/assets/img/pack-coriander.webp")} alt="Oribi coriander in its retail pack" loading="lazy" decoding="async" /><figcaption>Coriander</figcaption></figure>
+              <figure className="rp-tile"><img src={asset("/assets/img/pack-dill.webp")} alt="Oribi dill in its retail pack" loading="lazy" decoding="async" /><figcaption>Dill</figcaption></figure>
+              <figure className="rp-tile"><img src={asset("/assets/img/pack-chives.webp")} alt="Oribi chives in its retail pack" loading="lazy" decoding="async" /><figcaption>Chives</figcaption></figure>
+              <figure className="rp-tile"><img src={asset("/assets/img/pack-rocket.webp")} alt="Oribi rocket in its retail pack" loading="lazy" decoding="async" /><figcaption>Rocket</figcaption></figure>
+              <figure className="rp-tile"><img src={asset("/assets/img/pack-celery.webp")} alt="Oribi celery in its retail pack" loading="lazy" decoding="async" /><figcaption>Celery</figcaption></figure>
+              <figure className="rp-tile"><img src={asset("/assets/img/pack-leeks.webp")} alt="Oribi leeks in its retail pack" loading="lazy" decoding="async" /><figcaption>Leeks</figcaption></figure>
+              <figure className="rp-tile"><img src={asset("/assets/img/pack-salad-bowl.webp")} alt="Oribi salad bowl in its retail pack" loading="lazy" decoding="async" /><figcaption>Salad Bowl</figcaption></figure>
+            </div>
           </div>
         </div>
       </section>
@@ -144,7 +186,7 @@ export default function Page() {
           </div>
           <div>
             <div className="sec-label reveal"><b>05</b> Where to buy</div>
-            <p className="lead reveal">Look for the ORIBI label at Checkers, SPAR, Food Lover's Market and Metro across Namibia.</p>
+            <p className="lead reveal">Look for the ORIBI label at Freshmark Namibia, SPAR, Food Lover's Market and Metro across Namibia.</p>
             <p className="muted reveal">Buying for a store or a kitchen? <Link href="/supply">Talk to our sales team.</Link></p>
           </div>
         </div>

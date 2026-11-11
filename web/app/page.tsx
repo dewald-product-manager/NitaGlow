@@ -61,10 +61,10 @@ export default function Page() {
       <section className="section sky-fade">
         <div className="wrap">
           <div className="sec-label reveal"><b>01</b> The problem</div>
-          <p className="words wide">A bag of salad leaves travelled 1,600 kilometres to reach a Windhoek shelf. <em>The shopper paid for every one of them.</em></p>
+          <p className="words wide">A lettuce pillow pack travelled 1,600 kilometres to reach a Windhoek shelf. <em>The shopper paid for every one of them.</em></p>
           <div className="split wide-l" style={{ marginTop: "clamp(48px,7vw,96px)" }}>
             <div>
-              <p className="lead reveal">Namibia buys in much of its fresh food. Each kilometre adds cost, and each day on the road comes off the shelf life. By the time imported lettuce is on display, it is already old and already expensive.</p>
+              <p className="lead reveal">Namibia imports much of its fresh food. Every kilometre on the road adds cost, and every day in transit is a day of shelf life lost. By the time imported lettuce reaches the display, it is already days old and priced for the journey.</p>
               <p className="muted reveal">Everyone in the trade knew it. The question was whether anyone could grow retail-grade produce, in volume, all year round, in one of the driest countries on the continent. We decided to find out.</p>
               <Link className="btn btn-line reveal" href="/market">See the size of the gap <Arrow /></Link>
             </div>
@@ -75,7 +75,7 @@ export default function Page() {
       <section className="land" aria-label="The farm from the air">
         <div className="wrap land-text">
           <div className="sec-label reveal">Okahandja, from the air</div>
-          <p className="q reveal" style={{ "--d": ".06s" }}>A few white roofs in the bushveld. Underneath them, lettuce for Namibia's biggest retailers, <em>every week of the year.</em></p>
+          <p className="q reveal" style={{ "--d": ".06s" }}>A few white roofs in the bushveld. Underneath them, lettuce and herbs for Namibia's biggest retailers, <em>every week of the year.</em></p>
           <p className="by reveal" style={{ "--d": ".12s" }}>9,500 m² under cover · 70 km north of Windhoek</p>
         </div>
         <div className="land-img" data-land>
@@ -152,7 +152,7 @@ export default function Page() {
               <div className="sec-label"><b>05</b> See it for yourself</div>
               <h2>Not a rendering. <em>A working farm.</em></h2>
             </div>
-            <div className="hs-count"><b>01</b>/ 11 <span className="hs-hint" style={{ marginLeft: "16px" }}>Keep scrolling</span></div>
+            <div className="hs-count"><b>01</b>/ 14 <span className="hs-hint" style={{ marginLeft: "16px" }}>Keep scrolling</span></div>
           </div>
           <div className="hs-track">
             <figure className="hs-card wide">
@@ -176,8 +176,16 @@ export default function Page() {
               <figcaption><small>Planting out</small>Placed by hand</figcaption>
             </figure>
             <figure className="hs-card wide">
+              <img src={asset("/assets/img/farm-raft-team.webp")} sizes="(max-width: 860px) 86vw, 50vw" alt="Two growers in overalls planting lettuce rafts on the water in the greenhouse" loading="lazy" decoding="async" />
+              <figcaption><small>On the rafts</small>Planting out, row by row</figcaption>
+            </figure>
+            <figure className="hs-card wide">
               <img src={asset("/assets/img/beds-wide-900.webp")} srcSet={`${asset("/assets/img/beds-wide-900.webp")} 1200w, ${asset("/assets/img/beds-wide.webp")} 1920w`} sizes="(max-width: 860px) 86vw, 50vw" alt="Rows of green and red lettuce under the greenhouse roof" loading="lazy" decoding="async" />
               <figcaption><small>Aquaponic greenhouse</small>5,000 m² of floating-raft beds</figcaption>
+            </figure>
+            <figure className="hs-card wide">
+              <img src={asset("/assets/img/spinach-greenhouse.webp")} sizes="(max-width: 860px) 86vw, 50vw" alt="A greenhouse bed of spinach, broad leaves filling the rows under the roof" loading="lazy" decoding="async" />
+              <figcaption><small>Spinach</small>Leafy greens, under cover all year</figcaption>
             </figure>
             <figure className="hs-card wide">
               <img src={asset("/assets/img/harvest-crates-900.webp")} srcSet={`${asset("/assets/img/harvest-crates-900.webp")} 1200w, ${asset("/assets/img/harvest-crates.webp")} 1920w`} sizes="(max-width: 860px) 86vw, 50vw" alt="Crates of freshly cut frilly and cos lettuce at the packhouse" loading="lazy" decoding="async" />
@@ -194,6 +202,10 @@ export default function Page() {
             <figure className="hs-card">
               <img src={asset("/assets/img/spinach-shelf-900.webp")} srcSet={`${asset("/assets/img/spinach-shelf-900.webp")} 540w, ${asset("/assets/img/spinach-shelf.webp")} 900w`} sizes="(max-width: 860px) 86vw, 50vw" alt="A full retail shelf of spinach pillow packs marked Proudly Namibian" loading="lazy" decoding="async" style={{ objectPosition: "50% 40%" }} />
               <figcaption><small>On the shelf</small>Proudly Namibian</figcaption>
+            </figure>
+            <figure className="hs-card">
+              <img src={asset("/assets/img/top-mint.webp")} sizes="(max-width: 860px) 86vw, 50vw" alt="Fresh mint leaves seen from above" loading="lazy" decoding="async" />
+              <figcaption><small>Herbs</small>Mint, grown for clamshell packs</figcaption>
             </figure>
             <figure className="hs-card wide">
               <img src={asset("/assets/img/herbs-shelf-900.webp")} srcSet={`${asset("/assets/img/herbs-shelf-900.webp")} 1200w, ${asset("/assets/img/herbs-shelf.webp")} 1620w`} sizes="(max-width: 860px) 86vw, 50vw" alt="Clamshell packs of rocket, dill, parsley, coriander and Italian parsley on a store shelf" loading="lazy" decoding="async" />
