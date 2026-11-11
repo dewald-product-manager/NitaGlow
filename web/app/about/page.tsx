@@ -126,7 +126,7 @@ export default function Page() {
             </article>
           </div>
           <figure className="photo cine px reveal-img" style={{ marginTop: "clamp(28px,3.4vw,44px)" }}>
-            <img src={asset("/assets/img/aerial-solar.webp")} alt="Aerial view of the Oribi farm: rows of solar panels beside the greenhouse bays, net house and packhouse, with bushveld around them" width={1080} height={608} loading="lazy" decoding="async" />
+            <img src={asset("/assets/img/aerial-solar.webp")} alt="Aerial view of the Oribi farm: rows of solar panels beside the greenhouse bays, water storage under net and packhouse, with bushveld around them" width={1080} height={608} loading="lazy" decoding="async" />
             <figcaption>The solar field beside the greenhouses at Okahandja</figcaption>
           </figure>
         </div>

@@ -37,7 +37,7 @@ export default function Page() {
               </div>
             </article>
             <article className="article-card route-card reveal" style={{ "--d": "0.08s" }}>
-              <span className="photo std"><img src={asset("/assets/img/aerial-blue-900.webp")} alt="Aerial view of the Oribi greenhouse bays and net house" loading="lazy" decoding="async" /></span>
+              <span className="photo std"><img src={asset("/assets/img/aerial-blue-900.webp")} alt="Aerial view of the Oribi greenhouse bays and water storage under net" loading="lazy" decoding="async" /></span>
               <div className="ac-body">
                 <span className="ac-meta"><span>Route 02</span></span>
                 <h3 className="ac-title">Partnerships and investment</h3>
@@ -90,7 +90,7 @@ export default function Page() {
               <figcaption>The packhouse</figcaption>
             </figure>
             <figure className="photo std px reveal-img" style={{ transitionDelay: ".12s" }}>
-              <img src={asset("/assets/img/aerial-blue-900.webp")} alt="Aerial view of the Oribi greenhouse bays and net house" loading="lazy" />
+              <img src={asset("/assets/img/aerial-blue-900.webp")} alt="Aerial view of the Oribi greenhouse bays and water storage under net" loading="lazy" />
               <figcaption>The Okahandja site</figcaption>
             </figure>
           </div>

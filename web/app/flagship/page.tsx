@@ -16,7 +16,7 @@ export default function Page() {
   return (
     <>
       <section className="page-hero has-img">
-        <div className="bg" data-parallax="0.1"><img src={asset("/assets/img/aerial-blue.webp")} alt="Aerial view of the Oribi farm outside Okahandja, with the greenhouse bays and net house in farmland" /></div>
+        <div className="bg" data-parallax="0.1"><img src={asset("/assets/img/aerial-blue.webp")} alt="Aerial view of the Oribi farm outside Okahandja, with the greenhouse bays and water storage under net in farmland" /></div>
         <div className="wrap">
           <div className="eyebrow reveal">Flagship · Okahandja, Namibia</div>
           <h1 className="reveal" style={{ "--d": ".08s" }}>A market gap, <em>filled.</em></h1>
@@ -73,7 +73,7 @@ export default function Page() {
           <h2 className="reveal" style={{ maxWidth: "22ch" }}>One site. <em>Seed to shelf.</em></h2>
           <p className="muted reveal narrow">Everything the product needs is on one farm, so nothing waits on a supplier or a truck.</p>
           <div className="map reveal-img" style={{ marginTop: "48px" }}>
-            <img src={asset("/assets/img/site-topdown.webp")} alt="Top-down aerial of the Oribi site with its greenhouse, net house and solar array marked" loading="lazy" />
+            <img src={asset("/assets/img/site-topdown.webp")} alt="Top-down aerial of the Oribi site with its greenhouse, water storage under net and solar array marked" loading="lazy" />
             <div className="hot" style={{ left: "50%", top: "65%" }}><b></b><span>Aquaponic greenhouse, 5,000 m²</span></div>
             <div className="hot" style={{ left: "60%", top: "21%" }}><b></b><span>Water Storage Under Net</span></div>
             <div className="hot" style={{ left: "41%", top: "25%" }}><b></b><span>Solar array</span></div>

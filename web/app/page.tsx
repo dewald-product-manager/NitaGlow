@@ -81,7 +81,7 @@ export default function Page() {
         <div className="land-img" data-land>
           <picture>
             <source media="(max-width: 900px)" srcSet={asset("/assets/img/aerial-land-sky-1200.webp")} />
-            <img src={asset("/assets/img/aerial-land-sky.webp")} alt="Aerial view of the Oribi farm outside Okahandja: white-roofed greenhouse bays, a green net house and solar panels in dry Namibian bushveld under a clear sky" width={2400} height={1698} loading="lazy" decoding="async" />
+            <img src={asset("/assets/img/aerial-land-sky.webp")} alt="Aerial view of the Oribi farm outside Okahandja: white-roofed greenhouse bays, water storage under green shade net and solar panels in dry Namibian bushveld under a clear sky" width={2400} height={1698} loading="lazy" decoding="async" />
           </picture>
         </div>
       </section>
@@ -89,7 +89,7 @@ export default function Page() {
         <div className="wrap">
           <div className="split wide-r">
             <figure className="photo tall px reveal-img">
-              <img src={asset("/assets/img/aerial-blue.webp")} alt="Aerial view of the Oribi greenhouse bays and net house surrounded by Okahandja farmland" loading="lazy" />
+              <img src={asset("/assets/img/aerial-blue.webp")} alt="Aerial view of the Oribi greenhouse bays and water storage under net, surrounded by Okahandja farmland" loading="lazy" />
               <figcaption>The Okahandja site · 9,500 m² under cover</figcaption>
             </figure>
             <div>
