@@ -15,7 +15,7 @@ export default function Page() {
   return (
     <>
       <section className="page-hero has-img">
-        <div className="bg" data-parallax="0.1"><img src={asset("/assets/img/aerial-blue.jpg")} alt="Aerial view of the Oribi farm, its greenhouse bays and net house in the bushveld" /></div>
+        <div className="bg" data-parallax="0.1"><img src={asset("/assets/img/aerial-blue.webp")} alt="Aerial view of the Oribi farm, its greenhouse bays and net house in the bushveld" /></div>
         <div className="wrap">
           <div className="eyebrow reveal">The market</div>
           <h1 className="reveal" style={{ "--d": ".08s" }}>Africa imports <em>what it can grow.</em></h1>
@@ -66,7 +66,7 @@ export default function Page() {
         </div>
       </section>
       <section className="band" aria-label="Fresh produce">
-        <img src={asset("/assets/img/tex-herbs-marble.jpg")} alt="" loading="lazy" aria-hidden="true" />
+        <img src={asset("/assets/img/tex-herbs-marble.webp")} alt="" loading="lazy" aria-hidden="true" />
         <div className="wrap">
           <div className="sec-label reveal">The opportunity</div>
           <p className="q reveal" style={{ "--d": ".06s" }}>Every box that does not have to cross a border is a margin that does not have to be paid away.</p>
@@ -114,7 +114,7 @@ export default function Page() {
               <p className="src">SADC statement reported 17 Aug 2024; SADC roundtable, Victoria Falls, 28 Nov 2024 (article dated 2 Dec 2024)</p>
             </div>
             <figure className="photo tall px reveal-img">
-              <img src={asset("/assets/img/aerial-oblique.jpg")} alt="The Oribi farm in its dry Namibian setting" loading="lazy" />
+              <img src={asset("/assets/img/aerial-oblique.webp")} alt="The Oribi farm in its dry Namibian setting" loading="lazy" />
               <figcaption>Okahandja · up to 90% less water than field farming</figcaption>
             </figure>
           </div>
@@ -140,7 +140,7 @@ export default function Page() {
         </div>
       </section>
       <section className="band" aria-label="Produce detail">
-        <img src={asset("/assets/img/tex-lettuce-green.jpg")} alt="" loading="lazy" aria-hidden="true" />
+        <img src={asset("/assets/img/tex-lettuce-green.webp")} alt="" loading="lazy" aria-hidden="true" />
         <div className="wrap">
           <div className="sec-label reveal">From data to a crop</div>
           <p className="q reveal" style={{ "--d": ".06s" }}>All of the above is the case for doing it. Okahandja is the evidence that it works.</p>

@@ -14,7 +14,7 @@ export default function Page() {
   return (
     <>
       <section className="page-hero has-img">
-        <div className="bg" data-parallax="0.1"><img src={asset("/assets/img/leeks.jpg")} alt="Leeks growing in the net house, with bushveld beyond" /></div>
+        <div className="bg" data-parallax="0.1"><img src={asset("/assets/img/leeks.webp")} alt="Leeks growing in the net house, with bushveld beyond" /></div>
         <div className="wrap">
           <div className="eyebrow reveal">Supply</div>
           <h1 className="reveal" style={{ "--d": ".08s" }}>A local supplier <em>you can plan around.</em></h1>
@@ -53,7 +53,7 @@ export default function Page() {
         </div>
       </section>
       <section className="band" aria-label="Harvest">
-        <img src={asset("/assets/img/spring-onions.jpg")} alt="" loading="lazy" aria-hidden="true" />
+        <img src={asset("/assets/img/spring-onions.webp")} alt="" loading="lazy" aria-hidden="true" />
         <div className="wrap">
           <div className="sec-label reveal">From the net house</div>
           <p className="q reveal">Harvested in the morning, bunched by hand, and on its way to the shelf the same day it is packed.</p>
@@ -80,17 +80,17 @@ export default function Page() {
           <div className="m-group">
             <div className="m-head reveal"><span className="m-dot now" />Supplying today</div>
             <div className="markets rail">
-              <div className="market reveal" style={{ "--d": ".00s" }}><span className="m-n">01</span><h3>Retail chains</h3><p>National grocery groups, supplied every week of the year, including through Freshmark.</p></div>
-              <div className="market reveal" style={{ "--d": ".06s" }}><span className="m-n">02</span><h3>Wholesale and markets</h3><p>Wholesale buyers including Metro Namibia, and the Namibian Fresh Produce Market.</p></div>
-              <div className="market reveal" style={{ "--d": ".12s" }}><span className="m-n">03</span><h3>Food service</h3><p>Restaurants, caterers and distributors who need consistent leaf and herbs to a fixed specification.</p></div>
+              <div className="market has-photo reveal" style={{ "--d": ".00s" }}><span className="m-photo"><img src={asset("/assets/img/shopper-fridge-900.webp")} alt="A shopper choosing fresh leaf from a supermarket fridge" width={1200} height={800} loading="lazy" decoding="async" /></span><div className="m-body"><span className="m-n">01</span><h3>Retail chains</h3><p>National grocery groups, supplied every week of the year, including through Freshmark.</p></div></div>
+              <div className="market has-photo reveal" style={{ "--d": ".06s" }}><span className="m-photo"><img src={asset("/assets/img/harvest-crates-900.webp")} alt="Crates of freshly cut lettuce at the packhouse" width={1200} height={800} loading="lazy" decoding="async" /></span><div className="m-body"><span className="m-n">02</span><h3>Wholesale and markets</h3><p>Wholesale buyers including Metro Namibia, and the Namibian Fresh Produce Market.</p></div></div>
+              <div className="market has-photo reveal" style={{ "--d": ".12s" }}><span className="m-photo"><img src={asset("/assets/img/herbs-shelf-900.webp")} alt="Packed herbs on a retail shelf" width={1200} height={800} loading="lazy" decoding="async" /></span><div className="m-body"><span className="m-n">03</span><h3>Food service</h3><p>Restaurants, caterers and distributors who need consistent leaf and herbs to a fixed specification.</p></div></div>
             </div>
           </div>
           <div className="m-group">
             <div className="m-head reveal"><span className="m-dot" />Where we are building next</div>
             <div className="markets rail">
-              <div className="market reveal" style={{ "--d": ".00s" }}><span className="m-n">04</span><h3>Hospitality and tourism</h3><p>Lodges, hotels and safari operators, where fresh produce matters to the guest and is hard to source far from town.</p></div>
-              <div className="market reveal" style={{ "--d": ".06s" }}><span className="m-n">05</span><h3>Institutional catering</h3><p>Mining camps, hospitals, schools and other large kitchens that buy on contract and value reliable weekly supply.</p></div>
-              <div className="market reveal" style={{ "--d": ".12s" }}><span className="m-n">06</span><h3>Processing and own label</h3><p>Ready-to-eat salads, own-label packs and value-added lines as the collective moves into processing.</p></div>
+              <div className="market has-photo reveal" style={{ "--d": ".00s" }}><span className="m-photo"><img src={asset("/assets/img/spring-onions-900.webp")} alt="Spring onions growing in the greenhouse" width={1200} height={800} loading="lazy" decoding="async" /></span><div className="m-body"><span className="m-n">04</span><h3>Hospitality and tourism</h3><p>Lodges, hotels and safari operators, where fresh produce matters to the guest and is hard to source far from town.</p></div></div>
+              <div className="market has-photo reveal" style={{ "--d": ".06s" }}><span className="m-photo"><img src={asset("/assets/img/wash-line-900.webp")} alt="Lettuce moving along the wash line" width={1200} height={800} loading="lazy" decoding="async" /></span><div className="m-body"><span className="m-n">05</span><h3>Institutional catering</h3><p>Mining camps, hospitals, schools and other large kitchens that buy on contract and value reliable weekly supply.</p></div></div>
+              <div className="market has-photo reveal" style={{ "--d": ".12s" }}><span className="m-photo"><img src={asset("/assets/img/cos-pack-900.webp")} alt="Packed cos lettuce ready for dispatch" width={1200} height={800} loading="lazy" decoding="async" /></span><div className="m-body"><span className="m-n">06</span><h3>Processing and own label</h3><p>Ready-to-eat salads, own-label packs and value-added lines as the collective moves into processing.</p></div></div>
             </div>
           </div>
           <div className="supply-contact reveal">

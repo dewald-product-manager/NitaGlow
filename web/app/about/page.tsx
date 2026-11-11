@@ -16,7 +16,7 @@ export default function Page() {
   return (
     <>
       <section className="page-hero has-img">
-        <div className="bg" data-parallax="0.1"><img src={asset("/assets/img/beds-wide.jpg")} alt="Rows of green and red lettuce under the greenhouse roof" /></div>
+        <div className="bg" data-parallax="0.1"><img src={asset("/assets/img/beds-wide.webp")} alt="Rows of green and red lettuce under the greenhouse roof" /></div>
         <div className="wrap">
           <div className="eyebrow reveal">About</div>
           <h1 className="reveal" style={{ "--d": ".08s" }}>A collective building Namibia's capacity to <em>grow and process its own food.</em></h1>
@@ -50,18 +50,18 @@ export default function Page() {
         <div className="wrap">
           <div className="grid g2">
             <figure className="photo tall px reveal-img">
-              <img src={asset("/assets/img/batch-portrait.jpg")} alt="A grower in a green overall crouching beside a raft bed, with a hand-written batch sign" loading="lazy" style={{ objectPosition: "50% 0%" }} />
+              <img src={asset("/assets/img/batch-portrait.webp")} alt="A grower in a green overall crouching beside a raft bed, with a hand-written batch sign" loading="lazy" style={{ objectPosition: "50% 0%" }} />
               <figcaption>On the greenhouse floor</figcaption>
             </figure>
             <figure className="photo tall px reveal-img" style={{ transitionDelay: ".12s" }}>
-              <img src={asset("/assets/img/team-hairnets.jpg")} alt="Two growers in hairnets tending lettuce in the greenhouse" loading="lazy" style={{ objectPosition: "62% 50%" }} />
+              <img src={asset("/assets/img/team-hairnets.webp")} alt="Two growers in hairnets tending lettuce in the greenhouse" loading="lazy" style={{ objectPosition: "62% 50%" }} />
               <figcaption>35 people work on the farm, 22 in permanent jobs</figcaption>
             </figure>
           </div>
         </div>
       </section>
       <section className="band" aria-label="What we grow">
-        <img src={asset("/assets/img/tex-herbs-dark.jpg")} alt="" loading="lazy" aria-hidden="true" />
+        <img src={asset("/assets/img/tex-herbs-dark.webp")} alt="" loading="lazy" aria-hidden="true" />
         <div className="wrap">
           <div className="sec-label reveal">What this is for</div>
           <p className="q reveal" style={{ "--d": ".06s" }}>Operators first, investors second. Everyone here has run something before.</p>
@@ -111,7 +111,7 @@ export default function Page() {
                 <h3>Bravura</h3>
                 <p>Bravura is a stakeholder in Oribi's projects and part of the founding team. Our chairman, Willem Bodenstein, heads Bravura Namibia, the Windhoek office of the Bravura advisory group, which supports structuring, governance and investor relationships.</p>
                 <ul className="chips"><li>Structuring</li><li>Governance</li><li>Investor relationships</li></ul>
-                <span className="lead"><img src={asset("/assets/img/team-willem-bodenstein.jpg")} alt="" width={44} height={44} loading="lazy" decoding="async" /><span>Led by Willem Bodenstein<small>Chairman, Oribi · Head of Bravura Namibia</small></span></span>
+                <span className="lead"><img src={asset("/assets/img/team-willem-bodenstein.webp")} alt="" width={44} height={44} loading="lazy" decoding="async" /><span>Led by Willem Bodenstein<small>Chairman, Oribi · Head of Bravura Namibia</small></span></span>
               </div>
             </article>
             <article className="ally reveal" style={{ "--d": ".1s" }}>
@@ -121,12 +121,12 @@ export default function Page() {
                 <h3>SolarSaver</h3>
                 <p>SolarSaver finances, builds and operates solar systems for businesses across southern Africa, so clients pay for the power rather than the equipment. It supplies the off-grid solar system that runs the Oribi farm, backed by a generator, and its renewable energy strategy scales with each new project.</p>
                 <ul className="chips"><li>Off-grid solar</li><li>Generator backup</li><li>Renewable strategy that scales</li></ul>
-                <span className="lead"><img src={asset("/assets/img/team-stuart-batchelor.jpg")} alt="" width={44} height={44} loading="lazy" decoding="async" /><span>Led by Stuart Batchelor<small>Director of SolarSaver</small></span></span>
+                <span className="lead"><img src={asset("/assets/img/team-stuart-batchelor.webp")} alt="" width={44} height={44} loading="lazy" decoding="async" /><span>Led by Stuart Batchelor<small>Director of SolarSaver</small></span></span>
               </div>
             </article>
           </div>
           <figure className="photo cine px reveal-img" style={{ marginTop: "clamp(28px,3.4vw,44px)" }}>
-            <img src={asset("/assets/img/aerial-solar.jpg")} alt="Aerial view of the Oribi farm: rows of solar panels beside the greenhouse bays, net house and packhouse, with bushveld around them" width={1080} height={608} loading="lazy" decoding="async" />
+            <img src={asset("/assets/img/aerial-solar.webp")} alt="Aerial view of the Oribi farm: rows of solar panels beside the greenhouse bays, net house and packhouse, with bushveld around them" width={1080} height={608} loading="lazy" decoding="async" />
             <figcaption>The solar field beside the greenhouses at Okahandja</figcaption>
           </figure>
         </div>

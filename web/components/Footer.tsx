@@ -1,3 +1,4 @@
+import { Arrow } from './Arrow';
 import { asset } from '@/lib/site';
 import Link from 'next/link';
 import { Wordmark } from './Brand';
@@ -49,14 +50,14 @@ export function Footer() {
         </div>
         <div className="f-bottom">
           <p className="disclaimer">
-            This website is for information only. It is not an offer or invitation to invest, and it is not financial,
-            legal or tax advice. Participation in any Oribi project is agreed in conversation and subject to formal
+            This website is for information only. Participation in any Oribi project is agreed in conversation and subject to formal
             documentation. Oribi figures describe capacity and structure, not sales results; third-party figures are
             credited to their sources.
           </p>
           <a className="made-by" href="https://www.terrahealthtech.co.za" target="_blank" rel="noopener">
-            <span>Website by</span>
+            <span>Bespoke website by</span>
             <img src={asset('/assets/img/terrahealthtech-white.svg')} alt="Terrahealthtech" width={1197} height={816} loading="lazy" />
+            <span className="mb-cta">Get yours <Arrow /></span>
           </a>
         </div>
         <div className="legal">

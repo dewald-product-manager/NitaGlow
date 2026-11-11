@@ -16,7 +16,7 @@ export default function Page() {
   return (
     <>
       <section className="page-hero has-img">
-        <div className="bg" data-parallax="0.1"><img src={asset("/assets/img/aerial-oblique.jpg")} alt="Aerial view of the Oribi farm in its dry Namibian setting" /></div>
+        <div className="bg" data-parallax="0.1"><img src={asset("/assets/img/aerial-oblique.webp")} alt="Aerial view of the Oribi farm in its dry Namibian setting" /></div>
         <div className="wrap">
           <div className="eyebrow reveal">Partnerships and investment</div>
           <h1 className="reveal" style={{ "--d": ".08s" }}>A team that has <em>already built it.</em></h1>
@@ -89,11 +89,11 @@ export default function Page() {
           <p className="words wide">Investors back <em>execution.</em> Oribi has built the first asset, runs it on data, and is structuring the next.</p>
           <div className="prod-grid" style={{ marginTop: "clamp(48px,7vw,96px)" }}>
             <figure className="photo a px reveal-img">
-              <img src={asset("/assets/img/beds-wide.jpg")} alt="Long rows of lettuce on raft beds under the greenhouse roof" loading="lazy" />
+              <img src={asset("/assets/img/beds-wide.webp")} alt="Long rows of lettuce on raft beds under the greenhouse roof" loading="lazy" />
               <figcaption>Aquaponic greenhouse</figcaption>
             </figure>
             <figure className="photo b px reveal-img" style={{ transitionDelay: ".1s" }}>
-              <img src={asset("/assets/img/team-hairnets.jpg")} alt="Growers working along the lettuce raft beds in the greenhouse" loading="lazy" style={{ objectPosition: "60% 50%" }} />
+              <img src={asset("/assets/img/team-hairnets.webp")} alt="Growers working along the lettuce raft beds in the greenhouse" loading="lazy" style={{ objectPosition: "60% 50%" }} />
               <figcaption>35 people, 22 permanent</figcaption>
             </figure>
           </div>
@@ -152,7 +152,7 @@ export default function Page() {
         </div>
       </section>
       <section className="band" aria-label="The opportunity">
-        <img src={asset("/assets/img/tex-lettuce-rows.jpg")} alt="" loading="lazy" aria-hidden="true" />
+        <img src={asset("/assets/img/tex-lettuce-rows.webp")} alt="" loading="lazy" aria-hidden="true" />
         <div className="wrap">
           <div className="sec-label reveal">The thesis in one line</div>
           <p className="q reveal" style={{ "--d": ".06s" }}>Build where the food is already being bought, and grow it closer than the next truck can.</p>

@@ -4,6 +4,7 @@
  */
 import { basePath } from './site';
 import { initEnquiryForm } from './enquiry';
+import { Soundtrack, BAR } from './sound';
 
 type Cleanup = () => void;
 
@@ -333,19 +334,29 @@ export function initEffects(): Cleanup {
       /* MP4 (H.264) is decoded by the graphics chip on almost every device, which keeps scrolling smooth */
       const mp4 = film.canPlayType('video/mp4; codecs="avc1.640029"') !== '';
       film.preload = 'auto';
-      /* the poster is the first clean frame of the aerial shot; the film starts on that same frame */
+      /* start one beat in, on the first clean frame of the aerial shot */
       film.addEventListener('loadedmetadata', () => { if (film.currentTime < 0.1) film.currentTime = (60 / 97.5); }, { once: true });
       film.src = `${film.dataset.src ?? ''}-${size}.${mp4 ? 'mp4' : 'webm'}`;
       let inView = true;
       const play = () => {
         if (inView && !document.hidden) film.play().catch(() => undefined);
       };
-      /* the poster stays until the film is actually moving, so the hand-over never shows a stall */
+      /* The photograph stays until the film is actually moving. If the film stalls, it fades back to
+         the photograph until it is moving again; if it fails to load, the photograph simply stays. */
+      let stallTimer = 0;
+      const show = () => { window.clearTimeout(stallTimer); film.classList.add('playing'); };
       const onPlaying = () => {
-        if (film.readyState >= 3) film.classList.add('playing');
-        else film.addEventListener('canplaythrough', () => film.classList.add('playing'), { once: true });
+        if (film.readyState >= 3) show();
+        else film.addEventListener('canplaythrough', show, { once: true });
       };
+      const onWaiting = () => {
+        window.clearTimeout(stallTimer);
+        stallTimer = window.setTimeout(() => { if (film.readyState < 3) film.classList.remove('playing'); }, 900);
+      };
+      const onFail = () => { window.clearTimeout(stallTimer); film.classList.remove('playing'); film.removeAttribute('src'); film.load(); };
       film.addEventListener('playing', onPlaying);
+      film.addEventListener('waiting', onWaiting);
+      film.addEventListener('error', onFail, { once: true });
       const filmWatch = new IntersectionObserver(([e]) => {
         inView = e.isIntersecting;
         if (inView) play();
@@ -357,6 +368,8 @@ export function initEffects(): Cleanup {
       disposers.push(() => {
         filmWatch.disconnect();
         film.removeEventListener('playing', onPlaying);
+        film.removeEventListener('waiting', onWaiting);
+        window.clearTimeout(stallTimer);
         document.removeEventListener('visibilitychange', onVisibility);
         film.pause();
       });
@@ -367,69 +380,51 @@ export function initEffects(): Cleanup {
      visit from another page of the site. Browsers may hold sound until the first tap or key. */
   const toggle = document.querySelector<HTMLButtonElement>('.sound-toggle');
   if (toggle) {
-    type SoundWindow = Window & { __oribiSound?: HTMLAudioElement; __oribiSoundTried?: boolean };
+    type SoundWindow = Window & { __oribiSound?: Soundtrack; __oribiSoundTried?: boolean };
     const w = window as SoundWindow;
-    const audio = w.__oribiSound ?? new Audio();
-    w.__oribiSound = audio;
-    if (!audio.src) {
-      const opus = audio.canPlayType('audio/webm; codecs="opus"') === 'probably';
-      audio.src = `${toggle.dataset.src ?? ''}.${opus ? 'webm' : 'm4a'}`;
-      audio.preload = 'auto';
-      audio.volume = 0.6;
+    if (!w.__oribiSound) {
+      const probe = document.createElement('audio');
+      const opus = probe.canPlayType('audio/webm; codecs="opus"') === 'probably';
+      w.__oribiSound = new Soundtrack(`${toggle.dataset.src ?? ''}.${opus ? 'webm' : 'm4a'}`);
     }
+    const audio = w.__oribiSound;
+    audio.load().catch(() => undefined);
     toggle.hidden = false;
     const label = toggle.querySelector('.st-label');
     const show = () => {
-      const on = !audio.paused && !audio.ended;
+      const on = audio.playing;
       toggle.setAttribute('aria-pressed', String(on));
       toggle.classList.toggle('on', on);
       toggle.classList.remove('waiting');
       if (label) label.textContent = on ? 'Sound on' : 'Sound off';
       toggle.setAttribute('aria-label', on ? 'Turn the soundtrack off' : 'Play the soundtrack');
     };
-    let fade = 0;
-    const fadeTo = (target: number, ms: number, done?: () => void) => {
-      window.cancelAnimationFrame(fade);
-      const from = audio.volume;
-      const start = performance.now();
-      const step = (now: number) => {
-        const k = Math.min(1, (now - start) / ms);
-        audio.volume = from + (target - from) * k;
-        if (k < 1) fade = window.requestAnimationFrame(step);
-        else done?.();
-      };
-      fade = window.requestAnimationFrame(step);
-    };
-    /* The film is cut on the soundtrack's bar grid (97.5 bpm): every dissolve lands on a bar line.
-       The music starts in step with the film's bar phase instead of jumping the film, and a gentle
-       playback-rate nudge keeps the two locked together without a visible jump. */
-    const BAR = (4 * 60) / 97.5;
+    disposers.push(audio.onChange(show) as () => void);
+    /* The film is cut on the soundtrack's bar grid (97.5 bpm): every dissolve lands on a bar line,
+       and the music loops on whole bars. The music starts in step with the film's bar phase instead
+       of jumping the film, and a gentle playback-rate nudge keeps the two locked together. */
     let lock = 0;
     const keepInStep = () => {
       window.clearInterval(lock);
       if (!film) return;
       lock = window.setInterval(() => {
-        if (audio.paused || audio.ended || film.paused) {
+        if (!audio.playing || film.paused) {
           film.playbackRate = 1;
           return;
         }
-        let d = ((film.currentTime - audio.currentTime) % BAR + BAR) % BAR;
+        let d = ((film.currentTime - audio.time) % BAR + BAR) % BAR;
         if (d > BAR / 2) d -= BAR;
         film.playbackRate = Math.abs(d) < 0.03 ? 1 : 1 - Math.max(-0.06, Math.min(0.06, d * 0.6));
       }, 400);
     };
-    const start = (fromTop: boolean) => {
-      if (fromTop) audio.currentTime = film && !film.paused ? film.currentTime % BAR : 0;
-      audio.volume = 0;
+    const start = () => {
       keepInStep();
-      return audio.play().then(() => fadeTo(0.6, 1400));
+      return audio.start(() => (film && !film.paused ? film.currentTime % BAR : 0), 0.6, 1400);
     };
     disposers.push(() => window.clearInterval(lock));
-    const stop = () => fadeTo(0, 500, () => audio.pause());
-    ['play', 'pause', 'ended'].forEach((ev) => listen(audio, ev, show));
     listen(toggle, 'click', () => {
-      if (!audio.paused && !audio.ended) stop();
-      else start(audio.ended || audio.currentTime === 0).catch(() => undefined);
+      if (audio.playing) audio.stop(500);
+      else start().catch(() => undefined);
     });
 
     const navType = (performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined)?.type;
@@ -444,7 +439,7 @@ export function initEffects(): Cleanup {
     const landing = !w.__oribiSoundTried && !saveData && (navType === 'reload' || !fromSite);
     w.__oribiSoundTried = true;
     if (landing) {
-      start(true).catch(() => {
+      start().catch(() => {
         /* held by the browser: start on the first tap or key press on this page, unless it opens a link */
         toggle.classList.add('waiting');
         if (label) label.textContent = 'Tap for sound';
@@ -452,7 +447,7 @@ export function initEffects(): Cleanup {
           off();
           const t = e.target as Element | null;
           if (t?.closest('a, .sound-toggle')) return;
-          start(true).catch(() => undefined);
+          start().catch(() => undefined);
         };
         const opts = { capture: true } as AddEventListenerOptions;
         const off = () => {
@@ -467,8 +462,7 @@ export function initEffects(): Cleanup {
     show();
     if (toggle.classList.contains('waiting') && label) label.textContent = 'Tap for sound';
     disposers.push(() => {
-      window.cancelAnimationFrame(fade);
-      if (!audio.paused) fadeTo(0, 600, () => audio.pause());
+      if (audio.playing) audio.stop(600);
     });
   }
 

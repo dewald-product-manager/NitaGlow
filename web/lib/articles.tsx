@@ -24,7 +24,7 @@ export const articles: Article[] = [
       'Fish, bacteria and plants sharing one body of water. Why the method suits a dry country, what fish cannot supply on their own, and why most commercial systems struggle.',
     date: 'November 2026',
     read: '5 minute read',
-    image: '/assets/img/raft-red.jpg',
+    image: '/assets/img/raft-red.webp',
     imageAlt: 'A raft of red oak lettuce seedlings floating on the water in an Oribi greenhouse bay',
     body: (
       <>
@@ -100,7 +100,7 @@ export const articles: Article[] = [
       'A lettuce keeps breathing after it is cut, and warmth makes it breathe faster. What that means for produce trucked 1,600 kilometres, and for produce grown 70 kilometres away.',
     date: 'November 2026',
     read: '4 minute read',
-    image: '/assets/img/spring-onions.jpg',
+    image: '/assets/img/spring-onions.webp',
     imageAlt: 'Spring onions being bunched by hand at harvest on the Oribi farm',
     body: (
       <>

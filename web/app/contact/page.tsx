@@ -14,7 +14,7 @@ export default function Page() {
   return (
     <>
       <section className="page-hero has-img">
-        <div className="bg" data-parallax="0.1"><img src={asset("/assets/img/team-hairnets.jpg")} alt="Two Oribi growers in hairnets tending lettuce in the greenhouse" /></div>
+        <div className="bg" data-parallax="0.1"><img src={asset("/assets/img/team-hairnets.webp")} alt="Two Oribi growers in hairnets tending lettuce in the greenhouse" /></div>
         <div className="wrap">
           <div className="eyebrow reveal">Contact</div>
           <h1 className="reveal" style={{ "--d": ".08s" }}>Talk to the <em>right person first.</em></h1>
@@ -28,7 +28,7 @@ export default function Page() {
           <h2 className="reveal" style={{ maxWidth: "20ch" }}>Pick the route that <em>fits your question.</em></h2>
           <div className="articles route-cards rail">
             <article className="article-card route-card reveal" style={{ "--d": "0.00s" }}>
-              <span className="photo std"><img src={asset("/assets/img/harvest-crates-900.jpg")} alt="Crates of freshly cut lettuce at the packhouse" loading="lazy" decoding="async" /></span>
+              <span className="photo std"><img src={asset("/assets/img/harvest-crates-900.webp")} alt="Crates of freshly cut lettuce at the packhouse" loading="lazy" decoding="async" /></span>
               <div className="ac-body">
                 <span className="ac-meta"><span>Route 01</span></span>
                 <h3 className="ac-title">Supply and orders</h3>
@@ -37,7 +37,7 @@ export default function Page() {
               </div>
             </article>
             <article className="article-card route-card reveal" style={{ "--d": "0.08s" }}>
-              <span className="photo std"><img src={asset("/assets/img/aerial-blue-900.jpg")} alt="Aerial view of the Oribi greenhouse bays and net house" loading="lazy" decoding="async" /></span>
+              <span className="photo std"><img src={asset("/assets/img/aerial-blue-900.webp")} alt="Aerial view of the Oribi greenhouse bays and net house" loading="lazy" decoding="async" /></span>
               <div className="ac-body">
                 <span className="ac-meta"><span>Route 02</span></span>
                 <h3 className="ac-title">Partnerships and investment</h3>
@@ -46,7 +46,7 @@ export default function Page() {
               </div>
             </article>
             <article className="article-card route-card reveal" style={{ "--d": "0.16s" }}>
-              <span className="photo std"><img src={asset("/assets/img/team-hairnets-900.jpg")} alt="Growers working along the raft beds in the greenhouse" loading="lazy" decoding="async" /></span>
+              <span className="photo std"><img src={asset("/assets/img/team-hairnets-900.webp")} alt="Growers working along the raft beds in the greenhouse" loading="lazy" decoding="async" /></span>
               <div className="ac-body">
                 <span className="ac-meta"><span>Route 03</span></span>
                 <h3 className="ac-title">Everything else</h3>
@@ -58,7 +58,7 @@ export default function Page() {
         </div>
       </section>
       <section className="band" aria-label="Visit the farm">
-        <img src={asset("/assets/img/aerial-oblique.jpg")} alt="" loading="lazy" aria-hidden="true" />
+        <img src={asset("/assets/img/aerial-oblique.webp")} alt="" loading="lazy" aria-hidden="true" />
         <div className="wrap">
           <div className="sec-label reveal">Come and see it</div>
           <p className="q reveal" style={{ "--d": ".06s" }}>The quickest way to understand the asset is to stand in it.</p>
@@ -86,11 +86,11 @@ export default function Page() {
           </div>
           <div className="grid g2" style={{ marginTop: "clamp(40px,5vw,64px)" }}>
             <figure className="photo std px reveal-img">
-              <img src={asset("/assets/img/net-house-packing-900.jpg")} alt="A team member packing herbs in the net house" loading="lazy" />
+              <img src={asset("/assets/img/net-house-packing-900.webp")} alt="A team member packing herbs in the net house" loading="lazy" />
               <figcaption>The packhouse</figcaption>
             </figure>
             <figure className="photo std px reveal-img" style={{ transitionDelay: ".12s" }}>
-              <img src={asset("/assets/img/aerial-blue-900.jpg")} alt="Aerial view of the Oribi greenhouse bays and net house" loading="lazy" />
+              <img src={asset("/assets/img/aerial-blue-900.webp")} alt="Aerial view of the Oribi greenhouse bays and net house" loading="lazy" />
               <figcaption>The Okahandja site</figcaption>
             </figure>
           </div>

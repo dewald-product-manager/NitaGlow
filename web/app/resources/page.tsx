@@ -46,7 +46,7 @@ export default function Page() {
   return (
     <>
       <section className="page-hero has-img">
-        <div className="bg" data-parallax="0.1"><img src={asset('/assets/img/greenhouse-rows.jpg')} alt="Inside a greenhouse bay: raft beds of green and red lettuce under the shade roof" fetchPriority="high" /></div>
+        <div className="bg" data-parallax="0.1"><img src={asset('/assets/img/greenhouse-rows.webp')} alt="Inside a greenhouse bay: raft beds of green and red lettuce under the shade roof" fetchPriority="high" /></div>
         <div className="wrap">
           <div className="eyebrow reveal">Resources</div>
           <h1 className="reveal" style={{ '--d': '.08s' }}>Read up before <em>you visit.</em></h1>

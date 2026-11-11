@@ -31,7 +31,7 @@ export function NextUp({ href, title, land: pick }: { href: string; title: strin
         <img
           className="hz-land"
           src={asset(`/assets/img/${land}.webp`)}
-          srcSet={`${asset(`/assets/img/${land}-1280.webp`)} 1280w, ${asset(`/assets/img/${land}.webp`)} 2560w`}
+          srcSet={`${asset(`/assets/img/${land}-1280.webp`)} 1280w, ${asset(`/assets/img/${land}.webp`)} 1920w`}
           sizes="(max-width: 860px) 180vw, 100vw"
           alt=""
           loading="lazy"

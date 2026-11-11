@@ -7,7 +7,7 @@ export const coverage = [
     when: 'November 2025',
     title: 'Namibian aquaponics group geared for regional expansion',
     url: 'https://www.hortidaily.com/article/9786653/namibian-aquaponics-group-geared-for-regional-expansion',
-    img: '/assets/img/press-hortidaily.jpg',
+    img: '/assets/img/press-hortidaily.webp',
     alt: 'The Oribi team in the greenhouse with a freshly harvested butter lettuce',
   },
   {
@@ -15,7 +15,7 @@ export const coverage = [
     when: 'October to December 2025 issue',
     title: 'Oribi Aquaponics scales up for regional market dominance',
     url: 'https://namibianfarming.com/oribi-aquaponics-scales-up-for-regional-market-dominance/',
-    img: '/assets/img/press-namibian-farmer.jpg',
+    img: '/assets/img/press-namibian-farmer.webp',
     alt: 'Aerial view of the Oribi greenhouse bays outside Okahandja',
   },
   {
@@ -23,7 +23,7 @@ export const coverage = [
     when: 'Feature',
     title: 'Growing beyond borders: Namibia’s Oribi Aquaponics takes its next leap',
     url: 'https://www.proagrimedia.com/innovation/growing-beyond-borders-namibias-oribi-aquaponics-takes-its-next-leap/',
-    img: '/assets/img/press-proagri.jpg',
+    img: '/assets/img/press-proagri.webp',
     alt: 'Rows of butter lettuce growing in the Oribi greenhouse',
   },
   {
@@ -31,7 +31,7 @@ export const coverage = [
     when: 'Report',
     title: 'Aquaponics lettuce grower supplies major retailer in Namibia',
     url: 'https://www.hortidaily.com/article/9576879/aquaponics-lettuce-grower-supplies-major-retailer-in-namibia/',
-    img: '/assets/img/press-freshplaza.jpg',
+    img: '/assets/img/press-freshplaza.webp',
     alt: 'Two Oribi team members bunching spring onions beside a seedling raft',
   },
 ];
