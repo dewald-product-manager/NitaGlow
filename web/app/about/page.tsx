@@ -62,14 +62,14 @@ export default function Page() {
         </div>
       </section>
       <section className="band" aria-label="What we grow">
-        <img src={asset("/assets/img/tex-microgreens.jpg")} alt="" loading="lazy" aria-hidden="true" />
+        <img src={asset("/assets/img/tex-herbs-dark.jpg")} alt="" loading="lazy" aria-hidden="true" />
         <div className="wrap">
           <div className="sec-label reveal">What this is for</div>
           <p className="q reveal" style={{ "--d": ".06s" }}>Operators first, investors second. Everyone here has run something before.</p>
           <p className="by reveal" style={{ "--d": ".12s" }}>Oribi Collective</p>
         </div>
       </section>
-      <section className="section navy">
+      <section className="section">
         <div className="wrap">
           <div className="sec-label reveal"><b>04</b> Timeline</div>
           <h2 className="reveal">Three years in, <em>and just getting started.</em></h2>
@@ -97,7 +97,7 @@ export default function Page() {
           </ol>
         </div>
       </section>
-      <section className="section tint" id="partners">
+      <section className="section navy" id="partners">
         <div className="wrap">
           <div className="sec-label reveal"><b>05</b> Stakeholders and strategic partners</div>
           <div className="p-head">

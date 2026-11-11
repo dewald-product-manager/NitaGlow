@@ -253,6 +253,9 @@ export function initEffects(): Cleanup {
         const r = sec.getBoundingClientRect();
         const p = clamp(-r.top / (r.height - vh), 0, 1);
         parts.target = clamp(p / 0.92, 0, 1);
+        /* once the last photo is in place and the page carries on down, the progress line fades out */
+        const out = clamp((p - 0.9) / 0.1, 0, 1);
+        writes.push(() => sec.style.setProperty('--hx', out.toFixed(3)));
         if (!glide) glide = window.requestAnimationFrame(glideStep);
       });
 
@@ -321,15 +324,23 @@ export function initEffects(): Cleanup {
     const skip = reduce || !!conn?.saveData || /2g$/.test(conn?.effectiveType ?? '');
     if (!skip) {
       film.muted = true;
-      const size = window.innerWidth >= 1100 ? '1080' : '720';
+      /* 1080p only for large, sharp screens on a fast connection; everything else gets the lighter 720p file */
+      const px = window.innerWidth * Math.min(2, window.devicePixelRatio || 1);
+      const fast = !conn?.effectiveType || conn.effectiveType === '4g';
+      const size = px >= 1800 && window.innerWidth >= 1100 && fast ? '1080' : '720';
       /* MP4 (H.264) is decoded by the graphics chip on almost every device, which keeps scrolling smooth */
       const mp4 = film.canPlayType('video/mp4; codecs="avc1.640029"') !== '';
+      film.preload = 'auto';
       film.src = `${film.dataset.src ?? ''}-${size}.${mp4 ? 'mp4' : 'webm'}`;
       let inView = true;
       const play = () => {
         if (inView && !document.hidden) film.play().catch(() => undefined);
       };
-      const onPlaying = () => film.classList.add('playing');
+      /* the poster stays until the film is actually moving, so the hand-over never shows a stall */
+      const onPlaying = () => {
+        if (film.readyState >= 3) film.classList.add('playing');
+        else film.addEventListener('canplaythrough', () => film.classList.add('playing'), { once: true });
+      };
       film.addEventListener('playing', onPlaying);
       const filmWatch = new IntersectionObserver(([e]) => {
         inView = e.isIntersecting;

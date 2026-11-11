@@ -205,11 +205,11 @@ export default function Page() {
             <div className="story-media" aria-hidden="true">
               <div className="count">01 / 05</div>
               <figure>
-                <img src={asset("/assets/img/tilapia-hands-900.jpg")} alt="" loading="lazy" decoding="async" style={{ objectPosition: "50% 45%" }} />
+                <img src={asset("/assets/img/tilapia-school.jpg")} alt="" loading="lazy" decoding="async" style={{ objectPosition: "50% 50%" }} />
                 <figcaption><small>Fish</small>Red tilapia, the nutrient base</figcaption>
               </figure>
               <figure>
-                <img src={asset("/assets/img/fish-tanks-900.jpg")} alt="" loading="lazy" decoding="async" style={{ objectPosition: "50% 55%" }} />
+                <img src={asset("/assets/img/fish-tanks.jpg")} alt="" loading="lazy" decoding="async" style={{ objectPosition: "50% 55%" }} />
                 <figcaption><small>Recirculating water</small>Tested in every system</figcaption>
               </figure>
               <figure>
@@ -217,11 +217,11 @@ export default function Page() {
                 <figcaption><small>Floating rafts</small>Cos lettuce, white roots grown in water</figcaption>
               </figure>
               <figure>
-                <img src={asset("/assets/img/wash-line-900.jpg")} alt="" loading="lazy" decoding="async" style={{ objectPosition: "50% 65%" }} />
-                <figcaption><small>High-care packhouse</small>Washed, dried and packed on the farm</figcaption>
+                <img src={asset("/assets/img/wash-line.jpg")} alt="" loading="lazy" decoding="async" style={{ objectPosition: "50% 65%" }} />
+                <figcaption><small>Wash and pack</small>Washed, dried and packed on the farm</figcaption>
               </figure>
               <figure>
-                <img src={asset("/assets/img/spinach-shelf-900.jpg")} alt="" loading="lazy" decoding="async" style={{ objectPosition: "50% 40%" }} />
+                <img src={asset("/assets/img/shopper-fridge.jpg")} alt="" loading="lazy" decoding="async" style={{ objectPosition: "60% 50%" }} />
                 <figcaption><small>On the shelf</small>Kept cold all the way to the store</figcaption>
               </figure>
             </div>
@@ -243,7 +243,7 @@ export default function Page() {
               </div>
               <div className="story-step">
                 <div className="no">04</div>
-                <h3>Pack</h3>
+                <h3>Wash and pack</h3>
                 <p>Leaves are washed, dried and packed on the farm in a high-care facility.</p>
               </div>
               <div className="story-step">
@@ -321,8 +321,8 @@ export default function Page() {
       <section className="section">
         <div className="wrap">
           <figure className="photo pano px reveal-img" style={{ marginBottom: "clamp(18px,2.2vw,30px)" }}>
-            <img src={asset("/assets/img/greenhouse-panorama.jpg")} alt="Inside a greenhouse bay: two long raft beds of green and red lettuce either side of a central walkway, under shade netting" width={1080} height={321} loading="lazy" decoding="async" />
-            <figcaption>One of the greenhouse bays, raft beds either side</figcaption>
+            <img src={asset("/assets/img/greenhouse-rows.jpg")} alt="Inside a greenhouse bay: raft beds of green and red lettuce under the shade roof" width={2560} height={1440} loading="lazy" decoding="async" />
+            <figcaption>Raft beds of green and red lettuce, under the shade roof</figcaption>
           </figure>
           <div className="grid g2">
             <figure className="photo std px reveal-img">

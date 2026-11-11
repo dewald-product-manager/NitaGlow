@@ -61,27 +61,27 @@ export default function Page() {
           </div>
           <div className="varieties rail small">
             <figure className="photo sq reveal-img" style={{ transitionDelay: "0.00s" }}>
-              <img src={asset("/assets/img/variety-butter.jpg")} alt="A head of butter lettuce held up in the greenhouse, soft cupped leaves" width={450} height={450} loading="lazy" decoding="async" />
+              <img src={asset("/assets/img/variety-butter.jpg")} alt="A head of butter lettuce held up in the greenhouse, soft cupped leaves" width={900} height={900} loading="lazy" decoding="async" />
               <figcaption>Butter</figcaption>
             </figure>
             <figure className="photo sq reveal-img" style={{ transitionDelay: "0.06s" }}>
-              <img src={asset("/assets/img/variety-batavia.jpg")} alt="A batavia lettuce in the bed, crisp upright leaves with ruffled edges" width={450} height={450} loading="lazy" decoding="async" />
+              <img src={asset("/assets/img/variety-batavia.jpg")} alt="A batavia lettuce in the bed, crisp upright leaves with ruffled edges" width={900} height={900} loading="lazy" decoding="async" />
               <figcaption>Batavia</figcaption>
             </figure>
             <figure className="photo sq reveal-img" style={{ transitionDelay: "0.12s" }}>
-              <img src={asset("/assets/img/variety-oak.jpg")} alt="A green oak leaf lettuce lifted from its raft, roots still on" width={450} height={450} loading="lazy" decoding="async" />
+              <img src={asset("/assets/img/variety-oak.jpg")} alt="A green oak leaf lettuce lifted from its raft, roots still on" width={900} height={900} loading="lazy" decoding="async" />
               <figcaption>Oak leaf</figcaption>
             </figure>
             <figure className="photo sq reveal-img" style={{ transitionDelay: "0.18s" }}>
-              <img src={asset("/assets/img/variety-lollo.jpg")} alt="A frilled green lollo lettuce held above the raft beds" width={450} height={450} loading="lazy" decoding="async" />
+              <img src={asset("/assets/img/variety-lollo.jpg")} alt="A frilled green lollo lettuce held above the raft beds" width={900} height={900} loading="lazy" decoding="async" />
               <figcaption>Lollo</figcaption>
             </figure>
             <figure className="photo sq reveal-img" style={{ transitionDelay: "0.24s" }}>
-              <img src={asset("/assets/img/variety-red.jpg")} alt="Red lettuce heads laid out on a white table at harvest" width={450} height={450} loading="lazy" decoding="async" />
+              <img src={asset("/assets/img/variety-red.jpg")} alt="Red lettuce heads laid out on a white table at harvest" width={900} height={900} loading="lazy" decoding="async" />
               <figcaption>Red lettuce</figcaption>
             </figure>
             <figure className="photo sq reveal-img" style={{ transitionDelay: "0.30s" }}>
-              <img src={asset("/assets/img/variety-lollo-heads.jpg")} alt="Whole heads of frilled green lettuce laid out after harvest" width={450} height={450} loading="lazy" decoding="async" />
+              <img src={asset("/assets/img/variety-lollo-heads.jpg")} alt="Whole heads of frilled green lettuce laid out after harvest" width={900} height={900} loading="lazy" decoding="async" />
               <figcaption>Lollo heads</figcaption>
             </figure>
           </div>
@@ -109,7 +109,7 @@ export default function Page() {
                 <p>Washed and ready to eat. Butter and Cos are also sold as whole heads.</p>
                 <ul className="chips"><li>Butter</li><li>Red Butter</li><li>Crisp</li><li>Frilly</li><li>Red Oak</li><li>Green Oak</li><li>Lolla Rosso</li><li>Cos</li><li>Little Gem</li><li>Mixed Leaf</li><li>Crispy Crunch</li><li>Lettuce &amp; Herb Mix</li></ul>
               </div>
-              <figure className="lc-img"><img src={asset("/assets/img/variety-red.jpg")} alt="Red lettuce heads laid out at harvest" width={450} height={450} loading="lazy" decoding="async" /></figure>
+              <figure className="lc-img"><img src={asset("/assets/img/variety-red.jpg")} alt="Red lettuce heads laid out at harvest" width={900} height={900} loading="lazy" decoding="async" /></figure>
             </article>
             <article className="line-card reveal" style={{ "--d": ".06s" }}>
               <div className="lc-top"><span className="ico-chip"><Icon name="leaf" /></span><span className="lc-pack">Pillow packs</span></div>

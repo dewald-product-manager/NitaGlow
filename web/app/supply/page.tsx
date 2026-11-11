@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { Arrow } from '@/components/Arrow';
 import { CtaBand } from '@/components/CtaBand';
-import { PartnerWall } from '@/components/Partners';
+import { PartnerMarquee } from '@/components/Partners';
 import { NextUp } from '@/components/NextUp';
 import { asset } from '@/lib/site';
 
@@ -67,7 +67,7 @@ export default function Page() {
             <h2 className="reveal">Already on the shelves of <em>the biggest names.</em></h2>
             <p className="reveal">Shoprite Checkers through Freshmark, The SPAR Group Limited, Food Lover's Market, Metro Namibia and the Namibian Fresh Produce Market, as well as wholesalers and food-service customers.</p>
           </div>
-          <PartnerWall />
+          <PartnerMarquee />
         </div>
       </section>
       <section className="section navy">
@@ -77,26 +77,32 @@ export default function Page() {
             <h2 className="reveal">The markets we serve, and <em>the ones we are building toward.</em></h2>
             <p className="reveal">Retail proved the model. The same weekly reliability is what hotels, lodges and large kitchens struggle to find, especially far from the main towns.</p>
           </div>
-          <div className="markets rail">
-            <div className="market reveal"><span className="tag now">Supplying today</span><h3>Retail chains</h3><p>National grocery groups, supplied every week of the year, including through Freshmark.</p></div>
-            <div className="market reveal" style={{ "--d": ".06s" }}><span className="tag now">Supplying today</span><h3>Wholesale and markets</h3><p>Wholesale buyers including Metro Namibia, and the Namibian Fresh Produce Market.</p></div>
-            <div className="market reveal" style={{ "--d": ".12s" }}><span className="tag now">Supplying today</span><h3>Food service</h3><p>Restaurants, caterers and distributors who need consistent leaf and herbs to a fixed specification.</p></div>
-            <div className="market reveal"><span className="tag">Target market</span><h3>Hospitality and tourism</h3><p>Lodges, hotels and safari operators, where fresh produce matters to the guest and is hard to source far from town.</p></div>
-            <div className="market reveal" style={{ "--d": ".06s" }}><span className="tag">Target market</span><h3>Institutional catering</h3><p>Mining camps, hospitals, schools and other large kitchens that buy on contract and value reliable weekly supply.</p></div>
-            <div className="market reveal" style={{ "--d": ".12s" }}><span className="tag">Target market</span><h3>Processing and own label</h3><p>Ready-to-eat salads, own-label packs and value-added lines as the collective moves into processing.</p></div>
+          <div className="m-group">
+            <div className="m-head reveal"><span className="m-dot now" />Supplying today</div>
+            <div className="markets rail">
+              <div className="market reveal" style={{ "--d": ".00s" }}><span className="m-n">01</span><h3>Retail chains</h3><p>National grocery groups, supplied every week of the year, including through Freshmark.</p></div>
+              <div className="market reveal" style={{ "--d": ".06s" }}><span className="m-n">02</span><h3>Wholesale and markets</h3><p>Wholesale buyers including Metro Namibia, and the Namibian Fresh Produce Market.</p></div>
+              <div className="market reveal" style={{ "--d": ".12s" }}><span className="m-n">03</span><h3>Food service</h3><p>Restaurants, caterers and distributors who need consistent leaf and herbs to a fixed specification.</p></div>
+            </div>
           </div>
-          <div className="routes" style={{ marginTop: "clamp(48px,6vw,80px)" }}>
-            <div className="route reveal">
-              <span className="idx">→</span>
-              <div>
-                <h3>Start a supply conversation</h3>
-                <p>Tell us what you need each week and we will come back with a programme and a price list. Ordering by WhatsApp catalogue and the trade presenter are available on request.</p>
-              </div>
-              <div className="det">
-                <span className="who">Clifford Steyn, Sales</span>
-                <a className="clink" href="tel:+264831666301"><span>+264 831 666 301</span><Arrow /></a>
-                <a className="clink" href="mailto:clifford.steyn@oribi.com.na"><span>clifford.steyn@oribi.com.na</span><Arrow /></a>
-              </div>
+          <div className="m-group">
+            <div className="m-head reveal"><span className="m-dot" />Where we are building next</div>
+            <div className="markets rail">
+              <div className="market reveal" style={{ "--d": ".00s" }}><span className="m-n">04</span><h3>Hospitality and tourism</h3><p>Lodges, hotels and safari operators, where fresh produce matters to the guest and is hard to source far from town.</p></div>
+              <div className="market reveal" style={{ "--d": ".06s" }}><span className="m-n">05</span><h3>Institutional catering</h3><p>Mining camps, hospitals, schools and other large kitchens that buy on contract and value reliable weekly supply.</p></div>
+              <div className="market reveal" style={{ "--d": ".12s" }}><span className="m-n">06</span><h3>Processing and own label</h3><p>Ready-to-eat salads, own-label packs and value-added lines as the collective moves into processing.</p></div>
+            </div>
+          </div>
+          <div className="supply-contact reveal">
+            <div className="sc-text">
+              <span className="k">Start a supply conversation</span>
+              <h3>Tell us what you need each week.</h3>
+              <p>We will come back with a programme and a price list. Ordering by WhatsApp catalogue and the trade presenter are available on request.</p>
+            </div>
+            <div className="sc-person">
+              <span className="sc-who">Clifford Steyn<small>Sales</small></span>
+              <a className="btn btn-primary" href="tel:+264831666301">Call +264 831 666 301 <Arrow /></a>
+              <a className="btn btn-line" href="mailto:clifford.steyn@oribi.com.na">Email Clifford</a>
             </div>
           </div>
         </div>

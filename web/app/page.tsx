@@ -5,7 +5,7 @@ import { CtaBand } from '@/components/CtaBand';
 import { Distance } from '@/components/Distance';
 import { HeroFilm, SoundToggle } from '@/components/HeroFilm';
 import { NextUp } from '@/components/NextUp';
-import { PartnerWall } from '@/components/Partners';
+import { PartnerMarquee } from "@/components/Partners";
 import { PressList } from '@/components/Press';
 import { Team } from '@/components/Team';
 import { asset } from '@/lib/site';
@@ -55,7 +55,7 @@ export default function Page() {
             <h2 className="reveal" id="partners-h">On the shelves of the groups that <em>move Southern Africa's food.</em></h2>
             <p className="reveal" style={{ "--d": ".08s" }}>Some of the largest names in Southern African retail and wholesale. Nobody earns that shelf space on a promise. You earn it by meeting their specification, in volume, every week of the year. We have done it since 2023.</p>
           </div>
-          <PartnerWall />
+          <PartnerMarquee />
         </div>
       </section>
       <section className="section sky-fade">
@@ -80,8 +80,8 @@ export default function Page() {
         </div>
         <div className="land-img" data-land>
           <picture>
-            <source media="(max-width: 900px)" srcSet={asset("/assets/img/aerial-oblique-land-1200.webp")} />
-            <img src={asset("/assets/img/aerial-oblique-land.webp")} alt="Aerial view of the Oribi farm outside Okahandja: white-roofed greenhouse bays, a green net house and solar panels in dry Namibian bushveld" width={2400} height={1178} loading="lazy" decoding="async" />
+            <source media="(max-width: 900px)" srcSet={asset("/assets/img/aerial-land-sky-1200.webp")} />
+            <img src={asset("/assets/img/aerial-land-sky.webp")} alt="Aerial view of the Oribi farm outside Okahandja: white-roofed greenhouse bays, a green net house and solar panels in dry Namibian bushveld under a clear sky" width={2400} height={1698} loading="lazy" decoding="async" />
           </picture>
         </div>
       </section>
@@ -156,47 +156,47 @@ export default function Page() {
           </div>
           <div className="hs-track">
             <figure className="hs-card wide">
-              <img src={asset("/assets/img/tilapia-school-900.jpg")} alt="A school of red tilapia crowding the surface of a fish tank" loading="lazy" decoding="async" />
+              <img src={asset("/assets/img/tilapia-school-900.jpg")} srcSet={`${asset("/assets/img/tilapia-school-900.jpg")} 1200w, ${asset("/assets/img/tilapia-school.jpg")} 1920w`} sizes="(max-width: 860px) 86vw, 50vw" alt="A school of red tilapia crowding the surface of a fish tank" loading="lazy" decoding="async" />
               <figcaption><small>Fish</small>The tilapia that feed the system</figcaption>
             </figure>
             <figure className="hs-card">
-              <img src={asset("/assets/img/fish-tanks-900.jpg")} alt="A grower checking the red tilapia in a tank, fresh water pouring in" loading="lazy" decoding="async" />
+              <img src={asset("/assets/img/fish-tanks-900.jpg")} srcSet={`${asset("/assets/img/fish-tanks-900.jpg")} 900w, ${asset("/assets/img/fish-tanks.jpg")} 1440w`} sizes="(max-width: 860px) 86vw, 50vw" alt="A grower checking the red tilapia in a tank, fresh water pouring in" loading="lazy" decoding="async" />
               <figcaption><small>Fish house</small>Fresh water into the tanks</figcaption>
             </figure>
             <figure className="hs-card">
-              <img src={asset("/assets/img/team-fish-900.jpg")} alt="Three members of the Oribi team smiling as they lift a tilapia from a net" loading="lazy" decoding="async" style={{ objectPosition: "50% 35%" }} />
+              <img src={asset("/assets/img/team-fish-900.jpg")} srcSet={`${asset("/assets/img/team-fish-900.jpg")} 540w, ${asset("/assets/img/team-fish.jpg")} 900w`} sizes="(max-width: 860px) 86vw, 50vw" alt="Three members of the Oribi team smiling as they lift a tilapia from a net" loading="lazy" decoding="async" style={{ objectPosition: "50% 35%" }} />
               <figcaption><small>Hatchery</small>Our own fish, raised on the farm</figcaption>
             </figure>
             <figure className="hs-card">
-              <img src={asset("/assets/img/raft-red-900.jpg")} alt="A raft of red oak lettuce seedlings being carried by a grower" loading="lazy" decoding="async" />
+              <img src={asset("/assets/img/raft-red-900.jpg")} srcSet={`${asset("/assets/img/raft-red-900.jpg")} 1200w, ${asset("/assets/img/raft-red.jpg")} 2560w`} sizes="(max-width: 860px) 86vw, 50vw" alt="A raft of red oak lettuce seedlings being carried by a grower" loading="lazy" decoding="async" />
               <figcaption><small>Seedling house</small>Weekly sowing programme</figcaption>
             </figure>
             <figure className="hs-card">
-              <img src={asset("/assets/img/hands-red-900.jpg")} alt="Hands planting a red lettuce seedling into a raft" loading="lazy" decoding="async" />
+              <img src={asset("/assets/img/hands-red-900.jpg")} srcSet={`${asset("/assets/img/hands-red-900.jpg")} 1200w, ${asset("/assets/img/hands-red.jpg")} 2560w`} sizes="(max-width: 860px) 86vw, 50vw" alt="Hands planting a red lettuce seedling into a raft" loading="lazy" decoding="async" />
               <figcaption><small>Planting out</small>Placed by hand</figcaption>
             </figure>
             <figure className="hs-card wide">
-              <img src={asset("/assets/img/beds-wide-900.jpg")} alt="Rows of green and red lettuce under the greenhouse roof" loading="lazy" decoding="async" />
+              <img src={asset("/assets/img/beds-wide-900.jpg")} srcSet={`${asset("/assets/img/beds-wide-900.jpg")} 1200w, ${asset("/assets/img/beds-wide.jpg")} 2560w`} sizes="(max-width: 860px) 86vw, 50vw" alt="Rows of green and red lettuce under the greenhouse roof" loading="lazy" decoding="async" />
               <figcaption><small>Aquaponic greenhouse</small>5,000 m² of floating-raft beds</figcaption>
             </figure>
             <figure className="hs-card wide">
-              <img src={asset("/assets/img/harvest-crates-900.jpg")} alt="Crates of freshly cut frilly and cos lettuce at the packhouse" loading="lazy" decoding="async" />
+              <img src={asset("/assets/img/harvest-crates-900.jpg")} srcSet={`${asset("/assets/img/harvest-crates-900.jpg")} 1200w, ${asset("/assets/img/harvest-crates.jpg")} 1920w`} sizes="(max-width: 860px) 86vw, 50vw" alt="Crates of freshly cut frilly and cos lettuce at the packhouse" loading="lazy" decoding="async" />
               <figcaption><small>Harvest</small>Cut in the morning, crated for the packhouse</figcaption>
             </figure>
             <figure className="hs-card">
-              <img src={asset("/assets/img/wash-line-900.jpg")} alt="Frilly lettuce moving up the wash line in the high-care packhouse" loading="lazy" decoding="async" style={{ objectPosition: "50% 70%" }} />
+              <img src={asset("/assets/img/wash-line-900.jpg")} srcSet={`${asset("/assets/img/wash-line-900.jpg")} 900w, ${asset("/assets/img/wash-line.jpg")} 1440w`} sizes="(max-width: 860px) 86vw, 50vw" alt="Frilly lettuce moving up the wash line in the high-care packhouse" loading="lazy" decoding="async" style={{ objectPosition: "50% 70%" }} />
               <figcaption><small>Packhouse</small>Washed, dried and cold-chained</figcaption>
             </figure>
             <figure className="hs-card wide">
-              <img src={asset("/assets/img/cos-pack-900.jpg")} alt="A hand holding a 130 g pillow pack of cos lettuce in a store fridge" loading="lazy" decoding="async" />
+              <img src={asset("/assets/img/cos-pack-900.jpg")} srcSet={`${asset("/assets/img/cos-pack-900.jpg")} 1200w, ${asset("/assets/img/cos-pack.jpg")} 2000w`} sizes="(max-width: 860px) 86vw, 50vw" alt="A hand holding a 130 g pillow pack of cos lettuce in a store fridge" loading="lazy" decoding="async" />
               <figcaption><small>Packed</small>Washed and ready to eat</figcaption>
             </figure>
             <figure className="hs-card">
-              <img src={asset("/assets/img/spinach-shelf-900.jpg")} alt="A full retail shelf of spinach pillow packs marked Proudly Namibian" loading="lazy" decoding="async" style={{ objectPosition: "50% 40%" }} />
+              <img src={asset("/assets/img/spinach-shelf-900.jpg")} srcSet={`${asset("/assets/img/spinach-shelf-900.jpg")} 540w, ${asset("/assets/img/spinach-shelf.jpg")} 900w`} sizes="(max-width: 860px) 86vw, 50vw" alt="A full retail shelf of spinach pillow packs marked Proudly Namibian" loading="lazy" decoding="async" style={{ objectPosition: "50% 40%" }} />
               <figcaption><small>On the shelf</small>Proudly Namibian</figcaption>
             </figure>
             <figure className="hs-card wide">
-              <img src={asset("/assets/img/herbs-shelf-900.jpg")} alt="Clamshell packs of rocket, dill, parsley, coriander and Italian parsley on a store shelf" loading="lazy" decoding="async" />
+              <img src={asset("/assets/img/herbs-shelf-900.jpg")} srcSet={`${asset("/assets/img/herbs-shelf-900.jpg")} 1200w, ${asset("/assets/img/herbs-shelf.jpg")} 1620w`} sizes="(max-width: 860px) 86vw, 50vw" alt="Clamshell packs of rocket, dill, parsley, coriander and Italian parsley on a store shelf" loading="lazy" decoding="async" />
               <figcaption><small>Herbs</small>Clamshells of fresh herbs, in store</figcaption>
             </figure>
           </div>

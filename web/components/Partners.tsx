@@ -1,3 +1,4 @@
+import type React from 'react';
 import { asset } from '@/lib/site';
 
 const partners = [
@@ -24,6 +25,31 @@ export function PartnerWall({ narrow = false }: { narrow?: boolean }) {
           <span className="nm">{p.name}</span>
         </span>
       ))}
+    </div>
+  );
+}
+
+/**
+ * The same partners as an endless, slow carousel. The list is repeated so the band is always full
+ * and the loop has no visible seam; it pauses under the pointer and stands still for visitors who
+ * ask for reduced motion. Only the first set is read out by screen readers.
+ */
+export function PartnerMarquee() {
+  const set = (hidden: boolean, k: number) =>
+    partners.map((p) => (
+      <li className="pm-item" key={`${k}-${p.name}`} aria-hidden={hidden || undefined}>
+        <img src={asset(p.src)} alt={hidden ? '' : p.alt} loading="lazy" decoding="async" style={{ '--w': `${p.w}px`, '--h': `${p.h}px` } as React.CSSProperties} />
+        <span className="nm">{p.name}</span>
+      </li>
+    ));
+  return (
+    <div className="pmarquee reveal">
+      <ul className="pm-track">
+        {set(false, 0)}
+        {set(true, 1)}
+        {set(true, 2)}
+        {set(true, 3)}
+      </ul>
     </div>
   );
 }

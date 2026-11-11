@@ -252,7 +252,7 @@ export default function Page() {
               </a>
             </li>
           </ul>
-          <p className="note reveal">External links are third-party reports. Oribi is not responsible for their content.</p>
+          <p className="note reveal">These links open reports published by third parties. Oribi is not responsible for their content.</p>
         </div>
       </section>
       <NextUp href="/about" title="The team behind Oribi" />

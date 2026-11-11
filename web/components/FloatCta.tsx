@@ -6,7 +6,7 @@ export function FloatCta() {
   return (
     <Link className="float-cta" href="/investors#enquire">
       <span className="fc-text">
-        <small>Asset One is operating</small>
+        <small><i className="fc-live" aria-hidden="true" />Asset One is operating</small>
         Request the investor briefing
       </span>
       <span className="fc-go">

@@ -1,6 +1,7 @@
+import type React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Arrow } from '@/components/Arrow';
+import { Arrow, ArrowOut } from '@/components/Arrow';
 import { CtaBand } from '@/components/CtaBand';
 import { NextUp } from '@/components/NextUp';
 import { PressList } from '@/components/Press';
@@ -45,7 +46,7 @@ export default function Page() {
   return (
     <>
       <section className="page-hero has-img">
-        <div className="bg" data-parallax="0.1"><img src={asset('/assets/img/greenhouse-panorama.jpg')} alt="Inside a greenhouse bay: long raft beds of green and red lettuce either side of a central walkway" fetchPriority="high" /></div>
+        <div className="bg" data-parallax="0.1"><img src={asset('/assets/img/greenhouse-rows.jpg')} alt="Inside a greenhouse bay: raft beds of green and red lettuce under the shade roof" fetchPriority="high" /></div>
         <div className="wrap">
           <div className="eyebrow reveal">Resources</div>
           <h1 className="reveal" style={{ '--d': '.08s' }}>Read up before <em>you visit.</em></h1>
@@ -61,7 +62,7 @@ export default function Page() {
             <p className="reveal">Independent coverage from the horticulture and farming press, in Namibia, South Africa and internationally. Each link opens the original article.</p>
           </div>
           <PressList />
-          <p className="note reveal">External links are third-party reports. Oribi is not responsible for their content.</p>
+          <p className="note reveal">These links open reports published by third parties. Oribi is not responsible for their content.</p>
         </div>
       </section>
       <section className="section navy" id="articles">
@@ -93,10 +94,25 @@ export default function Page() {
             <h2 className="reveal">The sources <em>behind the numbers.</em></h2>
             <p className="reveal">Public research and policy documents we draw on. The full list of market figures and their sources is on the <Link href="/market">Market page</Link>.</p>
           </div>
-          <ul className="refs" style={{ marginTop: 'clamp(28px,4vw,44px)' }}>
-            {reading.map((r) => (
-              <li className="reveal" key={r.url}><span className="src">{r.src}</span><a href={r.url} target="_blank" rel="noopener">{r.title}</a><span className="arrow">↗</span></li>
-            ))}
+          <ul className="press press-3 rail refs-cards">
+            {reading.map((r, i) => {
+              const [pub, when] = r.src.split(' · ');
+              return (
+                <li className="reveal" key={r.url} style={{ '--d': `${(i % 3) * 0.08}s` } as React.CSSProperties}>
+                  <a className="press-card" href={r.url} target="_blank" rel="noopener">
+                    <span className="pc-top">
+                      <span className="pub">{pub}</span>
+                      <span className="go" aria-hidden="true"><ArrowOut /></span>
+                    </span>
+                    <span className="ttl">{r.title}</span>
+                    <span className="pc-foot">
+                      <span className="pc-chip">{when ?? 'Reference'}</span>
+                      <span className="pc-read">Open the source</span>
+                    </span>
+                  </a>
+                </li>
+              );
+            })}
           </ul>
         </div>
       </section>

@@ -11,7 +11,7 @@ export function HeroFilm() {
   const video = `<video class="hero-film" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture data-src="${asset('/assets/video/oribi-hero')}"></video>`;
   return (
     <div className="hero-media" data-parallax="0.12">
-      <img className="hero-poster" src={poster} alt="Aerial view of the Oribi farm outside Okahandja: white-roofed greenhouse bays and a green net house in dry Namibian bushveld" width={1600} height={900} fetchPriority="high" />
+      <img className="hero-poster" src={poster} alt="Aerial view of the Oribi farm outside Okahandja: white-roofed greenhouse bays and a green net house in dry Namibian bushveld" width={1600} height={900} fetchPriority="high" decoding="async" />
       <div dangerouslySetInnerHTML={{ __html: video }} />
     </div>
   );
