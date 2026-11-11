@@ -477,9 +477,11 @@ export function initEffects(): Cleanup {
     const steps = all('.story-step', story);
     const figures = all('.story-media figure', story);
     const count = story.querySelector('.story-media .count');
+    const bars = all('.st-bars i', story);
     const set = (i: number) => {
       steps.forEach((s, k) => s.classList.toggle('on', k === i));
       figures.forEach((f, k) => f.classList.toggle('on', k === i));
+      bars.forEach((b, k) => { b.classList.toggle('done', k < i); b.classList.toggle('on', k === i); });
       if (count) count.textContent = `${pad(i + 1)} / ${pad(steps.length)}`;
     };
     set(0);

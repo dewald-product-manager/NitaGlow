@@ -203,6 +203,7 @@ export default function Page() {
           <p className="muted reveal narrow">Fish provide the nutrient base. We measure the water, add precisely what each crop stage needs, and recirculate it. Fish do not supply everything a crop needs, which is why most commercial projects fail. We test every system, make small regular water changes, and harvest lettuce up to 11 times a year to the same specification each time.</p>
           <div className="story-wrap">
             <div className="story-media" aria-hidden="true">
+              <div className="st-bars"><i /><i /><i /><i /><i /></div>
               <div className="count">01 / 05</div>
               <figure>
                 <img src={asset("/assets/img/tilapia-school.webp")} alt="" loading="lazy" decoding="async" style={{ objectPosition: "50% 50%" }} />
