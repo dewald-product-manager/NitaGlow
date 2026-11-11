@@ -6,11 +6,11 @@ import { asset } from '@/lib/site';
 const lands: Record<string, string> = {
   '/flagship': 'hz-dunes-panorama',
   '/market': 'hz-dunes-soft',
-  '/investors': 'hz-sossus-panorama',
+  '/investors': 'hz-big-dune',
   '/about': 'hz-dunes-cloud',
   '/contact': 'hz-camelthorn',
   '/supply': 'hz-sossus-range',
-  '/': 'hz-dunes-panorama',
+  '/': 'hz-pink-dune',
 };
 
 export function NextUp({ href, title, land: pick }: { href: string; title: string; land?: string }) {

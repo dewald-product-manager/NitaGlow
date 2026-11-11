@@ -472,6 +472,34 @@ export function initEffects(): Cleanup {
     });
   }
 
+  /* steppers: the line follows the reader. A faint track is always there; the coloured line fills as
+     the section is scrolled through, and each step lights up as the line reaches its dot. */
+  all('.stepper').forEach((st) => {
+    const items = all('li', st);
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const vertical = window.innerWidth <= 860;
+      st.classList.toggle('vertical', vertical);
+      const r = st.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const p = reduce ? 1 : vertical
+        ? Math.min(1, Math.max(0, (vh * 0.62 - r.top) / Math.max(1, r.height - 40)))
+        : Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (vh * 0.45)));
+      st.style.setProperty('--p', p.toFixed(4));
+      items.forEach((li) => {
+        const at = vertical ? (li.offsetTop + 30) / st.offsetHeight : (li.offsetLeft + 30) / st.offsetWidth;
+        li.classList.toggle('on', p >= at - 0.005);
+      });
+    };
+    const queue = () => { if (!raf) raf = requestAnimationFrame(update); };
+    update();
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    disposers.push(() => { window.removeEventListener('scroll', queue); window.removeEventListener('resize', queue); cancelAnimationFrame(raf); });
+  });
+
   /* scrollytelling: the step in view drives the sticky photo */
   all('.story').forEach((story) => {
     const steps = all('.story-step', story);

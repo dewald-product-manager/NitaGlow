@@ -284,7 +284,7 @@ export default function Page() {
             <h2 className="reveal">We did not get this right <em>the first time.</em></h2>
             <p className="reveal" style={{ "--d": ".08s" }}>The farm that supplies retailers today is the result of three years of building, fixing and measuring. This is how it got here.</p>
           </div>
-          <ol className="stepper rail">
+          <ol className="stepper">
               <li className="reveal" style={{ "--d": ".00s" }}>
                 <span className="tl-when">Late 2023</span>
                 <h3>First retail supply</h3>

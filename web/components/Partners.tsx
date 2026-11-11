@@ -3,7 +3,6 @@ import { asset } from '@/lib/site';
 
 const partners = [
   { src: '/assets/img/logo-freshmark.svg', alt: 'Freshmark', name: 'Freshmark Namibia', w: 170, h: 46 },
-  { src: '/assets/img/logo-spar.svg', alt: 'SPAR', name: 'The SPAR Group Limited', w: 160, h: 40 },
   { src: '/assets/img/logo-foodlovers.png', alt: "Food Lover's Market", name: "Food Lover's Market", w: 120, h: 74 },
   { src: '/assets/img/logo-metro.png', alt: 'Metro', name: 'Metro Namibia', w: 150, h: 62 },
   { src: '/assets/img/logo-nfpm.png', alt: 'Namibian Fresh Produce Market', name: 'Namibian Fresh Produce Market', w: 118, h: 74 },

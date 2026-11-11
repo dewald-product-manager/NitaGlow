@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import { CtaBand } from '@/components/CtaBand';
-import { PressList } from '@/components/Press';
 import { Team } from '@/components/Team';
 import Link from 'next/link';
 import { Arrow } from '@/components/Arrow';
@@ -35,7 +34,6 @@ export default function Page() {
             <div className="sec-label reveal"><b>02</b> What we have done</div>
             <h2 className="reveal">The first proof is <em>on the shelf.</em></h2>
             <p className="muted reveal">Our first project is the Oribi farm outside Okahandja. It began supplying retailers in late 2023 and doubled its growing area in 2026. It is now one of the largest commercial aquaponics facilities in Africa, with 9,500 m² under cover.</p>
-            <p className="muted reveal">Washed, packed lettuce that once came from South Africa is now grown in Namibia, at higher quality and at a price we estimate to be 30 to 50% lower.</p>
           </div>
         </div>
       </section>
@@ -72,7 +70,7 @@ export default function Page() {
         <div className="wrap">
           <div className="sec-label reveal"><b>04</b> Timeline</div>
           <h2 className="reveal">Three years in, <em>and just getting started.</em></h2>
-          <ol className="stepper rail">
+          <ol className="stepper">
             <li className="reveal" style={{ "--d": ".00s" }}>
               <span className="tl-when">Late 2023</span>
               <h3>Market entry</h3>
@@ -129,17 +127,6 @@ export default function Page() {
             <img src={asset("/assets/img/aerial-solar.webp")} alt="Aerial view of the Oribi farm: rows of solar panels beside the greenhouse bays, water storage under net and packhouse, with bushveld around them" width={1080} height={608} loading="lazy" decoding="async" />
             <figcaption>The solar field beside the greenhouses at Okahandja</figcaption>
           </figure>
-        </div>
-      </section>
-      <section className="section" id="press">
-        <div className="wrap">
-          <div className="sec-label reveal"><b>06</b> In the press</div>
-          <div className="p-head">
-            <h2 className="reveal">On the record, <em>in the trade press.</em></h2>
-            <p className="reveal">Independent coverage from the horticulture and farming press, in Namibia, South Africa and internationally.</p>
-          </div>
-          <PressList limit={2} />
-          <p className="reveal" style={{ marginTop: "28px" }}><Link className="clink" href="/resources"><span>All press coverage and Oribi articles</span><Arrow /></Link></p>
         </div>
       </section>
       <CtaBand label="Next step" title={<>Considering a role in the <em>next</em> project?</>} secondary={{ href: "/flagship", label: "See the flagship" }}>

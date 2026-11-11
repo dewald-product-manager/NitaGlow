@@ -114,66 +114,39 @@ export default function Page() {
           <h2 className="reveal" style={{ marginBottom: "clamp(32px,4vw,52px)" }}>What we grow, <em>week in, week out.</em></h2>
         </div>
         <div className="wrap">
-          <div className="lines">
-            <article className="line-card feature reveal">
-              <div className="lc-body">
-                <div className="lc-top"><span className="ico-chip"><Icon name="sprout" /></span></div>
-                <h3>Lettuce and salad mixes</h3><p className="lc-meta"><span>Packed as</span>Washed pillow packs · 130 g and 200 g · whole heads</p>
-                <p>Washed and ready to eat. Little Gem comes four heads to a pack, and Butter and Cos are also sold as whole heads.</p>
-                <span className="lc-label">In the range</span><ul className="lc-list"><li>Green Butter</li><li>Red Butter</li><li>Crisp</li><li>Frilly</li><li>Green Oak</li><li>Red Oak</li><li>Lolla Rosso</li><li>Salad Cos</li><li>Little Gem</li><li>Mixed Leaf Salad</li><li>Crispy Crunch Salad Mix</li><li>Lettuce &amp; Herb Mix</li></ul>
+          <div className="rg-range">
+            <section className="rg-row reveal" style={{ "--d": "0.00s" }}>
+              <header className="rg-head"><span className="ico-chip"><Icon name="sprout" /></span><h3>Lettuce and salad mixes</h3><p className="rg-pack">Washed pillow packs · 130 g and 200 g</p><p className="rg-note">Ready to eat. Little Gem comes four heads to a pack; Green Butter and Cos are also sold as whole heads.</p></header>
+              <div className="rg-body">
+                <div className="rg-tiles"><figure className="rg-tile"><img src={asset("/assets/img/pack-crisp.webp")} alt="Oribi crisp lettuce in its retail pack" loading="lazy" decoding="async" /><figcaption>Crisp Lettuce</figcaption></figure><figure className="rg-tile"><img src={asset("/assets/img/pack-frilly.webp")} alt="Oribi frilly lettuce in its retail pack" loading="lazy" decoding="async" /><figcaption>Frilly Lettuce</figcaption></figure><figure className="rg-tile"><img src={asset("/assets/img/pack-lolla-rosso.webp")} alt="Oribi lolla rosso in its retail pack" loading="lazy" decoding="async" /><figcaption>Lolla Rosso</figcaption></figure><figure className="rg-tile"><img src={asset("/assets/img/pack-red-butter.webp")} alt="Oribi red butter lettuce in its retail pack" loading="lazy" decoding="async" /><figcaption>Red Butter Lettuce</figcaption></figure><figure className="rg-tile"><img src={asset("/assets/img/pack-salad-cos.webp")} alt="Oribi salad cos in its retail pack" loading="lazy" decoding="async" /><figcaption>Salad Cos</figcaption></figure><figure className="rg-tile"><img src={asset("/assets/img/pack-little-gem.webp")} alt="Oribi little gem lettuce in its retail pack" loading="lazy" decoding="async" /><figcaption>Little Gem Lettuce</figcaption></figure><figure className="rg-tile"><img src={asset("/assets/img/pack-mixed-leaf.webp")} alt="Oribi mixed leaf salad in its retail pack" loading="lazy" decoding="async" /><figcaption>Mixed Leaf Salad</figcaption></figure></div>
+                <p className="rg-more"><span>Also in the range</span></p><ul className="lc-list rg-list"><li>Green Butter Lettuce</li><li>Green Oak Lettuce</li><li>Red Oak Lettuce</li><li>Crispy Crunch Salad Mix</li><li>Lettuce &amp; Herb Mix</li></ul>
               </div>
-              <figure className="lc-img"><img src={asset("/assets/img/pack-crisp.webp")} alt="A washed 130 g pillow pack of Oribi crisp lettuce" width={970} height={1114} loading="lazy" decoding="async" /></figure>
-            </article>
-            <article className="line-card reveal" style={{ "--d": ".06s" }}>
-              <div className="lc-top"><span className="ico-chip"><Icon name="leaf" /></span></div>
-              <figure className="lc-thumb"><img src={asset("/assets/img/spinach-greenhouse.webp")} alt="Spinach growing in a greenhouse bed" loading="lazy" decoding="async" /></figure>
-              <h3>Spinach</h3><p className="lc-meta"><span>Packed as</span>Washed pillow packs · 125 g and 200 g</p>
-              <span className="lc-label">In the range</span><ul className="lc-list"><li>Spinach</li><li>Cut Spinach</li><li>Baby Spinach</li></ul>
-            </article>
-            <article className="line-card reveal" style={{ "--d": ".12s" }}>
-              <div className="lc-top"><span className="ico-chip"><Icon name="herb" /></span></div>
-              <figure className="lc-thumb"><img src={asset("/assets/img/variety-mint-basil-top.webp")} alt="Mint and basil growing side by side, seen from above" loading="lazy" decoding="async" /></figure>
-              <h3>Herbs</h3><p className="lc-meta"><span>Packed as</span>Clamshell packs · 30 g (coriander also 20 g and 40 g)</p>
-              <span className="lc-label">In the range</span><ul className="lc-list"><li>Mint</li><li>Basil</li><li>Parsley (curly)</li><li>Italian Parsley</li><li>Coriander</li><li>Dill</li><li>Chives</li><li>Rocket</li></ul>
-            </article>
-            <article className="line-card reveal">
-              <div className="lc-top"><span className="ico-chip"><Icon name="net" /></span></div>
-              <figure className="lc-thumb"><img src={asset("/assets/img/leeks-900.webp")} alt="Leeks growing in soil beds" loading="lazy" decoding="async" /></figure>
-              <h3>Greens</h3><p className="lc-meta"><span>Packed as</span>Sleeved bunches</p>
-              <span className="lc-label">In the range</span><ul className="lc-list"><li>Celery (table bunch, 300 g)</li><li>Leeks (bunch, 400 g)</li><li>Spring Onion (80 g)</li></ul>
-            </article>
-            <article className="line-card reveal" style={{ "--d": ".06s" }}>
-              <div className="lc-top"><span className="ico-chip"><Icon name="bowl" /></span></div>
-              <figure className="lc-thumb"><img src={asset("/assets/img/pack-salad-bowl.webp")} alt="An Oribi salad bowl with lettuce, cucumber, tomato, carrot, onion and cheese, heat-sealed" loading="lazy" decoding="async" /></figure>
-              <h3>Salad bowls</h3><p className="lc-meta"><span>Packed as</span>Heat-sealed, prepared in our high-care facility</p>
-              <span className="lc-label">Sizes</span><ul className="lc-list"><li>Single serve (170 g)</li><li>For two (340 g)</li><li>For four (680 g)</li></ul>
-            </article>
-          </div>
-          <div className="range-packs reveal">
-            <div className="rp-head"><span className="rp-label">The range, packed</span><span className="rp-note">Every line is washed, sorted and packed on the farm, in its own label.</span></div>
-            <div className="rp-grid">
-              <figure className="rp-tile"><img src={asset("/assets/img/pack-crisp.webp")} alt="Oribi crisp lettuce in its retail pack" loading="lazy" decoding="async" /><figcaption>Crisp Lettuce</figcaption></figure>
-              <figure className="rp-tile"><img src={asset("/assets/img/pack-little-gem.webp")} alt="Oribi little gem lettuce in its retail pack" loading="lazy" decoding="async" /><figcaption>Little Gem Lettuce</figcaption></figure>
-              <figure className="rp-tile"><img src={asset("/assets/img/pack-lolla-rosso.webp")} alt="Oribi lolla rosso in its retail pack" loading="lazy" decoding="async" /><figcaption>Lolla Rosso</figcaption></figure>
-              <figure className="rp-tile"><img src={asset("/assets/img/pack-red-butter.webp")} alt="Oribi red butter lettuce in its retail pack" loading="lazy" decoding="async" /><figcaption>Red Butter Lettuce</figcaption></figure>
-              <figure className="rp-tile"><img src={asset("/assets/img/pack-mixed-leaf.webp")} alt="Oribi mixed leaf salad in its retail pack" loading="lazy" decoding="async" /><figcaption>Mixed Leaf Salad</figcaption></figure>
-              <figure className="rp-tile"><img src={asset("/assets/img/pack-salad-cos.webp")} alt="Oribi salad cos in its retail pack" loading="lazy" decoding="async" /><figcaption>Salad Cos</figcaption></figure>
-              <figure className="rp-tile"><img src={asset("/assets/img/pack-frilly.webp")} alt="Oribi frilly lettuce in its retail pack" loading="lazy" decoding="async" /><figcaption>Frilly Lettuce</figcaption></figure>
-              <figure className="rp-tile"><img src={asset("/assets/img/pack-spinach.webp")} alt="Oribi spinach in its retail pack" loading="lazy" decoding="async" /><figcaption>Spinach</figcaption></figure>
-              <figure className="rp-tile"><img src={asset("/assets/img/pack-cut-spinach.webp")} alt="Oribi cut spinach in its retail pack" loading="lazy" decoding="async" /><figcaption>Cut Spinach</figcaption></figure>
-              <figure className="rp-tile"><img src={asset("/assets/img/pack-baby-spinach.webp")} alt="Oribi baby spinach in its retail pack" loading="lazy" decoding="async" /><figcaption>Baby Spinach</figcaption></figure>
-              <figure className="rp-tile"><img src={asset("/assets/img/pack-mint-hero.webp")} alt="Oribi mint in its retail pack" loading="lazy" decoding="async" /><figcaption>Mint</figcaption></figure>
-              <figure className="rp-tile"><img src={asset("/assets/img/pack-basil.webp")} alt="Oribi basil in its retail pack" loading="lazy" decoding="async" /><figcaption>Basil</figcaption></figure>
-              <figure className="rp-tile"><img src={asset("/assets/img/pack-parsley.webp")} alt="Oribi parsley in its retail pack" loading="lazy" decoding="async" /><figcaption>Parsley</figcaption></figure>
-              <figure className="rp-tile"><img src={asset("/assets/img/pack-italian-parsley.webp")} alt="Oribi italian parsley in its retail pack" loading="lazy" decoding="async" /><figcaption>Italian Parsley</figcaption></figure>
-              <figure className="rp-tile"><img src={asset("/assets/img/pack-coriander.webp")} alt="Oribi coriander in its retail pack" loading="lazy" decoding="async" /><figcaption>Coriander</figcaption></figure>
-              <figure className="rp-tile"><img src={asset("/assets/img/pack-dill.webp")} alt="Oribi dill in its retail pack" loading="lazy" decoding="async" /><figcaption>Dill</figcaption></figure>
-              <figure className="rp-tile"><img src={asset("/assets/img/pack-chives.webp")} alt="Oribi chives in its retail pack" loading="lazy" decoding="async" /><figcaption>Chives</figcaption></figure>
-              <figure className="rp-tile"><img src={asset("/assets/img/pack-rocket.webp")} alt="Oribi rocket in its retail pack" loading="lazy" decoding="async" /><figcaption>Rocket</figcaption></figure>
-              <figure className="rp-tile"><img src={asset("/assets/img/pack-celery.webp")} alt="Oribi celery in its retail pack" loading="lazy" decoding="async" /><figcaption>Celery</figcaption></figure>
-              <figure className="rp-tile"><img src={asset("/assets/img/pack-leeks.webp")} alt="Oribi leeks in its retail pack" loading="lazy" decoding="async" /><figcaption>Leeks</figcaption></figure>
-              <figure className="rp-tile"><img src={asset("/assets/img/pack-salad-bowl.webp")} alt="Oribi salad bowl in its retail pack" loading="lazy" decoding="async" /><figcaption>Salad Bowl</figcaption></figure>
-            </div>
+            </section>
+            <section className="rg-row reveal" style={{ "--d": "0.04s" }}>
+              <header className="rg-head"><span className="ico-chip"><Icon name="leaf" /></span><h3>Spinach</h3><p className="rg-pack">Washed pillow packs · 125 g and 200 g</p><p className="rg-note">Ready to eat, from the greenhouse beds.</p></header>
+              <div className="rg-body">
+                <div className="rg-tiles"><figure className="rg-tile"><img src={asset("/assets/img/pack-spinach.webp")} alt="Oribi spinach in its retail pack" loading="lazy" decoding="async" /><figcaption>Spinach</figcaption></figure><figure className="rg-tile"><img src={asset("/assets/img/pack-cut-spinach.webp")} alt="Oribi cut spinach in its retail pack" loading="lazy" decoding="async" /><figcaption>Cut Spinach</figcaption></figure><figure className="rg-tile"><img src={asset("/assets/img/pack-baby-spinach.webp")} alt="Oribi baby spinach in its retail pack" loading="lazy" decoding="async" /><figcaption>Baby Spinach</figcaption></figure></div>
+              </div>
+            </section>
+            <section className="rg-row reveal" style={{ "--d": "0.08s" }}>
+              <header className="rg-head"><span className="ico-chip"><Icon name="herb" /></span><h3>Herbs</h3><p className="rg-pack">Clamshell packs · 30 g</p><p className="rg-note">Coriander is also packed at 20 g and 40 g.</p></header>
+              <div className="rg-body">
+                <div className="rg-tiles"><figure className="rg-tile"><img src={asset("/assets/img/pack-mint-hero.webp")} alt="Oribi mint in its retail pack" loading="lazy" decoding="async" /><figcaption>Mint</figcaption></figure><figure className="rg-tile"><img src={asset("/assets/img/pack-basil.webp")} alt="Oribi basil in its retail pack" loading="lazy" decoding="async" /><figcaption>Basil</figcaption></figure><figure className="rg-tile"><img src={asset("/assets/img/pack-parsley.webp")} alt="Oribi parsley (curly) in its retail pack" loading="lazy" decoding="async" /><figcaption>Parsley (curly)</figcaption></figure><figure className="rg-tile"><img src={asset("/assets/img/pack-italian-parsley.webp")} alt="Oribi italian parsley in its retail pack" loading="lazy" decoding="async" /><figcaption>Italian Parsley</figcaption></figure><figure className="rg-tile"><img src={asset("/assets/img/pack-coriander.webp")} alt="Oribi coriander in its retail pack" loading="lazy" decoding="async" /><figcaption>Coriander</figcaption></figure><figure className="rg-tile"><img src={asset("/assets/img/pack-dill.webp")} alt="Oribi dill in its retail pack" loading="lazy" decoding="async" /><figcaption>Dill</figcaption></figure><figure className="rg-tile"><img src={asset("/assets/img/pack-chives.webp")} alt="Oribi chives in its retail pack" loading="lazy" decoding="async" /><figcaption>Chives</figcaption></figure><figure className="rg-tile"><img src={asset("/assets/img/pack-rocket.webp")} alt="Oribi rocket in its retail pack" loading="lazy" decoding="async" /><figcaption>Rocket</figcaption></figure></div>
+              </div>
+            </section>
+            <section className="rg-row reveal" style={{ "--d": "0.12s" }}>
+              <header className="rg-head"><span className="ico-chip"><Icon name="net" /></span><h3>Greens</h3><p className="rg-pack">Sleeved bunches</p><p className="rg-note">Celery table bunch 300 g, leek bunch 400 g, spring onion 80 g.</p></header>
+              <div className="rg-body">
+                <div className="rg-tiles"><figure className="rg-tile"><img src={asset("/assets/img/pack-celery.webp")} alt="Oribi celery in its retail pack" loading="lazy" decoding="async" /><figcaption>Celery</figcaption></figure><figure className="rg-tile"><img src={asset("/assets/img/pack-leeks.webp")} alt="Oribi leeks in its retail pack" loading="lazy" decoding="async" /><figcaption>Leeks</figcaption></figure></div>
+                <p className="rg-more"><span>Also in the range</span></p><ul className="lc-list rg-list"><li>Spring Onion</li></ul>
+              </div>
+            </section>
+            <section className="rg-row reveal" style={{ "--d": "0.16s" }}>
+              <header className="rg-head"><span className="ico-chip"><Icon name="bowl" /></span><h3>Salad bowls</h3><p className="rg-pack">Heat-sealed, prepared in our high-care facility</p><p className="rg-note">Single serve 170 g, for two 340 g, for four 680 g.</p></header>
+              <div className="rg-body">
+                <div className="rg-tiles"><figure className="rg-tile"><img src={asset("/assets/img/pack-salad-bowl.webp")} alt="Oribi salad bowl in its retail pack" loading="lazy" decoding="async" /><figcaption>Salad Bowl</figcaption></figure></div>
+              </div>
+            </section>
           </div>
         </div>
       </section>

@@ -166,7 +166,7 @@ export default function Page() {
             <h2 className="reveal">From first message to <em>farm gate.</em></h2>
             <p className="reveal" style={{ "--d": ".08s" }}>No pitch decks by email and no pressure. A conversation, a visit and the information you need to decide.</p>
           </div>
-          <ol className="stepper rail">
+          <ol className="stepper">
             <li className="reveal" style={{ "--d": ".00s" }}>
               <span className="tl-when">Step 1</span>
               <h3>Enquire</h3>
