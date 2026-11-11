@@ -121,4 +121,4 @@ Every enquiry is written to the file before it is emailed or sent to the webhook
 
 ## Images
 
-Images are WebP, lightly denoised and capped at 1920 px (1200 px for the `-900` card versions, 1600 px for textures), which keeps every page at roughly 2 to 3.5 MB of images instead of 6 to 8 MB. Only the social-sharing image (`aerial-oblique-900.jpg`) stays JPEG. The Produce "lines" backdrop (`produce-greens`) is a colour-matched blend of eight leaf and herb photographs; the header water (`styles/texture/water.webp`) is a strip of one water photograph, blended into the brand blue.
+Images are WebP, lightly denoised and capped at 1920 px (1200 px for the `-900` card versions, 1600 px for textures), which keeps every page at roughly 2 to 3.5 MB of images instead of 6 to 8 MB. Only the social-sharing image (`aerial-oblique-900.jpg`) stays JPEG. The Produce "lines" backdrop (`produce-greens`) is a colour-matched blend of eight leaf and herb photographs; the header texture (`styles/texture/liquid.webp`) is a strip of the supplied blue liquid pattern, blended softly into the brand blue.
