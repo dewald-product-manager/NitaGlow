@@ -536,60 +536,90 @@ export function initEffects(): Cleanup {
      can be dragged or swiped with momentum. The loop only runs while the strip is on screen. */
   all<HTMLElement>('.farm-strips').forEach((band) => {
     const track = band.querySelector<HTMLElement>('.fs-track');
-    if (!track) return;
+    const viewport = band.querySelector<HTMLElement>('.fs-viewport');
+    if (!track || !viewport) return;
     const tiles = all<HTMLElement>('.fs', track);
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const BASE = reduceMotion ? 0 : 0.42;
     band.classList.add('live');
-    let x = 0, v = 0, lastY = window.scrollY, last = performance.now(), raf = 0, visible = false;
-    let hover = false, drag = false, dragX = 0, dragV = 0, period = 0;
-    const measure = () => { period = track.scrollWidth / 3; };
+    // x: reel position. speed: the gentle glide, eased in and out rather than switched. push: extra
+    // velocity from scrolling or a fling, which decays smoothly. lean: a softened copy for the tilt.
+    let x = 0, speed = BASE, push = 0, pool = 0, lean = 0, lastY = window.scrollY, last = performance.now();
+    let raf = 0, visible = false, hover = false, period = 0;
+    let drag = false, dragFrom = 0, dragAt = 0, pointerX = 0, samples: { t: number; x: number }[] = [];
+    let centres: number[] = [];
+    const fs = tiles.map(() => -1);
+    const measure = () => {
+      period = track.scrollWidth / 3;
+      centres = tiles.map((t) => t.offsetLeft + t.offsetWidth / 2);
+    };
     measure();
+    const wrap = (n: number) => { if (period <= 0) return n; n %= period; return n > 0 ? n - period : n; };
     const frame = (now: number) => {
       raf = 0;
       if (!visible) return;
-      const dt = Math.min(64, now - last) / 16.667;
+      const dt = Math.min(50, now - last) / 16.667;
       last = now;
       const y = window.scrollY;
-      const dy = y - lastY;
+      const dy = Math.max(-120, Math.min(120, y - lastY));
       lastY = y;
-      if (!drag) {
-        v += dy * 0.06;                          // scroll pushes the reel in the scroll direction
-        v *= Math.pow(0.9, dt);                  // and the push eases away
-        const base = hover || reduceMotion ? 0 : 0.45;
-        x -= (base + v) * dt;
+      let vel: number;
+      if (drag) {
+        x = wrap(dragAt + (pointerX - dragFrom));
+        const s = samples;
+        vel = s.length > 1 ? -((s[s.length - 1].x - s[0].x) / Math.max(1, s[s.length - 1].t - s[0].t)) * 16.667 : 0;
       } else {
-        v = dragV;
+        const target = hover ? 0 : BASE;
+        speed += (target - speed) * (1 - Math.pow(0.94, dt));           // glide eases to a stop on hover, and back
+        if (!reduceMotion) pool += dy * 0.035;                           // scroll nudges the reel along,
+        const take = pool * (1 - Math.pow(0.8, dt));                     // fed in over a few frames so it
+        pool -= take; push += take;                                      // builds up rather than kicks
+        push = Math.max(-26, Math.min(26, push)) * Math.pow(0.95, dt);   // and the nudge fades out softly
+        if (Math.abs(push) < 0.01) push = 0;
+        vel = speed + push;
+        x = wrap(x - vel * dt);
       }
-      if (period > 0) { x %= period; if (x > 0) x -= period; }
-      const lean = Math.max(-7, Math.min(7, v * 0.9));
-      track.style.transform = `translate3d(${x.toFixed(2)}px,0,0)`;
-      band.style.setProperty('--lean', `${(-lean).toFixed(2)}deg`);
+      lean += (Math.max(-6, Math.min(6, vel * 0.6)) - lean) * (1 - Math.pow(0.85, dt));
+      const left = viewport.getBoundingClientRect().left;
       const mid = window.innerWidth / 2;
       const reach = Math.max(320, window.innerWidth * 0.42);
-      tiles.forEach((t) => {
-        const r = t.getBoundingClientRect();
-        const d = Math.min(1, Math.abs(r.left + r.width / 2 - mid) / reach);
-        t.style.setProperty('--f', (1 - d * d).toFixed(3));
-      });
+      track.style.transform = `translate3d(${x.toFixed(2)}px,0,0)`;
+      band.style.setProperty('--lean', `${(-lean).toFixed(2)}deg`);
+      for (let i = 0; i < tiles.length; i++) {
+        const d = Math.min(1, Math.abs(left + x + centres[i] - mid) / reach);
+        const f = Math.round((1 - d * d) * 200) / 200;
+        if (f !== fs[i]) { fs[i] = f; tiles[i].style.setProperty('--f', String(f)); }
+      }
       raf = requestAnimationFrame(frame);
     };
     const start = () => { if (!raf && visible) { last = performance.now(); lastY = window.scrollY; raf = requestAnimationFrame(frame); } };
     const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) { measure(); start(); } }, { rootMargin: '80px 0px' });
     io.observe(band);
-    const enter = () => { hover = true; };
+    const enter = (e: PointerEvent) => { if (e.pointerType === 'mouse') hover = true; };
     const leave = () => { hover = false; };
     const down = (e: PointerEvent) => {
-      drag = true; dragX = e.clientX; dragV = 0; band.classList.add('dragging');
+      if (e.button !== 0) return;
+      drag = true; dragFrom = pointerX = e.clientX; dragAt = x; push = 0; pool = 0;
+      samples = [{ t: e.timeStamp, x: e.clientX }];
+      band.classList.add('dragging');
       band.setPointerCapture?.(e.pointerId);
     };
     const move = (e: PointerEvent) => {
       if (!drag) return;
-      const dx = e.clientX - dragX;
-      dragX = e.clientX;
-      x += dx;
-      dragV = -dx;
+      pointerX = e.clientX;
+      samples.push({ t: e.timeStamp, x: e.clientX });
+      while (samples.length > 2 && e.timeStamp - samples[0].t > 90) samples.shift();
     };
-    const up = () => { if (!drag) return; drag = false; v = dragV * 0.9; band.classList.remove('dragging'); };
+    const up = (e: PointerEvent) => {
+      if (!drag) return;
+      drag = false;
+      band.classList.remove('dragging');
+      const s = samples;
+      const idle = e.timeStamp - s[s.length - 1].t > 90;               // a pause before letting go means no fling
+      const fling = s.length > 1 && !idle ? -((s[s.length - 1].x - s[0].x) / Math.max(1, s[s.length - 1].t - s[0].t)) * 16.667 : 0;
+      speed = 0;                                                         // the glide picks up again gradually
+      push = Math.max(-26, Math.min(26, fling));
+    };
     band.addEventListener('pointerenter', enter);
     band.addEventListener('pointerleave', leave);
     band.addEventListener('pointerdown', down);
