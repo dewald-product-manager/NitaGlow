@@ -20,8 +20,8 @@ export function Header() {
               {item.label}
             </Link>
           ))}
-          <Link className="btn btn-primary" href="/investors#enquire">
-            Investor briefing <Arrow />
+          <Link className="btn btn-primary" href="/investors" data-nav="/investors">
+            Partner with us <Arrow />
           </Link>
         </nav>
       </div>

@@ -8,24 +8,24 @@ import { asset } from '@/lib/site';
 import { Range, Ring, Waffle } from '@/components/Viz';
 
 export const metadata: Metadata = {
-  title: "The flagship farm, Okahandja: a market gap, filled | Oribi",
-  description: "Namibia imports much of its fresh food. The Oribi farm outside Okahandja grows it locally: 9,500 m\u00b2 under cover, a hatchery, greenhouse, net house and high-care packhouse on one off-grid site.",
+  title: "The Okahandja farm: an import gap, closed | Oribi",
+  description: "Namibia imported most of its lettuce and herbs. The Okahandja farm grows them locally: 9,800 m\u00b2 under cover, with a hatchery, greenhouse, net house and high-care packhouse on one off-grid site.",
 };
 
 export default function Page() {
   return (
     <>
       <section className="page-hero has-img">
-        <div className="bg" data-parallax="0.1"><img src={asset("/assets/img/aerial-blue.webp")} srcSet={`${asset("/assets/img/aerial-blue-900.webp")} 1200w, ${asset("/assets/img/aerial-blue.webp")} 1920w`} sizes="100vw" alt="Aerial view of the Oribi farm outside Okahandja, with the greenhouse bays and water storage under net in farmland" /></div>
+        <div className="bg" data-parallax="0.1"><img src={asset("/assets/img/aerial-2026.webp")} srcSet={`${asset("/assets/img/aerial-2026-900.webp")} 1200w, ${asset("/assets/img/aerial-2026.webp")} 1920w`} sizes="100vw" alt="Aerial view of the Okahandja farm, with the greenhouse bays and water storage under net in farmland" /></div>
         <div className="wrap">
-          <div className="eyebrow reveal">Flagship · Okahandja, Namibia</div>
+          <div className="eyebrow reveal">The Okahandja farm · Operating since late 2023</div>
           <h1 className="reveal" style={{ "--d": ".08s" }}>A market gap, <em>filled.</em></h1>
-          <p className="lede reveal" style={{ "--d": ".16s" }}>This is the asset the rest of the site keeps pointing at. A farm 70 km north of Windhoek that grows, at home, what Namibia used to import: one of the largest commercial aquaponics facilities in Africa, with 9,500 m² under cover and six independent growing systems.</p>
-          <div className="hero-actions reveal" style={{ "--d": ".24s" }}><Link className="btn btn-primary" href="/investors#enquire">Request the investor briefing <Arrow /></Link></div>
+          <p className="lede reveal" style={{ "--d": ".16s" }}>A farm 70 km north of Windhoek that grows, at home, the lettuce and herbs Namibia used to import: one of the largest aquaponics facilities in Africa, with 9,800 m² under cover and six independent growing systems.</p>
+          <div className="hero-actions reveal" style={{ "--d": ".24s" }}><Link className="btn btn-primary" href="/contact?as=investor#enquiry">Arrange a visit <Arrow /></Link> <a className="btn btn-ghost" href="#buyers">For buyers</a></div>
         </div>
       </section>
       <nav className="subnav" aria-label="On this page">
-        <div className="wrap"><a href="#problem">Problem</a><a href="#gap">Gap</a><a href="#solution">Solution</a><a href="#proof">Proof</a><a href="#opportunity">Opportunity</a><a href="#method">Method</a><a href="#data">Data</a><a href="#record">Record</a> <Link className="cta" href="/investors#enquire">Investor briefing</Link></div>
+        <div className="wrap"><a href="#problem">Problem</a><a href="#gap">Gap</a><a href="#solution">Solution</a><a href="#proof">Proof</a><a href="#opportunity">Opportunity</a><a href="#method">Method</a><a href="#data">Data</a><a href="#record">Record</a><a href="#grows">What it grows</a><a href="#buyers">For buyers</a> <Link className="cta" href="/investors">Partner with us</Link></div>
       </nav>
       <section className="section" id="problem">
         <div className="wrap">
@@ -46,9 +46,9 @@ export default function Page() {
             </div>
             <div className="card pcard reveal" style={{ "--d": ".16s" }}>
               <div className="pc-head"><span className="ico-chip"><Icon name="link" /></span><span className="k">Dependence</span></div>
-              <div className="pc-metric">53%<small>of formal demand imported</small></div>
+              <div className="pc-metric">37%<small>grown locally, 2025 projection</small></div>
               <h3>A supply chain Namibia does not control</h3>
-              <p>Where local supply at retail scale and standard is missing, the country buys in what it could grow (Namibian Agronomic Board).</p>
+              <p>Only about a third of formally marketed horticulture is grown in Namibia. Where local supply at retail scale and standard is missing, the country imports what it could grow (Namibian Agronomic Board, via The Brief, Dec 2025).</p>
             </div>
           </div>
         </div>
@@ -58,7 +58,7 @@ export default function Page() {
           <div>
             <div className="sec-label reveal"><b>02</b> The gap</div>
             <h2 className="reveal">Demand for local supply was there. <em>Supply at scale was not.</em></h2>
-            <p className="muted reveal">National policy already pulls toward local production: the Namibian Agronomic Board's Market Share Promotion scheme requires traders to buy a minimum share of fresh produce from Namibian growers. The minimum is currently 47%, up from 5% when the scheme began in 2005 (Namibian Agronomic Board). <Link href="/market#namibia">See the market data.</Link></p>
+            <p className="muted reveal">National policy already pulls toward local production: the Namibian Agronomic Board's Market Share Promotion scheme requires traders to buy a minimum share of fresh produce from Namibian growers. The minimum is currently 47%, up from 5% when the scheme began in 2005 (Namibian Agronomic Board). <Link href="/market#policy">See the market data.</Link></p>
             <p className="muted reveal">Retailers want consistency, shelf life and food safety. Early local production often could not offer them all three, every week. That is the gap we built into.</p>
           </div>
           <figure className="photo tall px reveal-img">
@@ -73,10 +73,13 @@ export default function Page() {
           <h2 className="reveal" style={{ maxWidth: "22ch" }}>One site. <em>Seed to shelf.</em></h2>
           <p className="muted reveal narrow">Everything the product needs is on one farm, so nothing waits on a supplier or a truck.</p>
           <div className="map reveal-img" style={{ marginTop: "48px" }}>
-            <img src={asset("/assets/img/site-topdown.webp")} alt="Top-down aerial of the Oribi site with its greenhouse, water storage under net and solar array marked" loading="lazy" />
-            <div className="hot" style={{ left: "50%", top: "65%" }}><b></b><span>Aquaponic greenhouse, 5,000 m²</span></div>
-            <div className="hot" style={{ left: "60%", top: "21%" }}><b></b><span>Water Storage Under Net</span></div>
-            <div className="hot" style={{ left: "41%", top: "25%" }}><b></b><span>Solar array</span></div>
+            <img src={asset("/assets/img/aerial-2026.webp")} alt="Aerial view of the Okahandja farm with its greenhouse, net house, water storage, packhouse, seedling house and solar field marked" width={1600} height={900} loading="lazy" />
+            <div className="hot" style={{ left: "67.5%", top: "52%" }}><b></b><span>Aquaponic greenhouse, 5,000 m²</span></div>
+            <div className="hot" style={{ left: "47%", top: "29%" }}><b></b><span>Net house, 4,800 m²</span></div>
+            <div className="hot" style={{ left: "56%", top: "34.5%" }}><b></b><span>Water storage under net</span></div>
+            <div className="hot" style={{ left: "43.75%", top: "41%" }}><b></b><span>Packhouse</span></div>
+            <div className="hot" style={{ left: "40%", top: "71%" }}><b></b><span>Seedling house</span></div>
+            <div className="hot" style={{ left: "18.75%", top: "53%" }}><b></b><span>Solar field</span></div>
           </div>
           <div className="facilities rail" style={{ marginTop: "56px" }}>
             <div className="card fac reveal">
@@ -101,7 +104,7 @@ export default function Page() {
               <div className="fac-top"><span className="ico-chip"><Icon name="net" /></span><span className="fac-no">04</span></div>
               <h3>Net house</h3>
               <p>Soil beds for herbs and leaf crops that prefer soil, such as rocket and baby spinach.</p>
-              <span className="fac-spec">4,500 m²</span>
+              <span className="fac-spec">4,800 m²</span>
             </div>
             <div className="card fac reveal" style={{ "--d": ".08s" }}>
               <div className="fac-top"><span className="ico-chip"><Icon name="pack" /></span><span className="fac-no">05</span></div>
@@ -132,7 +135,7 @@ export default function Page() {
             <div className="reveal" style={{ "--d": ".08s" }}>
               <div className="stat-viz"><Ring size="sm" value={90} tone="green" /></div>
               <div className="stat-big"><span className="pre">Up to</span><span data-count="90">90</span>%</div>
-              <p className="muted">less water than growing the same crop in a field. Roof rainwater supplies the system.</p>
+              <p className="muted">less water than growing the same crop in a field. Rainwater harvested from the roof reduces borehole use.</p>
             </div>
             <div className="reveal" style={{ "--d": ".16s" }}>
               <div className="stat-viz" style={{ "--ww": "120px" }}><Waffle size="sm" on={12} total={12} cols={6} onLabel="Plants a week, in thousands" /></div>
@@ -140,9 +143,9 @@ export default function Page() {
               <p className="muted">lettuce plants planted out every week, as capacity, to a fixed specification all year.</p>
             </div>
             <div className="reveal" style={{ "--d": ".24s" }}>
-              <div className="stat-viz" style={{ "--ww": "84px" }}><Waffle size="sm" on={22} total={35} cols={7} onLabel="Permanent jobs" /></div>
+              <div className="stat-viz" style={{ "--ww": "84px" }}><Waffle size="sm" on={35} total={35} cols={7} onLabel="Jobs" /></div>
               <div className="stat-big"><span data-count="35">35</span></div>
-              <p className="muted">people employed, 22 of them in permanent jobs.</p>
+              <p className="muted">jobs, most of them permanent.</p>
             </div>
           </div>
         </div>
@@ -159,7 +162,7 @@ export default function Page() {
                 <h3>For investors</h3>
                 <span className="kv">An asset, not a plan</span>
               </div>
-              <p>An operating asset with a record that can be verified on site, and a playbook that can be repeated rather than reinvented. Investor information is available on request, and participation is by conversation and subject to documentation.</p>
+              <p>An operating asset with a record that can be verified on site, and a playbook that can be repeated rather than reinvented. Project detail is shared under a non-disclosure agreement, and participation is by conversation and subject to documentation.</p>
             </li>
             <li className="reveal" style={{ "--d": ".06s" }}>
               <span className="n">02</span>
@@ -167,7 +170,7 @@ export default function Page() {
                 <h3>For the local economy</h3>
                 <span className="kv">Value that stays</span>
               </div>
-              <p>Skilled jobs, local procurement and import substitution: 35 people on the farm, 22 of them in permanent roles, and value kept in Namibia instead of leaving the country with every truckload.</p>
+              <p>Skilled jobs, local procurement and import substitution: 35 jobs, most of them permanent, and value kept in Namibia instead of leaving the country with every truckload.</p>
             </li>
             <li className="reveal" style={{ "--d": ".12s" }}>
               <span className="n">03</span>
@@ -180,10 +183,10 @@ export default function Page() {
             <li className="reveal" style={{ "--d": ".18s" }}>
               <span className="n">04</span>
               <div>
-                <h3>For the next asset</h3>
+                <h3>For the next project</h3>
                 <span className="kv">The method travels</span>
               </div>
-              <p>The same reasoning applies beyond salad and beyond primary farming, into processing. What was learned here about water, nutrients, data and food safety is what the next project starts with. Further projects are in development.</p>
+              <p>The same reasoning applies beyond salad and beyond primary farming, into processing. What was learned here about water, nutrients, data and food safety is what the next project starts with. Potato processing is in development.</p>
             </li>
           </ol>
         </div>
@@ -200,7 +203,7 @@ export default function Page() {
         <div className="wrap">
           <div className="sec-label reveal"><b>06</b> How we grow</div>
           <h2 className="reveal" style={{ maxWidth: "22ch" }}>Aquaponics is the method, <em>not the headline.</em></h2>
-          <p className="muted reveal narrow">Fish provide the nutrient base. We measure the water, add precisely what each crop stage needs, and recirculate it. Fish do not supply everything a crop needs, which is why most commercial projects fail. We test every system, make small regular water changes, and harvest lettuce up to 11 times a year to the same specification each time.</p>
+          <p className="muted reveal narrow">Fish provide the nutrient base. We measure the water, add precisely what each crop stage needs, and recirculate it. Fish do not supply everything a crop needs, which is where many commercial systems struggle. We test every system, make small regular water changes, and harvest lettuce up to 11 times a year to the same specification each time.</p>
           <div className="story-wrap">
             <div className="story-media" aria-hidden="true">
               <div className="st-bars"><i /><i /><i /><i /><i /></div>
@@ -210,7 +213,7 @@ export default function Page() {
                 <figcaption><small>Fish</small>Red tilapia, the nutrient base</figcaption>
               </figure>
               <figure>
-                <img src={asset("/assets/img/fish-tanks.webp")} srcSet={`${asset("/assets/img/fish-tanks-900.webp")} 1200w, ${asset("/assets/img/fish-tanks.webp")} 1920w`} sizes="100vw" alt="" loading="lazy" decoding="async" style={{ objectPosition: "50% 55%" }} />
+                <img src={asset("/assets/img/farm-raft-team.webp")} alt="" loading="lazy" decoding="async" style={{ objectPosition: "50% 50%" }} />
                 <figcaption><small>Recirculating water</small>Tested in every system</figcaption>
               </figure>
               <figure>
@@ -222,7 +225,7 @@ export default function Page() {
                 <figcaption><small>Wash and pack</small>Washed, dried and packed on the farm</figcaption>
               </figure>
               <figure>
-                <img src={asset("/assets/img/shopper-fridge.webp")} srcSet={`${asset("/assets/img/shopper-fridge-900.webp")} 1200w, ${asset("/assets/img/shopper-fridge.webp")} 1920w`} sizes="100vw" alt="" loading="lazy" decoding="async" style={{ objectPosition: "60% 50%" }} />
+                <img src={asset("/assets/img/herbs-shelf.webp")} srcSet={`${asset("/assets/img/herbs-shelf-900.webp")} 1200w, ${asset("/assets/img/herbs-shelf.webp")} 1620w`} sizes="100vw" alt="" loading="lazy" decoding="async" style={{ objectPosition: "50% 50%" }} />
                 <figcaption><small>On the shelf</small>Kept cold all the way to the store</figcaption>
               </figure>
             </div>
@@ -234,7 +237,7 @@ export default function Page() {
                 <p>Our tilapia provide the nutrient base.</p>
               </div>
               <div className="story-step">
-                <figure className="st-inline"><img src={asset("/assets/img/fish-tanks.webp")} srcSet={`${asset("/assets/img/fish-tanks-900.webp")} 1200w, ${asset("/assets/img/fish-tanks.webp")} 1920w`} sizes="100vw" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ objectPosition: "50% 55%" }} /><figcaption><small>Recirculating water</small>Tested in every system</figcaption></figure>
+                <figure className="st-inline"><img src={asset("/assets/img/farm-raft-team.webp")} alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ objectPosition: "50% 50%" }} /><figcaption><small>Recirculating water</small>Tested in every system</figcaption></figure>
                 <div className="no">02</div>
                 <h3>Water</h3>
                 <p>We test it, add precisely what each crop stage needs, and recirculate it.</p>
@@ -252,7 +255,7 @@ export default function Page() {
                 <p>Leaves are washed, dried and packed on the farm in a high-care facility.</p>
               </div>
               <div className="story-step">
-                <figure className="st-inline"><img src={asset("/assets/img/shopper-fridge.webp")} srcSet={`${asset("/assets/img/shopper-fridge-900.webp")} 1200w, ${asset("/assets/img/shopper-fridge.webp")} 1920w`} sizes="100vw" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ objectPosition: "60% 50%" }} /><figcaption><small>On the shelf</small>Kept cold all the way to the store</figcaption></figure>
+                <figure className="st-inline"><img src={asset("/assets/img/herbs-shelf.webp")} srcSet={`${asset("/assets/img/herbs-shelf-900.webp")} 1200w, ${asset("/assets/img/herbs-shelf.webp")} 1620w`} sizes="100vw" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ objectPosition: "50% 50%" }} /><figcaption><small>On the shelf</small>Kept cold all the way to the store</figcaption></figure>
                 <div className="no">05</div>
                 <h3>Shelf</h3>
                 <p>Kept cold all the way to the store.</p>
@@ -293,12 +296,12 @@ export default function Page() {
               <li className="reveal" style={{ "--d": ".00s" }}>
                 <span className="tl-when">Late 2023</span>
                 <h3>First retail supply</h3>
-                <p>Oribi lettuce reaches Namibian retail shelves, grown 70 km from Windhoek instead of trucked in.</p>
+                <p>Oribi lettuce reaches Namibian retail shelves, grown 70 km from Windhoek instead of imported.</p>
               </li>
               <li className="reveal" style={{ "--d": ".08s" }}>
                 <span className="tl-when">The hard part</span>
                 <h3>Rebuilt from the water up</h3>
-                <p>Early production was inconsistent, in ways a hobby system can live with and a retail supplier cannot. We reviewed the whole process, rebuilt how we manage water and nutrients, and wrote our own production tracker.</p>
+                <p>Early production was inconsistent, in ways a small system can live with and a retail supplier cannot. We reviewed the whole process, rebuilt how we manage water and nutrients, and wrote our own production tracker.</p>
               </li>
               <li className="reveal" style={{ "--d": ".16s" }}>
                 <span className="tl-when">April 2025</span>
@@ -332,20 +335,54 @@ export default function Page() {
           </figure>
           <div className="grid g2">
             <figure className="photo std px reveal-img">
-              <img src={asset("/assets/img/leeks.webp")} srcSet={`${asset("/assets/img/leeks-900.webp")} 1200w, ${asset("/assets/img/leeks.webp")} 1920w`} sizes="100vw" alt="Leeks growing in the net house with bushveld beyond" loading="lazy" />
-              <figcaption>Net house, soil beds</figcaption>
+              <img src={asset("/assets/img/leeks.webp")} srcSet={`${asset("/assets/img/leeks-900.webp")} 1200w, ${asset("/assets/img/leeks.webp")} 1920w`} sizes="100vw" alt="Leeks growing in the aquaponic greenhouse" loading="lazy" />
+              <figcaption>Leeks in the aquaponic greenhouse</figcaption>
             </figure>
             <figure className="photo std px reveal-img" style={{ transitionDelay: ".12s" }}>
-              <img src={asset("/assets/img/aerial-oblique.webp")} srcSet={`${asset("/assets/img/aerial-oblique-900.webp")} 1200w, ${asset("/assets/img/aerial-oblique.webp")} 1920w`} sizes="100vw" alt="Aerial view of the greenhouse bays and packhouse in the bushveld" loading="lazy" />
-              <figcaption>Okahandja, 70 km north of Windhoek</figcaption>
+              <img src={asset("/assets/img/spring-onions.webp")} srcSet={`${asset("/assets/img/spring-onions-900.webp")} 1200w, ${asset("/assets/img/spring-onions.webp")} 1920w`} sizes="100vw" alt="Bunching spring onions growing beside the raft beds" loading="lazy" />
+              <figcaption>Bunching spring onions beside the raft beds</figcaption>
             </figure>
           </div>
         </div>
       </section>
-      <CtaBand label="Next step" title={<>An asset you can <em>verify</em>, and a playbook you can <em>repeat</em>.</>} secondary={{ href: "/contact", label: "Arrange a visit" }}>
-        Visit the farm, meet the team and review investor information on request. Participation is by conversation and subject to documentation.
+      <section className="section tint" id="grows">
+        <div className="wrap split">
+          <div>
+            <div className="sec-label reveal"><b>10</b> What it grows</div>
+            <h2 className="reveal">Lettuce, herbs <em>and leafy greens.</em></h2>
+            <p className="muted reveal">The greenhouse grows lettuce on floating rafts, with celery, leeks, spring onions and soft herbs. The net house grows the crops that prefer soil, such as rocket and baby spinach. Thyme, rosemary, oregano and lemongrass are grown to order.</p>
+            <p className="reveal" style={{ marginTop: "24px" }}><Link className="clink" href="/produce"><span>See the full catalogue</span><Arrow /></Link></p>
+          </div>
+          <div className="grows-list reveal">
+            <div><span className="k">Lettuce</span><p>Crisp, frilly, Lolla Rosso, red butter, salad cos, little gem and mixed leaf</p></div>
+            <div><span className="k">Herbs</span><p>Basil, coriander, dill, chives, mint, parsley and Italian parsley</p></div>
+            <div><span className="k">Greens</span><p>Rocket, spinach, baby spinach, celery, leeks and spring onions</p></div>
+            <div><span className="k">Grown to order</span><p>Thyme, rosemary, oregano and lemongrass</p></div>
+          </div>
+        </div>
+      </section>
+      <section className="section" id="buyers">
+        <div className="wrap split">
+          <div>
+            <div className="sec-label reveal"><b>11</b> For buyers</div>
+            <h2 className="reveal">A local supplier <em>you can plan around.</em></h2>
+            <p className="muted reveal">Weekly programmes, pack specifications, price lists and lead times for retailers, wholesalers and food service.</p>
+            <p className="reveal" style={{ marginTop: "24px" }}><Link className="clink" href="/supply"><span>What we supply today</span><Arrow /></Link></p>
+          </div>
+          <div className="card buyer-card reveal">
+            <span className="k">Buyers and orders</span>
+            <h3>Clifford Steyn</h3>
+            <p className="muted">General Manager</p>
+            <p><a className="clink" href="tel:+264831666301"><span>+264 831 666 301</span><Arrow /></a></p>
+            <p><a className="clink" href="mailto:clifford.steyn@oribi.com.na"><span>clifford.steyn@oribi.com.na</span><Arrow /></a></p>
+          </div>
+        </div>
+      </section>
+      <CtaBand label="Next step" title={<>A farm you can <em>visit</em>, and a method you can <em>repeat</em>.</>} secondary={{ href: "/projects", label: "See the projects" }}>
+        Visit the farm and meet the team. Project detail is shared under a non-disclosure agreement, and participation is by conversation and subject to documentation.
       </CtaBand>
-      <NextUp href="/market" title="The market behind it: Africa, SADC and Namibia" />
+
+      <NextUp href="/market" title="The opportunity: Namibia's import gaps, category by category" />
     </>
   );
 }

@@ -23,19 +23,19 @@ export function TabBar() {
         <Icon d="home" />
         <span>Home</span>
       </Link>
-      <Link href="/flagship" data-nav="/flagship">
+      <Link href="/projects" data-nav="/projects">
         <Icon d="farm" />
-        <span>The farm</span>
+        <span>Projects</span>
       </Link>
-      <Link className="tab-cta" href="/investors#enquire">
+      <Link className="tab-cta" href="/investors">
         <span className="tab-cta-dot" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14m-5-5 5 5-5 5" /></svg>
         </span>
-        <span>Briefing</span>
+        <span>Partner</span>
       </Link>
-      <Link href="/produce" data-nav="/produce">
+      <Link href="/about" data-nav="/about">
         <Icon d="produce" />
-        <span>Produce</span>
+        <span>About</span>
       </Link>
       <button className="tab-menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
         <Icon d="menu" />

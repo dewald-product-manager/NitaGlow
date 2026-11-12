@@ -92,6 +92,16 @@ export function initEffects(): Cleanup {
   const galleries = all<HTMLElement & { _dist?: number }>('.hscroll');
   const clashers = all('.cta-band, .next-up, .site-footer');
   const hasEnquiry = !!document.getElementById('enquiry');
+  /* one form for the whole site: ?as=investor (or operator, off-taker...) preselects "I am" */
+  {
+    const as = new URLSearchParams(location.search).get('as');
+    const sel = document.getElementById('f-type') as HTMLSelectElement | null;
+    if (as && sel) {
+      const want = as.replace(/-/g, ' ').toLowerCase();
+      const opt = [...sel.options].find((o) => o.value.toLowerCase().replace(/-/g, ' ').startsWith(want));
+      if (opt) sel.value = opt.value;
+    }
+  }
 
   const sizeGalleries = () => {
     galleries.forEach((sec) => {

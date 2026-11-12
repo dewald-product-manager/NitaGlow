@@ -101,7 +101,7 @@ export const articles: Article[] = [
     date: 'November 2026',
     read: '4 minute read',
     image: '/assets/img/spring-onions.webp',
-    imageAlt: 'Spring onions being bunched by hand at harvest on the Oribi farm',
+    imageAlt: 'Spring onions being bunched by hand at harvest at the Okahandja farm',
     body: (
       <>
         <p className="first">
@@ -130,7 +130,7 @@ export const articles: Article[] = [
           warehouse another chance for the temperature to slip.
         </p>
         <p>
-          The Oribi farm is 70 kilometres from Windhoek. Produce is cut and packed on the farm, is on its way to the shelf the
+          The Okahandja farm is 70 kilometres from Windhoek. Produce is cut and packed on the farm, is on its way to the shelf the
           same day it is packed, and stays in the cold chain from harvest to delivery. The shopper gets the days back: fresher on arrival, and fresher
           for longer at home.
         </p>

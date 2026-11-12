@@ -2,19 +2,8 @@ import Link from 'next/link';
 import { Arrow } from './Arrow';
 import { asset } from '@/lib/site';
 
-/* A Namibian landscape closes every page, chosen by where the visitor goes next. */
-const lands: Record<string, string> = {
-  '/flagship': 'hz-dunes-panorama',
-  '/market': 'hz-dunes-soft',
-  '/investors': 'hz-big-dune',
-  '/about': 'hz-dunes-cloud',
-  '/contact': 'hz-camelthorn',
-  '/supply': 'hz-sossus-range',
-  '/': 'hz-pink-dune',
-};
-
-export function NextUp({ href, title, land: pick }: { href: string; title: string; land?: string }) {
-  const land = pick ?? lands[href] ?? (href.startsWith('/resources') ? 'hz-dunes-soft' : 'hz-dunes-panorama');
+/* Every page closes on a slim strip of the farm itself, fading into the footer. */
+export function NextUp({ href, title }: { href: string; title: string; land?: string }) {
   return (
     <>
       <section className="next-up">
@@ -27,16 +16,8 @@ export function NextUp({ href, title, land: pick }: { href: string; title: strin
           </span>
         </Link>
       </section>
-      <div className={`horizon ${land}`} aria-hidden="true">
-        <img
-          className="hz-land"
-          src={asset(`/assets/img/${land}.webp`)}
-          srcSet={`${asset(`/assets/img/${land}-1280.webp`)} 1280w, ${asset(`/assets/img/${land}.webp`)} 1920w`}
-          sizes="(max-width: 860px) 180vw, 100vw"
-          alt=""
-          loading="lazy"
-          decoding="async"
-        />
+      <div className="farm-strip" aria-hidden="true">
+        <img src={asset('/assets/img/aerial-2026.webp')} srcSet={`${asset('/assets/img/aerial-2026-900.webp')} 1200w, ${asset('/assets/img/aerial-2026.webp')} 1600w`} sizes="100vw" alt="" loading="lazy" decoding="async" />
       </div>
     </>
   );

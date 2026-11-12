@@ -13,10 +13,10 @@ export function HeroFilm() {
     <div className="hero-media" data-parallax="0.12">
       <img
         className="hero-poster"
-        src={img('aerial-oblique-1600.webp')}
-        srcSet={`${img('aerial-oblique-900.webp')} 900w, ${img('aerial-oblique-1600.webp')} 1600w, ${img('aerial-oblique.webp')} 1920w`}
+        src={img('aerial-2026.webp')}
+        srcSet={`${img('aerial-2026-900.webp')} 900w, ${img('aerial-2026.webp')} 1600w, ${img('aerial-2026.webp')} 1920w`}
         sizes="100vw"
-        alt="Aerial view of the Oribi farm outside Okahandja: white-roofed greenhouse bays and water storage under green shade net in dry Namibian bushveld"
+        alt="Aerial view of the Okahandja farm: white-roofed greenhouse bays and water storage under green shade net in dry Namibian bushveld"
         fetchPriority="high"
         decoding="async"
       />

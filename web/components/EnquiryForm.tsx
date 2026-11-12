@@ -1,8 +1,8 @@
 import { Arrow } from './Arrow';
 import { enquiryApi } from '@/lib/site';
 
-const types = ['Investor', 'Development finance institution', 'Operator', 'Off-taker', 'Other'];
-const regions = ['Namibia', 'South Africa', 'Elsewhere in SADC'];
+const types = ['Investor', 'Development finance institution', 'Operator', 'Grower', 'Off-taker', 'Press', 'Other'];
+const interests = ['A project in development', 'The Okahandja farm', 'Buying Oribi produce', 'Visiting the farm', 'Something else'];
 
 export function EnquiryForm() {
   return (
@@ -34,19 +34,15 @@ export function EnquiryForm() {
         </div>
         <div>
           <label htmlFor="f-region">Interested in</label>
-          <select id="f-region" name="region" defaultValue={regions[0]}>
-            {regions.map((r) => (
+          <select id="f-region" name="region" defaultValue={interests[0]}>
+            {interests.map((r) => (
               <option key={r}>{r}</option>
             ))}
           </select>
         </div>
       </div>
       <div>
-        <label htmlFor="f-size">Indicative size, optional</label>
-        <input id="f-size" name="size" />
-      </div>
-      <div>
-        <label htmlFor="f-msg">What would you like to know?</label>
+        <label htmlFor="f-msg">Your message</label>
         <textarea id="f-msg" name="message" />
       </div>
       <div className="hp" aria-hidden="true">
@@ -54,7 +50,7 @@ export function EnquiryForm() {
         <input id="f-web" name="website" tabIndex={-1} autoComplete="off" />
       </div>
       <button className="btn btn-primary" type="submit">
-        Request the briefing <Arrow />
+        Send enquiry <Arrow />
       </button>
       <div className="ok" role="status" />
     </form>

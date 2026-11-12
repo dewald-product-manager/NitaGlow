@@ -1,6 +1,6 @@
 /**
  * Partnerships and investment form: validates in the browser, then posts to the enquiry API,
- * which emails accounts@oribi.com.na. Without an API address, it opens a ready-written email
+ * which emails info@oribi.com.na. Without an API address, it opens a ready-written email
  * to the same inbox instead.
  */
 import { enquiryInbox } from './site';
@@ -22,14 +22,13 @@ const LABELS: Record<string, string> = {
   email: 'Email',
   type: 'I am',
   region: 'Interested in',
-  size: 'Indicative size',
 };
 
 /** A ready-written email to the enquiries inbox, used when no enquiry API is configured. */
 export function mailto(data: FormData): string {
   const get = (k: string) => String(data.get(k) ?? '').trim();
   const org = get('organisation');
-  const subject = `Investor briefing request: ${get('name')}${org ? `, ${org}` : ''}`;
+  const subject = `Website enquiry (${get('type')}): ${get('name')}${org ? `, ${org}` : ''}`;
   const lines = Object.entries(LABELS)
     .filter(([k]) => get(k))
     .map(([k, label]) => `${label}: ${get(k)}`);

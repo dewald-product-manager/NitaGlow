@@ -21,7 +21,7 @@ export default function NotFound() {
             Back to the beginning <Arrow />
           </Link>
           <Link className="btn btn-line" href="/flagship">
-            See the flagship
+            See the Okahandja farm
           </Link>
         </div>
       </div>

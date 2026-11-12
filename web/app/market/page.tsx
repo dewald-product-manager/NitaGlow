@@ -2,69 +2,88 @@ import type { Metadata } from 'next';
 import { CtaBand } from '@/components/CtaBand';
 import Link from 'next/link';
 import { Arrow } from '@/components/Arrow';
+import { Icon } from '@/components/Icon';
 import { NextUp } from '@/components/NextUp';
 import { asset } from '@/lib/site';
-import { Columns, Ring, Stack, StepLine, Waffle } from '@/components/Viz';
+import { Ring, StepLine, Waffle } from '@/components/Viz';
 
 export const metadata: Metadata = {
-  title: "The market: Africa imports what it can grow | Oribi",
-  description: "Africa's food import bill, Namibia's import dependence, SADC's agri-food investment agenda and what the Oribi flagship's success demonstrates. Every figure is attributed.",
+  title: "The opportunity: Namibia's import gaps, category by category | Oribi",
+  description: "Namibia imports food it could grow and process. One gap, fresh leaf, has been closed; processed products, potatoes and fruit are still open, and national policy pulls toward local supply. Every figure is attributed.",
 };
 
 export default function Page() {
   return (
     <>
       <section className="page-hero has-img">
-        <div className="bg" data-parallax="0.1"><img src={asset("/assets/img/aerial-blue.webp")} srcSet={`${asset("/assets/img/aerial-blue-900.webp")} 1200w, ${asset("/assets/img/aerial-blue.webp")} 1920w`} sizes="100vw" alt="Aerial view of the Oribi farm, its greenhouse bays and water storage under net in the bushveld" /></div>
+        <div className="bg" data-parallax="0.1"><img src={asset("/assets/img/aerial-2026.webp")} srcSet={`${asset("/assets/img/aerial-2026-900.webp")} 1200w, ${asset("/assets/img/aerial-2026.webp")} 1600w`} sizes="100vw" alt="Aerial view of the Okahandja farm, its greenhouse, net house and water storage in the bushveld" fetchPriority="high" decoding="async" /></div>
         <div className="wrap">
-          <div className="eyebrow reveal">The market</div>
-          <h1 className="reveal" style={{ "--d": ".08s" }}>Africa imports <em>what it can grow.</em></h1>
-          <p className="lede reveal" style={{ "--d": ".16s" }}>A continent holding most of the world's unused farmland still spends tens of billions a year buying food from somewhere else. Southern Africa is now organising capital to change that. Oribi is an early, working proof that it can be done.</p>
-          <div className="hero-actions reveal" style={{ "--d": ".24s" }}><Link className="btn btn-primary" href="/investors#enquire">Request the investor briefing <Arrow /></Link><a className="btn btn-ghost" href="#continent">Read the data</a></div>
+          <div className="eyebrow reveal">The opportunity</div>
+          <h1 className="reveal" style={{ "--d": ".08s" }}>Namibia imports food <em>it could grow and process.</em></h1>
+          <p className="lede reveal" style={{ "--d": ".16s" }}>Sub-Saharan Africa imported US$62.8 billion of food in 2024. In Namibia the gaps can be named one category at a time, and each one points at a possible project.</p>
+          <p className="src reveal" style={{ "--d": ".2s" }}>FAO Food Outlook, reported by Food Business MEA, 20 Nov 2025</p>
+          <div className="hero-actions reveal" style={{ "--d": ".24s" }}><a className="btn btn-primary" href="#open">See the open gaps <Arrow /></a> <Link className="btn btn-ghost" href="/projects">See the projects</Link></div>
         </div>
       </section>
       <nav className="subnav" aria-label="On this page">
-        <div className="wrap"><a href="#continent">Continent</a><a href="#namibia">Namibia</a><a href="#policy">Policy</a><a href="#sadc">SADC</a><a href="#trends">Trends</a><a href="#significance">Significance</a><a href="#sources">Sources</a> <Link className="cta" href="/investors#enquire">Investor briefing</Link></div>
+        <div className="wrap"><a href="#closed">Closed</a><a href="#open">Still open</a><a href="#policy">Policy</a><a href="#region">Region</a><a href="#sources">Sources</a> <Link className="cta" href="/investors">Partner with us</Link></div>
       </nav>
-      <section className="section" id="continent">
-        <div className="wrap">
-          <div className="sec-label reveal"><b>01</b> The continent</div>
-          <div className="p-head">
-            <h2 className="reveal" style={{ maxWidth: "18ch" }}>A wide gap between <em>land and plate.</em></h2>
-            <p className="lead muted reveal" style={{ "--d": ".08s" }}>The paradox is well documented. The land, the climate and the demand are all in place. What is missing is production close enough to the customer to compete with a truck from somewhere else.</p>
+
+      <section className="section" id="closed">
+        <div className="wrap split">
+          <div>
+            <div className="sec-label reveal"><b>01</b> The gap already closed</div>
+            <h2 className="reveal">Fresh leaf: <em>grown at home.</em></h2>
+            <p className="lead reveal">Most of Namibia's lettuce and herbs came by road from South Africa. Since late 2023 the Okahandja farm has supplied Namibian retailers from 70 km outside Windhoek.</p>
+            <p className="muted reveal">We estimate fancy lettuce in Namibia now costs 30 to 50% less than it did before we entered the market, and quality rose as the price fell. That is what closing one gap looks like.</p>
+            <p className="reveal" style={{ marginTop: "24px" }}><Link className="clink" href="/flagship"><span>See the Okahandja farm</span><Arrow /></Link></p>
           </div>
-          <div className="figs" style={{ marginTop: "clamp(40px,5vw,72px)" }}>
-            <div className="fig reveal"><Columns size="sm" data={[{ label: "2015", v: 35 }, { label: "2023", v: 75 }]} /><span className="v"><span className="u">US$</span><span data-count="75">75</span><span className="u">bn</span></span><span className="l">spent on imported food each year, up from US$35 billion in 2015.</span><span className="src">African Development Bank figures, via Creamer Media, 25 Jan 2023</span></div>
-            <div className="fig reveal" style={{ "--d": ".08s" }}><Ring size="sm" value={65} tone="green" /><span className="v"><span data-count="65">65</span>%</span><span className="l">of the world's uncultivated arable land sits in Africa.</span><span className="src">Dr Akinwumi Adesina, AfDB President, Borlaug Dialogue, reported 6 Nov 2023</span></div>
-            <div className="fig reveal" style={{ "--d": ".16s" }}><span className="v"><span className="u">US$</span><span data-count="1">1</span><span className="u">trn</span></span><span className="l">projected value of Africa's food and agribusiness sector by 2030.</span><span className="src">AfDB President, as above. A projection, not a forecast we rely on</span></div>
-          </div>
-          <div className="split" style={{ marginTop: "clamp(48px,6vw,88px)", alignItems: "center" }}>
-            <Columns pre="US$" unit="bn" data={[{ label: "2015", v: 35, sub: "Food import bill" }, { label: "Early 2023", v: 75, sub: "Food import bill" }]} note={<><b>2.1×</b>in about eight years</>} />
-            <p className="muted reveal" style={{ margin: "0" }}>Demand grows with cities and incomes while supply chains stay long and import-dependent. Import substitution is the most direct way to capture that demand, and the shortest route to a price the shopper notices.</p>
-          </div>
+          <figure className="photo tall px reveal-img">
+            <img src={asset("/assets/img/greenhouse-rows.webp")} srcSet={`${asset("/assets/img/greenhouse-rows-900.webp")} 1200w, ${asset("/assets/img/greenhouse-rows.webp")} 1920w`} sizes="100vw" alt="Raft beds of green and red lettuce under the greenhouse roof" loading="lazy" />
+            <figcaption>Lettuce on the raft beds at Okahandja</figcaption>
+          </figure>
         </div>
       </section>
-      <div className="bigtext" aria-hidden="true"><span className="row">Grown somewhere else. <em>Paid for here.</em> Grown somewhere else.</span></div>
-      <section className="section navy" id="namibia">
+
+      <section className="section navy" id="open">
         <div className="wrap">
-          <div className="sec-label reveal"><b>02</b> Namibia</div>
-          <h2 className="reveal" style={{ maxWidth: "20ch" }}>Ninety-seven of every hundred pieces of fruit <em>arrive by road.</em></h2>
-          <div className="split top" style={{ marginTop: "clamp(40px,5vw,64px)", alignItems: "center" }}>
+          <div className="sec-label reveal"><b>02</b> The gaps still open</div>
+          <div className="p-head">
+            <h2 className="reveal" style={{ maxWidth: "20ch" }}>Processed products, potatoes <em>and fruit.</em></h2>
+            <p className="reveal" style={{ "--d": ".08s" }}>Each of these is bought from outside the country today. Each is a candidate for the same method: size the gap, build the case, then build and run the local supply.</p>
+          </div>
+          <div className="grid g3 rail gap-cards" style={{ marginTop: "clamp(40px,5vw,64px)" }}>
+            <div className="card gap-card reveal">
+              <div className="pc-head"><span className="ico-chip"><Icon name="pack" /></span><span className="k">Processed products</span></div>
+              <div className="gc-v">4,800<small>tonnes a year</small></div>
+              <h3>Frozen French fries, all imported</h3>
+              <p>Namibia imports all of its frozen French fries. Oribi is developing a processing plant to make them locally. <Link href="/projects#potato">See the project.</Link></p>
+              <span className="src">Oribi estimate based on Namibian Agronomic Board data, 2023/24</span>
+            </div>
+            <div className="card gap-card reveal" style={{ "--d": ".08s" }}>
+              <div className="pc-head"><span className="ico-chip"><Icon name="sprout" /></span><span className="k">Potatoes</span></div>
+              <div className="gc-v gc-words">Well below<small>local demand</small></div>
+              <h3>Local supply still short</h3>
+              <p>Namibia produces only a small part of the potatoes it eats, and imports the rest.</p>
+              <span className="src">Namibian Agronomic Board, reported by FreshPlaza, 21 Jan 2026</span>
+            </div>
+            <div className="card gap-card reveal" style={{ "--d": ".16s" }}>
+              <div className="pc-head"><span className="ico-chip"><Icon name="leaf" /></span><span className="k">Fruit</span></div>
+              <div className="gc-v">97%<small>imported</small></div>
+              <h3>Almost all of it from outside</h3>
+              <p>Establishing a commercial orchard costs N$300,000 to N$600,000 a hectare, which is why local supply stays thin.</p>
+              <span className="src">Namibian Agronomic Board, reported by The Brief, 17 Jul 2026</span>
+            </div>
+          </div>
+          <div className="split top" style={{ marginTop: "clamp(48px,6vw,80px)", alignItems: "center" }}>
             <div>
               <Waffle on={97} accent={3} big={<span data-count="97">97</span>} unit="of every 100 pieces of fruit eaten in Namibia are imported" onLabel="Imported" accentLabel="Grown in Namibia" />
             </div>
-            <div>
-              <p className="lead reveal" style={{ marginBottom: "0" }}>Namibia is not short of appetite. It is short of local supply, and the cost of starting it is the barrier: establishing a commercial fruit orchard runs to between N$300,000 and N$600,000 a hectare.</p>
-              <p className="src">Namibian Agronomic Board (Gilbert Mulonda), reported by The Brief, 17 Jul 2026</p>
-            </div>
-          </div>
-          <div className="figs" style={{ marginTop: "clamp(44px,5vw,72px)" }}>
-            <div className="fig reveal"><Ring size="sm" value={70} /><span className="v"><span className="u">About</span><span data-count="70">70</span>%</span><span className="l">of potatoes are imported, roughly N$162 million a year for one staple.</span><span className="src">Namibian Agronomic Board, via The Brief, 17 Jul 2026</span></div>
-            <div className="fig reveal" style={{ "--d": ".08s" }}><Ring size="sm" value={53} /><span className="v"><span data-count="53">53</span>%</span><span className="l">of formal fresh-produce demand is imported, mainly from South Africa. Formal trade only.</span><span className="src">NAB, Market Share Promotion page</span></div>
-            <div className="fig reveal" style={{ "--d": ".16s" }}><span className="v"><span className="u">N$</span><span data-count="600">600</span><span className="u">k</span></span><span className="l">a hectare at the top of the range to establish a commercial orchard, which is why local supply stays thin.</span><span className="src">NAB, via The Brief, 17 Jul 2026</span></div>
+            <p className="lead reveal" style={{ margin: 0 }}>The gaps are not short of buyers. They are short of local supply at the scale and standard the buyers need, and of the capital and people to build it.</p>
           </div>
         </div>
       </section>
+
       <section className="band" aria-label="Fresh produce">
         <img src={asset("/assets/img/tex-herbs-marble.webp")} alt="" loading="lazy" aria-hidden="true" />
         <div className="wrap">
@@ -73,9 +92,10 @@ export default function Page() {
           <p className="by reveal" style={{ "--d": ".12s" }}>Why import substitution is the thesis</p>
         </div>
       </section>
+
       <section className="section" id="policy">
         <div className="wrap">
-          <div className="sec-label reveal"><b>03</b> A deliberate policy</div>
+          <div className="sec-label reveal"><b>03</b> The policy</div>
           <div className="split top">
             <div>
               <h2 className="reveal" style={{ maxWidth: "16ch" }}>Local share of the market, <em>raised step by step.</em></h2>
@@ -85,132 +105,46 @@ export default function Page() {
             </div>
             <StepLine points={[{ x: "2005", v: 5, at: 0 }, { x: "2012", v: 37.5, at: 50 }, { x: "2014", v: 41.5, at: 64.3 }, { x: "2016–18", v: 44, at: 78.6 }, { x: "2019 on", v: 47, at: 100 }]} />
           </div>
-        </div>
-      </section>
-      <section className="section navy" id="sadc">
-        <div className="wrap">
-          <div className="sec-label reveal"><b>04</b> Southern Africa</div>
-          <div className="p-head">
-            <h2 className="reveal" style={{ maxWidth: "22ch" }}>The region is already <em>packaging the opportunity</em> for investors.</h2>
-            <p className="lead reveal" style={{ "--d": ".08s" }}>In October 2025 the SADC Secretariat and the FAO presented regional agri-food investment cases in Rome, deliberately framed as bankable projects for investors and development finance institutions. The four themes show where the region itself sees the gap.</p>
-          </div>
-          <div style={{ marginTop: "clamp(40px,5vw,64px)" }}>
-            <Stack pre="US$" unit="bn" total={<><small>US$</small>2.1<small>bn</small></>} parts={[{ label: "Irrigation", v: 0.6 }, { label: "Mechanisation", v: 0.3 }, { label: "Agro-processing", v: 0.4 }, { label: "Trade facilitation", v: 0.8 }]} />
-          </div>
-          <div className="split" style={{ marginTop: "clamp(40px,5vw,64px)", alignItems: "center" }}>
-            <p className="muted" style={{ margin: "0" }}>About US$2.1 billion in total, with 7.8 million direct beneficiaries projected across the portfolio. These are investment cases rather than committed funds, but they show an organised regional pipeline where there used to be none.</p>
-            <p className="src" style={{ margin: "0" }}>SADC Secretariat and FAO, Hand-in-Hand Investment Forum, Rome, 15 Oct 2025 (article dated 20 Oct 2025)</p>
+          <div className="figs" style={{ marginTop: "clamp(44px,5vw,72px)" }}>
+            <div className="fig reveal"><Ring size="sm" value={37} tone="green" /><span className="v"><span data-count="37">37</span>%</span><span className="l">projected local share of formally marketed horticulture in 2025, up from 34%.</span><span className="src">Namibian Agronomic Board, reported by The Brief, Dec 2025</span></div>
+            <div className="fig reveal" style={{ "--d": ".08s" }}><span className="v"><span className="u">N$</span><span data-count="6">6</span><span className="u">bn</span></span><span className="l">of untapped value in grain irrigation, fruit exports and agro-processing.</span><span className="src">Namibian Agronomic Board, reported by The Brief, Dec 2025</span></div>
           </div>
         </div>
       </section>
-      <section className="section tint">
-        <div className="wrap">
-          <div className="sec-label reveal"><b>05</b> Why resilience matters</div>
-          <div className="split" style={{ alignItems: "center" }}>
-            <div>
-              <h2 className="reveal" style={{ maxWidth: "16ch" }}>The 2024 drought <em>made the case.</em></h2>
-              <p className="lead reveal" style={{ "--d": ".08s" }}>An El Niño drought in 2024 affected about 68 million people across Southern Africa, according to SADC, and wiped out crops across the region. SADC declared a regional emergency and called for scaled assistance; close to 4 million children were projected to suffer from wasting.</p>
-              <p className="muted reveal" style={{ "--d": ".12s" }}>Production that uses a fraction of the water, under cover, close to the customer, is a direct answer to that risk rather than a hedge against it.</p>
-              <p className="src">SADC statement reported 17 Aug 2024; SADC roundtable, Victoria Falls, 28 Nov 2024 (article dated 2 Dec 2024)</p>
-            </div>
-            <figure className="photo tall px reveal-img">
-              <img src={asset("/assets/img/aerial-oblique.webp")} srcSet={`${asset("/assets/img/aerial-oblique-900.webp")} 1200w, ${asset("/assets/img/aerial-oblique.webp")} 1920w`} sizes="100vw" alt="The Oribi farm in its dry Namibian setting" loading="lazy" />
-              <figcaption>Okahandja · up to 90% less water than field farming</figcaption>
-            </figure>
+
+      <section className="section tint" id="region">
+        <div className="wrap split">
+          <div>
+            <div className="sec-label reveal"><b>04</b> The region</div>
+            <h2 className="reveal">The same gaps, <em>across Southern Africa.</em></h2>
+          </div>
+          <div>
+            <p className="lead reveal">In October 2025 the SADC Secretariat and the FAO presented about US$2.1 billion of regional agri-food investment cases, covering irrigation, mechanisation, agro-processing and trade. They are investment cases rather than committed funds, but they show the region organising around the same gaps.</p>
+            <p className="src">SADC Secretariat and FAO, Hand-in-Hand Investment Forum, Rome, 15 Oct 2025</p>
           </div>
         </div>
       </section>
-      <section className="section navy" id="trends">
+
+      <section className="section" id="sources">
         <div className="wrap">
-          <div className="sec-label reveal"><b>06</b> The trends</div>
-          <h2 className="reveal" style={{ maxWidth: "22ch" }}>Protected cropping is <em>growing fast</em> from a small base.</h2>
-          <div className="split top" style={{ marginTop: "clamp(40px,5vw,64px)" }}>
-            <div>
-              <div className="k">Africa, controlled-environment agriculture</div>
-              <Columns pre="US$" unit="bn" data={[{ label: "2025", v: 1.8, sub: "Estimate" }, { label: "2032", v: 4.82, sub: "Forecast" }]} note={<><b>2.7×</b>in seven years, if the forecast holds</>} />
-              <p className="muted" style={{ marginTop: "24px" }}>Forecast growth of 15.07% a year over 2026 to 2032.</p>
-              <p className="src">BlueWeave Consulting, 5 Feb 2026. Market-research estimate</p>
-            </div>
-            <div>
-              <div className="k">Global aquaponics</div>
-              <div className="fig" style={{ borderTopColor: "rgba(255,255,255,.28)" }}><span className="v"><span className="u">US$</span><span data-count="2.29" data-decimals="2">2.29</span><span className="u">bn by 2030</span></span> <span className="l">Forecast growth of 13.5% a year over 2025 to 2030.</span> <span className="src">Grand View Research, Nov 2024. Market-research estimate</span></div>
-              <p className="muted" style={{ marginTop: "28px" }}>Market-research forecasts differ between publishers and are estimates, not guarantees. We show them as a direction of travel, never as a projection for Oribi.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section className="band" aria-label="Produce detail">
-        <img src={asset("/assets/img/tex-lettuce-green.webp")} alt="" loading="lazy" aria-hidden="true" />
-        <div className="wrap">
-          <div className="sec-label reveal">From data to a crop</div>
-          <p className="q reveal" style={{ "--d": ".06s" }}>All of the above is the case for doing it. Okahandja is the evidence that it works.</p>
-          <p className="by reveal" style={{ "--d": ".12s" }}>Asset One · Okahandja, Namibia</p>
-        </div>
-      </section>
-      <section className="section" id="significance">
-        <div className="wrap">
-          <div className="sec-label reveal"><b>07</b> The significance</div>
-          <p className="words wide">Asset One is not a pilot. It is <em>a working answer</em> to the question every investor asks first: can it actually be done here?</p>
-          <ol className="unlock">
-            <li className="reveal">
-              <span className="n">01</span>
-              <div>
-                <h3>Operating at scale</h3>
-                <span className="kv">Built, not proposed</span>
-              </div>
-              <p>9,500 m² under cover, six independent growing systems and 35 jobs, 22 of them permanent, in one of the driest countries on the continent.</p>
-            </li>
-            <li className="reveal" style={{ "--d": ".06s" }}>
-              <span className="n">02</span>
-              <div>
-                <h3>Retail standard</h3>
-                <span className="kv">On the shelf since 2023</span>
-              </div>
-              <p>Supplying Namibian retailers every week of the year, Local GAP certified under Primary Farm Assurance and registered with the Namibian Agronomic Board.</p>
-            </li>
-            <li className="reveal" style={{ "--d": ".12s" }}>
-              <span className="n">03</span>
-              <div>
-                <h3>A measurable market effect</h3>
-                <span className="kv">Price down, quality up</span>
-              </div>
-              <p>We estimate fancy lettuce in Namibia now costs 30 to 50% less than before we entered the market in late 2023, and quality rose as the price fell.</p>
-            </li>
-            <li className="reveal" style={{ "--d": ".18s" }}>
-              <span className="n">04</span>
-              <div>
-                <h3>A repeatable playbook</h3>
-                <span className="kv">The next asset starts here</span>
-              </div>
-              <p>Water, nutrients, data, food safety and packing, proven in a hard growing climate against a real import gap. That is the part which travels to the next project.</p>
-            </li>
-          </ol>
-          <p className="muted narrow reveal" style={{ marginTop: "36px" }}>Oribi addresses one part of a much larger import gap. Its value to the collective is the proof: a team, a method and a supply relationship that already work, ready to be repeated. <Link href="/flagship">See the flagship in detail.</Link></p>
-        </div>
-      </section>
-      <section className="section tint" id="sources">
-        <div className="wrap">
-          <div className="sec-label reveal"><b>08</b> Sources</div>
+          <div className="sec-label reveal"><b>05</b> Sources</div>
           <h2 className="reveal" style={{ maxWidth: "20ch" }}>Every figure, <em>attributed.</em></h2>
-          <p className="muted narrow reveal" style={{ "--d": ".08s", marginTop: "16px" }}>Third-party figures are listed with their publisher and date so they can be checked. Market-research forecasts are estimates and are labelled as such.</p>
+          <p className="muted narrow reveal" style={{ "--d": ".08s", marginTop: "16px" }}>Third-party figures are listed with their publisher and date so they can be checked.</p>
           <ul className="facts reveal" style={{ marginTop: "36px" }}>
-            <li><span>Africa food import bill, US$35bn (2015) to US$75bn</span><span><a href="https://newsletter.en.creamermedia.com/article/africa-needs-up-to-65bn-in-loans-every-year-to-curb-food-imports-2023-01-25" rel="noopener" target="_blank">Creamer Media, 25 Jan 2023</a></span></li>
-            <li><span>US$1 trillion by 2030; 65% of uncultivated arable land</span><span><a href="https://millingmea.com/africa-food-and-agribusiness-sectors-worth-to-reach-us1-trillion-by-2030-afdb/" rel="noopener" target="_blank">Milling Middle East &amp; Africa, 6 Nov 2023</a></span></li>
-            <li><span>97% of fruit imported; potatoes about 70%; orchard entry cost</span><span><a href="https://thebrief.com.na/2026/07/namibia-imports-97-of-its-fruit-as-n600000-entry-costs-stall-local-production/" rel="noopener" target="_blank">The Brief, 17 Jul 2026</a></span></li>
-            <li><span>Market Share Promotion: 47%, history, 53% imported</span><span><a href="https://www.nab.com.na/horticulture/market-share-price/" rel="noopener" target="_blank">Namibian Agronomic Board</a></span></li>
-            <li><span>US$2.1bn regional investment cases, 7.8m beneficiaries</span><span><a href="https://www.sadc.int/latest-news/sadc-secretariat-and-fao-pitch-mobilise-us-21-billion-regional-investments-projects" rel="noopener" target="_blank">SADC Secretariat, 20 Oct 2025</a></span></li>
-            <li><span>2024 drought: regional emergency, child wasting</span><span><a href="https://sadc.int/latest-news/southern-africa-drought-sadc-and-humanitarian-partners-call-scaled-assistance-and" rel="noopener" target="_blank">SADC Secretariat, 2 Dec 2024</a></span></li>
-            <li><span>2024 drought: about 68 million people affected</span><span><a href="https://www.thestar.com.my/news/world/2024/08/17/nearly-68-million-suffering-from-drought-in-southern-africa-says-regional-bloc" rel="noopener" target="_blank">The Star (Malaysia), 17 Aug 2024</a></span></li>
-            <li><span>Africa CEA market, US$4.82bn by 2032</span><span><a href="https://www.blueweaveconsulting.com/press-release/africa-controlled-environment-agriculture-cea-market-to-surpass-usd-4-8-billion-by-2032" rel="noopener" target="_blank">BlueWeave Consulting, 5 Feb 2026</a></span></li>
-            <li><span>Global aquaponics, US$2.29bn by 2030</span><span><a href="https://www.grandviewresearch.com/press-release/global-aquaponics-market" rel="noopener" target="_blank">Grand View Research, Nov 2024</a></span></li>
+            <li><span>Sub-Saharan Africa food imports, US$62.8bn in 2024</span><span><a href="https://www.foodbusinessmea.com/sub-saharan-africa-food-imports-to-reach-us65-billion-in-2025-fao/" rel="noopener" target="_blank">Food Business MEA, 20 Nov 2025</a></span></li>
+            <li><span>Potatoes: local production well below consumption</span><span><a href="https://www.freshplaza.com/europe/article/9803204/namibia-remains-dependent-on-potato-imports-due-to-limited-local-production/" rel="noopener" target="_blank">FreshPlaza, 21 Jan 2026</a></span></li>
+            <li><span>97% of fruit imported; orchard entry cost</span><span><a href="https://thebrief.com.na/2026/07/namibia-imports-97-of-its-fruit-as-n600000-entry-costs-stall-local-production/" rel="noopener" target="_blank">The Brief, 17 Jul 2026</a></span></li>
+            <li><span>Market Share Promotion: 47% minimum and its history</span><span><a href="https://www.nab.com.na/horticulture/market-share-price/" rel="noopener" target="_blank">Namibian Agronomic Board</a></span></li>
+            <li><span>Local share 34% to 37%; N$6bn untapped value</span><span><a href="https://thebrief.com.na/2025/12/namibia-yet-to-unlock-n6bn-in-horticulture-potential/" rel="noopener" target="_blank">The Brief, Dec 2025</a></span></li>
+            <li><span>US$2.1bn regional investment cases</span><span><a href="https://www.sadc.int/latest-news/sadc-secretariat-and-fao-pitch-mobilise-us-21-billion-regional-investments-projects" rel="noopener" target="_blank">SADC Secretariat, 20 Oct 2025</a></span></li>
           </ul>
-          <p className="muted narrow reveal" style={{ marginTop: "28px" }}>Oribi figures (area, systems, jobs, certifications) are company figures. The lettuce price effect is an Oribi estimate. Nothing on this page is an offer or invitation to invest.</p>
+          <p className="muted narrow reveal" style={{ marginTop: "28px" }}>The frozen-fry figure and the lettuce price effect are Oribi estimates. Nothing on this page is an offer or invitation to invest.</p>
         </div>
       </section>
-      <CtaBand label="Next step" title={<>See where the gap <em>meets the team.</em></>} secondary={{ href: "/flagship", label: "See the flagship" }}>
-        Investors, development finance institutions and operating partners are welcome to ask for the briefing. Participation is by conversation and subject to documentation.
+      <CtaBand label="Next step" title={<>Looking at one of these <em>gaps?</em></>} secondary={{ href: "/projects", label: "See the projects" }}>
+        Investors, development finance institutions, operators, growers and off-takers are welcome to start a conversation. Participation is by conversation and subject to documentation.
       </CtaBand>
-      <NextUp href="/investors" title="Invest with Oribi: Namibia first, Southern Africa next" />
+      <NextUp href="/investors" title="Partner with us" />
     </>
   );
 }

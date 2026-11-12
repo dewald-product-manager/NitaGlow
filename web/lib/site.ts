@@ -9,8 +9,8 @@ export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.oribi.co
 /** Base address of the enquiry API. When empty, the form runs in preview mode and sends nothing. */
 export const enquiryApi = process.env.NEXT_PUBLIC_ENQUIRY_API ?? '';
 
-/** Inbox that receives investor briefing requests and website enquiries. */
-export const enquiryInbox = 'accounts@oribi.com.na';
+/** General enquiries and visit requests; delivered to Clifford Steyn and Ryno Postma. */
+export const enquiryInbox = 'info@oribi.com.na';
 
 /** Prefixes a file in /public with the base path, for plain <img> tags and CSS masks. */
 export function asset(path: string): string {
@@ -18,12 +18,9 @@ export function asset(path: string): string {
 }
 
 export const nav = [
-  { href: '/flagship', label: 'Flagship farm' },
-  { href: '/market', label: 'Market' },
-  { href: '/investors', label: 'Investors' },
-  { href: '/produce', label: 'Produce' },
-  { href: '/supply', label: 'Supply' },
   { href: '/about', label: 'About' },
+  { href: '/projects', label: 'Projects' },
+  { href: '/market', label: 'The opportunity' },
   { href: '/resources', label: 'Resources' },
   { href: '/contact', label: 'Contact' },
 ] as const;

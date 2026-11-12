@@ -9,7 +9,7 @@ export function CtaBand({
   label = 'Next step',
   title,
   children,
-  primary = { href: '/investors#enquire', label: 'Request the investor briefing' },
+  primary = { href: '/contact?as=investor#enquiry', label: 'Talk to us about a project' },
   secondary,
 }: {
   number?: string;

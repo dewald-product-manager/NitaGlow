@@ -42,12 +42,12 @@ export default function Page() {
               <figcaption>Red oak</figcaption>
             </figure>
             <figure className="photo d px reveal-img" style={{ transitionDelay: ".1s" }}>
-              <img src={asset("/assets/img/spring-onions.webp")} srcSet={`${asset("/assets/img/spring-onions-900.webp")} 1200w, ${asset("/assets/img/spring-onions.webp")} 1920w`} sizes="100vw" alt="Spring onions being bunched by hand at harvest" loading="lazy" />
-              <figcaption>Spring onions</figcaption>
+              <img src={asset("/assets/img/spring-onions.webp")} srcSet={`${asset("/assets/img/spring-onions-900.webp")} 1200w, ${asset("/assets/img/spring-onions.webp")} 1920w`} sizes="100vw" alt="Bunching spring onions growing beside the raft beds" loading="lazy" />
+              <figcaption>Bunching spring onions beside the raft beds</figcaption>
             </figure>
             <figure className="photo e px reveal-img" style={{ transitionDelay: ".2s" }}>
-              <img src={asset("/assets/img/leeks.webp")} srcSet={`${asset("/assets/img/leeks-900.webp")} 1200w, ${asset("/assets/img/leeks.webp")} 1920w`} sizes="100vw" alt="Leeks growing in soil beds in the net house" loading="lazy" />
-              <figcaption>Leeks</figcaption>
+              <img src={asset("/assets/img/leeks.webp")} srcSet={`${asset("/assets/img/leeks-900.webp")} 1200w, ${asset("/assets/img/leeks.webp")} 1920w`} sizes="100vw" alt="Leeks growing in the aquaponic greenhouse" loading="lazy" />
+              <figcaption>Leeks in the aquaponic greenhouse</figcaption>
             </figure>
           </div>
         </div>
@@ -147,6 +147,7 @@ export default function Page() {
               </header>
               <div className="rg-body">
                 <div className="rg-tiles"><figure className="rg-tile"><span className="rg-ph"><img src={asset("/assets/img/pack-mint-hero.webp")} alt="Oribi mint in its retail pack" loading="lazy" decoding="async" /></span><figcaption>Mint</figcaption></figure><figure className="rg-tile"><span className="rg-ph"><img src={asset("/assets/img/pack-basil.webp")} alt="Oribi basil in its retail pack" loading="lazy" decoding="async" /></span><figcaption>Basil</figcaption></figure><figure className="rg-tile"><span className="rg-ph"><img src={asset("/assets/img/pack-parsley.webp")} alt="Oribi parsley (curly) in its retail pack" loading="lazy" decoding="async" /></span><figcaption>Parsley (curly)</figcaption></figure><figure className="rg-tile"><span className="rg-ph"><img src={asset("/assets/img/pack-italian-parsley.webp")} alt="Oribi italian parsley in its retail pack" loading="lazy" decoding="async" /></span><figcaption>Italian Parsley</figcaption></figure><figure className="rg-tile"><span className="rg-ph"><img src={asset("/assets/img/pack-coriander.webp")} alt="Oribi coriander in its retail pack" loading="lazy" decoding="async" /></span><figcaption>Coriander</figcaption></figure><figure className="rg-tile"><span className="rg-ph"><img src={asset("/assets/img/pack-dill.webp")} alt="Oribi dill in its retail pack" loading="lazy" decoding="async" /></span><figcaption>Dill</figcaption></figure><figure className="rg-tile"><span className="rg-ph"><img src={asset("/assets/img/pack-chives.webp")} alt="Oribi chives in its retail pack" loading="lazy" decoding="async" /></span><figcaption>Chives</figcaption></figure><figure className="rg-tile"><span className="rg-ph"><img src={asset("/assets/img/pack-rocket.webp")} alt="Oribi rocket in its retail pack" loading="lazy" decoding="async" /></span><figcaption>Rocket</figcaption></figure></div>
+                <p className="rg-more"><span>Grown to order</span></p><ul className="lc-list rg-list"><li>Thyme</li><li>Rosemary</li><li>Oregano</li><li>Lemongrass</li></ul>
               </div>
             </section>
             <section className="rg-row reveal" style={{ "--d": "0.12s" }}>
@@ -184,14 +185,14 @@ export default function Page() {
           </div>
           <div>
             <div className="sec-label reveal"><b>05</b> Where to buy</div>
-            <p className="lead reveal">Look for the ORIBI label at Freshmark Namibia, SPAR, Food Lover's Market and Metro across Namibia.</p>
+            <p className="lead reveal">Look for the ORIBI label at Freshmark Namibia, SPAR stores, Food Lover's Market and Metro across Namibia.</p>
             <p className="muted reveal">Buying for a store or a kitchen? <Link href="/supply">Talk to our sales team.</Link></p>
           </div>
         </div>
         <div className="wrap">
           <div className="grid g3" style={{ marginTop: "clamp(40px,5vw,64px)" }}>
             <figure className="photo std px reveal-img">
-              <img src={asset("/assets/img/cos-pack.webp")} srcSet={`${asset("/assets/img/cos-pack-900.webp")} 1200w, ${asset("/assets/img/cos-pack.webp")} 1920w`} sizes="100vw" alt="A hand holding a 130 g pillow pack of cos lettuce in a store fridge" width={2000} height={900} loading="lazy" decoding="async" />
+              <img src={asset("/assets/img/oribi-pillow-packs.webp")} srcSet={`${asset("/assets/img/oribi-pillow-packs-900.webp")} 1200w, ${asset("/assets/img/oribi-pillow-packs.webp")} 1000w`} sizes="100vw" alt="Oribi pillow packs of mixed leaf salad, cos lettuce, spinach and butter lettuce" width={1000} height={750} loading="lazy" decoding="async" />
               <figcaption>The pillow pack: washed, sealed, ready to eat</figcaption>
             </figure>
             <figure className="photo std px reveal-img" style={{ transitionDelay: ".12s" }}>
@@ -199,13 +200,13 @@ export default function Page() {
               <figcaption>On the store shelf, ready to eat</figcaption>
             </figure>
             <figure className="photo std px reveal-img" style={{ transitionDelay: ".24s" }}>
-              <img src={asset("/assets/img/shopper-fridge.webp")} srcSet={`${asset("/assets/img/shopper-fridge-900.webp")} 1200w, ${asset("/assets/img/shopper-fridge.webp")} 1920w`} sizes="100vw" alt="A shopper choosing fresh greens from a chilled produce wall" width={1920} height={1280} loading="lazy" decoding="async" />
-              <figcaption>Chosen fresh, at the chiller</figcaption>
+              <img src={asset("/assets/img/herbs-shelf.webp")} srcSet={`${asset("/assets/img/herbs-shelf-900.webp")} 1200w, ${asset("/assets/img/herbs-shelf.webp")} 1620w`} sizes="100vw" alt="Clamshell packs of rocket, dill, parsley and coriander on a chiller shelf" width={1620} height={1215} loading="lazy" decoding="async" />
+              <figcaption>Fresh herbs, on the chiller shelf</figcaption>
             </figure>
           </div>
         </div>
       </section>
-      <CtaBand label="For buyers" title={<>Stock Oribi <em>in your store.</em></>} primary={{ href: "/supply", label: "Supply enquiry" }} secondary={{ href: "/contact", label: "Contact sales" }}>
+      <CtaBand label="For buyers" title={<>Stock Oribi <em>in your store.</em></>} primary={{ href: "/supply", label: "Supply enquiry" }} secondary={{ href: "/contact?as=off-taker#enquiry", label: "Contact sales" }}>
         Weekly programmes for retailers, wholesalers and kitchens, packed to your specification and delivered from 70 kilometres away.
       </CtaBand>
       <NextUp href="/supply" title="Supply: a local partner you can plan around" />
