@@ -119,7 +119,7 @@ export default function Page() {
       <CtaBand label="Next step" title={<>Rather see it <em>for yourself?</em></>} secondary={{ href: '/contact', label: 'Arrange a visit' }}>
         Reading only goes so far. Start a conversation, or come and walk the greenhouse at Okahandja.
       </CtaBand>
-      <NextUp href="/contact" land="hz-deadvlei-pan" title="Contact the team" />
+      <NextUp href="/contact" title="Contact the team" />
     </>
   );
 }

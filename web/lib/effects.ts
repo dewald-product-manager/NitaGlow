@@ -531,6 +531,79 @@ export function initEffects(): Cleanup {
     disposers.push(() => io.disconnect());
   });
 
+  /* Farm strip carousel above the footer. It glides on its own, the page scroll pushes it along (and
+     leans the tiles a little at speed), the tiles nearest the middle come forward like a lens, and it
+     can be dragged or swiped with momentum. The loop only runs while the strip is on screen. */
+  all<HTMLElement>('.farm-strips').forEach((band) => {
+    const track = band.querySelector<HTMLElement>('.fs-track');
+    if (!track) return;
+    const tiles = all<HTMLElement>('.fs', track);
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    band.classList.add('live');
+    let x = 0, v = 0, lastY = window.scrollY, last = performance.now(), raf = 0, visible = false;
+    let hover = false, drag = false, dragX = 0, dragV = 0, period = 0;
+    const measure = () => { period = track.scrollWidth / 3; };
+    measure();
+    const frame = (now: number) => {
+      raf = 0;
+      if (!visible) return;
+      const dt = Math.min(64, now - last) / 16.667;
+      last = now;
+      const y = window.scrollY;
+      const dy = y - lastY;
+      lastY = y;
+      if (!drag) {
+        v += dy * 0.06;                          // scroll pushes the reel in the scroll direction
+        v *= Math.pow(0.9, dt);                  // and the push eases away
+        const base = hover || reduceMotion ? 0 : 0.45;
+        x -= (base + v) * dt;
+      } else {
+        v = dragV;
+      }
+      if (period > 0) { x %= period; if (x > 0) x -= period; }
+      const lean = Math.max(-7, Math.min(7, v * 0.9));
+      track.style.transform = `translate3d(${x.toFixed(2)}px,0,0)`;
+      band.style.setProperty('--lean', `${(-lean).toFixed(2)}deg`);
+      const mid = window.innerWidth / 2;
+      const reach = Math.max(320, window.innerWidth * 0.42);
+      tiles.forEach((t) => {
+        const r = t.getBoundingClientRect();
+        const d = Math.min(1, Math.abs(r.left + r.width / 2 - mid) / reach);
+        t.style.setProperty('--f', (1 - d * d).toFixed(3));
+      });
+      raf = requestAnimationFrame(frame);
+    };
+    const start = () => { if (!raf && visible) { last = performance.now(); lastY = window.scrollY; raf = requestAnimationFrame(frame); } };
+    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) { measure(); start(); } }, { rootMargin: '80px 0px' });
+    io.observe(band);
+    const enter = () => { hover = true; };
+    const leave = () => { hover = false; };
+    const down = (e: PointerEvent) => {
+      drag = true; dragX = e.clientX; dragV = 0; band.classList.add('dragging');
+      band.setPointerCapture?.(e.pointerId);
+    };
+    const move = (e: PointerEvent) => {
+      if (!drag) return;
+      const dx = e.clientX - dragX;
+      dragX = e.clientX;
+      x += dx;
+      dragV = -dx;
+    };
+    const up = () => { if (!drag) return; drag = false; v = dragV * 0.9; band.classList.remove('dragging'); };
+    band.addEventListener('pointerenter', enter);
+    band.addEventListener('pointerleave', leave);
+    band.addEventListener('pointerdown', down);
+    window.addEventListener('pointermove', move, { passive: true });
+    window.addEventListener('pointerup', up);
+    window.addEventListener('pointercancel', up);
+    window.addEventListener('resize', measure);
+    disposers.push(() => {
+      io.disconnect(); cancelAnimationFrame(raf);
+      band.removeEventListener('pointerenter', enter); band.removeEventListener('pointerleave', leave); band.removeEventListener('pointerdown', down);
+      window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up); window.removeEventListener('resize', measure);
+    });
+  });
+
   /* chapter navigation follows the reader */
   /* Swipe rails on phones: a slim progress bar under each row, soft edge fades while there is more
      to see, and the gallery counter kept in step with the swipe. One passive listener per rail,
