@@ -743,6 +743,47 @@ export function initEffects(): Cleanup {
     listen(document, 'keydown', (e) => {
       if ((e as KeyboardEvent).key === 'Escape') setOpen(false);
     });
+    /* drag the sheet down from its top to close it, like a native sheet */
+    let startY = 0, lastY = 0, lastT = 0, vel = 0, d = 0, tracking = false, dragging = false;
+    const sheetMode = () => window.matchMedia('(max-width: 1040px)').matches;
+    const release = (close: boolean) => {
+      nav.classList.remove('dragging');
+      nav.style.transform = '';
+      document.documentElement.style.removeProperty('--sheet-drag');
+      if (close) setOpen(false);
+    };
+    listen(nav, 'touchstart', (e) => {
+      if (!nav.classList.contains('open') || !sheetMode() || nav.scrollTop > 0) { tracking = false; return; }
+      const t = (e as TouchEvent).touches[0];
+      startY = lastY = t.clientY; lastT = e.timeStamp; vel = 0; d = 0; tracking = true; dragging = false;
+    }, { passive: true });
+    listen(nav, 'touchmove', (e) => {
+      if (!tracking) return;
+      const t = (e as TouchEvent).touches[0];
+      const dy = t.clientY - startY;
+      if (!dragging) {
+        if (dy < -4 || nav.scrollTop > 0) { tracking = false; return; }   // an upward swipe scrolls the list
+        if (dy < 6) return;
+        dragging = true; startY = t.clientY; nav.classList.add('dragging');
+      }
+      e.preventDefault();
+      const dt = Math.max(1, e.timeStamp - lastT);
+      vel = vel * 0.6 + ((t.clientY - lastY) / dt) * 0.4;
+      lastY = t.clientY; lastT = e.timeStamp;
+      const raw = t.clientY - startY;
+      d = raw > 0 ? raw : raw / 4;                                          // a little give above the resting point
+      nav.style.transform = `translate3d(0,${d.toFixed(1)}px,0)`;
+      document.documentElement.style.setProperty('--sheet-drag', String(Math.min(1, Math.max(0, d) / nav.offsetHeight)));
+    }, { passive: false });
+    const end = () => {
+      if (!tracking) return;
+      tracking = false;
+      if (!dragging) return;
+      dragging = false;
+      release(d > nav.offsetHeight * 0.28 || (vel > 0.45 && d > 24));
+    };
+    listen(nav, 'touchend', end);
+    listen(nav, 'touchcancel', end);
     disposers.push(() => setOpen(false));
   }
 
