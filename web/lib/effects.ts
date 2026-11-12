@@ -604,6 +604,27 @@ export function initEffects(): Cleanup {
     });
   });
 
+  /* Phone tab bar steps aside while the reader scrolls down, and comes back on any scroll up or near
+     the end of the page. */
+  {
+    const bar = document.querySelector<HTMLElement>('.tabbar');
+    if (bar) {
+      let lastY = window.scrollY, raf = 0;
+      const check = () => {
+        raf = 0;
+        const y = window.scrollY;
+        const dy = y - lastY;
+        const nearEnd = y + window.innerHeight > document.documentElement.scrollHeight - 140;
+        if (y < 160 || nearEnd || dy < -6) bar.classList.remove('tb-hide');
+        else if (dy > 10) bar.classList.add('tb-hide');
+        if (Math.abs(dy) > 6) lastY = y;
+      };
+      const onScroll = () => { if (!raf) raf = requestAnimationFrame(check); };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      disposers.push(() => { window.removeEventListener('scroll', onScroll); cancelAnimationFrame(raf); bar.classList.remove('tb-hide'); });
+    }
+  }
+
   /* chapter navigation follows the reader */
   /* Swipe rails on phones: a slim progress bar under each row, soft edge fades while there is more
      to see, and the gallery counter kept in step with the swipe. One passive listener per rail,
