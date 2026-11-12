@@ -547,11 +547,12 @@ export function initEffects(): Cleanup {
     let x = 0, speed = BASE, push = 0, pool = 0, lean = 0, lastY = window.scrollY, last = performance.now();
     let raf = 0, visible = false, hover = false, period = 0;
     let drag = false, dragFrom = 0, dragAt = 0, pointerX = 0, samples: { t: number; x: number }[] = [];
-    let centres: number[] = [];
+    let centres: number[] = [], left = 0, settleTimer = 0;
     const fs = tiles.map(() => -1);
     const measure = () => {
       period = track.scrollWidth / 3;
       centres = tiles.map((t) => t.offsetLeft + t.offsetWidth / 2);
+      left = viewport.getBoundingClientRect().left;
     };
     measure();
     const wrap = (n: number) => { if (period <= 0) return n; n %= period; return n > 0 ? n - period : n; };
@@ -579,16 +580,17 @@ export function initEffects(): Cleanup {
         vel = speed + push;
         x = wrap(x - vel * dt);
       }
-      lean += (Math.max(-6, Math.min(6, vel * 0.6)) - lean) * (1 - Math.pow(0.85, dt));
-      const left = viewport.getBoundingClientRect().left;
+      lean += (Math.max(-4, Math.min(4, vel * 0.4)) - lean) * (1 - Math.pow(0.88, dt));
+      if (!settleTimer && band.classList.contains('in')) settleTimer = window.setTimeout(() => band.classList.add('settled'), 1700);
+      // One composited transform moves the whole reel (and leans it); only the tiles in view get the lens.
       const mid = window.innerWidth / 2;
       const reach = Math.max(320, window.innerWidth * 0.42);
-      track.style.transform = `translate3d(${x.toFixed(2)}px,0,0)`;
-      band.style.setProperty('--lean', `${(-lean).toFixed(2)}deg`);
+      track.style.transform = `translate3d(${x.toFixed(2)}px,0,0) skewX(${(-lean).toFixed(2)}deg)`;
       for (let i = 0; i < tiles.length; i++) {
-        const d = Math.min(1, Math.abs(left + x + centres[i] - mid) / reach);
-        const f = Math.round((1 - d * d) * 200) / 200;
-        if (f !== fs[i]) { fs[i] = f; tiles[i].style.setProperty('--f', String(f)); }
+        const c = left + x + centres[i];
+        const d = Math.min(1, Math.abs(c - mid) / reach);
+        const f = d >= 1 ? 0 : Math.round((1 - d * d) * 400) / 400;
+        if (f !== fs[i]) { fs[i] = f; tiles[i].style.transform = `scale(${(0.88 + 0.13 * f).toFixed(4)})`; }
       }
       raf = requestAnimationFrame(frame);
     };
@@ -628,7 +630,7 @@ export function initEffects(): Cleanup {
     window.addEventListener('pointercancel', up);
     window.addEventListener('resize', measure);
     disposers.push(() => {
-      io.disconnect(); cancelAnimationFrame(raf);
+      io.disconnect(); cancelAnimationFrame(raf); clearTimeout(settleTimer);
       band.removeEventListener('pointerenter', enter); band.removeEventListener('pointerleave', leave); band.removeEventListener('pointerdown', down);
       window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up); window.removeEventListener('resize', measure);
     });
