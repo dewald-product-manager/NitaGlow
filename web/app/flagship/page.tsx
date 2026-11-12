@@ -16,7 +16,7 @@ export default function Page() {
   return (
     <>
       <section className="page-hero has-img">
-        <div className="bg" data-parallax="0.1"><img src={asset("/assets/img/aerial-blue.webp")} alt="Aerial view of the Oribi farm outside Okahandja, with the greenhouse bays and water storage under net in farmland" /></div>
+        <div className="bg" data-parallax="0.1"><img src={asset("/assets/img/aerial-blue.webp")} srcSet={`${asset("/assets/img/aerial-blue-900.webp")} 1200w, ${asset("/assets/img/aerial-blue.webp")} 1920w`} sizes="100vw" alt="Aerial view of the Oribi farm outside Okahandja, with the greenhouse bays and water storage under net in farmland" /></div>
         <div className="wrap">
           <div className="eyebrow reveal">Flagship · Okahandja, Namibia</div>
           <h1 className="reveal" style={{ "--d": ".08s" }}>A market gap, <em>filled.</em></h1>
@@ -62,7 +62,7 @@ export default function Page() {
             <p className="muted reveal">Retailers want consistency, shelf life and food safety. Early local production often could not offer them all three, every week. That is the gap we built into.</p>
           </div>
           <figure className="photo tall px reveal-img">
-            <img src={asset("/assets/img/beds-wide.webp")} alt="Rows of green and red lettuce under the greenhouse roof" loading="lazy" />
+            <img src={asset("/assets/img/beds-wide.webp")} srcSet={`${asset("/assets/img/beds-wide-900.webp")} 1200w, ${asset("/assets/img/beds-wide.webp")} 1920w`} sizes="100vw" alt="Rows of green and red lettuce under the greenhouse roof" loading="lazy" />
             <figcaption>Aquaponic greenhouse</figcaption>
           </figure>
         </div>
@@ -206,23 +206,23 @@ export default function Page() {
               <div className="st-bars"><i /><i /><i /><i /><i /></div>
               <div className="count">01 / 05</div>
               <figure>
-                <img src={asset("/assets/img/tilapia-school.webp")} alt="" loading="lazy" decoding="async" style={{ objectPosition: "50% 50%" }} />
+                <img src={asset("/assets/img/tilapia-school.webp")} srcSet={`${asset("/assets/img/tilapia-school-900.webp")} 1200w, ${asset("/assets/img/tilapia-school.webp")} 1920w`} sizes="100vw" alt="" loading="lazy" decoding="async" style={{ objectPosition: "50% 50%" }} />
                 <figcaption><small>Fish</small>Red tilapia, the nutrient base</figcaption>
               </figure>
               <figure>
-                <img src={asset("/assets/img/fish-tanks.webp")} alt="" loading="lazy" decoding="async" style={{ objectPosition: "50% 55%" }} />
+                <img src={asset("/assets/img/fish-tanks.webp")} srcSet={`${asset("/assets/img/fish-tanks-900.webp")} 1200w, ${asset("/assets/img/fish-tanks.webp")} 1920w`} sizes="100vw" alt="" loading="lazy" decoding="async" style={{ objectPosition: "50% 55%" }} />
                 <figcaption><small>Recirculating water</small>Tested in every system</figcaption>
               </figure>
               <figure>
-                <img src={asset("/assets/img/cos-roots.webp")} alt="" loading="lazy" decoding="async" style={{ objectPosition: "50% 38%" }} />
+                <img src={asset("/assets/img/cos-roots.webp")} srcSet={`${asset("/assets/img/cos-roots-900.webp")} 1200w, ${asset("/assets/img/cos-roots.webp")} 1920w`} sizes="100vw" alt="" loading="lazy" decoding="async" style={{ objectPosition: "50% 38%" }} />
                 <figcaption><small>Floating rafts</small>Cos lettuce, white roots grown in water</figcaption>
               </figure>
               <figure>
-                <img src={asset("/assets/img/wash-line.webp")} alt="" loading="lazy" decoding="async" style={{ objectPosition: "50% 65%" }} />
+                <img src={asset("/assets/img/wash-line.webp")} srcSet={`${asset("/assets/img/wash-line-900.webp")} 1200w, ${asset("/assets/img/wash-line.webp")} 1920w`} sizes="100vw" alt="" loading="lazy" decoding="async" style={{ objectPosition: "50% 65%" }} />
                 <figcaption><small>Wash and pack</small>Washed, dried and packed on the farm</figcaption>
               </figure>
               <figure>
-                <img src={asset("/assets/img/shopper-fridge.webp")} alt="" loading="lazy" decoding="async" style={{ objectPosition: "60% 50%" }} />
+                <img src={asset("/assets/img/shopper-fridge.webp")} srcSet={`${asset("/assets/img/shopper-fridge-900.webp")} 1200w, ${asset("/assets/img/shopper-fridge.webp")} 1920w`} sizes="100vw" alt="" loading="lazy" decoding="async" style={{ objectPosition: "60% 50%" }} />
                 <figcaption><small>On the shelf</small>Kept cold all the way to the store</figcaption>
               </figure>
             </div>
@@ -322,16 +322,16 @@ export default function Page() {
       <section className="section">
         <div className="wrap">
           <figure className="photo pano px reveal-img" style={{ marginBottom: "clamp(18px,2.2vw,30px)" }}>
-            <img src={asset("/assets/img/greenhouse-rows.webp")} alt="Inside a greenhouse bay: raft beds of green and red lettuce under the shade roof" width={2560} height={1440} loading="lazy" decoding="async" />
+            <img src={asset("/assets/img/greenhouse-rows.webp")} srcSet={`${asset("/assets/img/greenhouse-rows-900.webp")} 1200w, ${asset("/assets/img/greenhouse-rows.webp")} 1920w`} sizes="100vw" alt="Inside a greenhouse bay: raft beds of green and red lettuce under the shade roof" width={2560} height={1440} loading="lazy" decoding="async" />
             <figcaption>Raft beds of green and red lettuce, under the shade roof</figcaption>
           </figure>
           <div className="grid g2">
             <figure className="photo std px reveal-img">
-              <img src={asset("/assets/img/leeks.webp")} alt="Leeks growing in the net house with bushveld beyond" loading="lazy" />
+              <img src={asset("/assets/img/leeks.webp")} srcSet={`${asset("/assets/img/leeks-900.webp")} 1200w, ${asset("/assets/img/leeks.webp")} 1920w`} sizes="100vw" alt="Leeks growing in the net house with bushveld beyond" loading="lazy" />
               <figcaption>Net house, soil beds</figcaption>
             </figure>
             <figure className="photo std px reveal-img" style={{ transitionDelay: ".12s" }}>
-              <img src={asset("/assets/img/aerial-oblique.webp")} alt="Aerial view of the greenhouse bays and packhouse in the bushveld" loading="lazy" />
+              <img src={asset("/assets/img/aerial-oblique.webp")} srcSet={`${asset("/assets/img/aerial-oblique-900.webp")} 1200w, ${asset("/assets/img/aerial-oblique.webp")} 1920w`} sizes="100vw" alt="Aerial view of the greenhouse bays and packhouse in the bushveld" loading="lazy" />
               <figcaption>Okahandja, 70 km north of Windhoek</figcaption>
             </figure>
           </div>

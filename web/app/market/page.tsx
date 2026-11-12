@@ -15,7 +15,7 @@ export default function Page() {
   return (
     <>
       <section className="page-hero has-img">
-        <div className="bg" data-parallax="0.1"><img src={asset("/assets/img/aerial-blue.webp")} alt="Aerial view of the Oribi farm, its greenhouse bays and water storage under net in the bushveld" /></div>
+        <div className="bg" data-parallax="0.1"><img src={asset("/assets/img/aerial-blue.webp")} srcSet={`${asset("/assets/img/aerial-blue-900.webp")} 1200w, ${asset("/assets/img/aerial-blue.webp")} 1920w`} sizes="100vw" alt="Aerial view of the Oribi farm, its greenhouse bays and water storage under net in the bushveld" /></div>
         <div className="wrap">
           <div className="eyebrow reveal">The market</div>
           <h1 className="reveal" style={{ "--d": ".08s" }}>Africa imports <em>what it can grow.</em></h1>
@@ -114,7 +114,7 @@ export default function Page() {
               <p className="src">SADC statement reported 17 Aug 2024; SADC roundtable, Victoria Falls, 28 Nov 2024 (article dated 2 Dec 2024)</p>
             </div>
             <figure className="photo tall px reveal-img">
-              <img src={asset("/assets/img/aerial-oblique.webp")} alt="The Oribi farm in its dry Namibian setting" loading="lazy" />
+              <img src={asset("/assets/img/aerial-oblique.webp")} srcSet={`${asset("/assets/img/aerial-oblique-900.webp")} 1200w, ${asset("/assets/img/aerial-oblique.webp")} 1920w`} sizes="100vw" alt="The Oribi farm in its dry Namibian setting" loading="lazy" />
               <figcaption>Okahandja · up to 90% less water than field farming</figcaption>
             </figure>
           </div>

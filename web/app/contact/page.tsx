@@ -14,7 +14,7 @@ export default function Page() {
   return (
     <>
       <section className="page-hero has-img">
-        <div className="bg" data-parallax="0.1"><img src={asset("/assets/img/team-hairnets.webp")} alt="Two Oribi growers in hairnets tending lettuce in the greenhouse" /></div>
+        <div className="bg" data-parallax="0.1"><img src={asset("/assets/img/team-hairnets.webp")} srcSet={`${asset("/assets/img/team-hairnets-900.webp")} 1200w, ${asset("/assets/img/team-hairnets.webp")} 1920w`} sizes="100vw" alt="Two Oribi growers in hairnets tending lettuce in the greenhouse" /></div>
         <div className="wrap">
           <div className="eyebrow reveal">Contact</div>
           <h1 className="reveal" style={{ "--d": ".08s" }}>Talk to the <em>right person first.</em></h1>
@@ -58,7 +58,7 @@ export default function Page() {
         </div>
       </section>
       <section className="band" aria-label="Visit the farm">
-        <img src={asset("/assets/img/aerial-oblique.webp")} alt="" loading="lazy" aria-hidden="true" />
+        <img src={asset("/assets/img/aerial-oblique.webp")} srcSet={`${asset("/assets/img/aerial-oblique-900.webp")} 1200w, ${asset("/assets/img/aerial-oblique.webp")} 1920w`} sizes="100vw" alt="" loading="lazy" aria-hidden="true" />
         <div className="wrap">
           <div className="sec-label reveal">Come and see it</div>
           <p className="q reveal" style={{ "--d": ".06s" }}>The quickest way to understand the asset is to stand in it.</p>

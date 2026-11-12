@@ -522,20 +522,65 @@ export function initEffects(): Cleanup {
   });
 
   /* chapter navigation follows the reader */
+  /* Swipe rails on phones: a slim progress bar under each row, soft edge fades while there is more
+     to see, and the gallery counter kept in step with the swipe. One passive listener per rail,
+     updated at most once a frame. */
+  all<HTMLElement>('.rail, .hs-track, .rg-tiles').forEach((rail) => {
+    const bar = document.createElement('div');
+    bar.className = 'rail-bar';
+    bar.setAttribute('aria-hidden', 'true');
+    bar.innerHTML = '<i></i>';
+    rail.insertAdjacentElement('afterend', bar);
+    const gallery = rail.closest<HTMLElement>('.hscroll');
+    const counter = gallery?.querySelector('.hs-count b');
+    const galleryBar = gallery?.querySelector<HTMLElement>('.hs-bar');
+    let raf = 0;
+    const paint = () => {
+      raf = 0;
+      const max = rail.scrollWidth - rail.clientWidth;
+      const active = max > 4 && getComputedStyle(rail).overflowX !== 'visible';
+      bar.classList.toggle('on', active);
+      rail.classList.toggle('swipe', active);
+      if (!active) return;
+      const x = Math.min(1, Math.max(0, rail.scrollLeft / max));
+      const w = Math.max(0.12, rail.clientWidth / rail.scrollWidth);
+      bar.style.setProperty('--rw', w.toFixed(4));
+      bar.style.setProperty('--rx', (x * (1 - w)).toFixed(4));
+      rail.style.setProperty('--fl', rail.scrollLeft > 6 ? '1' : '0');
+      rail.style.setProperty('--fr', rail.scrollLeft < max - 6 ? '1' : '0');
+      if (gallery && gallery.classList.contains('hs-static')) {
+        galleryBar?.style.setProperty('--hp', x.toFixed(4));
+        const cards = rail.children.length;
+        if (counter) counter.textContent = String(Math.min(cards, Math.round(x * (cards - 1)) + 1)).padStart(2, '0');
+      }
+    };
+    const queue = () => { if (!raf) raf = requestAnimationFrame(paint); };
+    rail.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    paint();
+    disposers.push(() => { rail.removeEventListener('scroll', queue); window.removeEventListener('resize', queue); cancelAnimationFrame(raf); bar.remove(); });
+  });
+
   all('.subnav').forEach((sub) => {
     const links = all<HTMLAnchorElement>('a[href^="#"]:not(.cta)', sub);
     const pairs = links
       .map((a) => [a, document.getElementById(a.getAttribute('href')!.slice(1))] as const)
       .filter((p): p is readonly [HTMLAnchorElement, HTMLElement] => !!p[1]);
     const strip = sub.firstElementChild as HTMLElement | null;
+    let last: HTMLAnchorElement | null | undefined;
     const spy = () => {
       let cur: HTMLAnchorElement | null = null;
       const line = window.innerHeight * 0.38;
       pairs.forEach(([a, s]) => {
         if (s.getBoundingClientRect().top <= line) cur = a;
       });
+      if (cur === last) return;
+      last = cur;
       links.forEach((a) => a.classList.toggle('on', a === cur));
-      if (cur && strip && strip.scrollWidth > strip.clientWidth) strip.scrollLeft = (cur as HTMLElement).offsetLeft - 24;
+      if (cur && strip && strip.scrollWidth > strip.clientWidth) {
+        const el = cur as HTMLElement;
+        strip.scrollTo({ left: el.offsetLeft - (strip.clientWidth - el.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' });
+      }
     };
     listen(window, 'scroll', spy, { passive: true });
     spy();

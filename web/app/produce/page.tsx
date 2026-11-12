@@ -14,7 +14,7 @@ export default function Page() {
   return (
     <>
       <section className="page-hero has-img">
-        <div className="bg" data-parallax="0.1"><img src={asset("/assets/img/raft-red.webp")} alt="A raft of red oak lettuce seedlings in the greenhouse" /></div>
+        <div className="bg" data-parallax="0.1"><img src={asset("/assets/img/raft-red.webp")} srcSet={`${asset("/assets/img/raft-red-900.webp")} 1200w, ${asset("/assets/img/raft-red.webp")} 1920w`} sizes="100vw" alt="A raft of red oak lettuce seedlings in the greenhouse" /></div>
         <div className="wrap">
           <div className="eyebrow reveal">Produce</div>
           <h1 className="reveal" style={{ "--d": ".08s" }}>Washed. Ready to eat. <em>Grown here.</em></h1>
@@ -30,23 +30,23 @@ export default function Page() {
           </div>
           <div className="prod-grid">
             <figure className="photo a px reveal-img">
-              <img src={asset("/assets/img/beds-wide.webp")} alt="Rows of green and red lettuce under the greenhouse roof" loading="lazy" />
+              <img src={asset("/assets/img/beds-wide.webp")} srcSet={`${asset("/assets/img/beds-wide-900.webp")} 1200w, ${asset("/assets/img/beds-wide.webp")} 1920w`} sizes="100vw" alt="Rows of green and red lettuce under the greenhouse roof" loading="lazy" />
               <figcaption>Lettuce, by the bed</figcaption>
             </figure>
             <figure className="photo b px reveal-img" style={{ transitionDelay: ".1s" }}>
-              <img src={asset("/assets/img/hands-red.webp")} alt="Hands planting a red lettuce seedling" loading="lazy" />
+              <img src={asset("/assets/img/hands-red.webp")} srcSet={`${asset("/assets/img/hands-red-900.webp")} 1200w, ${asset("/assets/img/hands-red.webp")} 1920w`} sizes="100vw" alt="Hands planting a red lettuce seedling" loading="lazy" />
               <figcaption>Planted by hand</figcaption>
             </figure>
             <figure className="photo c px reveal-img">
-              <img src={asset("/assets/img/raft-red.webp")} alt="A raft of red oak lettuce seedlings" loading="lazy" />
+              <img src={asset("/assets/img/raft-red.webp")} srcSet={`${asset("/assets/img/raft-red-900.webp")} 1200w, ${asset("/assets/img/raft-red.webp")} 1920w`} sizes="100vw" alt="A raft of red oak lettuce seedlings" loading="lazy" />
               <figcaption>Red oak</figcaption>
             </figure>
             <figure className="photo d px reveal-img" style={{ transitionDelay: ".1s" }}>
-              <img src={asset("/assets/img/spring-onions.webp")} alt="Spring onions being bunched by hand at harvest" loading="lazy" />
+              <img src={asset("/assets/img/spring-onions.webp")} srcSet={`${asset("/assets/img/spring-onions-900.webp")} 1200w, ${asset("/assets/img/spring-onions.webp")} 1920w`} sizes="100vw" alt="Spring onions being bunched by hand at harvest" loading="lazy" />
               <figcaption>Spring onions</figcaption>
             </figure>
             <figure className="photo e px reveal-img" style={{ transitionDelay: ".2s" }}>
-              <img src={asset("/assets/img/leeks.webp")} alt="Leeks growing in soil beds in the net house" loading="lazy" />
+              <img src={asset("/assets/img/leeks.webp")} srcSet={`${asset("/assets/img/leeks-900.webp")} 1200w, ${asset("/assets/img/leeks.webp")} 1920w`} sizes="100vw" alt="Leeks growing in soil beds in the net house" loading="lazy" />
               <figcaption>Leeks</figcaption>
             </figure>
           </div>
@@ -191,15 +191,15 @@ export default function Page() {
         <div className="wrap">
           <div className="grid g3" style={{ marginTop: "clamp(40px,5vw,64px)" }}>
             <figure className="photo std px reveal-img">
-              <img src={asset("/assets/img/cos-pack.webp")} alt="A hand holding a 130 g pillow pack of cos lettuce in a store fridge" width={2000} height={900} loading="lazy" decoding="async" />
+              <img src={asset("/assets/img/cos-pack.webp")} srcSet={`${asset("/assets/img/cos-pack-900.webp")} 1200w, ${asset("/assets/img/cos-pack.webp")} 1920w`} sizes="100vw" alt="A hand holding a 130 g pillow pack of cos lettuce in a store fridge" width={2000} height={900} loading="lazy" decoding="async" />
               <figcaption>The pillow pack: washed, sealed, ready to eat</figcaption>
             </figure>
             <figure className="photo std px reveal-img" style={{ transitionDelay: ".12s" }}>
-              <img src={asset("/assets/img/store-fridge.webp")} alt="A store fridge stocked with pillow packs of lettuce and salad leaves" width={2000} height={900} loading="lazy" decoding="async" />
+              <img src={asset("/assets/img/store-fridge.webp")} srcSet={`${asset("/assets/img/store-fridge-900.webp")} 1200w, ${asset("/assets/img/store-fridge.webp")} 1920w`} sizes="100vw" alt="A store fridge stocked with pillow packs of lettuce and salad leaves" width={2000} height={900} loading="lazy" decoding="async" />
               <figcaption>On the store shelf, ready to eat</figcaption>
             </figure>
             <figure className="photo std px reveal-img" style={{ transitionDelay: ".24s" }}>
-              <img src={asset("/assets/img/shopper-fridge.webp")} alt="A shopper choosing fresh greens from a chilled produce wall" width={1920} height={1280} loading="lazy" decoding="async" />
+              <img src={asset("/assets/img/shopper-fridge.webp")} srcSet={`${asset("/assets/img/shopper-fridge-900.webp")} 1200w, ${asset("/assets/img/shopper-fridge.webp")} 1920w`} sizes="100vw" alt="A shopper choosing fresh greens from a chilled produce wall" width={1920} height={1280} loading="lazy" decoding="async" />
               <figcaption>Chosen fresh, at the chiller</figcaption>
             </figure>
           </div>

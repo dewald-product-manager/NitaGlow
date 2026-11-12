@@ -89,7 +89,7 @@ export default function Page() {
         <div className="wrap">
           <div className="split wide-r">
             <figure className="photo tall px reveal-img">
-              <img src={asset("/assets/img/aerial-blue.webp")} alt="Aerial view of the Oribi greenhouse bays and water storage under net, surrounded by Okahandja farmland" loading="lazy" />
+              <img src={asset("/assets/img/aerial-blue.webp")} srcSet={`${asset("/assets/img/aerial-blue-900.webp")} 1200w, ${asset("/assets/img/aerial-blue.webp")} 1920w`} sizes="100vw" alt="Aerial view of the Oribi greenhouse bays and water storage under net, surrounded by Okahandja farmland" loading="lazy" />
               <figcaption>The Okahandja site · 9,500 m² under cover</figcaption>
             </figure>
             <div>

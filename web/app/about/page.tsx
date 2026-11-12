@@ -15,7 +15,7 @@ export default function Page() {
   return (
     <>
       <section className="page-hero has-img">
-        <div className="bg" data-parallax="0.1"><img src={asset("/assets/img/beds-wide.webp")} alt="Rows of green and red lettuce under the greenhouse roof" /></div>
+        <div className="bg" data-parallax="0.1"><img src={asset("/assets/img/beds-wide.webp")} srcSet={`${asset("/assets/img/beds-wide-900.webp")} 1200w, ${asset("/assets/img/beds-wide.webp")} 1920w`} sizes="100vw" alt="Rows of green and red lettuce under the greenhouse roof" /></div>
         <div className="wrap">
           <div className="eyebrow reveal">About</div>
           <h1 className="reveal" style={{ "--d": ".08s" }}>A collective building Namibia's capacity to <em>grow and process its own food.</em></h1>
@@ -48,11 +48,11 @@ export default function Page() {
         <div className="wrap">
           <div className="grid g2">
             <figure className="photo tall px reveal-img">
-              <img src={asset("/assets/img/batch-portrait.webp")} alt="A grower in a green overall crouching beside a raft bed, with a hand-written batch sign" loading="lazy" style={{ objectPosition: "50% 0%" }} />
+              <img src={asset("/assets/img/batch-portrait.webp")} srcSet={`${asset("/assets/img/batch-portrait-900.webp")} 1200w, ${asset("/assets/img/batch-portrait.webp")} 1920w`} sizes="100vw" alt="A grower in a green overall crouching beside a raft bed, with a hand-written batch sign" loading="lazy" style={{ objectPosition: "50% 0%" }} />
               <figcaption>On the greenhouse floor</figcaption>
             </figure>
             <figure className="photo tall px reveal-img" style={{ transitionDelay: ".12s" }}>
-              <img src={asset("/assets/img/team-hairnets.webp")} alt="Two growers in hairnets tending lettuce in the greenhouse" loading="lazy" style={{ objectPosition: "62% 50%" }} />
+              <img src={asset("/assets/img/team-hairnets.webp")} srcSet={`${asset("/assets/img/team-hairnets-900.webp")} 1200w, ${asset("/assets/img/team-hairnets.webp")} 1920w`} sizes="100vw" alt="Two growers in hairnets tending lettuce in the greenhouse" loading="lazy" style={{ objectPosition: "62% 50%" }} />
               <figcaption>35 people work on the farm, 22 in permanent jobs</figcaption>
             </figure>
           </div>

@@ -14,7 +14,7 @@ export default function Page() {
   return (
     <>
       <section className="page-hero has-img">
-        <div className="bg" data-parallax="0.1"><img src={asset("/assets/img/leeks.webp")} alt="Leeks growing in the net house, with bushveld beyond" /></div>
+        <div className="bg" data-parallax="0.1"><img src={asset("/assets/img/leeks.webp")} srcSet={`${asset("/assets/img/leeks-900.webp")} 1200w, ${asset("/assets/img/leeks.webp")} 1920w`} sizes="100vw" alt="Leeks growing in the net house, with bushveld beyond" /></div>
         <div className="wrap">
           <div className="eyebrow reveal">Supply</div>
           <h1 className="reveal" style={{ "--d": ".08s" }}>A local supplier <em>you can plan around.</em></h1>
@@ -53,7 +53,7 @@ export default function Page() {
         </div>
       </section>
       <section className="band" aria-label="Harvest">
-        <img src={asset("/assets/img/spring-onions.webp")} alt="" loading="lazy" aria-hidden="true" />
+        <img src={asset("/assets/img/spring-onions.webp")} srcSet={`${asset("/assets/img/spring-onions-900.webp")} 1200w, ${asset("/assets/img/spring-onions.webp")} 1920w`} sizes="100vw" alt="" loading="lazy" aria-hidden="true" />
         <div className="wrap">
           <div className="sec-label reveal">From the net house</div>
           <p className="q reveal">Harvested in the morning, bunched by hand, and on its way to the shelf the same day it is packed.</p>
