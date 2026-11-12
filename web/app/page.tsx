@@ -12,7 +12,7 @@ import { asset } from '@/lib/site';
 import { Columns, Ring, Stack, Waffle } from '@/components/Viz';
 
 export const metadata: Metadata = {
-  title: "Oribi | Proven in Namibia, built to repeat",
+  title: "Oribi | Proven in Namibia, built for the next problem",
   description: "Oribi builds and operates food production and processing in Namibia that replaces imports. Our first farm, outside Okahandja, supplies Namibia's major retailers all year.",
 };
 
@@ -24,8 +24,8 @@ export default function Page() {
         <SoundToggle />
         <div className="wrap hero-inner">
           <div className="eyebrow reveal">Namibia · Okahandja · Southern Africa</div>
-          <h1 className="reveal" style={{ "--d": ".08s" }}>Proven in Namibia.<br /><em>Built to repeat.</em></h1>
-          <p className="lede reveal" style={{ "--d": ".16s" }}>Namibia used to truck its salad in from 1,600 kilometres away. We built the farm that ended that: <strong>9,500 m² under cover</strong> outside Okahandja, one of the largest commercial aquaponics facilities in Africa. Now we are building the next.</p>
+          <h1 className="reveal" style={{ "--d": ".08s" }}>Proven in Namibia.<br /><em>Built for the next problem.</em></h1>
+          <p className="lede reveal" style={{ "--d": ".16s" }}>Namibia used to truck its salad in from 1,600 kilometres away. We closed that gap with <strong>9,500 m² under cover</strong> outside Okahandja, one of the largest commercial aquaponics facilities in Africa. Next, we take the same approach to other gaps between farm and shelf, in growing, processing or supply, with whichever technology does the job best.</p>
           <div className="hero-actions reveal" style={{ "--d": ".24s" }}><Link className="btn btn-primary" href="/investors#enquire">Request the investor briefing <Arrow /></Link> <Link className="btn btn-ghost" href="/flagship">Explore the flagship</Link></div>
           <div className="proof">
             <div className="item">

@@ -228,26 +228,31 @@ export default function Page() {
             </div>
             <div className="story-steps">
               <div className="story-step">
+                <figure className="st-inline"><img src={asset("/assets/img/tilapia-school.webp")} srcSet={`${asset("/assets/img/tilapia-school-900.webp")} 1200w, ${asset("/assets/img/tilapia-school.webp")} 1920w`} sizes="100vw" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ objectPosition: "50% 50%" }} /><figcaption><small>Fish</small>Red tilapia, the nutrient base</figcaption></figure>
                 <div className="no">01</div>
                 <h3>Fish</h3>
                 <p>Our tilapia provide the nutrient base.</p>
               </div>
               <div className="story-step">
+                <figure className="st-inline"><img src={asset("/assets/img/fish-tanks.webp")} srcSet={`${asset("/assets/img/fish-tanks-900.webp")} 1200w, ${asset("/assets/img/fish-tanks.webp")} 1920w`} sizes="100vw" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ objectPosition: "50% 55%" }} /><figcaption><small>Recirculating water</small>Tested in every system</figcaption></figure>
                 <div className="no">02</div>
                 <h3>Water</h3>
                 <p>We test it, add precisely what each crop stage needs, and recirculate it.</p>
               </div>
               <div className="story-step">
+                <figure className="st-inline"><img src={asset("/assets/img/cos-roots.webp")} srcSet={`${asset("/assets/img/cos-roots-900.webp")} 1200w, ${asset("/assets/img/cos-roots.webp")} 1920w`} sizes="100vw" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ objectPosition: "50% 38%" }} /><figcaption><small>Floating rafts</small>Cos lettuce, white roots grown in water</figcaption></figure>
                 <div className="no">03</div>
                 <h3>Plants</h3>
                 <p>Lettuce, herbs and greens grow on floating rafts and clean the water for the fish.</p>
               </div>
               <div className="story-step">
+                <figure className="st-inline"><img src={asset("/assets/img/wash-line.webp")} srcSet={`${asset("/assets/img/wash-line-900.webp")} 1200w, ${asset("/assets/img/wash-line.webp")} 1920w`} sizes="100vw" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ objectPosition: "50% 65%" }} /><figcaption><small>Wash and pack</small>Washed, dried and packed on the farm</figcaption></figure>
                 <div className="no">04</div>
                 <h3>Wash and pack</h3>
                 <p>Leaves are washed, dried and packed on the farm in a high-care facility.</p>
               </div>
               <div className="story-step">
+                <figure className="st-inline"><img src={asset("/assets/img/shopper-fridge.webp")} srcSet={`${asset("/assets/img/shopper-fridge-900.webp")} 1200w, ${asset("/assets/img/shopper-fridge.webp")} 1920w`} sizes="100vw" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ objectPosition: "60% 50%" }} /><figcaption><small>On the shelf</small>Kept cold all the way to the store</figcaption></figure>
                 <div className="no">05</div>
                 <h3>Shelf</h3>
                 <p>Kept cold all the way to the store.</p>
