@@ -351,7 +351,11 @@ export default function Page() {
             <div className="sec-label reveal"><b>10</b> What it grows</div>
             <h2 className="reveal">Lettuce, herbs <em>and leafy greens.</em></h2>
             <p className="muted reveal">The greenhouse grows lettuce on floating rafts, with celery, leeks, spring onions and soft herbs. The net house grows the crops that prefer soil, such as rocket and baby spinach. Thyme, rosemary, oregano and lemongrass are grown to order.</p>
-            <p className="reveal" style={{ marginTop: "24px" }}><Link className="clink" href="/produce"><span>See the full catalogue</span><Arrow /></Link></p>
+            <div className="dl-row reveal">
+              <a className="btn btn-primary dl-btn" href={asset("/assets/docs/oribi-product-catalogue.pdf")} download="Oribi-product-catalogue.pdf"><span className="dl-ico" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16"><path d="M10 3v10m0 0l-4-4m4 4l4-4M4 16h12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg></span>Download the Oribi product catalogue</a>
+              <span className="dl-meta">PDF · 10 pages · 4 MB</span>
+            </div>
+            <p className="reveal" style={{ marginTop: "18px" }}><Link className="clink" href="/produce"><span>Or browse the range online</span><Arrow /></Link></p>
           </div>
           <div className="grows-list reveal">
             <div><span className="k">Lettuce</span><p>Crisp, frilly, Lolla Rosso, red butter, salad cos, little gem and mixed leaf</p></div>
@@ -375,6 +379,7 @@ export default function Page() {
             <p className="muted">General Manager</p>
             <p><a className="clink" href="tel:+264831666301"><span>+264 831 666 301</span><Arrow /></a></p>
             <p><a className="clink" href="mailto:clifford.steyn@oribi.com.na"><span>clifford.steyn@oribi.com.na</span><Arrow /></a></p>
+            <p><a className="clink" href={asset("/assets/docs/oribi-product-catalogue.pdf")} download="Oribi-product-catalogue.pdf"><span>Product catalogue (PDF)</span><Arrow /></a></p>
           </div>
         </div>
       </section>
