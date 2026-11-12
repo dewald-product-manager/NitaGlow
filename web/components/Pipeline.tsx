@@ -10,9 +10,9 @@ export const stages = [
   { name: 'Operating', note: 'Supplying customers.' },
 ];
 
-export const projects = [
+export const projects: { stage: number; name: string; note: string; href: string; card?: boolean }[] = [
   { stage: 2, name: 'Potato processing, Namibia', note: 'In development', href: '/projects#potato' },
-  { stage: 5, name: 'The Okahandja farm', note: 'Operating since late 2023', href: '/flagship' },
+  { stage: 5, name: 'The Okahandja farm', note: 'Operating since late 2023', href: '/flagship', card: false },
 ];
 
 export function Pipeline() {
@@ -26,7 +26,7 @@ export function Pipeline() {
             <span className="ld-n">{String(i + 1).padStart(2, '0')}</span>
             <h3>{s.name}</h3>
             <p>{s.note}</p>
-            {here.map((p) => (
+            {here.filter((p) => p.card !== false).map((p) => (
               <Link key={p.name} className="ld-proj" href={p.href}>
                 <b>{p.name}</b>
                 <small>{p.note}</small>
