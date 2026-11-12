@@ -1,31 +1,17 @@
 import Link from 'next/link';
 import { asset } from '@/lib/site';
-
-const icon = {
-  home: <path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1z" />,
-  farm: <path d="M3 19h18M5 19v-7.5C5 8.5 8 6 12 6s7 2.5 7 5.5V19M9 19v-5h6v5" />,
-  produce: <path d="M12 20c-4.5 0-7-3.2-7-7.2C5 8 8.5 4.6 12 4c3.5.6 7 4 7 8.8 0 4-2.5 7.2-7 7.2zM12 20V10m0 4-3-2.5m3 5.5 3.5-3" />,
-  menu: <path d="M4 7h16M4 12h16M4 17h10" />,
-};
-
-function Icon({ d }: { d: keyof typeof icon }) {
-  return (
-    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      {icon[d]}
-    </svg>
-  );
-}
+import { NavIcon } from './NavIcon';
 
 /** App-style bottom bar on phones: the four places most visitors want, with the Oribi mark in the middle as the way to partner with us. */
 export function TabBar() {
   return (
     <nav className="tabbar" aria-label="Quick links">
       <Link href="/" data-nav="/" data-exact="">
-        <Icon d="home" />
+        <NavIcon name="home" />
         <span>Home</span>
       </Link>
       <Link href="/projects" data-nav="/projects">
-        <Icon d="farm" />
+        <NavIcon name="projects" />
         <span>Projects</span>
       </Link>
       <Link className="tab-cta" href="/investors" data-nav="/investors" aria-label="Partner with us">
@@ -35,11 +21,11 @@ export function TabBar() {
         <span>Partner</span>
       </Link>
       <Link href="/about" data-nav="/about">
-        <Icon d="produce" />
+        <NavIcon name="about" />
         <span>About</span>
       </Link>
       <button className="tab-menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
-        <Icon d="menu" />
+        <NavIcon name="menu" />
         <span>Menu</span>
       </button>
     </nav>
