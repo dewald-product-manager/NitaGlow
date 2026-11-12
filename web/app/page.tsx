@@ -71,7 +71,35 @@ export default function Page() {
           <div className="sec-label reveal"><b>02</b> What is next</div>
           <div className="p-head">
             <h2 className="reveal">The same method, <em>applied to the next gap.</em></h2>
-            <p className="reveal" style={{ "--d": ".08s" }}>Every project sits on one ladder, from an import gap that has been sized to a plant supplying customers. Potato processing for the Namibian market is in development.</p>
+            <p className="reveal" style={{ "--d": ".08s" }}>The Okahandja farm closed one import gap. The next one is in processing: a product Namibia buys entirely from outside the country.</p>
+          </div>
+          <article className="next-feature reveal">
+            <div className="nf-body">
+              <span className="nf-chip"><i aria-hidden="true" />Next project · In development</span>
+              <h3>Potato processing, Namibia</h3>
+              <p>Namibia imports all of its frozen French fries. Oribi is developing a processing plant to make them locally, supplied increasingly by Namibian growers. We are now speaking to strategic and financial investors.</p>
+              <ul className="nf-ticks">
+                <li>Feasibility work complete</li>
+                <li>Financial model complete</li>
+                <li>Detail shared under a non-disclosure agreement</li>
+              </ul>
+              <div className="nf-actions">
+                <Link className="btn btn-primary" href="/contact?as=investor#enquiry">Talk to us about this project <Arrow /></Link>
+                <Link className="btn btn-ghost" href="/projects#potato">See the project</Link>
+              </div>
+            </div>
+            <div className="nf-stat" aria-label="About 4,800 tonnes of frozen fries imported a year">
+              <span className="nf-k">Imported today</span>
+              <span className="nf-v"><span data-count="4800" data-format="group">4,800</span><small>t</small></span>
+              <span className="nf-l">of frozen French fries a year, all of them from outside Namibia</span>
+              <span className="nf-bar" aria-hidden="true"><i /></span>
+              <span className="nf-scale" aria-hidden="true"><span>Made locally: 0%</span><span>Imported: 100%</span></span>
+              <span className="src">Oribi estimate based on Namibian Agronomic Board data, 2023/24</span>
+            </div>
+          </article>
+          <div className="ladder-head reveal">
+            <span className="k">Where each project stands</span>
+            <span className="lh-note">Six stages, from a sized import gap to a plant supplying customers</span>
           </div>
           <Pipeline />
           <p className="reveal" style={{ marginTop: "clamp(28px,4vw,44px)" }}><Link className="clink" href="/projects"><span>All projects, and where each one stands</span><Arrow /></Link></p>
