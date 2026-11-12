@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { asset } from '@/lib/site';
 
 const icon = {
   home: <path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1z" />,
@@ -15,7 +16,7 @@ function Icon({ d }: { d: keyof typeof icon }) {
   );
 }
 
-/** App-style bottom bar on phones: the four places most visitors want, with the briefing in the middle. */
+/** App-style bottom bar on phones: the four places most visitors want, with the Oribi mark in the middle as the way to partner with us. */
 export function TabBar() {
   return (
     <nav className="tabbar" aria-label="Quick links">
@@ -27,9 +28,9 @@ export function TabBar() {
         <Icon d="farm" />
         <span>Projects</span>
       </Link>
-      <Link className="tab-cta" href="/investors">
+      <Link className="tab-cta" href="/investors" data-nav="/investors" aria-label="Partner with us">
         <span className="tab-cta-dot" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14m-5-5 5 5-5 5" /></svg>
+          <img src={asset('/assets/img/oribi-icon.png')} alt="" width={30} height={30} />
         </span>
         <span>Partner</span>
       </Link>
