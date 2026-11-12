@@ -490,7 +490,7 @@ export function initEffects(): Cleanup {
     let raf = 0;
     const update = () => {
       raf = 0;
-      const vertical = window.innerWidth <= 860;
+      const vertical = window.innerWidth <= 1040;
       st.classList.toggle('vertical', vertical);
       const r = st.getBoundingClientRect();
       const vh = window.innerHeight;
