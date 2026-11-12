@@ -10,13 +10,13 @@ export const people = [
   {
     slug: 'ryno-postma',
     name: 'Ryno Postma',
-    role: 'Co-founder and Group CEO',
+    role: 'Oribi CEO',
     bio: 'Chartered accountant and valuation expert, and co-author of Aquanomics: Building a thriving aquaponic business. Leads strategy, finance and new projects.',
   },
   {
     slug: 'ian-matthews',
     name: 'Ian Matthews',
-    role: 'Co-founder',
+    role: 'Business Developer',
     bio: 'Chartered accountant, co-founder of the Bravura Group and its head of business development. Has founded or co-founded several businesses, including SolarSaver. Brought together the investors and the structure behind Oribi.',
   },
   {
