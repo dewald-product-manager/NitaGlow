@@ -47,7 +47,7 @@ export default function Page() {
             <div className="card pcard reveal" style={{ "--d": ".16s" }}>
               <div className="pc-head"><span className="ico-chip"><Icon name="link" /></span><span className="k">Dependence</span></div>
               <div className="pc-metric">37%<small>grown locally, 2025 projection</small></div>
-              <h3>A supply chain Namibia does not control</h3>
+              <h3>A supply chain run from across the border</h3>
               <p>Only about a third of formally marketed horticulture is grown in Namibia. Where local supply at retail scale and standard is missing, the country imports what it could grow (Namibian Agronomic Board, via The Brief, Dec 2025).</p>
             </div>
           </div>
@@ -57,9 +57,9 @@ export default function Page() {
         <div className="wrap split">
           <div>
             <div className="sec-label reveal"><b>02</b> The gap</div>
-            <h2 className="reveal">Demand for local supply was there. <em>Supply at scale was not.</em></h2>
+            <h2 className="reveal">Demand for local supply was there. <em>Supply at scale was the gap.</em></h2>
             <p className="muted reveal">National policy already pulls toward local production: the Namibian Agronomic Board's Market Share Promotion scheme requires traders to buy a minimum share of fresh produce from Namibian growers. The minimum is currently 47%, up from 5% when the scheme began in 2005 (Namibian Agronomic Board). <Link href="/market#policy">See the market data.</Link></p>
-            <p className="muted reveal">Retailers want consistency, shelf life and food safety. Early local production often could not offer them all three, every week. That is the gap we built into.</p>
+            <p className="muted reveal">Retailers want consistency, shelf life and food safety, all three, every week. That is the gap we built into.</p>
           </div>
           <figure className="photo tall px reveal-img">
             <img src={asset("/assets/img/beds-wide.webp")} srcSet={`${asset("/assets/img/beds-wide-900.webp")} 1200w, ${asset("/assets/img/beds-wide.webp")} 1920w`} sizes="100vw" alt="Rows of green and red lettuce under the greenhouse roof" loading="lazy" />
@@ -160,7 +160,7 @@ export default function Page() {
               <span className="n">01</span>
               <div>
                 <h3>For investors</h3>
-                <span className="kv">An asset, not a plan</span>
+                <span className="kv">An operating asset</span>
               </div>
               <p>An operating asset with a record that can be verified on site, and a playbook that can be repeated rather than reinvented. Project detail is shared under a non-disclosure agreement, and participation is by conversation and subject to documentation.</p>
             </li>
@@ -289,7 +289,7 @@ export default function Page() {
         <div className="wrap">
           <div className="sec-label reveal"><b>08</b> What it took</div>
           <div className="p-head">
-            <h2 className="reveal">We did not get this right <em>the first time.</em></h2>
+            <h2 className="reveal">Built, fixed <em>and measured.</em></h2>
             <p className="reveal" style={{ "--d": ".08s" }}>The farm that supplies retailers today is the result of three years of building, fixing and measuring. This is how it got here.</p>
           </div>
           <ol className="stepper">
@@ -301,7 +301,7 @@ export default function Page() {
               <li className="reveal" style={{ "--d": ".08s" }}>
                 <span className="tl-when">The hard part</span>
                 <h3>Rebuilt from the water up</h3>
-                <p>Early production was inconsistent, in ways a small system can live with and a retail supplier cannot. We reviewed the whole process, rebuilt how we manage water and nutrients, and wrote our own production tracker.</p>
+                <p>Early production needed to become as consistent as retail supply demands. We reviewed the whole process, rebuilt how we manage water and nutrients, and wrote our own production tracker.</p>
               </li>
               <li className="reveal" style={{ "--d": ".16s" }}>
                 <span className="tl-when">April 2025</span>

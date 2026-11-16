@@ -79,7 +79,7 @@ export default function Page() {
             <div>
               <Waffle on={97} accent={3} big={<span data-count="97">97</span>} unit="of every 100 pieces of fruit eaten in Namibia are imported" onLabel="Imported" accentLabel="Grown in Namibia" />
             </div>
-            <p className="lead reveal" style={{ margin: 0 }}>The gaps are not short of buyers. They are short of local supply at the scale and standard the buyers need, and of the capital and people to build it.</p>
+            <p className="lead reveal" style={{ margin: 0 }}>The buyers are already there. What each gap needs is local supply at the scale and standard they buy at, and the capital and people to build it.</p>
           </div>
         </div>
       </section>
@@ -88,7 +88,7 @@ export default function Page() {
         <img src={asset("/assets/img/tex-herbs-marble.webp")} alt="" loading="lazy" aria-hidden="true" />
         <div className="wrap">
           <div className="sec-label reveal">The opportunity</div>
-          <p className="q reveal" style={{ "--d": ".06s" }}>Every box that does not have to cross a border is a margin that does not have to be paid away.</p>
+          <p className="q reveal" style={{ "--d": ".06s" }}>Every box grown at home keeps its margin in Namibia.</p>
           <p className="by reveal" style={{ "--d": ".12s" }}>Why import substitution is the thesis</p>
         </div>
       </section>
@@ -100,7 +100,7 @@ export default function Page() {
             <div>
               <h2 className="reveal" style={{ maxWidth: "16ch" }}>Local share of the market, <em>raised step by step.</em></h2>
               <p className="lead reveal" style={{ "--d": ".08s" }}>Under the Market Share Promotion scheme, importers, wholesalers and retailers must buy a minimum share of their fresh fruit and vegetables from Namibian growers each quarter to keep unrestricted import permits. The minimum has risen from 5% at the start to 47% today.</p>
-              <p className="muted reveal" style={{ "--d": ".12s" }}>For a grower that can hold retail specification in volume, that is not a subsidy. It is a buyer with an obligation to find local supply.</p>
+              <p className="muted reveal" style={{ "--d": ".12s" }}>For a grower that can hold retail specification in volume, that means a buyer with an obligation to find local supply.</p>
               <p className="src">Namibian Agronomic Board, Market Share Promotion page</p>
             </div>
             <StepLine points={[{ x: "2005", v: 5, at: 0 }, { x: "2012", v: 37.5, at: 50 }, { x: "2014", v: 41.5, at: 64.3 }, { x: "2016–18", v: 44, at: 78.6 }, { x: "2019 on", v: 47, at: 100 }]} />

@@ -636,6 +636,100 @@ export function initEffects(): Cleanup {
     });
   });
 
+  /* Project selector: the bar picks a project, its panel (feature card and milestone line) is shown,
+     the green ink slides under the chosen tab and the line draws in. ?p=farm opens a project directly. */
+  all<HTMLElement>('[data-ptrack]').forEach((box) => {
+    const tabs = all<HTMLButtonElement>('[role="tab"]', box);
+    const strip = box.querySelector<HTMLElement>('.pt-tabs');
+    const ink = box.querySelector<HTMLElement>('.pt-ink');
+    const status = box.querySelector<HTMLElement>('.pt-status');
+    if (!tabs.length || !strip) return;
+    let seen = false;
+    const panelOf = (t: HTMLElement) => document.getElementById(t.getAttribute('aria-controls') || '');
+    const place = () => {
+      const t = tabs.find((b) => b.getAttribute('aria-selected') === 'true');
+      if (!t || !ink) return;
+      ink.style.setProperty('--x', `${t.offsetLeft}px`);
+      ink.style.setProperty('--w', `${t.offsetWidth}px`);
+      strip.classList.add('ready');
+    };
+    const draw = (panel: HTMLElement | null) => {
+      if (!panel || !seen) return;
+      panel.classList.remove('drawn');
+      void panel.offsetWidth;
+      requestAnimationFrame(() => panel.classList.add('drawn'));
+      const rail = panel.querySelector<HTMLElement>('.pt-rail');
+      const now = panel.querySelector<HTMLElement>('li.now');
+      if (rail && now && rail.scrollWidth > rail.clientWidth + 4) {
+        const target = now.offsetLeft + now.offsetWidth / 2 - rail.clientWidth / 2;
+        rail.scrollTo({ left: Math.max(0, target), behavior: seen && !window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto' });
+      }
+    };
+    const select = (t: HTMLButtonElement, focus = false) => {
+      const at = tabs.indexOf(t);
+      tabs.forEach((b, k) => {
+        const on = b === t;
+        b.setAttribute('aria-selected', String(on));
+        b.tabIndex = on ? 0 : -1;
+        const pane = panelOf(b);
+        pane?.classList.toggle('on', on);
+        pane?.classList.toggle('before', k < at);         // panels to the left slide out left, the rest right
+        pane?.toggleAttribute('inert', !on);
+      });
+      const panel = panelOf(t);
+      if (status && panel?.dataset.status) status.textContent = panel.dataset.status;
+      if (focus) t.focus();
+      place();
+      draw(panel);
+    };
+    tabs.forEach((t, i) => {
+      listen(t, 'click', () => select(t));
+      listen(t, 'keydown', (e) => {
+        const k = (e as KeyboardEvent).key;
+        const j = k === 'ArrowRight' ? (i + 1) % tabs.length : k === 'ArrowLeft' ? (i - 1 + tabs.length) % tabs.length : k === 'Home' ? 0 : k === 'End' ? tabs.length - 1 : -1;
+        if (j < 0) return;
+        e.preventDefault();
+        select(tabs[j], true);
+      });
+    });
+    /* phones: a slim bar under each line shows where the swipe is; tapping a step centres it */
+    box.querySelectorAll<HTMLElement>('.pt-panel').forEach((pane) => {
+      const rail = pane.querySelector<HTMLElement>('.pt-rail');
+      const bar = pane.querySelector<HTMLElement>('.pt-scroll');
+      if (!rail || !bar) return;
+      let ticking = false;
+      const sync = () => {
+        ticking = false;
+        const max = rail.scrollWidth - rail.clientWidth;
+        bar.classList.toggle('show', max > 4);
+        if (max <= 4) return;
+        const w = rail.clientWidth / rail.scrollWidth;
+        bar.style.setProperty('--w', String(w));
+        bar.style.setProperty('--x', String((rail.scrollLeft / max) * (1 - w) / w));
+      };
+      listen(rail, 'scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(sync); } }, { passive: true });
+      listen(window, 'resize', sync);
+      rail.querySelectorAll<HTMLElement>('li').forEach((li) => listen(li, 'click', () => {
+        if (rail.scrollWidth <= rail.clientWidth + 4) return;
+        rail.scrollTo({ left: li.offsetLeft + li.offsetWidth / 2 - rail.clientWidth / 2, behavior: 'smooth' });
+      }));
+      sync();
+      new ResizeObserver(sync).observe(rail);
+    });
+    const want = new URLSearchParams(location.search).get('p');
+    select(tabs.find((t) => t.dataset.pt === want) || tabs[0]);
+    const io = new IntersectionObserver(([en]) => {
+      if (!en.isIntersecting) return;
+      seen = true;
+      io.disconnect();
+      draw(panelOf(tabs.find((b) => b.getAttribute('aria-selected') === 'true') || tabs[0]));
+    }, { threshold: 0.25 });
+    io.observe(box);
+    listen(window, 'resize', place);
+    document.fonts?.ready.then(place);
+    disposers.push(() => io.disconnect());
+  });
+
   /* Phone tab bar steps aside while the reader scrolls down, and comes back on any scroll up or near
      the end of the page. */
   {

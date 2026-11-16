@@ -18,7 +18,7 @@ export default function Page() {
         <div className="wrap">
           <div className="eyebrow reveal">Supply</div>
           <h1 className="reveal" style={{ "--d": ".08s" }}>A local supplier <em>you can plan around.</em></h1>
-          <p className="lede reveal" style={{ "--d": ".16s" }}>Buyers do not need another supplier. They need one that holds specification every week of the year. Weekly programmes, custom packs, short lead times, and one person who answers the phone.</p>
+          <p className="lede reveal" style={{ "--d": ".16s" }}>Buyers need a supplier that holds specification every week of the year. Weekly programmes, custom packs, short lead times, and one person who answers the phone.</p>
         </div>
       </section>
       <section className="section">
@@ -31,7 +31,7 @@ export default function Page() {
           <div className="grid g4 rail" style={{ marginTop: "clamp(36px,5vw,56px)" }}>
             <div className="card reveal">
               <span className="k">Consistency</span>
-              <h3>A programme, not a gamble</h3>
+              <h3>A programme you can plan on</h3>
               <p>Weekly planting to a fixed programme means weekly supply to a fixed specification, summer and winter.</p>
             </div>
             <div className="card reveal" style={{ "--d": ".08s" }}>

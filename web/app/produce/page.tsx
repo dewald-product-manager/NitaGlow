@@ -181,7 +181,7 @@ export default function Page() {
           <div>
             <div className="sec-label reveal"><b>04</b> Why a pillow pack</div>
             <h2 className="reveal">The pack protects <em>the leaves.</em></h2>
-            <p className="muted reveal">The leaves last longer in your fridge. They are already washed, so there is nothing to do but open it. And because the lettuce was cut a short drive from the store, it starts fresher than anything that crossed a border to get there.</p>
+            <p className="muted reveal">The leaves last longer in your fridge. They are already washed and ready to open. And because the lettuce was cut a short drive from the store, it starts fresher than anything that crossed a border to get there.</p>
           </div>
           <div>
             <div className="sec-label reveal"><b>05</b> Where to buy</div>

@@ -58,7 +58,7 @@ export default function Page() {
           <div className="sec-label reveal"><b>02</b> How a conversation works</div>
           <div className="p-head">
             <h2 className="reveal">From first message to <em>farm gate.</em></h2>
-            <p className="reveal" style={{ "--d": ".08s" }}>No pitch decks by email and no pressure. A conversation, a visit and the information you need to decide.</p>
+            <p className="reveal" style={{ "--d": ".08s" }}>A conversation, a visit and the information you need to decide, at your own pace.</p>
           </div>
           <ol className="stepper">
             <li className="reveal" style={{ "--d": ".00s" }}>
@@ -90,7 +90,7 @@ export default function Page() {
           <div className="sticky-col">
             <div className="sec-label reveal"><b>03</b> Start a conversation</div>
             <h2 className="reveal">Tell us what you <em>are looking at.</em></h2>
-            <p className="muted reveal">This is an enquiry, not an application. A member of the Oribi team replies personally, usually with a short introductory call and, where it fits, a farm visit.</p>
+            <p className="muted reveal">Your enquiry starts a conversation. A member of the Oribi team replies personally, usually with a short introductory call and, where it fits, a farm visit.</p>
             <p className="reveal" style={{ marginTop: "28px" }}><Link className="clink" href="/contact"><span>Prefer to call or write? See our direct details</span><Arrow /></Link></p>
           </div>
           <EnquiryForm />

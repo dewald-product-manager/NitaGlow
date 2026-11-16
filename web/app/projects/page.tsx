@@ -1,14 +1,13 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Arrow } from '@/components/Arrow';
-import { Icon } from '@/components/Icon';
 import { NextUp } from '@/components/NextUp';
-import { Pipeline } from '@/components/Pipeline';
+import { ProjectTrack } from '@/components/ProjectTrack';
 import { asset } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Projects: the Okahandja farm and what comes next | Oribi',
-  description: 'Every Oribi project sits on the same ladder, from an import gap that has been sized to a plant supplying customers. The Okahandja farm is operating; potato processing is in development.',
+  description: 'Every Oribi project starts with an import gap that has been sized. The Okahandja farm is operating; potato processing is in development. See the milestones and dates for each project.',
 };
 
 export default function Page() {
@@ -19,7 +18,7 @@ export default function Page() {
         <div className="wrap">
           <div className="eyebrow reveal">Projects</div>
           <h1 className="reveal" style={{ "--d": ".08s" }}>One method, <em>gap by gap.</em></h1>
-          <p className="lede reveal" style={{ "--d": ".16s" }}>Every Oribi project starts with an import gap that has been sized. We build the case, put supply, offtake and funding in place, then build and operate. Each project sits on the same ladder, so you can see exactly where it stands.</p>
+          <p className="lede reveal" style={{ "--d": ".16s" }}>Every Oribi project starts with an import gap that has been sized. We build the case, put supply, offtake and funding in place, then build and operate. Each project has its own timeline, so you can see exactly where it stands.</p>
           <div className="hero-actions reveal" style={{ "--d": ".24s" }}><a className="btn btn-primary" href="#pipeline">See the pipeline <Arrow /></a> <Link className="btn btn-ghost" href="/flagship">The Okahandja farm</Link></div>
         </div>
       </section>
@@ -29,9 +28,9 @@ export default function Page() {
           <div className="sec-label reveal"><b>01</b> The pipeline</div>
           <div className="p-head">
             <h2 className="reveal">Where each project <em>stands.</em></h2>
-            <p className="reveal" style={{ "--d": ".08s" }}>Six stages, from a sized import gap to a plant supplying customers. A project is listed only once real work exists behind it.</p>
+            <p className="reveal" style={{ "--d": ".08s" }}>Choose a project to see its milestones, from funding to operation. A project is listed once real work exists behind it.</p>
           </div>
-          <Pipeline />
+          <ProjectTrack />
         </div>
       </section>
 
@@ -43,7 +42,7 @@ export default function Page() {
             <article className="proj-card reveal" id="okahandja">
               <figure className="pj-img"><img src={asset("/assets/img/aerial-2026-900.webp")} alt="The Okahandja farm from the air, with its greenhouse, net house and solar field" loading="lazy" decoding="async" /></figure>
               <div className="pj-body">
-                <span className="pj-stage on"><i aria-hidden="true" />Operating since late 2023</span>
+                <span className="pj-stage on"><i aria-hidden="true" />Operating since 2023</span>
                 <h3>The Okahandja farm</h3>
                 <p>An aquaponic greenhouse and a soil-based herb net house outside Okahandja, 9,800 m² under cover and one of the largest aquaponics facilities in Africa. It supplies lettuce and herbs to Namibian retailers all year, on off-grid solar.</p>
                 <div className="pj-links">
@@ -54,7 +53,7 @@ export default function Page() {
               </div>
             </article>
             <article className="proj-card dev reveal" id="potato" style={{ "--d": ".08s" }}>
-              <div className="pj-mark" aria-hidden="true"><Icon name="pack" /></div>
+              <div className="pj-mark" aria-hidden="true"><img src={asset("/assets/img/potato-icon.png")} alt="" width={72} height={72} /></div>
               <div className="pj-body">
                 <span className="pj-stage"><i aria-hidden="true" />In development</span>
                 <h3>Potato processing, Namibia</h3>

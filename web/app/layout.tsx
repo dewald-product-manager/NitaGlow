@@ -10,7 +10,7 @@ import { Effects } from '@/components/Effects';
 import { asset, siteUrl } from '@/lib/site';
 
 const fonts =
-  'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Inter+Tight:wght@200;300;400;500&family=Newsreader:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap';
+  'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Inter+Tight:wght@200;300;400;500&family=Newsreader:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Proza+Libre:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
