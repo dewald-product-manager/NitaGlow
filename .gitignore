@@ -1,2 +1,15 @@
 .DS_Store
 __pycache__/
+# Dependencies and build output
+node_modules/
+web/.next/
+web/out/
+api/target/
+# Enquiries saved by a local API run
+api/data/
+# Local environment files
+.env
+.env.*
+!.env.example
+# System files
+*.log
