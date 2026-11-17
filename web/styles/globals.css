@@ -3816,17 +3816,29 @@ button.clink { font-weight: 500; }
   .team.has-bios .member p { display: block; font-size: 0.92rem; }
 }
 
-/* 141. 01 The proof: a pencil sketch of the farm as a faint backdrop, dissolving into the page */
-.section.has-sketch { position: relative; isolation: isolate; overflow: hidden; }
-.section.has-sketch > .wrap { position: relative; z-index: 1; }
-.proof-sketch { position: absolute; z-index: 0; top: 0; right: 0; width: min(1500px, 118vw); aspect-ratio: 1500 / 837; pointer-events: none; opacity: 0.13; -webkit-mask-image: radial-gradient(ellipse 62% 66% at 60% 38%, #000 30%, transparent 100%); mask-image: radial-gradient(ellipse 62% 66% at 60% 38%, #000 30%, transparent 100%); }
-.proof-sketch img { display: block; width: 100%; height: 100%; object-fit: contain; }
-@media (max-width: 860px) { .proof-sketch { width: 190vw; right: -70vw; opacity: 0.1; } }
-@media (prefers-reduced-motion: no-preference) { .js .proof-sketch { transition: opacity 1.6s var(--ease); } }
+/* 141. 01 The proof: a layered gradient wash instead of a backdrop image. The top edge stays the page's paper
+   colour and the bottom still ends on the sky blue the next section starts from; in between a cool blue
+   glow gathers on the left, a fresh green one on the right, and a soft light sits behind the card. */
+.section.has-wash { position: relative; isolation: isolate; }
+.section.sky-fade.has-wash {
+  background:
+    radial-gradient(56% 30% at 2% 24%, rgba(0, 73, 140, 0.17), transparent 72%),
+    radial-gradient(50% 34% at 100% 40%, rgba(109, 181, 42, 0.24), transparent 70%),
+    radial-gradient(64% 28% at 46% 80%, rgba(0, 73, 140, 0.14), transparent 72%),
+    radial-gradient(42% 20% at 80% 12%, rgba(184, 224, 140, 0.32), transparent 70%),
+    linear-gradient(180deg, var(--paper) 0%, var(--paper) 14%, #f4f6f3 36%, #eaf1f5 62%, #dde9f3 82%, #d4e6f4 100%);
+}
+@media (max-width: 860px) {
+  .section.sky-fade.has-wash {
+    background:
+      radial-gradient(90% 20% at 0% 24%, rgba(0, 73, 140, 0.17), transparent 72%),
+      radial-gradient(90% 22% at 100% 50%, rgba(109, 181, 42, 0.25), transparent 70%),
+      radial-gradient(100% 18% at 50% 82%, rgba(0, 73, 140, 0.14), transparent 72%),
+      linear-gradient(180deg, var(--paper) 0%, var(--paper) 12%, #f4f6f3 34%, #eaf1f5 62%, #dde9f3 82%, #d4e6f4 100%);
+  }
+}
 
-/* 142. 01 The proof: a much larger sketch, and a framed card (gradient hairline, white mat, soft outer ring) */
-.proof-sketch { top: 1.5%; right: auto; left: 50%; width: min(2400px, 185vw); translate: -46% 0; opacity: 0.15; -webkit-mask-image: radial-gradient(ellipse 58% 60% at 50% 46%, #000 38%, transparent 100%); mask-image: radial-gradient(ellipse 58% 60% at 50% 46%, #000 38%, transparent 100%); }
-@media (max-width: 860px) { .proof-sketch { width: 300vw; left: 50%; right: auto; translate: -50% 0; opacity: 0.13; } }
+/* 142. 01 The proof: a framed card (gradient hairline, white mat, soft outer ring) */
 .proof-panel {
   /* one hairline that catches the light: blue at the top-left corner, green at the bottom-right, a whisper between */
   border: 1px solid transparent;
