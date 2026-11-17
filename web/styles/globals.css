@@ -3643,3 +3643,12 @@ button.clink, .nav p.nav-foot button { appearance: none; border: 0; background: 
 button.clink { font-weight: 500; }
 .sc-actions button.btn { cursor: pointer; font-family: inherit; }
 .nav p.nav-foot button { display: inline; margin: 0; padding: 0; border-radius: 4px; font: 600 0.82rem/1.5 var(--font); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, var(--navy) 35%, transparent); }
+
+/* 132. Warm light behind the logo. While the header floats over a hero, a soft sunlit glow sits behind the
+   wordmark and breathes very slowly; it fades out as the header turns solid on scroll or when the menu opens. */
+.brand { isolation: isolate; }
+.brand::before { content: ""; position: absolute; z-index: -1; left: -80px; top: 50%; width: 380px; height: 104px; translate: 0 -50%; border-radius: 50%; pointer-events: none; opacity: 0; filter: blur(14px); background: radial-gradient(closest-side, rgba(255, 214, 140, 0.8) 0%, rgba(255, 192, 108, 0.4) 34%, rgba(255, 176, 96, 0.12) 68%, rgba(255, 170, 90, 0) 100%); transition: opacity 0.9s ease; }
+.site-header:not(.is-solid):not(.on-light):not(.menu-open) .brand::before { opacity: 1; animation: brand-glow 8s ease-in-out 1s infinite; }
+@keyframes brand-glow { 0%, 100% { scale: 1; opacity: 0.9; } 50% { scale: 1.08; opacity: 1; } }
+@media (max-width: 860px) { .brand::before { left: -56px; width: 300px; height: 96px; } }
+@media (prefers-reduced-motion: reduce) { .site-header:not(.is-solid):not(.on-light):not(.menu-open) .brand::before { animation: none; } }
