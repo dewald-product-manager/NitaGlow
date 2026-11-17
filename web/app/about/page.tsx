@@ -51,7 +51,7 @@ export default function Page() {
               <p>Run it, supply Namibian customers, and carry what we learn into the next project.</p>
             </li>
           </ol>
-          <p className="reveal narrow" style={{ marginTop: "32px" }}>The first project is the Okahandja farm, one of the largest aquaponics facilities in Africa, with 9,800 m² under cover. It began supplying Namibian retailers in late 2023. Potato processing is in development. <Link href="/projects">See the projects.</Link></p>
+          <p className="reveal narrow" style={{ marginTop: "32px" }}>The first project is the Okahandja farm, one of the largest aquaponics facilities in Africa, with 9,800 m² under cover. It began supplying Namibian retailers in late 2023. Potato processing and a fish project are in development. <Link href="/projects">See the projects.</Link></p>
         </div>
       </section>
       <section className="section tint">
@@ -106,8 +106,8 @@ export default function Page() {
             </article>
           </div>
           <figure className="photo cine px reveal-img" style={{ marginTop: "clamp(28px,3.4vw,44px)" }}>
-            <img src={asset("/assets/img/aerial-2026.webp")} alt="Aerial view of the Okahandja farm: rows of solar panels beside the greenhouse bays, water storage under net and packhouse, with bushveld around them" width={1080} height={608} loading="lazy" decoding="async" />
-            <figcaption>The solar field beside the greenhouses at Okahandja</figcaption>
+            <img src={asset("/assets/img/farm-illustration.webp")} alt="Illustration of the Okahandja farm from the air: rows of solar panels beside the greenhouse bays, water storage under net and packhouse, with bushveld around them" width={1080} height={566} loading="lazy" decoding="async" />
+            <figcaption>Illustration: the solar field beside the greenhouses at Okahandja</figcaption>
           </figure>
         </div>
       </section>
@@ -142,7 +142,7 @@ export default function Page() {
             <li className="reveal" style={{ "--d": ".24s" }}>
               <span className="tl-when">Next</span>
               <h3>The next project</h3>
-              <p>Potato processing is in development. <Link href="/projects#potato">See the project.</Link></p>
+              <p>Potato processing and a fish project are in development. <Link href="/projects">See the projects.</Link></p>
             </li>
           </ol>
         </div>
@@ -150,7 +150,7 @@ export default function Page() {
       <CtaBand label="Next step" title={<>Considering a role in the <em>next</em> project?</>} secondary={{ href: "/projects", label: "See the projects" }}>
         Tell us what you are looking at. We reply personally, and share project detail under a non-disclosure agreement.
       </CtaBand>
-      <NextUp href="/projects" title="The projects: one operating, one in development" />
+      <NextUp href="/projects" title="The projects: one operating, two in development" />
     </>
   );
 }

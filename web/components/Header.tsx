@@ -28,6 +28,10 @@ export function Header() {
           <Link className="btn btn-primary" href="/investors" data-nav="/investors">
             Partner with us <Arrow />
           </Link>
+          <p className="nav-foot">
+            <span>General enquiries</span>
+            <button type="button" data-mail="general">Email the team</button>
+          </p>
         </nav>
       </div>
     </header>

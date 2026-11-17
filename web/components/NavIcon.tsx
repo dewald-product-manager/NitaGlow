@@ -17,6 +17,7 @@ const paths = {
   crane: <path d="M4 20.5h9M8 20.5v-16M4 4.5h16M8 8.5l3-4M17 4.5V10M15.5 10h3v2.5h-3z" />,
   leaf: <path d="M5 19c0-8 5-13 14-14-.5 9-5.5 14-14 14zM5 19l7-7" />,
   check: <path d="M4.5 12.5l4.5 4.5 10.5-10.5" />,
+  partners: <path d="M9.5 7.5a4.5 4.5 0 1 0 0 9h1M14.5 7.5a4.5 4.5 0 1 1 0 9h-1M9 12h6" />,
 };
 
 export type NavIconName = keyof typeof paths;

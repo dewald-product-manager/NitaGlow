@@ -9,7 +9,7 @@ api/   Java 21 service that receives partnerships and investment enquiries
 
 ## Website (`web/`)
 
-Next.js App Router with React 19 and TypeScript. The site is exported to plain static files, so it runs on GitHub Pages now and on Cloudflare Pages later without a server.
+Next.js App Router with React 19 and TypeScript. The site is exported to plain static files, so it runs on Cloudflare Pages without a server.
 
 ```bash
 cd web
@@ -24,7 +24,7 @@ Settings (build time, see `.env.example`):
 
 | Variable | Purpose |
 | --- | --- |
-| `NEXT_PUBLIC_BASE_PATH` | Sub-folder the site is served from. `/Oribi_Demo` for the GitHub Pages demo, empty on `www.oribi.com.na`. |
+| `NEXT_PUBLIC_BASE_PATH` | Sub-folder the site is served from. Leave empty: the site is served from the root of `www.oribi.com.na`. |
 | `NEXT_PUBLIC_SITE_URL` | Public address, used for social previews. |
 | `NEXT_PUBLIC_ENQUIRY_API` | Address of the enquiry API. While empty, the form opens a ready-written email to accounts@oribi.com.na instead. |
 
@@ -59,17 +59,15 @@ Every page ends on a Namibian landscape between the "Next" link and the footer (
 
 Below 860 px the site works like an app: a bottom bar with Home, The farm, Briefing, Produce and Menu; the menu opens as a sheet from the bottom; card groups become swipe rails; the gallery swipes natively. `public/manifest.webmanifest` lets visitors add the site to their home screen.
 
-### Publishing the demo
+### Publishing
 
-GitHub Pages serves `dewald-product-manager/Oribi_Demo`, branch `main`, folder `/ (root)`. Build with the demo sub-folder and copy the output to that repository:
+`www.oribi.com.na` is hosted on Cloudflare Pages, which builds the site from this repository's `main` branch: build command `npm run build`, root directory `web`, output directory `out`, and `NEXT_PUBLIC_BASE_PATH` left empty. Pushing to `main` publishes the site; nothing else is needed. To check a build locally:
 
 ```bash
 cd web
-NEXT_PUBLIC_BASE_PATH=/Oribi_Demo npm run build
-# copy everything in web/out (including .nojekyll) to the root of Oribi_Demo and push to main
+npm install
+npm run build    # writes the finished site to web/out
 ```
-
-For `www.oribi.com.na` on Cloudflare Pages: build command `npm run build`, root directory `web`, output directory `out`, and leave `NEXT_PUBLIC_BASE_PATH` empty.
 
 ## Enquiry service (`api/`)
 
@@ -98,7 +96,8 @@ docker build -t oribi-api . && docker run -p 8080:8080 -e ALLOWED_ORIGINS=https:
 | `SMTP_SECURITY` | `starttls` | `starttls`, `ssl` or `none` |
 | `SMTP_USER`, `SMTP_PASSWORD` | (none) | Mailbox login, if the server needs one |
 | `MAIL_FROM` | `SMTP_USER` | Sender address on enquiry emails |
-| `MAIL_TO` | `accounts@oribi.com.na` | Inbox that receives every enquiry. Replies go straight to the visitor |
+| `MAIL_TO` | `accounts@oribi.com.na` | Inbox that receives general enquiries (investors, partners, press, visits). Replies go straight to the visitor |
+| `MAIL_SALES_TO` | `clifford.steyn@oribi.com.na` | Inbox that receives buyer and off-taker enquiries |
 | `NOTIFY_WEBHOOK_URL` | (off) | Optional webhook that also receives each enquiry, for example Slack, Teams or a Make scenario |
 | `NOTIFY_WEBHOOK_TOKEN` | (none) | Sent as a bearer token to the webhook |
 | `TRUST_PROXY` | `false` | Read the visitor address from `CF-Connecting-IP` or `X-Forwarded-For` when behind a proxy |

@@ -16,7 +16,7 @@ export default function Page() {
   return (
     <>
       <section className="page-hero has-img">
-        <div className="bg" data-parallax="0.1"><img src={asset("/assets/img/aerial-2026.webp")} srcSet={`${asset("/assets/img/aerial-2026-900.webp")} 1200w, ${asset("/assets/img/aerial-2026.webp")} 1920w`} sizes="100vw" alt="Aerial view of the Okahandja farm, with the greenhouse bays and water storage under net in farmland" /></div>
+        <div className="bg" data-parallax="0.1"><img src={asset("/assets/img/farm-illustration.webp")} srcSet={`${asset("/assets/img/farm-illustration-900.webp")} 1200w, ${asset("/assets/img/farm-illustration.webp")} 1920w`} sizes="100vw" alt="Illustration of the Okahandja farm from the air, with the greenhouse bays and water storage under net in farmland" /></div>
         <div className="wrap">
           <div className="eyebrow reveal">The Okahandja farm · Operating since late 2023</div>
           <h1 className="reveal" style={{ "--d": ".08s" }}>A market gap, <em>filled.</em></h1>
@@ -73,13 +73,13 @@ export default function Page() {
           <h2 className="reveal" style={{ maxWidth: "22ch" }}>One site. <em>Seed to shelf.</em></h2>
           <p className="muted reveal narrow">Everything the product needs is on one farm, so nothing waits on a supplier or a truck.</p>
           <div className="map reveal-img" style={{ marginTop: "48px" }}>
-            <img src={asset("/assets/img/aerial-2026.webp")} alt="Aerial view of the Okahandja farm with its greenhouse, net house, water storage, packhouse, seedling house and solar field marked" width={1600} height={900} loading="lazy" />
-            <div className="hot" style={{ left: "67.5%", top: "52%" }}><b></b><span>Aquaponic greenhouse, 5,000 m²</span></div>
-            <div className="hot" style={{ left: "47%", top: "29%" }}><b></b><span>Net house, 4,800 m²</span></div>
-            <div className="hot" style={{ left: "56%", top: "34.5%" }}><b></b><span>Water storage under net</span></div>
-            <div className="hot" style={{ left: "43.75%", top: "41%" }}><b></b><span>Packhouse</span></div>
-            <div className="hot" style={{ left: "40%", top: "71%" }}><b></b><span>Seedling house</span></div>
-            <div className="hot" style={{ left: "18.75%", top: "53%" }}><b></b><span>Solar field</span></div>
+            <img src={asset("/assets/img/farm-illustration.webp")} alt="Illustration of the Okahandja farm from the air, with its greenhouse, net house, water storage, packhouse, seedling house and solar field marked" width={1920} height={1006} loading="lazy" />
+            <div className="hot" style={{ left: "65.9%", top: "46.5%" }}><b></b><span>Aquaponic greenhouse, 5,000 m²</span></div>
+            <div className="hot" style={{ left: "47.1%", top: "24.7%" }}><b></b><span>Net house, 4,800 m²</span></div>
+            <div className="hot" style={{ left: "56.5%", top: "31.3%" }}><b></b><span>Water storage under net</span></div>
+            <div className="hot" style={{ left: "43.1%", top: "38%" }}><b></b><span>Packhouse</span></div>
+            <div className="hot" style={{ left: "38.7%", top: "70.5%" }}><b></b><span>Seedling house</span></div>
+            <div className="hot" style={{ left: "17%", top: "50%" }}><b></b><span>Solar field</span></div>
           </div>
           <div className="facilities rail" style={{ marginTop: "56px" }}>
             <div className="card fac reveal">
@@ -310,7 +310,7 @@ export default function Page() {
               </li>
               <li className="reveal" style={{ "--d": ".24s" }}>
                 <span className="tl-when">2026</span>
-                <h3>Phase 1B complete</h3>
+                <h3>Phase 1B completed</h3>
                 <p>The aquaponic growing area doubled, the net house and seedling house were added, and the packhouse was expanded.</p>
               </li>
           </ol>
@@ -378,7 +378,7 @@ export default function Page() {
             <h3>Clifford Steyn</h3>
             <p className="muted">General Manager</p>
             <p><a className="clink" href="tel:+264831666301"><span>+264 831 666 301</span><Arrow /></a></p>
-            <p><a className="clink" href="mailto:clifford.steyn@oribi.com.na"><span>clifford.steyn@oribi.com.na</span><Arrow /></a></p>
+            <p><button type="button" className="clink" data-mail="sales"><span>Email Clifford</span><Arrow /></button></p>
             <p><a className="clink" href={asset("/assets/docs/oribi-product-catalogue.pdf")} download="Oribi-product-catalogue.pdf"><span>Product catalogue (PDF)</span><Arrow /></a></p>
           </div>
         </div>

@@ -21,7 +21,7 @@ public record Config(
         Mail mail) {
 
     /** Outgoing email for enquiry notifications. Off while {@code host} is null. */
-    public record Mail(String host, int port, String security, String user, String password, String from, String to) {
+    public record Mail(String host, int port, String security, String user, String password, String from, String to, String salesTo) {
         boolean enabled() {
             return host != null;
         }
@@ -61,6 +61,7 @@ public record Config(
         };
         String user = blankToNull(env.get("SMTP_USER"));
         String to = blankToNull(env.get("MAIL_TO"));
+        String salesTo = blankToNull(env.get("MAIL_SALES_TO"));
         String from = blankToNull(env.get("MAIL_FROM"));
         return new Mail(
                 blankToNull(env.get("SMTP_HOST")),
@@ -69,7 +70,8 @@ public record Config(
                 user,
                 blankToNull(env.get("SMTP_PASSWORD")),
                 from != null ? from : user != null ? user : "website@oribi.com.na",
-                to != null ? to : "accounts@oribi.com.na");
+                to != null ? to : "accounts@oribi.com.na",
+                salesTo != null ? salesTo : "clifford.steyn@oribi.com.na");
     }
 
     private static int intOf(Map<String, String> env, String key, int fallback) {

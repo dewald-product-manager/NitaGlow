@@ -15,7 +15,7 @@ export default function Page() {
   return (
     <>
       <section className="page-hero has-img">
-        <div className="bg" data-parallax="0.1"><img src={asset("/assets/img/aerial-2026.webp")} srcSet={`${asset("/assets/img/aerial-2026-900.webp")} 1200w, ${asset("/assets/img/aerial-2026.webp")} 1600w`} sizes="100vw" alt="Aerial view of the Okahandja farm: the greenhouse, net house, water storage and solar field" fetchPriority="high" decoding="async" /></div>
+        <div className="bg" data-parallax="0.1"><img src={asset("/assets/img/farm-illustration.webp")} srcSet={`${asset("/assets/img/farm-illustration-900.webp")} 1200w, ${asset("/assets/img/farm-illustration.webp")} 1600w`} sizes="100vw" alt="Illustration of the Okahandja farm from the air: the greenhouse, net house, water storage and solar field" fetchPriority="high" decoding="async" /></div>
         <div className="wrap">
           <div className="eyebrow reveal">Partner with us</div>
           <h1 className="reveal" style={{ "--d": ".08s" }}>Start with a farm <em>you can inspect.</em></h1>

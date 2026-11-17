@@ -4,6 +4,7 @@
  */
 import { basePath } from './site';
 import { initEnquiryForm } from './enquiry';
+import { mailHref, type Inbox } from './mail';
 import { Soundtrack, BAR } from './sound';
 /** the hero film is cut on a 97.5 bpm bar grid; the song runs at 98 bpm, so the film plays about 0.5% faster while the music is on */
 const FILM_BAR = (4 * 60) / 97.5;
@@ -544,7 +545,7 @@ export function initEffects(): Cleanup {
     band.classList.add('live');
     // x: reel position. speed: the gentle glide, eased in and out rather than switched. push: extra
     // velocity from scrolling or a fling, which decays smoothly. lean: a softened copy for the tilt.
-    let x = 0, speed = BASE, push = 0, pool = 0, lean = 0, lastY = window.scrollY, last = performance.now();
+    let x = 0, speed = 0, push = 0, pool = 0, lean = 0, lastY = window.scrollY, last = performance.now();   // the glide eases up from standstill
     let raf = 0, visible = false, hover = false, period = 0;
     let drag = false, dragFrom = 0, dragAt = 0, pointerX = 0, samples: { t: number; x: number }[] = [];
     let centres: number[] = [], left = 0, settleTimer = 0;
@@ -555,6 +556,19 @@ export function initEffects(): Cleanup {
       left = viewport.getBoundingClientRect().left;
     };
     measure();
+    /* Images: fetched shortly before the strip is near, decoded off-screen, then faded in over a soft
+       placeholder, so nothing pops in or hitches while the reel is moving. */
+    const imgs = all<HTMLImageElement>('img', track);
+    const shown = (img: HTMLImageElement) => img.closest('.fs')?.classList.add('ld');
+    const settle = (img: HTMLImageElement) => { if (img.decode) img.decode().then(() => shown(img), () => shown(img)); else shown(img); };
+    const preload = () => imgs.forEach((img) => {
+      img.loading = 'eager';
+      if (img.complete && img.naturalWidth) settle(img);
+      else { img.addEventListener('load', () => settle(img), { once: true }); img.addEventListener('error', () => shown(img), { once: true }); }
+    });
+    const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { preload(); near.disconnect(); } }, { rootMargin: '1400px 0px' });
+    near.observe(band);
+    const failsafe = window.setTimeout(() => tiles.forEach((t) => t.classList.add('ld')), 6000);   // never leave a tile blank
     const wrap = (n: number) => { if (period <= 0) return n; n %= period; return n > 0 ? n - period : n; };
     const frame = (now: number) => {
       raf = 0;
@@ -570,7 +584,7 @@ export function initEffects(): Cleanup {
         const s = samples;
         vel = s.length > 1 ? -((s[s.length - 1].x - s[0].x) / Math.max(1, s[s.length - 1].t - s[0].t)) * 16.667 : 0;
       } else {
-        const target = hover ? 0 : BASE;
+        const target = hover || pinned ? 0 : BASE;
         speed += (target - speed) * (1 - Math.pow(0.94, dt));           // glide eases to a stop on hover, and back
         if (!reduceMotion) pool += dy * 0.035;                           // scroll nudges the reel along,
         const take = pool * (1 - Math.pow(0.8, dt));                     // fed in over a few frames so it
@@ -597,10 +611,25 @@ export function initEffects(): Cleanup {
     const start = () => { if (!raf && visible) { last = performance.now(); lastY = window.scrollY; raf = requestAnimationFrame(frame); } };
     const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) { measure(); start(); } }, { rootMargin: '80px 0px' });
     io.observe(band);
+    /* The circle under the pointer (or the one last tapped) comes forward and grows; the rest dim. */
+    let over: HTMLElement | null = null, pinned: HTMLElement | null = null, downTile: HTMLElement | null = null, pinTimer = 0;
+    const tileOf = (el: EventTarget | null) => (el as Element | null)?.closest?.('.fs') as HTMLElement | null;
+    const paint = () => {
+      const a = over || pinned;
+      band.classList.toggle('has-active', !!a);
+      tiles.forEach((t) => t.classList.toggle('is-active', t === a));
+    };
+    const over_ = (e: PointerEvent) => { if (e.pointerType === 'mouse' && !drag) { over = tileOf(e.target); paint(); } };
+    const outside = (e: PointerEvent) => { if (pinned && !band.contains(e.target as Node)) { pinned = null; paint(); } };
     const enter = (e: PointerEvent) => { if (e.pointerType === 'mouse') hover = true; };
-    const leave = () => { hover = false; };
+    const leave = (e: PointerEvent) => {
+      hover = false; over = null;
+      if (e.pointerType === 'mouse') pinned = null;
+      paint();
+    };
     const down = (e: PointerEvent) => {
       if (e.button !== 0) return;
+      downTile = tileOf(e.target);
       drag = true; dragFrom = pointerX = e.clientX; dragAt = x; push = 0; pool = 0;
       samples = [{ t: e.timeStamp, x: e.clientX }];
       band.classList.add('dragging');
@@ -609,6 +638,7 @@ export function initEffects(): Cleanup {
     const move = (e: PointerEvent) => {
       if (!drag) return;
       pointerX = e.clientX;
+      if ((over || pinned) && Math.abs(e.clientX - dragFrom) > 6) { over = null; pinned = null; paint(); }
       samples.push({ t: e.timeStamp, x: e.clientX });
       while (samples.length > 2 && e.timeStamp - samples[0].t > 90) samples.shift();
     };
@@ -616,6 +646,14 @@ export function initEffects(): Cleanup {
       if (!drag) return;
       drag = false;
       band.classList.remove('dragging');
+      if (e.type === 'pointerup' && downTile && Math.abs(e.clientX - dragFrom) <= 6) {   // a tap or click, not a drag
+        pinned = pinned === downTile ? null : downTile;
+        over = e.pointerType === 'mouse' ? downTile : null;
+        clearTimeout(pinTimer);
+        if (pinned && e.pointerType !== 'mouse') pinTimer = window.setTimeout(() => { pinned = null; paint(); }, 6000);
+        paint();
+      }
+      downTile = null;
       const s = samples;
       const idle = e.timeStamp - s[s.length - 1].t > 90;               // a pause before letting go means no fling
       const fling = s.length > 1 && !idle ? -((s[s.length - 1].x - s[0].x) / Math.max(1, s[s.length - 1].t - s[0].t)) * 16.667 : 0;
@@ -625,15 +663,23 @@ export function initEffects(): Cleanup {
     band.addEventListener('pointerenter', enter);
     band.addEventListener('pointerleave', leave);
     band.addEventListener('pointerdown', down);
+    band.addEventListener('pointerover', over_);
+    window.addEventListener('pointerdown', outside);
     window.addEventListener('pointermove', move, { passive: true });
     window.addEventListener('pointerup', up);
     window.addEventListener('pointercancel', up);
     window.addEventListener('resize', measure);
     disposers.push(() => {
-      io.disconnect(); cancelAnimationFrame(raf); clearTimeout(settleTimer);
-      band.removeEventListener('pointerenter', enter); band.removeEventListener('pointerleave', leave); band.removeEventListener('pointerdown', down);
+      io.disconnect(); near.disconnect(); cancelAnimationFrame(raf); clearTimeout(settleTimer); clearTimeout(failsafe);
+      band.removeEventListener('pointerenter', enter); band.removeEventListener('pointerleave', leave); band.removeEventListener('pointerdown', down); band.removeEventListener('pointerover', over_); window.removeEventListener('pointerdown', outside); clearTimeout(pinTimer);
       window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up); window.removeEventListener('resize', measure);
     });
+  });
+
+  /* "Email us" buttons carry no address; it is assembled here, when one is pressed. */
+  listen(document, 'click', (e) => {
+    const b = (e.target as Element).closest<HTMLElement>('[data-mail]');
+    if (b) window.location.href = mailHref(b.dataset.mail as Inbox);
   });
 
   /* Project selector: the bar picks a project, its panel (feature card and milestone line) is shown,
@@ -642,16 +688,32 @@ export function initEffects(): Cleanup {
     const tabs = all<HTMLButtonElement>('[role="tab"]', box);
     const strip = box.querySelector<HTMLElement>('.pt-tabs');
     const ink = box.querySelector<HTMLElement>('.pt-ink');
-    const status = box.querySelector<HTMLElement>('.pt-status');
     if (!tabs.length || !strip) return;
     let seen = false;
+    /* one soft highlight sits behind the current step and glides to whichever step is pointed at */
+    const focusOn = (pane: HTMLElement, li: HTMLElement | null, glide = true) => {
+      const line = pane.querySelector<HTMLElement>('.pt-line');
+      const now = line?.querySelector<HTMLElement>('li.now');
+      const at = li || now;
+      if (!line || !at) return;
+      line.style.setProperty('--fx', `${at.offsetLeft}px`);
+      line.style.setProperty('--fw', `${at.offsetWidth}px`);
+      line.classList.toggle('fx-alt', at !== now);
+      if (glide) line.classList.add('fx');
+    };
     const panelOf = (t: HTMLElement) => document.getElementById(t.getAttribute('aria-controls') || '');
     const place = () => {
       const t = tabs.find((b) => b.getAttribute('aria-selected') === 'true');
       if (!t || !ink) return;
       ink.style.setProperty('--x', `${t.offsetLeft}px`);
       ink.style.setProperty('--w', `${t.offsetWidth}px`);
+      strip.style.setProperty('--x', `${t.offsetLeft}px`);
+      strip.style.setProperty('--w', `${t.offsetWidth}px`);
       strip.classList.add('ready');
+      box.querySelectorAll<HTMLElement>('.pt-panel').forEach((pane) => {
+        const f = pane.querySelector<HTMLElement>('.pt-line li.focused');
+        focusOn(pane, f, false);
+      });
     };
     const draw = (panel: HTMLElement | null) => {
       if (!panel || !seen) return;
@@ -677,7 +739,7 @@ export function initEffects(): Cleanup {
         pane?.toggleAttribute('inert', !on);
       });
       const panel = panelOf(t);
-      if (status && panel?.dataset.status) status.textContent = panel.dataset.status;
+      panel?.dispatchEvent(new Event('pt-reset'));
       if (focus) t.focus();
       place();
       draw(panel);
@@ -709,12 +771,27 @@ export function initEffects(): Cleanup {
       };
       listen(rail, 'scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(sync); } }, { passive: true });
       listen(window, 'resize', sync);
-      rail.querySelectorAll<HTMLElement>('li').forEach((li) => listen(li, 'click', () => {
-        if (rail.scrollWidth <= rail.clientWidth + 4) return;
-        rail.scrollTo({ left: li.offsetLeft + li.offsetWidth / 2 - rail.clientWidth / 2, behavior: 'smooth' });
-      }));
+      const line = rail.querySelector<HTMLElement>('.pt-line');
+      const steps = all<HTMLElement>('li:not(.pt-focus):not(.pt-band)', rail);
+      let held: HTMLElement | null = null;
+      const hold = (li: HTMLElement | null) => {
+        held = li;
+        steps.forEach((x) => x.classList.toggle('focused', x === li));
+        focusOn(pane, li);
+      };
+      steps.forEach((li) => {
+        listen(li, 'pointerenter', (e) => { if ((e as PointerEvent).pointerType === 'mouse') hold(li); });
+        listen(li, 'click', () => {
+          /* touch: tapping a step lights it; tapping it again returns to the current step */
+          if (matchMedia('(hover: none)').matches) hold(held === li ? null : li);
+          if (rail.scrollWidth <= rail.clientWidth + 4) return;
+          rail.scrollTo({ left: li.offsetLeft + li.offsetWidth / 2 - rail.clientWidth / 2, behavior: 'smooth' });
+        });
+      });
+      if (line) listen(line, 'pointerleave', (e) => { if ((e as PointerEvent).pointerType === 'mouse') hold(null); });
+      listen(pane, 'pt-reset', () => hold(null));
       sync();
-      new ResizeObserver(sync).observe(rail);
+      new ResizeObserver(() => { sync(); focusOn(pane, held, false); }).observe(rail);
     });
     const want = new URLSearchParams(location.search).get('p');
     select(tabs.find((t) => t.dataset.pt === want) || tabs[0]);

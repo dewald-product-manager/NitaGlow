@@ -7,14 +7,14 @@ import { asset } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Projects: the Okahandja farm and what comes next | Oribi',
-  description: 'Every Oribi project starts with an import gap that has been sized. The Okahandja farm is operating; potato processing is in development. See the milestones and dates for each project.',
+  description: 'Every Oribi project starts with an import gap that has been sized. The Okahandja farm is operating; potato processing and a fish project are in development. See the milestones and dates for each project.',
 };
 
 export default function Page() {
   return (
     <>
       <section className="page-hero has-img">
-        <div className="bg" data-parallax="0.1"><img src={asset("/assets/img/aerial-2026.webp")} srcSet={`${asset("/assets/img/aerial-2026-900.webp")} 1200w, ${asset("/assets/img/aerial-2026.webp")} 1600w`} sizes="100vw" alt="Aerial view of the Okahandja farm: the aquaponic greenhouse, net house, water storage under net, packhouse and solar field in the bushveld" fetchPriority="high" decoding="async" /></div>
+        <div className="bg" data-parallax="0.1"><img src={asset("/assets/img/farm-illustration.webp")} srcSet={`${asset("/assets/img/farm-illustration-900.webp")} 1200w, ${asset("/assets/img/farm-illustration.webp")} 1600w`} sizes="100vw" alt="Illustration of the Okahandja farm from the air: the aquaponic greenhouse, net house, water storage under net, packhouse and solar field in the bushveld" fetchPriority="high" decoding="async" /></div>
         <div className="wrap">
           <div className="eyebrow reveal">Projects</div>
           <h1 className="reveal" style={{ "--d": ".08s" }}>One method, <em>gap by gap.</em></h1>
@@ -37,10 +37,10 @@ export default function Page() {
       <section className="section tint" id="projects">
         <div className="wrap">
           <div className="sec-label reveal"><b>02</b> The projects</div>
-          <h2 className="reveal" style={{ maxWidth: "20ch" }}>One operating, <em>one in development.</em></h2>
+          <h2 className="reveal" style={{ maxWidth: "20ch" }}>One operating, <em>two in development.</em></h2>
           <div className="proj-cards">
             <article className="proj-card reveal" id="okahandja">
-              <figure className="pj-img"><img src={asset("/assets/img/aerial-2026-900.webp")} alt="The Okahandja farm from the air, with its greenhouse, net house and solar field" loading="lazy" decoding="async" /></figure>
+              <figure className="pj-img"><img src={asset("/assets/img/farm-illustration-900.webp")} alt="Illustration of the Okahandja farm from the air, with its greenhouse, net house and solar field" loading="lazy" decoding="async" /></figure>
               <div className="pj-body">
                 <span className="pj-stage on"><i aria-hidden="true" />Operating since 2023</span>
                 <h3>The Okahandja farm</h3>
@@ -59,6 +59,17 @@ export default function Page() {
                 <h3>Potato processing, Namibia</h3>
                 <p>Namibia imports all of its frozen French fries, about 4,800 tonnes a year. Oribi is developing a processing plant to make them locally, supplied increasingly by Namibian growers. The feasibility work and financial model are complete, and we are working with the regulator, growers, equipment suppliers and funders. We are now speaking to strategic and financial investors. Detail is shared under a non-disclosure agreement.</p>
                 <p className="pj-src">Import figure: Oribi estimate based on Namibian Agronomic Board data, 2023/24.</p>
+                <div className="pj-links">
+                  <Link className="btn btn-primary" href="/contact?as=investor#enquiry">Talk to us about this project <Arrow /></Link>
+                </div>
+              </div>
+            </article>
+            <article className="proj-card dev wide reveal" id="fish" style={{ "--d": ".16s" }}>
+              <div className="pj-mark" aria-hidden="true"><img src={asset("/assets/img/fish-icon.png")} alt="" width={72} height={72} /></div>
+              <div className="pj-body">
+                <span className="pj-stage"><i aria-hidden="true" />In development</span>
+                <h3>Fish project</h3>
+                <p>Feasibility is complete. The project is in development and we are looking for technical industry partners. Funding is targeted for 2028/2029.</p>
                 <div className="pj-links">
                   <Link className="btn btn-primary" href="/contact?as=investor#enquiry">Talk to us about this project <Arrow /></Link>
                 </div>

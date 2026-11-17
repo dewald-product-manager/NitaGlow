@@ -84,12 +84,17 @@ final class Mailer {
                 s.command(b64(mail.password() == null ? "" : mail.password()), 235);
             }
             s.command("MAIL FROM:<" + address(mail.from()) + ">", 250);
-            s.command("RCPT TO:<" + address(mail.to()) + ">", 250, 251);
+            s.command("RCPT TO:<" + address(recipient(enquiry)) + ">", 250, 251);
             s.command("DATA", 354);
             s.data(message(id, receivedAt, enquiry));
             s.expect(250);
             s.command("QUIT", 221);
         }
+    }
+
+    /** Buyers and off-takers go to sales; every other enquiry goes to the general inbox. */
+    String recipient(Enquiry e) {
+        return "Off-taker".equals(e.type()) ? mail.salesTo() : mail.to();
     }
 
     String message(String id, String receivedAt, Enquiry e) {
@@ -108,7 +113,7 @@ final class Mailer {
         StringBuilder m = new StringBuilder();
         m.append("Date: ").append(DateTimeFormatter.RFC_1123_DATE_TIME.format(ZonedDateTime.now())).append("\r\n");
         m.append("From: Oribi website <").append(address(mail.from())).append(">\r\n");
-        m.append("To: <").append(address(mail.to())).append(">\r\n");
+        m.append("To: <").append(address(recipient(e))).append(">\r\n");
         m.append("Reply-To: ").append(encode(e.name())).append(" <").append(address(e.email())).append(">\r\n");
         m.append("Subject: ").append(encode(subject)).append("\r\n");
         m.append("Message-ID: <").append(UUID.randomUUID()).append('@').append(domain).append(">\r\n");

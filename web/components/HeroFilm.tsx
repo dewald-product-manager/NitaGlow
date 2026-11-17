@@ -2,7 +2,7 @@ import { asset } from '@/lib/site';
 
 /**
  * The home page film: a short cut of the farm from the air, inside the greenhouse and at the packhouse.
- * The aerial photograph is the wallpaper: it shows straight away and stays whenever the film cannot play; lib/effects.ts picks the size (720p or 1080p) and format (WebM or MP4),
+ * The farm illustration is the wallpaper: it shows straight away and stays whenever the film cannot play; lib/effects.ts picks the size (720p or 1080p) and format (WebM or MP4),
  * plays it only while the hero is on screen, and skips it for reduced motion or data saving. Written as raw HTML so that `muted` reaches the
  * markup, which mobile browsers require before they autoplay.
  */
@@ -13,10 +13,10 @@ export function HeroFilm() {
     <div className="hero-media" data-parallax="0.12">
       <img
         className="hero-poster"
-        src={img('aerial-2026.webp')}
-        srcSet={`${img('aerial-2026-900.webp')} 900w, ${img('aerial-2026.webp')} 1600w, ${img('aerial-2026.webp')} 1920w`}
+        src={img('farm-illustration.webp')}
+        srcSet={`${img('farm-illustration-900.webp')} 900w, ${img('farm-illustration.webp')} 1920w`}
         sizes="100vw"
-        alt="Aerial view of the Okahandja farm: white-roofed greenhouse bays and water storage under green shade net in dry Namibian bushveld"
+        alt="Illustration of the Okahandja farm from the air: greenhouse bays, water storage and solar panels in Namibian bushveld"
         fetchPriority="high"
         decoding="async"
       />

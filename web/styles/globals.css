@@ -2091,11 +2091,11 @@ p, li, figcaption { text-wrap: pretty; }
 /* 52 Partner carousel ---------------------------------------------------------------------- */
 .pmarquee { position: relative; margin-top: clamp(36px, 5vw, 60px); overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); }
 .pm-track { list-style: none; display: flex; width: max-content; margin: 0; padding: 22px 0 34px; animation: pm-run 38s linear infinite; will-change: transform; }
-.pmarquee:hover .pm-track { animation-play-state: paused; }
+@media (hover: hover) and (pointer: fine) { .pmarquee:hover .pm-track { animation-play-state: paused; } }
 @keyframes pm-run { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-25%, 0, 0); } }
 .pm-item { flex: none; display: grid; justify-items: center; align-content: center; gap: 16px; width: clamp(200px, 19vw, 260px); height: clamp(150px, 13vw, 176px); margin-right: clamp(12px, 1.4vw, 18px); padding: 24px; border: 1px solid var(--line); border-radius: var(--card-r); background: linear-gradient(180deg, #fff, #fdfcf8); box-shadow: var(--card-shadow); }
 .pm-item img { width: auto; max-width: min(var(--w), 80%); height: auto; max-height: var(--h); object-fit: contain; filter: grayscale(1) contrast(1.05); opacity: 0.72; transition: filter 0.5s var(--ease), opacity 0.5s var(--ease); }
-.pm-item:hover img { filter: none; opacity: 1; }
+@media (hover: hover) and (pointer: fine) { .pm-item:hover img { filter: none; opacity: 1; } }
 .pm-item .nm { font: 600 0.6rem/1.3 var(--font); letter-spacing: 0.16em; text-transform: uppercase; text-align: center; color: var(--ink-3); }
 @media (prefers-reduced-motion: reduce) { .pm-track { animation: none; flex-wrap: wrap; width: auto; justify-content: center; } .pm-item[aria-hidden] { display: none; } .pmarquee { -webkit-mask-image: none; mask-image: none; } }
 
@@ -3420,38 +3420,6 @@ h1 em, h2 em, h3 em { font-family: var(--head); font-style: italic; font-weight:
   .pt-line li.now:hover .pt-ico { color: #fff; }
 }
 
-/* 123. Phones: the stepper turns vertical so every step is readable without sideways scrolling. Each
-   step draws its own segment of the rail in turn, and its dot fills as the segment arrives. */
-@media (max-width: 860px) {
-  .pt-rail { margin: 0; padding: 0; overflow: visible; mask-image: none; scroll-snap-type: none; }
-  .pt-scroll, .pt-scroll.show { display: none; }
-  .pt-line { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .pt-line::before, .pt-line::after { display: none; }
-  .pt-line li { display: grid; grid-template-columns: 26px 46px minmax(0, 1fr); column-gap: 12px; align-items: start; padding: 10px 12px 18px 0; text-align: left; cursor: default; scroll-snap-align: none; background: none; }
-  .pt-line li.now { background: var(--pt-hi); }
-  .pt-line li > * { grid-column: 3; }
-  .pt-line li .pt-node { grid-column: 1; grid-row: 1 / span 4; position: relative; top: 20px; left: 13px; translate: -50% -50%; }
-  .pt-line li .pt-ico { grid-column: 2; grid-row: 1 / span 4; width: 44px; height: 44px; margin: 0; }
-  .pt-line li .pt-ico svg { width: 24px; height: 24px; }
-  .pt-phase { position: static; translate: none; grid-column: 3; margin: 2px 0 6px; }
-  .pt-phase::after { display: none; }
-  .pt-when { margin-top: 2px; }
-  .pt-line h3 { margin: 5px 0 3px; font-size: 1.04rem; }
-  .pt-line p { max-width: none; -webkit-line-clamp: unset; display: block; font-size: 0.86rem; }
-  /* the rail: one segment per step, from its dot down to the next */
-  .pt-line li::before, .pt-line li::after { content: ""; position: absolute; left: 13px; top: 30px; bottom: -10px; width: 2px; margin-left: -1px; border-radius: 2px; }
-  .pt-line li:last-child::before, .pt-line li:last-child::after { display: none; }
-  .pt-line li::before { background: var(--pt-rule); }
-  .pt-line li::after { background: linear-gradient(180deg, var(--pt-done), color-mix(in srgb, var(--pt-done) 60%, var(--pt-now))); transform-origin: top; transform: scaleY(0); }
-  .pt-line li.now::after, .pt-line li:not(.done)::after { display: none; }
-  .js .pt-panel.drawn .pt-line li.done::after { transform: scaleY(1); transition: transform 0.32s linear calc(0.2s + 0.32s * var(--i)); }
-  .no-js .pt-line li.done::after { transform: scaleY(1); }
-  .js .pt-panel.drawn .pt-line li.done .pt-node { transition-delay: 0s, calc(0.2s + 0.32s * var(--i)), calc(0.2s + 0.32s * var(--i)), 0s; }
-  .js .pt-panel.drawn .pt-line li.now .pt-node { transition-delay: calc(0.2s + 0.32s * var(--now)), calc(0.2s + 0.32s * var(--now)), 0s, 0s; animation-delay: calc(0.9s + 0.32s * var(--now)); }
-  .pt-line li.now .pt-ico { transition-delay: calc(0.25s + 0.32s * var(--now)); }
-  .js .ptrack .pt-line li { translate: 0 8px; transition: opacity 0.5s ease calc(0.06s * var(--i) + 0.05s), translate 0.6s cubic-bezier(0.22, 1, 0.36, 1) calc(0.06s * var(--i) + 0.05s); }
-}
-
 /* 124. Phones: a menu button in the header too, top right, as a round glass button. */
 @media (max-width: 860px) {
   .site-header .menu-btn { display: grid; place-items: center; margin-left: auto; width: 44px; height: 44px; border-radius: 50%; background: rgba(255, 255, 255, 0.14); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.24); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: #fff; transition: background-color 0.3s, box-shadow 0.3s, scale 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
@@ -3471,16 +3439,336 @@ h1 em, h2 em, h3 em { font-family: var(--head); font-style: italic; font-weight:
 .tabbar a:not(.tab-cta) svg { transition: translate 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), stroke-width 0.3s; }
 .tabbar a:not(.tab-cta):active svg { translate: 0 -2px; }
 .tabbar .tab-menu { padding-top: 3px; }
-@media (max-width: 860px) {
-  .pt-line li.now .pt-when { justify-self: start; }
-  .pt-line li { padding-top: 8px; padding-bottom: 14px; }
-  .pt-line li .pt-node { top: 22px; }
-  .pt-line li::before, .pt-line li::after { top: 32px; bottom: -8px; }
-  .pt-line p { font-size: 0.84rem; line-height: 1.45; }
-}
-@media (max-width: 860px) { .pt-line li::before, .pt-line li::after { top: 30px; bottom: -30px; z-index: 0; } .pt-line li .pt-node { z-index: 1; } }
 @media (min-width: 861px) {
   .pt-line li.now { background: none; }
   .pt-line li.now::before { content: ""; position: absolute; z-index: -1; inset: calc(var(--top) + 14px) 6px 0; border-radius: 18px; background: var(--pt-hi); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pt-now) 14%, transparent); opacity: 0; transition: opacity 0.6s ease 1.2s; }
   .js .pt-panel.drawn .pt-line li.now::before, .no-js .pt-line li.now::before { opacity: 1; }
+}
+
+/* 126. Phone polish. The tab bar tucks away completely (the raised mark included) and returns with a
+   light spring; the mark sits evenly in its notch; the current tab has a soft pill behind its icon;
+   the menu sheet gets rounded, tinted rows, a clearer handle and a quiet contact line; stacked
+   buttons fill the width. */
+.nav-foot { display: none; }
+@media (max-width: 860px) {
+  .tabbar { transition: translate 0.6s cubic-bezier(0.34, 1.32, 0.64, 1), opacity 0.35s var(--ease); }
+  .tabbar.tb-hide { translate: -50% calc(100% + 76px + env(safe-area-inset-bottom)); opacity: 0; pointer-events: none; transition: translate 0.45s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s var(--ease); }
+
+  /* the notch follows the mark with an even margin all round */
+  .tabbar::before, .tabbar::after { -webkit-mask: radial-gradient(circle 34px at 50% -2px, transparent 33px, #000 34px); mask: radial-gradient(circle 34px at 50% -2px, transparent 33px, #000 34px); }
+  .tab-cta-dot { top: -29px; }
+  /* the bar's shadow is its own unmasked layer (a box-shadow is never painted inside its box), so the notch stays clean */
+  .tabbar { filter: none; }
+  .tabbar::before { box-shadow: inset 0 0 0 1px rgba(4, 32, 61, 0.06); }
+  .tabbar::after { z-index: -2; -webkit-mask: none; mask: none; box-shadow: 0 2px 6px rgba(3, 26, 49, 0.1), 0 14px 28px -6px rgba(3, 26, 49, 0.2); }
+
+  /* soft pill behind the current tab's icon; it also answers a press */
+  .tabbar a:not(.tab-cta)::before { display: block; top: 9px; width: 50px; height: 30px; margin-left: -25px; background: rgba(26, 143, 224, 0.12); }
+  .tabbar a[aria-current="page"]:not(.tab-cta)::before { opacity: 1; scale: 1; }
+  .tabbar a:not(.tab-cta):active::before { opacity: 0.7; scale: 1; }
+}
+@media (max-width: 1040px) {
+  .nav { border-radius: 28px 28px 0 0; padding-top: 32px; box-shadow: 0 -28px 64px -26px rgba(3, 26, 49, 0.5), 0 -1px 0 rgba(255, 255, 255, 0.5); }
+  .nav::before { top: 10px; width: 44px; height: 5px; margin-left: -22px; background: rgba(4, 32, 61, 0.16); }
+  .nav > a:not(.btn) { margin: 0 -8px; padding: 8px 10px 8px 8px; border-bottom: 0; border-radius: 18px; }
+  .nav > a:not(.btn):active { background: rgba(26, 143, 224, 0.12); }
+  .nav > a[aria-current="page"]:not(.btn) { background: rgba(26, 143, 224, 0.1); }
+  .nav-ico { width: 44px; height: 44px; border-radius: 14px; }
+  .nav a.btn { margin-top: 16px; padding: 17px 24px; border-radius: 16px; }
+  .nav p.nav-foot { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 8px; margin: 16px 0 0; font: 400 0.82rem/1.5 var(--font); color: var(--ink-3); opacity: 0; transition: opacity 0.5s var(--ease) 0.35s; }
+  .nav.open p.nav-foot { opacity: 1; }
+  .nav p.nav-foot a { display: inline; margin: 0; padding: 0; border: 0; border-radius: 4px; background: none; color: var(--navy); font: 600 0.82rem/1.5 var(--font); letter-spacing: 0; opacity: 1; transform: none; }
+}
+@media (max-width: 860px) {
+  .cta-band .actions { align-items: stretch; width: 100%; }
+  .cta-band .actions .btn { justify-content: center; }
+  .btn-line.reveal { display: flex; width: 100%; justify-content: center; }
+}
+@media (max-width: 560px) { .nf-chip { letter-spacing: 0.1em; font-size: 0.62rem; } }
+/* a tap on the logo carousel never pauses it on touch screens */
+@media (hover: none), (pointer: coarse) { .pmarquee .pm-track { animation-play-state: running !important; } }
+
+/* 127. Footer strip: appears, loads and moves smoothly. Tiles rise and fade in on the compositor (no
+   clip-path wipe, so no repaint and no hitch when the strip settles); each image is decoded first and
+   fades in over a soft placeholder; the reel eases up from standstill. */
+.js .farm-strips .fs, .js .farm-strips.in .fs, .js .farm-strips.settled .fs { clip-path: none; }
+.farm-strips .fs { background: linear-gradient(140deg, #d6e0da, #bccbc4 60%, #aebfb8); }
+.js .farm-strips .fs { opacity: 0; translate: 0 24px; }
+.js .farm-strips.in .fs {
+  opacity: 1; translate: 0 0;
+  transition: opacity 0.9s ease calc(var(--i) * 0.045s + 0.05s), translate 1.1s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i) * 0.045s + 0.05s), box-shadow 0.6s;
+}
+.js .farm-strips.settled .fs { transition: opacity 0.3s ease, translate 0.6s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.6s; }
+.js .farm-strips .fs img { opacity: 0; transition: opacity 0.9s ease; }
+.js .farm-strips .fs.ld img { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .js .farm-strips .fs { opacity: 1; translate: none; transition: none; }
+  .js .farm-strips .fs img { transition: opacity 0.2s; }
+}
+
+/* 128. Phone footer: the navy runs to the bottom of the page and the tab bar sits on it, with just enough
+   room under the last line to clear the raised Oribi mark. No empty band under the footer. */
+@media (max-width: 860px) {
+  body { padding-bottom: 0; }
+  .site-footer { padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px)); }
+}
+
+/* 129. Shadows and light surfaces. One shadow scale for the whole site: a tight contact shadow plus a soft
+   ambient one, tinted with the brand navy and lit from above, replacing the many one-off heavy shadows.
+   Light sections carry faint blue and green washes that fade to nothing (so sections still join without a
+   seam); cards a gentle white-to-warm gradient with a fine top highlight; primary buttons a light gloss. */
+:root {
+  --sh-1: 0 1px 2px rgba(3, 26, 49, 0.06), 0 3px 8px -3px rgba(3, 26, 49, 0.1);
+  --sh-2: 0 1px 2px rgba(3, 26, 49, 0.05), 0 5px 12px -5px rgba(3, 26, 49, 0.09), 0 18px 34px -20px rgba(3, 26, 49, 0.18);
+  --sh-3: 0 2px 4px rgba(3, 26, 49, 0.05), 0 10px 22px -10px rgba(3, 26, 49, 0.14), 0 30px 54px -28px rgba(3, 26, 49, 0.26);
+  --sh-lift: 0 3px 6px rgba(3, 26, 49, 0.05), 0 16px 30px -12px rgba(3, 26, 49, 0.16), 0 40px 64px -30px rgba(3, 26, 49, 0.28);
+  --sh-edge: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --card-shadow: var(--sh-edge), var(--sh-2);
+  --card-shadow-hover: var(--sh-edge), var(--sh-lift);
+  --surface: linear-gradient(180deg, #ffffff 0%, #fcfaf6 62%, #f9f6f0 100%);
+}
+
+/* light sections */
+.section:not(.navy):not(.tint):not(.sky-fade):not(.lines-garden), .partners {
+  background:
+    radial-gradient(1100px 520px at 100% 0%, rgba(26, 143, 224, 0.055), transparent 66%),
+    radial-gradient(900px 480px at 0% 100%, rgba(109, 181, 42, 0.05), transparent 66%),
+    var(--paper);
+}
+.section.tint {
+  background:
+    radial-gradient(1000px 460px at 0% 0%, rgba(255, 255, 255, 0.65), transparent 70%),
+    radial-gradient(900px 480px at 100% 100%, rgba(26, 143, 224, 0.05), transparent 66%),
+    linear-gradient(180deg, #f5f1e9, #f0ebe0);
+}
+
+/* cards and panels on light surfaces */
+.card, .step, .market, .ally, .article-card, .press-card, .route, .fig-card,
+.stepper li, .market-light .fig, .pm-item { background: var(--surface); }
+.pm-item { box-shadow: var(--card-shadow); }
+.section.navy :is(.card, .step) { background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02)); box-shadow: none; }
+.photo, .st-inline { box-shadow: var(--sh-3); }
+.story-media { box-shadow: var(--sh-lift); }
+.proj-card, .proof-panel, .hscroll.light .hs-card { box-shadow: var(--sh-edge), var(--sh-3); }
+.form { box-shadow: var(--sh-edge), var(--sh-3); }
+.member .portrait { box-shadow: var(--sh-2); }
+@media (hover: hover) {
+  .member:hover .portrait { box-shadow: var(--sh-lift); }
+  .who-card:hover { box-shadow: var(--sh-edge), var(--sh-lift); }
+}
+
+/* buttons on light surfaces */
+.btn.btn-primary { background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 56%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 2px rgba(0, 40, 80, 0.28), 0 8px 16px -8px rgba(0, 73, 140, 0.5); }
+.section:not(.navy) .btn.btn-line { background-image: var(--surface); box-shadow: var(--sh-1); }
+.section:not(.navy) .btn.btn-line:hover { background-image: none; }
+.cta-band .btn.btn-primary { background-image: none; box-shadow: 0 1px 2px rgba(3, 26, 49, 0.3), 0 10px 20px -10px rgba(3, 26, 49, 0.55); }
+
+/* 130. Project selector, more dynamic. The tabs carry a status line and a pill glides between them; each
+   project opens with a one-line summary and a progress meter; one soft highlight sits behind the current
+   step and glides to whichever step is pointed at (tapped on phones). */
+.pt-bar { align-items: stretch; }
+.pt-brand { align-self: center; }
+.pt-tabs { align-items: stretch; gap: 6px; }
+.pt-tabs button { position: relative; z-index: 1; gap: 12px; padding: 13px 20px 13px 14px; border-radius: 999px; text-align: left; }
+.pt-tabs button img { width: 30px; height: 30px; }
+.pt-txt { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.pt-name { display: block; line-height: 1.15; }
+.pt-sub { display: inline-flex; align-items: center; gap: 6px; font: 600 0.58rem/1 var(--font); letter-spacing: 0.15em; text-transform: uppercase; color: var(--pt-muted); transition: color 0.35s ease; }
+.pt-sub::before, .pt-pill::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: 0.55; transition: opacity 0.35s ease, box-shadow 0.35s ease; }
+.pt-sub[data-s="dev"]::before, .pt-pill[data-s="dev"]::before { background: transparent; box-shadow: inset 0 0 0 1.5px currentColor; }
+.pt-tabs button[aria-selected="true"] .pt-sub { color: var(--pt-now-ink); }
+.pt-tabs button[aria-selected="true"] .pt-sub[data-s="live"]::before { background: var(--pt-now); opacity: 1; box-shadow: 0 0 0 3px color-mix(in srgb, var(--pt-now) 24%, transparent); }
+.pt-tabs button[aria-selected="true"] .pt-sub[data-s="dev"]::before { opacity: 1; }
+.pt-glide { position: absolute; top: 9px; bottom: 11px; left: 0; width: var(--w, 0); translate: var(--x, 0) 0; border-radius: 999px; pointer-events: none; background: linear-gradient(180deg, color-mix(in srgb, var(--pt-ink) 8%, transparent), color-mix(in srgb, var(--pt-ink) 3%, transparent)); box-shadow: inset 0 0 0 1px var(--pt-chip-line), 0 10px 20px -14px rgba(3, 26, 49, 0.45); transition: translate 0.6s cubic-bezier(0.22, 1, 0.36, 1), width 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+.pt-tabs:not(.ready) .pt-glide, .no-js .pt-glide { opacity: 0; }
+.pt-ink { height: 3px; }
+.pt-status { display: none; }
+
+.pt-sum { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px 22px; margin: 0 0 clamp(26px, 3vw, 38px); padding: 14px 20px; border-radius: 18px; background: linear-gradient(180deg, var(--pt-chip), color-mix(in srgb, var(--pt-chip) 30%, transparent)); box-shadow: inset 0 0 0 1px var(--pt-chip-line); }
+.pt-sum p { margin: 0; max-width: 62ch; font-size: 0.98rem; line-height: 1.5; color: var(--pt-ink); }
+.pt-pill { display: inline-flex; align-items: center; gap: 8px; padding: 7px 13px 6px 11px; border-radius: 999px; font: 600 0.64rem/1 var(--font); letter-spacing: 0.15em; text-transform: uppercase; white-space: nowrap; color: var(--pt-now-ink); background: color-mix(in srgb, var(--pt-now) 16%, transparent); }
+.pt-pill::before { width: 7px; height: 7px; opacity: 1; background: var(--pt-now); box-shadow: 0 0 0 3px color-mix(in srgb, var(--pt-now) 24%, transparent); }
+.pt-pill[data-s="dev"]::before { background: transparent; box-shadow: inset 0 0 0 2px var(--pt-now); }
+.js .pt-sum { opacity: 0; translate: 0 10px; }
+.js .pt-panel.drawn .pt-sum { opacity: 1; translate: 0 0; transition: opacity 0.55s ease 0.05s, translate 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.05s; }
+
+.pt-line li.pt-focus { display: block; }
+.no-js .pt-line li.pt-focus { display: none; }
+.js .ptrack .pt-panel .pt-line li.pt-focus { position: absolute; z-index: 0; top: calc(var(--top) + 16px); bottom: 0; left: 0; width: var(--fw, 0); padding: 0; border-radius: 18px; scroll-snap-align: none; pointer-events: none; background: none; translate: var(--fx, 0) 0; opacity: 0; transition: none; }
+.pt-line li.pt-focus::before, .pt-line li.pt-focus::after { content: ""; position: absolute; inset: 0; border-radius: inherit; transition: opacity 0.4s ease; }
+.pt-line li.pt-focus::before { background: linear-gradient(180deg, color-mix(in srgb, var(--pt-now) 16%, transparent), color-mix(in srgb, var(--pt-now) 4%, transparent)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pt-now) 20%, transparent); }
+.pt-line li.pt-focus::after { background: linear-gradient(180deg, var(--pt-chip), transparent); box-shadow: inset 0 0 0 1px var(--pt-chip-line); opacity: 0; }
+.pt-line.fx-alt li.pt-focus::before { opacity: 0; }
+.pt-line.fx-alt li.pt-focus::after { opacity: 1; }
+.js .pt-line li.now { background: none; }
+.js .pt-line li.now::before { content: none; }
+.js .ptrack .pt-panel.drawn .pt-line li.pt-focus { opacity: 1; transition: opacity 0.6s ease 1.2s; }
+.js .ptrack .pt-panel.drawn .pt-line.fx li.pt-focus { transition: opacity 0.6s ease 1.2s, translate 0.6s cubic-bezier(0.22, 1, 0.36, 1), width 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+
+@media (max-width: 860px) {
+  .pt-tabs { gap: 4px; }
+  .pt-tabs button { flex: 1; min-width: 0; justify-content: center; gap: 8px; padding: 10px 8px 10px 8px; }
+  .pt-tabs button img { width: 26px; height: 26px; }
+  .pt-name { font-size: 0.9rem; }
+  .pt-sub { font-size: 0.52rem; letter-spacing: 0.12em; gap: 5px; }
+  .pt-glide { top: 6px; bottom: 8px; }
+  .pt-sum { grid-template-columns: auto auto; grid-template-areas: "pill meter" "text text"; justify-content: space-between; padding: 12px 14px; gap: 10px 14px; }
+  .pt-sum .pt-pill { grid-area: pill; justify-self: start; }
+  .pt-sum .pt-meter { grid-area: meter; justify-self: end; min-width: 132px; }
+  .pt-sum p { grid-area: text; font-size: 0.92rem; }
+}
+@media (max-width: 400px) {
+  .pt-tabs button { gap: 6px; padding: 10px 6px; }
+  .pt-tabs button img { width: 22px; height: 22px; }
+  .pt-name { font-size: 0.84rem; letter-spacing: -0.02em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pt-glide, .js .pt-panel.drawn .pt-sum, .js .ptrack .pt-panel.drawn .pt-line li.pt-focus, .js .ptrack .pt-panel.drawn .pt-line.fx li.pt-focus { transition: none; }
+  .js .pt-sum { opacity: 1; translate: none; }
+}
+
+/* Footer strip: round photos */
+.farm-strips .fs { width: var(--fs-h); margin-right: clamp(10px, 1vw, 16px); border-radius: 50%; box-shadow: 0 14px 22px -14px rgba(0, 0, 0, 0.55), 0 2px 5px rgba(3, 26, 49, 0.2); }
+.farm-strips .fs::after { border-radius: 50%; background: radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.16), transparent 48%), linear-gradient(180deg, transparent 58%, rgba(4, 32, 61, 0.2)); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.6), inset 0 0 0 3px rgba(4, 32, 61, 0.12); }
+
+/* 131. Email buttons: the address is never printed on the page, so these are buttons that look like the links they replace. */
+button.clink, .nav p.nav-foot button { appearance: none; border: 0; background: none; font: inherit; color: var(--navy); cursor: pointer; text-align: left; }
+button.clink { font-weight: 500; }
+.sc-actions button.btn { cursor: pointer; font-family: inherit; }
+.nav p.nav-foot button { display: inline; margin: 0; padding: 0; border-radius: 4px; font: 600 0.82rem/1.5 var(--font); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, var(--navy) 35%, transparent); }
+
+/* 133. Stepper and project status, refined. The status card carries a segmented milestone meter (one
+   segment per milestone); phases are brackets above the steps they cover; finished steps wear a small
+   tick, upcoming ones a dashed ring; the highlighted step is a raised glass card. */
+.ptrack { --pt-ring: var(--paper); --pt-lift: 0 18px 34px -22px rgba(3, 26, 49, 0.4), 0 2px 6px rgba(3, 26, 49, 0.06); }
+.section.navy .ptrack { --pt-ring: var(--navy-ink); --pt-lift: 0 20px 36px -20px rgba(0, 0, 0, 0.7), 0 2px 8px rgba(0, 0, 0, 0.25); }
+.section.tint .ptrack { --pt-ring: var(--paper-2); }
+
+/* status card */
+.pt-sum { position: relative; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px clamp(18px, 2.4vw, 32px); padding: 18px clamp(20px, 2.4vw, 30px) 18px clamp(24px, 2.6vw, 34px); border-radius: 22px; background: linear-gradient(135deg, color-mix(in srgb, var(--pt-ink) 7%, transparent), color-mix(in srgb, var(--pt-ink) 2%, transparent) 70%); box-shadow: inset 0 0 0 1px var(--pt-chip-line), var(--pt-lift); }
+.pt-sum::before { content: ""; position: absolute; left: 0; top: 18px; bottom: 18px; width: 3px; border-radius: 0 3px 3px 0; background: linear-gradient(180deg, var(--pt-now), color-mix(in srgb, var(--pt-now) 25%, transparent)); }
+.pt-sum p { font-size: clamp(0.98rem, 1.1vw, 1.06rem); line-height: 1.5; }
+.pt-meter { display: flex; align-items: center; gap: 16px; }
+.pm-n { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 6px; white-space: nowrap; }
+.pm-n small { font: 600 0.58rem/1 var(--font); letter-spacing: 0.16em; text-transform: uppercase; color: var(--pt-muted); }
+.pm-v { display: inline-flex; align-items: baseline; gap: 5px; }
+.pm-v b { font: 500 1.9rem/1 var(--head); letter-spacing: -0.03em; color: var(--pt-ink); }
+.pm-v small { font: 500 0.95rem/1 var(--head); letter-spacing: 0; text-transform: none; }
+.pm-segs { display: flex; gap: 4px; width: clamp(110px, 12vw, 168px); }
+.pm-segs i { flex: 1 1 0; min-width: 8px; height: 8px; border-radius: 4px; background: color-mix(in srgb, var(--pt-ink) 14%, transparent); }
+.pm-segs i.d { background: linear-gradient(90deg, var(--pt-done), color-mix(in srgb, var(--pt-done) 55%, var(--pt-now))); }
+.pm-segs i.n { background: var(--pt-now); box-shadow: 0 0 0 3px color-mix(in srgb, var(--pt-now) 24%, transparent), 0 0 14px color-mix(in srgb, var(--pt-now) 55%, transparent); }
+.js .pm-segs i { transform: scaleX(0.4); opacity: 0; transform-origin: left; }
+.js .pt-panel.drawn .pm-segs i { transform: none; opacity: 1; transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) calc(0.07s * var(--i) + 0.25s), opacity 0.4s ease calc(0.07s * var(--i) + 0.25s); }
+
+/* phase brackets */
+.pt-line li.pt-band { display: block; position: relative; align-self: start; height: 14px; margin: 20px calc(50% / var(--len)) 0; padding: 0; border: 1px solid color-mix(in srgb, var(--pt-now) 55%, transparent); border-bottom: 0; border-radius: 8px 8px 0 0; scroll-snap-align: none; pointer-events: none; background: none; }
+.pt-line li.pt-band span { position: absolute; left: 50%; bottom: calc(100% + 5px); translate: -50% 0; font: 600 0.6rem/1 var(--font); letter-spacing: 0.18em; text-transform: uppercase; white-space: nowrap; color: var(--pt-now-ink); }
+
+/* step chips */
+.pt-ico { position: relative; }
+.pt-line li:not(.done):not(.now) .pt-ico { border-style: dashed; }
+.pt-line li.done .pt-ico::after { content: ""; position: absolute; right: -3px; bottom: -3px; width: 18px; height: 18px; border-radius: 50%; background: var(--pt-now) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 12.5l4.2 4.2L18.5 8'/%3E%3C/svg%3E") center / 11px no-repeat; box-shadow: 0 0 0 2.5px var(--pt-ring); }
+.js .pt-line li.done .pt-ico::after { opacity: 0; scale: 0.4; transition: opacity 0.3s ease, scale 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.js .pt-panel.drawn .pt-line li.done .pt-ico::after { opacity: 1; scale: 1; transition-delay: calc(0.15s + 1.1s * var(--i) / max(var(--now), 1) + 0.15s); }
+.pt-line h3 { font-weight: 500; letter-spacing: -0.01em; }
+.pt-line li.now h3 { font-weight: 600; }
+
+/* the highlighted step: raised glass card */
+.pt-line li.pt-focus::before { background: linear-gradient(180deg, color-mix(in srgb, var(--pt-now) 20%, transparent), color-mix(in srgb, var(--pt-now) 5%, transparent)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pt-now) 28%, transparent), var(--pt-lift); }
+.pt-line li.pt-focus::after { box-shadow: inset 0 0 0 1px var(--pt-chip-line), var(--pt-lift); }
+
+@media (max-width: 860px) {
+  .pt-sum { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "pill meter" "text text"; padding: 14px 16px 16px 20px; }
+  .pt-sum::before { top: 14px; bottom: 14px; }
+  .pt-sum .pt-meter { grid-area: meter; justify-self: end; min-width: 0; gap: 12px; }
+  .pm-v b { font-size: 1.5rem; }
+  .pm-segs { width: 96px; }
+  .pm-segs i { height: 7px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .pm-segs i, .js .pt-panel.drawn .pm-segs i, .js .pt-line li.done .pt-ico::after, .js .pt-panel.drawn .pt-line li.done .pt-ico::after { transform: none; opacity: 1; scale: 1; transition: none; }
+}
+.ptrack { --pt-lift: 0 16px 30px -24px rgba(3, 26, 49, 0.3), 0 1px 3px rgba(3, 26, 49, 0.05); }
+.section.navy .ptrack { --pt-lift: 0 20px 36px -20px rgba(0, 0, 0, 0.7), 0 2px 8px rgba(0, 0, 0, 0.25); }
+.section:not(.navy) .pt-sum { background: linear-gradient(135deg, #fff, rgba(255, 255, 255, 0.55)); }
+
+/* 134. Project selector bar: a segmented control. The tabs sit in a soft recessed track and a raised pill
+   glides to the chosen one; the underline is retired. */
+.pt-bar { border-bottom: 0; padding-bottom: 4px; gap: clamp(16px, 2vw, 26px); }
+.pt-brand { padding-right: 0; border-right: 0; gap: 10px; }
+.pt-brand em { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--pt-chip-line); font: 600 0.62rem/1 var(--font); letter-spacing: 0; font-style: normal; color: var(--pt-muted); }
+.pt-ink { display: none; }
+.pt-tabs { gap: 4px; padding: 5px; border-radius: 999px; background: color-mix(in srgb, var(--pt-ink) 6%, transparent); box-shadow: inset 0 0 0 1px var(--pt-chip-line), inset 0 2px 4px rgba(3, 26, 49, 0.05); }
+.section.navy .pt-tabs { background: rgba(255, 255, 255, 0.06); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14), inset 0 2px 6px rgba(0, 0, 0, 0.25); }
+.pt-tabs button { gap: 12px; padding: 9px 26px 9px 10px; border-radius: 999px; transition: color 0.35s ease, background-color 0.3s ease; }
+.pt-tabs button img { width: 36px; height: 36px; }
+.pt-name { font: 500 clamp(1rem, 1.2vw, 1.08rem)/1.15 var(--head); letter-spacing: -0.012em; }
+.pt-tabs button[aria-selected="true"] .pt-name { font-weight: 600; }
+.pt-sub { font-size: 0.58rem; }
+.pt-glide { top: 5px; bottom: 5px; background: #fff; box-shadow: 0 0 0 1px rgba(14, 34, 53, 0.07), 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 12px 22px -12px rgba(3, 26, 49, 0.45), 0 2px 4px rgba(3, 26, 49, 0.08); }
+.section.navy .pt-glide { background: linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.09)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 14px 24px -12px rgba(0, 0, 0, 0.65); }
+@media (hover: hover) { .pt-tabs button[aria-selected="false"]:hover { background: color-mix(in srgb, var(--pt-ink) 6%, transparent); } }
+.pt-tabs button:focus-visible { outline: 2px solid var(--pt-now); outline-offset: -3px; }
+@media (max-width: 860px) {
+  .pt-bar { padding-bottom: 0; }
+  .pt-tabs { flex: 1; padding: 4px; gap: 3px; }
+  .pt-tabs button { padding: 7px 8px 7px 7px; gap: 8px; }
+  .pt-tabs button img { width: 30px; height: 30px; }
+  .pt-glide { top: 4px; bottom: 4px; }
+}
+@media (max-width: 400px) {
+  .pt-tabs button { gap: 6px; padding: 7px 6px 7px 6px; }
+  .pt-tabs button img { width: 26px; height: 26px; }
+}
+@media (max-width: 400px) {
+  .pt-tabs button { gap: 5px; padding: 6px 5px; }
+  .pt-tabs button img { width: 24px; height: 24px; }
+  .pt-name { font-size: 0.8rem; letter-spacing: -0.02em; }
+  .pt-sub { font-size: 0.5rem; letter-spacing: 0.1em; gap: 4px; }
+  .pt-sum { grid-template-columns: minmax(0, 1fr); grid-template-areas: "pill" "text" "meter"; }
+  .pt-sum .pt-meter { justify-self: start; }
+  .pm-segs { width: 132px; }
+}
+
+/* 135 · Feature stat that shows a short text value instead of a counted number */
+.nf-v.nf-text { font-size: clamp(2.4rem, 4.6vw, 3.8rem); letter-spacing: -0.03em; }
+
+/* 136 · Three projects on a phone: each tab becomes a column with the mark above its name and status */
+@media (max-width: 860px) {
+  .pt-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-radius: 22px; }
+  .pt-tabs button { flex-direction: column; justify-content: flex-start; gap: 5px; padding: 9px 4px 8px; border-radius: 18px; text-align: center; min-width: 0; }
+  .pt-tabs button img { width: 30px; height: 30px; }
+  .pt-txt { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 0; max-width: 100%; }
+  .pt-name { font-size: 0.8rem; line-height: 1.15; white-space: normal; text-align: center; }
+  .pt-sub { font-size: 0.5rem; letter-spacing: 0.1em; gap: 4px; white-space: nowrap; }
+  .pt-glide { border-radius: 18px; }
+}
+@media (max-width: 400px) {
+  .pt-tabs { padding: 3px; gap: 2px; }
+  .pt-tabs button { padding: 8px 2px 7px; }
+  .pt-tabs button img { width: 26px; height: 26px; }
+  .pt-name { font-size: 0.74rem; }
+  .pt-sub { font-size: 0.46rem; letter-spacing: 0.06em; }
+}
+
+/* 137 · A third project card spans the row on desktop: mark on the left, the words on the right */
+@media (min-width: 861px) {
+  .proj-card.wide { grid-column: 1 / -1; flex-direction: row; align-items: stretch; }
+  .proj-card.wide .pj-mark { flex: 0 0 clamp(240px, 30%, 380px); aspect-ratio: auto; border-bottom: 0; border-right: 1px solid rgba(255, 255, 255, 0.1); }
+  .proj-card.wide .pj-body { justify-content: center; max-width: 64ch; }
+}
+
+/* 138 · Circle strip: the circle you point at (or tap) comes forward and grows, the others dim */
+.farm-strips.live .fs::before { display: block; content: ""; position: absolute; inset: 0; z-index: 1; border-radius: 50%; background: rgba(5, 26, 48, 0.74); opacity: 0; transition: opacity 0.45s ease; pointer-events: none; }
+.js .farm-strips.settled .fs, .farm-strips.live .fs { transition: opacity 0.3s ease, translate 0.6s cubic-bezier(0.22, 1, 0.36, 1), scale 0.6s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.6s ease; }
+.farm-strips.live.has-active .fs-track .fs:not(.is-active)::before { opacity: 1; }
+.farm-strips.live.has-active .fs-track .fs.is-active::before { opacity: 0; }
+.farm-strips.live .fs.is-active { scale: 1.14; translate: none; z-index: 3; box-shadow: 0 24px 32px -14px rgba(0, 0, 0, 0.7), 0 0 0 3px rgba(184, 224, 140, 0.85); }
+.farm-strips.live .fs.is-active img { scale: 1.14; }
+@media (hover: hover) {
+  .farm-strips.live .fs-track:hover .fs, .farm-strips.live .fs-track .fs:hover { filter: none; translate: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .farm-strips.live .fs, .farm-strips.live .fs::before { transition-duration: 0.01s; }
 }
