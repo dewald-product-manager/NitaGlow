@@ -41,7 +41,8 @@ export default function Page() {
           <PartnerMarquee />
         </div>
       </section>
-      <section className="section sky-fade" id="proof">
+      <section className="section sky-fade has-sketch" id="proof">
+        <div className="proof-sketch" aria-hidden="true"><img src={asset("/assets/img/farm-sketch.webp")} alt="" width={1500} height={837} loading="lazy" decoding="async" /></div>
         <div className="wrap">
           <div className="sec-label reveal"><b>01</b> The proof</div>
           <div className="p-head">
