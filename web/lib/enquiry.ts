@@ -1,6 +1,6 @@
 /**
  * Partnerships and investment form: validates in the browser, then posts to the enquiry API,
- * which emails info@oribi.com.na. Without an API address, it opens a ready-written email
+ * which emails accounts@oribi.com.na. Without an API address, it opens a ready-written email
  * to the same inbox instead.
  */
 import { enquiryInbox } from './site';

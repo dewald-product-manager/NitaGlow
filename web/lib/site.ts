@@ -10,7 +10,7 @@ export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.oribi.co
 export const enquiryApi = process.env.NEXT_PUBLIC_ENQUIRY_API ?? '';
 
 /** General enquiries and visit requests; delivered to Clifford Steyn and Ryno Postma. */
-export const enquiryInbox = 'info@oribi.com.na';
+export const enquiryInbox = 'accounts@oribi.com.na';
 
 /** Prefixes a file in /public with the base path, for plain <img> tags and CSS masks. */
 export function asset(path: string): string {

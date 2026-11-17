@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { Arrow } from './Arrow';
 import { Wordmark } from './Brand';
-import { nav } from '@/lib/site';
+import { nav, enquiryInbox } from '@/lib/site';
 import { NavIcon, iconFor } from './NavIcon';
 
 export function Header() {
@@ -30,7 +30,7 @@ export function Header() {
           </Link>
           <p className="nav-foot">
             <span>General enquiries</span>
-            <a href="mailto:info@oribi.com.na">info@oribi.com.na</a>
+            <a href={`mailto:${enquiryInbox}`}>{enquiryInbox}</a>
           </p>
         </nav>
       </div>
