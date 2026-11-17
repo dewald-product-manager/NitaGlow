@@ -310,7 +310,7 @@ export default function Page() {
               </li>
               <li className="reveal" style={{ "--d": ".24s" }}>
                 <span className="tl-when">2026</span>
-                <h3>Phase 1B complete</h3>
+                <h3>Phase 1B completed</h3>
                 <p>The aquaponic growing area doubled, the net house and seedling house were added, and the packhouse was expanded.</p>
               </li>
           </ol>
