@@ -1,0 +1,10 @@
+{
+  // Cloudflare Worker that serves the exported site (the "out" folder) as static files.
+  // The name must match the Worker's name in Cloudflare.
+  "name": "oribi",
+  "compatibility_date": "2026-11-17",
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page"
+  }
+}

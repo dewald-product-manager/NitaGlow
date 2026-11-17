@@ -9,7 +9,7 @@ api/   Java 21 service that receives partnerships and investment enquiries
 
 ## Website (`web/`)
 
-Next.js App Router with React 19 and TypeScript. The site is exported to plain static files, so it runs on Cloudflare Pages without a server.
+Next.js App Router with React 19 and TypeScript. The site is exported to plain static files, so it runs on Cloudflare without a server.
 
 ```bash
 cd web
@@ -61,7 +61,7 @@ Below 860 px the site works like an app: a bottom bar with Home, The farm, Brief
 
 ### Publishing
 
-`www.oribi.com.na` is hosted on Cloudflare Pages, which builds the site from this repository's `main` branch: build command `npm run build`, root directory `web`, output directory `out`, and `NEXT_PUBLIC_BASE_PATH` left empty. Pushing to `main` publishes the site; nothing else is needed. To check a build locally:
+`www.oribi.com.na` is hosted on Cloudflare as a Worker named `oribi` that serves the exported files. Cloudflare builds it from this repository's `main` branch with these settings: root directory `web`, build command `npm run build`, deploy command `npx wrangler deploy`, and `NEXT_PUBLIC_BASE_PATH` left empty. `web/wrangler.jsonc` tells the deploy step to publish the `out` folder and use `404.html` for unknown addresses. Pushing to `main` publishes the site; nothing else is needed. To check a build locally:
 
 ```bash
 cd web
