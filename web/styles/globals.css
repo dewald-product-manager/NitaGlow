@@ -3774,3 +3774,45 @@ button.clink { font-weight: 500; }
 
 /* 139. Hero: the film opens on navy; the illustration is only the fallback (lib/effects.ts adds .film-off) */
 .js .hero-media:not(.film-off) .hero-poster { display: none; }
+
+/* 140. People: names and descriptions line up; the home row reveals a description on hover */
+.member .role { min-height: calc(2 * 1.35em); display: flex; align-items: flex-end; }
+.team.has-bios .member h3 + p { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 0.95rem; line-height: 1.65; }
+.team.has-bios .member .body { padding-bottom: 8px; }
+.member:focus-visible { outline: 2px solid var(--navy); outline-offset: 8px; border-radius: var(--radius); }
+.member[data-open] h3 { color: var(--navy); }
+.member[data-open] .portrait { translate: 0 -8px; box-shadow: 0 34px 50px -28px rgba(3, 26, 49, 0.45); }
+.member[data-open] .portrait img { scale: 1.025; }
+.member .mb { display: none; }
+
+.team-wrap { --tg: clamp(18px, 2.2vw, 30px); }
+.team-wrap .team { gap: var(--tg); }
+.team-panel { position: relative; display: grid; margin-top: clamp(4px, 1vw, 14px); padding-top: clamp(22px, 2.6vw, 34px); border-top: 1px solid var(--line); }
+.team-panel::before { content: ""; position: absolute; top: -1px; left: calc((100% - 4 * var(--tg)) / 5 * var(--ai, 0) + var(--tg) * var(--ai, 0)); width: calc((100% - 4 * var(--tg)) / 5); height: 2px; background: var(--navy); opacity: 0; transition: left 0.5s var(--ease), opacity 0.4s var(--ease); pointer-events: none; }
+.team-wrap:not([data-active=""]) .team-panel::before { opacity: 1; }
+.team-panel > * { grid-area: 1 / 1; transition: opacity 0.45s var(--ease), translate 0.45s var(--ease); }
+.tp-hint { margin: 0; align-self: start; font-size: 0.95rem; color: var(--ink-2); }
+.tp-hint .h-tap { display: none; }
+@media (hover: none) { .tp-hint .h-hover { display: none; } .tp-hint .h-tap { display: inline; } }
+.team-wrap:not([data-active=""]) .tp-hint { opacity: 0; }
+.tp-bio { display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); gap: clamp(20px, 4vw, 64px); align-items: start; opacity: 0; visibility: hidden; translate: 0 6px; }
+.tp-bio[data-on] { opacity: 1; visibility: visible; translate: none; }
+.tp-bio .role { display: block; margin-bottom: 8px; font: 600 0.66rem/1.35 var(--font); letter-spacing: 0.18em; text-transform: uppercase; color: var(--green-ink); }
+.tp-bio h3 { margin: 0; font-size: clamp(1.5rem, 2.2vw, 1.9rem); font-weight: 400; letter-spacing: -0.02em; }
+.tp-bio p { margin: 0; max-width: 68ch; font-size: 1.05rem; line-height: 1.7; color: var(--ink-2); }
+@media (max-width: 1100px) { .team-panel::before { display: none; } }
+@media (max-width: 860px) {
+  .team-panel { display: block; margin-top: 8px; padding-top: 0; border-top: 0; }
+  .tp-bio { display: none; }
+  .team-wrap .member[data-open] p.mb { display: block; margin: 10px 0 0; font-size: 0.9rem; line-height: 1.6; color: var(--ink-2); }
+}
+
+/* phones: the About page shows every description, one person per row */
+@media (max-width: 620px) {
+  .team.has-bios { grid-template-columns: minmax(0, 1fr) !important; gap: 26px; }
+  .team.has-bios .member { display: grid; grid-template-columns: 112px minmax(0, 1fr); column-gap: 16px; align-items: start; }
+  .team.has-bios .member .body { padding: 0; }
+  .team.has-bios .member .role { min-height: 0; display: block; }
+  .team.has-bios .member p { display: block; font-size: 0.92rem; }
+}
+

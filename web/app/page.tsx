@@ -9,7 +9,7 @@ import { HeroFilm, SoundToggle } from '@/components/HeroFilm';
 import { NextUp } from '@/components/NextUp';
 import { PartnerMarquee } from "@/components/Partners";
 import { PressList } from '@/components/Press';
-import { Team } from '@/components/Team';
+import { TeamReveal } from '@/components/TeamReveal';
 import { asset } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -99,7 +99,7 @@ export default function Page() {
             <h2 className="reveal">A collective of <em>investors and operators.</em></h2>
             <p className="reveal" style={{ "--d": ".08s" }}>Finance, structuring, energy and growing, brought together in Agtech Management Trust, the management collective behind Oribi.</p>
           </div>
-          <Team bios={false} />
+          <TeamReveal />
           <p className="reveal" style={{ marginTop: "clamp(28px,4vw,44px)" }}><Link className="clink" href="/about"><span>Who we are and how we work</span><Arrow /></Link></p>
         </div>
       </section>

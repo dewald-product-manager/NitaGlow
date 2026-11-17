@@ -35,7 +35,7 @@ export const people = [
 
 export function Team({ bios = true }: { bios?: boolean }) {
   return (
-    <div className="team">
+    <div className={bios ? 'team has-bios' : 'team'}>
       {people.map((p, i) => (
         <figure className="member reveal" key={p.slug} style={{ '--d': `${i * 0.08}s` }}>
           <div className="portrait">
