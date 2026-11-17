@@ -3771,3 +3771,6 @@ button.clink { font-weight: 500; }
 @media (prefers-reduced-motion: reduce) {
   .farm-strips.live .fs, .farm-strips.live .fs::before { transition-duration: 0.01s; }
 }
+
+/* 139. Hero: the film opens on navy; the illustration is only the fallback (lib/effects.ts adds .film-off) */
+.js .hero-media:not(.film-off) .hero-poster { display: none; }

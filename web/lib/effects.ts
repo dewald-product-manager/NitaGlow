@@ -338,6 +338,10 @@ export function initEffects(): Cleanup {
     type Conn = { saveData?: boolean; effectiveType?: string };
     const conn = (navigator as Navigator & { connection?: Conn }).connection;
     const skip = reduce || !!conn?.saveData || /2g$/.test(conn?.effectiveType ?? '');
+    /* the illustration is only the fallback: it is shown when the film cannot play, never first */
+    const media = film.closest('.hero-media');
+    const showFallback = () => media?.classList.add('film-off');
+    if (skip) showFallback();
     if (!skip) {
       film.muted = true;
       /* 1080p only for large, sharp screens on a fast connection; everything else gets the lighter 720p file */
@@ -354,21 +358,17 @@ export function initEffects(): Cleanup {
       const play = () => {
         if (inView && !document.hidden) film.play().catch(() => undefined);
       };
-      /* The photograph stays until the film is actually moving. If the film stalls, it fades back to
-         the photograph until it is moving again; if it fails to load, the photograph simply stays. */
-      let stallTimer = 0;
-      const show = () => { window.clearTimeout(stallTimer); film.classList.add('playing'); };
+      /* The film fades in once it is actually moving. If it cannot start (blocked autoplay, slow or failed
+         load), the illustration appears after a few seconds and the film simply fades in over it if it starts later. */
+      let startTimer = 0;
+      const show = () => { window.clearTimeout(startTimer); film.classList.add('playing'); };
       const onPlaying = () => {
         if (film.readyState >= 3) show();
         else film.addEventListener('canplaythrough', show, { once: true });
       };
-      const onWaiting = () => {
-        window.clearTimeout(stallTimer);
-        stallTimer = window.setTimeout(() => { if (film.readyState < 3) film.classList.remove('playing'); }, 900);
-      };
-      const onFail = () => { window.clearTimeout(stallTimer); film.classList.remove('playing'); film.removeAttribute('src'); film.load(); };
+      const onFail = () => { window.clearTimeout(startTimer); film.classList.remove('playing'); film.removeAttribute('src'); film.load(); showFallback(); };
+      startTimer = window.setTimeout(() => { if (!film.classList.contains('playing')) showFallback(); }, 5000);
       film.addEventListener('playing', onPlaying);
-      film.addEventListener('waiting', onWaiting);
       film.addEventListener('error', onFail, { once: true });
       const filmWatch = new IntersectionObserver(([e]) => {
         inView = e.isIntersecting;
@@ -381,8 +381,7 @@ export function initEffects(): Cleanup {
       disposers.push(() => {
         filmWatch.disconnect();
         film.removeEventListener('playing', onPlaying);
-        film.removeEventListener('waiting', onWaiting);
-        window.clearTimeout(stallTimer);
+        window.clearTimeout(startTimer);
         document.removeEventListener('visibilitychange', onVisibility);
         film.pause();
       });

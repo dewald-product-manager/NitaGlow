@@ -2,8 +2,9 @@ import { asset } from '@/lib/site';
 
 /**
  * The home page film: a short cut of the farm from the air, inside the greenhouse and at the packhouse.
- * The farm illustration is the wallpaper: it shows straight away and stays whenever the film cannot play; lib/effects.ts picks the size (720p or 1080p) and format (WebM or MP4),
- * plays it only while the hero is on screen, and skips it for reduced motion or data saving. Written as raw HTML so that `muted` reaches the
+ * The hero opens on plain navy and the film fades in. The farm illustration is only the fallback: lib/effects.ts reveals it (class `film-off` on
+ * .hero-media) when the film cannot play (reduced motion, data saving, a load error or a start that takes too long). Until then it is not shown and, being lazy, not downloaded.
+ * lib/effects.ts also picks the size (720p or 1080p) and format (WebM or MP4) and plays the film only while the hero is on screen. Written as raw HTML so that `muted` reaches the
  * markup, which mobile browsers require before they autoplay.
  */
 export function HeroFilm() {
@@ -17,7 +18,7 @@ export function HeroFilm() {
         srcSet={`${img('farm-illustration-900.webp')} 900w, ${img('farm-illustration.webp')} 1920w`}
         sizes="100vw"
         alt="Illustration of the Okahandja farm from the air: greenhouse bays, water storage and solar panels in Namibian bushveld"
-        fetchPriority="high"
+        loading="lazy"
         decoding="async"
       />
       <div dangerouslySetInnerHTML={{ __html: video }} />
