@@ -3816,23 +3816,34 @@ button.clink { font-weight: 500; }
   .team.has-bios .member p { display: block; font-size: 0.92rem; }
 }
 
-/* 141. 01 The proof: a calm, tonal gradient instead of a backdrop image. The top edge stays the page's paper
-   colour and the bottom ends on the sky blue the next section starts from; in between it cools gently, with one
-   very soft blue light at the top right and a faint green tint at the bottom left. */
+/* 141. 01 The proof: a luminous but restrained background, no image. The section base is a tonal sweep from the
+   page's paper colour to the sky blue the next section starts from. Two pseudo-layers sit on it: large soft
+   lights (blue at the upper right, fresh green at the middle left, sky and light green at the foot) and one faint
+   diagonal band of white light. Both fade out at the top and bottom edges so the neighbouring sections blend. */
 .section.has-wash { position: relative; isolation: isolate; }
-.section.sky-fade.has-wash {
+.section.sky-fade.has-wash { background: linear-gradient(180deg, var(--paper) 0%, #f5f7f6 16%, #eaf2f6 48%, #dfecf6 78%, #d4e6f4 100%); }
+.section.has-wash::before, .section.has-wash::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.section.has-wash::before {
   background:
-    radial-gradient(110% 34% at 100% 24%, rgba(0, 73, 140, 0.06), transparent 70%),
-    radial-gradient(110% 34% at 0% 92%, rgba(109, 181, 42, 0.07), transparent 70%),
-    linear-gradient(172deg, var(--paper) 0%, #f6f7f5 22%, #eff4f7 52%, #e4eef6 78%, #d4e6f4 100%);
+    radial-gradient(58% 40% at 90% 20%, rgba(0, 73, 140, 0.15), transparent 70%),
+    radial-gradient(52% 38% at 4% 56%, rgba(109, 181, 42, 0.16), transparent 70%),
+    radial-gradient(54% 34% at 72% 90%, rgba(120, 190, 255, 0.30), transparent 72%),
+    radial-gradient(44% 28% at 26% 98%, rgba(184, 224, 140, 0.26), transparent 70%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 16%, #000 100%); mask-image: linear-gradient(180deg, transparent 0, #000 16%, #000 100%);
+}
+.section.has-wash::after {
+  background: linear-gradient(112deg, transparent 26%, rgba(255, 255, 255, 0.55) 44%, rgba(255, 255, 255, 0.12) 58%, transparent 70%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 6%, #000 30%, #000 74%, transparent 96%); mask-image: linear-gradient(180deg, transparent 6%, #000 30%, #000 74%, transparent 96%);
 }
 @media (max-width: 860px) {
-  .section.sky-fade.has-wash {
+  .section.has-wash::before {
     background:
-      radial-gradient(140% 20% at 100% 22%, rgba(0, 73, 140, 0.06), transparent 70%),
-      radial-gradient(140% 20% at 0% 94%, rgba(109, 181, 42, 0.07), transparent 70%),
-      linear-gradient(176deg, var(--paper) 0%, #f6f7f5 20%, #eff4f7 52%, #e4eef6 78%, #d4e6f4 100%);
+      radial-gradient(120% 20% at 100% 20%, rgba(0, 73, 140, 0.15), transparent 70%),
+      radial-gradient(110% 18% at 0% 52%, rgba(109, 181, 42, 0.17), transparent 70%),
+      radial-gradient(120% 18% at 80% 90%, rgba(120, 190, 255, 0.30), transparent 72%),
+      radial-gradient(100% 14% at 20% 99%, rgba(184, 224, 140, 0.26), transparent 70%);
   }
+  .section.has-wash::after { background: linear-gradient(160deg, transparent 20%, rgba(255, 255, 255, 0.5) 42%, transparent 62%); }
 }
 
 /* 142. 01 The proof: a framed card (gradient hairline, white mat, soft outer ring) */
