@@ -37,6 +37,7 @@ export const projects: Project[] = [
   {
     id: 'potato',
     name: 'Potato processing',
+    short: 'Potato',
     status: 'In development',
     summary: 'Now at Regulatory, with Supply next. Funding is targeted for Q2 2027.',
     mark: '/assets/img/potato-icon.png',
@@ -52,7 +53,26 @@ export const projects: Project[] = [
       { when: 'From Q4 2028', title: 'Ramp-up', note: 'Output rises with contracted demand.', ico: 'market' },
     ],
   },
+  {
+    id: 'fish',
+    name: 'Fish project',
+    status: 'In development',
+    summary: 'Feasibility is complete. Now looking for technical industry partners. Funding is targeted for 2028/2029.',
+    mark: '/assets/img/fish-icon.png',
+    now: 1,
+    steps: [
+      { when: 'Complete', title: 'Feasibility', note: 'Feasibility work is done.', ico: 'study' },
+      { when: 'Now', title: 'Technical partners', note: 'Looking for technical industry partners.', ico: 'partners' },
+      { when: 'Target 2028/2029', title: 'Funded', note: 'Target for the funding to be committed.', ico: 'funds' },
+    ],
+  },
 ];
+
+/** Phases group consecutive steps: each runs from the step that names it to the one before the next. */
+function bands(p: Project) {
+  const starts = p.steps.map((s, j) => ({ label: s.phase, j })).filter((x): x is { label: string; j: number } => !!x.label);
+  return starts.map((x, k) => ({ label: x.label, start: x.j, len: (k + 1 < starts.length ? starts[k + 1].j : p.steps.length) - x.j }));
+}
 
 function Feature({ id }: { id: string }) {
   if (id === 'potato')
@@ -77,6 +97,26 @@ function Feature({ id }: { id: string }) {
         </div>
       </article>
     );
+  if (id === 'fish')
+    return (
+      <article className="next-feature">
+        <div className="nf-body">
+          <span className="nf-chip"><i aria-hidden="true" />Project · In development</span>
+          <h3>Fish project</h3>
+          <p>Feasibility is complete. The project is in development and we are looking for technical industry partners. Funding is targeted for 2028/2029.</p>
+          <div className="nf-actions">
+            <Link className="btn btn-primary" href="/contact?as=investor#enquiry">Talk to us about this project <Arrow /></Link>
+            <Link className="btn btn-ghost" href="/projects#fish">See the project</Link>
+          </div>
+        </div>
+        <div className="nf-stat" aria-label="Funding targeted for 2028 to 2029">
+          <span className="nf-k">Funding target</span>
+          <span className="nf-v nf-text">2028/2029</span>
+          <span className="nf-l">Feasibility is done; technical industry partners are the next step</span>
+        </div>
+      </article>
+    );
+  if (id !== 'farm') return null;
   return (
     <article className="next-feature">
       <div className="nf-body">
@@ -105,7 +145,7 @@ export function ProjectTrack({ feature = false }: { feature?: boolean }) {
   return (
     <div className="ptrack reveal" data-ptrack>
       <div className="pt-bar">
-        <span className="pt-brand">Projects</span>
+        <span className="pt-brand">Projects<em aria-hidden="true">{projects.length}</em></span>
         <div className="pt-tabs" role="tablist" aria-label="Choose a project">
           <span className="pt-glide" aria-hidden="true" />
           {projects.map((p, i) => (
@@ -125,17 +165,25 @@ export function ProjectTrack({ feature = false }: { feature?: boolean }) {
           <div className="pt-sum">
             <span className="pt-pill" data-s={live(p.status)}>{p.status}</span>
             <p>{p.summary}</p>
-            <span className="pt-meter" role="img" aria-label={`Milestone ${p.now + 1} of ${p.steps.length}`}>
-              <b>Milestone {p.now + 1} of {p.steps.length}</b>
-              <i style={{ '--p': p.now / (p.steps.length - 1) } as React.CSSProperties} />
-            </span>
+            <div className="pt-meter" role="img" aria-label={`Milestone ${p.now + 1} of ${p.steps.length}`}>
+              <span className="pm-n"><small>Milestone</small><span className="pm-v"><b>{p.now + 1}</b><small>/ {p.steps.length}</small></span></span>
+              <span className="pm-segs" aria-hidden="true">
+                {p.steps.map((_, j) => (
+                  <i key={j} className={j < p.now ? 'd' : j === p.now ? 'n' : undefined} style={{ '--i': j } as React.CSSProperties} />
+                ))}
+              </span>
+            </div>
           </div>
           <div className="pt-rail">
             <ol className="pt-line" style={{ '--n': p.steps.length, '--now': p.now } as React.CSSProperties}>
               <li className="pt-focus" aria-hidden="true" />
+              {bands(p).map((b) => (
+                <li key={b.label} className="pt-band" aria-hidden="true" style={{ gridColumn: `${b.start + 1} / span ${b.len}`, gridRow: 1, '--i': b.start, '--len': b.len } as React.CSSProperties}>
+                  <span>{b.label}</span>
+                </li>
+              ))}
               {p.steps.map((s, j) => (
-                <li key={j} className={j < p.now ? 'done' : j === p.now ? 'now' : undefined} style={{ '--i': j } as React.CSSProperties} aria-current={j === p.now ? 'step' : undefined}>
-                  {s.phase && <span className="pt-phase">{s.phase}</span>}
+                <li key={j} className={j < p.now ? 'done' : j === p.now ? 'now' : undefined} style={{ gridColumn: j + 1, gridRow: 1, '--i': j } as React.CSSProperties} aria-current={j === p.now ? 'step' : undefined}>
                   <span className="pt-node" aria-hidden="true" />
                   <span className="pt-ico" aria-hidden="true">
                     <NavIcon name={s.ico} size={30} />

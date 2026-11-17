@@ -14,7 +14,7 @@ import { asset } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: "Oribi | Proven in Namibia, built for the next problem",
-  description: "Oribi is a collective of investors and operators that builds local food production and processing to replace imports. The Okahandja farm is the proof; potato processing is in development.",
+  description: "Oribi is a collective of investors and operators that builds local food production and processing to replace imports. The Okahandja farm is the proof; potato processing and a fish project are in development.",
 };
 
 export default function Page() {

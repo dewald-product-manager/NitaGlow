@@ -746,7 +746,7 @@ export function initEffects(): Cleanup {
       listen(rail, 'scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(sync); } }, { passive: true });
       listen(window, 'resize', sync);
       const line = rail.querySelector<HTMLElement>('.pt-line');
-      const steps = all<HTMLElement>('li:not(.pt-focus)', rail);
+      const steps = all<HTMLElement>('li:not(.pt-focus):not(.pt-band)', rail);
       let held: HTMLElement | null = null;
       const hold = (li: HTMLElement | null) => {
         held = li;
