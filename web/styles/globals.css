@@ -2777,7 +2777,6 @@ html { scrollbar-color: var(--navy) rgba(4, 32, 61, 0.06); }
   .site-footer h4, .photo figcaption, .varieties figcaption, .figs figcaption { font-size: 0.75rem; }
   .viz small, .c-axis small, .w-key small { font-size: 0.72rem; }
 }
-}
 @media (max-width: 860px) {
   .tabbar a span, .tab-cta span { font-size: 0.69rem !important; }
   .photo > figcaption, .pc-metric small, .rg-src span, .rg-more span, .ac-meta span, .made-by > span, .hs-hint, .sc-lines dt, .rg-ticks em, .eyebrow { font-size: 0.75rem !important; }
