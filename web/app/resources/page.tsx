@@ -35,11 +35,6 @@ const reading = [
     title: 'SADC Secretariat and FAO pitch to mobilise US$2.1 billion for regional agri-food investment projects',
     url: 'https://www.sadc.int/latest-news/sadc-secretariat-and-fao-pitch-mobilise-us-21-billion-regional-investments-projects',
   },
-  {
-    src: 'The Brief · May 2026',
-    title: 'Namibian investors back N$2.2bn hydroponics project to cut food imports',
-    url: 'https://thebrief.com.na/2026/05/namibian-investors-back-n2-2bn-hydroponics-project-to-cut-food-imports/',
-  },
 ];
 
 export default function Page() {
