@@ -1,8 +1,8 @@
 /** One icon set for every menu on the site (phone tab bar and the menu sheet), so a page always has the same icon. */
 const paths = {
-  home: <path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1z" />,
-  about: <path d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3.5 19c.6-3 2.8-5 5.5-5s4.9 2 5.5 5M16 5.5a3 3 0 0 1 0 5.5M17.5 14c1.7.6 2.7 2.4 3 5" />,
-  projects: <path d="M3 19h18M5 19v-7.5C5 8.5 8 6 12 6s7 2.5 7 5.5V19M9 19v-5h6v5" />,
+  home: <path d="M4.5 10.2 12 4.3l7.5 5.9v8.3a1.5 1.5 0 0 1-1.5 1.5h-3.5v-5.2a1 1 0 0 0-1-1h-3a1 1 0 0 0-1 1V20H6a1.5 1.5 0 0 1-1.5-1.5z" />,
+  about: <path d="M9.5 11.3a3.3 3.3 0 1 0 0-6.6 3.3 3.3 0 0 0 0 6.6zM3.5 19.5c.4-3.3 2.9-5.6 6-5.6s5.6 2.3 6 5.6zM15.8 4.9a3.3 3.3 0 0 1 0 6.3M17.6 14.2c1.8.7 2.9 2.6 3.2 5.3" />,
+  projects: <path d="M12 4.2l8.3 4.3L12 12.8 3.7 8.5zM3.7 12.4 12 16.7l8.3-4.3M3.7 16.2 12 20.5l8.3-4.3" />,
   market: <path d="M4 18l5-5 4 3 7-8M15 8h5v5" />,
   resources: <path d="M5 5.5A1.5 1.5 0 0 1 6.5 4H19v14H6.5A1.5 1.5 0 0 0 5 19.5zM5 19.5A1.5 1.5 0 0 0 6.5 21H19M9 8h6" />,
   contact: <path d="M5 6h14a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM4.5 7l7.5 6 7.5-6" />,
