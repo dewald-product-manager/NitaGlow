@@ -584,7 +584,7 @@ export function initEffects(): Cleanup {
         const s = samples;
         vel = s.length > 1 ? -((s[s.length - 1].x - s[0].x) / Math.max(1, s[s.length - 1].t - s[0].t)) * 16.667 : 0;
       } else {
-        const target = hover ? 0 : BASE;
+        const target = hover || pinned ? 0 : BASE;
         speed += (target - speed) * (1 - Math.pow(0.94, dt));           // glide eases to a stop on hover, and back
         if (!reduceMotion) pool += dy * 0.035;                           // scroll nudges the reel along,
         const take = pool * (1 - Math.pow(0.8, dt));                     // fed in over a few frames so it
@@ -611,10 +611,25 @@ export function initEffects(): Cleanup {
     const start = () => { if (!raf && visible) { last = performance.now(); lastY = window.scrollY; raf = requestAnimationFrame(frame); } };
     const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) { measure(); start(); } }, { rootMargin: '80px 0px' });
     io.observe(band);
+    /* The circle under the pointer (or the one last tapped) comes forward and grows; the rest dim. */
+    let over: HTMLElement | null = null, pinned: HTMLElement | null = null, downTile: HTMLElement | null = null, pinTimer = 0;
+    const tileOf = (el: EventTarget | null) => (el as Element | null)?.closest?.('.fs') as HTMLElement | null;
+    const paint = () => {
+      const a = over || pinned;
+      band.classList.toggle('has-active', !!a);
+      tiles.forEach((t) => t.classList.toggle('is-active', t === a));
+    };
+    const over_ = (e: PointerEvent) => { if (e.pointerType === 'mouse' && !drag) { over = tileOf(e.target); paint(); } };
+    const outside = (e: PointerEvent) => { if (pinned && !band.contains(e.target as Node)) { pinned = null; paint(); } };
     const enter = (e: PointerEvent) => { if (e.pointerType === 'mouse') hover = true; };
-    const leave = () => { hover = false; };
+    const leave = (e: PointerEvent) => {
+      hover = false; over = null;
+      if (e.pointerType === 'mouse') pinned = null;
+      paint();
+    };
     const down = (e: PointerEvent) => {
       if (e.button !== 0) return;
+      downTile = tileOf(e.target);
       drag = true; dragFrom = pointerX = e.clientX; dragAt = x; push = 0; pool = 0;
       samples = [{ t: e.timeStamp, x: e.clientX }];
       band.classList.add('dragging');
@@ -623,6 +638,7 @@ export function initEffects(): Cleanup {
     const move = (e: PointerEvent) => {
       if (!drag) return;
       pointerX = e.clientX;
+      if ((over || pinned) && Math.abs(e.clientX - dragFrom) > 6) { over = null; pinned = null; paint(); }
       samples.push({ t: e.timeStamp, x: e.clientX });
       while (samples.length > 2 && e.timeStamp - samples[0].t > 90) samples.shift();
     };
@@ -630,6 +646,14 @@ export function initEffects(): Cleanup {
       if (!drag) return;
       drag = false;
       band.classList.remove('dragging');
+      if (e.type === 'pointerup' && downTile && Math.abs(e.clientX - dragFrom) <= 6) {   // a tap or click, not a drag
+        pinned = pinned === downTile ? null : downTile;
+        over = e.pointerType === 'mouse' ? downTile : null;
+        clearTimeout(pinTimer);
+        if (pinned && e.pointerType !== 'mouse') pinTimer = window.setTimeout(() => { pinned = null; paint(); }, 6000);
+        paint();
+      }
+      downTile = null;
       const s = samples;
       const idle = e.timeStamp - s[s.length - 1].t > 90;               // a pause before letting go means no fling
       const fling = s.length > 1 && !idle ? -((s[s.length - 1].x - s[0].x) / Math.max(1, s[s.length - 1].t - s[0].t)) * 16.667 : 0;
@@ -639,13 +663,15 @@ export function initEffects(): Cleanup {
     band.addEventListener('pointerenter', enter);
     band.addEventListener('pointerleave', leave);
     band.addEventListener('pointerdown', down);
+    band.addEventListener('pointerover', over_);
+    window.addEventListener('pointerdown', outside);
     window.addEventListener('pointermove', move, { passive: true });
     window.addEventListener('pointerup', up);
     window.addEventListener('pointercancel', up);
     window.addEventListener('resize', measure);
     disposers.push(() => {
       io.disconnect(); near.disconnect(); cancelAnimationFrame(raf); clearTimeout(settleTimer); clearTimeout(failsafe);
-      band.removeEventListener('pointerenter', enter); band.removeEventListener('pointerleave', leave); band.removeEventListener('pointerdown', down);
+      band.removeEventListener('pointerenter', enter); band.removeEventListener('pointerleave', leave); band.removeEventListener('pointerdown', down); band.removeEventListener('pointerover', over_); window.removeEventListener('pointerdown', outside); clearTimeout(pinTimer);
       window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up); window.removeEventListener('resize', measure);
     });
   });
