@@ -655,16 +655,32 @@ export function initEffects(): Cleanup {
     const tabs = all<HTMLButtonElement>('[role="tab"]', box);
     const strip = box.querySelector<HTMLElement>('.pt-tabs');
     const ink = box.querySelector<HTMLElement>('.pt-ink');
-    const status = box.querySelector<HTMLElement>('.pt-status');
     if (!tabs.length || !strip) return;
     let seen = false;
+    /* one soft highlight sits behind the current step and glides to whichever step is pointed at */
+    const focusOn = (pane: HTMLElement, li: HTMLElement | null, glide = true) => {
+      const line = pane.querySelector<HTMLElement>('.pt-line');
+      const now = line?.querySelector<HTMLElement>('li.now');
+      const at = li || now;
+      if (!line || !at) return;
+      line.style.setProperty('--fx', `${at.offsetLeft}px`);
+      line.style.setProperty('--fw', `${at.offsetWidth}px`);
+      line.classList.toggle('fx-alt', at !== now);
+      if (glide) line.classList.add('fx');
+    };
     const panelOf = (t: HTMLElement) => document.getElementById(t.getAttribute('aria-controls') || '');
     const place = () => {
       const t = tabs.find((b) => b.getAttribute('aria-selected') === 'true');
       if (!t || !ink) return;
       ink.style.setProperty('--x', `${t.offsetLeft}px`);
       ink.style.setProperty('--w', `${t.offsetWidth}px`);
+      strip.style.setProperty('--x', `${t.offsetLeft}px`);
+      strip.style.setProperty('--w', `${t.offsetWidth}px`);
       strip.classList.add('ready');
+      box.querySelectorAll<HTMLElement>('.pt-panel').forEach((pane) => {
+        const f = pane.querySelector<HTMLElement>('.pt-line li.focused');
+        focusOn(pane, f, false);
+      });
     };
     const draw = (panel: HTMLElement | null) => {
       if (!panel || !seen) return;
@@ -690,7 +706,7 @@ export function initEffects(): Cleanup {
         pane?.toggleAttribute('inert', !on);
       });
       const panel = panelOf(t);
-      if (status && panel?.dataset.status) status.textContent = panel.dataset.status;
+      panel?.dispatchEvent(new Event('pt-reset'));
       if (focus) t.focus();
       place();
       draw(panel);
@@ -722,12 +738,27 @@ export function initEffects(): Cleanup {
       };
       listen(rail, 'scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(sync); } }, { passive: true });
       listen(window, 'resize', sync);
-      rail.querySelectorAll<HTMLElement>('li').forEach((li) => listen(li, 'click', () => {
-        if (rail.scrollWidth <= rail.clientWidth + 4) return;
-        rail.scrollTo({ left: li.offsetLeft + li.offsetWidth / 2 - rail.clientWidth / 2, behavior: 'smooth' });
-      }));
+      const line = rail.querySelector<HTMLElement>('.pt-line');
+      const steps = all<HTMLElement>('li:not(.pt-focus)', rail);
+      let held: HTMLElement | null = null;
+      const hold = (li: HTMLElement | null) => {
+        held = li;
+        steps.forEach((x) => x.classList.toggle('focused', x === li));
+        focusOn(pane, li);
+      };
+      steps.forEach((li) => {
+        listen(li, 'pointerenter', (e) => { if ((e as PointerEvent).pointerType === 'mouse') hold(li); });
+        listen(li, 'click', () => {
+          /* touch: tapping a step lights it; tapping it again returns to the current step */
+          if (matchMedia('(hover: none)').matches) hold(held === li ? null : li);
+          if (rail.scrollWidth <= rail.clientWidth + 4) return;
+          rail.scrollTo({ left: li.offsetLeft + li.offsetWidth / 2 - rail.clientWidth / 2, behavior: 'smooth' });
+        });
+      });
+      if (line) listen(line, 'pointerleave', (e) => { if ((e as PointerEvent).pointerType === 'mouse') hold(null); });
+      listen(pane, 'pt-reset', () => hold(null));
       sync();
-      new ResizeObserver(sync).observe(rail);
+      new ResizeObserver(() => { sync(); focusOn(pane, held, false); }).observe(rail);
     });
     const want = new URLSearchParams(location.search).get('p');
     select(tabs.find((t) => t.dataset.pt === want) || tabs[0]);

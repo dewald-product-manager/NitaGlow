@@ -10,15 +10,35 @@ type Project = {
   short?: string;
   status: string;
   mark: string;
+  summary: string;
   steps: Step[];
   now: number; // index of the current step; steps before it are done
 };
 
 export const projects: Project[] = [
   {
+    id: 'farm',
+    name: 'The Okahandja farm',
+    short: 'Okahandja farm',
+    status: 'Operating',
+    summary: 'Phase 1A has been operating since September 2023. The Phase 1B expansion was completed in April 2026.',
+    mark: '/assets/img/oribi-icon.png',
+    now: 6,
+    steps: [
+      { when: 'Nov 2022', title: 'Funding closed', note: 'Phase 1A funded.', ico: 'funds', phase: 'Phase 1A' },
+      { when: 'Feb 2023', title: 'Agreements signed', note: 'First cash flow.', ico: 'sign' },
+      { when: 'Mar 2023', title: 'Construction started', note: 'Phase 1A build begins.', ico: 'crane' },
+      { when: 'Sep 2023', title: 'Operating', note: 'Phase 1A operational.', ico: 'leaf' },
+      { when: 'Oct 2025', title: 'Expansion funded', note: 'Phase 1B funded.', ico: 'funds', phase: 'Phase 1B' },
+      { when: 'Oct 2025', title: 'Expansion started', note: 'Phase 1B build begins.', ico: 'crane' },
+      { when: 'Apr 2026', title: 'Expansion completed', note: 'Phase 1B build finished.', ico: 'check' },
+    ],
+  },
+  {
     id: 'potato',
     name: 'Potato processing',
     status: 'In development',
+    summary: 'Now at Regulatory, with Supply next. Funding is targeted to close in Q2 2027.',
     mark: '/assets/img/potato-icon.png',
     now: 1,
     steps: [
@@ -30,23 +50,6 @@ export const projects: Project[] = [
       { when: 'Q3 2027', title: 'Investment decision', note: 'Equipment and lease contracts signed.', ico: 'sign' },
       { when: 'Q3 2027 – Q3 2028', title: 'Construction', note: 'Twelve-month build and installation.', ico: 'crane' },
       { when: 'From Q4 2028', title: 'Ramp-up', note: 'Output rises with contracted demand.', ico: 'market' },
-    ],
-  },
-  {
-    id: 'farm',
-    name: 'The Okahandja farm',
-    short: 'Okahandja farm',
-    status: 'Operating',
-    mark: '/assets/img/oribi-icon.png',
-    now: 6,
-    steps: [
-      { when: 'Nov 2022', title: 'Funding closed', note: 'Phase 1A funded.', ico: 'funds', phase: 'Phase 1A' },
-      { when: 'Feb 2023', title: 'Agreements signed', note: 'First cash flow.', ico: 'sign' },
-      { when: 'Mar 2023', title: 'Construction started', note: 'Phase 1A build begins.', ico: 'crane' },
-      { when: 'Sep 2023', title: 'Operating', note: 'Phase 1A operational.', ico: 'leaf' },
-      { when: 'Oct 2025', title: 'Expansion funded', note: 'Phase 1B funded.', ico: 'funds', phase: 'Phase 1B' },
-      { when: 'Oct 2025', title: 'Expansion started', note: 'Phase 1B build begins.', ico: 'crane' },
-      { when: 'Apr 2026', title: 'Expansion completed', note: 'Phase 1B build finished.', ico: 'check' },
     ],
   },
 ];
@@ -96,27 +99,40 @@ function Feature({ id }: { id: string }) {
   );
 }
 
-/** Project selector with a milestone timeline for the selected project. Potato processing is selected first. */
+/** Project selector with a milestone timeline for the selected project. The Okahandja farm is selected first. */
 export function ProjectTrack({ feature = false }: { feature?: boolean }) {
+  const live = (status: string) => (status === 'Operating' ? 'live' : 'dev');
   return (
     <div className="ptrack reveal" data-ptrack>
       <div className="pt-bar">
         <span className="pt-brand">Projects</span>
         <div className="pt-tabs" role="tablist" aria-label="Choose a project">
+          <span className="pt-glide" aria-hidden="true" />
           {projects.map((p, i) => (
             <button key={p.id} type="button" role="tab" id={`pt-tab-${p.id}`} aria-controls={`pt-${p.id}`} aria-selected={i === 0} tabIndex={i === 0 ? 0 : -1} data-pt={p.id}>
-              <img src={asset(p.mark)} alt="" width={24} height={24} />
-              <span className="pt-full">{p.name}</span>{p.short && <span className="pt-short">{p.short}</span>}
+              <img src={asset(p.mark)} alt="" width={28} height={28} />
+              <span className="pt-txt">
+                <span className="pt-name"><span className="pt-full">{p.name}</span>{p.short && <span className="pt-short">{p.short}</span>}</span>
+                <span className="pt-sub" data-s={live(p.status)}>{p.status}</span>
+              </span>
             </button>
           ))}
           <span className="pt-ink" aria-hidden="true" />
         </div>
-        <span className="pt-status" aria-live="polite">{projects[0].status}</span>
       </div>
       {projects.map((p, i) => (
         <div key={p.id} className={`pt-panel${i === 0 ? ' on' : ''}`} id={`pt-${p.id}`} role="tabpanel" aria-labelledby={`pt-tab-${p.id}`} data-status={p.status}>
+          <div className="pt-sum">
+            <span className="pt-pill" data-s={live(p.status)}>{p.status}</span>
+            <p>{p.summary}</p>
+            <span className="pt-meter" role="img" aria-label={`Milestone ${p.now + 1} of ${p.steps.length}`}>
+              <b>Milestone {p.now + 1} of {p.steps.length}</b>
+              <i style={{ '--p': p.now / (p.steps.length - 1) } as React.CSSProperties} />
+            </span>
+          </div>
           <div className="pt-rail">
             <ol className="pt-line" style={{ '--n': p.steps.length, '--now': p.now } as React.CSSProperties}>
+              <li className="pt-focus" aria-hidden="true" />
               {p.steps.map((s, j) => (
                 <li key={j} className={j < p.now ? 'done' : j === p.now ? 'now' : undefined} style={{ '--i': j } as React.CSSProperties} aria-current={j === p.now ? 'step' : undefined}>
                   {s.phase && <span className="pt-phase">{s.phase}</span>}
