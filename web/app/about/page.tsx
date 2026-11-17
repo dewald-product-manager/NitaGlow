@@ -106,7 +106,7 @@ export default function Page() {
             </article>
           </div>
           <figure className="photo cine px reveal-img" style={{ marginTop: "clamp(28px,3.4vw,44px)" }}>
-            <img src={asset("/assets/img/farm-illustration.webp")} alt="Illustration of the Okahandja farm from the air: rows of solar panels beside the greenhouse bays, water storage under net and packhouse, with bushveld around them" width={1080} height={511} loading="lazy" decoding="async" />
+            <img src={asset("/assets/img/farm-illustration.webp")} alt="Illustration of the Okahandja farm from the air: rows of solar panels beside the greenhouse bays, water storage under net and packhouse, with bushveld around them" width={1080} height={566} loading="lazy" decoding="async" />
             <figcaption>Illustration: the solar field beside the greenhouses at Okahandja</figcaption>
           </figure>
         </div>
