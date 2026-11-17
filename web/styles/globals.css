@@ -3816,25 +3816,22 @@ button.clink { font-weight: 500; }
   .team.has-bios .member p { display: block; font-size: 0.92rem; }
 }
 
-/* 141. 01 The proof: a layered gradient wash instead of a backdrop image. The top edge stays the page's paper
-   colour and the bottom still ends on the sky blue the next section starts from; in between a cool blue
-   glow gathers on the left, a fresh green one on the right, and a soft light sits behind the card. */
+/* 141. 01 The proof: a calm, tonal gradient instead of a backdrop image. The top edge stays the page's paper
+   colour and the bottom ends on the sky blue the next section starts from; in between it cools gently, with one
+   very soft blue light at the top right and a faint green tint at the bottom left. */
 .section.has-wash { position: relative; isolation: isolate; }
 .section.sky-fade.has-wash {
   background:
-    radial-gradient(56% 30% at 2% 24%, rgba(0, 73, 140, 0.17), transparent 72%),
-    radial-gradient(50% 34% at 100% 40%, rgba(109, 181, 42, 0.24), transparent 70%),
-    radial-gradient(64% 28% at 46% 80%, rgba(0, 73, 140, 0.14), transparent 72%),
-    radial-gradient(42% 20% at 80% 12%, rgba(184, 224, 140, 0.32), transparent 70%),
-    linear-gradient(180deg, var(--paper) 0%, var(--paper) 14%, #f4f6f3 36%, #eaf1f5 62%, #dde9f3 82%, #d4e6f4 100%);
+    radial-gradient(110% 34% at 100% 24%, rgba(0, 73, 140, 0.06), transparent 70%),
+    radial-gradient(110% 34% at 0% 92%, rgba(109, 181, 42, 0.07), transparent 70%),
+    linear-gradient(172deg, var(--paper) 0%, #f6f7f5 22%, #eff4f7 52%, #e4eef6 78%, #d4e6f4 100%);
 }
 @media (max-width: 860px) {
   .section.sky-fade.has-wash {
     background:
-      radial-gradient(90% 20% at 0% 24%, rgba(0, 73, 140, 0.17), transparent 72%),
-      radial-gradient(90% 22% at 100% 50%, rgba(109, 181, 42, 0.25), transparent 70%),
-      radial-gradient(100% 18% at 50% 82%, rgba(0, 73, 140, 0.14), transparent 72%),
-      linear-gradient(180deg, var(--paper) 0%, var(--paper) 12%, #f4f6f3 34%, #eaf1f5 62%, #dde9f3 82%, #d4e6f4 100%);
+      radial-gradient(140% 20% at 100% 22%, rgba(0, 73, 140, 0.06), transparent 70%),
+      radial-gradient(140% 20% at 0% 94%, rgba(109, 181, 42, 0.07), transparent 70%),
+      linear-gradient(176deg, var(--paper) 0%, #f6f7f5 20%, #eff4f7 52%, #e4eef6 78%, #d4e6f4 100%);
   }
 }
 
