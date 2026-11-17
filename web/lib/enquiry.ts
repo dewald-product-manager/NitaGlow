@@ -1,9 +1,9 @@
 /**
  * Partnerships and investment form: validates in the browser, then posts to the enquiry API,
- * which emails accounts@oribi.com.na. Without an API address, it opens a ready-written email
- * to the same inbox instead.
+ * which emails the right inbox. Without an API address, it opens a ready-written email to that
+ * inbox instead.
  */
-import { enquiryInbox } from './site';
+import { inboxFor, mailHref } from './mail';
 
 
 const MESSAGES = {
@@ -24,7 +24,7 @@ const LABELS: Record<string, string> = {
   region: 'Interested in',
 };
 
-/** A ready-written email to the enquiries inbox, used when no enquiry API is configured. */
+/** A ready-written email to the right inbox, used when no enquiry API is configured. */
 export function mailto(data: FormData): string {
   const get = (k: string) => String(data.get(k) ?? '').trim();
   const org = get('organisation');
@@ -36,7 +36,7 @@ export function mailto(data: FormData): string {
   const body = [...lines, '', message ? `Message:\n${message}` : '', '', `Sent from ${window.location.href}`]
     .join('\n')
     .replace(/\n{3,}/g, '\n\n');
-  return `mailto:${enquiryInbox}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  return mailHref(inboxFor(get('type'), get('region')), subject, body);
 }
 
 export function initEnquiryForm(): () => void {

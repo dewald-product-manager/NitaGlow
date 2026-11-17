@@ -98,7 +98,8 @@ docker build -t oribi-api . && docker run -p 8080:8080 -e ALLOWED_ORIGINS=https:
 | `SMTP_SECURITY` | `starttls` | `starttls`, `ssl` or `none` |
 | `SMTP_USER`, `SMTP_PASSWORD` | (none) | Mailbox login, if the server needs one |
 | `MAIL_FROM` | `SMTP_USER` | Sender address on enquiry emails |
-| `MAIL_TO` | `accounts@oribi.com.na` | Inbox that receives every enquiry. Replies go straight to the visitor |
+| `MAIL_TO` | `accounts@oribi.com.na` | Inbox that receives general enquiries (investors, partners, press, visits). Replies go straight to the visitor |
+| `MAIL_SALES_TO` | `clifford.steyn@oribi.com.na` | Inbox that receives buyer and off-taker enquiries |
 | `NOTIFY_WEBHOOK_URL` | (off) | Optional webhook that also receives each enquiry, for example Slack, Teams or a Make scenario |
 | `NOTIFY_WEBHOOK_TOKEN` | (none) | Sent as a bearer token to the webhook |
 | `TRUST_PROXY` | `false` | Read the visitor address from `CF-Connecting-IP` or `X-Forwarded-For` when behind a proxy |

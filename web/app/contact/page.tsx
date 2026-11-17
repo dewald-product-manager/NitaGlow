@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { EnquiryForm } from '@/components/EnquiryForm';
 import { NextUp } from '@/components/NextUp';
-import { enquiryInbox } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Contact | Oribi',
@@ -25,13 +24,13 @@ export default function Page() {
             <div className="locs contact-direct">
               <div className="loc reveal">
                 <h3>General enquiries</h3>
-                <p><a className="clink" href={`mailto:${enquiryInbox}`}><span>{enquiryInbox}</span></a></p>
+                <p><button type="button" className="clink" data-mail="general"><span>Email the team</span></button></p>
                 <span className="meta">Partnerships, press, visits and everything else</span>
               </div>
               <div className="loc reveal" style={{ "--d": ".06s" }}>
                 <h3>Buyers and orders</h3>
                 <p>Clifford Steyn, General Manager</p>
-                <p><a className="clink" href="tel:+264831666301"><span>+264 831 666 301</span></a><br /><a className="clink" href="mailto:clifford.steyn@oribi.com.na"><span>clifford.steyn@oribi.com.na</span></a></p>
+                <p><a className="clink" href="tel:+264831666301"><span>+264 831 666 301</span></a><br /><button type="button" className="clink" data-mail="sales"><span>Email Clifford</span></button></p>
                 <span className="meta">Retailers, wholesalers and food service</span>
               </div>
               <div className="loc reveal" style={{ "--d": ".12s" }}>

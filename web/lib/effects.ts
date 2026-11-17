@@ -4,6 +4,7 @@
  */
 import { basePath } from './site';
 import { initEnquiryForm } from './enquiry';
+import { mailHref, type Inbox } from './mail';
 import { Soundtrack, BAR } from './sound';
 /** the hero film is cut on a 97.5 bpm bar grid; the song runs at 98 bpm, so the film plays about 0.5% faster while the music is on */
 const FILM_BAR = (4 * 60) / 97.5;
@@ -647,6 +648,12 @@ export function initEffects(): Cleanup {
       band.removeEventListener('pointerenter', enter); band.removeEventListener('pointerleave', leave); band.removeEventListener('pointerdown', down);
       window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up); window.removeEventListener('resize', measure);
     });
+  });
+
+  /* "Email us" buttons carry no address; it is assembled here, when one is pressed. */
+  listen(document, 'click', (e) => {
+    const b = (e.target as Element).closest<HTMLElement>('[data-mail]');
+    if (b) window.location.href = mailHref(b.dataset.mail as Inbox);
   });
 
   /* Project selector: the bar picks a project, its panel (feature card and milestone line) is shown,

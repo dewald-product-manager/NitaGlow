@@ -107,11 +107,10 @@ export default function Page() {
               </div>
               <dl className="sc-lines">
                 <div><dt>Phone</dt><dd><a href="tel:+264831666301">+264 831 666 301</a></dd></div>
-                <div><dt>Email</dt><dd><a href="mailto:clifford.steyn@oribi.com.na">clifford.steyn@oribi.com.na</a></dd></div>
               </dl>
               <div className="sc-actions">
                 <a className="btn btn-primary" href="tel:+264831666301">Call Clifford <Arrow /></a>
-                <a className="btn btn-line" href="mailto:clifford.steyn@oribi.com.na">Send an email</a>
+                <button type="button" className="btn btn-line" data-mail="sales">Send an email</button>
               </div>
             </div>
           </div>

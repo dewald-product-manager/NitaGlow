@@ -378,7 +378,7 @@ export default function Page() {
             <h3>Clifford Steyn</h3>
             <p className="muted">General Manager</p>
             <p><a className="clink" href="tel:+264831666301"><span>+264 831 666 301</span><Arrow /></a></p>
-            <p><a className="clink" href="mailto:clifford.steyn@oribi.com.na"><span>clifford.steyn@oribi.com.na</span><Arrow /></a></p>
+            <p><button type="button" className="clink" data-mail="sales"><span>Email Clifford</span><Arrow /></button></p>
             <p><a className="clink" href={asset("/assets/docs/oribi-product-catalogue.pdf")} download="Oribi-product-catalogue.pdf"><span>Product catalogue (PDF)</span><Arrow /></a></p>
           </div>
         </div>
