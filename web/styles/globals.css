@@ -3045,7 +3045,7 @@ html { scrollbar-color: var(--navy) rgba(4, 32, 61, 0.06); }
 .js .farm-strips.reveal { opacity: 1; translate: none; }
 .farm-strips::before { content: ""; position: absolute; left: 0; right: 0; top: calc(50% - 0.5px); height: 1px; background: linear-gradient(90deg, transparent, rgba(184, 224, 140, 0.45) 20%, rgba(120, 190, 255, 0.45) 80%, transparent); }
 .fs-viewport { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%); }
-.fs-track { display: flex; width: max-content; padding: 10px 0 12px; animation: fs-reel 110s linear infinite; }
+.fs-track { display: flex; width: max-content; padding: 18px 0; animation: fs-reel 110s linear infinite; }
 .farm-strips:hover .fs-track { animation-play-state: paused; }
 @keyframes fs-reel { from { transform: translateX(0); } to { transform: translateX(-33.3333%); } }
 .fs { position: relative; flex: 0 0 auto; width: calc(var(--fs-h) * 0.9); height: var(--fs-h); margin-right: clamp(7px, 0.7vw, 11px); overflow: hidden; border-radius: clamp(9px, 0.8vw, 12px); box-shadow: 0 16px 26px -16px rgba(0, 0, 0, 0.6), 0 2px 6px rgba(3, 26, 49, 0.18); transition: translate 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.6s, box-shadow 0.6s, clip-path 1s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i) * 0.05s); }
@@ -3076,7 +3076,7 @@ html { scrollbar-color: var(--navy) rgba(4, 32, 61, 0.06); }
 .farm-strips.live .fs img { scale: calc(1.12 - 0.1 * var(--f)); transform: skewX(calc(var(--lean, 0deg) * -1)); transition: none; }
 .farm-strips.live.dragging .fs { translate: 0 0 !important; }
 /* the lower half of the strip sits on the footer itself, so the two read as one surface */
-.farm-strips { --fs-over: calc((var(--fs-h) + 22px) / 2); z-index: 3; padding-bottom: 0; margin-bottom: calc(-1 * var(--fs-over)); background: linear-gradient(180deg, #f5f2ec 0%, #f5f2ec 50%, transparent 50%); }
+.farm-strips { --fs-over: calc((var(--fs-h) + 36px) / 2); z-index: 3; padding-bottom: 0; margin-bottom: calc(-1 * var(--fs-over)); background: linear-gradient(180deg, #f5f2ec 0%, #f5f2ec 50%, transparent 50%); }
 .farm-strips::before { display: none; }
 .site-footer { position: relative; z-index: 1; }
 @media (min-width: 861px) { .site-footer { padding-top: calc(64px + (clamp(96px, 8.4vw, 132px) + 22px) / 2); } }
@@ -3761,10 +3761,11 @@ button.clink { font-weight: 500; }
 .js .farm-strips.live.settled .fs { transition: scale 0.7s cubic-bezier(0.22, 1, 0.36, 1), translate 0.7s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.7s ease, opacity 0.3s ease; }
 /* phone: a condensed carousel, tighter and smaller, with the middle circle brought forward */
 @media (max-width: 860px) {
-  .farm-strips { --fs-h: 74px; --fs-over: calc((74px + 18px) / 2); }
+  /* the middle circle grows with the lens and again when tapped, so the strip needs room above and below or the edges are cut off */
+  .farm-strips { --fs-h: 74px; --fs-over: calc((74px + 36px) / 2); }
   .farm-strips .fs { margin-right: 8px; }
-  .fs-track { padding: 8px 0 10px; }
-  .site-footer { padding-top: calc(48px + (74px + 18px) / 2); }
+  .fs-track { padding: 18px 0; }
+  .site-footer { padding-top: calc(48px + (74px + 36px) / 2); }
   .farm-strips.live .fs.is-active { scale: 1.22; }
 }
 @media (prefers-reduced-motion: reduce) {
