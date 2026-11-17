@@ -36,18 +36,25 @@ export const people = [
 /* "co-founder" must never split across two lines: a non-breaking hyphen keeps it whole (the wording is unchanged) */
 export const tidy = (text: string) => text.replace(/\bco-/g, 'co\u2011');
 
+/* the first sentence is set as a standfirst; the text itself is not changed */
+const lead = (text: string): [string, string] => {
+  const m = text.match(/^(.+?\.)\s+(.*)$/);
+  return m ? [m[1], m[2]] : [text, ''];
+};
+
 export function Team({ bios = true }: { bios?: boolean }) {
   return (
     <div className={bios ? 'team has-bios' : 'team'}>
       {people.map((p, i) => (
         <figure className="member reveal" key={p.slug} style={{ '--d': `${i * 0.08}s` }}>
           <div className="portrait">
+            <span className="idx" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
             <img src={asset(`/assets/img/team-${p.slug}.webp`)} alt={`Portrait of ${p.name}, ${p.role}`} width={820} height={983} loading="lazy" decoding="async" />
           </div>
           <figcaption className="body">
             <span className="role">{p.role}</span>
             <h3>{p.name}</h3>
-            {bios && <p>{tidy(p.bio)}</p>}
+            {bios && <p><span className="sf">{tidy(lead(p.bio)[0])}</span>{lead(p.bio)[1] && ' '}{tidy(lead(p.bio)[1])}</p>}
           </figcaption>
         </figure>
       ))}
