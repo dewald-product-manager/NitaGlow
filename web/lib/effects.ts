@@ -541,6 +541,7 @@ export function initEffects(): Cleanup {
     const tiles = all<HTMLElement>('.fs', track);
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const BASE = reduceMotion ? 0 : 0.42;
+    const phone = window.matchMedia('(max-width: 860px)');
     band.classList.add('live');
     // x: reel position. speed: the gentle glide, eased in and out rather than switched. push: extra
     // velocity from scrolling or a fling, which decays smoothly. lean: a softened copy for the tilt.
@@ -597,20 +598,22 @@ export function initEffects(): Cleanup {
       if (!settleTimer && band.classList.contains('in')) settleTimer = window.setTimeout(() => band.classList.add('settled'), 1700);
       // One composited transform moves the whole reel (and leans it); only the tiles in view get the lens.
       const mid = window.innerWidth / 2;
-      const reach = Math.max(320, window.innerWidth * 0.42);
+      const narrow = phone.matches;                                      // phone: a tighter carousel, the middle circle clearly in front
+      const reach = narrow ? window.innerWidth * 0.55 : Math.max(320, window.innerWidth * 0.42);
+      const lo = narrow ? 0.8 : 0.88, gain = narrow ? 0.3 : 0.13;
       track.style.transform = `translate3d(${x.toFixed(2)}px,0,0) skewX(${(-lean).toFixed(2)}deg)`;
       for (let i = 0; i < tiles.length; i++) {
         const c = left + x + centres[i];
         const d = Math.min(1, Math.abs(c - mid) / reach);
         const f = d >= 1 ? 0 : Math.round((1 - d * d) * 400) / 400;
-        if (f !== fs[i]) { fs[i] = f; tiles[i].style.transform = `scale(${(0.88 + 0.13 * f).toFixed(4)})`; }
+        if (f !== fs[i]) { fs[i] = f; tiles[i].style.transform = `scale(${(lo + gain * f).toFixed(4)})`; }
       }
       raf = requestAnimationFrame(frame);
     };
     const start = () => { if (!raf && visible) { last = performance.now(); lastY = window.scrollY; raf = requestAnimationFrame(frame); } };
     const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) { measure(); start(); } }, { rootMargin: '80px 0px' });
     io.observe(band);
-    /* The circle under the pointer (or the one last tapped) comes forward and grows; the rest dim. */
+    /* The circle under the pointer (or the one last tapped) grows; nothing else changes. */
     let over: HTMLElement | null = null, pinned: HTMLElement | null = null, downTile: HTMLElement | null = null, pinTimer = 0;
     const tileOf = (el: EventTarget | null) => (el as Element | null)?.closest?.('.fs') as HTMLElement | null;
     const paint = () => {

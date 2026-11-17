@@ -3054,9 +3054,7 @@ html { scrollbar-color: var(--navy) rgba(4, 32, 61, 0.06); }
 .js .farm-strips .fs { clip-path: inset(100% 0 0 0 round 12px); }
 .js .farm-strips.in .fs { clip-path: inset(0 0 0 0 round 12px); }
 @media (hover: hover) {
-  .fs-track:hover .fs { filter: saturate(0.75) brightness(0.9); }
-  .fs-track .fs:hover { filter: none; translate: 0 -5px; box-shadow: 0 22px 30px -16px rgba(0, 0, 0, 0.65), 0 0 0 2px rgba(184, 224, 140, 0.7); }
-  .fs:hover img { scale: 1.1; }
+  .fs:hover { scale: 1.12; z-index: 3; }   /* without script: the circle you point at simply grows */
 }
 @media (max-width: 860px) {
   .farm-strips { --fs-h: 86px; }
@@ -3076,11 +3074,6 @@ html { scrollbar-color: var(--navy) rgba(4, 32, 61, 0.06); }
 .farm-strips img { -webkit-user-drag: none; pointer-events: none; }
 .farm-strips.live .fs { --f: 0.5; scale: calc(0.86 + 0.16 * var(--f)); transform: skewX(var(--lean, 0deg)); backface-visibility: hidden; transition: translate 0.6s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.6s, clip-path 1s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i) * 0.05s); }
 .farm-strips.live .fs img { scale: calc(1.12 - 0.1 * var(--f)); transform: skewX(calc(var(--lean, 0deg) * -1)); transition: none; }
-@media (hover: hover) {
-  .farm-strips.live .fs-track:hover .fs { filter: saturate(calc(0.55 + 0.3 * var(--f))) brightness(calc(0.72 + 0.18 * var(--f))); }
-  .farm-strips.live .fs-track .fs:hover { filter: none; translate: 0 -6px; box-shadow: 0 22px 30px -16px rgba(0, 0, 0, 0.65), 0 0 0 2px rgba(184, 224, 140, 0.75); }
-  .farm-strips.live .fs:hover img { scale: 1.12; transition: scale 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
-}
 .farm-strips.live.dragging .fs { translate: 0 0 !important; }
 /* the lower half of the strip sits on the footer itself, so the two read as one surface */
 .farm-strips { --fs-over: calc((var(--fs-h) + 22px) / 2); z-index: 3; padding-bottom: 0; margin-bottom: calc(-1 * var(--fs-over)); background: linear-gradient(180deg, #f5f2ec 0%, #f5f2ec 50%, transparent 50%); }
@@ -3175,11 +3168,6 @@ main#main { position: relative; z-index: 2; }
 .farm-strips.live .fs-track { backface-visibility: hidden; transform: translate3d(0, 0, 0); }
 .farm-strips.live .fs::before { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; background: #0b2440; opacity: calc(0.3 * (1 - var(--f))); pointer-events: none; }
 .farm-strips.live .fs img { will-change: auto; }
-@media (hover: hover) {
-  .farm-strips.live .fs-track:hover .fs { filter: none; }
-  .farm-strips.live .fs-track:hover .fs::before { opacity: calc(0.18 + 0.3 * (1 - var(--f))); transition: opacity 0.4s; }
-  .farm-strips.live .fs-track .fs:hover::before { opacity: 0; }
-}
 
 /* 114. Phone tab bar without the current-page dot; menu sheet items with icons; the sheet follows a
    downward drag and closes when let go far or fast enough. */
@@ -3207,11 +3195,6 @@ main#main { position: relative; z-index: 2; }
 .farm-strips.live .fs img { scale: 1.04; transform: none; }
 .farm-strips.live .fs::before { display: none; }
 .js .farm-strips.settled .fs { clip-path: none; }
-@media (hover: hover) {
-  .farm-strips.live .fs-track:hover .fs { filter: saturate(0.8) brightness(0.92); transition: translate 0.6s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.6s, filter 0.4s; }
-  .farm-strips.live .fs-track .fs:hover { filter: none; }
-  .farm-strips.live .fs:hover img { scale: 1.12; transition: scale 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
-}
 
 /* 116. Legibility: no text should fade into what is behind it. Secondary text is a touch darker on
    paper and a touch brighter on navy; light text over photos and glass cards gets a firmer base. */
@@ -3758,18 +3741,35 @@ button.clink { font-weight: 500; }
   .proj-card.wide .pj-body { justify-content: center; max-width: 64ch; }
 }
 
-/* 138 · Circle strip: the circle you point at (or tap) comes forward and grows, the others dim */
-.farm-strips.live .fs::before { display: block; content: ""; position: absolute; inset: 0; z-index: 1; border-radius: 50%; background: rgba(5, 26, 48, 0.74); opacity: 0; transition: opacity 0.45s ease; pointer-events: none; }
-.js .farm-strips.settled .fs, .farm-strips.live .fs { transition: opacity 0.3s ease, translate 0.6s cubic-bezier(0.22, 1, 0.36, 1), scale 0.6s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.6s ease; }
-.farm-strips.live.has-active .fs-track .fs:not(.is-active)::before { opacity: 1; }
-.farm-strips.live.has-active .fs-track .fs.is-active::before { opacity: 0; }
-.farm-strips.live .fs.is-active { scale: 1.14; translate: none; z-index: 3; box-shadow: 0 24px 32px -14px rgba(0, 0, 0, 0.7), 0 0 0 3px rgba(184, 224, 140, 0.85); }
-.farm-strips.live .fs.is-active img { scale: 1.14; }
-@media (hover: hover) {
-  .farm-strips.live .fs-track:hover .fs, .farm-strips.live .fs-track .fs:hover { filter: none; translate: none; }
+/* 138 · Circle strip: no ring, no dimming. The circle you point at (or tap) simply grows; the strip rises
+   in smoothly when it scrolls into view; on a phone it is a compact, swipeable carousel. */
+.farm-strips .fs { box-shadow: 0 12px 20px -14px rgba(3, 26, 49, 0.55); }
+.farm-strips .fs::after { background: radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.12), transparent 50%); box-shadow: none; }
+.farm-strips.live .fs::before { display: none; }
+.farm-strips.live .fs-track .fs, .farm-strips.live .fs-track:hover .fs { filter: none; }
+.farm-strips.live .fs { scale: 1; translate: 0 0; transition: scale 0.7s cubic-bezier(0.22, 1, 0.36, 1), translate 0.7s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.7s ease, opacity 0.3s ease; }
+.farm-strips.live .fs.is-active { scale: 1.16; translate: 0 0; z-index: 3; box-shadow: 0 22px 30px -16px rgba(3, 26, 49, 0.6); }
+.farm-strips.live .fs img { transition: opacity 0.9s ease, scale 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+.farm-strips.live .fs.is-active img { scale: 1.1; }
+/* reveal: each circle rises, fades and settles from a smaller size, one after another */
+.js .farm-strips:not(.settled) .fs { opacity: 0; translate: 0 34px; scale: 0.72; }
+.js .farm-strips.in:not(.settled) .fs {
+  opacity: 1; translate: 0 0; scale: 1;
+  transition: opacity 1s ease calc(var(--i) * 0.07s + 0.1s), translate 1.3s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i) * 0.07s + 0.1s), scale 1.3s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i) * 0.07s + 0.1s), box-shadow 0.7s ease;
+}
+.js .farm-strips.in:not(.settled) .fs-track .fs.is-active { scale: 1.16; transition-delay: 0s; }
+.js .farm-strips.live.settled .fs { transition: scale 0.7s cubic-bezier(0.22, 1, 0.36, 1), translate 0.7s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.7s ease, opacity 0.3s ease; }
+/* phone: a condensed carousel, tighter and smaller, with the middle circle brought forward */
+@media (max-width: 860px) {
+  .farm-strips { --fs-h: 74px; --fs-over: calc((74px + 18px) / 2); }
+  .farm-strips .fs { margin-right: 8px; }
+  .fs-track { padding: 8px 0 10px; }
+  .site-footer { padding-top: calc(48px + (74px + 18px) / 2); }
+  .farm-strips.live .fs.is-active { scale: 1.22; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .farm-strips.live .fs, .farm-strips.live .fs::before { transition-duration: 0.01s; }
+  .js .farm-strips .fs { opacity: 1; translate: 0 0; scale: 1; transition: none; }
+  .farm-strips.live .fs { transition-duration: 0.01s; }
 }
 
 /* 139. Hero: the film opens on navy; the illustration is only the fallback (lib/effects.ts adds .film-off) */
