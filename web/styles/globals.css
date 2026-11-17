@@ -3398,3 +3398,89 @@ h1 em, h2 em, h3 em { font-family: var(--head); font-style: italic; font-weight:
 .pt-tabs button:not([aria-selected="true"]) img { opacity: 0.6; filter: grayscale(1); }
 @media (max-width: 860px) { .pt-tabs button img { width: 22px; height: 22px; } }
 .pj-mark img { width: clamp(60px, 7vw, 76px); height: auto; border-radius: 50%; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25), 0 14px 30px -12px rgba(0, 0, 0, 0.55); }
+
+/* 122. Stepper, refined. Icons sit in round chips (outlined ahead, tinted when done, solid green for the
+   current step), the track is a soft 3px rail with a glowing progress line, and the current step gets
+   a quiet highlight behind it with its date set as a small green tag. */
+.ptrack { --pt-chip: rgba(0, 73, 140, 0.07); --pt-chip-line: rgba(14, 34, 53, 0.14); --pt-hi: rgba(109, 181, 42, 0.08); }
+.section.navy .ptrack { --pt-chip: rgba(255, 255, 255, 0.08); --pt-chip-line: rgba(255, 255, 255, 0.2); --pt-hi: rgba(184, 224, 140, 0.08); }
+.pt-line::before, .pt-line::after { height: 3px; }
+.pt-line::after { box-shadow: 0 0 12px color-mix(in srgb, var(--pt-now) 45%, transparent); }
+.pt-line li { padding-bottom: 14px; border-radius: 18px; }
+.pt-line li.now { background: linear-gradient(180deg, transparent 0, transparent calc(var(--top) + 16px), var(--pt-hi) calc(var(--top) + 16px)); }
+.pt-ico { width: 52px; height: 52px; margin-bottom: 14px; border-radius: 50%; border: 1px solid var(--pt-chip-line); background: transparent; transition: color 0.35s ease, background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.45s ease, translate 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+.pt-line li.done .pt-ico { background: var(--pt-chip); border-color: transparent; }
+.js .pt-panel.drawn .pt-line li.now .pt-ico, .no-js .pt-line li.now .pt-ico { background: linear-gradient(145deg, #7cc63a, var(--green) 55%, #4f9a1c); border-color: transparent; color: #fff; box-shadow: 0 10px 22px -10px rgba(79, 154, 28, 0.75), 0 0 0 5px color-mix(in srgb, var(--pt-now) 16%, transparent); }
+.pt-line li.now .pt-ico { transition: color 0.4s ease 1.25s, background-color 0.4s ease 1.25s, box-shadow 0.6s ease 1.25s, border-color 0.4s ease 1.25s, translate 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 1.25s; }
+.pt-line li.now .pt-ico svg { stroke-width: 1.5; }
+.pt-line li.now .pt-when { display: inline-block; padding: 4px 9px 3px; border-radius: 999px; background: color-mix(in srgb, var(--pt-now) 16%, transparent); }
+.pt-line h3 { margin-top: 8px; }
+@media (hover: hover) {
+  .pt-line li:not(.now):hover .pt-ico { border-color: color-mix(in srgb, var(--pt-ink) 35%, transparent); background: var(--pt-chip); }
+  .pt-line li.now:hover .pt-ico { color: #fff; }
+}
+
+/* 123. Phones: the stepper turns vertical so every step is readable without sideways scrolling. Each
+   step draws its own segment of the rail in turn, and its dot fills as the segment arrives. */
+@media (max-width: 860px) {
+  .pt-rail { margin: 0; padding: 0; overflow: visible; mask-image: none; scroll-snap-type: none; }
+  .pt-scroll, .pt-scroll.show { display: none; }
+  .pt-line { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .pt-line::before, .pt-line::after { display: none; }
+  .pt-line li { display: grid; grid-template-columns: 26px 46px minmax(0, 1fr); column-gap: 12px; align-items: start; padding: 10px 12px 18px 0; text-align: left; cursor: default; scroll-snap-align: none; background: none; }
+  .pt-line li.now { background: var(--pt-hi); }
+  .pt-line li > * { grid-column: 3; }
+  .pt-line li .pt-node { grid-column: 1; grid-row: 1 / span 4; position: relative; top: 20px; left: 13px; translate: -50% -50%; }
+  .pt-line li .pt-ico { grid-column: 2; grid-row: 1 / span 4; width: 44px; height: 44px; margin: 0; }
+  .pt-line li .pt-ico svg { width: 24px; height: 24px; }
+  .pt-phase { position: static; translate: none; grid-column: 3; margin: 2px 0 6px; }
+  .pt-phase::after { display: none; }
+  .pt-when { margin-top: 2px; }
+  .pt-line h3 { margin: 5px 0 3px; font-size: 1.04rem; }
+  .pt-line p { max-width: none; -webkit-line-clamp: unset; display: block; font-size: 0.86rem; }
+  /* the rail: one segment per step, from its dot down to the next */
+  .pt-line li::before, .pt-line li::after { content: ""; position: absolute; left: 13px; top: 30px; bottom: -10px; width: 2px; margin-left: -1px; border-radius: 2px; }
+  .pt-line li:last-child::before, .pt-line li:last-child::after { display: none; }
+  .pt-line li::before { background: var(--pt-rule); }
+  .pt-line li::after { background: linear-gradient(180deg, var(--pt-done), color-mix(in srgb, var(--pt-done) 60%, var(--pt-now))); transform-origin: top; transform: scaleY(0); }
+  .pt-line li.now::after, .pt-line li:not(.done)::after { display: none; }
+  .js .pt-panel.drawn .pt-line li.done::after { transform: scaleY(1); transition: transform 0.32s linear calc(0.2s + 0.32s * var(--i)); }
+  .no-js .pt-line li.done::after { transform: scaleY(1); }
+  .js .pt-panel.drawn .pt-line li.done .pt-node { transition-delay: 0s, calc(0.2s + 0.32s * var(--i)), calc(0.2s + 0.32s * var(--i)), 0s; }
+  .js .pt-panel.drawn .pt-line li.now .pt-node { transition-delay: calc(0.2s + 0.32s * var(--now)), calc(0.2s + 0.32s * var(--now)), 0s, 0s; animation-delay: calc(0.9s + 0.32s * var(--now)); }
+  .pt-line li.now .pt-ico { transition-delay: calc(0.25s + 0.32s * var(--now)); }
+  .js .ptrack .pt-line li { translate: 0 8px; transition: opacity 0.5s ease calc(0.06s * var(--i) + 0.05s), translate 0.6s cubic-bezier(0.22, 1, 0.36, 1) calc(0.06s * var(--i) + 0.05s); }
+}
+
+/* 124. Phones: a menu button in the header too, top right, as a round glass button. */
+@media (max-width: 860px) {
+  .site-header .menu-btn { display: grid; place-items: center; margin-left: auto; width: 44px; height: 44px; border-radius: 50%; background: rgba(255, 255, 255, 0.14); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.24); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: #fff; transition: background-color 0.3s, box-shadow 0.3s, scale 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  .site-header .menu-btn:active { scale: 0.92; }
+  .site-header .menu-btn span, .site-header .menu-btn span::before, .site-header .menu-btn span::after { width: 18px; height: 1.8px; border-radius: 2px; }
+  .site-header .menu-btn span { position: relative; top: auto; left: auto; }
+  .site-header .menu-btn span::before { top: -6px; }
+  .site-header .menu-btn span::after { top: 6px; }
+  .menu-open .site-header .menu-btn span::before { transform: translateY(6px) rotate(45deg); }
+  .menu-open .site-header .menu-btn span::after { transform: translateY(-6px) rotate(-45deg); }
+  .menu-open .site-header { z-index: 1001; }
+}
+
+/* 125. Bar icons: the current page's icon takes a soft fill of its own colour; icons ease up on press. */
+.tabbar a svg path, .nav-ico svg path { transition: fill-opacity 0.35s ease; fill: currentColor; fill-opacity: 0; }
+.tabbar a[aria-current="page"] svg path, .nav a[aria-current="page"] .nav-ico svg path { fill-opacity: 0.16; }
+.tabbar a:not(.tab-cta) svg { transition: translate 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), stroke-width 0.3s; }
+.tabbar a:not(.tab-cta):active svg { translate: 0 -2px; }
+.tabbar .tab-menu { padding-top: 3px; }
+@media (max-width: 860px) {
+  .pt-line li.now .pt-when { justify-self: start; }
+  .pt-line li { padding-top: 8px; padding-bottom: 14px; }
+  .pt-line li .pt-node { top: 22px; }
+  .pt-line li::before, .pt-line li::after { top: 32px; bottom: -8px; }
+  .pt-line p { font-size: 0.84rem; line-height: 1.45; }
+}
+@media (max-width: 860px) { .pt-line li::before, .pt-line li::after { top: 30px; bottom: -30px; z-index: 0; } .pt-line li .pt-node { z-index: 1; } }
+@media (min-width: 861px) {
+  .pt-line li.now { background: none; }
+  .pt-line li.now::before { content: ""; position: absolute; z-index: -1; inset: calc(var(--top) + 14px) 6px 0; border-radius: 18px; background: var(--pt-hi); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pt-now) 14%, transparent); opacity: 0; transition: opacity 0.6s ease 1.2s; }
+  .js .pt-panel.drawn .pt-line li.now::before, .no-js .pt-line li.now::before { opacity: 1; }
+}
