@@ -544,7 +544,7 @@ export function initEffects(): Cleanup {
     band.classList.add('live');
     // x: reel position. speed: the gentle glide, eased in and out rather than switched. push: extra
     // velocity from scrolling or a fling, which decays smoothly. lean: a softened copy for the tilt.
-    let x = 0, speed = BASE, push = 0, pool = 0, lean = 0, lastY = window.scrollY, last = performance.now();
+    let x = 0, speed = 0, push = 0, pool = 0, lean = 0, lastY = window.scrollY, last = performance.now();   // the glide eases up from standstill
     let raf = 0, visible = false, hover = false, period = 0;
     let drag = false, dragFrom = 0, dragAt = 0, pointerX = 0, samples: { t: number; x: number }[] = [];
     let centres: number[] = [], left = 0, settleTimer = 0;
@@ -555,6 +555,19 @@ export function initEffects(): Cleanup {
       left = viewport.getBoundingClientRect().left;
     };
     measure();
+    /* Images: fetched shortly before the strip is near, decoded off-screen, then faded in over a soft
+       placeholder, so nothing pops in or hitches while the reel is moving. */
+    const imgs = all<HTMLImageElement>('img', track);
+    const shown = (img: HTMLImageElement) => img.closest('.fs')?.classList.add('ld');
+    const settle = (img: HTMLImageElement) => { if (img.decode) img.decode().then(() => shown(img), () => shown(img)); else shown(img); };
+    const preload = () => imgs.forEach((img) => {
+      img.loading = 'eager';
+      if (img.complete && img.naturalWidth) settle(img);
+      else { img.addEventListener('load', () => settle(img), { once: true }); img.addEventListener('error', () => shown(img), { once: true }); }
+    });
+    const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { preload(); near.disconnect(); } }, { rootMargin: '1400px 0px' });
+    near.observe(band);
+    const failsafe = window.setTimeout(() => tiles.forEach((t) => t.classList.add('ld')), 6000);   // never leave a tile blank
     const wrap = (n: number) => { if (period <= 0) return n; n %= period; return n > 0 ? n - period : n; };
     const frame = (now: number) => {
       raf = 0;
@@ -630,7 +643,7 @@ export function initEffects(): Cleanup {
     window.addEventListener('pointercancel', up);
     window.addEventListener('resize', measure);
     disposers.push(() => {
-      io.disconnect(); cancelAnimationFrame(raf); clearTimeout(settleTimer);
+      io.disconnect(); near.disconnect(); cancelAnimationFrame(raf); clearTimeout(settleTimer); clearTimeout(failsafe);
       band.removeEventListener('pointerenter', enter); band.removeEventListener('pointerleave', leave); band.removeEventListener('pointerdown', down);
       window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up); window.removeEventListener('resize', measure);
     });
