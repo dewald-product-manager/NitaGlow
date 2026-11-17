@@ -1,6 +1,6 @@
 /** Site-wide settings. Values come from environment variables at build time. */
 
-/** Path prefix when the site is served from a sub-folder, e.g. "/Oribi_Demo" on GitHub Pages. */
+/** Path prefix when the site is served from a sub-folder. Empty on www.oribi.com.na. */
 export const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 
 /** Public address of the site, used for absolute links in social previews. */
