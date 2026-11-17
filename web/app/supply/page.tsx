@@ -102,14 +102,13 @@ export default function Page() {
             </div>
             <div className="sc-person">
               <div className="sc-id">
-                <span className="sc-avatar" aria-hidden="true">CS</span>
-                <span className="sc-who">Clifford Steyn<small>General Manager, Oribi</small></span>
+                <span className="sc-who">Buyers and orders<small>Oribi</small></span>
               </div>
               <dl className="sc-lines">
                 <div><dt>Phone</dt><dd><a href="tel:+264831666301">+264 831 666 301</a></dd></div>
               </dl>
               <div className="sc-actions">
-                <a className="btn btn-primary" href="tel:+264831666301">Call Clifford <Arrow /></a>
+                <a className="btn btn-primary" href="tel:+264831666301">Call us <Arrow /></a>
                 <button type="button" className="btn btn-line" data-mail="sales">Send an email</button>
               </div>
             </div>

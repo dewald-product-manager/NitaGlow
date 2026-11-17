@@ -29,8 +29,7 @@ export default function Page() {
               </div>
               <div className="loc reveal" style={{ "--d": ".06s" }}>
                 <h3>Buyers and orders</h3>
-                <p>Clifford Steyn, General Manager</p>
-                <p><a className="clink" href="tel:+264831666301"><span>+264 831 666 301</span></a><br /><button type="button" className="clink" data-mail="sales"><span>Email Clifford</span></button></p>
+                <p><a className="clink" href="tel:+264831666301"><span>+264 831 666 301</span></a><br /><button type="button" className="clink" data-mail="sales"><span>Email us about an order</span></button></p>
                 <span className="meta">Retailers, wholesalers and food service</span>
               </div>
               <div className="loc reveal" style={{ "--d": ".12s" }}>

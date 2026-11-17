@@ -59,7 +59,7 @@ export default function Page() {
           <div className="sec-label reveal"><b>02</b> The people behind Oribi</div>
           <h2 className="reveal" style={{ maxWidth: "22ch" }}>Finance, structuring, farming and energy, <em>at one table.</em></h2>
           <Team />
-          <p className="reveal narrow" style={{ marginTop: "32px" }}>The farm is run day to day by Clifford Steyn, General Manager, who is also the contact for buyers.<Link className="fn-link" href="/contact"><span>Contact details</span><span className="fn-arrow"><Arrow /></span></Link></p>
+          <p className="reveal narrow" style={{ marginTop: "32px" }}>The farm is run day to day by its General Manager.<Link className="fn-link" href="/contact"><span>Contact details</span><span className="fn-arrow"><Arrow /></span></Link></p>
         </div>
       </section>
       <section className="section">

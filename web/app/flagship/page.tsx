@@ -375,10 +375,10 @@ export default function Page() {
           </div>
           <div className="card buyer-card reveal">
             <span className="k">Buyers and orders</span>
-            <h3>Clifford Steyn</h3>
-            <p className="muted">General Manager</p>
+            <h3>Supply enquiries</h3>
+            <p className="muted">Retailers, wholesalers and food service</p>
             <p><a className="clink" href="tel:+264831666301"><span>+264 831 666 301</span><Arrow /></a></p>
-            <p><button type="button" className="clink" data-mail="sales"><span>Email Clifford</span><Arrow /></button></p>
+            <p><button type="button" className="clink" data-mail="sales"><span>Email us about an order</span><Arrow /></button></p>
             <p><a className="clink" href={asset("/assets/docs/oribi-product-catalogue.pdf")} download="Oribi-product-catalogue.pdf"><span>Product catalogue (PDF)</span><Arrow /></a></p>
           </div>
         </div>
