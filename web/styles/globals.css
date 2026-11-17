@@ -3824,3 +3824,19 @@ button.clink { font-weight: 500; }
 @media (max-width: 860px) { .proof-sketch { width: 190vw; right: -70vw; opacity: 0.1; } }
 @media (prefers-reduced-motion: no-preference) { .js .proof-sketch { transition: opacity 1.6s var(--ease); } }
 
+/* 142. 01 The proof: a much larger sketch, and a framed card (gradient hairline, white mat, soft outer ring) */
+.proof-sketch { top: 1.5%; right: auto; left: 50%; width: min(2400px, 185vw); translate: -46% 0; opacity: 0.15; -webkit-mask-image: radial-gradient(ellipse 58% 60% at 50% 46%, #000 38%, transparent 100%); mask-image: radial-gradient(ellipse 58% 60% at 50% 46%, #000 38%, transparent 100%); }
+@media (max-width: 860px) { .proof-sketch { width: 300vw; left: 50%; right: auto; translate: -50% 0; opacity: 0.13; } }
+.proof-panel {
+  border: 2px solid transparent;
+  background:
+    linear-gradient(var(--paper), var(--paper)) padding-box,
+    linear-gradient(135deg, rgba(0, 73, 140, 0.8), rgba(109, 181, 42, 0.65) 52%, rgba(0, 73, 140, 0.4)) border-box;
+  box-shadow:
+    0 0 0 7px rgba(255, 255, 255, 0.6),
+    0 0 0 8px rgba(14, 34, 53, 0.08),
+    0 44px 80px -46px rgba(14, 34, 53, 0.55);
+}
+.proof-panel .pp-nums { border-left: 1px solid rgba(14, 34, 53, 0.1); }
+@media (max-width: 860px) { .proof-panel { box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.6), 0 0 0 6px rgba(14, 34, 53, 0.08), 0 32px 60px -40px rgba(14, 34, 53, 0.5); } }
+
