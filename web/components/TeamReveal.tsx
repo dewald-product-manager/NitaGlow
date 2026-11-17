@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { FocusEvent as ReactFocusEvent, PointerEvent as ReactPointerEvent } from 'react';
 import { asset } from '@/lib/site';
-import { people } from '@/components/Team';
+import { people, tidy } from '@/components/Team';
 
 /**
  * The home page people row. Hover (or focus, or tap) a portrait and that person's description appears in one full-width panel
@@ -49,7 +49,7 @@ export function TeamReveal() {
             <figcaption className="body">
               <span className="role">{p.role}</span>
               <h3>{p.name}</h3>
-              <p className="mb">{p.bio}</p>
+              <p className="mb">{tidy(p.bio)}</p>
             </figcaption>
           </figure>
         ))}
@@ -65,7 +65,7 @@ export function TeamReveal() {
               <span className="role">{p.role}</span>
               <h3>{p.name}</h3>
             </div>
-            <p>{p.bio}</p>
+            <p>{tidy(p.bio)}</p>
           </div>
         ))}
       </div>

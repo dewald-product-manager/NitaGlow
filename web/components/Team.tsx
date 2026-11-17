@@ -33,6 +33,9 @@ export const people = [
   },
 ] as { slug: string; name: string; role: string; bio: string }[];
 
+/* "co-founder" must never split across two lines: a non-breaking hyphen keeps it whole (the wording is unchanged) */
+export const tidy = (text: string) => text.replace(/\bco-/g, 'co\u2011');
+
 export function Team({ bios = true }: { bios?: boolean }) {
   return (
     <div className={bios ? 'team has-bios' : 'team'}>
@@ -44,7 +47,7 @@ export function Team({ bios = true }: { bios?: boolean }) {
           <figcaption className="body">
             <span className="role">{p.role}</span>
             <h3>{p.name}</h3>
-            {bios && <p>{p.bio}</p>}
+            {bios && <p>{tidy(p.bio)}</p>}
           </figcaption>
         </figure>
       ))}

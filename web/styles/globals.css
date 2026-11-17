@@ -3850,3 +3850,22 @@ button.clink { font-weight: 500; }
 .proof-panel .pp-nums { border-left: 1px solid rgba(14, 34, 53, 0.1); }
 @media (max-width: 860px) { .proof-panel { box-shadow: 0 32px 60px -40px rgba(14, 34, 53, 0.45); } }
 
+/* 143. People, text under the portraits: a quieter, better-set caption. The label is tighter, the name sits on
+   a hairline with a short green accent that grows on hover, and the description is smaller, softer and
+   set with balanced line breaks so no line ends on a lone word or splits "co-founder". */
+.member .role { letter-spacing: 0.15em; }
+.team.has-bios .member h3 { margin-bottom: 0; line-height: 1.2; }
+.team.has-bios .member h3 + p {
+  position: relative; margin-top: 16px; padding-top: 18px; border-top: 0;
+  background: linear-gradient(var(--green), var(--green)) 0 0 / 26px 2px no-repeat, linear-gradient(var(--line), var(--line)) 0 0 / 100% 1px no-repeat;
+  color: var(--ink-2); font-size: 0.92rem; line-height: 1.72; letter-spacing: 0.002em;
+  text-wrap: pretty; hyphens: none; overflow-wrap: normal;
+  transition: background-size 0.6s var(--ease), color 0.4s var(--ease);
+}
+@media (hover: hover) {
+  .team.has-bios .member:hover h3 { color: var(--navy); }
+  .team.has-bios .member:hover h3 + p { background-size: 64px 2px, 100% 1px; color: var(--ink); }
+}
+@media (max-width: 860px) {
+  .team.has-bios .member h3 + p { margin-top: 10px; padding-top: 12px; font-size: 0.9rem; line-height: 1.65; }
+}
