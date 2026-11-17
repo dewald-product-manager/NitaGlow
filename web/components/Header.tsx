@@ -28,6 +28,10 @@ export function Header() {
           <Link className="btn btn-primary" href="/investors" data-nav="/investors">
             Partner with us <Arrow />
           </Link>
+          <p className="nav-foot">
+            <span>General enquiries</span>
+            <a href="mailto:info@oribi.com.na">info@oribi.com.na</a>
+          </p>
         </nav>
       </div>
     </header>

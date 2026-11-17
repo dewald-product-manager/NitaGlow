@@ -3420,38 +3420,6 @@ h1 em, h2 em, h3 em { font-family: var(--head); font-style: italic; font-weight:
   .pt-line li.now:hover .pt-ico { color: #fff; }
 }
 
-/* 123. Phones: the stepper turns vertical so every step is readable without sideways scrolling. Each
-   step draws its own segment of the rail in turn, and its dot fills as the segment arrives. */
-@media (max-width: 860px) {
-  .pt-rail { margin: 0; padding: 0; overflow: visible; mask-image: none; scroll-snap-type: none; }
-  .pt-scroll, .pt-scroll.show { display: none; }
-  .pt-line { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .pt-line::before, .pt-line::after { display: none; }
-  .pt-line li { display: grid; grid-template-columns: 26px 46px minmax(0, 1fr); column-gap: 12px; align-items: start; padding: 10px 12px 18px 0; text-align: left; cursor: default; scroll-snap-align: none; background: none; }
-  .pt-line li.now { background: var(--pt-hi); }
-  .pt-line li > * { grid-column: 3; }
-  .pt-line li .pt-node { grid-column: 1; grid-row: 1 / span 4; position: relative; top: 20px; left: 13px; translate: -50% -50%; }
-  .pt-line li .pt-ico { grid-column: 2; grid-row: 1 / span 4; width: 44px; height: 44px; margin: 0; }
-  .pt-line li .pt-ico svg { width: 24px; height: 24px; }
-  .pt-phase { position: static; translate: none; grid-column: 3; margin: 2px 0 6px; }
-  .pt-phase::after { display: none; }
-  .pt-when { margin-top: 2px; }
-  .pt-line h3 { margin: 5px 0 3px; font-size: 1.04rem; }
-  .pt-line p { max-width: none; -webkit-line-clamp: unset; display: block; font-size: 0.86rem; }
-  /* the rail: one segment per step, from its dot down to the next */
-  .pt-line li::before, .pt-line li::after { content: ""; position: absolute; left: 13px; top: 30px; bottom: -10px; width: 2px; margin-left: -1px; border-radius: 2px; }
-  .pt-line li:last-child::before, .pt-line li:last-child::after { display: none; }
-  .pt-line li::before { background: var(--pt-rule); }
-  .pt-line li::after { background: linear-gradient(180deg, var(--pt-done), color-mix(in srgb, var(--pt-done) 60%, var(--pt-now))); transform-origin: top; transform: scaleY(0); }
-  .pt-line li.now::after, .pt-line li:not(.done)::after { display: none; }
-  .js .pt-panel.drawn .pt-line li.done::after { transform: scaleY(1); transition: transform 0.32s linear calc(0.2s + 0.32s * var(--i)); }
-  .no-js .pt-line li.done::after { transform: scaleY(1); }
-  .js .pt-panel.drawn .pt-line li.done .pt-node { transition-delay: 0s, calc(0.2s + 0.32s * var(--i)), calc(0.2s + 0.32s * var(--i)), 0s; }
-  .js .pt-panel.drawn .pt-line li.now .pt-node { transition-delay: calc(0.2s + 0.32s * var(--now)), calc(0.2s + 0.32s * var(--now)), 0s, 0s; animation-delay: calc(0.9s + 0.32s * var(--now)); }
-  .pt-line li.now .pt-ico { transition-delay: calc(0.25s + 0.32s * var(--now)); }
-  .js .ptrack .pt-line li { translate: 0 8px; transition: opacity 0.5s ease calc(0.06s * var(--i) + 0.05s), translate 0.6s cubic-bezier(0.22, 1, 0.36, 1) calc(0.06s * var(--i) + 0.05s); }
-}
-
 /* 124. Phones: a menu button in the header too, top right, as a round glass button. */
 @media (max-width: 860px) {
   .site-header .menu-btn { display: grid; place-items: center; margin-left: auto; width: 44px; height: 44px; border-radius: 50%; background: rgba(255, 255, 255, 0.14); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.24); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: #fff; transition: background-color 0.3s, box-shadow 0.3s, scale 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
@@ -3471,16 +3439,49 @@ h1 em, h2 em, h3 em { font-family: var(--head); font-style: italic; font-weight:
 .tabbar a:not(.tab-cta) svg { transition: translate 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), stroke-width 0.3s; }
 .tabbar a:not(.tab-cta):active svg { translate: 0 -2px; }
 .tabbar .tab-menu { padding-top: 3px; }
-@media (max-width: 860px) {
-  .pt-line li.now .pt-when { justify-self: start; }
-  .pt-line li { padding-top: 8px; padding-bottom: 14px; }
-  .pt-line li .pt-node { top: 22px; }
-  .pt-line li::before, .pt-line li::after { top: 32px; bottom: -8px; }
-  .pt-line p { font-size: 0.84rem; line-height: 1.45; }
-}
-@media (max-width: 860px) { .pt-line li::before, .pt-line li::after { top: 30px; bottom: -30px; z-index: 0; } .pt-line li .pt-node { z-index: 1; } }
 @media (min-width: 861px) {
   .pt-line li.now { background: none; }
   .pt-line li.now::before { content: ""; position: absolute; z-index: -1; inset: calc(var(--top) + 14px) 6px 0; border-radius: 18px; background: var(--pt-hi); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pt-now) 14%, transparent); opacity: 0; transition: opacity 0.6s ease 1.2s; }
   .js .pt-panel.drawn .pt-line li.now::before, .no-js .pt-line li.now::before { opacity: 1; }
 }
+
+/* 126. Phone polish. The tab bar tucks away completely (the raised mark included) and returns with a
+   light spring; the mark sits evenly in its notch; the current tab has a soft pill behind its icon;
+   the menu sheet gets rounded, tinted rows, a clearer handle and a quiet contact line; stacked
+   buttons fill the width. */
+.nav-foot { display: none; }
+@media (max-width: 860px) {
+  .tabbar { transition: translate 0.6s cubic-bezier(0.34, 1.32, 0.64, 1), opacity 0.35s var(--ease); }
+  .tabbar.tb-hide { translate: -50% calc(100% + 76px + env(safe-area-inset-bottom)); opacity: 0; pointer-events: none; transition: translate 0.45s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s var(--ease); }
+
+  /* the notch follows the mark with an even margin all round */
+  .tabbar::before, .tabbar::after { -webkit-mask: radial-gradient(circle 34px at 50% -2px, transparent 33px, #000 34px); mask: radial-gradient(circle 34px at 50% -2px, transparent 33px, #000 34px); }
+  .tab-cta-dot { top: -29px; }
+  /* the bar's shadow is its own unmasked layer (a box-shadow is never painted inside its box), so the notch stays clean */
+  .tabbar { filter: none; }
+  .tabbar::before { box-shadow: inset 0 0 0 1px rgba(4, 32, 61, 0.06); }
+  .tabbar::after { z-index: -2; -webkit-mask: none; mask: none; box-shadow: 0 2px 6px rgba(3, 26, 49, 0.1), 0 14px 28px -6px rgba(3, 26, 49, 0.2); }
+
+  /* soft pill behind the current tab's icon; it also answers a press */
+  .tabbar a:not(.tab-cta)::before { display: block; top: 9px; width: 50px; height: 30px; margin-left: -25px; background: rgba(26, 143, 224, 0.12); }
+  .tabbar a[aria-current="page"]:not(.tab-cta)::before { opacity: 1; scale: 1; }
+  .tabbar a:not(.tab-cta):active::before { opacity: 0.7; scale: 1; }
+}
+@media (max-width: 1040px) {
+  .nav { border-radius: 28px 28px 0 0; padding-top: 32px; box-shadow: 0 -28px 64px -26px rgba(3, 26, 49, 0.5), 0 -1px 0 rgba(255, 255, 255, 0.5); }
+  .nav::before { top: 10px; width: 44px; height: 5px; margin-left: -22px; background: rgba(4, 32, 61, 0.16); }
+  .nav > a:not(.btn) { margin: 0 -8px; padding: 8px 10px 8px 8px; border-bottom: 0; border-radius: 18px; }
+  .nav > a:not(.btn):active { background: rgba(26, 143, 224, 0.12); }
+  .nav > a[aria-current="page"]:not(.btn) { background: rgba(26, 143, 224, 0.1); }
+  .nav-ico { width: 44px; height: 44px; border-radius: 14px; }
+  .nav a.btn { margin-top: 16px; padding: 17px 24px; border-radius: 16px; }
+  .nav p.nav-foot { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 8px; margin: 16px 0 0; font: 400 0.82rem/1.5 var(--font); color: var(--ink-3); opacity: 0; transition: opacity 0.5s var(--ease) 0.35s; }
+  .nav.open p.nav-foot { opacity: 1; }
+  .nav p.nav-foot a { display: inline; margin: 0; padding: 0; border: 0; border-radius: 4px; background: none; color: var(--navy); font: 600 0.82rem/1.5 var(--font); letter-spacing: 0; opacity: 1; transform: none; }
+}
+@media (max-width: 860px) {
+  .cta-band .actions { align-items: stretch; width: 100%; }
+  .cta-band .actions .btn { justify-content: center; }
+  .btn-line.reveal { display: flex; width: 100%; justify-content: center; }
+}
+@media (max-width: 560px) { .nf-chip { letter-spacing: 0.1em; font-size: 0.62rem; } }
