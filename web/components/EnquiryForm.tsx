@@ -2,28 +2,32 @@ import { Arrow } from './Arrow';
 import { enquiryApi } from '@/lib/site';
 
 const types = ['Investor', 'Development finance institution', 'Operator', 'Grower', 'Off-taker', 'Press', 'Other'];
-const interests = ['A project in development', 'The Okahandja farm', 'Buying Oribi produce', 'Visiting the farm', 'Something else'];
+const interests = ['Our projects', 'The Okahandja farm', 'Buying Oribi produce', 'Visiting the farm', 'Something else'];
 
 export function EnquiryForm() {
   return (
     <form className="form reveal" id="enquiry" noValidate data-endpoint={enquiryApi}>
+      <div className="ef-intro">
+        <h3>Tell us what you have in mind</h3>
+        <p>A few lines are enough. A member of the Oribi team will reply to you personally.</p>
+      </div>
       <div className="row">
         <div>
           <label htmlFor="f-name">Name</label>
-          <input id="f-name" name="name" required autoComplete="name" />
+          <input id="f-name" name="name" required autoComplete="name" placeholder="Your full name" />
           <div className="err" aria-live="polite" />
         </div>
         <div>
-          <label htmlFor="f-org">Organisation</label>
-          <input id="f-org" name="organisation" autoComplete="organization" />
+          <label htmlFor="f-org">Organisation <span className="ef-opt">Optional</span></label>
+          <input id="f-org" name="organisation" autoComplete="organization" placeholder="Company, fund or farm" />
         </div>
       </div>
       <div>
         <label htmlFor="f-email">Email</label>
-        <input id="f-email" name="email" type="email" required autoComplete="email" />
+        <input id="f-email" name="email" type="email" required autoComplete="email" placeholder="name@company.com" />
         <div className="err" aria-live="polite" />
       </div>
-      <div className="row">
+      <div className="row stack">
         <div>
           <label htmlFor="f-type">I am</label>
           <select id="f-type" name="type" defaultValue={types[0]}>
@@ -42,8 +46,8 @@ export function EnquiryForm() {
         </div>
       </div>
       <div>
-        <label htmlFor="f-msg">Your message</label>
-        <textarea id="f-msg" name="message" />
+        <label htmlFor="f-msg">Your message <span className="ef-opt">Optional</span></label>
+        <textarea id="f-msg" name="message" placeholder="What would you like to discuss? For example, a project you are interested in, your timing, or a question for us." />
       </div>
       <div className="hp" aria-hidden="true">
         <label htmlFor="f-web">Website</label>

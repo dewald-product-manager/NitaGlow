@@ -51,7 +51,7 @@ export default function Page() {
               <p>Run it, supply Namibian customers, and carry what we learn into the next project.</p>
             </li>
           </ol>
-          <p className="reveal narrow" style={{ marginTop: "32px" }}>The first project is the Okahandja farm, one of the largest aquaponics facilities in Africa, with 9,800 m² under cover. It began supplying Namibian retailers in late 2023. Potato processing and a fish project are in development. <Link href="/projects">See the projects.</Link></p>
+          <p className="reveal narrow" style={{ marginTop: "32px" }}>The first project is the Okahandja farm, one of the largest aquaponics facilities in Africa, with 9,800 m² under cover. It began supplying Namibian retailers in late 2023. Potato processing and fish feed production are in development. <Link href="/projects">See the projects.</Link></p>
         </div>
       </section>
       <section className="section tint">
@@ -142,7 +142,7 @@ export default function Page() {
             <li className="reveal" style={{ "--d": ".24s" }}>
               <span className="tl-when">Next</span>
               <h3>The next project</h3>
-              <p>Potato processing and a fish project are in development. <Link href="/projects">See the projects.</Link></p>
+              <p>Potato processing and fish feed production are in development. <Link href="/projects">See the projects.</Link></p>
             </li>
           </ol>
         </div>

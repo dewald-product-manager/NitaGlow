@@ -7,7 +7,7 @@ import { asset } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Projects: the Okahandja farm and what comes next | Oribi',
-  description: 'Every Oribi project starts with an import gap that has been sized. The Okahandja farm is operating; potato processing and a fish project are in development. See the milestones and dates for each project.',
+  description: 'Every Oribi project starts with an import gap that has been sized. The Okahandja farm is operating; potato processing and fish feed production are in development. See the milestones and dates for each project.',
 };
 
 export default function Page() {
@@ -68,7 +68,7 @@ export default function Page() {
               <div className="pj-mark" aria-hidden="true"><img src={asset("/assets/img/fish-icon.png")} alt="" width={72} height={72} /></div>
               <div className="pj-body">
                 <span className="pj-stage"><i aria-hidden="true" />In development</span>
-                <h3>Fish project</h3>
+                <h3>Fish feed production</h3>
                 <p>Feasibility is complete. The project is in development and we are looking for technical industry partners. Funding is targeted for 2028/2029.</p>
                 <div className="pj-links">
                   <Link className="btn btn-primary" href="/contact?as=investor#enquiry">Talk to us about this project <Arrow /></Link>

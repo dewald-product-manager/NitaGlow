@@ -54,7 +54,8 @@ export const projects: Project[] = [
   },
   {
     id: 'fish',
-    name: 'Fish project',
+    name: 'Fish feed production',
+    short: 'Fish feed',
     status: 'In development',
     summary: 'Feasibility is complete. Now looking for technical industry partners. Funding is targeted for 2028/2029.',
     mark: '/assets/img/fish-icon.png',
@@ -101,7 +102,7 @@ function Feature({ id }: { id: string }) {
       <article className="next-feature">
         <div className="nf-body">
           <span className="nf-chip"><i aria-hidden="true" />Project · In development</span>
-          <h3>Fish project</h3>
+          <h3>Fish feed production</h3>
           <p>Feasibility is complete. The project is in development and we are looking for technical industry partners. Funding is targeted for 2028/2029.</p>
           <div className="nf-actions">
             <Link className="btn btn-primary" href="/contact?as=investor#enquiry">Talk to us about this project <Arrow /></Link>
