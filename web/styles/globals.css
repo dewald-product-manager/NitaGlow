@@ -3919,3 +3919,47 @@ button.clink { font-weight: 500; }
 .form .row.stack { grid-template-columns: minmax(0, 1fr); }
 .form select { padding-right: 38px; text-overflow: ellipsis; }
 @media (max-width: 860px) { .form .ef-intro { padding-bottom: 14px; } }
+
+
+/* 146 · Project timelines on phones: a vertical timeline instead of a sideways rail. Every step is in view,
+   so nothing needs swiping; an icon on a line down the left, the date, title and note beside it. The current
+   step keeps its green icon and date tag, finished steps a navy (white on navy) line and a tick. The phase
+   labels (Phase 1A, Phase 1B) sit in the flow above the step that starts each phase. Desktop is unchanged. */
+.pt-ph { display: none; }
+@media (max-width: 860px) {
+  .pt-panel .pt-rail { margin: 30px 0 0; padding: 0; overflow: visible; mask-image: none; -webkit-mask-image: none; scroll-snap-type: none; }
+  .pt-panel .pt-scroll, .pt-panel .pt-scroll.show { display: none; }
+  .ptrack .pt-line { --ph: 34px; display: block; margin: 0; padding: 0; }
+  .ptrack .pt-line::before, .ptrack .pt-line::after, .ptrack .pt-line li.pt-focus, .ptrack .pt-line li.pt-band { display: none !important; }
+  .ptrack .pt-line li { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 16px; row-gap: 0; align-items: start; justify-items: start; padding: 0 0 26px; text-align: left; cursor: auto; scroll-snap-align: none; border-radius: 0; }
+  .ptrack .pt-line li:last-child { padding-bottom: 0; }
+  .ptrack .pt-line li .pt-node { display: none; }
+  .ptrack .pt-line li .pt-ico { grid-column: 1; grid-row: 2 / span 3; width: 44px; height: 44px; margin: 0; }
+  .ptrack .pt-line li .pt-ico svg { width: 24px; height: 24px; }
+  .ptrack .pt-line li .pt-ph { grid-column: 2; grid-row: 1; display: flex; align-items: center; gap: 10px; align-self: stretch; width: 100%; height: var(--ph); font: 600 0.62rem/1 var(--font); letter-spacing: 0.18em; text-transform: uppercase; color: var(--pt-now-ink); }
+  .ptrack .pt-line li .pt-ph::after { content: ""; flex: 1; height: 1px; background: var(--pt-rule); }
+  .ptrack .pt-line li .pt-when { grid-column: 2; grid-row: 2; margin-top: 3px; }
+  .ptrack .pt-line li.now .pt-when { margin-top: 0; }
+  .ptrack .pt-line li h3 { grid-column: 2; grid-row: 3; margin: 6px 0 3px; font-size: 1.06rem; }
+  .ptrack .pt-line li p { grid-column: 2; grid-row: 4; max-width: 34ch; font-size: 0.88rem; line-height: 1.5; display: block; -webkit-line-clamp: unset; overflow: visible; }
+  .ptrack .pt-line li.now h3 { color: var(--pt-ink); }
+  /* the line from this step's icon down to the next one: a faint rail, with the finished part drawn over it */
+  .ptrack .pt-line li::before, .ptrack .pt-line li::after { content: ""; position: absolute; left: 20.5px; top: 44px; bottom: 0; width: 3px; border-radius: 3px; display: block; opacity: 1; background: var(--pt-rule); }
+  .ptrack .pt-line li:has(.pt-ph)::before, .ptrack .pt-line li:has(.pt-ph)::after { top: calc(44px + var(--ph)); }
+  .ptrack .pt-line li:has(+ li .pt-ph)::before, .ptrack .pt-line li:has(+ li .pt-ph)::after { bottom: calc(-1 * var(--ph)); }
+  .ptrack .pt-line li:last-child::before, .ptrack .pt-line li:last-child::after { display: none; }
+  .ptrack .pt-line li::before { z-index: 1; background: var(--pt-done); transform-origin: top; }
+  .ptrack .pt-line li:not(.done)::before { display: none; }
+  .ptrack .pt-line li.done:has(+ li.now)::before { background: linear-gradient(180deg, var(--pt-done), var(--pt-now)); }
+  .js .ptrack .pt-line li.done::before { transform: scaleY(0); transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) calc(0.14s * var(--i) + 0.25s); }
+  .js .ptrack .pt-panel.drawn .pt-line li.done::before { transform: scaleY(1); }
+  /* the icon chips sit over the line */
+  .ptrack .pt-line li .pt-ico { position: relative; z-index: 2; }
+  .ptrack .pt-line li:not(.done):not(.now) .pt-ico { background: var(--paper); }
+  .section.navy .ptrack .pt-line li:not(.done):not(.now) .pt-ico { background: var(--navy-ink); }
+  .ptrack .pt-line li.done .pt-ico { background: color-mix(in srgb, var(--pt-chip) 100%, var(--paper)); }
+  .section.navy .ptrack .pt-line li.done .pt-ico { background: color-mix(in srgb, #fff 12%, var(--navy-ink)); }
+}
+@media (max-width: 860px) and (prefers-reduced-motion: reduce) {
+  .js .ptrack .pt-line li.done::before { transform: none; transition: none; }
+}

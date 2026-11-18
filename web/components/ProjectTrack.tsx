@@ -184,6 +184,7 @@ export function ProjectTrack({ feature = false }: { feature?: boolean }) {
               ))}
               {p.steps.map((s, j) => (
                 <li key={j} className={j < p.now ? 'done' : j === p.now ? 'now' : undefined} style={{ gridColumn: j + 1, gridRow: 1, '--i': j } as React.CSSProperties} aria-current={j === p.now ? 'step' : undefined}>
+                  {s.phase && <span className="pt-ph" aria-hidden="true">{s.phase}</span>}
                   <span className="pt-node" aria-hidden="true" />
                   <span className="pt-ico" aria-hidden="true">
                     <NavIcon name={s.ico} size={30} />
