@@ -1,6 +1,7 @@
 import { Arrow } from './Arrow';
 import { enquiryApi } from '@/lib/site';
 
+const turnstileSiteKey = enquiryApi ? process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? '' : '';
 const types = ['Investor', 'Development finance institution', 'Operator', 'Grower', 'Off-taker', 'Press', 'Other'];
 const interests = ['Our projects', 'The Okahandja farm', 'Buying Oribi produce', 'Visiting the farm', 'Something else'];
 
@@ -53,6 +54,9 @@ export function EnquiryForm() {
         <label htmlFor="f-web">Website</label>
         <input id="f-web" name="website" tabIndex={-1} autoComplete="off" />
       </div>
+      {turnstileSiteKey ? (
+        <div className="cf-turnstile" data-sitekey={turnstileSiteKey} data-action="enquiry" data-size="flexible" />
+      ) : null}
       <button className="btn btn-primary" type="submit">
         Send enquiry <Arrow />
       </button>

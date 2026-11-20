@@ -1,5 +1,6 @@
 package na.com.oribi.api;
 
+import java.util.ArrayDeque;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -24,7 +25,11 @@ final class Json {
     private Json() {}
 
     static Map<String, String> parseFlatObject(String text) throws ParseException {
-        return new Reader(text).readObject();
+        return new Reader(text).readObject(false);
+    }
+
+    static Map<String, String> parseFlatObjectIgnoringNestedValues(String text) throws ParseException {
+        return new Reader(text).readObject(true);
     }
 
     static String write(Map<String, ?> map) {
@@ -88,7 +93,7 @@ final class Json {
             this.s = s == null ? "" : s;
         }
 
-        Map<String, String> readObject() throws ParseException {
+        Map<String, String> readObject(boolean ignoreNestedValues) throws ParseException {
             Map<String, String> out = new LinkedHashMap<>();
             skipWs();
             expect('{');
@@ -103,7 +108,7 @@ final class Json {
                 skipWs();
                 expect(':');
                 skipWs();
-                String value = readScalar();
+                String value = readScalar(ignoreNestedValues);
                 if (value != null) out.put(key, value);
                 skipWs();
                 char c = next();
@@ -118,10 +123,14 @@ final class Json {
             return out;
         }
 
-        private String readScalar() throws ParseException {
+        private String readScalar(boolean ignoreNestedValues) throws ParseException {
             char c = peek();
             if (c == '"') return readString();
-            if (c == '{' || c == '[') throw new ParseException("Nested values are not accepted");
+            if (c == '{' || c == '[') {
+                if (!ignoreNestedValues) throw new ParseException("Nested values are not accepted");
+                skipNestedValue();
+                return null;
+            }
             int start = i;
             while (i < s.length() && ",} \t\r\n".indexOf(s.charAt(i)) < 0) i++;
             String raw = s.substring(start, i);
@@ -129,6 +138,31 @@ final class Json {
             if (raw.equals("true") || raw.equals("false")) return raw;
             if (raw.matches("-?(0|[1-9]\\d*)(\\.\\d+)?([eE][+-]?\\d+)?")) return raw;
             throw new ParseException("Invalid value at position " + start);
+        }
+
+        private void skipNestedValue() throws ParseException {
+            ArrayDeque<Character> closers = new ArrayDeque<>();
+            char opening = next();
+            closers.push(opening == '{' ? '}' : ']');
+            boolean inString = false;
+            boolean escaped = false;
+            while (i < s.length() && !closers.isEmpty()) {
+                char c = s.charAt(i++);
+                if (inString) {
+                    if (escaped) escaped = false;
+                    else if (c == '\\') escaped = true;
+                    else if (c == '"') inString = false;
+                } else if (c == '"') {
+                    inString = true;
+                } else if (c == '{') {
+                    closers.push('}');
+                } else if (c == '[') {
+                    closers.push(']');
+                } else if (c == '}' || c == ']') {
+                    if (closers.pop() != c) throw new ParseException("Mismatched nested value");
+                }
+            }
+            if (!closers.isEmpty() || inString) throw new ParseException("Unterminated nested value");
         }
 
         private String readString() throws ParseException {

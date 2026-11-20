@@ -20,13 +20,16 @@ final class EnquiryHandler implements HttpHandler {
     private final EnquiryStore store;
     private final Notifier notifier;
     private final Mailer mailer;
+    private final TurnstileVerifier turnstile;
 
-    EnquiryHandler(Config config, RateLimiter limiter, EnquiryStore store, Notifier notifier, Mailer mailer) {
+    EnquiryHandler(Config config, RateLimiter limiter, EnquiryStore store, Notifier notifier, Mailer mailer,
+            TurnstileVerifier turnstile) {
         this.config = config;
         this.limiter = limiter;
         this.store = store;
         this.notifier = notifier;
         this.mailer = mailer;
+        this.turnstile = turnstile;
     }
 
     @Override
@@ -94,6 +97,16 @@ final class EnquiryHandler implements HttpHandler {
             Map<String, String> errors = enquiry.validate();
             if (!errors.isEmpty()) {
                 Http.json(ex, 422, Map.of("error", "Please check the highlighted fields.", "errors", errors));
+                return;
+            }
+
+            TurnstileVerifier.Result challenge = turnstile.verify(fields.get("cf-turnstile-response"), ip);
+            if (challenge == TurnstileVerifier.Result.REJECTED) {
+                Http.json(ex, 403, Map.of("error", "Please complete the security check.", "code", "challenge_failed"));
+                return;
+            }
+            if (challenge == TurnstileVerifier.Result.UNAVAILABLE) {
+                Http.json(ex, 503, Map.of("error", "The security check is temporarily unavailable. Please try again."));
                 return;
             }
 

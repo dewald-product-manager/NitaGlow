@@ -34,13 +34,17 @@ public final class Application {
 
     /** Starts the server; a port of 0 picks a free port, which tests rely on. */
     static Application start(Config config) throws IOException {
+        return start(config, new TurnstileVerifier(config.turnstileSecret(), config.allowedOrigins()));
+    }
+
+    static Application start(Config config, TurnstileVerifier turnstile) throws IOException {
         RateLimiter limiter = new RateLimiter(config.rateLimitRequests(), config.rateLimitWindow());
         EnquiryStore store = new EnquiryStore(config.dataDir());
         Notifier notifier = new Notifier(config.notifyWebhookUrl(), config.notifyWebhookToken());
         Mailer mailer = new Mailer(config.mail());
 
         HttpServer server = HttpServer.create(new InetSocketAddress(config.port()), 0);
-        server.createContext("/api/enquiries", new EnquiryHandler(config, limiter, store, notifier, mailer));
+        server.createContext("/api/enquiries", new EnquiryHandler(config, limiter, store, notifier, mailer, turnstile));
         server.createContext("/health", ex -> {
             try {
                 Http.json(ex, 200, Map.of("status", "ok"));

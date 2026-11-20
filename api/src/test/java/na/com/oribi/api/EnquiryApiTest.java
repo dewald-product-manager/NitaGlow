@@ -4,12 +4,14 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.net.URI;
+import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Map;
+import java.util.Set;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -78,6 +80,23 @@ class EnquiryApiTest {
         HttpResponse<String> res = post(ORIGIN, "application/json",
                 "{\"name\":\"Bot\",\"email\":\"bot@spam.io\",\"website\":\"http://spam\"}");
         assertEquals(201, res.statusCode());
+        assertTrue(Files.notExists(dir.resolve("enquiries.jsonl")));
+    }
+
+    @Test
+    void requiresServerVerifiedChallengeWhenConfigured() throws Exception {
+        app.stop();
+        app = Application.start(
+                Config.from(Map.of(
+                        "PORT", "0",
+                        "ALLOWED_ORIGINS", ORIGIN,
+                        "DATA_DIR", dir.toString(),
+                        "TURNSTILE_SECRET_KEY", "test-secret")),
+                new TurnstileVerifier("test-secret", Set.of(ORIGIN), URI.create("https://127.0.0.1/unused")));
+
+        HttpResponse<String> res = post(ORIGIN, "application/json",
+                "{\"name\":\"Jo Bloggs\",\"email\":\"jo@fund.one\"}");
+        assertEquals(403, res.statusCode());
         assertTrue(Files.notExists(dir.resolve("enquiries.jsonl")));
     }
 

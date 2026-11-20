@@ -18,6 +18,7 @@ public record Config(
         int rateLimitRequests,
         Duration rateLimitWindow,
         int maxBodyBytes,
+        String turnstileSecret,
         Mail mail) {
 
     /** Outgoing email for enquiry notifications. Off while {@code host} is null. */
@@ -46,6 +47,7 @@ public record Config(
                 intOf(env, "RATE_LIMIT_REQUESTS", 5),
                 Duration.ofMinutes(intOf(env, "RATE_LIMIT_WINDOW_MINUTES", 10)),
                 intOf(env, "MAX_BODY_BYTES", 16 * 1024),
+                blankToNull(env.get("TURNSTILE_SECRET_KEY")),
                 mailOf(env));
     }
 

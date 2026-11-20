@@ -5,6 +5,11 @@
  */
 import { inboxFor, mailHref } from './mail';
 
+declare global {
+  interface Window {
+    turnstile?: { reset: () => void };
+  }
+}
 
 const MESSAGES = {
   name: 'Please tell us your name.',
@@ -14,6 +19,8 @@ const MESSAGES = {
   sent: 'Thank you. Your enquiry has reached the team, and one of us will reply personally.',
   mail: 'Your email app should now open with the request written out. Press send and it reaches the Oribi team.',
   failed: 'Something went wrong on our side. Please try again in a moment, or use the contact page.',
+  challenge: 'Please complete the security check before sending your enquiry.',
+  challengeUnavailable: 'The security check is temporarily unavailable. Please try again shortly.',
 };
 
 const LABELS: Record<string, string> = {
@@ -107,15 +114,29 @@ export function initEnquiryForm(): () => void {
       });
       if (res.status === 201) {
         form.reset();
+        window.turnstile?.reset();
         show(MESSAGES.sent, 'ok');
+      } else if (res.status === 403) {
+        const body = (await res.json()) as { code?: string };
+        if (body.code === 'challenge_failed') {
+          window.turnstile?.reset();
+          show(MESSAGES.challenge, 'bad');
+        } else show(MESSAGES.failed, 'bad');
+      } else if (res.status === 503) {
+        window.turnstile?.reset();
+        show(MESSAGES.challengeUnavailable, 'bad');
       } else if (res.status === 422) {
         const body = (await res.json()) as { errors?: Record<string, string> };
         Object.entries(body.errors ?? {}).forEach(([k, v]) => fieldError(k, v));
         show('Please check the highlighted fields.', 'bad');
       } else if (res.status === 429) {
         show('We have received several enquiries from this connection. Please try again shortly.', 'bad');
-      } else show(MESSAGES.failed, 'bad');
+      } else {
+        window.turnstile?.reset();
+        show(MESSAGES.failed, 'bad');
+      }
     } catch {
+      window.turnstile?.reset();
       show(MESSAGES.failed, 'bad');
     } finally {
       button?.removeAttribute('disabled');
