@@ -25,7 +25,7 @@ final class Http {
         byte[] bytes = Json.write(body).getBytes(StandardCharsets.UTF_8);
         ex.getResponseHeaders().set("Content-Type", "application/json; charset=utf-8");
         ex.getResponseHeaders().set("Cache-Control", "no-store");
-        ex.getResponseHeaders().set("X-Content-Type-Options", "nosniff");
+        securityHeaders(ex);
         ex.sendResponseHeaders(status, bytes.length);
         try (OutputStream out = ex.getResponseBody()) {
             out.write(bytes);
@@ -33,7 +33,17 @@ final class Http {
     }
 
     static void empty(HttpExchange ex, int status) throws IOException {
+        securityHeaders(ex);
         ex.sendResponseHeaders(status, -1);
+    }
+
+    private static void securityHeaders(HttpExchange ex) {
+        var headers = ex.getResponseHeaders();
+        headers.set("X-Content-Type-Options", "nosniff");
+        headers.set("X-Frame-Options", "DENY");
+        headers.set("Referrer-Policy", "no-referrer");
+        headers.set("Content-Security-Policy", "default-src 'none'; frame-ancestors 'none'");
+        headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=()");
     }
 
     static String readBody(HttpExchange ex, int maxBytes) throws IOException {

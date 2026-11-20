@@ -59,7 +59,7 @@ final class EnquiryHandler implements HttpHandler {
             }
 
             String type = ex.getRequestHeaders().getFirst("Content-Type");
-            if (type == null || !type.toLowerCase().startsWith("application/json")) {
+            if (type == null || !type.split(";", 2)[0].trim().equalsIgnoreCase("application/json")) {
                 Http.json(ex, 415, Map.of("error", "Send the enquiry as application/json."));
                 return;
             }

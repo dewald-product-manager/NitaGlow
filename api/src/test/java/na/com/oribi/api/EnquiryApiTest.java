@@ -51,6 +51,9 @@ class EnquiryApiTest {
                 "{\"name\":\"Jo Bloggs\",\"email\":\"jo@fund.one\",\"type\":\"Investor\",\"region\":\"Namibia\"}");
         assertEquals(201, res.statusCode());
         assertEquals(ORIGIN, res.headers().firstValue("Access-Control-Allow-Origin").orElse(""));
+        assertEquals("nosniff", res.headers().firstValue("X-Content-Type-Options").orElse(""));
+        assertEquals("DENY", res.headers().firstValue("X-Frame-Options").orElse(""));
+        assertEquals("no-store", res.headers().firstValue("Cache-Control").orElse(""));
         String saved = Files.readString(dir.resolve("enquiries.jsonl"));
         assertTrue(saved.contains("\"email\":\"jo@fund.one\""));
     }
@@ -66,6 +69,7 @@ class EnquiryApiTest {
     void refusesUnknownOriginsAndWrongContentTypes() throws Exception {
         assertEquals(403, post("https://evil.example", "application/json", "{}").statusCode());
         assertEquals(415, post(ORIGIN, "text/plain", "{}").statusCode());
+        assertEquals(415, post(ORIGIN, "application/jsonp", "{}").statusCode());
         assertEquals(400, post(ORIGIN, "application/json", "{bad").statusCode());
     }
 

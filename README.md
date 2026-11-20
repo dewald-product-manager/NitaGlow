@@ -28,6 +28,8 @@ Settings (build time, see `.env.example`):
 | `NEXT_PUBLIC_SITE_URL` | Public address, used for social previews. |
 | `NEXT_PUBLIC_ENQUIRY_API` | Address of the enquiry API. While empty, the form opens a ready-written email to accounts@oribi.com.na instead. |
 
+Cloudflare serves the security headers in `public/_headers`. Its Content Security Policy permits the production enquiry API at `https://api.oribi.com.na`; if `NEXT_PUBLIC_ENQUIRY_API` points to another host, update `connect-src` in that file to match. The policy allows inline scripts because the static Next.js export uses them for hydration.
+
 Layout of the code:
 
 - `app/` one folder per page, plus the shared layout, page template and 404 page
@@ -76,6 +78,7 @@ A small Java 21 service with no third-party runtime dependencies (JDK HTTP serve
 - `POST /api/enquiries` validates the enquiry, applies a per-connection rate limit, saves it to `enquiries.jsonl`, emails it to accounts@oribi.com.na and, if set, forwards it to a webhook
 - `GET /health` returns `{"status":"ok"}`
 - Cross-origin requests are accepted only from `ALLOWED_ORIGINS`
+- JSON responses are non-cacheable and API responses include browser security headers
 - A hidden form field filters out most automated submissions
 
 ```bash
@@ -103,6 +106,8 @@ docker build -t oribi-api . && docker run -p 8080:8080 -e ALLOWED_ORIGINS=https:
 | `TRUST_PROXY` | `false` | Read the visitor address from `CF-Connecting-IP` or `X-Forwarded-For` when behind a proxy |
 | `RATE_LIMIT_REQUESTS` | `5` | Enquiries allowed per connection per window |
 | `RATE_LIMIT_WINDOW_MINUTES` | `10` | Length of the rate-limit window |
+
+The in-memory rate limit and honeypot reduce basic automated spam; they are not proof that a request is human and do not stop distributed bot traffic. For stronger bot protection, put the API behind a managed WAF or add a server-verified challenge such as Cloudflare Turnstile.
 
 Every enquiry is written to the file before it is emailed or sent to the webhook, so nothing is lost if either is down. Failed emails are retried three times.
 
