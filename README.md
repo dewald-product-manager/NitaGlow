@@ -31,6 +31,10 @@ Settings (build time, see `.env.example`):
 
 Cloudflare serves the security headers in `public/_headers`. Its Content Security Policy permits the production enquiry API at `https://api.oribi.com.na`; if `NEXT_PUBLIC_ENQUIRY_API` points to another host, update `connect-src` in that file to match. The policy allows inline scripts because the static Next.js export uses them for hydration.
 
+The generated `robots.txt` and `sitemap.xml` support indexing at the configured site URL. Search engines and AI answer/search agents can index and cite public pages, while known model-training crawlers are asked not to crawl them. Robots directives are advisory. For stronger enforcement, use Cloudflare AI Crawl Control for the `oribi.com.na` zone: block the training crawlers you want to exclude, allow search/answer crawlers, and enable robots.txt enforcement. Edge rules can block identified crawlers, not every bot or copied page. Since this site is public, its rendered pages and downloaded assets remain visible and copyable to visitors; do not put confidential information in them.
+
+After deployment, the domain owner can submit `/sitemap.xml` through verified Google Search Console and Bing Webmaster Tools accounts. Generating the sitemap does not submit it automatically or guarantee indexing or rankings. Keep the route list in `app/sitemap.ts` in sync when adding or removing pages.
+
 Layout of the code:
 
 - `app/` one folder per page, plus the shared layout, page template and 404 page

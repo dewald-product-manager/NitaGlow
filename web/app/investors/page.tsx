@@ -7,8 +7,17 @@ import { NextUp } from '@/components/NextUp';
 import { asset } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'Partner with us | Oribi',
-  description: 'Oribi works with investors, development finance institutions, operators, growers and off-takers on local production and processing that replaces imports. Every partnership starts with a conversation.',
+  title: 'Investors and partners | Oribi Namibia',
+  description: 'Explore Oribi in Namibia: an operating aquaponic farm and food-production and processing projects in development. Connect about investment and partnerships.',
+  alternates: { canonical: asset('/investors') },
+  openGraph: {
+    type: 'website',
+    siteName: 'Oribi',
+    title: 'Investors and partners | Oribi Namibia',
+    description: 'Explore the Okahandja farm, projects in development and partnerships in Namibian food production and processing.',
+    url: asset('/investors'),
+    images: [asset('/assets/img/farm-illustration-og.jpg')],
+  },
 };
 
 export default function Page() {
