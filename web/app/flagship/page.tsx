@@ -74,7 +74,7 @@ export default function Page() {
           <p className="muted reveal narrow">Everything the product needs is on one farm, so nothing waits on a supplier or a truck.</p>
           <div className="map reveal-img" style={{ marginTop: "48px" }}>
             <img src={asset("/assets/img/farm-illustration.webp")} alt="Illustration of the Okahandja farm from the air, with its greenhouse, net house, water storage, packhouse, seedling house and solar field marked" width={1920} height={1006} loading="lazy" />
-            <div className="hot" style={{ left: "65.9%", top: "46.5%" }}><b></b><span>Aquaponic greenhouse, 5,000 m²</span></div>
+            <div className="hot hot-reverse" style={{ left: "65.9%", top: "46.5%" }}><b></b><span>Aquaponic greenhouse, 5,000 m²</span></div>
             <div className="hot" style={{ left: "47.1%", top: "24.7%" }}><b></b><span>Net house, 4,800 m²</span></div>
             <div className="hot" style={{ left: "56.5%", top: "31.3%" }}><b></b><span>Water storage under net</span></div>
             <div className="hot" style={{ left: "43.1%", top: "38%" }}><b></b><span>Packhouse</span></div>
