@@ -10,36 +10,67 @@ import { NextUp } from '@/components/NextUp';
 import { PartnerMarquee } from "@/components/Partners";
 import { PressList } from '@/components/Press';
 import { TeamReveal } from '@/components/TeamReveal';
-import { asset } from '@/lib/site';
+import { asset, siteUrl } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: "Oribi | Proven in Namibia, built for the next problem",
-  description: "Oribi is a collective of investors and operators that builds local food production and processing to replace imports. The Okahandja farm is the proof; potato processing and fish feed production are in development.",
+  title: 'Oribi Namibia | Import Substitution & Agribusiness Investment Platform',
+  description:
+    'We identify what Namibia imports and build local production to replace it. One operating farm, two projects in development. Strategic investors and partners invited.',
+  keywords: [
+    'import substitution Namibia',
+    'Namibia agribusiness investment',
+    'local food production Namibia',
+    'commercial greenhouse Namibia',
+  ],
+  alternates: { canonical: asset('/') },
+  openGraph: {
+    type: 'website',
+    siteName: 'Oribi Namibia',
+    title: 'Oribi Namibia | Import Substitution & Agribusiness Investment Platform',
+    description:
+      'We identify what Namibia imports and build local production to replace it. One operating farm, two projects in development. Strategic investors and partners invited.',
+    url: asset('/'),
+    images: [asset('/assets/img/farm-illustration-og.jpg')],
+  },
 };
 
 export default function Page() {
+  const siteRoot = new URL(asset('/'), siteUrl).toString();
+  const organization = {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': `${siteRoot}#organization`,
+    name: 'Oribi Namibia',
+    alternateName: 'Oribi',
+    url: siteRoot,
+    description:
+      'A Namibia-focused collective of investors and operators developing and operating local food production and processing to replace imports.',
+    areaServed: { '@type': 'Country', name: 'Namibia' },
+    knowsAbout: [
+      'Agribusiness investment in Namibia',
+      'Food import substitution',
+      'Commercial horticulture',
+      'Aquaponics',
+      'Food processing',
+    ],
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }}
+      />
       <section className="hero">
         <HeroFilm />
         <SoundToggle />
         <div className="wrap hero-inner">
           <div className="eyebrow reveal">Namibia · Okahandja · Southern Africa</div>
-          <h1 className="reveal" style={{ "--d": ".08s" }}>Proven in Namibia.<br /><em>Built for the next problem.</em></h1>
-          <p className="lede reveal" style={{ "--d": ".16s" }}>Oribi is a collective of investors and operators. We look for food that Namibia imports at a cost it should not have to carry, then build and run the local production or processing that replaces it, with whichever technology does the job best.</p>
+          <h1 className="reveal" style={{ "--d": ".08s" }}>Replacing Namibia&apos;s food imports with locally built, locally run businesses.</h1>
+          <p className="lede reveal" style={{ "--d": ".16s" }}>Oribi Namibia is an import-substitution and agribusiness investment platform: we identify food Namibia imports, then structure, build and run local production or processing to replace it. The Okahandja farm is our operating proof point; potato processing and fish-feed production are in development.</p>
           <div className="hero-actions reveal" style={{ "--d": ".24s" }}><Link className="btn btn-primary" href="/contact?as=investor#enquiry">Talk to us about a project <Arrow /></Link> <a className="btn btn-ghost" href="#proof">See the proof</a></div>
         </div>
         <div className="scroll-cue" aria-hidden="true">Scroll to explore</div>
-      </section>
-      <section className="partners" aria-labelledby="partners-h">
-        <div className="wrap">
-          <div className="sec-label reveal">Where to find us</div>
-          <div className="p-head">
-            <h2 className="reveal" id="partners-h">On the shelves of <em>Namibia's retailers and wholesalers.</em></h2>
-            <p className="reveal" style={{ "--d": ".08s" }}>Oribi lettuce and herbs are stocked by some of the best-known names in Namibian food retail and wholesale. That shelf space is earned on quality and consistency, week after week.</p>
-          </div>
-          <PartnerMarquee />
-        </div>
       </section>
       <section className="section sky-fade has-wash" id="proof">
         <div className="wrap">
@@ -75,6 +106,16 @@ export default function Page() {
           </div>
           <ProjectTrack feature />
           <p className="reveal" style={{ marginTop: "clamp(28px,4vw,44px)" }}><Link className="clink" href="/projects"><span>All projects, and where each one stands</span><Arrow /></Link></p>
+        </div>
+      </section>
+      <section className="partners" aria-labelledby="partners-h">
+        <div className="wrap">
+          <div className="sec-label reveal">Operating proof in the market</div>
+          <div className="p-head">
+            <h2 className="reveal" id="partners-h">Local production, <em>on Namibian shelves.</em></h2>
+            <p className="reveal" style={{ "--d": ".08s" }}>The Okahandja farm supplies lettuce and herbs to established Namibian retailers and wholesalers. This route to market is the operating proof behind Oribi&apos;s next import-substitution projects.</p>
+          </div>
+          <PartnerMarquee />
         </div>
       </section>
       <section className="section tint" id="partners-wanted">

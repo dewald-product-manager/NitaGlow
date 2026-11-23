@@ -693,6 +693,8 @@ section { position: relative; }
 .facts li { display: flex; justify-content: space-between; gap: 24px; padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 0.96rem; }
 .facts li span:first-child { color: var(--ink-2); }
 .facts li span:last-child { font-weight: 600; text-align: right; }
+.facts.detailed-facts li > span:first-child { flex: 0 0 25%; }
+.facts.detailed-facts li > span:last-child { flex: 1; font-weight: 400; text-align: left; }
 .facts a { color: var(--navy); text-underline-offset: 3px; }
 
 /* 10 Narrative blocks ------------------------------------------------------ */
