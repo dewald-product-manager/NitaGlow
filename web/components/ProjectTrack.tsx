@@ -164,7 +164,11 @@ export function ProjectTrack({ feature = false }: { feature?: boolean }) {
         <div key={p.id} className={`pt-panel${i === 0 ? ' on' : ''}`} id={`pt-${p.id}`} role="tabpanel" aria-labelledby={`pt-tab-${p.id}`} data-status={p.status}>
           <div className="pt-sum">
             <span className="pt-pill" data-s={live(p.status)}>{p.status}</span>
-            <p>{p.summary}</p>
+            <div className="pt-summary-copy">
+              <span className="pt-eyebrow">Project overview</span>
+              <h3>{p.name}</h3>
+              <p>{p.summary}</p>
+            </div>
             <div className="pt-meter" role="img" aria-label={`Milestone ${p.now + 1} of ${p.steps.length}`}>
               <span className="pm-n"><small>Milestone</small><span className="pm-v"><b>{p.now + 1}</b><small>/ {p.steps.length}</small></span></span>
               <span className="pm-segs" aria-hidden="true">

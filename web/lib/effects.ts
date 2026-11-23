@@ -802,7 +802,7 @@ export function initEffects(): Cleanup {
       seen = true;
       io.disconnect();
       draw(panelOf(tabs.find((b) => b.getAttribute('aria-selected') === 'true') || tabs[0]));
-    }, { threshold: 0.25 });
+    }, { threshold: 0 });
     io.observe(box);
     listen(window, 'resize', place);
     document.fonts?.ready.then(place);
