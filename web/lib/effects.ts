@@ -895,32 +895,59 @@ export function initEffects(): Cleanup {
     spy();
   });
 
-  /* menu: the header button on tablets, the bottom bar on phones; opens as a sheet */
+  /* The compact navigation uses the same sheet on phones and tablets. */
   const menuBtns = all<HTMLButtonElement>('.menu-btn, .tab-menu');
   if (menuBtns.length && nav && header) {
-    const setOpen = (open: boolean) => {
+    const closeBtn = nav.querySelector<HTMLButtonElement>('.nav-close');
+    let opener: HTMLButtonElement | null = null;
+    const setOpen = (open: boolean, restoreFocus = true) => {
+      const wasOpen = nav.classList.contains('open');
       nav.classList.toggle('open', open);
       header.classList.toggle('menu-open', open);
       document.documentElement.classList.toggle('menu-lock', open);
+      if (open) {
+        nav.setAttribute('role', 'dialog');
+        nav.setAttribute('aria-modal', 'true');
+        nav.setAttribute('aria-label', 'Explore Oribi');
+      } else {
+        nav.removeAttribute('role');
+        nav.removeAttribute('aria-modal');
+        nav.setAttribute('aria-label', 'Main');
+      }
       menuBtns.forEach((b) => {
         b.setAttribute('aria-expanded', String(open));
         b.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
       });
+      if (open && !wasOpen) closeBtn?.focus();
+      if (!open && wasOpen && restoreFocus && opener?.isConnected) opener.focus();
     };
-    menuBtns.forEach((b) => listen(b, 'click', () => setOpen(!nav.classList.contains('open'))));
+    menuBtns.forEach((b) => listen(b, 'click', () => {
+      if (!nav.classList.contains('open')) opener = b;
+      setOpen(!nav.classList.contains('open'));
+    }));
+    if (closeBtn) listen(closeBtn, 'click', () => setOpen(false));
     listen(nav, 'click', (e) => {
-      if ((e.target as Element).closest('a')) setOpen(false);
+      if ((e.target as Element).closest('a')) setOpen(false, false);
     });
     listen(document, 'click', (e) => {
       const t = e.target as Element;
       if (nav.classList.contains('open') && !t.closest('.nav, .menu-btn, .tab-menu')) setOpen(false);
     });
     listen(document, 'keydown', (e) => {
-      if ((e as KeyboardEvent).key === 'Escape') setOpen(false);
+      if (!nav.classList.contains('open')) return;
+      const key = e as KeyboardEvent;
+      if (key.key === 'Escape') { setOpen(false); return; }
+      if (key.key !== 'Tab') return;
+      const focusable = all<HTMLElement>('a[href], button:not([disabled])', nav);
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (key.shiftKey && document.activeElement === first) { key.preventDefault(); last?.focus(); }
+      else if (!key.shiftKey && document.activeElement === last) { key.preventDefault(); first?.focus(); }
     });
     /* drag the sheet down from its top to close it, like a native sheet */
     let startY = 0, lastY = 0, lastT = 0, vel = 0, d = 0, tracking = false, dragging = false;
     const sheetMode = () => window.matchMedia('(max-width: 1040px)').matches;
+    listen(window, 'resize', () => { if (!sheetMode() && nav.classList.contains('open')) setOpen(false, false); });
     const release = (close: boolean) => {
       nav.classList.remove('dragging');
       nav.style.transform = '';
@@ -959,7 +986,7 @@ export function initEffects(): Cleanup {
     };
     listen(nav, 'touchend', end);
     listen(nav, 'touchcancel', end);
-    disposers.push(() => setOpen(false));
+    disposers.push(() => setOpen(false, false));
   }
 
   /* dot matrix: built here so the markup stays short */
