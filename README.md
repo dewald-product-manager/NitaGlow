@@ -29,7 +29,7 @@ Settings (build time, see `.env.example`):
 | `NEXT_PUBLIC_ENQUIRY_API` | Address of the enquiry API. While empty, the form opens a ready-written email to accounts@oribi.com.na instead. |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Public Cloudflare Turnstile site key. Leave empty to omit the challenge widget. |
 
-Cloudflare serves the security headers in `public/_headers`. Its Content Security Policy permits the production enquiry API at `https://api.oribi.com.na`; if `NEXT_PUBLIC_ENQUIRY_API` points to another host, update `connect-src` in that file to match. The policy allows inline scripts because the static Next.js export uses them for hydration.
+Cloudflare serves the security headers in `public/_headers`. Its Content Security Policy permits the production enquiry API at `https://api.oribi.com.na`; if `NEXT_PUBLIC_ENQUIRY_API` points to another host, update `connect-src` in that file to match. The policy blocks inline event-handler attributes and base URL changes, but allows inline script elements because the static Next.js export uses them for hydration. It is not a complete defence against script injection.
 
 The generated `robots.txt` and `sitemap.xml` support indexing at the configured site URL. Search engines and AI answer/search agents can index and cite public pages, while known model-training crawlers are asked not to crawl them. Robots directives are advisory. For stronger enforcement, use Cloudflare AI Crawl Control for the `oribi.com.na` zone: block the training crawlers you want to exclude, allow search/answer crawlers, and enable robots.txt enforcement. Edge rules can block identified crawlers, not every bot or copied page. Since this site is public, its rendered pages and downloaded assets remain visible and copyable to visitors; do not put confidential information in them.
 
@@ -80,11 +80,14 @@ npm run build    # writes the finished site to web/out
 
 A small Java 21 service with no third-party runtime dependencies (JDK HTTP server and client only), so there is little to patch and it starts in milliseconds.
 
-- `POST /api/enquiries` validates the enquiry, applies a per-connection rate limit, saves it to `enquiries.jsonl`, emails it to accounts@oribi.com.na and, if set, forwards it to a webhook
+- `POST /api/enquiries` validates the enquiry, applies in-memory per-client, per-email and global rate limits, saves it to `enquiries.jsonl`, emails it to accounts@oribi.com.na and, if set, forwards it to a webhook
 - `GET /health` returns `{"status":"ok"}`
 - Cross-origin requests are accepted only from `ALLOWED_ORIGINS`
 - JSON responses are non-cacheable and API responses include browser security headers
 - A hidden form field filters out most automated submissions
+- Limits apply per connection, per email address (3 an hour) and across all visitors, so a botnet cannot flood the inbox
+- Slow-connection and connection-count limits protect the server from slowloris-style attacks; invisible and bidirectional-override characters are stripped from submitted text
+- `NOTIFY_WEBHOOK_URL` must use HTTPS (localhost excepted)
 - Optional Cloudflare Turnstile verification rejects missing, invalid, expired or wrong-host/action tokens before storing an enquiry
 
 ```bash
@@ -107,14 +110,22 @@ docker build -t oribi-api . && docker run -p 8080:8080 -e ALLOWED_ORIGINS=https:
 | `MAIL_FROM` | `SMTP_USER` | Sender address on enquiry emails |
 | `MAIL_TO` | `accounts@oribi.com.na` | Inbox that receives general enquiries (investors, partners, press, visits). Replies go straight to the visitor |
 | `MAIL_SALES_TO` | `clifford.steyn@oribi.com.na` | Inbox that receives buyer and off-taker enquiries |
-| `NOTIFY_WEBHOOK_URL` | (off) | Optional webhook that also receives each enquiry, for example Slack, Teams or a Make scenario |
+| `NOTIFY_WEBHOOK_URL` | (off) | Optional HTTPS webhook that also receives each enquiry; HTTP is allowed only for localhost or 127.0.0.1 |
 | `NOTIFY_WEBHOOK_TOKEN` | (none) | Sent as a bearer token to the webhook |
-| `TRUST_PROXY` | `false` | Read the visitor address from `CF-Connecting-IP` or `X-Forwarded-For` when behind a proxy |
+| `TRUST_PROXY` | `false` | Read the visitor address from `CF-Connecting-IP` or `X-Forwarded-For` only when the origin is restricted to a trusted proxy that overwrites these headers |
 | `RATE_LIMIT_REQUESTS` | `5` | Enquiries allowed per connection per window |
 | `RATE_LIMIT_WINDOW_MINUTES` | `10` | Length of the rate-limit window |
+| `GLOBAL_RATE_LIMIT_REQUESTS` | `100` | Maximum accepted enquiries per process per global window |
+| `GLOBAL_RATE_LIMIT_WINDOW_MINUTES` | `60` | Length of the global rate-limit window |
+| `GLOBAL_RATE_LIMIT_REQUESTS` | `100` | Enquiries accepted across all visitors per global window; counted only after the challenge passes, so junk traffic cannot use it up |
+| `GLOBAL_RATE_LIMIT_WINDOW_MINUTES` | `60` | Length of the global window |
 | `TURNSTILE_SECRET_KEY` | (off) | Server-side Cloudflare Turnstile secret; set alongside the website's `NEXT_PUBLIC_TURNSTILE_SITE_KEY` |
 
-When Turnstile is enabled, the API fails closed if Cloudflare's verification service is unavailable. The in-memory rate limit and honeypot remain useful additional controls, but no challenge stops all distributed bot traffic; consider a managed WAF as well.
+When Turnstile is enabled, the API fails closed if Cloudflare's verification service is unavailable. The per-client and per-email in-memory limiters allow at most 10,000 keys each and temporarily reject new keys when full; expired entries are pruned every five minutes. The per-email limit is three enquiries per hour. All limits are per process, reset on restart and can deny legitimate requests if exhausted.
+
+For production, enable Cloudflare managed WAF and bot protections and configure an edge rate limit for `POST /api/enquiries`. Use the real Turnstile site and secret keys together and restrict the API origin to the trusted proxy; otherwise clients can bypass edge controls or spoof forwarded IP headers. Leave `TRUST_PROXY=false` unless that restriction is in place. Run the container with `--read-only --cap-drop=ALL --security-opt no-new-privileges --tmpfs /tmp` and only `/data` writable. Vulnerability reports go to the address in `/.well-known/security.txt`. Use STARTTLS or SSL with a certificate valid for `SMTP_HOST`; do not send SMTP credentials over `SMTP_SECURITY=none`. Protect the enquiry data directory and backups with restricted access and appropriate retention. Monitor WAF events, API errors and limiter saturation, and test that legitimate users and crawlers can still reach the site.
+
+The current email-app fallback does not send submissions through the API, so API rate limiting and Turnstile cannot protect it. The public email inbox itself needs provider-side spam filtering. These settings require action in the hosting and mail-provider accounts; they are not enabled by committing this repository. No single control stops all distributed abuse.
 
 Every enquiry is written to the file before it is emailed or sent to the webhook, so nothing is lost if either is down. Failed emails are retried three times.
 

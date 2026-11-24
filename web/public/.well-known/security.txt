@@ -1,0 +1,4 @@
+Contact: mailto:accounts@oribi.com.na
+Expires: 2027-11-24T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://www.oribi.com.na/.well-known/security.txt

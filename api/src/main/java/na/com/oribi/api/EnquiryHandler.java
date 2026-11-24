@@ -21,6 +21,8 @@ final class EnquiryHandler implements HttpHandler {
     private final Notifier notifier;
     private final Mailer mailer;
     private final TurnstileVerifier turnstile;
+    private final RateLimiter globalLimiter;
+    private final RateLimiter emailLimiter = new RateLimiter(3, java.time.Duration.ofHours(1));
 
     EnquiryHandler(Config config, RateLimiter limiter, EnquiryStore store, Notifier notifier, Mailer mailer,
             TurnstileVerifier turnstile) {
@@ -30,6 +32,13 @@ final class EnquiryHandler implements HttpHandler {
         this.notifier = notifier;
         this.mailer = mailer;
         this.turnstile = turnstile;
+        this.globalLimiter = new RateLimiter(config.globalRateLimitRequests(), config.globalRateLimitWindow());
+    }
+
+    /** Prunes the limiters kept here; called from the housekeeping task. */
+    void prune() {
+        globalLimiter.prune();
+        emailLimiter.prune();
     }
 
     @Override
@@ -107,6 +116,18 @@ final class EnquiryHandler implements HttpHandler {
             }
             if (challenge == TurnstileVerifier.Result.UNAVAILABLE) {
                 Http.json(ex, 503, Map.of("error", "The security check is temporarily unavailable. Please try again."));
+                return;
+            }
+
+            if (!emailLimiter.tryAcquire(enquiry.email())) {
+                ex.getResponseHeaders().set("Retry-After", String.valueOf(emailLimiter.retryAfterSeconds(enquiry.email())));
+                Http.json(ex, 429, Map.of("error", "We have already received several enquiries from this email address."));
+                return;
+            }
+            if (!globalLimiter.tryAcquire("all")) {
+                ex.getResponseHeaders().set("Retry-After", String.valueOf(globalLimiter.retryAfterSeconds("all")));
+                LOG.warning("Global enquiry limit reached; refusing new enquiries for now");
+                Http.json(ex, 429, Map.of("error", "We are receiving a high volume of enquiries. Please try again later or email us."));
                 return;
             }
 

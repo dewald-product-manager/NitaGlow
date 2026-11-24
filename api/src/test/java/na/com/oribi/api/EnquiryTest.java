@@ -23,6 +23,18 @@ class EnquiryTest {
     }
 
     @Test
+    void stripsInvisibleFormatCharacters() {
+        Enquiry e = Enquiry.from(Map.of("name", "Jo\u200b Blo\u202eggs\uDB40\uDC01", "email", "jo@fund.one"));
+        assertEquals("Jo Bloggs", e.name());
+    }
+
+    @Test
+    void preservesJoinersInText() {
+        Enquiry e = Enquiry.from(Map.of("name", "Jo Bloggs", "email", "jo@fund.one", "message", "a\u200cb\u200dc"));
+        assertEquals("a\u200cb\u200dc", e.message());
+    }
+
+    @Test
     void reportsEachProblemField() {
         Map<String, String> errors = Enquiry.from(Map.of(
                 "name", "A",

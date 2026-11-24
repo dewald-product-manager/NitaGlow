@@ -89,9 +89,13 @@ record Enquiry(
 
     private static String stripControls(String v) {
         StringBuilder sb = new StringBuilder(v.length());
-        for (int i = 0; i < v.length(); i++) {
-            char c = v.charAt(i);
-            if (c == '\n' || c == '\t' || c >= 0x20 && c != 0x7f) sb.append(c);
+        for (int i = 0; i < v.length();) {
+            int c = v.codePointAt(i);
+            i += Character.charCount(c);
+            if (c == '\n' || c == '\t' || c == 0x200c || c == 0x200d
+                    || !Character.isISOControl(c) && Character.getType(c) != Character.FORMAT) {
+                sb.appendCodePoint(c);
+            }
         }
         return sb.toString();
     }

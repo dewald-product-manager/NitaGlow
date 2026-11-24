@@ -24,12 +24,22 @@ public final class Application {
 
     public static void main(String[] args) throws IOException {
         System.setProperty("java.util.logging.SimpleFormatter.format", "%1$tFT%1$tT%1$tz %4$s %3$s: %5$s%6$s%n");
+        hardenServer();
         Config config = Config.fromEnv();
         Application app = start(config);
         Runtime.getRuntime().addShutdownHook(new Thread(app::stop, "shutdown"));
         LOG.info("Listening on port " + app.port() + ", allowed origins " + config.allowedOrigins()
                 + ", webhook " + (config.notifyWebhookUrl() == null ? "off" : "on")
                 + ", email " + (config.mail().enabled() ? "to " + config.mail().to() : "off"));
+    }
+
+    /** Connection limits for the JDK server, which has none by default (slow-client and connection-flood defence). */
+    private static void hardenServer() {
+        System.setProperty("sun.net.httpserver.maxReqTime", "15");   // seconds to receive a full request
+        System.setProperty("sun.net.httpserver.maxRspTime", "30");   // seconds to send a response
+        System.setProperty("sun.net.httpserver.idleInterval", "30"); // seconds before an idle connection closes
+        System.setProperty("sun.net.httpserver.maxIdleConnections", "200");
+        System.setProperty("sun.net.httpserver.maxReqHeaders", "50");
     }
 
     /** Starts the server; a port of 0 picks a free port, which tests rely on. */
@@ -44,7 +54,8 @@ public final class Application {
         Mailer mailer = new Mailer(config.mail());
 
         HttpServer server = HttpServer.create(new InetSocketAddress(config.port()), 0);
-        server.createContext("/api/enquiries", new EnquiryHandler(config, limiter, store, notifier, mailer, turnstile));
+        EnquiryHandler enquiries = new EnquiryHandler(config, limiter, store, notifier, mailer, turnstile);
+        server.createContext("/api/enquiries", enquiries);
         server.createContext("/health", ex -> {
             try {
                 Http.json(ex, 200, Map.of("status", "ok"));
@@ -60,7 +71,10 @@ public final class Application {
             t.setDaemon(true);
             return t;
         });
-        housekeeping.scheduleAtFixedRate(limiter::prune, 5, 5, TimeUnit.MINUTES);
+        housekeeping.scheduleAtFixedRate(() -> {
+            limiter.prune();
+            enquiries.prune();
+        }, 5, 5, TimeUnit.MINUTES);
         return new Application(server, housekeeping);
     }
 

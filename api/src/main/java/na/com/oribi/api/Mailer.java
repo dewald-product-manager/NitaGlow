@@ -61,34 +61,50 @@ final class Mailer {
     }
 
     void send(String id, String receivedAt, Enquiry enquiry) throws IOException {
-        Socket socket = "ssl".equals(mail.security())
-                ? SSLSocketFactory.getDefault().createSocket()
-                : new Socket();
-        socket.connect(new InetSocketAddress(mail.host(), mail.port()), TIMEOUT_MS);
-        socket.setSoTimeout(TIMEOUT_MS);
-        try (Session s = new Session(socket)) {
-            s.expect(220);
-            s.ehlo();
-            if ("starttls".equals(mail.security())) {
-                s.command("STARTTLS", 220);
-                SSLSocket tls = (SSLSocket) ((SSLSocketFactory) SSLSocketFactory.getDefault())
-                        .createSocket(socket, mail.host(), mail.port(), true);
-                tls.setSoTimeout(TIMEOUT_MS);
-                tls.startHandshake();
-                s.upgrade(tls);
+        try (Socket socket = new Socket()) {
+            socket.connect(new InetSocketAddress(mail.host(), mail.port()), TIMEOUT_MS);
+            socket.setSoTimeout(TIMEOUT_MS);
+            Socket initial = "ssl".equals(mail.security()) ? secure(socket, mail.host(), mail.port()) : socket;
+            try (Session s = new Session(initial)) {
+                s.expect(220);
                 s.ehlo();
+                if ("starttls".equals(mail.security())) {
+                    s.command("STARTTLS", 220);
+                    s.upgrade(secure(socket, mail.host(), mail.port()));
+                    s.ehlo();
+                }
+                if (mail.user() != null) {
+                    s.command("AUTH LOGIN", 334);
+                    s.command(b64(mail.user()), 334);
+                    s.command(b64(mail.password() == null ? "" : mail.password()), 235);
+                }
+                s.command("MAIL FROM:<" + address(mail.from()) + ">", 250);
+                s.command("RCPT TO:<" + address(recipient(enquiry)) + ">", 250, 251);
+                s.command("DATA", 354);
+                s.data(message(id, receivedAt, enquiry));
+                s.expect(250);
+                s.command("QUIT", 221);
             }
-            if (mail.user() != null) {
-                s.command("AUTH LOGIN", 334);
-                s.command(b64(mail.user()), 334);
-                s.command(b64(mail.password() == null ? "" : mail.password()), 235);
+        }
+    }
+
+    private static SSLSocket secure(Socket socket, String host, int port) throws IOException {
+        SSLSocket tls = (SSLSocket) ((SSLSocketFactory) SSLSocketFactory.getDefault())
+                .createSocket(socket, host, port, true);
+        try {
+            tls.setSoTimeout(TIMEOUT_MS);
+            var parameters = tls.getSSLParameters();
+            parameters.setEndpointIdentificationAlgorithm("HTTPS");
+            tls.setSSLParameters(parameters);
+            tls.startHandshake();
+            return tls;
+        } catch (IOException | RuntimeException e) {
+            try {
+                tls.close();
+            } catch (IOException closeError) {
+                e.addSuppressed(closeError);
             }
-            s.command("MAIL FROM:<" + address(mail.from()) + ">", 250);
-            s.command("RCPT TO:<" + address(recipient(enquiry)) + ">", 250, 251);
-            s.command("DATA", 354);
-            s.data(message(id, receivedAt, enquiry));
-            s.expect(250);
-            s.command("QUIT", 221);
+            throw e;
         }
     }
 

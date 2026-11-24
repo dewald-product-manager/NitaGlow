@@ -1,9 +1,9 @@
 package na.com.oribi.api;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import java.net.URI;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
@@ -100,6 +100,49 @@ class EnquiryApiTest {
         assertTrue(Files.notExists(dir.resolve("enquiries.jsonl")));
     }
 
+    @Test
+    void limitsRepeatedSubmissionsFromOneEmailAddress() throws Exception {
+        app.stop();
+        app = Application.start(Config.from(Map.of(
+                "PORT", "0", "ALLOWED_ORIGINS", ORIGIN, "DATA_DIR", dir.toString(), "RATE_LIMIT_REQUESTS", "50")));
+        String body = "{\"name\":\"Jo Bloggs\",\"email\":\"jo@fund.one\"}";
+        for (int i = 0; i < 3; i++) assertEquals(201, post(ORIGIN, "application/json", body).statusCode());
+        assertEquals(429, post(ORIGIN, "application/json", body).statusCode());
+        assertEquals(201, post(ORIGIN, "application/json", "{\"name\":\"Al Other\",\"email\":\"al@fund.two\"}").statusCode());
+    }
+
+    @Test
+    void stopsAtTheGlobalLimit() throws Exception {
+        app.stop();
+        app = Application.start(Config.from(Map.of(
+                "PORT", "0", "ALLOWED_ORIGINS", ORIGIN, "DATA_DIR", dir.toString(),
+                "RATE_LIMIT_REQUESTS", "50", "GLOBAL_RATE_LIMIT_REQUESTS", "2")));
+        assertEquals(201, post(ORIGIN, "application/json", "{\"name\":\"Jo One\",\"email\":\"a@x.io\"}").statusCode());
+        assertEquals(201, post(ORIGIN, "application/json", "{\"name\":\"Jo Two\",\"email\":\"b@x.io\"}").statusCode());
+        assertEquals(429, post(ORIGIN, "application/json", "{\"name\":\"Jo Three\",\"email\":\"c@x.io\"}").statusCode());
+    }
+
+    @Test
+    void rejectedEmailAttemptsDoNotExhaustGlobalLimit() throws Exception {
+        app.stop();
+        app = Application.start(Config.from(Map.of(
+                "PORT", "0", "ALLOWED_ORIGINS", ORIGIN, "DATA_DIR", dir.toString(),
+                "RATE_LIMIT_REQUESTS", "50", "GLOBAL_RATE_LIMIT_REQUESTS", "4")));
+        String body = "{\"name\":\"Jo Bloggs\",\"email\":\"jo@fund.one\"}";
+        for (int i = 0; i < 3; i++) assertEquals(201, post(ORIGIN, "application/json", body).statusCode());
+        assertEquals(429, post(ORIGIN, "application/json", body).statusCode());
+        assertEquals(201, post(ORIGIN, "application/json", "{\"name\":\"Al Other\",\"email\":\"al@fund.two\"}").statusCode());
+    }
+
+    @Test
+    void validatesWebhookTransport() {
+        Config.from(Map.of("NOTIFY_WEBHOOK_URL", "https://example.org/hook"));
+        Config.from(Map.of("NOTIFY_WEBHOOK_URL", "http://localhost:8080/hook"));
+        assertThrows(IllegalArgumentException.class, () -> Config.from(Map.of("NOTIFY_WEBHOOK_URL", "http://example.org/hook")));
+        assertThrows(IllegalArgumentException.class, () -> Config.from(Map.of("NOTIFY_WEBHOOK_URL", "ftp://localhost/hook")));
+        assertThrows(IllegalArgumentException.class, () -> Config.from(Map.of("NOTIFY_WEBHOOK_URL", "https:///hook")));
+        assertThrows(IllegalArgumentException.class, () -> Config.from(Map.of("NOTIFY_WEBHOOK_URL", "https://user@example.org/hook")));
+    }
     @Test
     void limitsRepeatedSubmissions() throws Exception {
         String body = "{\"name\":\"Jo Bloggs\",\"email\":\"jo@fund.one\"}";

@@ -4200,4 +4200,7 @@ html:not(.js) .pt-line li.pt-focus { display: none; }
 }
 @media (min-width: 621px) and (max-width: 1040px) {
   .markets.m4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero { min-height: min(100svh, 760px); }
+  .hero-inner { padding-top: calc(var(--header) + env(safe-area-inset-top) + 48px); }
+  .page-hero, .page-hero.has-img { padding-top: calc(var(--header) + env(safe-area-inset-top) + 48px); }
 }
