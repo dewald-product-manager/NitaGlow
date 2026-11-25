@@ -4335,3 +4335,23 @@ html:not(.js) .pt-line li.pt-focus { display: none; }
 .who-card .ico-chip { transition: scale 0.6s var(--ease), rotate 0.6s var(--ease), box-shadow 0.6s var(--ease); }
 @media (hover: hover) { .who-card:hover .ico-chip { scale: 1.08; rotate: -6deg; } }
 @media (prefers-reduced-motion: reduce) { .kin .kw > span { transform: none; transition: none; } .js .sec-label.reveal::before { width: 36px; transition: none; } .amb { display: none; } }
+
+/* 55 Moving through content: lists, steppers and the story rail follow the reader ------------- */
+.unlock, .numbered { position: relative; }
+.unlock::before, .numbered::before { content: ""; position: absolute; top: -1px; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--blue), var(--green)); transform: scaleX(var(--rp, 0)); transform-origin: left center; z-index: 2; }
+.follow > li { transition: opacity 0.6s var(--ease), translate 0.7s var(--ease); }
+.follow > li :is(.n, .idx) { display: inline-block; transition: color 0.5s var(--ease), scale 0.7s var(--ease), translate 0.7s var(--ease); transform-origin: left center; }
+@media (hover: hover) and (min-width: 861px) {
+  .follow > li:not(.cur) { opacity: 0.5; }
+  .follow > li.cur { translate: 10px 0; }
+  .follow > li.cur :is(.n, .idx) { color: var(--green-ink); scale: 1.18; }
+}
+.stepper li.cur { translate: 0 -8px; border-color: rgba(0, 73, 140, 0.26); box-shadow: var(--card-shadow-hover); }
+.stepper li.cur .tl-when { color: var(--green-ink); }
+.stepper li.cur::before { background: var(--green); box-shadow: 0 0 0 1px var(--green), 0 0 0 7px rgba(109, 181, 42, 0.2); }
+.stepper li { transition: translate 0.7s var(--ease), scale 0.7s var(--ease), box-shadow 0.7s var(--ease), border-color 0.5s var(--ease); }
+.story-steps::after { content: ""; position: absolute; left: 0; top: 6vh; bottom: 6vh; width: 2px; border-radius: 2px; background: linear-gradient(var(--blue), var(--green)); transform: scaleY(var(--sp, 0)); transform-origin: top center; }
+.story-step.past { opacity: 0.4; }
+.story-media img { scale: 1.08; translate: 0 calc((var(--sp, 0.5) - 0.5) * -34px); will-change: translate; }
+@media (max-width: 860px) { .story-steps::after { display: none; } .story-media img { translate: none; scale: 1; } }
+@media (prefers-reduced-motion: reduce) { .follow > li, .stepper li.cur { translate: none; opacity: 1; } .story-media img { translate: none; scale: 1; } }

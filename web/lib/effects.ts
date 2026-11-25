@@ -9,6 +9,7 @@ import { Soundtrack, BAR } from './sound';
 import { initNextUp, initMagnetic } from './nextup';
 import { initSheets, initTilt, initReel, initFooterLight } from './polish';
 import { initHeadings, initSectionIndex, initAmbient } from './lux';
+import { initJourney } from './journey';
 /** the hero film is cut on a 97.5 bpm bar grid; the song runs at 98 bpm, so the film plays about 0.5% faster while the music is on */
 const FILM_BAR = (4 * 60) / 97.5;
 
@@ -946,6 +947,7 @@ export function initEffects(): Cleanup {
   disposers.push(initHeadings(reduce));
   disposers.push(initSectionIndex());
   disposers.push(initAmbient(reduce, finePointer));
+  disposers.push(initJourney(reduce));
   disposers.push(initReel(reduce));
   disposers.push(initFooterLight(reduce, finePointer));
   disposers.push(initEnquiryForm());
