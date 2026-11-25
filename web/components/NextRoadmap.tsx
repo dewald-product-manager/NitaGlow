@@ -1,5 +1,6 @@
 import { asset } from '@/lib/site';
 import { MilestoneIcon } from './MilestoneIcon';
+import { Scene } from './Scene';
 import { Feature, projects } from './ProjectTrack';
 
 /* "What is next" as a journey: each project is a trail that winds down a desert scene. Scrolling drives a
@@ -23,55 +24,6 @@ const FIRST = 'potato';
 const pad = (n: number) => String(n).padStart(2, '0');
 
 
-/* The land changes as the reader travels: dry bushveld at the start, a green working farm at the end.
-   Layers are separate so they can drift at different speeds; colours and visibility follow --pp. */
-const acacia = (x: number, y: number, k: number) => {
-  const w = 52 * k, h = 28 * k;
-  const t = `M${x - 3 * k},${y} L${x - 2 * k},${y - h} L${x + 2 * k},${y - h} L${x + 4 * k},${y} Z`;
-  const c = `M${x - w},${y - h} C${x - w * 0.7},${y - h - 16 * k} ${x - w * 0.2},${y - h - 24 * k} ${x},${y - h - 16 * k} C${x + w * 0.3},${y - h - 26 * k} ${x + w * 0.8},${y - h - 18 * k} ${x + w},${y - h} C${x + w * 0.6},${y - h + 8 * k} ${x - w * 0.6},${y - h + 8 * k} ${x - w},${y - h} Z`;
-  return `${t} ${c}`;
-};
-const cracks = 'M80 770l40-14 22 10M300 750l30-12 18 16 34-8M520 780l26-18 30 6M720 760l34-10 14 18M900 785l30-16 24 8 20-14M1080 755l28-12 16 14M180 735l24-8 10 14M610 740l22-10 20 8';
-
-function Scene() {
-  return (
-    <div className="rm-scene" aria-hidden="true">
-      <div className="sc-sky sc-dry" />
-      <div className="sc-sky sc-wet" />
-      <div className="sc-sun" />
-      <svg className="sc-far" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice"><path d="M0 520L90 470 180 500 290 432 400 490 520 440 640 500 735 420H805L830 470 1000 440 1110 490 1200 460V800H0Z" /></svg>
-      <svg className="sc-mid" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice">
-        <path className="hill" d="M0 610C150 565 260 548 400 580S640 625 780 590 1040 545 1200 585V800H0Z" />
-        <path className="tree" d={[acacia(130, 598, 1.1), acacia(520, 612, 0.8), acacia(900, 598, 0.9), acacia(1110, 606, 0.7)].join(' ')} />
-        <g className="wind">
-          <path d="M312 606L330 524 348 606M320 580h20M324 556h12" />
-          <g className="rotor"><path d="M330 514v-30M330 514l26 15M330 514l-26 15" /><circle cx="330" cy="514" r="3" /></g>
-        </g>
-        <g className="solar">
-          {[0, 1, 2, 3, 4].map((i) => <path key={i} d={`M${470 + i * 50} 626l42-8 6 24-42 8zM${488 + i * 50} 650v14`} />)}
-        </g>
-      </svg>
-      <svg className="sc-near" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice">
-        <defs><clipPath id="rmGround"><path d="M0 800V700C200 682 400 708 600 696S1000 684 1200 700V800Z" /></clipPath></defs>
-        <path className="g-dry" d="M0 800V700C200 682 400 708 600 696S1000 684 1200 700V800Z" />
-        <path className="g-crack" d={cracks} />
-        <g clipPath="url(#rmGround)" className="g-rows">
-          <path className="g-wet" d="M0 660h1200v140H0z" />
-          <path className="rows" d={Array.from({ length: 23 }, (_, i) => `M600 690L${-300 + i * 90} 800`).join(' ')} />
-        </g>
-        <g className="houses">
-          {[500, 660].map((x) => (
-            <g key={x}>
-              <path className="gh" d={`M${x} 712V690a70 36 0 0 1 140 0v22z`} />
-              <path className="rib" d={`M${x + 24} 712V682M${x + 47} 712V671M${x + 70} 712V668M${x + 93} 712V671M${x + 116} 712V682`} />
-            </g>
-          ))}
-        </g>
-      </svg>
-    </div>
-  );
-}
-
 export function NextRoadmap() {
   return (
     <div className="rm" data-roadmap data-first={FIRST}>
@@ -86,11 +38,6 @@ export function NextRoadmap() {
       <div className="rm-scroll">
         <div className="rm-pin">
           <Scene />
-          <div className="rm-era" aria-hidden="true">
-            <span className="era-k">The land, then and now</span>
-            <span className="era-l"><b data-e="0">Bare land</b><b data-e="1">Groundwork</b><b data-e="2">A working farm</b></span>
-            <span className="era-bar"><i /></span>
-          </div>
           {projects.map((p) => {
             const g = geometry(p.steps.length);
             const cur = p.steps[p.now];

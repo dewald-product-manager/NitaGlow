@@ -184,9 +184,29 @@ export function initRoadmap(reduce: boolean): Cleanup {
 
   let current = panes.find((p) => p.classList.contains('on')) ?? panes[0];
   let raf = 0;
+  let lastPP = -1;
+  const setPP = (p: number) => {
+    const q = Math.round(p * 200) / 200;
+    if (q === lastPP) return;
+    lastPP = q;
+    root.style.setProperty('--pp', q.toFixed(3));
+    root.dataset.era = q < 0.34 ? '0' : q < 0.67 ? '1' : '2';
+  };
+  /* phones and other un-pinned layouts: the scene window above the list follows how far down the list you are */
+  const lite = () => {
+    const list = current.querySelector<HTMLElement>('.rm-stops');
+    if (!list) return;
+    const vh = window.innerHeight;
+    const r = list.getBoundingClientRect();
+    setPP(clamp((vh * 0.6 - r.top) / Math.max(1, r.height), 0, 1));
+    const stops = Array.from(list.querySelectorAll<HTMLElement>(':scope > li'));
+    let last = -1;
+    stops.forEach((li, i) => { if (li.getBoundingClientRect().top < vh * 0.62) last = i; });
+    stops.forEach((li, i) => li.classList.toggle('cur', i === last));
+  };
   const paint = () => {
     raf = 0;
-    if (!isLive) return;
+    if (!isLive) { if (!reduce) lite(); return; }
     const g = prep(current);
     if (!g) return;
     const r = scroll.getBoundingClientRect();
@@ -213,8 +233,7 @@ export function initRoadmap(reduce: boolean): Cleanup {
       g.card.querySelectorAll('.rn-bar i').forEach((b, i) => b.classList.toggle('d', i <= k));
       g.card.classList.remove('swap'); void g.card.offsetWidth; g.card.classList.add('swap');
     }
-    root.style.setProperty('--pp', p.toFixed(4));
-    root.dataset.era = p < 0.34 ? '0' : p < 0.67 ? '1' : '2';
+    setPP(p);
   };
   const ask = () => { if (!raf) raf = requestAnimationFrame(paint); };
 
@@ -239,8 +258,8 @@ export function initRoadmap(reduce: boolean): Cleanup {
   const want = new URLSearchParams(window.location.search).get('p');
   if (want && tabs.some((t) => t.dataset.rm === want)) select(want); else select(current.id.replace('rm-', ''));
 
-  if (isLive) {
-    root.classList.add('live');
+  if (isLive) root.classList.add('live');
+  if (isLive || !reduce) {
     window.addEventListener('scroll', ask, { passive: true });
     window.addEventListener('resize', ask);
     ask();
