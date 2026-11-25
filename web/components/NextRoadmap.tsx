@@ -1,6 +1,6 @@
 import { asset } from '@/lib/site';
 import { MilestoneIcon } from './MilestoneIcon';
-import { Scene } from './Scene';
+import { Scene } from './SceneLand';
 import { Feature, projects } from './ProjectTrack';
 
 /* "What is next" as a journey: each project is a trail that winds down a desert scene. Scrolling drives a

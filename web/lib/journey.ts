@@ -85,43 +85,60 @@ export function initProofStage(reduce: boolean): Cleanup {
   const rail = document.createElement('div');
   rail.className = 'ps-rail';
   rail.setAttribute('aria-hidden', 'true');
-  rail.innerHTML = `<span class="ps-n"><b>01</b> / ${String(items.length).padStart(2, '0')}</span><span class="ps-bar"><i></i>${items.map(() => '<u></u>').join('')}</span>`;
+  const total = items.length;
+  rail.innerHTML = `<span class="ps-n"><b>01</b> / ${String(total).padStart(2, '0')}</span><span class="ps-bar"><i></i>${items.map(() => '<u></u>').join('')}</span>`;
   nums.appendChild(rail);
+  const ghost = document.createElement('span');
+  ghost.className = 'ps-ghost';
+  ghost.setAttribute('aria-hidden', 'true');
+  ghost.textContent = '01';
+  nums.appendChild(ghost);
   const nEl = rail.querySelector<HTMLElement>('.ps-n b')!;
   stage.classList.add('live');
-  stage.style.setProperty('--ps-n', String(items.length));
+  stage.style.setProperty('--ps-n', String(total));
 
+  const imgs = Array.from(panel.querySelectorAll<HTMLImageElement>('.pp-img img[data-i]'));
+  const caps = Array.from(panel.querySelectorAll<HTMLElement>('.pp-cap span'));
   const targets = items.map((it) => Array.from(it.querySelectorAll<HTMLElement>('[data-count]')).map((el) => ({ el, to: Number(el.dataset.count), group: el.dataset.format === 'group' })));
   const fmt = (v: number, g: boolean) => (g ? Math.round(v).toLocaleString('en-US') : String(Math.round(v)));
-  let anim = 0, cur = -1;
-  const count = (i: number) => {
-    cancelAnimationFrame(anim);
-    const t0 = performance.now();
-    const step = (t: number) => {
-      const k = clamp((t - t0) / 1100, 0, 1);
-      const e = 1 - Math.pow(1 - k, 3);
-      targets[i].forEach(({ el, to, group }) => { el.textContent = fmt(to * e, group); });
-      if (k < 1) anim = requestAnimationFrame(step);
-    };
-    anim = requestAnimationFrame(step);
-  };
-  const set = (i: number) => {
-    if (i === cur) return;
-    cur = i;
-    items.forEach((it, k) => { it.classList.toggle('on', k === i); it.classList.toggle('gone', k < i); });
-    nEl.textContent = String(i + 1).padStart(2, '0');
-    panel.querySelectorAll<HTMLElement>('.pp-img [data-i]').forEach((el) => el.classList.toggle('on', Number(el.dataset.i) === i));
-    count(i);
-  };
+  const ease = (k: number) => 1 - Math.pow(1 - k, 3);
+  const inOut = (k: number) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
 
-  let raf = 0;
+  let raf = 0, lastP = -1, shown = -1;
+  /* everything is tied to the scroll position itself: figures cross-fade and drift as you move, the count
+     rises with the scroll, and each photograph is wiped in by the scroll, so nothing steps or jumps */
   const paint = () => {
     raf = 0;
     const r = stage.getBoundingClientRect();
     const span = Math.max(1, r.height - panel.offsetHeight);
     const p = clamp(-(r.top - parseFloat(getComputedStyle(panel).top || '0')) / span, 0, 1);
+    if (Math.abs(p - lastP) < 0.0008) return;
+    lastP = p;
     stage.style.setProperty('--pp', p.toFixed(4));
-    if (r.top < window.innerHeight && r.bottom > 0) set(Math.min(items.length - 1, Math.floor(p * items.length)));
+    const pos = p * total;
+    items.forEach((it, i) => {
+      const d = pos - (i + 0.5);
+      const a = clamp(1.3 - Math.abs(d) * 2.7, 0, 1);
+      it.style.setProperty('--io', a.toFixed(3));
+      it.style.setProperty('--iy', `${(-d * 56).toFixed(1)}px`);
+      const k = clamp((pos - i + 0.05) / 0.5, 0, 1);
+      targets[i].forEach(({ el, to, group }) => { el.textContent = fmt(to * ease(k), group); });
+    });
+    imgs.forEach((img) => {
+      const i = Number(img.dataset.i);
+      if (!i) return;
+      const k = inOut(clamp((pos - i + 0.5) / 0.75, 0, 1));
+      img.style.clipPath = `inset(0 0 0 ${((1 - k) * 100).toFixed(2)}%)`;
+    });
+    const c = clamp(Math.floor(pos), 0, total - 1);
+    if (c !== shown) {
+      shown = c;
+      const label = String(c + 1).padStart(2, '0');
+      nEl.textContent = label;
+      ghost.textContent = label;
+      caps.forEach((el) => el.classList.toggle('on', Number(el.dataset.i) === c));
+      items.forEach((it, i) => it.classList.toggle('on', i === c));
+    }
   };
   const ask = () => { if (!raf) raf = requestAnimationFrame(paint); };
   window.addEventListener('scroll', ask, { passive: true });
@@ -130,11 +147,13 @@ export function initProofStage(reduce: boolean): Cleanup {
   return () => {
     window.removeEventListener('scroll', ask);
     window.removeEventListener('resize', ask);
-    cancelAnimationFrame(raf); cancelAnimationFrame(anim);
-    rail.remove();
+    cancelAnimationFrame(raf);
+    rail.remove(); ghost.remove();
     stage.classList.remove('live');
     stage.style.removeProperty('--pp'); stage.style.removeProperty('--ps-n');
-    items.forEach((it, k) => { it.classList.remove('on', 'gone'); targets[k].forEach(({ el, to, group }) => { el.textContent = fmt(to, group); }); });
+    imgs.forEach((img) => { img.style.clipPath = ''; });
+    caps.forEach((el) => el.classList.remove('on'));
+    items.forEach((it, k) => { it.classList.remove('on'); it.style.removeProperty('--io'); it.style.removeProperty('--iy'); targets[k].forEach(({ el, to, group }) => { el.textContent = fmt(to, group); }); });
   };
 }
 
