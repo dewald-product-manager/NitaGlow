@@ -99,6 +99,19 @@ export function initProofStage(reduce: boolean): Cleanup {
 
   const imgs = Array.from(panel.querySelectorAll<HTMLImageElement>('.pp-img img[data-i]'));
   const caps = Array.from(panel.querySelectorAll<HTMLElement>('.pp-cap span'));
+  let warmed = false;
+  const warmImages = () => {
+    if (warmed) return;
+    warmed = true;
+    imgs.forEach((img) => {
+      img.loading = 'eager';
+      img.decode?.().catch(() => {});
+    });
+  };
+  const preload = new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) { warmImages(); preload.disconnect(); }
+  }, { rootMargin: '900px 0px' });
+  preload.observe(stage);
   const targets = items.map((it) => Array.from(it.querySelectorAll<HTMLElement>('[data-count]')).map((el) => ({ el, to: Number(el.dataset.count), group: el.dataset.format === 'group' })));
   const fmt = (v: number, g: boolean) => (g ? Math.round(v).toLocaleString('en-US') : String(Math.round(v)));
   const ease = (k: number) => 1 - Math.pow(1 - k, 3);
@@ -118,7 +131,7 @@ export function initProofStage(reduce: boolean): Cleanup {
     const pos = p * total;
     items.forEach((it, i) => {
       const d = pos - (i + 0.5);
-      const a = clamp(1.3 - Math.abs(d) * 2.7, 0, 1);
+      const a = clamp(1.65 - Math.abs(d) * 2.5, 0, 1);
       it.style.setProperty('--io', a.toFixed(3));
       it.style.setProperty('--iy', `${(-d * 56).toFixed(1)}px`);
       const k = clamp((pos - i + 0.05) / 0.5, 0, 1);
@@ -148,6 +161,7 @@ export function initProofStage(reduce: boolean): Cleanup {
     window.removeEventListener('scroll', ask);
     window.removeEventListener('resize', ask);
     cancelAnimationFrame(raf);
+    preload.disconnect();
     rail.remove(); ghost.remove();
     stage.classList.remove('live');
     stage.style.removeProperty('--pp'); stage.style.removeProperty('--ps-n');

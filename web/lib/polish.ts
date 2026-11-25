@@ -132,26 +132,69 @@ export function initReel(reduce: boolean): Cleanup {
     off.push(() => { p.removeEventListener('pointerenter', hover); p.removeEventListener('focus', focus); p.removeEventListener('click', click); });
   });
 
-  /* the reel turns by itself while it is in view and untouched */
+  /* Advance only while visible and idle. Interaction always earns a fresh full interval. */
   if (!reduce) {
     let visible = false, held = false, timer = 0;
-    const tick = () => { if (visible && !held && !document.hidden) set(active + 1); };
-    const run = () => { clearInterval(timer); timer = window.setInterval(tick, 4600); reel.classList.add('auto'); };
-    const hold = () => { held = true; reel.classList.remove('auto'); };
-    const release = () => { held = false; run(); };
-    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0.35 });
+    const stop = () => { clearTimeout(timer); timer = 0; reel.classList.remove('auto'); };
+    const schedule = () => {
+      stop();
+      if (!visible || held || document.hidden) return;
+      reel.classList.add('auto');
+      timer = window.setTimeout(() => {
+        timer = 0;
+        set(active + 1);
+        schedule();
+      }, 4600);
+    };
+    const hold = () => { held = true; stop(); };
+    const release = () => { held = false; schedule(); };
+    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; schedule(); }, { threshold: 0.35 });
     io.observe(reel);
-    row.addEventListener('pointerenter', hold);
-    row.addEventListener('pointerleave', release);
+    const enter = (e: PointerEvent) => { if (e.pointerType === 'mouse') hold(); };
+    const leave = (e: PointerEvent) => { if (e.pointerType === 'mouse') release(); };
+    row.addEventListener('pointerenter', enter);
+    row.addEventListener('pointerleave', leave);
     row.addEventListener('focusin', hold);
     row.addEventListener('focusout', release);
-    run();
+    const visibility = () => schedule();
+    document.addEventListener('visibilitychange', visibility);
     off.push(() => {
-      clearInterval(timer); io.disconnect();
-      row.removeEventListener('pointerenter', hold); row.removeEventListener('pointerleave', release);
+      stop(); io.disconnect(); document.removeEventListener('visibilitychange', visibility);
+      row.removeEventListener('pointerenter', enter); row.removeEventListener('pointerleave', leave);
       row.removeEventListener('focusin', hold); row.removeEventListener('focusout', release);
     });
   }
+
+  /* Horizontal swipes select the neighbouring frame on touch screens. */
+  let touchStart: { x: number; y: number } | null = null;
+  const pointerDown = (e: PointerEvent) => {
+    if (e.pointerType === 'mouse') return;
+    touchStart = { x: e.clientX, y: e.clientY };
+  };
+  const pointerUp = (e: PointerEvent) => {
+    if (!touchStart) return;
+    const dx = e.clientX - touchStart.x, dy = e.clientY - touchStart.y;
+    touchStart = null;
+    if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.2) set(active + (dx < 0 ? 1 : -1));
+  };
+  const pointerCancel = () => { touchStart = null; };
+  const keydown = (e: KeyboardEvent) => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    e.preventDefault();
+    const next = (active + (e.key === 'ArrowRight' ? 1 : -1) + panels.length) % panels.length;
+    set(next);
+    panels[next].focus();
+  };
+  row.addEventListener('pointerdown', pointerDown);
+  row.addEventListener('pointerup', pointerUp);
+  row.addEventListener('pointercancel', pointerCancel);
+  row.addEventListener('keydown', keydown);
+  off.push(() => {
+    row.removeEventListener('pointerdown', pointerDown);
+    row.removeEventListener('pointerup', pointerUp);
+    row.removeEventListener('pointercancel', pointerCancel);
+    row.removeEventListener('keydown', keydown);
+  });
   return () => { off.forEach((f) => f()); reel.classList.remove('live', 'auto'); row.style.removeProperty('--fx-cols'); row.style.removeProperty('--fx-rows'); };
 }
 
