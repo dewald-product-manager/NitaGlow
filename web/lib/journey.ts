@@ -243,7 +243,7 @@ export function initRoadmap(reduce: boolean): Cleanup {
     const r = scroll.getBoundingClientRect();
     const top = parseFloat(getComputedStyle(pin).top || '0');
     const p = clamp(-(r.top - top) / Math.max(1, r.height - pin.offsetHeight), 0, 1);
-    document.body.classList.toggle('stage-next', r.top < window.innerHeight * 0.25 && r.bottom > window.innerHeight * 0.75);
+    document.body.classList.toggle('stage-next', r.top < window.innerHeight * 0.25 && root.getBoundingClientRect().bottom > window.innerHeight * 0.6);
     const n = g.stops.length;
     const t = p * (n - 1);
     const i0 = Math.min(n - 1, Math.floor(t));

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Arrow } from './Arrow';
 import { asset } from '@/lib/site';
 import { NavIcon, type NavIconName } from './NavIcon';
+import { MilestoneIcon } from './MilestoneIcon';
 
 type Step = { when: string; title: string; note: string; ico: NavIconName; phase?: string };
 type Project = {
@@ -74,66 +75,108 @@ export function bands(p: Project) {
   return starts.map((x, k) => ({ label: x.label, start: x.j, len: (k + 1 < starts.length ? starts[k + 1].j : p.steps.length) - x.j }));
 }
 
+type Panel = {
+  img: string;
+  imgSm: string;
+  w: number;
+  h: number;
+  alt: string;
+  caption: string;
+  kicker: string;
+  title: string;
+  figure: string;
+  unit?: string;
+  figureLabel: string;
+  text: string;
+  facts?: [string, string][];
+  bar?: { label: string; parts: { name: string; value: string; share: number; cls: string }[] };
+  src?: string;
+  primary: [string, string];
+  second: [string, string];
+};
+
+const panels: Record<string, Panel> = {
+  farm: {
+    img: '/assets/img/greenhouse-rows.webp', imgSm: '/assets/img/greenhouse-rows-900.webp', w: 1920, h: 1080,
+    alt: 'Rows of lettuce in the greenhouse at the Okahandja farm', caption: 'Inside the greenhouse, Okahandja',
+    kicker: 'First project · Operating since 2023', title: 'The Okahandja farm',
+    figure: '9,800', unit: 'm²', figureLabel: 'under cover',
+    text: 'An aquaponic greenhouse and a soil-based herb net house outside Okahandja, supplying lettuce and herbs to Namibian retailers all year.',
+    facts: [['Grows', 'Lettuce and herbs, all year'], ['Power', 'Off-grid solar'], ['Visits', 'By appointment']],
+    bar: { label: 'What is under cover', parts: [{ name: 'Aquaponic greenhouse', value: '5,000 m²', share: 51, cls: 'a' }, { name: 'Herb net house', value: '4,800 m²', share: 49, cls: 'b' }] },
+    primary: ['See the farm', '/flagship'], second: ['What it grows', '/produce'],
+  },
+  potato: {
+    img: '/assets/img/potato-field.webp', imgSm: '/assets/img/potato-field-900.webp', w: 1200, h: 1135,
+    alt: '', caption: 'Illustration',
+    kicker: 'Next project · In development', title: 'Potato processing, Namibia',
+    figure: '4,800', unit: 't', figureLabel: 'of frozen fries imported a year',
+    text: 'Namibia imports all of its frozen French fries. Oribi is developing a processing plant to make them locally, supplied increasingly by Namibian growers.',
+    facts: [['Financial model', 'Complete'], ['Funding target', 'Q3 2027'], ['Speaking to', 'Strategic and financial investors']],
+    bar: { label: 'Where the fries come from today', parts: [{ name: 'Imported', value: '100%', share: 100, cls: 'c' }, { name: 'Made locally', value: '0%', share: 0, cls: 'b' }] },
+    src: 'Oribi estimate based on Namibian Agronomic Board data, 2023/24. Project detail is shared under a non-disclosure agreement.',
+    primary: ['Talk to us about this project', '/contact?as=investor#enquiry'], second: ['See the project', '/projects#potato'],
+  },
+  fish: {
+    img: '/assets/img/tilapia-school.webp', imgSm: '/assets/img/tilapia-school-900.webp', w: 1920, h: 1280,
+    alt: 'Red tilapia at the Okahandja farm', caption: 'Red tilapia at the Okahandja farm',
+    kicker: 'Project · In development', title: 'Fish feed production',
+    figure: '2028/2029', figureLabel: 'funding target',
+    text: 'Feasibility is complete. The project is in development, and we are looking for technical industry partners to take it forward.',
+    primary: ['Talk to us about this project', '/contact?as=investor#enquiry'], second: ['See the project', '/projects#fish'],
+  },
+};
+
+/** The panel under the journey map: a picture with the headline figure, then where the chosen project stands. */
 export function Feature({ id }: { id: string }) {
-  if (id === 'potato')
-    return (
-      <article className="next-feature">
-        <div className="nf-body">
-          <span className="nf-chip"><i aria-hidden="true" />Next project · In development</span>
-          <h3>Potato processing, Namibia</h3>
-          <p>Namibia imports all of its frozen French fries. Oribi is developing a processing plant to make them locally, supplied increasingly by Namibian growers. We are now speaking to strategic and financial investors; detail is shared under a non-disclosure agreement.</p>
-          <div className="nf-actions">
-            <Link className="btn btn-primary" href="/contact?as=investor#enquiry">Talk to us about this project <Arrow /></Link>
-            <Link className="btn btn-ghost" href="/projects#potato">See the project</Link>
-          </div>
-        </div>
-        <div className="nf-stat" aria-label="About 4,800 tonnes of frozen fries imported a year">
-          <span className="nf-k">Imported today</span>
-          <span className="nf-v"><span data-count="4800" data-format="group">4,800</span><small>t</small></span>
-          <span className="nf-l">of frozen French fries a year, all of them from outside Namibia</span>
-          <span className="nf-bar" aria-hidden="true"><i /></span>
-          <span className="nf-scale" aria-hidden="true"><span>Made locally: 0%</span><span>Imported: 100%</span></span>
-          <span className="src">Oribi estimate based on Namibian Agronomic Board data, 2023/24</span>
-        </div>
-      </article>
-    );
-  if (id === 'fish')
-    return (
-      <article className="next-feature">
-        <div className="nf-body">
-          <span className="nf-chip"><i aria-hidden="true" />Project · In development</span>
-          <h3>Fish feed production</h3>
-          <p>Feasibility is complete. The project is in development and we are looking for technical industry partners. Funding is targeted for 2028/2029.</p>
-          <div className="nf-actions">
-            <Link className="btn btn-primary" href="/contact?as=investor#enquiry">Talk to us about this project <Arrow /></Link>
-            <Link className="btn btn-ghost" href="/projects#fish">See the project</Link>
-          </div>
-        </div>
-        <div className="nf-stat" aria-label="Funding targeted for 2028 to 2029">
-          <span className="nf-k">Funding target</span>
-          <span className="nf-v nf-text">2028/2029</span>
-          <span className="nf-l">Feasibility is done; technical industry partners are the next step</span>
-        </div>
-      </article>
-    );
-  if (id !== 'farm') return null;
+  const c = panels[id];
+  const p = projects.find((x) => x.id === id);
+  if (!c || !p) return null;
+  /* the farm shows its two phases; a project in development shows the step behind, the step it is on and the one ahead */
+  const stands = (p.status === 'Operating'
+    ? [{ c: 'done', k: 'Phase 1A', s: p.steps[3] }, { c: 'now', k: 'Phase 1B', s: p.steps[p.now] }]
+    : [{ c: 'done', k: 'Done', s: p.steps[p.now - 1] }, { c: 'now', k: 'Now', s: p.steps[p.now] }, { c: 'next', k: 'Next', s: p.steps[p.now + 1] }]
+  ).filter((x) => x.s);
+  const when = (k: string, w: string) => (w === k || w === 'Complete' ? k : `${k} · ${w.replace(/^Target /, '')}`);
   return (
-    <article className="next-feature">
-      <div className="nf-body">
-        <span className="nf-chip"><i aria-hidden="true" />First project · Operating since 2023</span>
-        <h3>The Okahandja farm</h3>
-        <p>An aquaponic greenhouse and a soil-based herb net house outside Okahandja, 9,800 m² under cover. It supplies lettuce and herbs to Namibian retailers all year, on off-grid solar, and is open to visits by appointment.</p>
-        <div className="nf-actions">
-          <Link className="btn btn-primary" href="/flagship">See the farm <Arrow /></Link>
-          <Link className="btn btn-ghost" href="/produce">What it grows</Link>
+    <article className="pf" data-n={stands.length}>
+      <figure className="pf-media">
+        <img src={asset(c.img)} srcSet={`${asset(c.imgSm)} ${c.w === 1200 ? 800 : 1200}w, ${asset(c.img)} ${c.w}w`} sizes="(max-width: 860px) 100vw, 480px" alt={c.alt} width={c.w} height={c.h} loading="lazy" decoding="async" />
+        <figcaption>
+          <span className="pf-fig"><b>{c.figure}</b>{c.unit && <small>{c.unit}</small>}</span>
+          <span className="pf-figl">{c.figureLabel}</span>
+          <span className="pf-cap">{c.caption}</span>
+        </figcaption>
+      </figure>
+      <div className="pf-body">
+        <span className="pf-kicker"><i data-s={p.status === 'Operating' ? 'live' : 'dev'} aria-hidden="true" />{c.kicker}</span>
+        <h3>{c.title}</h3>
+        <p className="pf-text">{c.text}</p>
+        <ol className="pf-stands" aria-label="Where the project stands">
+          {stands.map(({ c: cls, k, s }) => (
+            <li key={k} className={cls}>
+              <span className="pf-ico"><MilestoneIcon name={s.ico} size={24} /></span>
+              <span><small>{when(k, s.when)}</small><b>{s.title}</b></span>
+            </li>
+          ))}
+        </ol>
+        {c.facts && (
+          <dl className="pf-facts">
+            {c.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+          </dl>
+        )}
+        {c.bar && (
+          <div className="pf-bar">
+            <span className="pf-bark">{c.bar.label}</span>
+            <span className="pf-track" aria-hidden="true">{c.bar.parts.filter((b) => b.share > 0).map((b) => <i key={b.name} className={b.cls} style={{ '--w': `${b.share}%` } as React.CSSProperties} />)}</span>
+            <span className="pf-legend">{c.bar.parts.map((b) => <span key={b.name} className={b.cls}><i aria-hidden="true" />{b.name} <b>{b.value}</b></span>)}</span>
+          </div>
+        )}
+        <div className="pf-actions">
+          <Link className="btn btn-primary" href={c.primary[1]}>{c.primary[0]} <Arrow /></Link>
+          <Link className="clink" href={c.second[1]}><span>{c.second[0]}</span><Arrow /></Link>
         </div>
-      </div>
-      <div className="nf-stat" aria-label="9,800 square metres under cover">
-        <span className="nf-k">Under cover</span>
-        <span className="nf-v"><span data-count="9800" data-format="group">9,800</span><small>m²</small></span>
-        <span className="nf-l">a 5,000 m² aquaponic greenhouse and a 4,800 m² herb net house</span>
-        <span className="nf-bar split" aria-hidden="true"><i style={{ '--w': '51%' } as React.CSSProperties} /></span>
-        <span className="nf-scale" aria-hidden="true"><span>Greenhouse</span><span>Net house</span></span>
+        {c.src && <p className="pf-src">{c.src}</p>}
       </div>
     </article>
   );
