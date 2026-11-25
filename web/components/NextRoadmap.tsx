@@ -1,4 +1,4 @@
-import { asset } from '@/lib/site';
+import { Mark, type MarkId } from './Mark';
 import { MilestoneIcon } from './MilestoneIcon';
 import { Scene } from './SceneLand';
 import { Feature, projects } from './ProjectTrack';
@@ -6,7 +6,6 @@ import { Feature, projects } from './ProjectTrack';
 /* "What is next" as a journey: each project is a trail that winds down a desert scene. Scrolling drives a
    marker along it, milestone by milestone, and the current stop opens in the panel on the left. Without
    JavaScript, or on narrow screens, the same stops read as a plain vertical list. */
-const W = 600;
 const H = 760;
 
 function geometry(n: number) {
@@ -19,32 +18,47 @@ function geometry(n: number) {
   return { pts, d };
 }
 
+/* the projects page: the river runs left to right, rising and falling between the stops */
+function river(n: number) {
+  const pts = Array.from({ length: n }, (_, i) => ({ x: 96 + ((1120 - 192) / Math.max(1, n - 1)) * i, y: i % 2 ? 214 : 116 }));
+  let d = `M0,170C40,170 ${pts[0].x - 60},${pts[0].y} ${pts[0].x},${pts[0].y}`;
+  for (let i = 0; i < n - 1; i++) {
+    const a = pts[i], b = pts[i + 1], m = (a.x + b.x) / 2;
+    d += ` C${m},${a.y} ${m},${b.y} ${b.x},${b.y}`;
+  }
+  return { pts, d };
+}
+
 const live = (status: string) => (status === 'Operating' ? 'live' : 'dev');
-const FIRST = 'potato';
 const pad = (n: number) => String(n).padStart(2, '0');
 
 
-export function NextRoadmap() {
+/** `plain` is the projects page's version: the same journey, drawn as one open river on paper, without the landscape. */
+export function NextRoadmap({ plain = false }: { plain?: boolean }) {
+  const FIRST = plain ? 'farm' : 'potato';
+  const W = plain ? 1120 : 600;
+  const H = plain ? 330 : 760;
   return (
-    <div className="rm" data-roadmap data-first={FIRST}>
+    <div className={`rm${plain ? ' rm-plain' : ''}`} data-roadmap data-first={FIRST}>
       <div className="rm-tabs" role="tablist" aria-label="Choose a project">
         {projects.map((p) => (
           <button key={p.id} type="button" role="tab" id={`rm-tab-${p.id}`} aria-controls={`rm-${p.id}`} aria-selected={p.id === FIRST} tabIndex={p.id === FIRST ? 0 : -1} data-rm={p.id}>
-            <img src={asset(p.mark)} alt="" width={28} height={28} />
+            <Mark id={p.id as MarkId} size={44} />
             <span><b>{p.short ?? p.name}</b><i data-s={live(p.status)}>{p.status}</i></span>
           </button>
         ))}
       </div>
       <div className="rm-scroll">
         <div className="rm-pin">
-          <Scene />
+          {!plain && <Scene />}
           {projects.map((p) => {
-            const g = geometry(p.steps.length);
+            const g = plain ? river(p.steps.length) : geometry(p.steps.length);
             const cur = p.steps[p.now];
             return (
               <div key={p.id} className={`rm-project${p.id === FIRST ? ' on' : ''}`} id={`rm-${p.id}`} role="tabpanel" aria-labelledby={`rm-tab-${p.id}`} data-n={p.steps.length} data-now={p.now}>
                 <div className="rm-side">
                   <div className="rm-hud">
+                    {plain && <span className="rm-mark"><Mark id={p.id as MarkId} size={132} /></span>}
                     <span className="rm-pill" data-s={live(p.status)}>{p.status}</span>
                     <h3>{p.name}</h3>
                     <p>{p.summary}</p>
@@ -71,7 +85,7 @@ export function NextRoadmap() {
                       {p.steps.map((s, j) => (
                         <li
                           key={j}
-                          className={`${j < p.now ? 'done' : j === p.now ? 'now' : 'next'} ${g.pts[j].x < W / 2 ? 'sl' : 'sr'}`}
+                          className={`${j < p.now ? 'done' : j === p.now ? 'now' : 'next'} ${plain ? (j % 2 ? 'dn' : 'up') : g.pts[j].x < W / 2 ? 'sl' : 'sr'}`}
                           style={{ '--x': `${(g.pts[j].x / W) * 100}%`, '--y': `${(g.pts[j].y / H) * 100}%` } as React.CSSProperties}
                           data-when={`${s.when}${s.phase ? ` · ${s.phase}` : ''}`}
                           data-title={s.title}
@@ -97,7 +111,7 @@ export function NextRoadmap() {
           })}
         </div>
       </div>
-      {projects.map((p) => (
+      {!plain && projects.map((p) => (
         <div key={p.id} className="rm-feature" data-for={p.id} hidden={p.id !== FIRST}>
           <Feature id={p.id} />
         </div>

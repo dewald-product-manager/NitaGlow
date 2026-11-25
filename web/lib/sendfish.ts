@@ -1,0 +1,180 @@
+/**
+ * A sent enquiry is carried off by a fish. Water wells up along the bottom of the section, drawn flat but lit and layered
+ * so it reads as a deep tank; a tilapia swims in from the left, takes the letter, turns through the depth of the water and
+ * leaves the frame with it. `carry: false` is used when the visitor still has to press send in their own email app: the
+ * fish arrives with the letter and waits with it, so nothing claims the message has gone.
+ */
+const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
+const smooth = (a: number, b: number, x: number) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+
+export function sendFish(form: HTMLElement, carry = true): void {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const section = form.closest<HTMLElement>('section');
+  if (!section) return;
+  section.querySelector('.sf')?.remove();
+  const box = document.createElement('div');
+  box.className = 'sf';
+  box.setAttribute('aria-hidden', 'true');
+  const canvas = document.createElement('canvas');
+  box.appendChild(canvas);
+  box.style.marginBottom = `-${getComputedStyle(section).paddingBottom}`;
+  section.appendChild(box);
+  const ctx = canvas.getContext('2d');
+  if (!ctx) { box.remove(); return; }
+
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const W = section.clientWidth, H = clamp(window.innerHeight * 0.4, 220, 340);
+  canvas.width = W * dpr; canvas.height = H * dpr;
+  canvas.style.width = `${W}px`; canvas.style.height = `${H}px`;
+  ctx.scale(dpr, dpr);
+
+  const END = carry ? 6.2 : 7.4;
+  const bubbles = Array.from({ length: 34 }, (_, i) => ({ x: ((i * 0.618) % 1) * W, y: ((i * 0.377) % 1), r: 1 + (i % 5) * 0.7, s: 0.25 + (i % 7) * 0.07 }));
+
+  const surface = (x: number, t: number, layer: number) => Math.sin(x * 0.011 + t * (1.5 - layer * 0.3) + layer * 2) * (7 - layer * 1.4) + Math.sin(x * 0.027 - t * 1.9 + layer) * (3.4 - layer * 0.6);
+
+  const water = (t: number, up: number) => {
+    const top = H - up * H * 0.62;
+    /* the surface seen slightly from above: back edges lighter, front edge a bright lip */
+    for (let l = 2; l >= 0; l--) {
+      const y0 = top - l * 15 * up;
+      ctx.beginPath();
+      ctx.moveTo(0, H);
+      for (let x = 0; x <= W; x += 8) ctx.lineTo(x, y0 + surface(x, t, l));
+      ctx.lineTo(W, H); ctx.closePath();
+      const g = ctx.createLinearGradient(0, y0, 0, H);
+      if (l === 0) { g.addColorStop(0, 'rgba(58,150,214,.74)'); g.addColorStop(0.35, 'rgba(18,104,178,.84)'); g.addColorStop(1, 'rgba(4,44,92,.95)'); }
+      else { g.addColorStop(0, `rgba(190,228,248,${0.55 - l * 0.12})`); g.addColorStop(0.3, `rgba(120,190,232,${0.34 - l * 0.08})`); g.addColorStop(1, 'rgba(40,120,190,.1)'); }
+      ctx.fillStyle = g;
+      ctx.fill();
+      if (l === 0) { ctx.strokeStyle = 'rgba(235,249,255,.9)'; ctx.lineWidth = 2; ctx.beginPath(); for (let x = 0; x <= W; x += 8) { const y = y0 + surface(x, t, 0); if (x) ctx.lineTo(x, y); else ctx.moveTo(x, y); } ctx.stroke(); }
+    }
+    /* shafts of light */
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.filter = 'blur(12px)';
+    for (let i = 0; i < 7; i++) {
+      const x = ((i + 0.5) / 7) * W + Math.sin(t * 0.5 + i) * 34, w = 40 + (i % 3) * 26;
+      const g = ctx.createLinearGradient(0, top, 0, H);
+      g.addColorStop(0, `rgba(170,225,255,${0.13 * up})`); g.addColorStop(1, 'rgba(170,225,255,0)');
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.moveTo(x - w * 0.4, top + 6); ctx.lineTo(x + w * 0.4, top + 6); ctx.lineTo(x + w * 1.1 - 60, H); ctx.lineTo(x - w * 0.6 - 60, H); ctx.fill();
+    }
+    ctx.restore();
+    bubbles.forEach((b) => {
+      const y = ((b.y - t * b.s * 0.22) % 1 + 1) % 1;
+      const py = top + 22 + y * (H - top);
+      ctx.beginPath(); ctx.arc(b.x + Math.sin(t * 2 + b.x) * 5, py, b.r, 0, 7);
+      ctx.fillStyle = `rgba(220,244,255,${0.42 * up})`; ctx.fill();
+    });
+    return top;
+  };
+
+  /* the fish: a bending body built from a spine, shaded back to belly, seen at any turn towards the viewer */
+  const fish = (x: number, y: number, scale: number, turn: number, pitch: number, t: number, speed: number) => {
+    const L = 150 * scale, n = 30, side = Math.cos(turn) || 0.001;
+    ctx.save();
+    ctx.translate(x, y); ctx.rotate(pitch); ctx.scale(side, 1);
+    const spine = (k: number) => Math.sin(t * speed - k * 3.6) * (0.012 + k * k * 0.16) * L;
+    const half = (k: number) => (k < 0.36 ? 0.03 + 0.205 * Math.sin((Math.PI / 2) * (k / 0.36)) ** 0.75 : 0.235 - 0.185 * smooth(0.36, 0.9, k)) * L;
+    const px = (k: number) => (0.5 - k) * L * 1.08;
+    const topE: [number, number][] = [], botE: [number, number][] = [];
+    for (let i = 0; i <= n; i++) { const k = (i / n) * 0.88, s = spine(k); topE.push([px(k), s * 0.35 - half(k)]); botE.push([px(k), s * 0.35 + half(k) * 0.92]); }
+    const tail = spine(1);
+    ctx.fillStyle = 'rgba(250,150,96,.88)';
+    ctx.beginPath(); ctx.moveTo(px(0.85), spine(0.85) * 0.35 - half(0.85) * 0.8);
+    ctx.quadraticCurveTo(px(0.96), tail * 0.3 - L * 0.06, px(1.1), tail * 0.6 - L * 0.17);
+    ctx.quadraticCurveTo(px(1.02), tail * 0.5, px(1.1), tail * 0.6 + L * 0.17);
+    ctx.quadraticCurveTo(px(0.96), tail * 0.3 + L * 0.06, px(0.85), spine(0.85) * 0.35 + half(0.85) * 0.8); ctx.fill();
+    ctx.fillStyle = 'rgba(246,138,84,.86)';
+    ctx.beginPath(); ctx.moveTo(px(0.2), topE[7][1] + 4);
+    for (let i = 7; i <= 24; i++) { const f = (i - 7) / 17; ctx.lineTo(topE[i][0] - L * 0.03, topE[i][1] - L * 0.075 * Math.sin(Math.PI * (0.2 + f * 0.75)) * (1 + 0.1 * (i % 2))); }
+    ctx.lineTo(topE[24][0], topE[24][1] + 4); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(px(0.56), botE[19][1] - 3); ctx.quadraticCurveTo(px(0.7), botE[22][1] + L * 0.14, px(0.8), botE[25][1] + L * 0.03); ctx.lineTo(px(0.78), botE[25][1] - 3); ctx.fill();
+    ctx.beginPath();
+    topE.forEach(([a, b], i) => (i ? ctx.lineTo(a, b) : ctx.moveTo(a, b)));
+    botE.slice().reverse().forEach(([a, b]) => ctx.lineTo(a, b));
+    ctx.closePath();
+    const g = ctx.createLinearGradient(0, -L * 0.24, 0, L * 0.22);
+    g.addColorStop(0, '#c8502a'); g.addColorStop(0.3, '#ee7a45'); g.addColorStop(0.62, '#f8b48c'); g.addColorStop(1, '#fff0e4');
+    ctx.fillStyle = g; ctx.fill();
+    ctx.save(); ctx.clip();
+    ctx.strokeStyle = 'rgba(160,52,20,.20)'; ctx.lineWidth = 1;
+    for (let r = -5; r <= 5; r++) for (let c = 5; c < 22; c++) { const k = (c / n) * 0.88 + (r & 1 ? 0.014 : 0); ctx.beginPath(); ctx.arc(px(k), spine(k) * 0.35 + r * L * 0.034, L * 0.022, 1.9, 4.4); ctx.stroke(); }
+    const hl = ctx.createLinearGradient(0, -L * 0.2, 0, -L * 0.02);
+    hl.addColorStop(0, 'rgba(255,255,255,0)'); hl.addColorStop(0.5, 'rgba(255,255,255,.34)'); hl.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = hl; ctx.fillRect(-L, -L * 0.2, L * 2, L * 0.18);
+    ctx.restore();
+    ctx.strokeStyle = 'rgba(140,46,18,.5)'; ctx.lineWidth = 1.6 * scale;
+    ctx.beginPath(); ctx.arc(px(0.1), spine(0.1) * 0.35 + L * 0.01, L * 0.115, 2.2, 4.1); ctx.stroke();
+    ctx.fillStyle = 'rgba(250,164,112,.95)';
+    const fl = Math.sin(t * speed * 0.8) * 0.35;
+    ctx.save(); ctx.translate(px(0.31), L * 0.05); ctx.rotate(0.5 + fl); ctx.beginPath(); ctx.ellipse(-L * 0.07, 0, L * 0.085, L * 0.036, 0, 0, 7); ctx.fill(); ctx.restore();
+    const ex = px(0.115), ey = spine(0.1) * 0.35 - L * 0.035;
+    ctx.fillStyle = '#fff3d6'; ctx.beginPath(); ctx.arc(ex, ey, L * 0.03, 0, 7); ctx.fill();
+    ctx.fillStyle = '#15161a'; ctx.beginPath(); ctx.arc(ex + L * 0.004, ey, L * 0.018, 0, 7); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(ex + L * 0.011, ey - L * 0.009, L * 0.006, 0, 7); ctx.fill();
+    ctx.restore();
+    const c = Math.cos(pitch), s = Math.sin(pitch), mx = px(0) * side;
+    return { x: x + mx * c, y: y + mx * s };
+  };
+
+  const letter = (x: number, y: number, s: number, r: number, a: number) => {
+    if (a <= 0) return;
+    const w = 54 * s, h = 36 * s;
+    ctx.save(); ctx.globalAlpha = a; ctx.translate(x, y); ctx.rotate(r);
+    ctx.shadowColor = 'rgba(2,20,44,.4)'; ctx.shadowBlur = 14; ctx.shadowOffsetY = 6;
+    ctx.fillStyle = '#fffdf7'; ctx.fillRect(-w / 2, -h / 2, w, h);
+    ctx.shadowColor = 'transparent';
+    ctx.strokeStyle = 'rgba(0,73,140,.38)'; ctx.lineWidth = 1.2; ctx.strokeRect(-w / 2, -h / 2, w, h);
+    ctx.beginPath(); ctx.moveTo(-w / 2, -h / 2); ctx.lineTo(0, h * 0.1); ctx.lineTo(w / 2, -h / 2); ctx.stroke();
+    ctx.fillStyle = '#6db52a'; ctx.beginPath(); ctx.arc(0, h * 0.1, 5 * s, 0, 7); ctx.fill();
+    ctx.restore();
+  };
+
+  let t0 = 0;
+  const from = form.getBoundingClientRect(), sec = section.getBoundingClientRect();
+  const lx = clamp(from.left - sec.left + from.width / 2, 60, W - 60);
+  const frame = (now: number) => {
+    if (!box.isConnected) return;
+    if (!t0) t0 = now;
+    const t = (now - t0) / 1000;
+    ctx.clearRect(0, 0, W, H);
+    const up = smooth(0, 1.0, t) * (1 - smooth(END - 1.1, END - 0.1, t));
+    const top = water(t, up);
+    const deep = top + (H - top) * 0.52;
+    const k1 = smooth(0.7, 2.3, t), k2 = smooth(carry ? 2.7 : END - 2.3, carry ? 5.0 : END - 0.5, t);
+    const s = clamp(W / 1200, 0.62, 1.12);
+    const meet = lx - 70 * s;
+    let x: number, y: number, turn = 0, size = s, pitch = 0;
+    if (k2 <= 0) {
+      x = lerp(-180, meet, k1); y = deep + Math.sin(t * 2.1) * 9 + (1 - k1) * 34;
+      size = s * lerp(0.6, 1, k1); pitch = Math.cos(t * 2.1) * 0.06 - (1 - k1) * 0.12; turn = (1 - k1) * 0.5;
+      if (!carry) x += Math.sin(t * 0.9) * 16 * k1;
+    } else {
+      /* a wide turn towards the viewer, then away and out */
+      const a = smooth(0, 0.42, k2);
+      x = lerp(meet, W + 260, k2 * k2 * 0.65 + k2 * 0.35);
+      y = deep + Math.sin(k2 * Math.PI) * (carry ? -H * 0.2 : 8) + Math.sin(t * 3) * 5;
+      size = s * (1 + Math.sin(k2 * Math.PI) * 0.62); turn = Math.sin(a * Math.PI) * 0.75; pitch = -Math.cos(k2 * Math.PI) * 0.26;
+    }
+    const held = t > 2.25;
+    if (!held || (!carry && k2 > 0)) {
+      const drop = carry || !held ? smooth(0.5, 1.9, t) : 1;
+      const ly = held ? deep : lerp(-40, deep, drop);
+      letter(held ? meet + 86 * s : lx + Math.sin(t * 3) * 12 * (1 - drop), ly + Math.sin(t * 2.4) * 4, s * 1.06, Math.sin(t * 2.2) * 0.22, smooth(0.3, 0.6, t) * (held ? 1 - k2 : 1));
+    }
+    const mouth = fish(x, y, size, turn, pitch, t, k2 > 0 ? 12 : 7.5);
+    if (held && (carry || k2 <= 0)) letter(mouth.x + 18 * size, mouth.y + 5, size * 1.06, pitch + Math.sin(t * 6) * 0.07, 1);
+    /* a veil of water in front, so the fish sits inside it */
+    ctx.beginPath(); ctx.moveTo(0, H);
+    for (let px = 0; px <= W; px += 10) ctx.lineTo(px, top + (H - top) * 0.6 + Math.sin(px * 0.014 - t * 1.3) * 9);
+    ctx.lineTo(W, H); ctx.closePath();
+    const v = ctx.createLinearGradient(0, top + (H - top) * 0.5, 0, H);
+    v.addColorStop(0, 'rgba(20,110,186,.10)'); v.addColorStop(1, 'rgba(3,38,82,.66)');
+    ctx.fillStyle = v; ctx.globalAlpha = up; ctx.fill(); ctx.globalAlpha = 1;
+    if (t < END) requestAnimationFrame(frame); else box.remove();
+  };
+  requestAnimationFrame(frame);
+}

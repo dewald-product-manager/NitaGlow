@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { Arrow } from './Arrow';
 import { asset } from '@/lib/site';
-import { NavIcon, type NavIconName } from './NavIcon';
+import type { NavIconName } from './NavIcon';
 import { MilestoneIcon } from './MilestoneIcon';
 
 type Step = { when: string; title: string; note: string; ico: NavIconName; phase?: string };
@@ -68,12 +68,6 @@ export const projects: Project[] = [
     ],
   },
 ];
-
-/** Phases group consecutive steps: each runs from the step that names it to the one before the next. */
-export function bands(p: Project) {
-  const starts = p.steps.map((s, j) => ({ label: s.phase, j })).filter((x): x is { label: string; j: number } => !!x.label);
-  return starts.map((x, k) => ({ label: x.label, start: x.j, len: (k + 1 < starts.length ? starts[k + 1].j : p.steps.length) - x.j }));
-}
 
 type Panel = {
   img: string;
@@ -179,74 +173,5 @@ export function Feature({ id }: { id: string }) {
         {c.src && <p className="pf-src">{c.src}</p>}
       </div>
     </article>
-  );
-}
-
-/** Project selector with a milestone timeline for the selected project. The Okahandja farm is selected first. */
-export function ProjectTrack({ feature = false }: { feature?: boolean }) {
-  const live = (status: string) => (status === 'Operating' ? 'live' : 'dev');
-  return (
-    <div className="ptrack reveal" data-ptrack>
-      <div className="pt-bar">
-        <span className="pt-brand">Projects<em aria-hidden="true">{projects.length}</em></span>
-        <div className="pt-tabs" role="tablist" aria-label="Choose a project">
-          <span className="pt-glide" aria-hidden="true" />
-          {projects.map((p, i) => (
-            <button key={p.id} type="button" role="tab" id={`pt-tab-${p.id}`} aria-controls={`pt-${p.id}`} aria-selected={i === 0} tabIndex={i === 0 ? 0 : -1} data-pt={p.id}>
-              <img src={asset(p.mark)} alt="" width={28} height={28} />
-              <span className="pt-txt">
-                <span className="pt-name"><span className="pt-full">{p.name}</span>{p.short && <span className="pt-short">{p.short}</span>}</span>
-                <span className="pt-sub" data-s={live(p.status)}>{p.status}</span>
-              </span>
-            </button>
-          ))}
-          <span className="pt-ink" aria-hidden="true" />
-        </div>
-      </div>
-      {projects.map((p, i) => (
-        <div key={p.id} className={`pt-panel${i === 0 ? ' on' : ''}`} id={`pt-${p.id}`} role="tabpanel" aria-labelledby={`pt-tab-${p.id}`} data-status={p.status}>
-          <div className="pt-sum">
-            <span className="pt-pill" data-s={live(p.status)}>{p.status}</span>
-            <div className="pt-summary-copy">
-              <span className="pt-eyebrow">Project overview</span>
-              <h3>{p.name}</h3>
-              <p>{p.summary}</p>
-            </div>
-            <div className="pt-meter" role="img" aria-label={`Milestone ${p.now + 1} of ${p.steps.length}`}>
-              <span className="pm-n"><small>Milestone</small><span className="pm-v"><b>{p.now + 1}</b><small>/ {p.steps.length}</small></span></span>
-              <span className="pm-segs" aria-hidden="true">
-                {p.steps.map((_, j) => (
-                  <i key={j} className={j < p.now ? 'd' : j === p.now ? 'n' : undefined} style={{ '--i': j } as React.CSSProperties} />
-                ))}
-              </span>
-            </div>
-          </div>
-          <div className="pt-rail">
-            <ol className="pt-line" style={{ '--n': p.steps.length, '--now': p.now } as React.CSSProperties}>
-              <li className="pt-focus" aria-hidden="true" />
-              {bands(p).map((b) => (
-                <li key={b.label} className="pt-band" aria-hidden="true" style={{ gridColumn: `${b.start + 1} / span ${b.len}`, gridRow: 1, '--i': b.start, '--len': b.len } as React.CSSProperties}>
-                  <span>{b.label}</span>
-                </li>
-              ))}
-              {p.steps.map((s, j) => (
-                <li key={j} className={j < p.now ? 'done' : j === p.now ? 'now' : undefined} style={{ gridColumn: j + 1, gridRow: 1, '--i': j } as React.CSSProperties} aria-current={j === p.now ? 'step' : undefined}>
-                  {s.phase && <span className="pt-ph" aria-hidden="true">{s.phase}</span>}
-                  <span className="pt-node" aria-hidden="true" />
-                  <span className="pt-ico" aria-hidden="true">
-                    <NavIcon name={s.ico} size={30} />
-                  </span>
-                  <span className="pt-when">{s.when}</span>
-                  <h3>{s.title}</h3>
-                  <p>{s.note}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-          <span className="pt-scroll" aria-hidden="true"><i /></span>
-          {feature && <Feature id={p.id} />}
-        </div>
-      ))}
-    </div>
   );
 }

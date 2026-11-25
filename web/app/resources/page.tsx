@@ -4,7 +4,8 @@ import Link from 'next/link';
 import { Arrow, ArrowOut } from '@/components/Arrow';
 import { CtaBand } from '@/components/CtaBand';
 import { NextUp } from '@/components/NextUp';
-import { PressList } from '@/components/Press';
+import { Newspaper } from '@/components/Newspaper';
+import { Journal } from '@/components/Journal';
 import { articles } from '@/lib/articles';
 import { asset } from '@/lib/site';
 
@@ -56,30 +57,18 @@ export default function Page() {
             <h2 className="reveal">What the trade has <em>written about us.</em></h2>
             <p className="reveal">Independent coverage from the horticulture and farming press, in Namibia, South Africa and internationally. Each link opens the original article.</p>
           </div>
-          <PressList />
+          <Newspaper supplement />
           <p className="note reveal">These links open reports published by third parties. Oribi is not responsible for their content.</p>
         </div>
       </section>
-      <section className="section navy" id="articles">
+      <section className="section navy jr-sec" id="articles">
         <div className="wrap">
-          <div className="sec-label reveal"><b>02</b> Oribi articles</div>
+          <div className="sec-label reveal"><b>02</b> Greenhouse journal, the supplement</div>
           <div className="p-head">
             <h2 className="reveal">Notes from <em>the greenhouse floor.</em></h2>
             <p className="reveal">Short, sourced pieces on aquaponics, fresh supply and farming in a dry country, written for buyers, partners and anyone curious about how the food gets to the shelf.</p>
           </div>
-          <div className="articles rail">
-            {articles.map((a, i) => (
-              <Link className="article-card reveal" href={`/resources/${a.slug}`} key={a.slug} style={{ '--d': `${i * 0.1}s` }}>
-                <span className="photo std"><img src={asset(a.image)} alt="" width={1600} height={1067} loading="lazy" decoding="async" /></span>
-                <span className="ac-body">
-                  <span className="ac-meta"><span>{a.kicker}</span><span>{a.read}</span></span>
-                  <span className="ac-title">{a.title} <em>{a.titleEm}</em></span>
-                  <span className="ac-sum">{a.summary}</span>
-                  <span className="clink"><span>Read the article</span><Arrow /></span>
-                </span>
-              </Link>
-            ))}
-          </div>
+          <Journal entries={articles.map(({ slug, kicker, title, titleEm, summary, read, date }) => ({ slug, kicker, title, titleEm, summary, read, date }))} />
         </div>
       </section>
       <section className="section" id="reading">

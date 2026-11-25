@@ -8,7 +8,7 @@ import { NextRoadmap } from '@/components/NextRoadmap';
 import { HeroFilm, SoundToggle } from '@/components/HeroFilm';
 import { NextUp } from '@/components/NextUp';
 import { PartnerMarquee } from "@/components/Partners";
-import { PressList } from '@/components/Press';
+import { Newspaper } from '@/components/Newspaper';
 import { TeamReveal } from '@/components/TeamReveal';
 import { asset, siteUrl } from '@/lib/site';
 
@@ -153,7 +153,7 @@ export default function Page() {
             <h2 className="reveal">What the trade has <em>written about us.</em></h2>
             <p className="reveal" style={{ "--d": ".08s" }}>Independent coverage of the farm and of the plans for the next projects, from the horticulture and farming press.</p>
           </div>
-          <PressList cols={4} />
+          <Newspaper />
           <p className="reveal" style={{ marginTop: "28px" }}><Link className="clink" href="/resources"><span>All coverage, plus our own articles</span><Arrow /></Link></p>
         </div>
       </section>

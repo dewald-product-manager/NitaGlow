@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState } from 'react';
 import type { FocusEvent as ReactFocusEvent, PointerEvent as ReactPointerEvent } from 'react';
-import { asset } from '@/lib/site';
 import { people, tidy } from '@/components/Team';
+import { Portrait } from '@/components/Portrait';
 
 /**
  * The home page people row. Hover (or focus, or tap) a portrait and that person's description appears in one full-width panel
@@ -27,7 +27,7 @@ export function TeamReveal() {
   return (
     <div className="team-wrap" ref={root} data-active={active ?? ''} style={{ '--ai': active ?? 0 }}>
       <div
-        className="team"
+        className="team living"
         onPointerLeave={(e: ReactPointerEvent) => { if (e.pointerType === 'mouse') setActive(null); }}
         onBlur={(e: ReactFocusEvent) => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setActive(null); }}
       >
@@ -37,15 +37,13 @@ export function TeamReveal() {
             key={p.slug}
             tabIndex={0}
             data-open={active === i ? '' : undefined}
-            style={{ '--d': `${i * 0.08}s` }}
+            style={{ '--d': `${i * 0.08}s`, '--n': i }}
             onPointerEnter={(e: ReactPointerEvent) => { if (e.pointerType === 'mouse') setActive(i); }}
             onPointerDown={(e: ReactPointerEvent) => { lastType.current = e.pointerType; }}
             onFocus={(e: ReactFocusEvent) => { if (e.currentTarget.matches(':focus-visible')) setActive(i); }}
             onClick={() => setActive((a: number | null) => (lastType.current !== 'mouse' && a === i ? null : i))}
           >
-            <div className="portrait">
-              <img src={asset(`/assets/img/team-${p.slug}.webp`)} alt={`Portrait of ${p.name}, ${p.role}`} width={820} height={983} loading="lazy" decoding="async" />
-            </div>
+            <Portrait slug={p.slug} name={p.name} role={p.role} />
             <figcaption className="body">
               <span className="role">{p.role}</span>
               <h3>{p.name}</h3>

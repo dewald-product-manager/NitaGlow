@@ -1,4 +1,4 @@
-import { asset } from '@/lib/site';
+import { Portrait } from './Portrait';
 
 export const people = [
   {
@@ -44,13 +44,10 @@ const lead = (text: string): [string, string] => {
 
 export function Team({ bios = true }: { bios?: boolean }) {
   return (
-    <div className={bios ? 'team has-bios' : 'team'}>
+    <div className={bios ? 'team living has-bios' : 'team living'}>
       {people.map((p, i) => (
-        <figure className="member reveal" key={p.slug} style={{ '--d': `${i * 0.08}s` }}>
-          <div className="portrait">
-            <span className="idx" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-            <img src={asset(`/assets/img/team-${p.slug}.webp`)} alt={`Portrait of ${p.name}, ${p.role}`} width={820} height={983} loading="lazy" decoding="async" />
-          </div>
+        <figure className="member reveal" key={p.slug} style={{ '--d': `${i * 0.08}s`, '--n': i }}>
+          <Portrait slug={p.slug} name={p.name} role={p.role} index={String(i + 1).padStart(2, '0')} />
           <figcaption className="body">
             <span className="role">{p.role}</span>
             <h3>{p.name}</h3>

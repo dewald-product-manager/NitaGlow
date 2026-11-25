@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Arrow } from '@/components/Arrow';
 import { NextUp } from '@/components/NextUp';
-import { ProjectTrack } from '@/components/ProjectTrack';
+import { NextRoadmap } from '@/components/NextRoadmap';
+import { Mark } from '@/components/Mark';
 import { asset } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -30,7 +31,7 @@ export default function Page() {
             <h2 className="reveal">Where each project <em>stands.</em></h2>
             <p className="reveal" style={{ "--d": ".08s" }}>Choose a project to see its milestones, from funding to operation. A project is listed once real work exists behind it.</p>
           </div>
-          <ProjectTrack />
+          <NextRoadmap plain />
         </div>
       </section>
 
@@ -53,7 +54,7 @@ export default function Page() {
               </div>
             </article>
             <article className="proj-card dev reveal" id="potato" style={{ "--d": ".08s" }}>
-              <div className="pj-mark" aria-hidden="true"><img src={asset("/assets/img/potato-icon.png")} alt="" width={72} height={72} /></div>
+              <div className="pj-mark" aria-hidden="true"><Mark id="potato" size={132} /></div>
               <div className="pj-body">
                 <span className="pj-stage"><i aria-hidden="true" />In development</span>
                 <h3>Potato processing, Namibia</h3>
@@ -65,7 +66,7 @@ export default function Page() {
               </div>
             </article>
             <article className="proj-card dev wide reveal" id="fish" style={{ "--d": ".16s" }}>
-              <div className="pj-mark" aria-hidden="true"><img src={asset("/assets/img/fish-icon.png")} alt="" width={72} height={72} /></div>
+              <div className="pj-mark" aria-hidden="true"><Mark id="fish" size={132} /></div>
               <div className="pj-body">
                 <span className="pj-stage"><i aria-hidden="true" />In development</span>
                 <h3>Fish feed production</h3>

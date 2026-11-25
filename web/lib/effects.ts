@@ -10,6 +10,7 @@ import { initNextUp } from './nextup';
 import { initSheets, initTilt, initReel, initFooterLight } from './polish';
 import { initHeadings, initSectionIndex, initAmbient } from './lux';
 import { initJourney, initProofStage, initRoadmap } from './journey';
+import { initMotion } from './motion';
 /** the hero film is cut on a 97.5 bpm bar grid; the song runs at 98 bpm, so the film plays about 0.5% faster while the music is on */
 const FILM_BAR = (4 * 60) / 97.5;
 
@@ -342,7 +343,7 @@ export function initEffects(): Cleanup {
     type Conn = { saveData?: boolean; effectiveType?: string };
     const conn = (navigator as Navigator & { connection?: Conn }).connection;
     const skip = reduce || !!conn?.saveData || /2g$/.test(conn?.effectiveType ?? '');
-    /* the illustration is only the fallback: it is shown when the film cannot play, never first */
+    /* the mascot is only the fallback: it is shown when the film cannot play, never first */
     const media = film.closest('.hero-media');
     const showFallback = () => media?.classList.add('film-off');
     if (skip) showFallback();
@@ -363,7 +364,7 @@ export function initEffects(): Cleanup {
         if (inView && !document.hidden) film.play().catch(() => undefined);
       };
       /* The film fades in once it is actually moving. If it cannot start (blocked autoplay, slow or failed
-         load), the illustration appears after a few seconds and the film simply fades in over it if it starts later. */
+         load), the mascot appears after a few seconds and the film simply fades in over it if it starts later. */
       let startTimer = 0;
       const show = () => { window.clearTimeout(startTimer); film.classList.add('playing'); };
       const onPlaying = () => {
@@ -504,34 +505,6 @@ export function initEffects(): Cleanup {
     });
   }
 
-  /* steppers: the line follows the reader. A faint track is always there; the coloured line fills as
-     the section is scrolled through, and each step lights up as the line reaches its dot. */
-  all('.stepper').forEach((st) => {
-    const items = all('li', st);
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let raf = 0;
-    const update = () => {
-      raf = 0;
-      const vertical = window.innerWidth <= 1040;
-      st.classList.toggle('vertical', vertical);
-      const r = st.getBoundingClientRect();
-      const vh = window.innerHeight;
-      const p = reduce ? 1 : vertical
-        ? Math.min(1, Math.max(0, (vh * 0.62 - r.top) / Math.max(1, r.height - 40)))
-        : Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (vh * 0.45)));
-      st.style.setProperty('--p', p.toFixed(4));
-      items.forEach((li) => {
-        const at = vertical ? (li.offsetTop + 30) / st.offsetHeight : (li.offsetLeft + 30) / st.offsetWidth;
-        li.classList.toggle('on', p >= at - 0.005);
-      });
-    };
-    const queue = () => { if (!raf) raf = requestAnimationFrame(update); };
-    update();
-    window.addEventListener('scroll', queue, { passive: true });
-    window.addEventListener('resize', queue);
-    disposers.push(() => { window.removeEventListener('scroll', queue); window.removeEventListener('resize', queue); cancelAnimationFrame(raf); });
-  });
-
   /* scrollytelling: the step in view drives the sticky photo */
   all('.story').forEach((story) => {
     const steps = all('.story-step', story);
@@ -557,131 +530,6 @@ export function initEffects(): Cleanup {
   listen(document, 'click', (e) => {
     const b = (e.target as Element).closest<HTMLElement>('[data-mail]');
     if (b) window.location.href = mailHref(b.dataset.mail as Inbox);
-  });
-
-  /* Project selector: the bar picks a project, its panel (feature card and milestone line) is shown,
-     the green ink slides under the chosen tab and the line draws in. ?p=farm opens a project directly. */
-  all<HTMLElement>('[data-ptrack]').forEach((box) => {
-    const tabs = all<HTMLButtonElement>('[role="tab"]', box);
-    const strip = box.querySelector<HTMLElement>('.pt-tabs');
-    const ink = box.querySelector<HTMLElement>('.pt-ink');
-    if (!tabs.length || !strip) return;
-    let seen = false;
-    /* one soft highlight sits behind the current step and glides to whichever step is pointed at */
-    const focusOn = (pane: HTMLElement, li: HTMLElement | null, glide = true) => {
-      const line = pane.querySelector<HTMLElement>('.pt-line');
-      const now = line?.querySelector<HTMLElement>('li.now');
-      const at = li || now;
-      if (!line || !at) return;
-      line.style.setProperty('--fx', `${at.offsetLeft}px`);
-      line.style.setProperty('--fw', `${at.offsetWidth}px`);
-      line.classList.toggle('fx-alt', at !== now);
-      if (glide) line.classList.add('fx');
-    };
-    const panelOf = (t: HTMLElement) => document.getElementById(t.getAttribute('aria-controls') || '');
-    const place = () => {
-      const t = tabs.find((b) => b.getAttribute('aria-selected') === 'true');
-      if (!t || !ink) return;
-      ink.style.setProperty('--x', `${t.offsetLeft}px`);
-      ink.style.setProperty('--w', `${t.offsetWidth}px`);
-      strip.style.setProperty('--x', `${t.offsetLeft}px`);
-      strip.style.setProperty('--w', `${t.offsetWidth}px`);
-      strip.classList.add('ready');
-      box.querySelectorAll<HTMLElement>('.pt-panel').forEach((pane) => {
-        const f = pane.querySelector<HTMLElement>('.pt-line li.focused');
-        focusOn(pane, f, false);
-      });
-    };
-    const draw = (panel: HTMLElement | null) => {
-      if (!panel || !seen) return;
-      panel.classList.remove('drawn');
-      void panel.offsetWidth;
-      requestAnimationFrame(() => panel.classList.add('drawn'));
-      const rail = panel.querySelector<HTMLElement>('.pt-rail');
-      const now = panel.querySelector<HTMLElement>('li.now');
-      if (rail && now && rail.scrollWidth > rail.clientWidth + 4) {
-        const target = now.offsetLeft + now.offsetWidth / 2 - rail.clientWidth / 2;
-        rail.scrollTo({ left: Math.max(0, target), behavior: seen && !window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto' });
-      }
-    };
-    const select = (t: HTMLButtonElement, focus = false) => {
-      const at = tabs.indexOf(t);
-      tabs.forEach((b, k) => {
-        const on = b === t;
-        b.setAttribute('aria-selected', String(on));
-        b.tabIndex = on ? 0 : -1;
-        const pane = panelOf(b);
-        pane?.classList.toggle('on', on);
-        pane?.classList.toggle('before', k < at);         // panels to the left slide out left, the rest right
-        pane?.toggleAttribute('inert', !on);
-      });
-      const panel = panelOf(t);
-      panel?.dispatchEvent(new Event('pt-reset'));
-      if (focus) t.focus();
-      place();
-      draw(panel);
-    };
-    tabs.forEach((t, i) => {
-      listen(t, 'click', () => select(t));
-      listen(t, 'keydown', (e) => {
-        const k = (e as KeyboardEvent).key;
-        const j = k === 'ArrowRight' ? (i + 1) % tabs.length : k === 'ArrowLeft' ? (i - 1 + tabs.length) % tabs.length : k === 'Home' ? 0 : k === 'End' ? tabs.length - 1 : -1;
-        if (j < 0) return;
-        e.preventDefault();
-        select(tabs[j], true);
-      });
-    });
-    /* phones: a slim bar under each line shows where the swipe is; tapping a step centres it */
-    box.querySelectorAll<HTMLElement>('.pt-panel').forEach((pane) => {
-      const rail = pane.querySelector<HTMLElement>('.pt-rail');
-      const bar = pane.querySelector<HTMLElement>('.pt-scroll');
-      if (!rail || !bar) return;
-      let ticking = false;
-      const sync = () => {
-        ticking = false;
-        const max = rail.scrollWidth - rail.clientWidth;
-        bar.classList.toggle('show', max > 4);
-        if (max <= 4) return;
-        const w = rail.clientWidth / rail.scrollWidth;
-        bar.style.setProperty('--w', String(w));
-        bar.style.setProperty('--x', String((rail.scrollLeft / max) * (1 - w) / w));
-      };
-      listen(rail, 'scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(sync); } }, { passive: true });
-      listen(window, 'resize', sync);
-      const line = rail.querySelector<HTMLElement>('.pt-line');
-      const steps = all<HTMLElement>('li:not(.pt-focus):not(.pt-band)', rail);
-      let held: HTMLElement | null = null;
-      const hold = (li: HTMLElement | null) => {
-        held = li;
-        steps.forEach((x) => x.classList.toggle('focused', x === li));
-        focusOn(pane, li);
-      };
-      steps.forEach((li) => {
-        listen(li, 'pointerenter', (e) => { if ((e as PointerEvent).pointerType === 'mouse') hold(li); });
-        listen(li, 'click', () => {
-          /* touch: tapping a step lights it; tapping it again returns to the current step */
-          if (matchMedia('(hover: none)').matches) hold(held === li ? null : li);
-          if (rail.scrollWidth <= rail.clientWidth + 4) return;
-          rail.scrollTo({ left: li.offsetLeft + li.offsetWidth / 2 - rail.clientWidth / 2, behavior: 'smooth' });
-        });
-      });
-      if (line) listen(line, 'pointerleave', (e) => { if ((e as PointerEvent).pointerType === 'mouse') hold(null); });
-      listen(pane, 'pt-reset', () => hold(null));
-      sync();
-      new ResizeObserver(() => { sync(); focusOn(pane, held, false); }).observe(rail);
-    });
-    const want = new URLSearchParams(location.search).get('p');
-    select(tabs.find((t) => t.dataset.pt === want) || tabs[0]);
-    const io = new IntersectionObserver(([en]) => {
-      if (!en.isIntersecting) return;
-      seen = true;
-      io.disconnect();
-      draw(panelOf(tabs.find((b) => b.getAttribute('aria-selected') === 'true') || tabs[0]));
-    }, { threshold: 0 });
-    io.observe(box);
-    listen(window, 'resize', place);
-    document.fonts?.ready.then(place);
-    disposers.push(() => io.disconnect());
   });
 
   /* Phone tab bar steps aside while the reader scrolls down, and comes back on any scroll up or near
@@ -967,6 +815,7 @@ export function initEffects(): Cleanup {
   disposers.push(initJourney(reduce));
   disposers.push(initProofStage(reduce));
   disposers.push(initRoadmap(reduce));
+  disposers.push(initMotion(reduce));
   disposers.push(initReel(reduce));
   disposers.push(initFooterLight(reduce, finePointer));
   disposers.push(initEnquiryForm());

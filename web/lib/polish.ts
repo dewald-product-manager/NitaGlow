@@ -42,7 +42,7 @@ export function initSheets(reduce: boolean): Cleanup {
 }
 
 /** Every card leans toward the pointer in 3D with an eased follow, lifts slightly, and settles flat when it leaves. */
-const TILT_CARDS = '.card, .pcard, .fig-card, .ally, .who-card, .press-card, .article-card, .proj-card, .market, .member, .step, .route, .gap-card, .hs-card';
+const TILT_CARDS = '.card, .pcard, .fig-card, .ally, .article-card, .proj-card, .market, .step, .route, .gap-card, .hs-card';
 export function initTilt(reduce: boolean, finePointer: boolean): Cleanup {
   if (reduce || !finePointer) return () => {};
   const off: Cleanup[] = [];

@@ -67,35 +67,39 @@ export default function Page() {
             <h2 className="reveal" style={{ maxWidth: "20ch" }}>Processed products, potatoes <em>and fruit.</em></h2>
             <p className="reveal" style={{ "--d": ".08s" }}>Each of these is bought from outside the country today. Each is a candidate for the same method: size the gap, build the case, then build and run the local supply.</p>
           </div>
-          <div className="grid g3 rail gap-cards" style={{ marginTop: "clamp(40px,5vw,64px)" }}>
-            <div className="card gap-card reveal">
-              <div className="pc-head"><span className="ico-chip"><Icon name="pack" /></span><span className="k">Processed products</span></div>
-              <div className="gc-v">4,800<small>tonnes a year</small></div>
-              <h3>Frozen French fries, all imported</h3>
-              <p>Namibia imports all of its frozen French fries. Oribi is developing a processing plant to make them locally. <Link href="/projects#potato">See the project.</Link></p>
-              <span className="src">Oribi estimate based on Namibian Agronomic Board data, 2023/24</span>
+          <div className="gx" data-gaps>
+            <div className="gx-stage" aria-hidden="true">
+              <div className="gx-plate">
+                {Array.from({ length: 100 }, (_, k) => <i key={k} style={{ "--k": k, "--a": `${((k * 137.508) % 360).toFixed(2)}deg`, "--r": Math.sqrt(k + 0.6).toFixed(3) }} />)}
+              </div>
+              <div className="gx-read">
+                <span data-g="0"><b>100%</b>of frozen fries imported</span>
+                <span data-g="1"><b>Well below</b>local demand</span>
+                <span data-g="2"><b>97%</b>of fruit imported</span>
+              </div>
             </div>
-            <div className="card gap-card reveal" style={{ "--d": ".08s" }}>
-              <div className="pc-head"><span className="ico-chip"><Icon name="sprout" /></span><span className="k">Potatoes</span></div>
-              <div className="gc-v gc-words">Well below<small>local demand</small></div>
-              <h3>Local supply still short</h3>
-              <p>Namibia produces only a small part of the potatoes it eats, and imports the rest.</p>
-              <span className="src">Namibian Agronomic Board, reported by FreshPlaza, 21 Jan 2026</span>
-            </div>
-            <div className="card gap-card reveal" style={{ "--d": ".16s" }}>
-              <div className="pc-head"><span className="ico-chip"><Icon name="leaf" /></span><span className="k">Fruit</span></div>
-              <div className="gc-v">97%<small>imported</small></div>
-              <h3>Almost all of it comes from outside</h3>
-              <p>Establishing a commercial orchard costs N$300,000 to N$600,000 a hectare, which is why local supply stays thin.</p>
-              <span className="src">Namibian Agronomic Board, reported by The Brief, 17 Jul 2026</span>
-            </div>
+            <ol className="gx-steps">
+              <li className="gx-step">
+                <span className="gx-k"><Icon name="pack" />Processed products</span>
+                <h3><span className="gx-v">4,800</span> tonnes of frozen fries a year, all imported</h3>
+                <p>Namibia imports all of its frozen French fries. Oribi is developing a processing plant to make them locally. <Link href="/projects#potato">See the project.</Link></p>
+                <span className="src">Oribi estimate based on Namibian Agronomic Board data, 2023/24</span>
+              </li>
+              <li className="gx-step">
+                <span className="gx-k"><Icon name="sprout" />Potatoes</span>
+                <h3>Local supply <span className="gx-v">well below</span> local demand</h3>
+                <p>Namibia produces only a small part of the potatoes it eats, and imports the rest.</p>
+                <span className="src">Namibian Agronomic Board, reported by FreshPlaza, 21 Jan 2026</span>
+              </li>
+              <li className="gx-step">
+                <span className="gx-k"><Icon name="leaf" />Fruit</span>
+                <h3><span className="gx-v">97%</span> of fruit comes from outside</h3>
+                <p>Of every 100 pieces of fruit eaten in Namibia, 97 are imported. Establishing a commercial orchard costs N$300,000 to N$600,000 a hectare, which is why local supply stays thin.</p>
+                <span className="src">Namibian Agronomic Board, reported by The Brief, 17 Jul 2026</span>
+              </li>
+            </ol>
           </div>
-          <div className="split top" style={{ marginTop: "clamp(48px,6vw,80px)", alignItems: "center" }}>
-            <div>
-              <Waffle on={97} accent={3} big={<span data-count="97">97</span>} unit="of every 100 pieces of fruit eaten in Namibia are imported" onLabel="Imported" accentLabel="Grown in Namibia" />
-            </div>
-            <p className="lead reveal" style={{ margin: 0 }}>The buyers are already there. What each gap needs is local supply at the scale and standard they buy at, and the capital and people to build it.</p>
-          </div>
+          <p className="lead reveal gx-end">The buyers are already there. What each gap needs is local supply at the scale and standard they buy at, and the capital and people to build it.</p>
         </div>
       </section>
 
@@ -118,7 +122,7 @@ export default function Page() {
               <p className="muted reveal" style={{ "--d": ".12s" }}>For a grower that can hold retail specification in volume, that means a buyer with an obligation to find local supply.</p>
               <p className="src">Namibian Agronomic Board, Market Share Promotion page</p>
             </div>
-            <StepLine points={[{ x: "2005", v: 5, at: 0 }, { x: "2012", v: 37.5, at: 50 }, { x: "2014", v: 41.5, at: 64.3 }, { x: "2016–18", v: 44, at: 78.6 }, { x: "2019 on", v: 47, at: 100 }]} />
+            <div className="scrub" data-scrub><StepLine points={[{ x: "2005", v: 5, at: 0 }, { x: "2012", v: 37.5, at: 50 }, { x: "2014", v: 41.5, at: 64.3 }, { x: "2016–18", v: 44, at: 78.6 }, { x: "2019 on", v: 47, at: 100 }]} /></div>
           </div>
           <div className="figs" style={{ marginTop: "clamp(44px,5vw,72px)" }}>
             <div className="fig reveal"><Ring size="sm" value={37} tone="green" /><span className="v"><span data-count="37">37</span>%</span><span className="l">projected local share of formally marketed horticulture in 2025, up from 34%.</span><span className="src">Namibian Agronomic Board, reported by The Brief, Dec 2025</span></div>

@@ -29,26 +29,27 @@ export function PartnerWall({ narrow = false }: { narrow?: boolean }) {
 }
 
 /**
- * The same partners as an endless, slow carousel. The list is repeated so the band is always full
- * and the loop has no visible seam; it pauses under the pointer and stands still for visitors who
- * ask for reduced motion. Only the first set is read out by screen readers.
+ * The partners as a chilled retail shelf: a rendered cabinet stocked with photographs of the real Oribi packs, with each
+ * retailer's logo on the sign above its bay. Every bay's lights come on as the reader reaches it, and brighten on hover.
+ * The same range is shown in every bay; it is an illustration of the route to market, not of any one store.
  */
 export function PartnerMarquee() {
-  const set = (hidden: boolean, k: number) =>
-    partners.map((p) => (
-      <li className="pm-item" key={`${k}-${p.name}`} aria-hidden={hidden || undefined}>
-        <img src={asset(p.src)} alt={hidden ? '' : p.alt} loading="lazy" decoding="async" style={{ '--w': `${p.w}px`, '--h': `${p.h}px` } as React.CSSProperties} />
-        <span className="nm">{p.name}</span>
-      </li>
-    ));
   return (
-    <div className="pmarquee reveal">
-      <ul className="pm-track">
-        {set(false, 0)}
-        {set(true, 1)}
-        {set(true, 2)}
-        {set(true, 3)}
-      </ul>
+    <div className="coldshelf reveal" style={{ '--off': `url(${asset('/assets/img/shelf-off.webp')})`, '--on': `url(${asset('/assets/img/shelf-on.webp')})` } as React.CSSProperties}>
+      <div className="sh-scroll" role="group" aria-label="Retail partners" tabIndex={0}>
+        <div className="sh-cab">
+          <img className="sh-off" src={asset('/assets/img/shelf-off.webp')} alt="Illustration of a chilled retail shelf stocked with Oribi lettuce, spinach and herb packs" width={2364} height={868} loading="lazy" decoding="async" />
+          <ul className="sh-bays">
+            {partners.map((p, i) => (
+              <li className="sh-bay" key={p.name} style={{ '--i': i } as React.CSSProperties}>
+                <i className="sh-lit" aria-hidden="true" />
+                <span className="sh-sign"><img src={asset(p.src)} alt={p.name} loading="lazy" decoding="async" /></span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <p className="sh-note">Pack photographs are real; the shelf is an illustration.</p>
     </div>
   );
 }

@@ -1,0 +1,286 @@
+/**
+ * Scroll-led motion that glides. One frame loop eases every scene towards where the scroll says it should be, so a
+ * mouse wheel's steps never show. Only what is near the screen is worked on, and nothing runs once it has settled.
+ */
+type Cleanup = () => void;
+export const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
+export const smooth = (a: number, b: number, x: number) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+
+/** Eases a value towards its target by the time that has passed. */
+export function damper(rate = 9) {
+  let cur: number | null = null, last = 0;
+  return (target: number, now: number) => {
+    const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60;
+    last = now;
+    if (cur === null) cur = target;
+    cur += (target - cur) * (1 - Math.exp(-dt * rate));
+    const moving = Math.abs(target - cur) > 0.0004;
+    if (!moving) { cur = target; last = 0; }
+    return { value: cur, moving };
+  };
+}
+
+type Track = { el: HTMLElement; get: (r: DOMRect, vh: number) => number; apply: (v: number) => void; cur: number; near: boolean };
+
+export function initMotion(reduce: boolean): Cleanup {
+  if (reduce) return () => {};
+  const off: Cleanup[] = [];
+  const tracks: Track[] = [];
+  let raf = 0, last = 0;
+  const frame = (now: number) => {
+    raf = 0;
+    const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60;
+    last = now;
+    const vh = window.innerHeight;
+    let busy = false;
+    tracks.forEach((t) => {
+      if (!t.near) return;
+      const want = t.get(t.el.getBoundingClientRect(), vh);
+      if (Number.isNaN(t.cur)) t.cur = want;
+      const d = want - t.cur;
+      if (Math.abs(d) > 0.0005) { t.cur += d * (1 - Math.exp(-dt * 7.5)); busy = true; } else t.cur = want;
+      t.apply(t.cur);
+    });
+    if (busy) raf = requestAnimationFrame(frame); else last = 0;
+  };
+  const ask = () => { if (!raf) raf = requestAnimationFrame(frame); };
+  const io = new IntersectionObserver((es) => {
+    es.forEach((e) => tracks.forEach((t) => { if (t.el === e.target) t.near = e.isIntersecting; }));
+    ask();
+  }, { rootMargin: '25% 0px 25% 0px' });
+  const add = (el: HTMLElement, get: Track['get'], apply: Track['apply']) => { tracks.push({ el, get, apply, cur: NaN, near: false }); io.observe(el); };
+  const all = <T extends HTMLElement>(s: string, root: ParentNode = document) => Array.from(root.querySelectorAll<T>(s));
+  const wide = () => window.matchMedia('(min-width: 861px)').matches;
+  /* 0 as the element's top reaches the bottom of the screen, 1 once it has risen to `end` of the screen's height */
+  const enter = (end: number) => (r: DOMRect, vh: number) => clamp((vh - r.top) / (vh * (1 - end) + 1), 0, 1);
+  /* -1 below the middle of the screen, 0 at the middle, 1 above it */
+  const pass = (r: DOMRect, vh: number) => clamp((vh / 2 - (r.top + r.height / 2)) / (vh / 2 + r.height / 2), -1, 1);
+
+  /* 03: the four cards are dealt from one deck */
+  all('.who-cards').forEach((deck) => {
+    if (!wide()) return;
+    const cards = all('.who-card', deck);
+    deck.classList.add('deal');
+    const n = cards.length;
+    add(deck, enter(0.42), (p) => {
+      const w = deck.clientWidth;
+      const perRow = cards.length > 1 && cards[1].offsetTop > cards[0].offsetTop + 10 ? 1 : cards.filter((c) => c.offsetTop === cards[0].offsetTop).length;
+      cards.forEach((c, i) => {
+        const k = smooth(0.18 + i * 0.07, 0.72 + i * 0.07, p);
+        const mid = w / 2 - (c.offsetLeft - deck.offsetLeft + c.offsetWidth / 2);
+        const x = (1 - k) * (c.offsetParent === deck ? w / 2 - (c.offsetLeft + c.offsetWidth / 2) : mid) * (perRow > 1 ? 1 : 0);
+        const lift = Math.sin(Math.PI * k) * -26;
+        c.style.setProperty('--dx', `${x.toFixed(1)}px`);
+        c.style.setProperty('--dy', `${((1 - k) * 90 + lift).toFixed(1)}px`);
+        c.style.setProperty('--dr', `${((1 - k) * (i - (n - 1) / 2) * 5).toFixed(2)}deg`);
+        c.style.setProperty('--dk', k.toFixed(3));
+        c.style.zIndex = String(n - i);
+      });
+    });
+    off.push(() => { deck.classList.remove('deal'); cards.forEach((c) => { ['--dx', '--dy', '--dr', '--dk'].forEach((v) => c.style.removeProperty(v)); c.style.zIndex = ''; }); });
+  });
+
+  /* 05: cuttings fall onto the table, turn square and settle; each photograph slides inside its frame */
+  all('.press').forEach((list) => {
+    const items = all('li', list);
+    const tilt = [-7, 5, -4, 8], drop = [120, 190, 150, 230];
+    if (wide()) {
+      list.classList.add('cuttings');
+      add(list, enter(0.38), (p) => items.forEach((li, i) => {
+        const k = smooth(0.12 + i * 0.08, 0.66 + i * 0.08, p);
+        li.style.setProperty('--cy', `${((1 - k) * drop[i % 4]).toFixed(1)}px`);
+        li.style.setProperty('--cr', `${((1 - k) * tilt[i % 4]).toFixed(2)}deg`);
+        li.style.setProperty('--ck', k.toFixed(3));
+      }));
+    }
+    add(list, pass, (v) => list.style.setProperty('--pv', v.toFixed(4)));
+    off.push(() => { list.classList.remove('cuttings'); list.style.removeProperty('--pv'); items.forEach((li) => ['--cy', '--cr', '--ck'].forEach((v) => li.style.removeProperty(v))); });
+  });
+
+  /* the newspaper: it lifts off the table, opens, and its pages turn with the scroll */
+  all('[data-news]').forEach((np) => {
+    const faces = all('.np-page', np);
+    if (!window.matchMedia('(min-width: 1000px) and (min-height: 600px)').matches) {
+      faces.forEach((f) => add(f, enter(0.45), (p) => f.style.setProperty('--nk', smooth(0.05, 0.9, p).toFixed(3))));
+      np.classList.add('fold');
+      off.push(() => { np.classList.remove('fold'); faces.forEach((f) => f.style.removeProperty('--nk')); });
+      return;
+    }
+    np.classList.add('live');
+    const leaves = all('.np-leaf', np), n = leaves.length;
+    const starts = n === 1 ? [0.34] : [0.24, 0.62], span = n === 1 ? 0.42 : 0.28;
+    add(np, (r, vh) => clamp((vh * 0.42 - r.top) / Math.max(1, r.height - vh * 0.72), 0, 1), (p) => {
+      const lift = smooth(0, starts[0] + 0.1, p);
+      const ks = leaves.map((_, i) => smooth(starts[i], starts[i] + span, p));
+      np.style.setProperty('--lift', lift.toFixed(4));
+      np.style.setProperty('--open', ks[0].toFixed(4));
+      leaves.forEach((l, i) => {
+        const k = ks[i], bend = Math.sin(Math.PI * k);
+        l.style.transform = `translateZ(${((1 - k) * (n - i) * 1.6 + k * (i + 1) * 1.6).toFixed(2)}px) rotateY(${(-180 * k).toFixed(2)}deg) skewY(${(bend * -3.2).toFixed(2)}deg)`;
+        l.style.setProperty('--bend', bend.toFixed(3));
+        l.classList.toggle('turned', k > 0.5);
+      });
+      np.classList.toggle('started', p > 0.06);
+      document.body.classList.toggle('stage-press', p > 0.02 && p < 0.99);
+    });
+    const focus = (e: FocusEvent) => {
+      const el = e.target as HTMLElement;
+      if (!el.matches(':focus-visible')) return;
+      const leaf = leaves.findIndex((l) => l.contains(el));
+      const want = leaf < 0 ? 1 : el.closest('.np-face.b') ? starts[leaf] + span : Math.max(0, starts[leaf] - 0.02);
+      const r = np.getBoundingClientRect();
+      window.scrollTo({ top: r.top + window.scrollY - window.innerHeight * 0.42 + want * (r.height - window.innerHeight * 0.72), behavior: 'smooth' });
+    };
+    np.addEventListener('focusin', focus);
+    off.push(() => { np.removeEventListener('focusin', focus); np.classList.remove('live', 'started'); document.body.classList.remove('stage-press'); leaves.forEach((l) => { l.style.transform = ''; l.classList.remove('turned'); }); });
+  });
+
+  /* the journal: each plate swings up from the table and its diagram switches on */
+  all('[data-journal]').forEach((j) => {
+    all('.jr-sheet', j).forEach((s) => add(s, enter(0.34), (p) => { s.style.setProperty('--jk', smooth(0.05, 0.95, p).toFixed(3)); s.classList.toggle('on', p > 0.6); }));
+    j.classList.add('live');
+    off.push(() => j.classList.remove('live'));
+  });
+
+  /* the opportunity: one plate of a hundred, changing as each gap is read */
+  all('[data-gaps]').forEach((g) => {
+    const steps = all('.gx-step', g);
+    g.classList.add('live');
+    add(g, (r, vh) => clamp((vh * 0.6 - r.top) / Math.max(1, r.height - vh * 0.4), 0, 1), (p) => {
+      g.style.setProperty('--gp', p.toFixed(4));
+      const mid = window.innerHeight * (wide() ? 0.52 : 0.72);
+      let best = 0, dist = Infinity;
+      steps.forEach((s, i) => { const b = s.getBoundingClientRect(); const d = Math.abs(b.top + b.height / 2 - mid); if (d < dist) { dist = d; best = i; } });
+      g.dataset.g = String(best);
+      steps.forEach((s, i) => s.classList.toggle('on', i === best));
+    });
+    off.push(() => { g.classList.remove('live'); delete g.dataset.g; });
+  });
+  all('[data-scrub]').forEach((s) => {
+    const pts = all('.s-pt', s);
+    s.classList.add('live');
+    add(s, (r, vh) => clamp((vh * 0.82 - r.top) / (vh * 0.55), 0, 1), (p) => {
+      s.style.setProperty('--sx', p.toFixed(4));
+      pts.forEach((q) => q.classList.toggle('on', parseFloat(q.style.left) / 100 <= p + 0.005));
+    });
+    off.push(() => s.classList.remove('live'));
+  });
+
+  /* the portraits: each drifts at its own depth, and the light moves from one to the next as the row is read */
+  all('.team.living').forEach((team) => {
+    const people = all('.member', team);
+    team.classList.add('moving');
+    add(team, pass, (v) => {
+      team.style.setProperty('--tv', v.toFixed(4));
+      const row = wide();
+      if (row) {
+        const seat = Math.floor(clamp((v + 0.42) / 0.84, 0, 0.999) * people.length);
+        const on = Math.abs(v) < 0.6 ? seat : -1;
+        people.forEach((m, i) => m.classList.toggle('lit', i === on));
+      } else {
+        const mid = window.innerHeight * 0.48;
+        let best = -1, dist = window.innerHeight * 0.34;
+        people.forEach((m, i) => { const b = m.querySelector('.portrait')!.getBoundingClientRect(); const d = Math.abs(b.top + b.height / 2 - mid) + Math.abs(b.left + b.width / 2 - window.innerWidth / 2) * 0.2; if (d < dist) { dist = d; best = i; } });
+        people.forEach((m, i) => m.classList.toggle('lit', i === best));
+      }
+    });
+    const move = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse') return;
+      const m = (e.target as HTMLElement).closest<HTMLElement>('.member');
+      if (!m) return;
+      const b = m.querySelector('.portrait')!.getBoundingClientRect();
+      m.style.setProperty('--mx', clamp((e.clientX - b.left) / b.width * 2 - 1, -1, 1).toFixed(3));
+      m.style.setProperty('--my', clamp((e.clientY - b.top) / b.height * 2 - 1, -1, 1).toFixed(3));
+    };
+    const out = (e: PointerEvent) => { const m = (e.target as HTMLElement).closest<HTMLElement>('.member'); if (m && !m.contains(e.relatedTarget as Node | null)) { m.style.setProperty('--mx', '0'); m.style.setProperty('--my', '0'); } };
+    team.addEventListener('pointermove', move);
+    team.addEventListener('pointerout', out);
+    off.push(() => { team.removeEventListener('pointermove', move); team.removeEventListener('pointerout', out); team.classList.remove('moving'); people.forEach((m) => m.classList.remove('lit')); });
+  });
+
+  /* the shelf: each bay's lights come on as it is reached */
+  all('.coldshelf').forEach((shelf) => {
+    const bays = all('.sh-bay', shelf);
+    shelf.classList.add('wired');
+    add(shelf, enter(0.3), (p) => {
+      shelf.style.setProperty('--sv', p.toFixed(3));
+      bays.forEach((b, i) => b.classList.toggle('lit', p > 0.34 + i * 0.13));
+    });
+    off.push(() => { shelf.classList.remove('wired'); bays.forEach((b) => b.classList.remove('lit')); });
+  });
+
+  /* the footer mark: water rises in the lettering as the end of the page comes into view */
+  all('.ft-giant').forEach((g) => {
+    g.classList.add('live');
+    add(g, (r, vh) => clamp((vh - r.top) / (r.height * 1.05), 0, 1), (p) => {
+      g.style.setProperty('--fw', p.toFixed(4));
+      g.classList.toggle('in', p > 0.45);
+    });
+    off.push(() => g.classList.remove('live', 'in'));
+  });
+
+  /* steppers: a channel of water runs from step to step, and a leaf opens at each one it reaches */
+  all('.stepper').forEach((st) => {
+    const items = all(':scope > li', st);
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('class', 'sp-flow');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.innerHTML = '<path class="sp-bed"/><path class="sp-water"/><g class="sp-stops"></g><g class="sp-drop"><circle class="sp-glow" r="17"/><path d="M0-13C5-6 8.500-1.500 8.500 3.200A8.500 8.500 0 0 1-8.500 3.200C-8.500-1.500-5-6 0-13Z"/><path class="sp-shine" d="M-3.600 3.800A4.200 4.200 0 0 0-.4 7.400"/></g>';
+    st.prepend(svg);
+    const bed = svg.querySelector<SVGPathElement>('.sp-bed')!, water = svg.querySelector<SVGPathElement>('.sp-water')!, stops = svg.querySelector<SVGGElement>('.sp-stops')!, drop = svg.querySelector<SVGGElement>('.sp-drop')!;
+    let len = 1, at: number[] = [];
+    const leaf = 'M0 0C2-9 9-15 20-15C19-5 12 1 0 0Z';
+    const layout = () => {
+      const w = st.clientWidth, h = st.clientHeight;
+      const vertical = window.innerWidth <= 1040;
+      st.classList.toggle('vertical', vertical);
+      svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+      const pts = items.map((li, i) => (vertical
+        ? { x: 22 + (i % 2 ? 9 : -5), y: li.offsetTop + 40 }
+        : { x: li.offsetLeft + li.offsetWidth / 2, y: i % 2 ? 78 : 34 }));
+      const first = vertical ? { x: 20, y: 0 } : { x: 0, y: 56 };
+      const end = vertical ? { x: 22, y: h } : { x: w, y: items.length % 2 ? 60 : 50 };
+      const line = [first, ...pts, end];
+      let d = `M${first.x} ${first.y}`;
+      for (let i = 0; i < line.length - 1; i++) {
+        const a = line[i], b = line[i + 1];
+        d += vertical ? `C${a.x} ${(a.y + b.y) / 2} ${b.x} ${(a.y + b.y) / 2} ${b.x} ${b.y}` : `C${(a.x + b.x) / 2} ${a.y} ${(a.x + b.x) / 2} ${b.y} ${b.x} ${b.y}`;
+      }
+      bed.setAttribute('d', d); water.setAttribute('d', d);
+      len = water.getTotalLength();
+      water.style.strokeDasharray = `${len}`;
+      at = pts.map((q) => { let best = 0, bd = Infinity; for (let s = 0; s <= 240; s++) { const o = water.getPointAtLength((len * s) / 240); const dd = (o.x - q.x) ** 2 + (o.y - q.y) ** 2; if (dd < bd) { bd = dd; best = s / 240; } } return best; });
+      stops.innerHTML = pts.map((q, i) => `<g class="sp-stop" transform="translate(${q.x} ${q.y})"><circle r="13"/><text dy=".36em">${i + 1}</text><g class="sp-leaf" transform="translate(9 -9)"><path d="${leaf}"/></g><g class="sp-leaf b" transform="translate(-9 -9) scale(-.8 .8)"><path d="${leaf}"/></g></g>`).join('');
+    };
+    layout();
+    const ro = new ResizeObserver(() => { layout(); ask(); });
+    ro.observe(st);
+    add(st, (r, vh) => (st.classList.contains('vertical') ? clamp((vh * 0.6 - r.top) / Math.max(1, r.height), 0, 1) : clamp((vh * 0.86 - r.top) / (vh * 0.56), 0, 1)), (p) => {
+      water.style.strokeDashoffset = `${len * (1 - p)}`;
+      const o = water.getPointAtLength(len * p), b = water.getPointAtLength(Math.min(len, len * p + 2)), a = water.getPointAtLength(Math.max(0, len * p - 2));
+      const turn = st.classList.contains('vertical') ? (b.x - a.x) * -6 : (b.y - a.y) * 9;
+      drop.setAttribute('transform', `translate(${o.x.toFixed(1)} ${o.y.toFixed(1)}) rotate(${clamp(turn, -32, 32).toFixed(1)})`);
+      drop.style.opacity = p > 0.004 && p < 0.996 ? '1' : '0';
+      let cur = -1;
+      at.forEach((s, i) => { if (p >= s - 0.012) cur = i; });
+      items.forEach((li, i) => {
+        li.classList.toggle('on', i <= cur); li.classList.toggle('cur', i === cur);
+        stops.children[i]?.classList.toggle('on', i <= cur);
+        li.style.setProperty('--k', smooth(at[i] - 0.16, at[i] + 0.02, p).toFixed(3));
+      });
+    });
+    st.classList.add('flow');
+    off.push(() => { ro.disconnect(); svg.remove(); st.classList.remove('flow', 'vertical'); items.forEach((li) => { li.classList.remove('on', 'cur'); li.style.removeProperty('--k'); }); });
+  });
+
+  window.addEventListener('scroll', ask, { passive: true });
+  window.addEventListener('resize', ask);
+  ask();
+  return () => {
+    window.removeEventListener('scroll', ask);
+    window.removeEventListener('resize', ask);
+    cancelAnimationFrame(raf);
+    io.disconnect();
+    off.forEach((f) => f());
+  };
+}

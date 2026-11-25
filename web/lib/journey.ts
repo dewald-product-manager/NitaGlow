@@ -1,7 +1,10 @@
 /**
- * Moving through content: numbered lists that follow the reader, steppers that mark the current step,
+ * Moving through content: numbered lists that follow the reader,
  * and a story rail that fills as the steps go by. Plain DOM, no dependencies; skipped for reduced motion.
  */
+import { damper } from './motion';
+import { initScene } from './scene';
+
 type Cleanup = () => void;
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
 
@@ -9,9 +12,8 @@ const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
 export function initJourney(reduce: boolean): Cleanup {
   const q = <T extends HTMLElement>(s: string) => Array.from(document.querySelectorAll<T>(s));
   const lists = q('.unlock, .numbered').map((list) => ({ list, rows: Array.from(list.querySelectorAll<HTMLElement>(':scope > li')) }));
-  const steppers = q('.stepper').map((st) => ({ st, items: Array.from(st.querySelectorAll<HTMLElement>(':scope > li')) }));
   const stories = q('.story-steps').map((el) => ({ el, steps: Array.from(el.querySelectorAll<HTMLElement>('.story-step')), media: el.closest('.story-wrap')?.querySelector<HTMLElement>('.story-media') ?? null }));
-  if (!lists.length && !steppers.length && !stories.length) return () => {};
+  if (!lists.length && !stories.length) return () => {};
 
   if (reduce) {
     lists.forEach(({ list, rows }) => { list.style.setProperty('--rp', '1'); rows.forEach((r) => r.classList.add('seen')); });
@@ -40,10 +42,6 @@ export function initJourney(reduce: boolean): Cleanup {
         row.classList.toggle('seen', rows[i].getBoundingClientRect().top < mid);
       });
     });
-    steppers.forEach(({ st, items }) => {
-      const on = items.filter((li) => li.classList.contains('on'));
-      items.forEach((li) => li.classList.toggle('cur', on.length > 0 && li === on[on.length - 1]));
-    });
     stories.forEach(({ el, steps, media }) => {
       const r = el.getBoundingClientRect();
       if (r.bottom < 0 || r.top > vh) return;
@@ -56,16 +54,12 @@ export function initJourney(reduce: boolean): Cleanup {
   const ask = () => { if (!raf) raf = requestAnimationFrame(paint); };
   window.addEventListener('scroll', ask, { passive: true });
   window.addEventListener('resize', ask);
-  const mo = new MutationObserver(ask);
-  steppers.forEach(({ st }) => mo.observe(st, { attributes: true, subtree: true, attributeFilter: ['class'] }));
   ask();
   return () => {
     window.removeEventListener('scroll', ask);
     window.removeEventListener('resize', ask);
-    mo.disconnect();
     cancelAnimationFrame(raf);
     lists.forEach(({ list, rows }) => { list.classList.remove('follow'); list.style.removeProperty('--rp'); rows.forEach((r) => r.classList.remove('cur', 'seen')); });
-    steppers.forEach(({ items }) => items.forEach((li) => li.classList.remove('cur')));
     stories.forEach(({ el, steps, media }) => { el.style.removeProperty('--sp'); media?.style.removeProperty('--sp'); steps.forEach((s) => s.classList.remove('past')); });
   };
 }
@@ -113,14 +107,18 @@ export function initProofStage(reduce: boolean): Cleanup {
   const inOut = (k: number) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
 
   let raf = 0, lastP = -1, shown = -1;
+  const ease1 = damper(8);
   /* everything is tied to the scroll position itself: figures cross-fade and drift as you move, the count
      rises with the scroll, and each photograph is wiped in by the scroll, so nothing steps or jumps */
-  const paint = () => {
+  const paint = (now: number) => {
     raf = 0;
     const r = stage.getBoundingClientRect();
     const span = Math.max(1, r.height - panel.offsetHeight);
-    const p = clamp(-(r.top - parseFloat(getComputedStyle(panel).top || '0')) / span, 0, 1);
-    if (Math.abs(p - lastP) < 0.0008) return;
+    const want = clamp(-(r.top - parseFloat(getComputedStyle(panel).top || '0')) / span, 0, 1);
+    const s = ease1(want, now);
+    const p = s.value;
+    if (s.moving) raf = requestAnimationFrame(paint);
+    if (p === lastP) return;
     lastP = p;
     document.body.classList.toggle('stage-proof', p > 0 && p < 1);
     stage.style.setProperty('--pp', p.toFixed(4));
@@ -216,33 +214,41 @@ export function initRoadmap(reduce: boolean): Cleanup {
   let current = panes.find((p) => p.classList.contains('on')) ?? panes[0];
   let raf = 0;
   let lastPP = -1;
+  const view = root.querySelector<HTMLElement>('[data-scene]');
+  const scene = !reduce && view ? initScene(view) : null;
+  const ease2 = damper(6.5);
   const setPP = (p: number) => {
-    const q = Math.round(p * 200) / 200;
+    scene?.set(p);
+    const q = Math.round(p * 1000) / 1000;
     if (q === lastPP) return;
     lastPP = q;
     root.style.setProperty('--pp', q.toFixed(3));
     root.dataset.era = q < 0.34 ? '0' : q < 0.67 ? '1' : '2';
   };
   /* phones and other un-pinned layouts: the scene window above the list follows how far down the list you are */
-  const lite = () => {
+  const lite = (now: number) => {
     const list = current.querySelector<HTMLElement>('.rm-stops');
     if (!list) return;
     const vh = window.innerHeight;
     const r = list.getBoundingClientRect();
-    setPP(clamp((vh * 0.6 - r.top) / Math.max(1, r.height), 0, 1));
+    const s = ease2(clamp((vh * 0.6 - r.top) / Math.max(1, r.height), 0, 1), now);
+    if (s.moving) raf = requestAnimationFrame(paint);
+    setPP(s.value);
     const stops = Array.from(list.querySelectorAll<HTMLElement>(':scope > li'));
     let last = -1;
     stops.forEach((li, i) => { if (li.getBoundingClientRect().top < vh * 0.62) last = i; });
     stops.forEach((li, i) => li.classList.toggle('cur', i === last));
   };
-  const paint = () => {
+  const paint = (now: number) => {
     raf = 0;
-    if (!isLive) { if (!reduce) lite(); return; }
+    if (!isLive) { if (!reduce) lite(now); return; }
     const g = prep(current);
     if (!g) return;
     const r = scroll.getBoundingClientRect();
     const top = parseFloat(getComputedStyle(pin).top || '0');
-    const p = clamp(-(r.top - top) / Math.max(1, r.height - pin.offsetHeight), 0, 1);
+    const s = ease2(clamp(-(r.top - top) / Math.max(1, r.height - pin.offsetHeight), 0, 1), now);
+    if (s.moving) raf = requestAnimationFrame(paint);
+    const p = s.value;
     document.body.classList.toggle('stage-next', r.top < window.innerHeight * 0.25 && root.getBoundingClientRect().bottom > window.innerHeight * 0.6);
     const n = g.stops.length;
     const t = p * (n - 1);
@@ -261,7 +267,7 @@ export function initRoadmap(reduce: boolean): Cleanup {
       set('.rn-count b', String(k + 1).padStart(2, '0'));
       const ico = g.card.querySelector<HTMLElement>('.rn-ico');
       const src = li.querySelector('.rm-node svg');
-      if (ico && src) { ico.innerHTML = src.outerHTML; const sv = ico.querySelector('svg'); sv?.setAttribute('width', '34'); sv?.setAttribute('height', '34'); }
+      if (ico && src) { ico.innerHTML = src.outerHTML; const sv = ico.querySelector('svg'); sv?.setAttribute('width', '40'); sv?.setAttribute('height', '40'); }
       g.card.querySelectorAll('.rn-bar i').forEach((b, i) => b.classList.toggle('d', i <= k));
       g.card.classList.remove('swap'); void g.card.offsetWidth; g.card.classList.add('swap');
     }
@@ -303,6 +309,7 @@ export function initRoadmap(reduce: boolean): Cleanup {
     tabs.forEach((t, i) => t.removeEventListener('click', handlers[i]));
     tabBar?.removeEventListener('keydown', keys);
     root.classList.remove('live');
+    scene?.destroy();
     document.body.classList.remove('stage-next');
     root.style.removeProperty('--pp'); root.style.removeProperty('--rm-n'); delete root.dataset.era;
     geo.forEach((g) => { g.path.style.strokeDasharray = ''; g.path.style.strokeDashoffset = ''; g.stops.forEach((li) => li.classList.remove('seen', 'cur')); g.shown = -1; });

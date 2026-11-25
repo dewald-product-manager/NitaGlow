@@ -1,23 +1,23 @@
 import { asset } from '@/lib/site';
 
-/* The land behind "What is next": one view of a Namib clay pan below red dunes, rendered in twelve stages. It starts
-   cracked and dry with bare camel-thorns, floods as the pans do in a rare wet year, and greens into an oasis. The
-   stages share one camera and one sun, so each simply fades in over the last as --pp (0 to 1) advances. */
-const STAGES = 12;
+/* The land behind "What is next": one view of a Namib clay pan below red dunes, rendered stage by stage. It starts
+   cracked and dry with bare camel-thorns, floods as the pans do in a rare wet year, and greens into an oasis where an
+   oribi comes to drink. These four stills cross-fade on their own; lib/scene.ts lays the living version over them. */
+const STILLS = [0, 5, 10, 15];
 
 export function Scene() {
   return (
     <div className="rm-scene" aria-hidden="true">
-      <div className="rm-view">
-        {Array.from({ length: STAGES }, (_, i) => (
+      <div className="rm-view" data-scene>
+        {STILLS.map((n, i) => (
           <img
-            key={i}
-            src={asset(`/assets/img/oasis-${i}-900.webp`)}
-            srcSet={`${asset(`/assets/img/oasis-${i}-900.webp`)} 900w, ${asset(`/assets/img/oasis-${i}.webp`)} 1800w`}
+            key={n}
+            src={asset(`/assets/img/scene/pan-${n}-900.webp`)}
+            srcSet={`${asset(`/assets/img/scene/pan-${n}-900.webp`)} 900w, ${asset(`/assets/img/scene/pan-${n}.webp`)} 1600w`}
             sizes="(max-width: 860px) 100vw, 1200px"
             alt=""
-            width={1800}
-            height={1224}
+            width={1600}
+            height={1088}
             loading="lazy"
             decoding="async"
             style={{ '--i': i } as React.CSSProperties}

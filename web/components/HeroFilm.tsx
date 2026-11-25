@@ -2,7 +2,7 @@ import { asset } from '@/lib/site';
 
 /**
  * The home page film: a short cut of the farm from the air, inside the greenhouse and at the packhouse.
- * The hero opens on plain navy and the film fades in. The farm illustration is only the fallback: lib/effects.ts reveals it (class `film-off` on
+ * The hero opens on plain navy and the film fades in. The oribi mascot is only the fallback: lib/effects.ts reveals it (class `film-off` on
  * .hero-media) when the film cannot play (reduced motion, data saving, a load error or a start that takes too long). Until then it is not shown and, being lazy, not downloaded.
  * lib/effects.ts also picks the size (720p or 1080p) and format (WebM or MP4) and plays the film only while the hero is on screen. Written as raw HTML so that `muted` reaches the
  * markup, which mobile browsers require before they autoplay.
@@ -12,15 +12,20 @@ export function HeroFilm() {
   const video = `<video class="hero-film" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture data-src="${asset('/assets/video/oribi-hero')}"></video>`;
   return (
     <div className="hero-media" data-parallax="0.12">
-      <img
-        className="hero-poster"
-        src={img('farm-illustration.webp')}
-        srcSet={`${img('farm-illustration-900.webp')} 900w, ${img('farm-illustration.webp')} 1920w`}
-        sizes="100vw"
-        alt="Illustration of the Okahandja farm from the air: greenhouse bays, water storage and solar panels in Namibian bushveld"
-        loading="lazy"
-        decoding="async"
-      />
+      <div className="hero-poster hero-mascot">
+        <span className="hm-sun" aria-hidden="true" />
+        <span className="hm-dunes" aria-hidden="true" />
+        <img
+          src={img('oribi-mascot.webp')}
+          srcSet={`${img('oribi-mascot-900.webp')} 520w, ${img('oribi-mascot.webp')} 1040w`}
+          sizes="(max-width: 860px) 78vw, 46vw"
+          alt="An oribi, the small antelope Oribi is named after, drawn in faceted planes"
+          width={1040}
+          height={1660}
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
       <div dangerouslySetInnerHTML={{ __html: video }} />
     </div>
   );
