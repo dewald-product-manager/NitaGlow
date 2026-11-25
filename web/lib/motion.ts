@@ -74,6 +74,7 @@ export function initMotion(reduce: boolean): Cleanup {
         c.style.setProperty('--dy', `${((1 - k) * 90 + lift).toFixed(1)}px`);
         c.style.setProperty('--dr', `${((1 - k) * (i - (n - 1) / 2) * 5).toFixed(2)}deg`);
         c.style.setProperty('--dk', k.toFixed(3));
+        c.classList.toggle('face', k > .5);
         c.style.zIndex = String(n - i);
       });
     });
@@ -107,7 +108,21 @@ export function initMotion(reduce: boolean): Cleanup {
       return;
     }
     np.classList.add('live');
-    const leaves = all('.np-leaf', np), n = leaves.length;
+    const leaves = all('.np-leaf', np), n = leaves.length, S = 12;
+    const curls = leaves.map((l) => {
+      const f = l.querySelector('.np-face.f .np-page'), b = l.querySelector('.np-face.b .np-page');
+      const c = document.createElement('div'); c.className = 'np-curl'; c.setAttribute('aria-hidden', 'true'); c.inert = true;
+      let parent: HTMLElement = c; const strips: HTMLElement[] = [];
+      for (let s = 0; s < S; s++) {
+        const st = document.createElement('div'); st.className = 'np-strip';
+        const ff = document.createElement('div'); ff.className = 'np-sf'; ff.style.left = `${-s * 100}%`; if (f) ff.appendChild(f.cloneNode(true));
+        const bb = document.createElement('div'); bb.className = 'np-sb'; bb.style.left = `${-(S - 1 - s) * 100}%`; if (b) bb.appendChild(b.cloneNode(true));
+        const wf = document.createElement('div'); wf.className = 'np-win'; wf.appendChild(ff); const wb = document.createElement('div'); wb.className = 'np-win b'; wb.appendChild(bb);
+        const shade = document.createElement('i'); st.append(wf, wb, shade); parent.appendChild(st); parent = st; strips.push(st);
+      }
+      c.querySelectorAll('a,button,[tabindex]').forEach((x) => x.setAttribute('tabindex', '-1'));
+      l.parentElement!.appendChild(c); return { c, strips };
+    });
     const starts = n === 1 ? [0.34] : [0.24, 0.62], span = n === 1 ? 0.42 : 0.28;
     add(np, (r, vh) => clamp((vh * 0.42 - r.top) / Math.max(1, r.height - vh * 0.72), 0, 1), (p) => {
       const lift = smooth(0, starts[0] + 0.1, p);
@@ -116,7 +131,21 @@ export function initMotion(reduce: boolean): Cleanup {
       np.style.setProperty('--open', ks[0].toFixed(4));
       leaves.forEach((l, i) => {
         const k = ks[i], bend = Math.sin(Math.PI * k);
-        l.style.transform = `translateZ(${((1 - k) * (n - i) * 1.6 + k * (i + 1) * 1.6).toFixed(2)}px) rotateY(${(-180 * k).toFixed(2)}deg) skewY(${(bend * -3.2).toFixed(2)}deg)`;
+        const z = ((1 - k) * (n - i) * 1.6 + k * (i + 1) * 1.6).toFixed(2);
+        l.style.transform = `translateZ(${z}px) rotateY(${(-180 * k).toFixed(2)}deg)`;
+        const moving = k > 0.004 && k < 0.996, cu = curls[i];
+        l.style.visibility = moving ? 'hidden' : '';
+        cu.c.style.display = moving ? '' : 'none';
+        if (moving) {
+          const c = bend * 118, base = -180 * k + c * 0.5;
+          let acc = 0;
+          cu.c.style.transform = `translateZ(${z}px)`;
+          cu.strips.forEach((st, s) => {
+            const a = s === 0 ? base : -c / (S - 1); acc += a;
+            st.style.transform = `rotateY(${a.toFixed(2)}deg)`;
+            const lit = Math.cos(((acc + 90) * Math.PI) / 180); st.style.setProperty('--sh', (0.42 * Math.abs(lit) + 0.08 * bend).toFixed(3)); st.style.setProperty('--hl', Math.max(0, -Math.sin((acc * Math.PI) / 180) - 0.8).toFixed(3));
+          });
+        }
         l.style.setProperty('--bend', bend.toFixed(3));
         l.classList.toggle('turned', k > 0.5);
       });
@@ -132,7 +161,7 @@ export function initMotion(reduce: boolean): Cleanup {
       window.scrollTo({ top: r.top + window.scrollY - window.innerHeight * 0.42 + want * (r.height - window.innerHeight * 0.72), behavior: 'smooth' });
     };
     np.addEventListener('focusin', focus);
-    off.push(() => { np.removeEventListener('focusin', focus); np.classList.remove('live', 'started'); document.body.classList.remove('stage-press'); leaves.forEach((l) => { l.style.transform = ''; l.classList.remove('turned'); }); });
+    off.push(() => { np.removeEventListener('focusin', focus); np.classList.remove('live', 'started'); document.body.classList.remove('stage-press'); curls.forEach((cu) => cu.c.remove()); leaves.forEach((l) => { l.style.transform = ''; l.style.visibility = ''; l.classList.remove('turned'); }); });
   });
 
   /* the journal: each plate swings up from the table and its diagram switches on */
@@ -166,6 +195,13 @@ export function initMotion(reduce: boolean): Cleanup {
     off.push(() => s.classList.remove('live'));
   });
 
+  /* the partners: two halves of one table slide together, and the one pointed at opens wider */
+  all('[data-duo]').forEach((d) => {
+    d.classList.add('live');
+    add(d, enter(0.5), (p) => d.style.setProperty('--dv', smooth(0.1, 0.9, p).toFixed(3)));
+    off.push(() => { d.classList.remove('live'); d.style.removeProperty('--dv'); });
+  });
+
   /* the portraits: each drifts at its own depth, and the light moves from one to the next as the row is read */
   all('.team.living').forEach((team) => {
     const people = all('.member', team);
@@ -175,8 +211,7 @@ export function initMotion(reduce: boolean): Cleanup {
       const row = wide();
       if (row) {
         const seat = Math.floor(clamp((v + 0.42) / 0.84, 0, 0.999) * people.length);
-        const on = Math.abs(v) < 0.6 ? seat : -1;
-        people.forEach((m, i) => m.classList.toggle('lit', i === on));
+        void seat;
       } else {
         const mid = window.innerHeight * 0.48;
         let best = -1, dist = window.innerHeight * 0.34;
@@ -193,6 +228,9 @@ export function initMotion(reduce: boolean): Cleanup {
       m.style.setProperty('--my', clamp((e.clientY - b.top) / b.height * 2 - 1, -1, 1).toFixed(3));
     };
     const out = (e: PointerEvent) => { const m = (e.target as HTMLElement).closest<HTMLElement>('.member'); if (m && !m.contains(e.relatedTarget as Node | null)) { m.style.setProperty('--mx', '0'); m.style.setProperty('--my', '0'); } };
+    const tap = (e: Event) => { const m = (e.target as HTMLElement).closest<HTMLElement>('.member'); if (!m || team.closest('.team-wrap')) return; const was = m.hasAttribute('data-open'); people.forEach((x) => x.removeAttribute('data-open')); if (!was) m.setAttribute('data-open', ''); };
+    team.addEventListener('click', tap);
+    off.push(() => team.removeEventListener('click', tap));
     team.addEventListener('pointermove', move);
     team.addEventListener('pointerout', out);
     off.push(() => { team.removeEventListener('pointermove', move); team.removeEventListener('pointerout', out); team.classList.remove('moving'); people.forEach((m) => m.classList.remove('lit')); });
@@ -202,6 +240,9 @@ export function initMotion(reduce: boolean): Cleanup {
   all('.coldshelf').forEach((shelf) => {
     const bays = all('.sh-bay', shelf);
     shelf.classList.add('wired');
+    /* on a narrow screen, open on the first bay rather than the bare wall beside the cabinet */
+    const sc = shelf.querySelector<HTMLElement>('.sh-scroll');
+    if (sc && sc.scrollWidth > sc.clientWidth + 8 && sc.scrollLeft === 0) sc.scrollLeft = Math.min(sc.scrollWidth - sc.clientWidth, sc.scrollWidth * 0.17);
     add(shelf, enter(0.3), (p) => {
       shelf.style.setProperty('--sv', p.toFixed(3));
       bays.forEach((b, i) => b.classList.toggle('lit', p > 0.34 + i * 0.13));
@@ -225,7 +266,7 @@ export function initMotion(reduce: boolean): Cleanup {
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     svg.setAttribute('class', 'sp-flow');
     svg.setAttribute('aria-hidden', 'true');
-    svg.innerHTML = '<path class="sp-bed"/><path class="sp-water"/><g class="sp-stops"></g><g class="sp-drop"><circle class="sp-glow" r="17"/><path d="M0-13C5-6 8.500-1.500 8.500 3.200A8.500 8.500 0 0 1-8.500 3.200C-8.500-1.500-5-6 0-13Z"/><path class="sp-shine" d="M-3.600 3.800A4.200 4.200 0 0 0-.4 7.400"/></g>';
+    svg.innerHTML = '<path class="sp-bed"/><path class="sp-water"/><path class="sp-glint"/><g class="sp-stops"></g><g class="sp-drop"><circle class="sp-glow" r="17"/><path d="M0-13C5-6 8.500-1.500 8.500 3.200A8.500 8.500 0 0 1-8.500 3.200C-8.500-1.500-5-6 0-13Z"/><path class="sp-shine" d="M-3.600 3.800A4.200 4.200 0 0 0-.4 7.400"/></g>';
     st.prepend(svg);
     const bed = svg.querySelector<SVGPathElement>('.sp-bed')!, water = svg.querySelector<SVGPathElement>('.sp-water')!, stops = svg.querySelector<SVGGElement>('.sp-stops')!, drop = svg.querySelector<SVGGElement>('.sp-drop')!;
     let len = 1, at: number[] = [];
@@ -246,17 +287,19 @@ export function initMotion(reduce: boolean): Cleanup {
         const a = line[i], b = line[i + 1];
         d += vertical ? `C${a.x} ${(a.y + b.y) / 2} ${b.x} ${(a.y + b.y) / 2} ${b.x} ${b.y}` : `C${(a.x + b.x) / 2} ${a.y} ${(a.x + b.x) / 2} ${b.y} ${b.x} ${b.y}`;
       }
-      bed.setAttribute('d', d); water.setAttribute('d', d);
+      bed.setAttribute('d', d); water.setAttribute('d', d); svg.querySelector('.sp-glint')!.setAttribute('d', d);
       len = water.getTotalLength();
       water.style.strokeDasharray = `${len}`;
       at = pts.map((q) => { let best = 0, bd = Infinity; for (let s = 0; s <= 240; s++) { const o = water.getPointAtLength((len * s) / 240); const dd = (o.x - q.x) ** 2 + (o.y - q.y) ** 2; if (dd < bd) { bd = dd; best = s / 240; } } return best; });
-      stops.innerHTML = pts.map((q, i) => `<g class="sp-stop" transform="translate(${q.x} ${q.y})"><circle r="13"/><text dy=".36em">${i + 1}</text><g class="sp-leaf" transform="translate(9 -9)"><path d="${leaf}"/></g><g class="sp-leaf b" transform="translate(-9 -9) scale(-.8 .8)"><path d="${leaf}"/></g></g>`).join('');
+      const arts = items.map((li) => li.querySelector('.sp-art svg')?.innerHTML ?? '');
+      stops.innerHTML = pts.map((q, i) => `<g class="sp-stop${arts[i] ? ' art' : ''}" transform="translate(${q.x} ${q.y})"><circle r="${arts[i] ? 22 : 13}"/>${arts[i] ? `<svg class="mi" x="-15" y="-15" width="30" height="30" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">${arts[i]}</svg>` : `<text dy=".36em">${i + 1}</text>`}<g class="sp-leaf" transform="translate(9 -9)"><path d="${leaf}"/></g><g class="sp-leaf b" transform="translate(-9 -9) scale(-.8 .8)"><path d="${leaf}"/></g></g>`).join('');
     };
     layout();
     const ro = new ResizeObserver(() => { layout(); ask(); });
     ro.observe(st);
     add(st, (r, vh) => (st.classList.contains('vertical') ? clamp((vh * 0.6 - r.top) / Math.max(1, r.height), 0, 1) : clamp((vh * 0.86 - r.top) / (vh * 0.56), 0, 1)), (p) => {
       water.style.strokeDashoffset = `${len * (1 - p)}`;
+      (svg.querySelector('.sp-glint') as SVGPathElement).style.strokeDasharray = `14 22 ${len * p} ${len * 2}`;
       const o = water.getPointAtLength(len * p), b = water.getPointAtLength(Math.min(len, len * p + 2)), a = water.getPointAtLength(Math.max(0, len * p - 2));
       const turn = st.classList.contains('vertical') ? (b.x - a.x) * -6 : (b.y - a.y) * 9;
       drop.setAttribute('transform', `translate(${o.x.toFixed(1)} ${o.y.toFixed(1)}) rotate(${clamp(turn, -32, 32).toFixed(1)})`);

@@ -4,6 +4,10 @@
  * leaves the frame with it. `carry: false` is used when the visitor still has to press send in their own email app: the
  * fish arrives with the letter and waits with it, so nothing claims the message has gone.
  */
+import { asset } from './site';
+
+let sheet: HTMLImageElement | null = null;
+const sprite = () => { if (!sheet) { sheet = new Image(); sheet.src = asset('/assets/img/tilapia-swim.webp'); } return sheet; };
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
 const smooth = (a: number, b: number, x: number) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
@@ -12,6 +16,7 @@ export function sendFish(form: HTMLElement, carry = true): void {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const section = form.closest<HTMLElement>('section');
   if (!section) return;
+  sprite();
   section.querySelector('.sf')?.remove();
   const box = document.createElement('div');
   box.className = 'sf';
@@ -71,7 +76,17 @@ export function sendFish(form: HTMLElement, carry = true): void {
     return top;
   };
 
-  /* the fish: a bending body built from a spine, shaded back to belly, seen at any turn towards the viewer */
+  /* the fish: the same rendered tilapia as the journey, in a 16-frame swim cycle; turning towards the viewer narrows it */
+  const img = sprite();
+  const fishSprite = (x: number, y: number, scale: number, turn: number, pitch: number, t: number, speed: number) => {
+    const fw = 520, fh = 300, f = Math.floor(((t * speed) / 6.2832) * 16) % 16, w = 330 * scale, h = w * fh / fw, side = Math.max(0.22, Math.abs(Math.cos(turn)));
+    ctx.save(); ctx.translate(x, y); ctx.rotate(pitch); ctx.scale(side, 1);
+    ctx.shadowColor = 'rgba(2, 22, 48, 0.35)'; ctx.shadowBlur = 18 * scale; ctx.shadowOffsetY = 14 * scale;
+    ctx.drawImage(img, (f % 4) * fw, Math.floor(f / 4) * fh, fw, fh, -w / 2, -h / 2, w, h); ctx.restore();
+    const c = Math.cos(pitch), s = Math.sin(pitch), mx = w * 0.36 * side;
+    return { x: x + mx * c, y: y + mx * s + h * 0.02 };
+  };
+  /* drawn fish, kept for the moment before the picture has loaded: a bending body built from a spine, shaded back to belly */
   const fish = (x: number, y: number, scale: number, turn: number, pitch: number, t: number, speed: number) => {
     const L = 150 * scale, n = 30, side = Math.cos(turn) || 0.001;
     ctx.save();
@@ -165,7 +180,7 @@ export function sendFish(form: HTMLElement, carry = true): void {
       const ly = held ? deep : lerp(-40, deep, drop);
       letter(held ? meet + 86 * s : lx + Math.sin(t * 3) * 12 * (1 - drop), ly + Math.sin(t * 2.4) * 4, s * 1.06, Math.sin(t * 2.2) * 0.22, smooth(0.3, 0.6, t) * (held ? 1 - k2 : 1));
     }
-    const mouth = fish(x, y, size, turn, pitch, t, k2 > 0 ? 12 : 7.5);
+    const mouth = img.complete && img.naturalWidth ? fishSprite(x, y, size, turn, pitch, t, k2 > 0 ? 14 : 8) : fish(x, y, size, turn, pitch, t, k2 > 0 ? 12 : 7.5);
     if (held && (carry || k2 <= 0)) letter(mouth.x + 18 * size, mouth.y + 5, size * 1.06, pitch + Math.sin(t * 6) * 0.07, 1);
     /* a veil of water in front, so the fish sits inside it */
     ctx.beginPath(); ctx.moveTo(0, H);

@@ -28,28 +28,43 @@ export function PartnerWall({ narrow = false }: { narrow?: boolean }) {
   );
 }
 
+/* where each bay's light box falls in the rendered room, in % of the picture */
+const SIGN_X = [18.684, 34.462, 50.24, 66.018];
+
 /**
- * The partners as a chilled retail shelf: a rendered cabinet stocked with photographs of the real Oribi packs, with each
- * retailer's logo on the sign above its bay. Every bay's lights come on as the reader reaches it, and brighten on hover.
+ * The partners as an installation in a gallery: a tall oak-framed cabinet against a travertine wall, five LED-lit
+ * shelves of photographs of the real Oribi packs, with each retailer's logo in the light box above its bay. The room
+ * tilts gently with the scroll, every bay's lights come on as the reader reaches it, and a bay brightens on hover.
  * The same range is shown in every bay; it is an illustration of the route to market, not of any one store.
  */
 export function PartnerMarquee() {
   return (
-    <div className="coldshelf reveal" style={{ '--off': `url(${asset('/assets/img/shelf-off.webp')})`, '--on': `url(${asset('/assets/img/shelf-on.webp')})` } as React.CSSProperties}>
+    <div className="coldshelf gallery reveal">
       <div className="sh-scroll" role="group" aria-label="Retail partners" tabIndex={0}>
-        <div className="sh-cab">
-          <img className="sh-off" src={asset('/assets/img/shelf-off.webp')} alt="Illustration of a chilled retail shelf stocked with Oribi lettuce, spinach and herb packs" width={2364} height={868} loading="lazy" decoding="async" />
+        <div className="sh-cab gl-room">
+          <img
+            className="sh-off"
+            src={asset('/assets/img/gal-room.webp')}
+            srcSet={`${asset('/assets/img/gal-room-900.webp')} 900w, ${asset('/assets/img/gal-room.webp')} 1400w`}
+            sizes="(max-width: 860px) 100vw, 1200px"
+            alt="Illustration of a gallery wall with an oak-framed, LED-lit shelf stocked with Oribi lettuce, spinach and herb packs"
+            width={1400}
+            height={979}
+            loading="lazy"
+            decoding="async"
+          />
           <ul className="sh-bays">
             {partners.map((p, i) => (
-              <li className="sh-bay" key={p.name} style={{ '--i': i } as React.CSSProperties}>
+              <li className="sh-bay" key={p.name} style={{ '--x': `${SIGN_X[i]}%` } as React.CSSProperties}>
                 <i className="sh-lit" aria-hidden="true" />
                 <span className="sh-sign"><img src={asset(p.src)} alt={p.name} loading="lazy" decoding="async" /></span>
               </li>
             ))}
           </ul>
+          <i className="gl-sheen" aria-hidden="true" />
         </div>
       </div>
-      <p className="sh-note">Pack photographs are real; the shelf is an illustration.</p>
+      <p className="sh-note">Pack photographs are real; the gallery is an illustration.</p>
     </div>
   );
 }

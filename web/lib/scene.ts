@@ -1,6 +1,7 @@
 /**
  * The living landscape behind "What is next". The rendered stages of the pan are blended on the graphics card as the
- * reader scrolls, with moving water, drifting cloud, an oribi that walks down to drink, and a fish that jumps.
+ * reader scrolls, with moving water, drifting cloud and changing weather, an oribi that walks down to drink, gemsbok
+ * drinking on the far bank, and two tilapia that jump one after the other.
  * Where the graphics card is not available the still pictures underneath simply cross-fade instead.
  */
 import { asset } from './site';
@@ -12,7 +13,7 @@ const VS = `#version 300 es
 out vec2 v;void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);v=vec2(p.x,1.-p.y);gl_Position=vec4(p*2.-1.,0,1);}`;
 const FS = `#version 300 es
 precision highp float;in vec2 v;out vec4 o;
-uniform sampler2D A,B,M,O,F;uniform float k,t,p,fa,oa;uniform vec4 cov,fr,fs,or,os;
+uniform sampler2D A,B,M,O,F,G;uniform float k,t,p,fa,oa,ga;uniform vec4 cov,fr,fs,or,os,gr,gs;
 vec3 st(vec2 u){return mix(texture(A,u).rgb,texture(B,u).rgb,k);}
 vec4 spr(sampler2D s,vec2 u,vec4 r,vec4 q){vec2 a=(u-r.xy)/r.zw;if(a.x<=0.||a.y<=0.||a.x>=1.||a.y>=1.)return vec4(0);return texture(s,(q.xy+a)*q.zw);}
 void main(){
@@ -28,6 +29,7 @@ void main(){
   vec3 col=st(u+off);
   if(m.b>.01){float f0=fract(t*.012),f1=fract(t*.012+.5);vec3 s=mix(st(u+vec2((f0-.5)*.05,0.)),st(u+vec2((f1-.5)*.05,0.)),abs(1.-2.*f0));col=mix(col,s,m.b);}
   col+=w*pow(max(a*.45,0.),7.)*.035*vec3(1.,.94,.82)*d;
+  if(ga>0.){vec4 s=spr(G,u,gr,gs)*ga;col=s.rgb+col*(1.-s.a);}
   if(oa>0.){vec4 s=spr(O,u,or,os)*oa;col=s.rgb+col*(1.-s.a);}
   if(fa>0.){vec4 s=spr(F,u,fr,fs)*fa;col=s.rgb+col*(1.-s.a);}
   o=vec4(col,1.);
@@ -54,8 +56,8 @@ export function initScene(host: HTMLElement): SceneHandle | null {
   if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
   gl.useProgram(prog);
   const U = (n: string) => gl.getUniformLocation(prog, n);
-  const u = { k: U('k'), t: U('t'), p: U('p'), fa: U('fa'), oa: U('oa'), cov: U('cov'), fr: U('fr'), fs: U('fs'), or: U('or'), os: U('os') };
-  (['A', 'B', 'M', 'O', 'F'] as const).forEach((n, i) => gl.uniform1i(U(n), i));
+  const u = { k: U('k'), t: U('t'), p: U('p'), fa: U('fa'), oa: U('oa'), ga: U('ga'), cov: U('cov'), fr: U('fr'), fs: U('fs'), or: U('or'), os: U('os'), gr: U('gr'), gs: U('gs') };
+  (['A', 'B', 'M', 'O', 'F', 'G'] as const).forEach((n, i) => gl.uniform1i(U(n), i));
   gl.bindVertexArray(gl.createVertexArray());
 
   let dead = false, ready = false, seen = false, raf = 0, p = 0;
@@ -79,7 +81,7 @@ export function initScene(host: HTMLElement): SceneHandle | null {
   };
 
   const N = meta.stages;
-  let stages: (WebGLTexture | null)[] = [], mask: WebGLTexture | null = null, oribi: WebGLTexture | null = null, fish: WebGLTexture | null = null;
+  let stages: (WebGLTexture | null)[] = [], mask: WebGLTexture | null = null, oribi: WebGLTexture | null = null, fish: WebGLTexture | null = null, gems: WebGLTexture | null = null;
   const loadAll = async () => {
     const small = host.clientWidth * Math.min(window.devicePixelRatio || 1, 1.5) <= 1000;
     const sfx = small ? '-900' : '';
@@ -91,7 +93,7 @@ export function initScene(host: HTMLElement): SceneHandle | null {
     host.appendChild(canvas);
     requestAnimationFrame(() => host.classList.add('on'));
     wake();
-    [oribi, fish] = await Promise.all([load(img('oribi'), true), load(img('fish'), true)]);
+    [oribi, fish, gems] = await Promise.all([load(img('oribi'), true), load(img('fish'), true), load(img('gems'), true)]);
   };
 
   const size = () => {
@@ -107,8 +109,8 @@ export function initScene(host: HTMLElement): SceneHandle | null {
   const bind = (unit: number, t: WebGLTexture | null) => { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t); };
 
   /* the animals: the walk follows the scroll; lowering the head, drinking and the jump run on the clock */
-  let head = 0, drink = 0, leap = -1.2, last = 0;
-  const O = meta.oribi, F = meta.fish;
+  let head = 0, drink = 0, leap = -1.2, last = 0, gHead = 0, gDrink = 0;
+  const O = meta.oribi, F = meta.fish, Gm = meta.gems;
   const draw = (now: number) => {
     const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
     last = now;
@@ -130,11 +132,24 @@ export function initScene(host: HTMLElement): SceneHandle | null {
       gl.uniform4f(u.or, x, y, O.cw, O.ch);
       gl.uniform4f(u.os, f % O.cols, Math.floor(f / O.cols), 1 / O.cols, 1 / O.rows);
     }
+    /* the gemsbok come down the far bank a little ahead of the oribi, then lower their heads and drink */
+    const gWalk = clamp((p - 0.66) / 0.2, 0, 1);
+    gHead = clamp(gHead + (p > 0.87 ? dt : -dt * 1.5) * 0.9, 0, 1);
+    gDrink = gHead >= 1 ? gDrink + dt : 0;
+    let gf = Math.round(gWalk * (Gm.walk - 1));
+    if (gHead > 0) gf = gHead < 1 ? Gm.walk + Math.min(Gm.lower - 1, Math.floor(gHead * Gm.lower)) : Gm.walk + Gm.lower + (Math.floor(gDrink * 4) % Gm.drink);
+    const ga = gems ? smooth(0.64, 0.68, p) : 0;
+    gl.uniform1f(u.ga, ga);
+    if (ga > 0) {
+      bind(5, gems);
+      gl.uniform4f(u.gr, Gm.x, Gm.y, Gm.w, Gm.h);
+      gl.uniform4f(u.gs, gf % Gm.cols, Math.floor(gf / Gm.cols), 1 / Gm.cols, 1 / Gm.rows);
+    }
     const fa = fish ? smooth(0.885, 0.9, p) : 0;
     let shown = 0;
     if (fa > 0) {
       leap += dt;
-      if (leap > 6.4) leap = 0;
+      if (leap > 7.2) leap = 0;
       const g = Math.floor(leap * F.fps);
       if (g >= 0 && g < F.n) {
         shown = fa;

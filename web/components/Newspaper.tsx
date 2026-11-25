@@ -59,14 +59,23 @@ export function Newspaper({ supplement = false }: { supplement?: boolean }) {
   const right = <Page n="3" head="In the Press"><Story i={2} /><Story i={3} lead /></Page>;
   const insert = (
     <div className="np-page np-tech">
-      <div className="np-run"><span>Supplement</span><span>Greenhouse journal</span></div>
-      <p className="np-tmast">Notes from<br /><em>the greenhouse floor</em></p>
-      <span className="np-scope" aria-hidden="true"><i /><i /><i /><b /></span>
-      <p className="np-tnote">The method, measured: short, sourced pieces on aquaponics and fresh supply, with working diagrams.</p>
+      <div className="np-pad">
+        <div className="np-scr">
+          <img src={asset('/assets/img/greenhouse-rows-900.webp')} alt="" loading="lazy" decoding="async" />
+          <span className="np-scan" aria-hidden="true" />
+          <span className="np-hud" aria-hidden="true">
+            <i style={{ left: '22%', top: '58%' }}><b>9,800 m²</b>under cover</i>
+            <i style={{ left: '60%', top: '30%' }}><b>Up to 90%</b>less water*</i>
+            <i style={{ left: '56%', top: '72%' }}><b>70 km</b>to Windhoek</i>
+          </span>
+          <div className="np-tcap"><span>Supplement</span><p className="np-tmast">Notes from <em>the greenhouse floor</em></p></div>
+        </div>
+      </div>
+      <p className="np-tnote">The method, measured: short, sourced pieces on aquaponics and fresh supply, with working diagrams. *Oribi estimate.</p>
     </div>
   );
   const contents = (
-    <div className="np-page np-tech">
+    <div className="np-page np-tech np-toc-page">
       <div className="np-run"><span>Contents</span><span>{String(articles.length).padStart(2, '0')} pieces</span></div>
       <ol className="np-toc">
         {articles.map((a, i) => (

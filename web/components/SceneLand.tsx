@@ -1,9 +1,10 @@
 import { asset } from '@/lib/site';
 
 /* The land behind "What is next": one view of a Namib clay pan below red dunes, rendered stage by stage. It starts
-   cracked and dry with bare camel-thorns, floods as the pans do in a rare wet year, and greens into an oasis where an
-   oribi comes to drink. These four stills cross-fade on their own; lib/scene.ts lays the living version over them. */
-const STILLS = [0, 5, 10, 15];
+   cracked and dry under a clear sky, clouds build until the rain comes and the pan floods, heavy weather returns with
+   bright days between, and it greens into an oasis where an oribi and a herd of gemsbok come to drink. These four
+   stills cross-fade on their own; lib/scene.ts lays the living version over them. */
+const STILLS = [0, 6, 13, 19];
 
 export function Scene() {
   return (

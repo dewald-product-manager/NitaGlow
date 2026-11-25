@@ -4,6 +4,7 @@ import { Team } from '@/components/Team';
 import Link from 'next/link';
 import { Arrow } from '@/components/Arrow';
 import { NextUp } from '@/components/NextUp';
+import { MilestoneIcon } from '@/components/MilestoneIcon';
 import { asset } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -31,21 +32,25 @@ export default function Page() {
           </div>
           <ol className="stepper">
             <li className="reveal" style={{ "--d": ".00s" }}>
+              <span className="sp-art" aria-hidden="true"><MilestoneIcon name="study" size={30} /></span>
               <span className="tl-when">Step 1</span>
               <h3>Identify an import gap</h3>
               <p>Find food that Namibia imports at a cost it should not have to carry, and size the gap.</p>
             </li>
             <li className="reveal" style={{ "--d": ".08s" }}>
+              <span className="sp-art" aria-hidden="true"><MilestoneIcon name="sign" size={30} /></span>
               <span className="tl-when">Step 2</span>
               <h3>Structure</h3>
               <p>Build the technical and financial case, and put supply, offtake and funding in place.</p>
             </li>
             <li className="reveal" style={{ "--d": ".16s" }}>
+              <span className="sp-art" aria-hidden="true"><MilestoneIcon name="crane" size={30} /></span>
               <span className="tl-when">Step 3</span>
               <h3>Build</h3>
               <p>Choose the technology that does the job best, and build the operation.</p>
             </li>
             <li className="reveal" style={{ "--d": ".24s" }}>
+              <span className="sp-art" aria-hidden="true"><MilestoneIcon name="leaf" size={30} /></span>
               <span className="tl-when">Step 4</span>
               <h3>Operate</h3>
               <p>Run it, supply Namibian customers, and carry what we learn into the next project.</p>
@@ -83,8 +88,8 @@ export default function Page() {
             <h2 className="reveal">Two partners, at the table <em>from the start.</em></h2>
             <p className="reveal">Bravura brings structuring, governance and investor relationships. SolarSaver brings the energy. Both are part of the management collective through their principals.</p>
           </div>
-          <div className="allies rail">
-            <article className="ally reveal">
+          <div className="allies duo" data-duo>
+            <article className="ally reveal" style={{ "--bg": `url(${asset("/assets/img/bg-willem-bodenstein.webp")})` }}>
               <div className="logo-tile"><img src={asset("/assets/img/logo-bravura@2x.png")} alt="Bravura logo" width={520} height={170} loading="lazy" decoding="async" /></div>
               <div className="ally-body">
                 <span className="tag">Management collective · Founding team</span>
@@ -94,7 +99,7 @@ export default function Page() {
                 <span className="lead"><img src={asset("/assets/img/team-willem-bodenstein.webp")} alt="" width={44} height={44} loading="lazy" decoding="async" /><span>Led by Willem Bodenstein<small>Chairman, Oribi · Head of Bravura Namibia</small></span></span>
               </div>
             </article>
-            <article className="ally reveal" style={{ "--d": ".1s" }}>
+            <article className="ally reveal" style={{ "--d": ".1s", "--bg": `url(${asset("/assets/img/bg-stuart-batchelor.webp")})` }}>
               <div className="logo-tile"><img className="tall" src={asset("/assets/img/logo-solarsaver.png")} alt="SolarSaver logo" width={306} height={200} loading="lazy" decoding="async" /></div>
               <div className="ally-body">
                 <span className="tag">Management collective · Energy partner</span>
@@ -125,21 +130,25 @@ export default function Page() {
           <h2 className="reveal">Three years in, <em>and just getting started.</em></h2>
           <ol className="stepper">
             <li className="reveal" style={{ "--d": ".00s" }}>
+              <span className="sp-art" aria-hidden="true"><MilestoneIcon name="truck" size={30} /></span>
               <span className="tl-when">Late 2023</span>
               <h3>Market entry</h3>
               <p>Oribi begins supplying Namibian retailers.</p>
             </li>
             <li className="reveal" style={{ "--d": ".08s" }}>
+              <span className="sp-art" aria-hidden="true"><MilestoneIcon name="market" size={30} /></span>
               <span className="tl-when">2025</span>
               <h3>Run on data</h3>
               <p>Production tracking begins in April 2025 across all six systems.</p>
             </li>
             <li className="reveal" style={{ "--d": ".16s" }}>
+              <span className="sp-art" aria-hidden="true"><MilestoneIcon name="check" size={30} /></span>
               <span className="tl-when">2026</span>
               <h3>Phase 1B</h3>
               <p>The aquaponic growing area doubles; net house, seedling house and expanded packhouse added.</p>
             </li>
             <li className="reveal" style={{ "--d": ".24s" }}>
+              <span className="sp-art" aria-hidden="true"><MilestoneIcon name="grow" size={30} /></span>
               <span className="tl-when">Next</span>
               <h3>The next project</h3>
               <p>Potato processing and fish feed production are in development. <Link href="/projects">See the projects.</Link></p>

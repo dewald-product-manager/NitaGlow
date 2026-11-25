@@ -8,9 +8,9 @@ const DROP: Record<MarkId, string> = {
   fish: 'M96 22C82 39 67 63 58 81C51 95 48 106 48 117C48 145 69 166 96 166C123 166 144 145 144 117C144 106 141 95 134 81C125 63 110 39 96 22Z',
 };
 
-export function Mark({ id, size = 28 }: { id: MarkId; size?: number }) {
+export function Mark({ id, size = 28, className = '' }: { id: MarkId; size?: number; className?: string }) {
   return (
-    <svg className={`mk mk-${id}`} viewBox="0 0 192 192" width={size} height={size} aria-hidden="true" focusable="false">
+    <svg className={`mk mk-${id} ${className}`.trim()} viewBox="0 0 192 192" width={size} height={size} aria-hidden="true" focusable="false">
       <circle cx="96" cy="96" r="95" fill="#fff" />
       <clipPath id={`mkc-${id}`}><path d={DROP[id]} /></clipPath>
       <g className="mk-body">

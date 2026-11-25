@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react';
 import { asset } from '@/lib/site';
+import { Mark } from './Mark';
 
 /**
  * The Oribi mark: the lettering, with the drop-and-leaves icon to its right.
@@ -11,7 +12,7 @@ export function Wordmark({ className = '' }: { className?: string }) {
   return (
     <span className={`wordmark ${className}`.trim()} role="img" aria-label="Oribi">
       <span className="wm-type" style={style} />
-      <img className="wm-icon" src={asset('/assets/img/oribi-icon.png')} alt="" width={64} height={64} decoding="async" />
+      <Mark id="farm" size={64} className="wm-icon" />
     </span>
   );
 }

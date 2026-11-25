@@ -146,6 +146,8 @@ export function initEnquiryForm(): () => void {
     }
   };
 
+  const warm = () => { const i = new Image(); i.src = form.dataset.fish ?? ''; };
+  form.addEventListener('focusin', warm, { once: true });
   form.addEventListener('submit', onSubmit);
   form.addEventListener('input', onInput);
   return () => {

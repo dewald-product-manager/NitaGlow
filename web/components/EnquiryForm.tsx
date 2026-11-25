@@ -1,5 +1,5 @@
 import { Arrow } from './Arrow';
-import { enquiryApi } from '@/lib/site';
+import { asset, enquiryApi } from '@/lib/site';
 
 const turnstileSiteKey = enquiryApi ? process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? '' : '';
 const types = ['Investor', 'Development finance institution', 'Operator', 'Grower', 'Off-taker', 'Press', 'Other'];
@@ -7,7 +7,7 @@ const interests = ['Our projects', 'The Okahandja farm', 'Buying Oribi produce',
 
 export function EnquiryForm() {
   return (
-    <form className="form reveal" id="enquiry" noValidate data-endpoint={enquiryApi}>
+    <form className="form reveal" id="enquiry" noValidate data-endpoint={enquiryApi} data-fish={asset('/assets/img/tilapia-swim.webp')}>
       <div className="ef-intro">
         <h3>Tell us what you have in mind</h3>
         <p>A few lines are enough. A member of the Oribi team will reply to you personally.</p>
