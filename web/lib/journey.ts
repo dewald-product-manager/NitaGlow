@@ -88,11 +88,6 @@ export function initProofStage(reduce: boolean): Cleanup {
   const total = items.length;
   rail.innerHTML = `<span class="ps-n"><b>01</b> / ${String(total).padStart(2, '0')}</span><span class="ps-bar"><i></i>${items.map(() => '<u></u>').join('')}</span>`;
   nums.appendChild(rail);
-  const ghost = document.createElement('span');
-  ghost.className = 'ps-ghost';
-  ghost.setAttribute('aria-hidden', 'true');
-  ghost.textContent = '01';
-  nums.appendChild(ghost);
   const nEl = rail.querySelector<HTMLElement>('.ps-n b')!;
   stage.classList.add('live');
   stage.style.setProperty('--ps-n', String(total));
@@ -127,13 +122,16 @@ export function initProofStage(reduce: boolean): Cleanup {
     const p = clamp(-(r.top - parseFloat(getComputedStyle(panel).top || '0')) / span, 0, 1);
     if (Math.abs(p - lastP) < 0.0008) return;
     lastP = p;
+    document.body.classList.toggle('stage-proof', p > 0 && p < 1);
     stage.style.setProperty('--pp', p.toFixed(4));
     const pos = p * total;
     items.forEach((it, i) => {
       const d = pos - (i + 0.5);
-      const a = clamp(1.65 - Math.abs(d) * 2.5, 0, 1);
+      /* one figure at a time: each has fully left before the next arrives; the first and last hold at the ends */
+      const held = (i === 0 && d < 0) || (i === total - 1 && d > 0) ? 0 : Math.abs(d);
+      const a = clamp(4.4 - held * 9.4, 0, 1);
       it.style.setProperty('--io', a.toFixed(3));
-      it.style.setProperty('--iy', `${(-d * 56).toFixed(1)}px`);
+      it.style.setProperty('--iy', `${((held ? -d : 0) * 44).toFixed(1)}px`);
       const k = clamp((pos - i + 0.05) / 0.5, 0, 1);
       targets[i].forEach(({ el, to, group }) => { el.textContent = fmt(to * ease(k), group); });
     });
@@ -148,7 +146,6 @@ export function initProofStage(reduce: boolean): Cleanup {
       shown = c;
       const label = String(c + 1).padStart(2, '0');
       nEl.textContent = label;
-      ghost.textContent = label;
       caps.forEach((el) => el.classList.toggle('on', Number(el.dataset.i) === c));
       items.forEach((it, i) => it.classList.toggle('on', i === c));
     }
@@ -162,8 +159,9 @@ export function initProofStage(reduce: boolean): Cleanup {
     window.removeEventListener('resize', ask);
     cancelAnimationFrame(raf);
     preload.disconnect();
-    rail.remove(); ghost.remove();
+    rail.remove();
     stage.classList.remove('live');
+    document.body.classList.remove('stage-proof');
     stage.style.removeProperty('--pp'); stage.style.removeProperty('--ps-n');
     imgs.forEach((img) => { img.style.clipPath = ''; });
     caps.forEach((el) => el.classList.remove('on'));
@@ -245,6 +243,7 @@ export function initRoadmap(reduce: boolean): Cleanup {
     const r = scroll.getBoundingClientRect();
     const top = parseFloat(getComputedStyle(pin).top || '0');
     const p = clamp(-(r.top - top) / Math.max(1, r.height - pin.offsetHeight), 0, 1);
+    document.body.classList.toggle('stage-next', r.top < window.innerHeight * 0.25 && r.bottom > window.innerHeight * 0.75);
     const n = g.stops.length;
     const t = p * (n - 1);
     const i0 = Math.min(n - 1, Math.floor(t));
@@ -304,6 +303,7 @@ export function initRoadmap(reduce: boolean): Cleanup {
     tabs.forEach((t, i) => t.removeEventListener('click', handlers[i]));
     tabBar?.removeEventListener('keydown', keys);
     root.classList.remove('live');
+    document.body.classList.remove('stage-next');
     root.style.removeProperty('--pp'); root.style.removeProperty('--rm-n'); delete root.dataset.era;
     geo.forEach((g) => { g.path.style.strokeDasharray = ''; g.path.style.strokeDashoffset = ''; g.stops.forEach((li) => li.classList.remove('seen', 'cur')); g.shown = -1; });
   };
