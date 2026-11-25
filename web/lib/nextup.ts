@@ -114,37 +114,20 @@ export function initNextUp(reduce: boolean, finePointer: boolean): Cleanup {
       section.style.setProperty('--gx', `${x.toFixed(2)}px`);
       section.style.setProperty('--gy', `${y.toFixed(2)}px`);
     });
-    /* the photo follows the pointer with a little lag, and leans into the direction of travel */
-    let px = 0, py = 0, tx = 0, ty = 0, rot = 0, raf = 0, active = false;
-    const glide = () => {
-      const nx = px + (tx - px) * 0.14, ny = py + (ty - py) * 0.14;
-      rot += (clamp((nx - px) * 1.4, -12, 12) - rot) * 0.2;
-      px = nx; py = ny;
-      section.style.setProperty('--px', `${px.toFixed(1)}px`);
-      section.style.setProperty('--py', `${py.toFixed(1)}px`);
-      section.style.setProperty('--rot', `${rot.toFixed(2)}deg`);
-      raf = active || Math.abs(tx - px) + Math.abs(ty - py) > 0.3 ? requestAnimationFrame(glide) : 0;
-    };
     const move = (e: PointerEvent) => {
-      const sr = section.getBoundingClientRect();
-      tx = e.clientX - sr.left + 40;
-      ty = e.clientY - sr.top - 30;
-      if (!active) { active = true; px = tx; py = ty; section.classList.add('is-peek'); }
-      if (!raf) raf = requestAnimationFrame(glide);
       const g = go.getBoundingClientRect();
       const dx = e.clientX - (g.left + g.width / 2), dy = e.clientY - (g.top + g.height / 2);
       if (Math.hypot(dx, dy) < 220) pull.to(dx * 0.22, dy * 0.22);
       else pull.to(0, 0);
     };
-    const leave = () => { active = false; section.classList.remove('is-peek'); pull.to(0, 0); };
+    const leave = () => pull.to(0, 0);
     link.addEventListener('pointermove', move);
     link.addEventListener('pointerleave', leave);
     off.push(() => {
       link.removeEventListener('pointermove', move);
       link.removeEventListener('pointerleave', leave);
       pull.stop();
-      cancelAnimationFrame(raf);
-      ['--gx', '--gy', '--px', '--py', '--rot'].forEach((k) => section.style.removeProperty(k));
+      ['--gx', '--gy'].forEach((k) => section.style.removeProperty(k));
     });
   }
   return () => off.forEach((f) => f());

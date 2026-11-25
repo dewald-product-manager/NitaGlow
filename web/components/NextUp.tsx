@@ -4,8 +4,6 @@ import { asset } from '@/lib/site';
 
 /* Every page closes with a link to the next chapter, then an accordion of the farm in seven frames.
    Each page starts the sequence on a different photograph, so no two pages end the same way. */
-const SEQ = [1, 11, 2, 13, 3, 14, 6, 12, 7, 15, 8, 4, 9, 16, 10, 5];
-const COUNT = SEQ.length;
 const pad = (n: number) => String(n).padStart(2, '0');
 
 /* the chapters in reading order: the closing strip shows which one comes next */
@@ -23,8 +21,7 @@ const FRAMES = [
 
 export function NextUp({ href, title }: { href: string; title: string; land?: string }) {
   const chapter = CHAPTERS.indexOf(href);
-  const start = [...href].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 9973, 7) % COUNT;
-  const peek = SEQ[start % COUNT];
+  const start = [...href].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 9973, 7);
   const first = start % FRAMES.length;
   const order = [...FRAMES.slice(first), ...FRAMES.slice(0, first)];
   return (
@@ -45,9 +42,6 @@ export function NextUp({ href, title }: { href: string; title: string; land?: st
             </svg>
             <span className="go-a"><Arrow /></span>
             <span className="go-b"><Arrow /></span>
-          </span>
-          <span className="nu-peek" aria-hidden="true">
-            <img src={asset(`/assets/img/strip-${pad(peek)}.webp`)} alt="" width={320} height={400} loading="lazy" decoding="async" />
           </span>
         </Link>
       </section>
