@@ -9,18 +9,34 @@ const SEQ = [1, 11, 2, 13, 3, 14, 6, 12, 7, 15, 8, 4, 9, 16, 10, 5];
 const COUNT = SEQ.length;
 const pad = (n: number) => String(n).padStart(2, '0');
 
+/* the chapters in reading order: the closing strip shows which one comes next */
+const CHAPTERS = ['/', '/about', '/projects', '/flagship', '/market', '/investors', '/resources', '/contact'];
+
 export function NextUp({ href, title }: { href: string; title: string; land?: string }) {
+  const chapter = CHAPTERS.indexOf(href);
   const start = [...href].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 9973, 7) % COUNT;
   const order = Array.from({ length: COUNT }, (_, i) => SEQ[(start + i) % COUNT]);
   return (
     <>
-      <section className="next-up">
+      <section className="next-up" data-nextup>
         <Link className="wrap" href={href}>
+          {chapter >= 0 ? (
+            <span className="nu-num" aria-hidden="true">
+              <b>{pad(chapter + 1)}</b>
+              <i>/ {pad(CHAPTERS.length)}</i>
+            </span>
+          ) : null}
           <span className="eyebrow-n">Next</span>
-          <strong>{title}</strong>
+          <strong className="nu-title">{title}</strong>
           <span className="go" aria-hidden="true">
+            <svg className="nu-ring" viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="48" pathLength="1" />
+            </svg>
             <span className="go-a"><Arrow /></span>
             <span className="go-b"><Arrow /></span>
+          </span>
+          <span className="nu-peek" aria-hidden="true">
+            <img src={asset(`/assets/img/strip-${pad(order[0])}.webp`)} alt="" width={320} height={400} loading="lazy" decoding="async" />
           </span>
         </Link>
       </section>

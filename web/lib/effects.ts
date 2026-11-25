@@ -6,6 +6,8 @@ import { basePath } from './site';
 import { initEnquiryForm } from './enquiry';
 import { mailHref, type Inbox } from './mail';
 import { Soundtrack, BAR } from './sound';
+import { initNextUp, initMagnetic } from './nextup';
+import { initSheets, initTilt } from './polish';
 /** the hero film is cut on a 97.5 bpm bar grid; the song runs at 98 bpm, so the film plays about 0.5% faster while the music is on */
 const FILM_BAR = (4 * 60) / 97.5;
 
@@ -1083,6 +1085,10 @@ export function initEffects(): Cleanup {
     });
   }
 
+  disposers.push(initNextUp(reduce, finePointer));
+  disposers.push(initMagnetic(reduce, finePointer));
+  disposers.push(initSheets(reduce));
+  disposers.push(initTilt(reduce, finePointer));
   disposers.push(initEnquiryForm());
 
   const year = document.getElementById('yr');
