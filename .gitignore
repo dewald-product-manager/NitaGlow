@@ -16,3 +16,6 @@ api/data/
 .DS_Store
 __pycache__/
 *.log
+
+# TypeScript build cache
+*.tsbuildinfo
