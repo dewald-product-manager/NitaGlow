@@ -7,7 +7,8 @@ import { initEnquiryForm } from './enquiry';
 import { mailHref, type Inbox } from './mail';
 import { Soundtrack, BAR } from './sound';
 import { initNextUp, initMagnetic } from './nextup';
-import { initSheets, initTilt } from './polish';
+import { initSheets, initTilt, initReel, initFooterLight } from './polish';
+import { initHeadings, initSectionIndex, initAmbient } from './lux';
 /** the hero film is cut on a 97.5 bpm bar grid; the song runs at 98 bpm, so the film plays about 0.5% faster while the music is on */
 const FILM_BAR = (4 * 60) / 97.5;
 
@@ -533,153 +534,6 @@ export function initEffects(): Cleanup {
     disposers.push(() => io.disconnect());
   });
 
-  /* Farm strip carousel above the footer. It glides on its own, the page scroll pushes it along (and
-     leans the tiles a little at speed), the tiles nearest the middle come forward like a lens, and it
-     can be dragged or swiped with momentum. The loop only runs while the strip is on screen. */
-  all<HTMLElement>('.farm-strips').forEach((band) => {
-    const track = band.querySelector<HTMLElement>('.fs-track');
-    const viewport = band.querySelector<HTMLElement>('.fs-viewport');
-    if (!track || !viewport) return;
-    const tiles = all<HTMLElement>('.fs', track);
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const BASE = reduceMotion ? 0 : 0.42;
-    const phone = window.matchMedia('(max-width: 860px)');
-    band.classList.add('live');
-    // x: reel position. speed: the gentle glide, eased in and out rather than switched. push: extra
-    // velocity from scrolling or a fling, which decays smoothly. lean: a softened copy for the tilt.
-    let x = 0, speed = 0, push = 0, pool = 0, lean = 0, lastY = window.scrollY, last = performance.now();   // the glide eases up from standstill
-    let raf = 0, visible = false, hover = false, period = 0;
-    let drag = false, dragFrom = 0, dragAt = 0, pointerX = 0, samples: { t: number; x: number }[] = [];
-    let centres: number[] = [], left = 0, settleTimer = 0;
-    const fs = tiles.map(() => -1);
-    const measure = () => {
-      period = track.scrollWidth / 3;
-      centres = tiles.map((t) => t.offsetLeft + t.offsetWidth / 2);
-      left = viewport.getBoundingClientRect().left;
-    };
-    measure();
-    /* Images: fetched shortly before the strip is near, decoded off-screen, then faded in over a soft
-       placeholder, so nothing pops in or hitches while the reel is moving. */
-    const imgs = all<HTMLImageElement>('img', track);
-    const shown = (img: HTMLImageElement) => img.closest('.fs')?.classList.add('ld');
-    const settle = (img: HTMLImageElement) => { if (img.decode) img.decode().then(() => shown(img), () => shown(img)); else shown(img); };
-    const preload = () => imgs.forEach((img) => {
-      img.loading = 'eager';
-      if (img.complete && img.naturalWidth) settle(img);
-      else { img.addEventListener('load', () => settle(img), { once: true }); img.addEventListener('error', () => shown(img), { once: true }); }
-    });
-    const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { preload(); near.disconnect(); } }, { rootMargin: '1400px 0px' });
-    near.observe(band);
-    const failsafe = window.setTimeout(() => tiles.forEach((t) => t.classList.add('ld')), 6000);   // never leave a tile blank
-    const wrap = (n: number) => { if (period <= 0) return n; n %= period; return n > 0 ? n - period : n; };
-    const frame = (now: number) => {
-      raf = 0;
-      if (!visible) return;
-      const dt = Math.min(50, now - last) / 16.667;
-      last = now;
-      const y = window.scrollY;
-      const dy = Math.max(-120, Math.min(120, y - lastY));
-      lastY = y;
-      let vel: number;
-      if (drag) {
-        x = wrap(dragAt + (pointerX - dragFrom));
-        const s = samples;
-        vel = s.length > 1 ? -((s[s.length - 1].x - s[0].x) / Math.max(1, s[s.length - 1].t - s[0].t)) * 16.667 : 0;
-      } else {
-        const target = hover || pinned ? 0 : BASE;
-        speed += (target - speed) * (1 - Math.pow(0.94, dt));           // glide eases to a stop on hover, and back
-        if (!reduceMotion) pool += dy * 0.035;                           // scroll nudges the reel along,
-        const take = pool * (1 - Math.pow(0.8, dt));                     // fed in over a few frames so it
-        pool -= take; push += take;                                      // builds up rather than kicks
-        push = Math.max(-26, Math.min(26, push)) * Math.pow(0.95, dt);   // and the nudge fades out softly
-        if (Math.abs(push) < 0.01) push = 0;
-        vel = speed + push;
-        x = wrap(x - vel * dt);
-      }
-      lean += (Math.max(-4, Math.min(4, vel * 0.4)) - lean) * (1 - Math.pow(0.88, dt));
-      if (!settleTimer && band.classList.contains('in')) settleTimer = window.setTimeout(() => band.classList.add('settled'), 1700);
-      // One composited transform moves the whole reel (and leans it); only the tiles in view get the lens.
-      const mid = window.innerWidth / 2;
-      const narrow = phone.matches;                                      // phone: a tighter carousel, the middle circle clearly in front
-      const reach = narrow ? window.innerWidth * 0.55 : Math.max(320, window.innerWidth * 0.42);
-      const lo = narrow ? 0.8 : 0.88, gain = narrow ? 0.3 : 0.13;
-      track.style.transform = `translate3d(${x.toFixed(2)}px,0,0) skewX(${(-lean).toFixed(2)}deg)`;
-      for (let i = 0; i < tiles.length; i++) {
-        const c = left + x + centres[i];
-        const d = Math.min(1, Math.abs(c - mid) / reach);
-        const f = d >= 1 ? 0 : Math.round((1 - d * d) * 400) / 400;
-        if (f !== fs[i]) { fs[i] = f; tiles[i].style.transform = `scale(${(lo + gain * f).toFixed(4)})`; }
-      }
-      raf = requestAnimationFrame(frame);
-    };
-    const start = () => { if (!raf && visible) { last = performance.now(); lastY = window.scrollY; raf = requestAnimationFrame(frame); } };
-    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) { measure(); start(); } }, { rootMargin: '80px 0px' });
-    io.observe(band);
-    /* The circle under the pointer (or the one last tapped) grows; nothing else changes. */
-    let over: HTMLElement | null = null, pinned: HTMLElement | null = null, downTile: HTMLElement | null = null, pinTimer = 0;
-    const tileOf = (el: EventTarget | null) => (el as Element | null)?.closest?.('.fs') as HTMLElement | null;
-    const paint = () => {
-      const a = over || pinned;
-      band.classList.toggle('has-active', !!a);
-      tiles.forEach((t) => t.classList.toggle('is-active', t === a));
-    };
-    const over_ = (e: PointerEvent) => { if (e.pointerType === 'mouse' && !drag) { over = tileOf(e.target); paint(); } };
-    const outside = (e: PointerEvent) => { if (pinned && !band.contains(e.target as Node)) { pinned = null; paint(); } };
-    const enter = (e: PointerEvent) => { if (e.pointerType === 'mouse') hover = true; };
-    const leave = (e: PointerEvent) => {
-      hover = false; over = null;
-      if (e.pointerType === 'mouse') pinned = null;
-      paint();
-    };
-    const down = (e: PointerEvent) => {
-      if (e.button !== 0) return;
-      downTile = tileOf(e.target);
-      drag = true; dragFrom = pointerX = e.clientX; dragAt = x; push = 0; pool = 0;
-      samples = [{ t: e.timeStamp, x: e.clientX }];
-      band.classList.add('dragging');
-      band.setPointerCapture?.(e.pointerId);
-    };
-    const move = (e: PointerEvent) => {
-      if (!drag) return;
-      pointerX = e.clientX;
-      if ((over || pinned) && Math.abs(e.clientX - dragFrom) > 6) { over = null; pinned = null; paint(); }
-      samples.push({ t: e.timeStamp, x: e.clientX });
-      while (samples.length > 2 && e.timeStamp - samples[0].t > 90) samples.shift();
-    };
-    const up = (e: PointerEvent) => {
-      if (!drag) return;
-      drag = false;
-      band.classList.remove('dragging');
-      if (e.type === 'pointerup' && downTile && Math.abs(e.clientX - dragFrom) <= 6) {   // a tap or click, not a drag
-        pinned = pinned === downTile ? null : downTile;
-        over = e.pointerType === 'mouse' ? downTile : null;
-        clearTimeout(pinTimer);
-        if (pinned && e.pointerType !== 'mouse') pinTimer = window.setTimeout(() => { pinned = null; paint(); }, 6000);
-        paint();
-      }
-      downTile = null;
-      const s = samples;
-      const idle = e.timeStamp - s[s.length - 1].t > 90;               // a pause before letting go means no fling
-      const fling = s.length > 1 && !idle ? -((s[s.length - 1].x - s[0].x) / Math.max(1, s[s.length - 1].t - s[0].t)) * 16.667 : 0;
-      speed = 0;                                                         // the glide picks up again gradually
-      push = Math.max(-26, Math.min(26, fling));
-    };
-    band.addEventListener('pointerenter', enter);
-    band.addEventListener('pointerleave', leave);
-    band.addEventListener('pointerdown', down);
-    band.addEventListener('pointerover', over_);
-    window.addEventListener('pointerdown', outside);
-    window.addEventListener('pointermove', move, { passive: true });
-    window.addEventListener('pointerup', up);
-    window.addEventListener('pointercancel', up);
-    window.addEventListener('resize', measure);
-    disposers.push(() => {
-      io.disconnect(); near.disconnect(); cancelAnimationFrame(raf); clearTimeout(settleTimer); clearTimeout(failsafe);
-      band.removeEventListener('pointerenter', enter); band.removeEventListener('pointerleave', leave); band.removeEventListener('pointerdown', down); band.removeEventListener('pointerover', over_); window.removeEventListener('pointerdown', outside); clearTimeout(pinTimer);
-      window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up); window.removeEventListener('resize', measure);
-    });
-  });
-
   /* "Email us" buttons carry no address; it is assembled here, when one is pressed. */
   listen(document, 'click', (e) => {
     const b = (e.target as Element).closest<HTMLElement>('[data-mail]');
@@ -1089,6 +943,11 @@ export function initEffects(): Cleanup {
   disposers.push(initMagnetic(reduce, finePointer));
   disposers.push(initSheets(reduce));
   disposers.push(initTilt(reduce, finePointer));
+  disposers.push(initHeadings(reduce));
+  disposers.push(initSectionIndex());
+  disposers.push(initAmbient(reduce, finePointer));
+  disposers.push(initReel(reduce));
+  disposers.push(initFooterLight(reduce, finePointer));
   disposers.push(initEnquiryForm());
 
   const year = document.getElementById('yr');
