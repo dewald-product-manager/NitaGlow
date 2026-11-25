@@ -6,10 +6,10 @@ import { basePath } from './site';
 import { initEnquiryForm } from './enquiry';
 import { mailHref, type Inbox } from './mail';
 import { Soundtrack, BAR } from './sound';
-import { initNextUp, initMagnetic } from './nextup';
+import { initNextUp } from './nextup';
 import { initSheets, initTilt, initReel, initFooterLight } from './polish';
 import { initHeadings, initSectionIndex, initAmbient } from './lux';
-import { initJourney } from './journey';
+import { initJourney, initProofStage, initRoadmap } from './journey';
 /** the hero film is cut on a 97.5 bpm bar grid; the song runs at 98 bpm, so the film plays about 0.5% faster while the music is on */
 const FILM_BAR = (4 * 60) / 97.5;
 
@@ -415,7 +415,25 @@ export function initEffects(): Cleanup {
       if (label) label.textContent = on ? 'Sound on' : 'Sound off';
       toggle.setAttribute('aria-label', on ? 'Turn the soundtrack off' : 'Play the soundtrack');
     };
-    disposers.push(audio.onChange(show) as () => void);
+    /* Below the hero the toggle is out of sight, so while the music plays a small switch-off button
+       sits at the left edge. It appears only when sound is playing and the hero is off screen. */
+    const dock = document.createElement('button');
+    dock.type = 'button';
+    dock.className = 'sound-dock';
+    dock.setAttribute('aria-label', 'Turn the soundtrack off');
+    dock.innerHTML = '<span class="st-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path class="w1" d="M15.2 9.2a4 4 0 0 1 0 5.6"/><path class="w2" d="M17.8 6.6a7.7 7.7 0 0 1 0 10.8"/></svg></span><span class="st-label">Sound off</span>';
+    document.body.appendChild(dock);
+    let heroSeen = true;
+    const syncDock = () => dock.classList.toggle('show', audio.playing && !heroSeen);
+    const heroEl = toggle.closest('.hero') ?? document.querySelector('.hero');
+    if (heroEl) {
+      const heroIo = new IntersectionObserver(([e]) => { heroSeen = e.isIntersecting; syncDock(); }, { threshold: 0.15 });
+      heroIo.observe(heroEl);
+      disposers.push(() => heroIo.disconnect());
+    }
+    listen(dock, 'click', () => { audio.stop(500); });
+    disposers.push(() => dock.remove());
+    disposers.push(audio.onChange(() => { show(); syncDock(); }) as () => void);
     /* The film's dissolves sit on bar lines. While the music plays, the film runs at the song's tempo
        (about 0.5% faster than it was cut, which nobody can see) and a gentle playback-rate nudge keeps
        each film bar starting with a bar of the music. The music starts in step with the film's bar
@@ -941,13 +959,14 @@ export function initEffects(): Cleanup {
   }
 
   disposers.push(initNextUp(reduce, finePointer));
-  disposers.push(initMagnetic(reduce, finePointer));
   disposers.push(initSheets(reduce));
   disposers.push(initTilt(reduce, finePointer));
   disposers.push(initHeadings(reduce));
   disposers.push(initSectionIndex());
   disposers.push(initAmbient(reduce, finePointer));
   disposers.push(initJourney(reduce));
+  disposers.push(initProofStage(reduce));
+  disposers.push(initRoadmap(reduce));
   disposers.push(initReel(reduce));
   disposers.push(initFooterLight(reduce, finePointer));
   disposers.push(initEnquiryForm());

@@ -140,7 +140,7 @@ export default function Page() {
             <div className="reveal" style={{ "--d": ".16s" }}>
               <div className="stat-viz" style={{ "--ww": "120px" }}><Waffle size="sm" on={12} total={12} cols={6} onLabel="Plants a week, in thousands" /></div>
               <div className="stat-big"><span data-count="12000" data-format="group">12,000</span>+</div>
-              <p className="muted">lettuce plants planted out every week, as capacity, to a fixed specification all year.</p>
+              <p className="muted">lettuce plants a week at full capacity, grown to a fixed specification all year round.</p>
             </div>
             <div className="reveal" style={{ "--d": ".24s" }}>
               <div className="stat-viz" style={{ "--ww": "84px" }}><Waffle size="sm" on={35} total={35} cols={7} onLabel="Jobs" /></div>

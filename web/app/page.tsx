@@ -4,7 +4,7 @@ import { Arrow } from '@/components/Arrow';
 import { CtaBand } from '@/components/CtaBand';
 import { Distance } from '@/components/Distance';
 import { Icon } from '@/components/Icon';
-import { ProjectTrack } from '@/components/ProjectTrack';
+import { NextRoadmap } from '@/components/NextRoadmap';
 import { HeroFilm, SoundToggle } from '@/components/HeroFilm';
 import { NextUp } from '@/components/NextUp';
 import { PartnerMarquee } from "@/components/Partners";
@@ -79,14 +79,16 @@ export default function Page() {
             <h2 className="reveal">An import gap, <em>closed on the ground.</em></h2>
             <p className="reveal" style={{ "--d": ".08s" }}>Most of Namibia's lettuce and herbs came by road from South Africa. Since late 2023, the Okahandja farm has supplied Namibian retailers from 70 km outside Windhoek, at shelf prices the imports have had to follow.</p>
           </div>
+          <div className="pstage" data-pstage>
           <div className="proof-panel">
             <figure className="pp-img reveal-img"><img src={asset("/assets/img/farm-illustration.webp")} srcSet={`${asset("/assets/img/farm-illustration-900.webp")} 1200w, ${asset("/assets/img/farm-illustration.webp")} 1600w`} sizes="(max-width: 860px) 100vw, 60vw" alt="Illustration of the Okahandja farm from the air: aquaponic greenhouse, net house, water storage under net, packhouse and solar field" loading="lazy" decoding="async" /></figure>
             <div className="pp-nums">
               <div className="item reveal"><div className="num"><span data-count="9800" data-format="group">9,800</span><small>m²</small></div><div className="cap">under cover: a 5,000 m² aquaponic greenhouse and a 4,800 m² herb net house</div></div>
-              <div className="item reveal" style={{ "--d": ".06s" }}><div className="num"><span data-count="12000" data-format="group">12,000</span><small>+</small></div><div className="cap">lettuce plants planted out every week, as capacity</div></div>
+              <div className="item reveal" style={{ "--d": ".06s" }}><div className="num"><span data-count="12000" data-format="group">12,000</span><small>+</small></div><div className="cap">lettuce plants a week at full capacity</div></div>
               <div className="item reveal" style={{ "--d": ".12s" }}><div className="num"><span className="pre">Up to</span><span data-count="90">90</span><small>%</small></div><div className="cap">less water than field farming</div></div>
               <div className="item reveal" style={{ "--d": ".18s" }}><div className="num"><span data-count="30">30</span>–<span data-count="50">50</span><small>%</small></div><div className="cap">estimated fall in fancy lettuce prices since late 2023 (Oribi estimate)</div></div>
             </div>
+          </div>
           </div>
           <div className="split wide-l" style={{ marginTop: "clamp(40px,6vw,72px)" }}>
             <div>
@@ -104,7 +106,7 @@ export default function Page() {
             <h2 className="reveal">The same method, <em>applied to the next gap.</em></h2>
             <p className="reveal" style={{ "--d": ".08s" }}>The Okahandja farm closed one import gap. The next one is in processing: a product Namibia buys entirely from outside the country.</p>
           </div>
-          <ProjectTrack feature />
+          <NextRoadmap />
           <p className="reveal" style={{ marginTop: "clamp(28px,4vw,44px)" }}><Link className="clink" href="/projects"><span>All projects, and where each one stands</span><Arrow /></Link></p>
         </div>
       </section>

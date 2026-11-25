@@ -52,7 +52,7 @@ export default function Page() {
             <div className="opr-rail" aria-hidden="true"><i /><span>Late 2023<br /><small>First supply</small></span><span>Today<br /><small>Weekly programme</small></span></div>
             <ul className="opr-grid">
               <li><div className="pv"><Range from={30} to={50} /></div><b><span data-count="30">30</span>–<span data-count="50">50</span>%</b><p>estimated fall in the price of fancy lettuce, with quality rising as price fell. Oribi's estimate.</p></li>
-              <li><div className="pv"><Ring size="sm" value={100} tone="green" /></div><b><span data-count="12000" data-format="group">12,000</span>+</b><p>lettuce plants planted out every week, as capacity, to a fixed specification.</p></li>
+              <li><div className="pv"><Ring size="sm" value={100} tone="green" /></div><b><span data-count="12000" data-format="group">12,000</span>+</b><p>lettuce plants a week at full capacity, grown to a fixed specification.</p></li>
               <li><div className="pv stat-viz" style={{ "--ww": "98px" }}><Waffle size="sm" on={35} total={35} cols={7} onLabel="Jobs" /></div><b><span data-count="35">35</span></b><p>jobs, most of them permanent.</p></li>
               <li><div className="pv"><Ring size="sm" value={96} tone="blue" /></div><b><span data-count="70">70</span> km</b><p>from the farm to Windhoek, about 96% shorter than the 1,600 km by road from Johannesburg.</p></li>
             </ul>
@@ -85,7 +85,7 @@ export default function Page() {
             <div className="card gap-card reveal" style={{ "--d": ".16s" }}>
               <div className="pc-head"><span className="ico-chip"><Icon name="leaf" /></span><span className="k">Fruit</span></div>
               <div className="gc-v">97%<small>imported</small></div>
-              <h3>Almost all of it from outside</h3>
+              <h3>Almost all of it comes from outside</h3>
               <p>Establishing a commercial orchard costs N$300,000 to N$600,000 a hectare, which is why local supply stays thin.</p>
               <span className="src">Namibian Agronomic Board, reported by The Brief, 17 Jul 2026</span>
             </div>

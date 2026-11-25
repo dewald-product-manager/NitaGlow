@@ -4230,7 +4230,8 @@ html:not(.js) .pt-line li.pt-focus { display: none; }
 /* A dark section is pulled up over the one before it by exactly the corner size and padded by the
    same amount, so nothing shifts; only the corner radius changes as it scrolls in. */
 .section.sheet { --cu: clamp(24px, 4vw, 56px); position: relative; z-index: 1; margin-top: calc(-1 * var(--cu)); padding-top: calc(var(--section) + var(--cu)); border-radius: calc(var(--cu) * var(--cr, 0)) calc(var(--cu) * var(--cr, 0)) 0 0; }
-.tilt { transition: scale 0.7s var(--ease), box-shadow 0.7s var(--ease), border-color 0.5s var(--ease), background-color 0.5s var(--ease), transform 0.5s var(--ease); will-change: transform; }
+.tilt { transition: box-shadow 0.8s var(--ease), border-color 0.5s var(--ease), background-color 0.5s var(--ease); will-change: transform; }
+@media (hover: hover) { .tilt:hover { box-shadow: var(--card-shadow-hover, 0 30px 60px -30px rgba(14, 34, 53, 0.35)); } }
 @media (prefers-reduced-motion: reduce) { .section.sheet { border-radius: 0; } .tilt { transform: none !important; } }
 
 /* 52 The farm accordion ---------------------------------------------------------------------- */
@@ -4373,3 +4374,111 @@ html:not(.js) .pt-line li.pt-focus { display: none; }
 @media (max-width: 900px) { .opr-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .opr-grid li:nth-child(3) { border-left: 0; padding-left: 0; } .opr-grid li:nth-child(n+3) { border-top: 1px solid var(--line); margin-top: 24px; } }
 @media (max-width: 520px) { .opr-grid { grid-template-columns: minmax(0, 1fr); } .opr-grid li { border-left: 0; padding-left: 0; } .opr-grid li + li { border-top: 1px solid var(--line); margin-top: 24px; } }
 @media (prefers-reduced-motion: reduce) { .opr-grid li, .opr-rail i { opacity: 1; translate: none; transform: none; transition: none; } .opr-live i { animation: none; } }
+
+/* 57 The proof pins and plays figure by figure (wide screens, JS on) --------------------------- */
+.pstage.live { height: calc(100vh + var(--ps-n, 4) * 62vh); margin-top: clamp(32px, 4vw, 52px); }
+.pstage.live .proof-panel { position: sticky; top: calc(var(--header) + 20px); margin-top: 0; height: calc(100vh - var(--header) - 48px); max-height: 760px; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+.pstage.live .pp-img { height: 100%; }
+.pstage.live .pp-img img { height: 100%; scale: calc(1.04 + var(--pp, 0) * 0.16); translate: calc(var(--pp, 0) * -3%) calc(var(--pp, 0) * -2%); transform-origin: 60% 55%; will-change: scale, translate; }
+.pstage.live .pp-nums { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); align-items: center; padding: clamp(28px, 3.4vw, 52px); }
+.pstage.live .pp-nums .item.reveal { grid-area: 1 / 1; border: 0; padding: 0; opacity: 0; translate: 0 34px; transition: opacity 0.7s var(--ease), translate 0.9s var(--ease); pointer-events: none; }
+.pstage.live .pp-nums .item.reveal.on { opacity: 1; translate: 0 0; }
+.pstage.live .pp-nums .item.reveal.gone { translate: 0 -34px; }
+.pstage.live .pp-nums .num { font-size: clamp(3.4rem, 7.4vw, 6.6rem); font-weight: 200; }
+.pstage.live .pp-nums .cap { max-width: 28ch; margin-top: 22px; font-size: clamp(0.98rem, 1.15vw, 1.12rem); }
+.ps-rail { position: absolute; left: clamp(28px, 3.4vw, 52px); right: clamp(28px, 3.4vw, 52px); bottom: clamp(24px, 3vw, 40px); display: flex; align-items: center; gap: 18px; }
+.ps-n { font: 600 0.72rem/1 var(--font); letter-spacing: 0.2em; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.ps-n b { color: var(--green-ink); }
+.ps-bar { position: relative; flex: 1; height: 2px; display: flex; justify-content: space-between; background: var(--line); border-radius: 2px; }
+.ps-bar i { position: absolute; inset: 0; border-radius: 2px; background: linear-gradient(90deg, var(--blue), var(--green)); transform: scaleX(var(--pp, 0)); transform-origin: left center; }
+.ps-bar u { position: relative; width: 8px; height: 8px; margin-top: -3px; border-radius: 50%; background: var(--paper); box-shadow: 0 0 0 2px var(--line-2); }
+.ps-bar u:first-of-type { margin-left: 0; }
+
+/* 58 Switch-off button for the soundtrack, left edge, shown only while it plays below the hero ---- */
+.sound-dock { position: fixed; left: clamp(14px, 2vw, 28px); bottom: clamp(18px, 3vh, 32px); z-index: 60; display: inline-flex; align-items: center; gap: 10px; height: 40px; padding: 0 16px 0 13px; border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 999px; background: rgba(3, 26, 49, 0.86); color: #fff; font: 600 0.64rem/1 var(--font); letter-spacing: 0.18em; text-transform: uppercase; cursor: pointer; box-shadow: 0 14px 34px -14px rgba(3, 16, 30, 0.6); backdrop-filter: blur(10px); opacity: 0; visibility: hidden; translate: -14px 0; transition: opacity 0.5s var(--ease), translate 0.6s var(--ease), visibility 0s 0.5s, background-color 0.4s var(--ease); }
+.sound-dock.show { opacity: 1; visibility: visible; translate: 0 0; transition: opacity 0.5s var(--ease), translate 0.6s var(--ease), visibility 0s, background-color 0.4s var(--ease); }
+.sound-dock:hover { background: var(--navy); }
+.sound-dock .st-icon { display: inline-flex; }
+.sound-dock .w1 { animation: wave 1.6s var(--ease-io) infinite; }
+.sound-dock .w2 { animation: wave 1.6s var(--ease-io) 0.25s infinite; }
+@media (max-width: 860px) { .sound-dock { bottom: calc(76px + env(safe-area-inset-bottom)); min-height: 44px; } }
+@media (prefers-reduced-motion: reduce) { .sound-dock .w1, .sound-dock .w2 { animation: none; } }
+
+/* 59 What is next: a road across a desert scene, driven by scroll ----------------------------- */
+.rm-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: clamp(20px, 3vw, 34px); }
+.rm-tabs button { display: inline-flex; align-items: center; gap: 12px; padding: 10px 18px 10px 12px; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 999px; background: rgba(255, 255, 255, 0.04); color: rgba(255, 255, 255, 0.72); cursor: pointer; text-align: left; transition: background-color 0.5s var(--ease), border-color 0.5s var(--ease), color 0.5s var(--ease); }
+.rm-tabs button:hover { color: #fff; border-color: rgba(255, 255, 255, 0.34); }
+.rm-tabs button[aria-selected="true"] { color: #fff; background: rgba(255, 255, 255, 0.12); border-color: rgba(184, 224, 140, 0.6); }
+.rm-tabs img { width: 28px; height: 28px; border-radius: 8px; object-fit: contain; background: rgba(255, 255, 255, 0.9); padding: 3px; }
+.rm-tabs b { display: block; font-weight: 600; font-size: 0.92rem; }
+.rm-tabs i { display: block; margin-top: 2px; font: normal 600 0.6rem/1 var(--font); letter-spacing: 0.16em; text-transform: uppercase; color: var(--green-light); }
+.rm-tabs i[data-s="dev"] { color: rgba(255, 255, 255, 0.55); }
+.rm-pin { position: relative; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: calc(var(--card-r) + 6px); overflow: hidden; background: linear-gradient(180deg, #06274a 0%, #0a3a66 58%, #17517a 100%); }
+.rm-scene { position: absolute; inset: 0; pointer-events: none; }
+.rm-scene svg { position: absolute; left: 0; width: 100%; }
+.rm-scene .rm-sun { right: 8%; top: 8%; left: auto; width: clamp(120px, 16vw, 220px); }
+.rm-sun circle { fill: url(#rmSun); }
+.rm-far, .rm-mid, .rm-near { bottom: 0; height: 52%; }
+.rm-far path { fill: rgba(30, 104, 150, 0.45); }
+.rm-mid path { fill: rgba(16, 76, 120, 0.7); }
+.rm-near path { fill: rgba(5, 40, 74, 0.9); }
+.rm-project { position: relative; z-index: 1; display: none; padding: clamp(24px, 3.2vw, 44px); }
+.rm-project.on { display: block; }
+.rm-hud { max-width: 560px; }
+.rm-pill { display: inline-block; padding: 6px 12px; border-radius: 999px; font: 600 0.62rem/1 var(--font); letter-spacing: 0.18em; text-transform: uppercase; color: #06274a; background: var(--green-light); }
+.rm-pill[data-s="dev"] { color: #fff; background: rgba(255, 255, 255, 0.16); }
+.rm-hud h3 { margin: 16px 0 8px; font-size: clamp(1.6rem, 2.8vw, 2.4rem); font-weight: 300; letter-spacing: -0.03em; color: #fff; }
+.rm-hud p { margin: 0; color: rgba(255, 255, 255, 0.74); }
+.rm-meter { display: inline-block; margin-top: 16px; font: 600 0.68rem/1 var(--font); letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255, 255, 255, 0.6); }
+.rm-meter b { color: var(--green-light); font-size: 1.1em; }
+/* the same stops as a plain list (no JavaScript, narrow screens, reduced motion) */
+.rm-map { margin-top: 26px; }
+.rm-map svg { display: none; }
+.rm-stops { list-style: none; margin: 0; padding: 0 0 0 28px; position: relative; display: grid; gap: 22px; }
+.rm-stops::before { content: ""; position: absolute; left: 8px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(var(--green-light), rgba(255, 255, 255, 0.2)); border-radius: 2px; }
+.rm-stops li { position: relative; }
+.rm-node { position: absolute; left: -28px; top: 0; width: 18px; height: 18px; display: grid; place-items: center; border-radius: 50%; background: #0a3a66; color: #fff; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.4); }
+.rm-node svg { width: 10px; height: 10px; }
+.rm-stops li.done .rm-node { background: var(--green); box-shadow: 0 0 0 2px var(--green-light); }
+.rm-stops li.now .rm-node { background: var(--green-light); color: #06274a; box-shadow: 0 0 0 5px rgba(184, 224, 140, 0.3); }
+.rm-here { display: inline-block; margin-bottom: 4px; font: 600 0.6rem/1 var(--font); letter-spacing: 0.18em; text-transform: uppercase; color: var(--green-light); }
+.rm-when { font: 600 0.64rem/1 var(--font); letter-spacing: 0.16em; text-transform: uppercase; color: var(--green-light); }
+.rm-tip h4 { margin: 6px 0 4px; font-size: 1.05rem; font-weight: 500; color: #fff; }
+.rm-tip p { margin: 0; font-size: 0.9rem; color: rgba(255, 255, 255, 0.7); }
+.rm-feature { margin-top: clamp(24px, 3vw, 40px); }
+.rm-feature[hidden] { display: none; }
+.rm-feature .next-feature { margin-top: 0; }
+
+/* live: pinned, the road is drawn and a marker travels along it */
+.rm.live .rm-scroll { height: calc(100vh + var(--rm-n, 7) * 46vh); }
+.rm.live .rm-pin { position: sticky; top: calc(var(--header) + 16px); height: calc(100vh - var(--header) - 40px); max-height: 780px; display: flex; flex-direction: column; }
+.rm.live .rm-project.on { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.rm.live .rm-scene svg { width: 124%; left: -2%; }
+.rm.live .rm-far { translate: calc(var(--pp, 0) * -5%) 0; }
+.rm.live .rm-mid { translate: calc(var(--pp, 0) * -10%) 0; }
+.rm.live .rm-near { translate: calc(var(--pp, 0) * -18%) 0; }
+.rm.live .rm-scene .rm-sun { width: clamp(120px, 16vw, 220px); left: auto; translate: calc(var(--pp, 0) * -80px) calc(var(--pp, 0) * 40px); }
+.rm.live .rm-map { position: relative; margin: auto 0 0; width: 100%; aspect-ratio: var(--ar); max-height: 70%; align-self: center; }
+.rm.live .rm-map svg { display: block; position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.rm-road { fill: none; stroke: rgba(255, 255, 255, 0.16); stroke-width: 3; stroke-dasharray: 2 9; stroke-linecap: round; }
+.rm-route { fill: none; stroke: var(--green-light); stroke-width: 4; stroke-linecap: round; filter: drop-shadow(0 0 8px rgba(184, 224, 140, 0.6)); }
+.rm-marker circle { fill: #fff; }
+.rm-marker .rm-halo { fill: rgba(184, 224, 140, 0.35); animation: rmHalo 2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes rmHalo { 50% { scale: 1.5; opacity: 0.4; } }
+.rm.live .rm-stops { position: absolute; inset: 0; display: block; padding: 0; }
+.rm.live .rm-stops::before { display: none; }
+.rm.live .rm-stops li { position: absolute; left: var(--x); top: var(--y); width: 0; height: 0; }
+.rm.live .rm-node { left: -20px; top: -20px; width: 40px; height: 40px; background: #0a3a66; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35); opacity: 0.55; scale: 0.8; transition: opacity 0.5s var(--ease), scale 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.5s var(--ease), box-shadow 0.5s var(--ease); }
+.rm.live .rm-node svg { width: 22px !important; height: 22px !important; }
+.rm.live .rm-stops li.seen .rm-node { opacity: 1; scale: 1; background: var(--green); box-shadow: 0 0 0 2px var(--green-light); }
+.rm.live .rm-stops li.cur .rm-node { scale: 1.3; background: #fff; color: #06274a; box-shadow: 0 0 0 7px rgba(184, 224, 140, 0.35); }
+.rm.live .rm-here { position: absolute; left: 50%; top: 30px; translate: -50% 0; white-space: nowrap; padding: 5px 9px; border-radius: 999px; background: rgba(184, 224, 140, 0.16); }
+.rm.live .rm-tip { position: absolute; width: 250px; left: 50%; translate: -50% 0; padding: 14px 16px; border-radius: 14px; background: rgba(4, 28, 52, 0.88); border: 1px solid rgba(184, 224, 140, 0.4); backdrop-filter: blur(8px); box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.6); opacity: 0; pointer-events: none; transition: opacity 0.45s var(--ease); }
+.rm.live li.dn .rm-tip { top: 58px; }
+.rm.live li.dn:has(.rm-here) .rm-tip { top: 80px; }
+.rm.live li.up .rm-tip { bottom: 58px; }
+.rm.live li.lft .rm-tip { left: -20px; translate: 0 0; }
+.rm.live li.rgt .rm-tip { left: auto; right: -20px; translate: 0 0; }
+.rm.live li.cur .rm-tip { opacity: 1; }
+@media (max-width: 860px) { .rm-tabs button { flex: 1 1 100%; } }
+@media (prefers-reduced-motion: reduce) { .rm-marker .rm-halo { animation: none; } }

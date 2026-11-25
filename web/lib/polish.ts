@@ -41,24 +41,37 @@ export function initSheets(reduce: boolean): Cleanup {
   };
 }
 
-/** Cards lean toward the pointer in 3D and settle flat when it leaves. */
+/** Every card leans toward the pointer in 3D with an eased follow, lifts slightly, and settles flat when it leaves. */
+const TILT_CARDS = '.card, .pcard, .fig-card, .ally, .who-card, .press-card, .article-card, .proj-card, .market, .member, .step, .route, .gap-card, .hs-card';
 export function initTilt(reduce: boolean, finePointer: boolean): Cleanup {
   if (reduce || !finePointer) return () => {};
   const off: Cleanup[] = [];
-  document.querySelectorAll<HTMLElement>('.pcard, .fig-card, .ally, .who-card, .press-card').forEach((el) => {
+  document.querySelectorAll<HTMLElement>(TILT_CARDS).forEach((el) => {
+    if (el.closest('.stepper')) return;
     el.classList.add('tilt');
+    let rx = 0, ry = 0, rs = 1, tx = 0, ty = 0, ts = 1, raf = 0;
+    const tick = () => {
+      rx += (tx - rx) * 0.1; ry += (ty - ry) * 0.1; rs += (ts - rs) * 0.1;
+      const rest = Math.abs(tx - rx) + Math.abs(ty - ry) + Math.abs(ts - rs) * 20 < 0.01;
+      el.style.transform = rest && ts === 1 ? '' : `perspective(1100px) rotateX(${rx.toFixed(3)}deg) rotateY(${ry.toFixed(3)}deg) scale3d(${rs.toFixed(4)}, ${rs.toFixed(4)}, 1)`;
+      raf = rest ? 0 : requestAnimationFrame(tick);
+    };
+    const go = () => { if (!raf) raf = requestAnimationFrame(tick); };
     const move = (e: PointerEvent) => {
       const r = el.getBoundingClientRect();
       const x = clamp((e.clientX - r.left) / r.width, 0, 1) - 0.5;
       const y = clamp((e.clientY - r.top) / r.height, 0, 1) - 0.5;
-      el.style.transform = `perspective(1000px) rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 6).toFixed(2)}deg)`;
+      const k = clamp(380 / Math.max(r.width, r.height), 0.35, 1);
+      tx = x * 7 * k; ty = -y * 6 * k; ts = 1.012;
+      go();
     };
-    const leave = () => { el.style.transform = ''; };
+    const leave = () => { tx = 0; ty = 0; ts = 1; go(); };
     el.addEventListener('pointermove', move);
     el.addEventListener('pointerleave', leave);
     off.push(() => {
       el.removeEventListener('pointermove', move);
       el.removeEventListener('pointerleave', leave);
+      cancelAnimationFrame(raf);
       el.classList.remove('tilt');
       el.style.transform = '';
     });

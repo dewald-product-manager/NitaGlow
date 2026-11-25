@@ -69,3 +69,177 @@ export function initJourney(reduce: boolean): Cleanup {
     stories.forEach(({ el, steps, media }) => { el.style.removeProperty('--sp'); media?.style.removeProperty('--sp'); steps.forEach((s) => s.classList.remove('past')); });
   };
 }
+
+/**
+ * The home page proof: on wide screens the panel pins while you scroll, and the four figures take
+ * the stage one at a time, each counting up as it arrives, while the farm picture drifts and zooms.
+ */
+export function initProofStage(reduce: boolean): Cleanup {
+  const stage = document.querySelector<HTMLElement>('[data-pstage]');
+  const panel = stage?.querySelector<HTMLElement>('.proof-panel');
+  const items = stage ? Array.from(stage.querySelectorAll<HTMLElement>('.pp-nums .item')) : [];
+  const nums = panel?.querySelector<HTMLElement>('.pp-nums');
+  if (!stage || !panel || !nums || items.length < 2) return () => {};
+  if (reduce || !window.matchMedia('(min-width: 861px) and (min-height: 560px)').matches) return () => {};
+
+  const rail = document.createElement('div');
+  rail.className = 'ps-rail';
+  rail.setAttribute('aria-hidden', 'true');
+  rail.innerHTML = `<span class="ps-n"><b>01</b> / ${String(items.length).padStart(2, '0')}</span><span class="ps-bar"><i></i>${items.map(() => '<u></u>').join('')}</span>`;
+  nums.appendChild(rail);
+  const nEl = rail.querySelector<HTMLElement>('.ps-n b')!;
+  stage.classList.add('live');
+  stage.style.setProperty('--ps-n', String(items.length));
+
+  const targets = items.map((it) => Array.from(it.querySelectorAll<HTMLElement>('[data-count]')).map((el) => ({ el, to: Number(el.dataset.count), group: el.dataset.format === 'group' })));
+  const fmt = (v: number, g: boolean) => (g ? Math.round(v).toLocaleString('en-US') : String(Math.round(v)));
+  let anim = 0, cur = -1;
+  const count = (i: number) => {
+    cancelAnimationFrame(anim);
+    const t0 = performance.now();
+    const step = (t: number) => {
+      const k = clamp((t - t0) / 1100, 0, 1);
+      const e = 1 - Math.pow(1 - k, 3);
+      targets[i].forEach(({ el, to, group }) => { el.textContent = fmt(to * e, group); });
+      if (k < 1) anim = requestAnimationFrame(step);
+    };
+    anim = requestAnimationFrame(step);
+  };
+  const set = (i: number) => {
+    if (i === cur) return;
+    cur = i;
+    items.forEach((it, k) => { it.classList.toggle('on', k === i); it.classList.toggle('gone', k < i); });
+    nEl.textContent = String(i + 1).padStart(2, '0');
+    count(i);
+  };
+
+  let raf = 0;
+  const paint = () => {
+    raf = 0;
+    const r = stage.getBoundingClientRect();
+    const span = Math.max(1, r.height - panel.offsetHeight);
+    const p = clamp(-(r.top - parseFloat(getComputedStyle(panel).top || '0')) / span, 0, 1);
+    stage.style.setProperty('--pp', p.toFixed(4));
+    if (r.top < window.innerHeight && r.bottom > 0) set(Math.min(items.length - 1, Math.floor(p * items.length)));
+  };
+  const ask = () => { if (!raf) raf = requestAnimationFrame(paint); };
+  window.addEventListener('scroll', ask, { passive: true });
+  window.addEventListener('resize', ask);
+  ask();
+  return () => {
+    window.removeEventListener('scroll', ask);
+    window.removeEventListener('resize', ask);
+    cancelAnimationFrame(raf); cancelAnimationFrame(anim);
+    rail.remove();
+    stage.classList.remove('live');
+    stage.style.removeProperty('--pp'); stage.style.removeProperty('--ps-n');
+    items.forEach((it, k) => { it.classList.remove('on', 'gone'); targets[k].forEach(({ el, to, group }) => { el.textContent = fmt(to, group); }); });
+  };
+}
+
+/**
+ * "What is next": tabs choose the project; on wide screens the section pins and scrolling drives a marker
+ * along the project's road, milestone by milestone, opening each stop's card as it arrives.
+ */
+export function initRoadmap(reduce: boolean): Cleanup {
+  const root = document.querySelector<HTMLElement>('[data-roadmap]');
+  if (!root) return () => {};
+  const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+  const panes = Array.from(root.querySelectorAll<HTMLElement>('.rm-project'));
+  const features = Array.from(root.querySelectorAll<HTMLElement>('.rm-feature'));
+  const scroll = root.querySelector<HTMLElement>('.rm-scroll');
+  const pin = root.querySelector<HTMLElement>('.rm-pin');
+  if (!tabs.length || !scroll || !pin) return () => {};
+  const isLive = !reduce && window.matchMedia('(min-width: 861px) and (min-height: 560px)').matches;
+
+  type Geo = { path: SVGPathElement; len: number; cum: number[]; marker: SVGGElement | null; stops: HTMLElement[]; meter: HTMLElement | null };
+  const geo = new Map<HTMLElement, Geo>();
+  const prep = (pane: HTMLElement) => {
+    const hit = geo.get(pane);
+    if (hit) return hit;
+    const path = pane.querySelector<SVGPathElement>('.rm-route');
+    const stops = Array.from(pane.querySelectorAll<HTMLElement>('.rm-stops > li'));
+    if (!path) return null;
+    const len = path.getTotalLength();
+    path.style.strokeDasharray = String(len);
+    /* length along the road at which each stop sits, found by scanning for the nearest point */
+    const vb = path.ownerSVGElement!.viewBox.baseVal;
+    const cum = stops.map((li) => {
+      const x = (parseFloat(li.style.getPropertyValue('--x')) / 100) * vb.width;
+      const y = (parseFloat(li.style.getPropertyValue('--y')) / 100) * vb.height;
+      let best = 0, bd = Infinity;
+      for (let s = 0; s <= 300; s++) {
+        const pt = path.getPointAtLength((len * s) / 300);
+        const d = (pt.x - x) ** 2 + (pt.y - y) ** 2;
+        if (d < bd) { bd = d; best = (len * s) / 300; }
+      }
+      return best;
+    });
+    for (let i = 1; i < cum.length; i++) cum[i] = Math.max(cum[i], cum[i - 1]);
+    const g: Geo = { path, len, cum, marker: pane.querySelector<SVGGElement>('.rm-marker'), stops, meter: pane.querySelector<HTMLElement>('.rm-meter b') };
+    geo.set(pane, g);
+    return g;
+  };
+
+  let current = panes.find((p) => p.classList.contains('on')) ?? panes[0];
+  let raf = 0;
+  const paint = () => {
+    raf = 0;
+    if (!isLive) return;
+    const g = prep(current);
+    if (!g) return;
+    const r = scroll.getBoundingClientRect();
+    const top = parseFloat(getComputedStyle(pin).top || '0');
+    const p = clamp(-(r.top - top) / Math.max(1, r.height - pin.offsetHeight), 0, 1);
+    const n = g.stops.length;
+    const t = p * (n - 1);
+    const i0 = Math.min(n - 1, Math.floor(t));
+    const len = g.cum[i0] + (g.cum[Math.min(n - 1, i0 + 1)] - g.cum[i0]) * (t - i0);
+    g.path.style.strokeDashoffset = String(g.len - len);
+    const pt = g.path.getPointAtLength(len);
+    g.marker?.setAttribute('transform', `translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)})`);
+    const k = Math.round(t);
+    g.stops.forEach((li, i) => { li.classList.toggle('seen', i <= t + 0.04); li.classList.toggle('cur', i === k); });
+    if (g.meter) g.meter.textContent = String(k + 1);
+    root.style.setProperty('--pp', p.toFixed(4));
+  };
+  const ask = () => { if (!raf) raf = requestAnimationFrame(paint); };
+
+  const select = (id: string) => {
+    tabs.forEach((t) => { const on = t.dataset.rm === id; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; });
+    panes.forEach((p) => { const on = p.id === `rm-${id}`; p.classList.toggle('on', on); if (on) current = p; });
+    features.forEach((f) => { f.hidden = f.dataset.for !== id; });
+    root.style.setProperty('--rm-n', String(current.dataset.n ?? 7));
+    ask();
+  };
+  const handlers = tabs.map((t) => { const h = () => select(t.dataset.rm ?? ''); t.addEventListener('click', h); return h; });
+  const keys = (e: Event) => {
+    const ev = e as KeyboardEvent;
+    const i = tabs.indexOf(document.activeElement as HTMLButtonElement);
+    if (i < 0 || !['ArrowRight', 'ArrowLeft'].includes(ev.key)) return;
+    const next = tabs[(i + (ev.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+    next.focus(); select(next.dataset.rm ?? '');
+    ev.preventDefault();
+  };
+  const tabBar = root.querySelector('.rm-tabs');
+  tabBar?.addEventListener('keydown', keys);
+  const want = new URLSearchParams(window.location.search).get('p');
+  if (want && tabs.some((t) => t.dataset.rm === want)) select(want); else select(current.id.replace('rm-', ''));
+
+  if (isLive) {
+    root.classList.add('live');
+    window.addEventListener('scroll', ask, { passive: true });
+    window.addEventListener('resize', ask);
+    ask();
+  }
+  return () => {
+    window.removeEventListener('scroll', ask);
+    window.removeEventListener('resize', ask);
+    cancelAnimationFrame(raf);
+    tabs.forEach((t, i) => t.removeEventListener('click', handlers[i]));
+    tabBar?.removeEventListener('keydown', keys);
+    root.classList.remove('live');
+    root.style.removeProperty('--pp'); root.style.removeProperty('--rm-n');
+    geo.forEach((g) => { g.path.style.strokeDasharray = ''; g.path.style.strokeDashoffset = ''; g.stops.forEach((li) => li.classList.remove('seen', 'cur')); });
+  };
+}

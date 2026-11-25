@@ -22,29 +22,6 @@ function spring(apply: (x: number, y: number) => void) {
   };
 }
 
-/** Buttons lean a little toward the pointer when it is over them, then settle back. */
-export function initMagnetic(reduce: boolean, finePointer: boolean): Cleanup {
-  if (reduce || !finePointer) return () => {};
-  const off: Cleanup[] = [];
-  document.querySelectorAll<HTMLElement>('.btn').forEach((el) => {
-    const s = spring((x, y) => { el.style.translate = x || y ? `${x.toFixed(2)}px ${y.toFixed(2)}px` : ''; });
-    const move = (e: PointerEvent) => {
-      const r = el.getBoundingClientRect();
-      s.to(clamp((e.clientX - (r.left + r.width / 2)) * 0.2, -10, 10), clamp((e.clientY - (r.top + r.height / 2)) * 0.28, -8, 8));
-    };
-    const leave = () => s.to(0, 0);
-    el.addEventListener('pointermove', move);
-    el.addEventListener('pointerleave', leave);
-    off.push(() => {
-      el.removeEventListener('pointermove', move);
-      el.removeEventListener('pointerleave', leave);
-      s.stop();
-      el.style.translate = '';
-    });
-  });
-  return () => off.forEach((f) => f());
-}
-
 export function initNextUp(reduce: boolean, finePointer: boolean): Cleanup {
   const section = document.querySelector<HTMLElement>('[data-nextup]');
   if (!section) return () => {};

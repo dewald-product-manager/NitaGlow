@@ -69,12 +69,12 @@ export const projects: Project[] = [
 ];
 
 /** Phases group consecutive steps: each runs from the step that names it to the one before the next. */
-function bands(p: Project) {
+export function bands(p: Project) {
   const starts = p.steps.map((s, j) => ({ label: s.phase, j })).filter((x): x is { label: string; j: number } => !!x.label);
   return starts.map((x, k) => ({ label: x.label, start: x.j, len: (k + 1 < starts.length ? starts[k + 1].j : p.steps.length) - x.j }));
 }
 
-function Feature({ id }: { id: string }) {
+export function Feature({ id }: { id: string }) {
   if (id === 'potato')
     return (
       <article className="next-feature">
