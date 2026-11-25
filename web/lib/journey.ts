@@ -110,6 +110,7 @@ export function initProofStage(reduce: boolean): Cleanup {
     cur = i;
     items.forEach((it, k) => { it.classList.toggle('on', k === i); it.classList.toggle('gone', k < i); });
     nEl.textContent = String(i + 1).padStart(2, '0');
+    panel.querySelectorAll<HTMLElement>('.pp-img [data-i]').forEach((el) => el.classList.toggle('on', Number(el.dataset.i) === i));
     count(i);
   };
 
@@ -152,7 +153,7 @@ export function initRoadmap(reduce: boolean): Cleanup {
   if (!tabs.length || !scroll || !pin) return () => {};
   const isLive = !reduce && window.matchMedia('(min-width: 861px) and (min-height: 560px)').matches;
 
-  type Geo = { path: SVGPathElement; len: number; cum: number[]; marker: SVGGElement | null; stops: HTMLElement[]; meter: HTMLElement | null };
+  type Geo = { path: SVGPathElement; len: number; cum: number[]; marker: SVGGElement | null; stops: HTMLElement[]; card: HTMLElement | null; shown: number };
   const geo = new Map<HTMLElement, Geo>();
   const prep = (pane: HTMLElement) => {
     const hit = geo.get(pane);
@@ -176,7 +177,7 @@ export function initRoadmap(reduce: boolean): Cleanup {
       return best;
     });
     for (let i = 1; i < cum.length; i++) cum[i] = Math.max(cum[i], cum[i - 1]);
-    const g: Geo = { path, len, cum, marker: pane.querySelector<SVGGElement>('.rm-marker'), stops, meter: pane.querySelector<HTMLElement>('.rm-meter b') };
+    const g: Geo = { path, len, cum, marker: pane.querySelector<SVGGElement>('.rm-marker'), stops, card: pane.querySelector<HTMLElement>('.rm-now'), shown: -1 };
     geo.set(pane, g);
     return g;
   };
@@ -200,8 +201,20 @@ export function initRoadmap(reduce: boolean): Cleanup {
     g.marker?.setAttribute('transform', `translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)})`);
     const k = Math.round(t);
     g.stops.forEach((li, i) => { li.classList.toggle('seen', i <= t + 0.04); li.classList.toggle('cur', i === k); });
-    if (g.meter) g.meter.textContent = String(k + 1);
+    if (g.card && g.shown !== k) {
+      g.shown = k;
+      const li = g.stops[k];
+      const set = (sel: string, v: string) => { const el = g.card!.querySelector<HTMLElement>(sel); if (el) el.textContent = v; };
+      set('.rn-when', li.dataset.when ?? ''); set('.rn-title', li.dataset.title ?? ''); set('.rn-note', li.dataset.note ?? '');
+      set('.rn-count b', String(k + 1).padStart(2, '0'));
+      const ico = g.card.querySelector<HTMLElement>('.rn-ico');
+      const src = li.querySelector('.rm-node svg');
+      if (ico && src) { ico.innerHTML = src.outerHTML; const sv = ico.querySelector('svg'); sv?.setAttribute('width', '34'); sv?.setAttribute('height', '34'); }
+      g.card.querySelectorAll('.rn-bar i').forEach((b, i) => b.classList.toggle('d', i <= k));
+      g.card.classList.remove('swap'); void g.card.offsetWidth; g.card.classList.add('swap');
+    }
     root.style.setProperty('--pp', p.toFixed(4));
+    root.dataset.era = p < 0.34 ? '0' : p < 0.67 ? '1' : '2';
   };
   const ask = () => { if (!raf) raf = requestAnimationFrame(paint); };
 
@@ -239,7 +252,7 @@ export function initRoadmap(reduce: boolean): Cleanup {
     tabs.forEach((t, i) => t.removeEventListener('click', handlers[i]));
     tabBar?.removeEventListener('keydown', keys);
     root.classList.remove('live');
-    root.style.removeProperty('--pp'); root.style.removeProperty('--rm-n');
-    geo.forEach((g) => { g.path.style.strokeDasharray = ''; g.path.style.strokeDashoffset = ''; g.stops.forEach((li) => li.classList.remove('seen', 'cur')); });
+    root.style.removeProperty('--pp'); root.style.removeProperty('--rm-n'); delete root.dataset.era;
+    geo.forEach((g) => { g.path.style.strokeDasharray = ''; g.path.style.strokeDashoffset = ''; g.stops.forEach((li) => li.classList.remove('seen', 'cur')); g.shown = -1; });
   };
 }
