@@ -62,12 +62,12 @@ export function initMotion(reduce: boolean): Cleanup {
     const cards = all('.who-card', deck);
     deck.classList.add('deal');
     const n = cards.length;
-    add(deck, enter(0.62), (p) => {
+    add(deck, enter(0.3), (p) => {
       const w = deck.clientWidth;
       const perRow = cards.length > 1 && cards[1].offsetTop > cards[0].offsetTop + 10 ? 1 : cards.filter((c) => c.offsetTop === cards[0].offsetTop).length;
       cards.forEach((c, i) => {
-        /* every card is face up, the right way round, well before the deck reaches the middle of the screen */
-        const k = smooth(0.04 + i * 0.06, 0.5 + i * 0.06, p);
+        /* the deck rises face down and holds for a moment, then each card turns over, all face up by the middle of the screen */
+        const k = smooth(0.3 + i * 0.06, 0.7 + i * 0.06, p);
         const mid = w / 2 - (c.offsetLeft - deck.offsetLeft + c.offsetWidth / 2);
         const x = (1 - k) * (c.offsetParent === deck ? w / 2 - (c.offsetLeft + c.offsetWidth / 2) : mid) * (perRow > 1 ? 1 : 0);
         const lift = Math.sin(Math.PI * k) * -26;
@@ -134,17 +134,22 @@ export function initMotion(reduce: boolean): Cleanup {
         const k = ks[i], bend = Math.sin(Math.PI * k);
         const z = ((1 - k) * (n - i) * 1.6 + k * (i + 1) * 1.6).toFixed(2);
         l.style.transform = `translateZ(${z}px) rotateY(${(-180 * k).toFixed(2)}deg)`;
-        const moving = k > 0.004 && k < 0.996, cu = curls[i];
+        /* the page turns as one solid sheet; its bend is drawn as moving light and shadow, so there are no seams */
+        const moving = false, cu = curls[i];
         l.style.visibility = moving ? 'hidden' : '';
         cu.c.style.display = moving ? '' : 'none';
         if (moving) {
           const c = bend * 118, base = -180 * k + c * 0.5;
-          let acc = 0;
+          let acc = 0, prevSh = -1, prevHl = 0;
           cu.c.style.transform = `translateZ(${z}px)`;
+          /* each strip is shaded as a gradient from the tone where the last one ended, so the bend reads as one surface */
           cu.strips.forEach((st, s) => {
             const a = s === 0 ? base : -c / (S - 1); acc += a;
             st.style.transform = `rotateY(${a.toFixed(2)}deg)`;
-            const lit = Math.cos(((acc + 90) * Math.PI) / 180); st.style.setProperty('--sh', (0.42 * Math.abs(lit) + 0.08 * bend).toFixed(3)); st.style.setProperty('--hl', Math.max(0, -Math.sin((acc * Math.PI) / 180) - 0.8).toFixed(3));
+            const lit = Math.cos(((acc + 90) * Math.PI) / 180), sh = 0.42 * Math.abs(lit) + 0.08 * bend, hl = Math.max(0, -Math.sin((acc * Math.PI) / 180) - 0.8);
+            st.style.setProperty('--sh0', (prevSh < 0 ? sh : prevSh).toFixed(3)); st.style.setProperty('--sh', sh.toFixed(3));
+            st.style.setProperty('--hl0', prevHl.toFixed(3)); st.style.setProperty('--hl', hl.toFixed(3));
+            prevSh = sh; prevHl = hl;
           });
         }
         l.style.setProperty('--bend', bend.toFixed(3));
@@ -243,6 +248,29 @@ export function initMotion(reduce: boolean): Cleanup {
     list.classList.add('drawer');
     items.forEach((li, i) => add(li, enter(0.7), (p) => li.style.setProperty('--rk', smooth(0.05 + (i % 3) * 0.12, 0.75 + (i % 3) * 0.12, p).toFixed(4))));
     off.push(() => { list.classList.remove('drawer'); items.forEach((li) => li.style.removeProperty('--rk')); });
+  });
+
+  /* the next-step band: the water behind drifts with the scroll, the copy and the glass rise into place */
+  all('.cta-full').forEach((b) => {
+    b.classList.add('live');
+    add(b, enter(0.35), (p) => b.style.setProperty('--cv', smooth(0, 1, p).toFixed(4)));
+    off.push(() => { b.classList.remove('live'); b.style.removeProperty('--cv'); });
+  });
+
+  /* Partner with us: the portfolio cards tilt up out of the page one after another; the picker panel slides in */
+  all('.pf-grid').forEach((g) => {
+    const cards = all('.pf-card', g);
+    g.classList.add('live');
+    cards.forEach((c, i) => add(c, enter(0.65), (p) => c.style.setProperty('--pv', smooth(0.05 + i * 0.12, 0.7 + i * 0.12, p).toFixed(4))));
+    off.push(() => { g.classList.remove('live'); cards.forEach((c) => c.style.removeProperty('--pv')); });
+  });
+  all('.pk').forEach((k) => {
+    k.classList.add('live');
+    add(k, enter(0.6), (p) => k.style.setProperty('--kv', smooth(0.05, 0.85, p).toFixed(4)));
+    off.push(() => { k.classList.remove('live'); k.style.removeProperty('--kv'); });
+  });
+  all('.hero-stats').forEach((h) => {
+    add(h, (r, vh) => clamp(1 - r.top / vh, 0, 1), (p) => h.style.setProperty('--hs', p.toFixed(4)));
   });
 
   /* The opportunity, 01: the proof panel's timeline draws from late 2023 to today as it comes up */

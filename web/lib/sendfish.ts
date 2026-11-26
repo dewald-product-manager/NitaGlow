@@ -137,14 +137,44 @@ export function sendFish(form: HTMLElement, carry = true): void {
 
   const letter = (x: number, y: number, s: number, r: number, a: number) => {
     if (a <= 0) return;
-    const w = 54 * s, h = 36 * s;
+    const w = 64 * s, h = 42 * s;
     ctx.save(); ctx.globalAlpha = a; ctx.translate(x, y); ctx.rotate(r);
-    ctx.shadowColor = 'rgba(2,20,44,.4)'; ctx.shadowBlur = 14; ctx.shadowOffsetY = 6;
-    ctx.fillStyle = '#fffdf7'; ctx.fillRect(-w / 2, -h / 2, w, h);
+    /* an envelope: cream paper, folded flaps with their own shading, an Oribi wax seal, a stamp and a postmark */
+    const L = -w / 2, T = -h / 2, R = w / 2, B = h / 2, rr = 2 * s;
+    const body = () => { ctx.beginPath(); ctx.moveTo(L + rr, T); ctx.lineTo(R - rr, T); ctx.quadraticCurveTo(R, T, R, T + rr); ctx.lineTo(R, B - rr); ctx.quadraticCurveTo(R, B, R - rr, B); ctx.lineTo(L + rr, B); ctx.quadraticCurveTo(L, B, L, B - rr); ctx.lineTo(L, T + rr); ctx.quadraticCurveTo(L, T, L + rr, T); ctx.closePath(); };
+    ctx.shadowColor = 'rgba(2,20,44,.45)'; ctx.shadowBlur = 16 * s; ctx.shadowOffsetY = 7 * s;
+    const paper = ctx.createLinearGradient(0, T, 0, B); paper.addColorStop(0, '#fbf6ea'); paper.addColorStop(1, '#efe6d2');
+    body(); ctx.fillStyle = paper; ctx.fill(); ctx.shadowColor = 'transparent';
+    ctx.save(); body(); ctx.clip();
+    /* side flaps, then the bottom flap over them */
+    ctx.fillStyle = 'rgba(120,96,60,.10)'; ctx.beginPath(); ctx.moveTo(L, T); ctx.lineTo(-w * 0.04, h * 0.06); ctx.lineTo(L, B); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(R, T); ctx.lineTo(w * 0.04, h * 0.06); ctx.lineTo(R, B); ctx.fill();
+    const bf = ctx.createLinearGradient(0, 0, 0, B); bf.addColorStop(0, '#f3ead6'); bf.addColorStop(1, '#e6dbc3');
+    ctx.fillStyle = bf; ctx.beginPath(); ctx.moveTo(L, B); ctx.lineTo(0, -h * 0.02); ctx.lineTo(R, B); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = 'rgba(110,88,52,.22)'; ctx.lineWidth = 0.8 * s; ctx.stroke();
+    /* the top flap, closed, casting a soft shadow */
+    ctx.shadowColor = 'rgba(70,52,24,.28)'; ctx.shadowBlur = 4 * s; ctx.shadowOffsetY = 1.5 * s;
+    const tf = ctx.createLinearGradient(0, T, 0, h * 0.14); tf.addColorStop(0, '#fdf9ef'); tf.addColorStop(1, '#f1e8d4');
+    ctx.fillStyle = tf; ctx.beginPath(); ctx.moveTo(L, T); ctx.lineTo(0, h * 0.14); ctx.lineTo(R, T); ctx.closePath(); ctx.fill();
     ctx.shadowColor = 'transparent';
-    ctx.strokeStyle = 'rgba(0,73,140,.38)'; ctx.lineWidth = 1.2; ctx.strokeRect(-w / 2, -h / 2, w, h);
-    ctx.beginPath(); ctx.moveTo(-w / 2, -h / 2); ctx.lineTo(0, h * 0.1); ctx.lineTo(w / 2, -h / 2); ctx.stroke();
-    ctx.fillStyle = '#6db52a'; ctx.beginPath(); ctx.arc(0, h * 0.1, 5 * s, 0, 7); ctx.fill();
+    /* a stamp with perforated edges and the drop, and a wavy postmark */
+    const sx = R - 13 * s, sy = T + 4 * s, sw = 9 * s, shh = 11 * s;
+    ctx.fillStyle = '#fff'; ctx.fillRect(sx - 1 * s, sy - 1 * s, sw + 2 * s, shh + 2 * s);
+    ctx.fillStyle = '#2b8edb'; ctx.fillRect(sx, sy, sw, shh);
+    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.moveTo(sx + sw / 2, sy + 2 * s); ctx.quadraticCurveTo(sx + sw * 0.85, sy + shh * 0.6, sx + sw / 2, sy + shh - 2 * s); ctx.quadraticCurveTo(sx + sw * 0.15, sy + shh * 0.6, sx + sw / 2, sy + 2 * s); ctx.fill();
+    ctx.strokeStyle = 'rgba(60,60,70,.35)'; ctx.lineWidth = 0.7 * s;
+    for (let k = 0; k < 3; k++) { ctx.beginPath(); for (let q = 0; q <= 10; q++) { const xx = sx - 10 * s + q * 1.6 * s, yy = sy + 3 * s + k * 2.6 * s + Math.sin(q * 1.3) * 0.7 * s; if (q) ctx.lineTo(xx, yy); else ctx.moveTo(xx, yy); } ctx.stroke(); }
+    /* underwater, the paper takes a little of the blue */
+    ctx.fillStyle = 'rgba(40,120,190,.07)'; ctx.fillRect(L, T, w, h);
+    ctx.restore();
+    /* the wax seal */
+    const cx0 = 0, cy0 = h * 0.12, sr = 5.6 * s;
+    ctx.shadowColor = 'rgba(20,40,10,.4)'; ctx.shadowBlur = 3 * s; ctx.shadowOffsetY = 1 * s;
+    const wax = ctx.createRadialGradient(cx0 - sr * 0.35, cy0 - sr * 0.4, sr * 0.1, cx0, cy0, sr * 1.1); wax.addColorStop(0, '#9bd65a'); wax.addColorStop(0.55, '#5fa52a'); wax.addColorStop(1, '#3d7a18');
+    ctx.fillStyle = wax; ctx.beginPath(); for (let q = 0; q < 14; q++) { const an = (q / 14) * Math.PI * 2, rad = sr * (1 + 0.08 * Math.sin(q * 2.7)); ctx.lineTo(cx0 + Math.cos(an) * rad, cy0 + Math.sin(an) * rad); } ctx.closePath(); ctx.fill();
+    ctx.shadowColor = 'transparent';
+    ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 0.9 * s; ctx.beginPath(); ctx.moveTo(cx0, cy0 - sr * 0.55); ctx.quadraticCurveTo(cx0 + sr * 0.5, cy0 + sr * 0.15, cx0, cy0 + sr * 0.5); ctx.quadraticCurveTo(cx0 - sr * 0.5, cy0 + sr * 0.15, cx0, cy0 - sr * 0.55); ctx.stroke();
+    ctx.strokeStyle = 'rgba(110,88,52,.25)'; ctx.lineWidth = 0.8 * s; body(); ctx.stroke();
     ctx.restore();
   };
 

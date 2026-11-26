@@ -13,18 +13,36 @@ export function HeroFilm() {
   return (
     <div className="hero-media" data-parallax="0.12">
       <div className="hero-poster hero-mascot">
-        <span className="hm-sun" aria-hidden="true" />
-        <span className="hm-dunes" aria-hidden="true" />
-        <img
-          src={img('oribi-mascot.webp')}
-          srcSet={`${img('oribi-mascot-900.webp')} 520w, ${img('oribi-mascot.webp')} 1040w`}
-          sizes="(max-width: 860px) 78vw, 46vw"
-          alt="An oribi, the small antelope Oribi is named after, drawn in faceted planes"
-          width={1040}
-          height={1660}
-          loading="lazy"
-          decoding="async"
-        />
+        <figure className="hm-label">
+          <span className="hm-arch">
+            <svg className="hm-sprig" viewBox="0 0 120 220" aria-hidden="true">
+              <path d="M60 218C58 170 54 120 62 60" />
+              <path d="M58 180C40 172 26 158 22 140C40 142 54 154 58 172" /><path d="M59 150C78 142 92 126 96 108C78 112 64 126 60 142" />
+              <path d="M60 120C44 110 34 94 34 76C50 82 60 98 61 112" /><path d="M61 92C76 84 86 68 88 52C74 58 64 72 62 86" />
+              <path d="M62 62C56 48 56 32 62 18C68 32 68 48 62 62" />
+            </svg>
+            <svg className="hm-sprig r" viewBox="0 0 120 220" aria-hidden="true">
+              <path d="M60 218C58 170 54 120 62 60" />
+              <path d="M58 180C40 172 26 158 22 140C40 142 54 154 58 172" /><path d="M59 150C78 142 92 126 96 108C78 112 64 126 60 142" />
+              <path d="M60 120C44 110 34 94 34 76C50 82 60 98 61 112" /><path d="M61 92C76 84 86 68 88 52C74 58 64 72 62 86" />
+              <path d="M62 62C56 48 56 32 62 18C68 32 68 48 62 62" />
+            </svg>
+            <span className="hm-turn" data-turn style={{ '--sheet': `url(${img('oribi-mascot-turn.webp')})` } as React.CSSProperties}>
+              <img
+                src={img('oribi-mascot.webp')}
+                srcSet={`${img('oribi-mascot-900.webp')} 520w, ${img('oribi-mascot.webp')} 1040w`}
+                sizes="(max-width: 860px) 60vw, 30vw"
+                alt="An illustrated oribi, the small antelope Oribi is named after"
+                width={1040}
+                height={1660}
+                loading="lazy"
+                decoding="async"
+              />
+              <i className="a" aria-hidden="true" /><i className="b" aria-hidden="true" />
+            </span>
+          </span>
+          <figcaption><b>Oribi</b><em>Ourebia ourebi</em><small>Okahandja · Namibia</small></figcaption>
+        </figure>
       </div>
       <div dangerouslySetInnerHTML={{ __html: video }} />
     </div>
