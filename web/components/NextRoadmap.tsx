@@ -40,6 +40,8 @@ export function NextRoadmap({ plain = false }: { plain?: boolean }) {
   const H = plain ? 330 : 760;
   return (
     <div className={`rm${plain ? ' rm-plain' : ''}`} data-roadmap data-first={FIRST}>
+      <div className="rm-tabbar">
+      <button type="button" className="rm-arr" data-step="-1" aria-label="Previous project"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg></button>
       <div className="rm-tabs" role="tablist" aria-label="Choose a project">
         {projects.map((p) => (
           <button key={p.id} type="button" role="tab" id={`rm-tab-${p.id}`} aria-controls={`rm-${p.id}`} aria-selected={p.id === FIRST} tabIndex={p.id === FIRST ? 0 : -1} data-rm={p.id}>
@@ -47,6 +49,8 @@ export function NextRoadmap({ plain = false }: { plain?: boolean }) {
             <span><b>{p.short ?? p.name}</b><i data-s={live(p.status)}>{p.status}</i></span>
           </button>
         ))}
+      </div>
+      <button type="button" className="rm-arr" data-step="1" aria-label="Next project"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg></button>
       </div>
       <div className="rm-scroll">
         <div className="rm-pin">

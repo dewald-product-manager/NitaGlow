@@ -134,6 +134,11 @@ export default function Page() {
             <article className="who-card reveal" style={{ "--d": ".12s" }}><span className="wc-back" aria-hidden="true"><i /></span><span className="ico-chip"><Icon name="sprout" /></span><h3>Operators and growers</h3><p><b>We bring</b> a structured project and a route to market around your crop or your skills.</p><p><b>We look for</b> growers who can supply the next projects, and operators who can run them.</p><Link className="clink" href="/contact?as=grower#enquiry"><span>Start a conversation</span><Arrow /></Link></article>
             <article className="who-card reveal" style={{ "--d": ".18s" }}><span className="wc-back" aria-hidden="true"><i /></span><span className="ico-chip"><Icon name="store" /></span><h3>Off-takers</h3><p><b>We bring</b> local supply on a shorter road, with fresher product and steadier availability.</p><p><b>We look for</b> retailers, wholesalers and processors who will buy what our projects make.</p><Link className="clink" href="/contact?as=off-taker#enquiry"><span>Start a conversation</span><Arrow /></Link></article>
           </div>
+          <div className="wc-ctl reveal">
+            <span className="wc-tile" aria-hidden="true"><i /><i /><i /></span>
+            <span className="wc-tl"><b>Our deck</b><small>Four ways to work with us</small></span>
+            <button type="button" className="wc-toggle" aria-pressed="false"><span>Close deck</span><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg></button>
+          </div>
         </div>
       </section>
       <section className="section">
@@ -158,7 +163,7 @@ export default function Page() {
           <p className="reveal" style={{ marginTop: "28px" }}><Link className="clink" href="/resources"><span>All coverage, plus our own articles</span><Arrow /></Link></p>
         </div>
       </section>
-      <CtaBand image="tex-lettuce-green.webp" label="Start here" title={<>Have a project, or the means to build one? <em>Talk to us.</em></>} secondary={{ href: "/projects", label: "See the projects" }}>
+      <CtaBand image="tilapia-feeding.webp" label="Start here" title={<>Have a project, or the means to build one? <em>Talk to us.</em></>} secondary={{ href: "/projects", label: "See the projects" }}>
         Participation is discussed privately, one conversation at a time. Tell us who you are and what you are looking at, and a member of the Oribi team will reply personally.
       </CtaBand>
       <NextUp href="/about" title="Who we are, and how we work" />

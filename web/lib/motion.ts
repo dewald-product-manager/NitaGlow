@@ -62,7 +62,11 @@ export function initMotion(reduce: boolean): Cleanup {
     const cards = all('.who-card', deck);
     deck.classList.add('deal');
     const n = cards.length;
-    add(deck, enter(0.3), (p) => {
+    /* the reader can gather the deck back up and deal it again: `shut` eases between the scroll's own progress and the
+       closed stack */
+    let sp = 0, shut = 0, goal = 0, anim = 0;
+    const btn = deck.parentElement?.querySelector<HTMLButtonElement>('.wc-toggle');
+    const render = (p: number) => {
       const w = deck.clientWidth;
       const perRow = cards.length > 1 && cards[1].offsetTop > cards[0].offsetTop + 10 ? 1 : cards.filter((c) => c.offsetTop === cards[0].offsetTop).length;
       cards.forEach((c, i) => {
@@ -78,7 +82,24 @@ export function initMotion(reduce: boolean): Cleanup {
         c.classList.toggle('face', k > .5);
         c.style.zIndex = String(n - i);
       });
-    });
+    };
+    const eff = () => sp + (Math.min(sp, 0.28) - sp) * shut;
+    add(deck, enter(0.3), (p) => { sp = p; render(eff()); });
+    const toggle = () => {
+      goal = goal ? 0 : 1;
+      deck.classList.toggle('shut', goal === 1);
+      if (btn) { btn.setAttribute('aria-pressed', String(goal === 1)); const l = btn.querySelector('span'); if (l) l.textContent = goal ? 'Open deck' : 'Close deck'; }
+      const from = shut, t0 = performance.now(), dur = 1700;
+      cancelAnimationFrame(anim);
+      const tick = (now: number) => {
+        const t = clamp((now - t0) / dur, 0, 1), e = t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
+        shut = from + (goal - from) * e; render(eff());
+        if (t < 1) anim = requestAnimationFrame(tick);
+      };
+      anim = requestAnimationFrame(tick);
+    };
+    btn?.addEventListener('click', toggle);
+    off.push(() => { cancelAnimationFrame(anim); btn?.removeEventListener('click', toggle); deck.classList.remove('shut'); });
     off.push(() => { deck.classList.remove('deal'); cards.forEach((c) => { ['--dx', '--dy', '--dr', '--dk'].forEach((v) => c.style.removeProperty(v)); c.style.zIndex = ''; }); });
   });
 

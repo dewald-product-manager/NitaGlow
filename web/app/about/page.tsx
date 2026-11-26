@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { HeroArt } from '@/components/HeroArt';
 import { CtaBand } from '@/components/CtaBand';
 import { TeamReveal } from '@/components/TeamReveal';
 import Link from 'next/link';
@@ -16,7 +17,7 @@ export default function Page() {
   return (
     <>
       <section className="page-hero hero-ed">
-        <div className="he-bg" aria-hidden="true"><span className="he-buck" /><span className="he-rule" /></div>
+        <HeroArt animal="oribi" />
         <div className="wrap">
           <div className="eyebrow reveal">About</div>
           <h1 className="reveal" style={{ "--d": ".08s" }}>A collective of investors <em>and operators.</em></h1>

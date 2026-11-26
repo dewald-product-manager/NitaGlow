@@ -1,9 +1,8 @@
 /**
- * The footer mark under live water. A wave simulation runs on the graphics card across the whole band: the lettering
- * fills with deep blue water lit by moving caustics, the drop-and-leaves icon sits crisp in its white disc, and light
- * plays on the surface around them. The mark is always shown whole; only the surrounding water fades at the edges.
- * A drop falls in when the mark comes into view, the pointer stirs the water, and soft drops keep it alive. Without
- * the graphics card, or for reduced motion, the drawn mark underneath stays as it is.
+ * The footer mark, filled with water. When the mark scrolls into view the water rises slowly inside the lettering and the
+ * buck, its surface moving in a gentle swell; beneath the surface, light from above plays through it as caustics, deep
+ * blue below and paler near the top. Nothing happens outside the mark: no drops, no ripples across the band. It runs
+ * only while the mark is on screen. Without WebGL2, or for reduced motion, the drawn mark underneath stays as it is.
  */
 import { asset } from './site';
 import { BUCK_EYE, BUCK_PATH } from '@/components/Symbol';
@@ -11,95 +10,79 @@ import { BUCK_EYE, BUCK_PATH } from '@/components/Symbol';
 const TW = 2400, TH = 720; /* the texture: the mark with room around it, so no edge ever touches it */
 const VQ = `#version 300 es
 out vec2 v;void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);v=p;gl_Position=vec4(p*2.-1.,0,1);}`;
-const SIM = `#version 300 es
-precision highp float;in vec2 v;out vec4 o;uniform sampler2D s;uniform vec2 px;uniform vec4 drop;
-void main(){vec4 c=texture(s,v);float n=(texture(s,v+vec2(px.x,0)).r+texture(s,v-vec2(px.x,0)).r+texture(s,v+vec2(0,px.y)).r+texture(s,v-vec2(0,px.y)).r)*.5-c.g;n*=.9945;
- vec2 d=(v-drop.xy)*vec2(px.y/px.x,1.);float r=length(d);n+=drop.w*exp(-r*r/(drop.z*drop.z));o=vec4(n,c.r,0,1);}`;
 const SHOW = `#version 300 es
-precision highp float;in vec2 v;out vec4 o;uniform sampler2D s,L;uniform vec2 px;uniform float t,rev;
-float H(vec2 p){return texture(s,p).r;}
-void main(){float h=H(v);vec2 g=vec2(H(v+vec2(px.x,0))-H(v-vec2(px.x,0)),H(v+vec2(0,px.y))-H(v-vec2(0,px.y)));
- vec3 N=normalize(vec3(-g*6.,1.));
- vec4 l0=texture(L,vec2(v.x,1.-v.y));float icon=step(.012,l0.r+l0.g+l0.b)*step(.5,l0.a);
- vec2 uv=v+N.xy*mix(.016,.0035,icon);vec4 l=texture(L,vec2(uv.x,1.-uv.y));float ic=step(.012,l.r+l.g+l.b);
- float lap=-(H(v+vec2(px.x,0))+H(v-vec2(px.x,0))+H(v+vec2(0,px.y))+H(v-vec2(0,px.y))-4.*h);float c=clamp(lap*11.,0.,1.);
- vec3 Ld=normalize(vec3(-.35,.55,.76));float sp=pow(max(dot(reflect(-Ld,N),vec3(0,0,1)),0.),80.);
- /* the lettering: deep water, brighter towards the surface, with caustic light moving through it */
- float y=smoothstep(.12,.92,v.y+N.y*.45);vec3 ink=mix(vec3(.06,.30,.70),vec3(.42,.78,1.),y);
- ink+=vec3(.55,.85,1.)*c*.32+vec3(.9,.97,1.)*sp*.55;
- /* the icon: its own colours, only a glint of the water on top */
- vec3 icc=l.rgb+vec3(1.)*sp*.35;
- vec3 logo=mix(ink,icc,ic);float la=l.a;
- /* the water across the band: caustics and glints, fading out towards the edges of the band */
- float e=smoothstep(0.,.10,v.x)*smoothstep(1.,.90,v.x)*smoothstep(0.,.18,v.y)*smoothstep(1.,.82,v.y);
- float wa=clamp(c*.18+sp*.30+abs(h)*.35,0.,.4)*e;vec3 wc=vec3(.50,.78,1.);
- vec3 col=logo*la+wc*wa*(1.-la);float a=max(la,wa);
- float k=clamp(rev*1.2,0.,1.);o=vec4(col*k,a*k);}`;
+precision highp float;in vec2 v;out vec4 o;uniform sampler2D L;uniform float t,lvl,asp;
+const float TAU=6.2831853;
+/* caustic light, after Dave Hoskins' tileable water caustic */
+float caustic(vec2 uv,float tm){vec2 p=mod(uv*TAU,TAU)-250.;vec2 i=p;float c=1.,inten=.005;
+  for(int n=0;n<5;n++){float k=tm*(1.-(3.5/float(n+1)));i=p+vec2(cos(k-i.x)+sin(k+i.y),sin(k-i.y)+cos(k+i.x));c+=1./length(vec2(p.x/(sin(i.x+k)/inten),p.y/(cos(i.y+k)/inten)));}
+  c/=5.;c=1.17-pow(c,1.4);return pow(abs(c),8.);}
+void main(){
+  /* the surface: a slow swell along the band, rising with lvl */
+  float x=v.x*asp;
+  float sw=sin(x*2.1-t*.9)*.010+sin(x*4.7+t*1.3)*.005+sin(x*9.3-t*2.1)*.0022;
+  float surf=mix(-.06,.66,lvl)+sw;
+  /* bend the lettering a touch where the water is, as if seen through it */
+  float under=smoothstep(surf+.004,surf-.004,v.y);
+  vec2 q=v+vec2(sin(v.y*90.+t*1.6)*.00018,0.)*under;
+  float a=texture(L,vec2(q.x,1.-q.y)).a;
+  /* inside the water: deep below, paler towards the surface, light moving through it */
+  float d=clamp((surf-v.y)/max(surf+.08,.2),0.,1.);
+  vec3 deep=vec3(.03,.20,.52),shallow=vec3(.30,.66,.98);
+  vec3 w=mix(shallow,deep,smoothstep(0.,1.,d));
+  float cs=caustic(vec2(x*.9,v.y*.9)+vec2(t*.012,0.),t*.45+23.);
+  w+=vec3(.62,.88,1.)*cs*(1.-d*.7)*.55;
+  /* the surface line: a thin bright meniscus, and a soft glow just under it */
+  float line=exp(-pow((v.y-surf)/.0045,2.))*.9+exp(-pow((v.y-surf)/.03,2.))*.18*under;
+  vec3 dry=vec3(.85,.92,1.);
+  vec3 col=mix(dry,w,under)+vec3(.85,.95,1.)*line;
+  float al=a*mix(.13,1.,under)+a*line*.6;
+  al=clamp(al,0.,1.);
+  o=vec4(col*al,al);
+}`;
 
 export function initFootWater(reduce: boolean): () => void {
   const host = document.querySelector<HTMLElement>('.ft-giant');
   if (!host || reduce) return () => {};
   const canvas = document.createElement('canvas');
   const gl = canvas.getContext('webgl2', { premultipliedAlpha: true, alpha: true, antialias: false });
-  if (!gl || !gl.getExtension('EXT_color_buffer_float')) return () => {};
-  const sh = (ty: number, src: string) => { const x = gl.createShader(ty)!; gl.shaderSource(x, src); gl.compileShader(x); return x; };
-  const prog = (f: string) => { const p = gl.createProgram()!; gl.attachShader(p, sh(gl.VERTEX_SHADER, VQ)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, f)); gl.linkProgram(p); return gl.getProgramParameter(p, gl.LINK_STATUS) ? p : null; };
-  const ps = prog(SIM), pv = prog(SHOW);
-  if (!ps || !pv) return () => {};
-  gl.bindVertexArray(gl.createVertexArray());
-  const SW = 480, SH = 144;
-  const tex = () => { const t = gl.createTexture()!; gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, SW, SH, 0, gl.RGBA, gl.HALF_FLOAT, null); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); const f = gl.createFramebuffer()!; gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0); return { t, f }; };
-  let A = tex(), B = tex();
+  if (!gl) return () => {};
+  const sh = (ty: number, src: string) => { const x = gl.createShader(ty)!; gl.shaderSource(x, src); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) console.error('footwater', gl.getShaderInfoLog(x)); return x; };
+  const pv = gl.createProgram()!; gl.attachShader(pv, sh(gl.VERTEX_SHADER, VQ)); gl.attachShader(pv, sh(gl.FRAGMENT_SHADER, SHOW)); gl.linkProgram(pv);
+  if (!gl.getProgramParameter(pv, gl.LINK_STATUS)) return () => {};
+  gl.useProgram(pv); gl.bindVertexArray(gl.createVertexArray());
   const logo = gl.createTexture()!;
-  const drops: number[][] = [];
-  let ready = false, dead = false, raf = 0, seen = false, rev = 0, t0 = 0, introDone = false, lastPoke = 0;
-  const poke = (t: number) => { lastPoke = t; };
-  /* where the icon's centre falls in the texture, for the first drop */
-  const IX = 2078 / TW, IY = 1 - 301 / TH;
-
+  let ready = false, dead = false, raf = 0, seen = false, lvl = 0, goal = 0, t0 = 0;
   /* the mark drawn once to a texture, all in alpha so the lettering and the buck fill with the same water */
   const draw = async () => {
     const type = await new Promise<HTMLImageElement>((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = asset('/assets/img/oribi-type.png'); });
     const c = document.createElement('canvas'); c.width = TW; c.height = TH; const x = c.getContext('2d')!;
-    x.drawImage(type, 120, 120, 1584, 478);
-    x.save(); x.translate(1775, -28); x.scale(6.32, 6.32); x.fillStyle = '#fff'; x.fill(new Path2D(BUCK_PATH)); x.globalCompositeOperation = 'destination-out'; x.beginPath(); x.arc(BUCK_EYE.cx, BUCK_EYE.cy, BUCK_EYE.r, 0, Math.PI * 2); x.fill(); x.restore();
+    x.drawImage(type, 100, 190, 1584, 478);
+    x.save(); x.translate(1716, -5.8); x.scale(6.79, 6.79); x.fillStyle = '#fff'; x.fill(new Path2D(BUCK_PATH)); x.globalCompositeOperation = 'destination-out'; x.beginPath(); x.arc(BUCK_EYE.cx, BUCK_EYE.cy, BUCK_EYE.r, 0, Math.PI * 2); x.fill(); x.restore();
     const a = x.getImageData(0, 0, TW, TH);
     for (let i = 0; i < a.data.length; i += 4) { a.data[i] = 0; a.data[i + 1] = 0; a.data[i + 2] = 0; }
     gl.bindTexture(gl.TEXTURE_2D, logo); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, new ImageData(a.data, TW, TH)); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    ready = true; host.classList.add('wet'); size(); wake();
+    ready = true; size(); wake();
   };
   /* the canvas is wider than the drawn mark by the texture's margins, so the mark lands where the drawn one was */
-  const size = () => { const r = host.getBoundingClientRect(); const d = Math.min(2, window.devicePixelRatio || 1); const w = r.width * 2400 / 2180; canvas.width = Math.round(w * d); canvas.height = Math.round(w * d * TH / TW); };
-  const U = (p: WebGLProgram, n: string) => gl.getUniformLocation(p, n);
-  const step = (d: number[] | null) => {
-    gl.useProgram(ps); gl.bindFramebuffer(gl.FRAMEBUFFER, B.f); gl.viewport(0, 0, SW, SH); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, A.t); gl.uniform1i(U(ps, 's'), 0); gl.uniform2f(U(ps, 'px'), 1 / SW, 1 / SH); gl.uniform4f(U(ps, 'drop'), d ? d[0] : -9, d ? d[1] : -9, d ? d[2] : .01, d ? d[3] : 0); gl.drawArrays(gl.TRIANGLES, 0, 3); [A, B] = [B, A];
-  };
+  const size = () => { const r = host.getBoundingClientRect(); const d = Math.min(1.75, window.devicePixelRatio || 1); const w = r.width * 2400 / 2180; canvas.width = Math.round(w * d); canvas.height = Math.round(w * d * TH / TW); };
+  const U = (n: string) => gl.getUniformLocation(pv, n);
   const frame = (now: number) => {
     raf = 0; if (dead || !ready || !seen) return;
     if (!t0) t0 = now; const t = (now - t0) / 1000;
-    rev = Math.min(1, rev + 0.008);
-    if (!introDone && t > 0.3) { introDone = true; poke(t); drops.push([IX, IY, .016, .42]); }
-    if (drops.length) lastPoke = t;
-    /* nothing moves by default: once the water has settled, drawing stops until the next scroll-in or touch */
-    if (introDone && t - lastPoke > 6) { raf = 0; t0 = 0; lastPoke = -1; return; }
-    for (let k = 0; k < 2; k++) step(drops.shift() ?? null);
+    /* the water rises slowly to its level, easing in */
+    lvl += (goal - lvl) * 0.012;
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, canvas.width, canvas.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
-    gl.useProgram(pv); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, A.t); gl.uniform1i(U(pv, 's'), 0); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, logo); gl.uniform1i(U(pv, 'L'), 1); gl.uniform2f(U(pv, 'px'), 1 / SW, 1 / SH); gl.uniform1f(U(pv, 't'), t); gl.uniform1f(U(pv, 'rev'), rev);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, logo); gl.uniform1i(U('L'), 0);
+    gl.uniform1f(U('t'), t); gl.uniform1f(U('lvl'), lvl); gl.uniform1f(U('asp'), TW / TH);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
+    if (lvl > 0.002) host.classList.add('wet');
     raf = requestAnimationFrame(frame);
   };
   const wake = () => { if (!raf && ready && seen && !dead) raf = requestAnimationFrame(frame); };
-  let lastP = 0;
-  const move = (e: PointerEvent) => {
-    const r = canvas.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width, y = 1 - (e.clientY - r.top) / r.height; const n = performance.now();
-    if (x < 0 || x > 1 || y < 0 || y > 1 || n - lastP < 40) return; lastP = n; drops.push([x, y, .010, .05]); wake();
-  };
-  const tap = (e: PointerEvent) => { const r = canvas.getBoundingClientRect(); drops.push([(e.clientX - r.left) / r.width, 1 - (e.clientY - r.top) / r.height, .014, .3]); wake(); };
   canvas.className = 'fw-canvas'; canvas.setAttribute('aria-hidden', 'true'); host.appendChild(canvas);
-  host.addEventListener('pointermove', move); host.addEventListener('pointerdown', tap);
-  /* each time the mark scrolls into view, one soft drop falls on the icon */
-  const io = new IntersectionObserver(([e]) => { const was = seen; seen = e.isIntersecting; if (seen && !ready) draw().catch(() => {}); if (seen && !was && ready && introDone) { drops.push([IX, IY, .016, .3]); } wake(); }, { threshold: 0.35 });
+  const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) { goal = 1; if (!ready) draw().catch(() => {}); } wake(); }, { threshold: 0.3 });
   io.observe(host);
   const ro = new ResizeObserver(() => { if (ready) size(); }); ro.observe(host);
-  return () => { dead = true; cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); host.removeEventListener('pointermove', move); host.removeEventListener('pointerdown', tap); canvas.remove(); host.classList.remove('wet'); };
+  return () => { dead = true; cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); canvas.remove(); host.classList.remove('wet'); };
 }

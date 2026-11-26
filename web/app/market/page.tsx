@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { HeroArt } from '@/components/HeroArt';
 import { CtaBand } from '@/components/CtaBand';
 import Link from 'next/link';
 import { Arrow } from '@/components/Arrow';
@@ -16,7 +17,7 @@ export default function Page() {
   return (
     <>
       <section className="page-hero hero-ed">
-        <div className="he-bg" aria-hidden="true"><img className="he-animal" src={asset("/assets/img/gemsbok-engraving.webp")} srcSet={`${asset("/assets/img/gemsbok-engraving-900.webp")} 1000w, ${asset("/assets/img/gemsbok-engraving.webp")} 2000w`} sizes="50vw" alt="" width={2000} height={2710} /><span className="he-rule" /></div>
+        <HeroArt animal="gemsbok" />
         <div className="wrap">
           <div className="eyebrow reveal">The opportunity</div>
           <h1 className="reveal" style={{ "--d": ".08s" }}>Namibia imports food <em>it could grow and process.</em></h1>

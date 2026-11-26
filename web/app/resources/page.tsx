@@ -1,5 +1,6 @@
 import type React from 'react';
 import type { Metadata } from 'next';
+import { HeroArt } from '@/components/HeroArt';
 import Link from 'next/link';
 import { Arrow, ArrowOut } from '@/components/Arrow';
 import { CtaBand } from '@/components/CtaBand';
@@ -42,7 +43,7 @@ export default function Page() {
   return (
     <>
       <section className="page-hero hero-ed">
-        <div className="he-bg" aria-hidden="true"><span className="he-buck" /><span className="he-rule" /></div>
+        <HeroArt animal="zebra" />
         <div className="wrap">
           <div className="eyebrow reveal">Resources</div>
           <h1 className="reveal" style={{ '--d': '.08s' }}>Read up before <em>you visit.</em></h1>

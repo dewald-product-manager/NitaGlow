@@ -5312,3 +5312,139 @@ section.cta-end.cta-full { padding-block: clamp(80px, 10vw, 150px) !important; }
 .ft .flogo .wordmark { --cap: 41px; }
 @media (max-width: 860px) { .wordmark { --cap: 26px; } .wordmark .wm-group { font-size: 10.5px !important; letter-spacing: 0.26em !important; } }
 @media (max-width: 560px) { .ft .flogo .wordmark { --cap: 35px; } }
+
+/* 128 Editorial heroes, final: just dark, one engraved animal on the right with a soft glow behind it, no rule ------- */
+.page-hero.hero-ed { background: radial-gradient(120% 90% at 0% 100%, #04182f 0%, #020c18 60%, #01070f 100%) !important; }
+.page-hero.hero-ed .he-rule, .page-hero.hero-ed .he-buck { display: none !important; }
+.page-hero.hero-ed .he-glow { position: absolute; right: max(-6vw, calc(50vw - 820px)); bottom: -14%; width: min(68vw, 1100px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, rgba(36, 112, 190, 0.42), rgba(14, 62, 118, 0.22) 45%, rgba(6, 30, 60, 0) 100%); filter: blur(10px); animation: heGlow 3.2s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.page-hero.hero-ed .he-glow::after { content: ""; position: absolute; inset: 22%; border-radius: 50%; background: radial-gradient(closest-side, rgba(212, 176, 104, 0.16), transparent 70%); }
+.page-hero.hero-ed .he-animal { right: max(4vw, calc(50vw - 640px)) !important; bottom: 0 !important; height: 78% !important; max-width: 40vw !important; opacity: 1 !important; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%), linear-gradient(180deg, #000 80%, transparent 100%) !important; -webkit-mask-composite: source-in !important; mask-image: linear-gradient(90deg, transparent 0, #000 9%), linear-gradient(180deg, #000 80%, transparent 100%) !important; mask-composite: intersect !important; filter: drop-shadow(0 40px 60px rgba(0, 0, 0, 0.5)); translate: calc(var(--mx, 0) * -10px) calc(var(--my, 0) * -6px + var(--ms, 0) * 60px); animation: heIn 2.4s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both; }
+.page-hero.hero-ed .he-cap { position: absolute; right: max(var(--gutter), calc(50vw - 600px)); top: calc(var(--header) + 30px); margin: 0; display: grid; justify-items: end; gap: 5px; color: #d4b068; animation: heFade 1.6s ease 1.2s both; }
+.page-hero.hero-ed .he-cap b { font: 500 0.72rem/1 var(--font); letter-spacing: 0.36em; text-transform: uppercase; }
+.page-hero.hero-ed .he-cap em { font: italic 300 0.98rem/1 var(--serif); color: #e9d3a1; }
+@keyframes heIn { from { opacity: 0; transform: translateY(40px) scale(0.97); filter: blur(10px) drop-shadow(0 40px 60px rgba(0, 0, 0, 0.5)); } }
+@keyframes heGlow { from { opacity: 0; transform: scale(0.8); } }
+@keyframes heFade { from { opacity: 0; } }
+/* per animal: the gemsbok right and smaller; the wide ones lower and wider */
+.he-gemsbok .he-animal { right: max(0vw, calc(50vw - 740px)) !important; height: 60% !important; }
+.he-buffalo .he-animal { height: 72% !important; }
+.he-zebra .he-animal { height: 64% !important; max-width: 48vw !important; }
+.he-springbok .he-animal { height: 66% !important; right: max(1vw, calc(50vw - 720px)) !important; }
+.he-springbok .he-cap { display: none !important; }
+.he-eagle .he-animal { top: calc(var(--header) + 4vh); bottom: auto !important; height: auto !important; width: min(52vw, 860px) !important; max-width: none !important; -webkit-mask-image: none !important; mask-image: none !important; }
+.he-eagle .he-glow { bottom: auto; top: -20%; }
+.he-bird { position: absolute; right: max(6vw, calc(50vw - 560px)); top: calc(var(--header) + 4vh); width: clamp(130px, 11vw, 200px); height: auto !important; max-width: none !important; opacity: 0.9; filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.45)); animation: heBird 26s ease-in-out infinite alternate, heFade 2s ease 1s both; }
+@keyframes heBird { 0% { transform: translate(0, 0) rotate(-2deg); } 50% { transform: translate(-3vw, 1.6vh) rotate(1deg); } 100% { transform: translate(-6vw, -0.6vh) rotate(-2deg); } }
+/* About: the oribi, larger, inside a fine gold medallion ring */
+.he-oribi .he-animal { right: max(2vw, calc(50vw - 660px)) !important; height: 90% !important; max-width: 50vw !important; }
+.he-oribi::after { content: ""; position: absolute; right: max(1vw, calc(50vw - 690px)); top: 50%; width: min(42vw, 640px); aspect-ratio: 1; translate: 0 -46%; border-radius: 50%; border: 1px solid rgba(212, 176, 104, 0.35); box-shadow: 0 0 0 14px rgba(212, 176, 104, 0.04), inset 0 0 0 30px rgba(212, 176, 104, 0.025); animation: heRing 2.8s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both; z-index: -1; }
+@keyframes heRing { from { opacity: 0; scale: 0.86; } }
+.page-hero.hero-ed.hero-short { min-height: clamp(480px, 66vh, 700px); }
+.page-hero.hero-ed h1 { max-width: 13ch; font-size: clamp(3rem, 5.8vw, 6rem); line-height: 0.94; letter-spacing: -0.04em; }
+.page-hero.hero-ed .wrap { width: 100%; }
+.page-hero.hero-ed .wrap > * { max-width: min(48vw, 680px); }
+.page-hero.hero-ed .lede { max-width: min(44vw, 560px) !important; }
+@media (prefers-reduced-motion: reduce) { .he-bird, .page-hero.hero-ed .he-animal, .page-hero.hero-ed .he-glow, .he-oribi::after { animation: none !important; } }
+@media (max-width: 860px) {
+  .page-hero.hero-ed .he-animal { right: -14vw !important; top: calc(var(--header) + 10px); bottom: auto !important; height: 46vh !important; max-width: none !important; opacity: 0.42 !important; }
+  .he-eagle .he-animal { width: 110vw !important; height: auto !important; right: -30vw !important; }
+  .page-hero.hero-ed .he-glow { width: 120vw; right: -40vw; top: 0; bottom: auto; }
+  .he-oribi::after, .he-bird, .page-hero.hero-ed .he-cap { display: none; }
+  .page-hero.hero-ed .wrap > * { max-width: none; }
+}
+
+/* 129 The photographic heroes (the Okahandja farm, produce, buyers): a larger, tighter headline with the lede set
+   beside it, so the type carries the weight ----------------------------------------------------------------------- */
+@media (min-width: 981px) {
+  .page-hero.has-img:not(.article-hero) { min-height: clamp(620px, 92vh, 960px); display: flex; align-items: flex-end; padding-bottom: clamp(70px, 10vh, 120px); }
+  .page-hero.has-img:not(.article-hero) .wrap { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.8fr); column-gap: clamp(40px, 6vw, 110px); align-items: end; width: 100%; }
+  .page-hero.has-img:not(.article-hero) .eyebrow { grid-column: 1 / -1; margin-bottom: 26px; }
+  .page-hero.has-img:not(.article-hero) h1 { grid-column: 1; grid-row: 2 / span 2; margin: 0; max-width: 11ch; font-size: clamp(4rem, 8.4vw, 9rem); line-height: 0.9; letter-spacing: -0.045em; text-wrap: balance; }
+  .page-hero.has-img:not(.article-hero) .lede { grid-column: 2; grid-row: 2; margin: 0 0 4px; padding-left: 22px; border-left: 1px solid rgba(212, 176, 104, 0.6); font-size: clamp(1.02rem, 1.2vw, 1.18rem); line-height: 1.6; color: rgba(255, 255, 255, 0.88) !important; }
+  .page-hero.has-img:not(.article-hero) .hero-actions { grid-column: 2; grid-row: 3; margin: 26px 0 6px 22px; }
+}
+.page-hero.has-img h1 em { font-family: var(--serif); font-style: italic; font-weight: 300; color: #e9d3a1; letter-spacing: -0.02em; }
+.page-hero.has-img .eyebrow { color: #e9d3a1; letter-spacing: 0.26em; }
+.page-hero.has-img::after { background: var(--grain), radial-gradient(45% 50% at 82% 78%, rgba(2, 13, 27, 0.72), transparent 75%), linear-gradient(180deg, rgba(2, 13, 27, 0.55) 0%, rgba(2, 13, 27, 0.25) 35%, rgba(2, 13, 27, 0.9) 100%), linear-gradient(90deg, rgba(2, 13, 27, 0.65), transparent 65%) !important; }
+
+/* 130 The lockup: GROUP set at the same cap height as ORIBI, in a hairline weight, on the same baseline ----------- */
+.wordmark .wm-group { font: 200 calc(var(--cap) * 1.375)/1 'Inter Tight', var(--font) !important; letter-spacing: 0.02em !important; margin: 0 0 calc(var(--cap) * -0.17) calc(var(--cap) * 0.3) !important; }
+.wordmark .wm-buck { height: calc(var(--cap) * 1.34) !important; width: calc(var(--cap) * 1.34 * 78 / 87) !important; margin: 0 0 calc(var(--cap) * 0.01) calc(var(--cap) * 0.28) !important; }
+.wordmark { --cap: 25px; }
+.flogo .wordmark { --cap: 26px; }
+.ft .flogo .wordmark { --cap: 34px; }
+@media (max-width: 860px) { .wordmark { --cap: 19px; } .wordmark .wm-group { font-size: calc(var(--cap) * 1.375) !important; letter-spacing: 0.02em !important; } }
+@media (max-width: 560px) { .ft .flogo .wordmark { --cap: 27px; } }
+.wordmark .wm-type { height: calc(var(--cap) / 0.92) !important; width: calc(var(--cap) / 0.92 * 3.314) !important; }
+
+/* 131 The globe: the farm itself pinned at Okahandja with the buck; the pin's dot sits on the spot ------------------ */
+.gb-pin { translate: -21px -50% !important; padding: 6px 14px 6px 6px !important; gap: 10px !important; background: rgba(2, 13, 27, 0.66) !important; box-shadow: inset 0 0 0 1px rgba(212, 176, 104, 0.55), 0 14px 30px -12px rgba(0, 0, 0, 0.7) !important; transition: opacity 0.6s !important; }
+.gb-pin > i { position: relative; display: grid; place-items: center; width: 30px !important; height: 30px !important; border-radius: 50%; background: #f4efe6 !important; color: #063f7e; box-shadow: 0 0 0 0 rgba(212, 176, 104, 0.6) !important; animation: gbSite 2.4s ease-out infinite !important; }
+.gb-pin > i .buck { width: 16px; height: 18px; }
+.gb-pin > span { display: grid; gap: 3px; font: 500 0.7rem/1.1 var(--font); color: #cfdcea; letter-spacing: 0.02em; }
+.gb-pin > span b { font: 600 0.84rem/1 var(--font); color: #fff; letter-spacing: 0; }
+@keyframes gbSite { 0% { box-shadow: 0 0 0 0 rgba(212, 176, 104, 0.6); } 100% { box-shadow: 0 0 0 16px rgba(212, 176, 104, 0); } }
+.gb-l i.nam { background: #f4efe6 !important; border-radius: 50% !important; box-shadow: 0 0 0 2px #d4b068, 0 0 10px #d4b068 !important; }
+.gb-l i.sadc { background: #a8c878 !important; box-shadow: inset 0 0 0 1.5px #e0b866; }
+
+/* 132 The 02 card: the tab bar stays in frame while the landscape is pinned beneath it; arrows step through the
+   projects; the landscape's own top corners are rounded inside the bar ------------------------------------------- */
+.rm { --rm-th: 74px; --rm-r: 18px; }
+.rm:not(.rm-plain) .rm-tabbar { position: relative; z-index: 3; display: flex; align-items: stretch; border-radius: 20px 20px 0 0; background: rgba(4, 20, 40, 0.92); backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 var(--rm-r) 0 0 rgba(4, 20, 40, 0.92); }
+.rm:not(.rm-plain) .rm-tabs { flex: 1; min-width: 0; background: none !important; box-shadow: none !important; border-radius: 0 !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; overflow-x: auto; scrollbar-width: none; }
+.rm:not(.rm-plain) .rm-tabs::-webkit-scrollbar { display: none; }
+.rm:not(.rm-plain) .rm-tabs button { min-height: var(--rm-th) !important; }
+.rm-arr { flex: none; display: grid; place-items: center; width: 56px; border: 0; padding: 0; background: transparent; color: rgba(255, 255, 255, 0.7); cursor: pointer; transition: color 0.4s, background-color 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+.rm-arr:first-child { border-radius: 20px 0 0 0; box-shadow: inset -1px 0 0 rgba(160, 205, 255, 0.12); }
+.rm-arr:last-child { border-radius: 0 20px 0 0; box-shadow: inset 1px 0 0 rgba(160, 205, 255, 0.12); }
+.rm-arr svg { transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+.rm-arr:is(:hover, :focus-visible) { color: #fff; background: rgba(255, 255, 255, 0.06); }
+.rm-arr[data-step="-1"]:hover svg { transform: translateX(-3px); } .rm-arr[data-step="1"]:hover svg { transform: translateX(3px); }
+.rm-plain .rm-tabbar { display: contents; } .rm-plain .rm-arr { display: none; }
+.rm:not(.rm-plain) .rm-scroll .rm-pin { z-index: 4; border-radius: var(--rm-r) !important; }
+.rm:not(.rm-plain) .rm-scroll .rm-scene { border-radius: inherit !important; }
+.rm.live:not(.rm-plain) .rm-tabbar { position: sticky; top: calc(var(--header) + 12px); }
+.rm.live:not(.rm-plain) .rm-pin { top: calc(var(--header) + 12px + var(--rm-th)) !important; height: calc(100vh - var(--header) - 12px - var(--rm-th) - 24px) !important; max-height: 780px !important; }
+@media (max-width: 860px) { .rm { --rm-th: 60px; --rm-r: 14px; } .rm-arr { width: 40px; } }
+
+/* the landscape, more cinematic: a slow camera drift, a filmic grade, a soft vignette and fine grain */
+.rm-view { animation: rmDrift 38s ease-in-out infinite alternate; }
+@keyframes rmDrift { 0% { transform: translate3d(0, 0, 0) scale(1); } 50% { transform: translate3d(-0.8%, -0.4%, 0) scale(1.025); } 100% { transform: translate3d(0.6%, -0.8%, 0) scale(1.04); } }
+.rm-view img, .rm-view canvas { filter: contrast(1.07) saturate(1.08) brightness(0.98); transition: opacity 1.6s cubic-bezier(0.16, 1, 0.3, 1); }
+.rm-scene::before { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: radial-gradient(130% 100% at 55% 55%, transparent 55%, rgba(2, 10, 20, 0.45) 100%), url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .06 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); animation: rmGrain 1.2s steps(6) infinite; }
+@keyframes rmGrain { 0% { background-position: 0 0, 0 0; } 100% { background-position: 0 0, 220px 140px; } }
+@media (prefers-reduced-motion: reduce) { .rm-view, .rm-scene::before { animation: none; } }
+
+/* 133 The gallery light boxes: each logo surfaces softly as its bay lights, in turn, never popping in ------------- */
+.coldshelf.wired .sh-sign img { opacity: 0; translate: 0 5px; filter: blur(5px) brightness(0.6) saturate(0.6) !important; transition: opacity 1.4s cubic-bezier(0.16, 1, 0.3, 1), translate 1.6s cubic-bezier(0.16, 1, 0.3, 1), filter 1.8s cubic-bezier(0.16, 1, 0.3, 1), scale 0.9s cubic-bezier(0.22, 1, 0.36, 1) !important; }
+.coldshelf.wired .sh-bay.lit .sh-sign img { opacity: 1; translate: 0 0; filter: none !important; }
+.coldshelf.wired .sh-bay:nth-child(2) .sh-sign img { transition-delay: 0.14s; } .coldshelf.wired .sh-bay:nth-child(3) .sh-sign img { transition-delay: 0.28s; } .coldshelf.wired .sh-bay:nth-child(4) .sh-sign img { transition-delay: 0.42s; }
+.coldshelf.wired .sh-lit { transition-duration: 2s !important; }
+.sh-sign::before { content: ""; position: absolute; inset: 8% 10%; border-radius: 3px; background: radial-gradient(70% 80% at 50% 50%, rgba(255, 250, 235, 0.5), transparent 75%); opacity: 0; transition: opacity 2s cubic-bezier(0.16, 1, 0.3, 1) 0.2s; }
+.coldshelf.wired .sh-bay.lit .sh-sign::before { opacity: 1; }
+
+/* 134 The newspaper: the stack beneath stays under the right-hand page only, so no blank sheet shows on the left -- */
+.np.live .np-under { left: 50% !important; }
+.np.live .np-leaf .np-face.b { box-shadow: 0 40px 70px -10px rgba(30, 22, 6, calc(0.4 * var(--open, 0))), 0 8px 20px rgba(30, 22, 6, calc(0.25 * var(--open, 0))); }
+
+/* 135 Start here: the water moves. The WebGL surface (lib/ctawater.ts) takes over from the still photograph ------ */
+.cta-full .cb-water { position: absolute; inset: -6%; z-index: -2; width: 112%; height: 112%; opacity: 0; filter: saturate(0.92) contrast(1.06); transition: opacity 1.8s cubic-bezier(0.16, 1, 0.3, 1); }
+.cta-full.wet .cb-water { opacity: 1; }
+.cta-full.live .cb-water { transform: translateY(calc((1 - var(--cv, 1)) * -60px)) scale(calc(1.12 - var(--cv, 1) * 0.06)); }
+
+/* 136 03: a tile beneath the dealt cards, "Our deck", with a button that gathers them back and deals them again ---- */
+.wc-ctl { display: none; }
+.who-cards.deal ~ .wc-ctl { display: flex; align-items: center; gap: 16px; width: max-content; max-width: 100%; margin: clamp(26px, 3vw, 40px) auto 0; padding: 10px 10px 10px 12px; border-radius: 18px; background: #fff; box-shadow: 0 1px 2px rgba(3, 26, 49, 0.06), 0 18px 40px -24px rgba(3, 26, 49, 0.4), inset 0 0 0 1px rgba(3, 26, 49, 0.07); }
+.wc-tile { position: relative; flex: none; width: 46px; height: 52px; }
+.wc-tile i { position: absolute; inset: 0; border-radius: 7px; background: url("./texture/liquid.webp") center / auto 260% repeat, linear-gradient(160deg, #0b5fb5, #063f7e 60%, #032a55); background-blend-mode: multiply, normal; box-shadow: 0 6px 12px -6px rgba(3, 26, 49, 0.5), inset 0 0 0 1.5px rgba(255, 255, 255, 0.35); transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1); }
+.wc-tile i:nth-child(1) { transform: rotate(-9deg) translateX(-5px); } .wc-tile i:nth-child(2) { transform: rotate(-2deg); } .wc-tile i:nth-child(3) { transform: rotate(6deg) translateX(5px); }
+.who-cards.shut ~ .wc-ctl .wc-tile i { transform: none; }
+.wc-tl { display: grid; gap: 3px; padding-right: 8px; }
+.wc-tl b { font: 600 0.95rem/1.1 var(--font); color: var(--ink); }
+.wc-tl small { font-size: 0.78rem; color: var(--ink-2); }
+.wc-toggle { display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 18px; border: 0; border-radius: 12px; background: linear-gradient(160deg, #0b3f73, #052648); color: #fff; font: 600 0.86rem/1 var(--font); cursor: pointer; box-shadow: 0 10px 20px -12px rgba(3, 26, 49, 0.7); transition: translate 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s; }
+.wc-toggle svg { transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1); }
+.wc-toggle[aria-pressed="true"] svg { transform: rotate(-200deg); }
+.wc-toggle:is(:hover, :focus-visible) { translate: 0 -2px; box-shadow: 0 16px 28px -14px rgba(3, 26, 49, 0.8); }
+.wc-tile { margin-left: 8px; }
+@media (max-width: 860px) { .page-hero.hero-ed .lede, .page-hero.hero-ed .wrap > * { max-width: none !important; } }

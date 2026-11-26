@@ -37,20 +37,21 @@ void main(){
     vec3 m=texture(M,euv(g)).rgb;
     {vec2 dd=g*180./PI;vec2 sq=vec2((dd.x-SB.x)/(SB.y-SB.x),(SB.w-dd.y)/(SB.w-SB.z));if(det>0.)m=mix(m,texture(K,sq).rgb,det);}
     /* clouds drift slowly; their shadows fall a little towards the sun's far side; they thin as the view settles */
-    vec2 cg=g+vec2(t*.004,0.);float cl=texture(C,euv(cg)).r*(1.-.72*hi);
-    float csh=texture(C,euv(cg+vec2(.006,-.004))).r*(1.-.72*hi);
+    vec2 cg=g+vec2(t*.004,0.);float cl=smoothstep(.12,.8,texture(C,euv(cg)).r)*.92*(1.-.72*hi);
+    float csh=smoothstep(.12,.8,texture(C,euv(cg+vec2(.006,-.004))).r)*(1.-.72*hi);
     float d=dot(nb,L),day=smoothstep(-.08,.30,d);float dn=dot(n,L);
     vec3 H=normalize(L-rd);float fr0=pow(1.-max(dot(n,-rd),0.),5.);
     float glint=pow(max(dot(n,H),0.),180.)*water*(.6+2.*fr0)*smoothstep(-.05,.2,dn);
     float sadc=m.r*hi,nam=m.g*hi;
-    vec3 base=alb;
-    base=mix(base,mix(vec3(dot(alb,vec3(.3,.59,.11))),alb,.6)*.86,hi*(1.-m.r)*(1.-water)*.55);
-    base=mix(base,base*vec3(.96,1.06,.90),sadc*.5);
+    vec3 base=mix(alb*vec3(1.04,1.02,.97),alb*vec3(.62,.78,1.)*.82,water);
+    base=mix(base,mix(vec3(dot(alb,vec3(.3,.59,.11))),alb,.35)*.62,hi*(1.-m.r)*(1.-water)*.8);
+    base=mix(base,base*vec3(1.04,1.12,.92)*1.1,sadc*.75);
     vec3 lit=base*(.025+1.15*day)*(1.-.55*csh*day);
-    lit+=vec3(1.,.95,.86)*glint*.9;
+    lit+=vec3(1.,.95,.86)*glint*.9+vec3(.55,.7,.9)*pow(max(dot(n,H),0.),12.)*water*.1*day;
     /* a warm band along the terminator */
     lit+=vec3(.35,.12,.03)*smoothstep(.25,0.,abs(dn-.02))*.12*alb;
-    float ed=clamp(length(vec2(dFdx(m.g),dFdy(m.g)))*3.,0.,1.)*hi;
+    float ed=clamp(length(vec2(dFdx(m.g),dFdy(m.g)))*3.,0.,1.)*hi;float es=clamp(length(vec2(dFdx(m.r),dFdy(m.r)))*2.2,0.,1.)*hi;
+    lit+=vec3(1.,.82,.45)*es*.75*(.4+.6*day);
     lit+=vec3(1.,1.,.94)*m.b*(.05+.22*m.r)*hi*day+vec3(.80,.96,.52)*ed*(.6+.2*sin(t*2.2));
     vec3 cc=vec3(.95,.97,1.)*(.04+1.1*smoothstep(-.12,.4,dn));lit=mix(lit,cc,cl*.92);
     /* the atmosphere over the surface: thicker towards the limb, blue in day, deep on the night side */
@@ -58,7 +59,7 @@ void main(){
     col=lit;a=1.;
   }
   /* the limb: a thin bright edge and a soft outer glow on the lit side */
-  float limb=near>1.?exp(-(near-1.)*38.)*.9+exp(-(near-1.)*9.)*.25:0.;
+  float limb=near>1.?exp(-(near-1.)*46.)*.85+exp(-(near-1.)*12.)*.3+exp(-(near-1.)*4.)*.06:0.;
   float side=.25+.75*max(dot(normalize(q+1e-4),normalize(L.xy)),0.);
   col+=vec3(.42,.66,1.)*limb*side*(1.-a*.85);a=max(a,clamp(limb*side,0.,1.));
   o=vec4(aces(col*1.08),a);
@@ -67,6 +68,8 @@ void main(){
 const clamp = (x: number, a: number, b: number) => Math.max(a, Math.min(b, x));
 const ease = (x: number) => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
 const R = Math.PI / 180;
+/* the farm outside Okahandja, longitude and latitude in radians */
+const OK = [16.91 * R, -21.98 * R];
 
 export function initGlobe(reduce: boolean): () => void {
   const host = document.querySelector<HTMLElement>('[data-globe]');
@@ -96,25 +99,35 @@ export function initGlobe(reduce: boolean): () => void {
   };
   /* the full-resolution picture of southern Africa is fetched only once the globe starts to come close */
   const loadDetail = () => { if (saLoading) return; saLoading = true; Promise.all([tex(3, asset('/assets/img/globe-sa.webp'), gl.CLAMP_TO_EDGE), tex(4, asset('/assets/img/globe-sa-mask.webp'), gl.CLAMP_TO_EDGE)]).then(() => { saOn = 0.001; }).catch(() => {}); };
-  const progress = () => { const r = host.getBoundingClientRect(), vh = window.innerHeight; return clamp((vh - r.top) / (vh * 0.62 + r.height * 0.5), 0, 1); };
+  const progress = () => { const r = host.getBoundingClientRect(), vh = window.innerHeight; return clamp((vh * 1.25 - r.top) / (vh * 0.7), 0, 1); };
   const frame = (now: number) => {
     raf = 0; if (dead || !ready || !seen) return;
     if (!t0) t0 = now; const t = (now - t0) / 1000;
-    want = reduce ? 1 : progress(); cur += (want - cur) * 0.07; if (Math.abs(want - cur) < 1e-4) cur = want;
+    want = reduce ? 1 : progress(); cur += (want - cur) * 0.11; if (Math.abs(want - cur) < 1e-4) cur = want;
     const k = ease(cur);
-    if (cur > 0.3) loadDetail();
+    if (cur > 0.05) loadDetail();
     if (saOn > 0) saOn = Math.min(1, saOn + 0.03);
     const spin = (1 - k) * (t * 4);
     const lon = (-38 + spin) * (1 - k) + 17.5 * k, lat = 8 * (1 - k) + -22.5 * k;
-    const dist = 4.2 - 1.75 * ease((cur - 0.25) / 0.75);
+    const dist = 5.2 - 2.0 * ease((cur - 0.2) / 0.7);
     /* where Namibia settles: left of the card on wide screens, near the top on phones */
     const asp = canvas.width / canvas.height, wide = window.innerWidth > 860, tx = wide ? 0.27 : 0.5, ty = wide ? 0.5 : 0.24;
     const sx = (tx * 2 - 1) * asp * k, sy = (1 - ty * 2) * k;
     gl.uniform2f(U('shift'), sx, sy);
-    gl.uniform2f(U('res'), canvas.width, canvas.height); gl.uniform3f(U('view'), lon * R, lat * R, wide ? 0.42 : 0.66); gl.uniform1f(U('dist'), dist); gl.uniform1f(U('t'), t); gl.uniform1f(U('hi'), ease((cur - 0.55) / 0.35)); gl.uniform1f(U('sa'), saOn * ease((cur - 0.35) / 0.4));
+    gl.uniform2f(U('res'), canvas.width, canvas.height); gl.uniform3f(U('view'), lon * R, lat * R, wide ? 0.46 : 0.7); gl.uniform1f(U('dist'), dist); gl.uniform1f(U('t'), t); gl.uniform1f(U('hi'), ease((cur - 0.5) / 0.35)); gl.uniform1f(U('sa'), saOn * ease((cur - 0.3) / 0.4));
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, 3);
     host.style.setProperty('--gk', ease((cur - 0.8) / 0.2).toFixed(3));
-    if (pin) { pin.style.setProperty('--px', `${(50 + (tx - 0.5) * 100 * k).toFixed(2)}%`); pin.style.setProperty('--py', `${(50 + (ty - 0.5) * 100 * k).toFixed(2)}%`); }
+    if (pin) {
+      const vz = wide ? 0.46 : 0.7, la = lat * R, lo = lon * R;
+      const ex = Math.cos(OK[1]) * Math.sin(OK[0]), ey = Math.sin(OK[1]), ez = Math.cos(OK[1]) * Math.cos(OK[0]);
+      /* n = rx(lat) * ry(-lon) * e, the inverse of the shader's R = ry(lon) * rx(-lat) */
+      const c1 = Math.cos(-lo), s1 = Math.sin(-lo); const ax = c1 * ex + s1 * ez, ay = ey, az = -s1 * ex + c1 * ez;
+      const c2 = Math.cos(la), s2 = Math.sin(la); const nx = ax, ny = c2 * ay - s2 * az, nz = s2 * ay + c2 * az;
+      const qx = nx / ((dist - nz) * vz), qy = ny / ((dist - nz) * vz);
+      const vx = (qx + sx) / asp, vy = qy + sy;
+      pin.style.setProperty('--px', `${((vx + 1) * 50).toFixed(2)}%`); pin.style.setProperty('--py', `${((1 - vy) * 50).toFixed(2)}%`);
+      pin.style.visibility = nz * dist > 1.02 ? '' : 'hidden';
+    }
     raf = requestAnimationFrame(frame);
   };
   const wake = () => { if (!raf && ready && seen && !dead) raf = requestAnimationFrame(frame); };

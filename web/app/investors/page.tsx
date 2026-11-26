@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { HeroArt } from '@/components/HeroArt';
 import Link from 'next/link';
 import { EnquiryForm } from '@/components/EnquiryForm';
 import { Arrow } from '@/components/Arrow';
@@ -35,7 +36,7 @@ export default function Page() {
   return (
     <>
       <section className="page-hero hero-ed">
-        <div className="he-bg" aria-hidden="true"><span className="he-buck" /><span className="he-rule" /></div>
+        <HeroArt animal="springbok" bird />
         <div className="wrap">
           <div className="eyebrow reveal">Partner with us</div>
           <h1 className="reveal" style={{ "--d": ".08s" }}>Agribusiness investment in Namibia, built on operating proof.</h1>

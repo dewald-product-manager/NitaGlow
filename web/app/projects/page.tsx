@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { HeroArt } from '@/components/HeroArt';
 import Link from 'next/link';
 import { Arrow } from '@/components/Arrow';
 import { NextUp } from '@/components/NextUp';
@@ -15,7 +16,7 @@ export default function Page() {
   return (
     <>
       <section className="page-hero hero-ed">
-        <div className="he-bg" aria-hidden="true"><span className="he-buck" /><span className="he-rule" /></div>
+        <HeroArt animal="buffalo" />
         <div className="wrap">
           <div className="eyebrow reveal">Projects</div>
           <h1 className="reveal" style={{ "--d": ".08s" }}>One method, <em>gap by gap.</em></h1>

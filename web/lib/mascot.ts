@@ -6,7 +6,7 @@ const clamp = (x: number, a: number, b: number) => Math.max(a, Math.min(b, x));
 
 export function initMascot(reduce: boolean): () => void {
   const el = document.querySelector<HTMLElement>('[data-turn]');
-  const hero = el?.closest<HTMLElement>('.hero');
+  const hero = el?.closest<HTMLElement>('.hero, .page-hero');
   if (!el || !hero || reduce) return () => {};
   let px = 0, py = 0, cx = 0, cy = 0, cs = 0, raf = 0;
   const frame = () => {

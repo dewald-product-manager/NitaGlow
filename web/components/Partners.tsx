@@ -57,7 +57,7 @@ export function PartnerMarquee() {
             {partners.map((p, i) => (
               <li className="sh-bay" key={p.name} style={{ '--x': `${SIGN_X[i]}%` } as React.CSSProperties}>
                 <i className="sh-lit" aria-hidden="true" />
-                <span className="sh-sign"><img src={asset(p.src)} alt={p.name} loading="lazy" decoding="async" /></span>
+                <span className="sh-sign"><img src={asset(p.src)} alt={p.name} decoding="async" /></span>
               </li>
             ))}
           </ul>

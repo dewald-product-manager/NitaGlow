@@ -283,6 +283,16 @@ export function initRoadmap(reduce: boolean): Cleanup {
     ask();
   };
   const handlers = tabs.map((t) => { const h = () => select(t.dataset.rm ?? ''); t.addEventListener('click', h); return h; });
+  /* the arrows either side of the bar step through the projects in turn, and bring the chosen tab into view */
+  const arrows = Array.from(root.querySelectorAll<HTMLButtonElement>('.rm-arr'));
+  const step = (e: Event) => {
+    const d = Number((e.currentTarget as HTMLElement).dataset.step ?? 1);
+    const i = tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true');
+    const next = tabs[(i + d + tabs.length) % tabs.length];
+    select(next.dataset.rm ?? '');
+    next.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduce ? 'auto' : 'smooth' });
+  };
+  arrows.forEach((a) => a.addEventListener('click', step));
   const keys = (e: Event) => {
     const ev = e as KeyboardEvent;
     const i = tabs.indexOf(document.activeElement as HTMLButtonElement);
@@ -307,6 +317,7 @@ export function initRoadmap(reduce: boolean): Cleanup {
     window.removeEventListener('resize', ask);
     cancelAnimationFrame(raf);
     tabs.forEach((t, i) => t.removeEventListener('click', handlers[i]));
+    arrows.forEach((a) => a.removeEventListener('click', step));
     tabBar?.removeEventListener('keydown', keys);
     root.classList.remove('live');
     scene?.destroy();
