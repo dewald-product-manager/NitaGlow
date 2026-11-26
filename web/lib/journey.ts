@@ -4,6 +4,7 @@
  */
 import { damper } from './motion';
 import { initScene } from './scene';
+import { Score } from './score';
 
 type Cleanup = () => void;
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
@@ -214,11 +215,15 @@ export function initRoadmap(reduce: boolean): Cleanup {
   let current = panes.find((p) => p.classList.contains('on')) ?? panes[0];
   let raf = 0;
   let lastPP = -1;
+  /* autoplay position (0..1) while the journey plays by itself; -1 while the scroll drives it */
+  let auto = -1;
+  let score: Score | null = null;
   const view = root.querySelector<HTMLElement>('[data-scene]');
   const scene = !reduce && view ? initScene(view) : null;
   const ease2 = damper(6.5);
   const setPP = (p: number) => {
     scene?.set(p);
+    score?.set(p);
     const q = Math.round(p * 1000) / 1000;
     if (q === lastPP) return;
     lastPP = q;
@@ -231,12 +236,13 @@ export function initRoadmap(reduce: boolean): Cleanup {
     if (!list) return;
     const vh = window.innerHeight;
     const r = list.getBoundingClientRect();
-    const s = ease2(clamp((vh * 0.6 - r.top) / Math.max(1, r.height), 0, 1), now);
+    const s = ease2(auto >= 0 ? auto : clamp((vh * 0.6 - r.top) / Math.max(1, r.height), 0, 1), now);
     if (s.moving) raf = requestAnimationFrame(paint);
     setPP(s.value);
     const stops = Array.from(list.querySelectorAll<HTMLElement>(':scope > li'));
     let last = -1;
-    stops.forEach((li, i) => { if (li.getBoundingClientRect().top < vh * 0.62) last = i; });
+    if (auto >= 0) last = Math.round(s.value * (stops.length - 1));
+    else stops.forEach((li, i) => { if (li.getBoundingClientRect().top < vh * 0.62) last = i; });
     stops.forEach((li, i) => li.classList.toggle('cur', i === last));
   };
   const paint = (now: number) => {
@@ -246,7 +252,7 @@ export function initRoadmap(reduce: boolean): Cleanup {
     if (!g) return;
     const r = scroll.getBoundingClientRect();
     const top = parseFloat(getComputedStyle(pin).top || '0');
-    const s = ease2(clamp(-(r.top - top) / Math.max(1, r.height - pin.offsetHeight), 0, 1), now);
+    const s = ease2(auto >= 0 ? auto : clamp(-(r.top - top) / Math.max(1, r.height - pin.offsetHeight), 0, 1), now);
     if (s.moving) raf = requestAnimationFrame(paint);
     const p = s.value;
     document.body.classList.toggle('stage-next', r.top < window.innerHeight * 0.25 && root.getBoundingClientRect().bottom > window.innerHeight * 0.6);
@@ -312,7 +318,96 @@ export function initRoadmap(reduce: boolean): Cleanup {
     window.addEventListener('resize', ask);
     ask();
   }
+
+  /* Play: the journey runs by itself at a calm, even pace, about six seconds a milestone, holds at the oasis, then
+     hands back to the scroll. Pressing again pauses it; any scroll, wheel, swipe or scrolling key takes back control. */
+  const playBox = reduce ? null : root.querySelector<HTMLElement>('[data-play]');
+  const pBtn = playBox?.querySelector<HTMLButtonElement>('.rp-btn') ?? null;
+  const pLab = playBox?.querySelector<HTMLElement>('.rp-label') ?? null;
+  const sBtn = playBox?.querySelector<HTMLButtonElement>('.rp-sound') ?? null;
+  const offPlay: (() => void)[] = [];
+  if (playBox && pBtn) {
+    playBox.hidden = false;
+    const DUR = 44;
+    let playing = false, autoRaf = 0, last = 0, holdUntil = 0, scrollAt = 0;
+    const state = () => {
+      const s = auto < 0 ? 'idle' : playing ? 'playing' : 'paused';
+      pBtn.dataset.state = s;
+      pBtn.setAttribute('aria-label', s === 'playing' ? 'Pause the journey' : 'Play the journey');
+      if (pLab) pLab.textContent = s === 'idle' ? 'Play the journey' : s === 'playing' ? 'Playing · scroll to take over' : 'Paused · scroll to continue';
+      root.classList.toggle('autoplay', auto >= 0);
+      playBox.style.setProperty('--rp', String(Math.max(0, auto)));
+    };
+    const reset = () => {
+      auto = -1; playing = false; last = 0;
+      cancelAnimationFrame(autoRaf); autoRaf = 0;
+      state(); ask();
+    };
+    const tick = (now: number) => {
+      autoRaf = 0;
+      if (auto < 0 || !playing) { last = 0; return; }
+      const dt = last ? Math.min(0.1, (now - last) / 1000) : 0;
+      last = now;
+      if (auto < 1) { auto = Math.min(1, auto + dt / DUR); if (auto >= 1) holdUntil = now + 3500; }
+      else if (now > holdUntil) { reset(); return; }
+      playBox.style.setProperty('--rp', auto.toFixed(4));
+      ask();
+      autoRaf = requestAnimationFrame(tick);
+    };
+    const press = () => {
+      if (auto < 0) { auto = 0; playing = true; scrollAt = window.scrollY; }
+      else playing = !playing;
+      last = 0;
+      state();
+      if (playing && !autoRaf) autoRaf = requestAnimationFrame(tick);
+    };
+    pBtn.addEventListener('click', press);
+    /* the reader takes back control */
+    const takeOver = () => { if (auto >= 0) reset(); };
+    const onScroll = () => { if (auto >= 0 && Math.abs(window.scrollY - scrollAt) > 24) reset(); };
+    const onKey = (e: KeyboardEvent) => { if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '].includes(e.key) && !(e.target as HTMLElement)?.closest?.('button, input, textarea, select')) takeOver(); };
+    window.addEventListener('wheel', takeOver, { passive: true });
+    window.addEventListener('touchmove', takeOver, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('keydown', onKey);
+    state();
+    offPlay.push(() => {
+      cancelAnimationFrame(autoRaf);
+      pBtn.removeEventListener('click', press);
+      window.removeEventListener('wheel', takeOver);
+      window.removeEventListener('touchmove', takeOver);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('keydown', onKey);
+      root.classList.remove('autoplay');
+      playBox.hidden = true;
+      auto = -1;
+    });
+  }
+  /* the score: generated in the browser, off until asked for, and only while the journey is on screen */
+  if (playBox && sBtn) {
+    const sLab = sBtn.querySelector('span');
+    const mark = (on: boolean) => {
+      sBtn.setAttribute('aria-pressed', String(on));
+      sBtn.setAttribute('aria-label', on ? 'Turn the score off' : 'Turn the score on');
+      if (sLab) sLab.textContent = on ? 'Score on' : 'Score off';
+    };
+    const toggle = async () => {
+      if (score?.on) { score.stop(); mark(false); return; }
+      score ??= new Score();
+      score.set(Math.max(0, lastPP));
+      /* one piece of music at a time: the film's soundtrack steps aside */
+      document.querySelector<HTMLButtonElement>('.sound-toggle[aria-pressed="true"]')?.click();
+      mark(await score.start());
+    };
+    sBtn.addEventListener('click', toggle);
+    const filmSound = (e: Event) => { if ((e.target as HTMLElement)?.closest?.('.sound-toggle') && score?.on) { score.stop(); mark(false); } };
+    document.addEventListener('click', filmSound);
+    const away = new IntersectionObserver(([e]) => { if (!e.isIntersecting && score?.on) { score.stop(); mark(false); } });
+    away.observe(root);
+    offPlay.push(() => { sBtn.removeEventListener('click', toggle); document.removeEventListener('click', filmSound); away.disconnect(); score?.destroy(); score = null; });
+  }
   return () => {
+    offPlay.forEach((f) => f());
     window.removeEventListener('scroll', ask);
     window.removeEventListener('resize', ask);
     cancelAnimationFrame(raf);

@@ -1,7 +1,7 @@
 import { asset } from '@/lib/site';
 import Link from 'next/link';
 import { Wordmark } from './Brand';
-import { BUCK_EYE, BUCK_PATH } from './Symbol';
+import { BUCK_SOLID } from './Symbol';
 import { Arrow } from './Arrow';
 
 /** A footer link whose label rolls up and is replaced by a copy on hover. */
@@ -98,20 +98,13 @@ export function Footer() {
         <svg viewBox="0 0 1090 300" focusable="false">
           <defs>
             <mask id="ftType" maskUnits="userSpaceOnUse" x="-5" y="65" width="792" height="239"><image href={asset('/assets/img/oribi-type.png')} x="-5" y="65" width="792" height="239" /></mask>
-            <linearGradient id="ftWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#7cc4f4" /><stop offset="0.55" stopColor="#2a86d4" /><stop offset="1" stopColor="#0c5aa6" /></linearGradient>
-            <linearGradient id="ftDrop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#4fa3e3" /><stop offset="1" stopColor="#1290dc" /></linearGradient>
-            <linearGradient id="ftLeaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#82c63f" /><stop offset="1" stopColor="#4f9e26" /></linearGradient>
+            <linearGradient id="ftInk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#c8d6e6" stopOpacity="0.2" /><stop offset="0.55" stopColor="#8fa6c0" stopOpacity="0.11" /><stop offset="1" stopColor="#5d7896" stopOpacity="0.04" /></linearGradient>
           </defs>
           <g mask="url(#ftType)">
-            <rect x="-5" y="0" width="800" height="320" className="fg-dry" />
-            <g className="fg-water" transform="translate(0 45)">
-              <path className="fg-w2" d="M-400 18C-300 -8 -200 44 -100 18S100 -8 200 18S400 44 500 18S700 -8 800 18S1000 44 1100 18S1300 -8 1400 18V420H-400Z" />
-              <path className="fg-w1" d="M-400 24C-320 4 -240 44 -160 24S0 4 80 24S240 44 320 24S480 4 560 24S720 44 800 24S960 4 1040 24S1200 44 1280 24V420H-400Z" fill="url(#ftWater)" />
-            </g>
+            <rect x="-5" y="0" width="800" height="320" fill="url(#ftInk)" />
           </g>
           <g transform="translate(803 -32.9) scale(3.395)">
-            <mask id="ftEye"><rect width="100" height="100" fill="#fff" /><circle {...BUCK_EYE} fill="#000" /></mask>
-            <path className="fg-buck" d={BUCK_PATH} fill="url(#ftWater)" mask="url(#ftEye)" />
+            <path className="fg-buck" d={BUCK_SOLID} fillRule="evenodd" fill="url(#ftInk)" />
           </g>
         </svg>
       </div>

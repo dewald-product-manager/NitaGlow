@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { Mark, type MarkId } from './Mark';
 import { MilestoneIcon } from './MilestoneIcon';
 import { Scene } from './SceneLand';
@@ -55,6 +56,20 @@ export function NextRoadmap({ plain = false }: { plain?: boolean }) {
       <div className="rm-scroll">
         <div className="rm-pin">
           {!plain && <Scene />}
+          {!plain && (
+            <div className="rm-play" data-play hidden>
+              <button type="button" className="rp-btn" aria-label="Play the journey" data-state="idle">
+                <svg className="rp-ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" pathLength="1" /></svg>
+                <svg className="rp-i play" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg>
+                <svg className="rp-i pause" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5.5v13M16 5.5v13" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" /></svg>
+              </button>
+              <span className="rp-label" aria-live="polite">Play the journey</span>
+              <button type="button" className="rp-sound" aria-pressed="false" aria-label="Turn the score on">
+                <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M9 17.5V6l10-2v11.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /><circle cx="6.5" cy="17.5" r="2.5" fill="none" stroke="currentColor" strokeWidth="1.6" /><circle cx="16.5" cy="15.5" r="2.5" fill="none" stroke="currentColor" strokeWidth="1.6" /></svg>
+                <span>Score off</span>
+              </button>
+            </div>
+          )}
           {projects.map((p) => {
             const g = plain ? river(p.steps.length) : geometry(p.steps.length);
             const cur = p.steps[p.now];
@@ -66,6 +81,12 @@ export function NextRoadmap({ plain = false }: { plain?: boolean }) {
                     <span className="rm-pill" data-s={live(p.status)}>{p.status}</span>
                     <h3>{p.name}</h3>
                     <p>{p.summary}</p>
+                    {plain && (
+                      <Link className="rm-go" href={p.id === 'farm' ? '/flagship' : `#${p.id}`}>
+                        <span>Take me to project</span>
+                        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                      </Link>
+                    )}
                   </div>
                   <div className="rm-now" aria-hidden="true">
                     <div className="rn-top">

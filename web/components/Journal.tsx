@@ -95,9 +95,12 @@ export function Journal({ entries }: { entries: Entry[] }) {
       {entries.map((a, i) => (
         <Fragment key={a.slug}>
         {i > 0 && <WhiteboardStrip n={1} />}
-        <article className="jr-sheet" style={{ '--j': i } as CSSProperties}>
-          <span className="jr-tape" aria-hidden="true" />
-          <span className="jr-tape b" aria-hidden="true" />
+        <article className={`jr-sheet${i % 2 ? ' mag' : ' taped'}`} style={{ '--j': i } as CSSProperties}>
+          {i % 2 ? (
+            <><span className="jr-mag l" aria-hidden="true" /><span className="jr-mag r" aria-hidden="true" /></>
+          ) : (
+            <span className="jr-tape" aria-hidden="true"><i /></span>
+          )}
           <div className="jr-plate">{i === 0 ? <Loop /> : <Breath />}</div>
           <div className="jr-text">
             <span className="jr-no">Plate {String(i + 1).padStart(2, '0')} · {a.date}</span>

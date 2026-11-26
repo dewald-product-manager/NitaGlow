@@ -10,13 +10,13 @@ const pad = (n: number) => String(n).padStart(2, '0');
 const CHAPTERS = ['/', '/about', '/projects', '/flagship', '/market', '/investors', '/resources', '/contact'];
 
 const FRAMES = [
-  { img: 'beds-wide', title: 'Greens', note: 'Lettuce in raft beds under the greenhouse roof.', pos: '50% 50%', w: 1200, h: 675 },
-  { img: 'cos-roots', title: 'Roots', note: 'Cos lettuce, roots straight into the water.', pos: '50% 40%', w: 540, h: 1200 },
-  { img: 'tilapia-school', title: 'Fish', note: 'Tilapia feed the plants through the same water.', pos: '50% 50%', w: 1200, h: 800 },
-  { img: 'herbs-shelf', title: 'Herbs', note: 'Fresh herbs, cut and packed to order.', pos: '50% 50%', w: 1200, h: 900 },
-  { img: 'harvest-crates', title: 'Harvest', note: 'Crates leave the farm the day they are cut.', pos: '50% 50%', w: 1200, h: 900 },
-  { img: 'batch-portrait', title: 'Growers', note: 'Every batch is signed for by the grower.', pos: '50% 12%', w: 800, h: 1200 },
-  { img: 'farm-illustration', title: 'The farm', note: 'Okahandja from the air: bays, water, packhouse, solar.', pos: '50% 50%', w: 1200, h: 629 },
+  { img: 'beds-wide', title: 'Greens', note: 'Lettuce in raft beds under the greenhouse roof.', pos: '50% 50%', w: 1200, h: 675, full: 1920 },
+  { img: 'cos-roots', title: 'Roots', note: 'Cos lettuce, roots straight into the water.', pos: '50% 40%', w: 540, h: 1200, full: 900 },
+  { img: 'tilapia-hands', title: 'Fish', note: 'Mozambique tilapia: they feed the plants through the same water.', pos: '50% 45%', w: 1200, h: 960, full: 2200 },
+  { img: 'herbs-shelf', title: 'Herbs', note: 'Fresh herbs, cut and packed to order.', pos: '50% 50%', w: 1200, h: 900, full: 1620 },
+  { img: 'harvest-crates', title: 'Harvest', note: 'Crates leave the farm the day they are cut.', pos: '50% 50%', w: 1200, h: 900, full: 1920 },
+  { img: 'batch-portrait', title: 'Growers', note: 'Every batch is signed for by the grower.', pos: '50% 12%', w: 800, h: 1200, full: 1400 },
+  { img: 'farm-illustration', title: 'The farm', note: 'Okahandja from the air: bays, water, packhouse, solar.', pos: '50% 50%', w: 1200, h: 629, full: 1920 },
 ] as const;
 
 export function NextUp({ href, title }: { href: string; title: string; land?: string }) {
@@ -56,6 +56,8 @@ export function NextUp({ href, title }: { href: string; title: string; land?: st
               <button className="fx-p" type="button" aria-expanded={i === 0} aria-label={`${f.title}. ${f.note}`}>
                 <img
                   src={asset(`/assets/img/${f.img}-900.webp`)}
+                  srcSet={`${asset(`/assets/img/${f.img}-900.webp`)} ${f.w}w, ${asset(`/assets/img/${f.img}.webp`)} ${f.full}w`}
+                  sizes="(max-width: 860px) 100vw, 60vw"
                   alt=""
                   width={f.w}
                   height={f.h}

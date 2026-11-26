@@ -50,9 +50,14 @@ void main(){
     lit+=vec3(1.,.95,.86)*glint*.9+vec3(.55,.7,.9)*pow(max(dot(n,H),0.),12.)*water*.1*day;
     /* a warm band along the terminator */
     lit+=vec3(.35,.12,.03)*smoothstep(.25,0.,abs(dn-.02))*.12*alb;
-    float ed=clamp(length(vec2(dFdx(m.g),dFdy(m.g)))*3.,0.,1.)*hi;float es=clamp(length(vec2(dFdx(m.r),dFdy(m.r)))*2.2,0.,1.)*hi;
-    lit+=vec3(1.,.82,.45)*es*.75*(.4+.6*day);
-    lit+=vec3(1.,1.,.94)*m.b*(.05+.22*m.r)*hi*day+vec3(.80,.96,.52)*ed*(.6+.2*sin(t*2.2));
+    /* borders as fine anti-aliased contours of the masks: a hairline gold edge round SADC with a faint halo, a lit line round
+       Namibia, quiet hairlines between the countries; all fade out towards the rim so the limb stays clean */
+    float rim=smoothstep(.12,.42,max(dot(n,-rd),0.));
+    float fwr=max(fwidth(m.r),1e-4),fwg=max(fwidth(m.g),1e-4);
+    float es=(1.-smoothstep(0.,fwr*1.1,abs(m.r-.5)))*hi*rim;float esh=(1.-smoothstep(0.,fwr*4.,abs(m.r-.5)))*hi*rim;
+    float ed=(1.-smoothstep(0.,fwg*1.1,abs(m.g-.5)))*hi*rim;
+    lit+=vec3(1.,.84,.5)*(es*.62+esh*.1)*(.45+.55*day);
+    lit+=vec3(1.,1.,.94)*smoothstep(.35,.9,m.b)*(.025+.1*m.r)*hi*day*rim+vec3(.84,.97,.6)*ed*(.62+.14*sin(t*2.2));
     vec3 cc=vec3(.95,.97,1.)*(.04+1.1*smoothstep(-.12,.4,dn));lit=mix(lit,cc,cl*.92);
     /* the atmosphere over the surface: thicker towards the limb, blue in day, deep on the night side */
     float fr=pow(1.-max(dot(n,-rd),0.),2.6);lit=mix(lit,vec3(.36,.60,1.)*(.08+.85*smoothstep(-.2,.6,dn)),fr*.62);

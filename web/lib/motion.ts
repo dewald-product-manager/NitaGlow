@@ -322,15 +322,7 @@ export function initMotion(reduce: boolean): Cleanup {
     off.push(() => { shelf.classList.remove('wired'); bays.forEach((b) => b.classList.remove('lit')); });
   });
 
-  /* the footer mark: water rises in the lettering as the end of the page comes into view */
-  all('.ft-giant').forEach((g) => {
-    g.classList.add('live');
-    add(g, (r, vh) => clamp((vh - r.top) / (r.height * 1.05), 0, 1), (p) => {
-      g.style.setProperty('--fw', p.toFixed(4));
-      g.classList.toggle('in', p > 0.45);
-    });
-    off.push(() => g.classList.remove('live', 'in'));
-  });
+  /* the footer mark is still: a quiet engraved finish, no water */
 
   /* steppers: a channel of water runs from step to step, and a leaf opens at each one it reaches */
   all('.stepper').forEach((st) => {

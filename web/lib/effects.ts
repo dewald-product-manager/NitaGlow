@@ -11,10 +11,8 @@ import { initSheets, initTilt, initReel, initFooterLight } from './polish';
 import { initHeadings, initSectionIndex, initAmbient } from './lux';
 import { initJourney, initProofStage, initRoadmap } from './journey';
 import { initMotion } from './motion';
-import { initFootWater } from './footwater';
 import { initGlobe } from './globe';
 import { initMascot } from './mascot';
-import { initCtaWater } from './ctawater';
 /** the hero film is cut on a 97.5 bpm bar grid; the song runs at 98 bpm, so the film plays about 0.5% faster while the music is on */
 const FILM_BAR = (4 * 60) / 97.5;
 
@@ -842,10 +840,8 @@ export function initEffects(): Cleanup {
   disposers.push(initProofStage(reduce));
   disposers.push(initRoadmap(reduce));
   disposers.push(initMotion(reduce));
-  disposers.push(initFootWater(reduce));
   disposers.push(initGlobe(reduce));
   disposers.push(initMascot(reduce));
-  disposers.push(initCtaWater(reduce));
   disposers.push(initReel(reduce));
   disposers.push(initFooterLight(reduce, finePointer));
   disposers.push(initEnquiryForm());
