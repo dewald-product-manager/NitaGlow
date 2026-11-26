@@ -22,6 +22,7 @@ export function CtaBand({
   children,
   primary = { href: '/contact?as=investor#enquiry', label: 'Talk to us about a project' },
   secondary,
+  image = 'tilapia-school-900.webp',
 }: {
   number?: string;
   label?: string;
@@ -29,9 +30,10 @@ export function CtaBand({
   children: ReactNode;
   primary?: Action;
   secondary?: Action;
+  image?: string;
 }) {
   return (
-    <section className="cta-end cta-full" style={{ '--cb': `url(${asset('/assets/img/tilapia-school-900.webp')})` } as React.CSSProperties}>
+    <section className="cta-end cta-full" style={{ '--cb': `url(${asset(`/assets/img/${image}`)})` } as React.CSSProperties}>
       <span className="cb-bg" aria-hidden="true" />
       <span className="cb-light" aria-hidden="true" />
       <div className="wrap cb-in">

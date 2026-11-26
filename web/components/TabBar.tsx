@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { asset } from '@/lib/site';
+import { Buck } from './Symbol';
 import { NavIcon } from './NavIcon';
 
 /** App-style bottom bar on phones: the four places most visitors want, with the Oribi mark in the middle as the way to partner with us. */
@@ -16,7 +16,7 @@ export function TabBar() {
       </Link>
       <Link className="tab-cta" href="/investors" data-nav="/investors" aria-label="Partner with us">
         <span className="tab-cta-dot" aria-hidden="true">
-          <img src={asset('/assets/img/oribi-icon.png')} alt="" width={30} height={30} />
+          <Buck size={24} className="tab-buck" />
         </span>
         <span>Partner</span>
       </Link>

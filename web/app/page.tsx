@@ -158,7 +158,7 @@ export default function Page() {
           <p className="reveal" style={{ marginTop: "28px" }}><Link className="clink" href="/resources"><span>All coverage, plus our own articles</span><Arrow /></Link></p>
         </div>
       </section>
-      <CtaBand label="Start here" title={<>Have a project, or the means to build one? <em>Talk to us.</em></>} secondary={{ href: "/projects", label: "See the projects" }}>
+      <CtaBand image="tex-lettuce-green.webp" label="Start here" title={<>Have a project, or the means to build one? <em>Talk to us.</em></>} secondary={{ href: "/projects", label: "See the projects" }}>
         Participation is discussed privately, one conversation at a time. Tell us who you are and what you are looking at, and a member of the Oribi team will reply personally.
       </CtaBand>
       <NextUp href="/about" title="Who we are, and how we work" />

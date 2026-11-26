@@ -6,13 +6,14 @@
  * the graphics card, or for reduced motion, the drawn mark underneath stays as it is.
  */
 import { asset } from './site';
+import { BUCK_EYE, BUCK_PATH } from '@/components/Symbol';
 
 const TW = 2400, TH = 720; /* the texture: the mark with room around it, so no edge ever touches it */
 const VQ = `#version 300 es
 out vec2 v;void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);v=p;gl_Position=vec4(p*2.-1.,0,1);}`;
 const SIM = `#version 300 es
 precision highp float;in vec2 v;out vec4 o;uniform sampler2D s;uniform vec2 px;uniform vec4 drop;
-void main(){vec4 c=texture(s,v);float n=(texture(s,v+vec2(px.x,0)).r+texture(s,v-vec2(px.x,0)).r+texture(s,v+vec2(0,px.y)).r+texture(s,v-vec2(0,px.y)).r)*.5-c.g;n*=.991;
+void main(){vec4 c=texture(s,v);float n=(texture(s,v+vec2(px.x,0)).r+texture(s,v-vec2(px.x,0)).r+texture(s,v+vec2(0,px.y)).r+texture(s,v-vec2(0,px.y)).r)*.5-c.g;n*=.9945;
  vec2 d=(v-drop.xy)*vec2(px.y/px.x,1.);float r=length(d);n+=drop.w*exp(-r*r/(drop.z*drop.z));o=vec4(n,c.r,0,1);}`;
 const SHOW = `#version 300 es
 precision highp float;in vec2 v;out vec4 o;uniform sampler2D s,L;uniform vec2 px;uniform float t,rev;
@@ -25,13 +26,13 @@ void main(){float h=H(v);vec2 g=vec2(H(v+vec2(px.x,0))-H(v-vec2(px.x,0)),H(v+vec
  vec3 Ld=normalize(vec3(-.35,.55,.76));float sp=pow(max(dot(reflect(-Ld,N),vec3(0,0,1)),0.),80.);
  /* the lettering: deep water, brighter towards the surface, with caustic light moving through it */
  float y=smoothstep(.12,.92,v.y+N.y*.45);vec3 ink=mix(vec3(.06,.30,.70),vec3(.42,.78,1.),y);
- ink+=vec3(.55,.85,1.)*c*.55+vec3(.9,.97,1.)*sp*.8;
+ ink+=vec3(.55,.85,1.)*c*.32+vec3(.9,.97,1.)*sp*.55;
  /* the icon: its own colours, only a glint of the water on top */
  vec3 icc=l.rgb+vec3(1.)*sp*.35;
  vec3 logo=mix(ink,icc,ic);float la=l.a;
  /* the water across the band: caustics and glints, fading out towards the edges of the band */
  float e=smoothstep(0.,.10,v.x)*smoothstep(1.,.90,v.x)*smoothstep(0.,.18,v.y)*smoothstep(1.,.82,v.y);
- float wa=clamp(c*.30+sp*.45+abs(h)*.6,0.,.55)*e;vec3 wc=vec3(.50,.78,1.);
+ float wa=clamp(c*.18+sp*.30+abs(h)*.35,0.,.4)*e;vec3 wc=vec3(.50,.78,1.);
  vec3 col=logo*la+wc*wa*(1.-la);float a=max(la,wa);
  float k=clamp(rev*1.2,0.,1.);o=vec4(col*k,a*k);}`;
 
@@ -54,22 +55,16 @@ export function initFootWater(reduce: boolean): () => void {
   let ready = false, dead = false, raf = 0, seen = false, rev = 0, t0 = 0, introDone = false, lastPoke = 0;
   const poke = (t: number) => { lastPoke = t; };
   /* where the icon's centre falls in the texture, for the first drop */
-  const IX = (120 + 1584 + 84 + 236) / TW, IY = 1 - 360 / TH;
+  const IX = 2078 / TW, IY = 1 - 301 / TH;
 
-  /* the mark drawn once to a texture: lettering in alpha, the icon in colour (a flag in blue marks dark icon pixels) */
+  /* the mark drawn once to a texture, all in alpha so the lettering and the buck fill with the same water */
   const draw = async () => {
-    const [type, icon] = await Promise.all(['/assets/img/oribi-type.png', '/assets/img/oribi-icon.png'].map((u) => new Promise<HTMLImageElement>((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = asset(u); })));
+    const type = await new Promise<HTMLImageElement>((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = asset('/assets/img/oribi-type.png'); });
     const c = document.createElement('canvas'); c.width = TW; c.height = TH; const x = c.getContext('2d')!;
     x.drawImage(type, 120, 120, 1584, 478);
-    const flag = document.createElement('canvas'); flag.width = TW; flag.height = TH; const y = flag.getContext('2d')!;
-    const cx = 120 + 1584 + 84 + 236, cy = 360;
-    y.fillStyle = '#fff'; y.beginPath(); y.arc(cx, cy, 236, 0, Math.PI * 2); y.fill(); y.globalCompositeOperation = 'source-atop'; y.drawImage(icon, cx - 236, cy - 236, 472, 472);
-    const a = x.getImageData(0, 0, TW, TH), b = y.getImageData(0, 0, TW, TH);
-    for (let i = 0; i < a.data.length; i += 4) {
-      const ia = b.data[i + 3];
-      if (ia > 0) { a.data[i] = b.data[i]; a.data[i + 1] = b.data[i + 1]; a.data[i + 2] = Math.max(b.data[i + 2], b.data[i] + b.data[i + 1] + b.data[i + 2] < 8 ? 8 : 0); a.data[i + 3] = ia; }
-      else { a.data[i] = 0; a.data[i + 1] = 0; a.data[i + 2] = 0; }
-    }
+    x.save(); x.translate(1775, -28); x.scale(6.32, 6.32); x.fillStyle = '#fff'; x.fill(new Path2D(BUCK_PATH)); x.globalCompositeOperation = 'destination-out'; x.beginPath(); x.arc(BUCK_EYE.cx, BUCK_EYE.cy, BUCK_EYE.r, 0, Math.PI * 2); x.fill(); x.restore();
+    const a = x.getImageData(0, 0, TW, TH);
+    for (let i = 0; i < a.data.length; i += 4) { a.data[i] = 0; a.data[i + 1] = 0; a.data[i + 2] = 0; }
     gl.bindTexture(gl.TEXTURE_2D, logo); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, new ImageData(a.data, TW, TH)); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     ready = true; host.classList.add('wet'); size(); wake();
   };
@@ -82,8 +77,8 @@ export function initFootWater(reduce: boolean): () => void {
   const frame = (now: number) => {
     raf = 0; if (dead || !ready || !seen) return;
     if (!t0) t0 = now; const t = (now - t0) / 1000;
-    rev = Math.min(1, rev + 0.015);
-    if (!introDone && t > 0.3) { introDone = true; poke(t); drops.push([IX, IY, .06, .38], [IX, IY, .024, -.22]); }
+    rev = Math.min(1, rev + 0.008);
+    if (!introDone && t > 0.3) { introDone = true; poke(t); drops.push([IX, IY, .016, .42]); }
     if (drops.length) lastPoke = t;
     /* nothing moves by default: once the water has settled, drawing stops until the next scroll-in or touch */
     if (introDone && t - lastPoke > 6) { raf = 0; t0 = 0; lastPoke = -1; return; }
@@ -97,13 +92,13 @@ export function initFootWater(reduce: boolean): () => void {
   let lastP = 0;
   const move = (e: PointerEvent) => {
     const r = canvas.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width, y = 1 - (e.clientY - r.top) / r.height; const n = performance.now();
-    if (x < 0 || x > 1 || y < 0 || y > 1 || n - lastP < 40) return; lastP = n; drops.push([x, y, .02, .07]); wake();
+    if (x < 0 || x > 1 || y < 0 || y > 1 || n - lastP < 40) return; lastP = n; drops.push([x, y, .010, .05]); wake();
   };
-  const tap = (e: PointerEvent) => { const r = canvas.getBoundingClientRect(); drops.push([(e.clientX - r.left) / r.width, 1 - (e.clientY - r.top) / r.height, .035, .3]); wake(); };
+  const tap = (e: PointerEvent) => { const r = canvas.getBoundingClientRect(); drops.push([(e.clientX - r.left) / r.width, 1 - (e.clientY - r.top) / r.height, .014, .3]); wake(); };
   canvas.className = 'fw-canvas'; canvas.setAttribute('aria-hidden', 'true'); host.appendChild(canvas);
   host.addEventListener('pointermove', move); host.addEventListener('pointerdown', tap);
   /* each time the mark scrolls into view, one soft drop falls on the icon */
-  const io = new IntersectionObserver(([e]) => { const was = seen; seen = e.isIntersecting; if (seen && !ready) draw().catch(() => {}); if (seen && !was && ready && introDone) { drops.push([IX, IY, .06, .3]); } wake(); }, { threshold: 0.35 });
+  const io = new IntersectionObserver(([e]) => { const was = seen; seen = e.isIntersecting; if (seen && !ready) draw().catch(() => {}); if (seen && !was && ready && introDone) { drops.push([IX, IY, .016, .3]); } wake(); }, { threshold: 0.35 });
   io.observe(host);
   const ro = new ResizeObserver(() => { if (ready) size(); }); ro.observe(host);
   return () => { dead = true; cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); host.removeEventListener('pointermove', move); host.removeEventListener('pointerdown', tap); canvas.remove(); host.classList.remove('wet'); };

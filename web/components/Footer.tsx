@@ -1,6 +1,7 @@
 import { asset } from '@/lib/site';
 import Link from 'next/link';
 import { Wordmark } from './Brand';
+import { BUCK_EYE, BUCK_PATH } from './Symbol';
 import { Arrow } from './Arrow';
 
 /** A footer link whose label rolls up and is replaced by a copy on hover. */
@@ -108,12 +109,9 @@ export function Footer() {
               <path className="fg-w1" d="M-400 24C-320 4 -240 44 -160 24S0 4 80 24S240 44 320 24S480 4 560 24S720 44 800 24S960 4 1040 24S1200 44 1280 24V420H-400Z" fill="url(#ftWater)" />
             </g>
           </g>
-          <g transform="translate(832 20) scale(1.245)">
-            <circle className="fg-disc" cx="96" cy="96" r="94" />
-            <g className="fg-rings"><ellipse cx="92" cy="152" rx="20" ry="5" /><ellipse cx="92" cy="152" rx="20" ry="5" /></g>
-            <path className="fg-drop" d="M97.5 30.2C91 36 84 45 78 52.5C71 62 66 69 62 76.2C56 87 50 100 48.8 112.8L49.200 119.200C56 118.600 64 119.500 70.800 122C79 126 86 135 89.800 145C93 137 97 133 103.800 128C112 122 124 118.600 145.500 119.800C146.500 112 143 100 139.800 91.200C134 78 127 67 119.800 57.200C112 47 104 37 97.500 30.200Z" fill="url(#ftDrop)" />
-            <path className="fg-leaf l" d="M45.200 123C48 132 53 139.500 59.200 145.800C66 151.500 76 152.800 84.800 149.800C78 141 70 133 60.200 128.800C70 130.500 79 138 87 146.500C85 138 78 129 71 125C63 121.500 54 121 45.200 123Z" fill="url(#ftLeaf)" />
-            <path className="fg-leaf r" d="M146 123.500C139 121.600 126 121.500 116.500 124.200C108 127 101 134 96.200 140C92 147 90 152 89.200 156.200C93 152 97 147.500 101 143.800C108 138 116 133 125.800 130.200C115 136 104 144 92.500 159.500C100 162.500 111 162 123.800 156.500C133 151 141 140 146 123.500Z" fill="url(#ftLeaf)" />
+          <g transform="translate(828 -10) scale(2.86)">
+            <mask id="ftEye"><rect width="100" height="100" fill="#fff" /><circle {...BUCK_EYE} fill="#000" /></mask>
+            <path className="fg-buck" d={BUCK_PATH} fill="url(#ftWater)" mask="url(#ftEye)" />
           </g>
         </svg>
       </div>

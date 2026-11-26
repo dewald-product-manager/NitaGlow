@@ -14,8 +14,8 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <>
-      <section className="page-hero has-img">
-        <div className="bg" data-parallax="0.1"><img src={asset("/assets/img/farm-illustration.webp")} srcSet={`${asset("/assets/img/farm-illustration-900.webp")} 1200w, ${asset("/assets/img/farm-illustration.webp")} 1600w`} sizes="100vw" alt="Illustration of the Okahandja farm from the air: the aquaponic greenhouse, net house, water storage under net, packhouse and solar field in the bushveld" fetchPriority="high" decoding="async" /></div>
+      <section className="page-hero hero-ed">
+        <div className="he-bg" aria-hidden="true"><span className="he-buck" /><span className="he-rule" /></div>
         <div className="wrap">
           <div className="eyebrow reveal">Projects</div>
           <h1 className="reveal" style={{ "--d": ".08s" }}>One method, <em>gap by gap.</em></h1>

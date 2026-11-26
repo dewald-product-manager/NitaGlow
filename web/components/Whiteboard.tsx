@@ -69,11 +69,39 @@ export function WhiteboardFrame() {
     <div className="wb-board" aria-hidden="true">
       <svg width="0" height="0" style={{ position: 'absolute' }}>
         <defs>
-          <filter id="wbInk" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" /><feDisplacementMap in="SourceGraphic" scale="1.6" /></filter>
+          {/* marker ink: the edge of each stroke a little wobbly, the ink pooling darker at the edges and thinner in the middle */}
+          <filter id="wbInk" x="-5%" y="-20%" width="110%" height="140%">
+            <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="t" />
+            <feDisplacementMap in="SourceGraphic" in2="t" scale="1.4" result="d" />
+            <feMorphology in="d" operator="erode" radius=".6" result="core" />
+            <feComposite in="d" in2="core" operator="out" result="rim" />
+            <feTurbulence type="fractalNoise" baseFrequency="2.2 .35" numOctaves="2" seed="9" result="streak" />
+            <feColorMatrix in="streak" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -.9 1.25" result="cov" />
+            <feComposite in="core" in2="cov" operator="in" result="core2" />
+            <feMerge><feMergeNode in="core2" /><feMergeNode in="rim" /><feMergeNode in="rim" /></feMerge>
+          </filter>
           <marker id="wbArr" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="9" markerHeight="9" orient="auto"><path d="M1 1L10 6L1 11" fill="none" stroke="#1f5fae" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></marker>
         </defs>
       </svg>
-      <span className="wb-tray"><i className="b" /><i className="k" /><i className="r" /><i className="g" /><b /></span>
+      <span className="wb-tray">
+        {(['#1f5fae', '#22262b', '#c2312a', '#2b7a3a'] as const).map((c, i) => (
+          <svg key={c} className="wb-pen" viewBox="0 0 220 34" style={{ left: `${6 + i * 9.5}%`, rotate: `${[-1.5, 2, -0.8, 1.2][i]}deg` }} aria-hidden="true">
+            <defs>
+              <linearGradient id={`wbBar${i}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ffffff" /><stop offset=".35" stopColor="#eef0f2" /><stop offset=".7" stopColor="#c9ced3" /><stop offset="1" stopColor="#9aa1a8" /></linearGradient>
+              <linearGradient id={`wbCap${i}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity=".55" /><stop offset=".3" stopColor={c} /><stop offset="1" stopColor="#000" stopOpacity=".35" /></linearGradient>
+            </defs>
+            <ellipse cx="112" cy="31" rx="104" ry="3" fill="rgba(0,0,0,.22)" />
+            <path d="M6 9H150V27H6C3 27 2 24 2 18S3 9 6 9Z" fill={`url(#wbBar${i})`} />
+            <rect x="34" y="9" width="64" height="18" fill={c} opacity=".9" />
+            <rect x="34" y="9" width="64" height="18" fill={`url(#wbCap${i})`} opacity=".55" />
+            <path d="M150 7H196C202 7 206 12 206 18S202 29 196 29H150Z" fill={c} />
+            <path d="M150 7H196C202 7 206 12 206 18S202 29 196 29H150Z" fill={`url(#wbCap${i})`} />
+            <rect x="160" y="3" width="30" height="5" rx="2" fill={c} />
+            <path d="M150 7V29" stroke="rgba(0,0,0,.25)" strokeWidth="1.5" />
+          </svg>
+        ))}
+        <span className="wb-eraser"><i /></span>
+      </span>
     </div>
   );
 }

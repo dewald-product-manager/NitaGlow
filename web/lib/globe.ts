@@ -106,7 +106,7 @@ export function initGlobe(reduce: boolean): () => void {
     if (saOn > 0) saOn = Math.min(1, saOn + 0.03);
     const spin = (1 - k) * (t * 4);
     const lon = (-38 + spin) * (1 - k) + 17.5 * k, lat = 8 * (1 - k) + -22.5 * k;
-    const dist = 3.7 - 1.75 * ease((cur - 0.25) / 0.75);
+    const dist = 4.2 - 1.75 * ease((cur - 0.25) / 0.75);
     /* where Namibia settles: left of the card on wide screens, near the top on phones */
     const asp = canvas.width / canvas.height, wide = window.innerWidth > 860, tx = wide ? 0.27 : 0.5, ty = wide ? 0.5 : 0.24;
     const sx = (tx * 2 - 1) * asp * k, sy = (1 - ty * 2) * k;

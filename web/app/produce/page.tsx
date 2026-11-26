@@ -206,7 +206,7 @@ export default function Page() {
           </div>
         </div>
       </section>
-      <CtaBand label="For buyers" title={<>Stock Oribi <em>in your store.</em></>} primary={{ href: "/supply", label: "Supply enquiry" }} secondary={{ href: "/contact?as=off-taker#enquiry", label: "Contact sales" }}>
+      <CtaBand image="greenhouse-rows.webp" label="For buyers" title={<>Stock Oribi <em>in your store.</em></>} primary={{ href: "/supply", label: "Supply enquiry" }} secondary={{ href: "/contact?as=off-taker#enquiry", label: "Contact sales" }}>
         Weekly programmes for retailers, wholesalers and kitchens, packed to your specification and delivered from 70 kilometres away.
       </CtaBand>
       <NextUp href="/supply" title="Supply: a local partner you can plan around" />

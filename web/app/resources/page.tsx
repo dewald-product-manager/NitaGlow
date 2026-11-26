@@ -41,8 +41,8 @@ const reading = [
 export default function Page() {
   return (
     <>
-      <section className="page-hero has-img">
-        <div className="bg" data-parallax="0.1"><img src={asset('/assets/img/greenhouse-rows.webp')} alt="Inside a greenhouse bay: raft beds of green and red lettuce under the shade roof" fetchPriority="high" /></div>
+      <section className="page-hero hero-ed">
+        <div className="he-bg" aria-hidden="true"><span className="he-buck" /><span className="he-rule" /></div>
         <div className="wrap">
           <div className="eyebrow reveal">Resources</div>
           <h1 className="reveal" style={{ '--d': '.08s' }}>Read up before <em>you visit.</em></h1>
@@ -100,7 +100,7 @@ export default function Page() {
           </ul>
         </div>
       </section>
-      <CtaBand label="Next step" title={<>Rather see it <em>for yourself?</em></>} secondary={{ href: '/contact', label: 'Arrange a visit' }}>
+      <CtaBand image="spinach-greenhouse.webp" label="Next step" title={<>Rather see it <em>for yourself?</em></>} secondary={{ href: '/contact', label: 'Arrange a visit' }}>
         Reading only goes so far. Start a conversation, or come and walk the greenhouse at Okahandja.
       </CtaBand>
       <NextUp href="/contact" title="Contact the team" />

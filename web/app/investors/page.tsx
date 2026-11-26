@@ -34,8 +34,8 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <>
-      <section className="page-hero has-img">
-        <div className="bg" data-parallax="0.1"><img src={asset("/assets/img/farm-illustration.webp")} srcSet={`${asset("/assets/img/farm-illustration-900.webp")} 1200w, ${asset("/assets/img/farm-illustration.webp")} 1600w`} sizes="100vw" alt="Illustration of the Okahandja farm from the air: the greenhouse, net house, water storage and solar field" fetchPriority="high" decoding="async" /></div>
+      <section className="page-hero hero-ed">
+        <div className="he-bg" aria-hidden="true"><span className="he-buck" /><span className="he-rule" /></div>
         <div className="wrap">
           <div className="eyebrow reveal">Partner with us</div>
           <h1 className="reveal" style={{ "--d": ".08s" }}>Agribusiness investment in Namibia, built on operating proof.</h1>

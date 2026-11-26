@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
 import { Icon } from './Icon';
 import { Arrow } from './Arrow';
@@ -17,6 +17,15 @@ const WAYS = [
 export function PartnerPicker() {
   const [on, setOn] = useState(0);
   const w = WAYS[on];
+  const wrap = useRef<HTMLDivElement>(null);
+  /* on wide screens the section holds while the reader scrolls through the four ways, one after another */
+  useEffect(() => {
+    const el = wrap.current; if (!el) return;
+    const mq = window.matchMedia('(min-width: 861px) and (prefers-reduced-motion: no-preference)');
+    const onScroll = () => { if (!mq.matches) return; const r = el.getBoundingClientRect(), vh = window.innerHeight; const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - vh))); const i = Math.min(WAYS.length - 1, Math.floor(p * WAYS.length * 0.999)); setOn((o) => (o === i ? o : i)); el.style.setProperty('--pkp', p.toFixed(4)); };
+    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
   const start = () => {
     const sel = document.getElementById('f-type') as HTMLSelectElement | null;
     if (sel) {
@@ -26,6 +35,7 @@ export function PartnerPicker() {
     }
   };
   return (
+    <div className="pk-scroll" ref={wrap}>
     <div className="pk reveal" style={{ '--tone': w.tone } as CSSProperties}>
       <div className="pk-list" role="tablist" aria-label="Who you are">
         {WAYS.map((x, i) => (
@@ -46,7 +56,9 @@ export function PartnerPicker() {
         </div>
         <p className="pk-nda">Detail on projects in development is shared under a non-disclosure agreement.</p>
         <a className="btn btn-primary" href="#enquiry" onClick={start}>{w.cta} <Arrow /></a>
+        <span className="pk-steps" aria-hidden="true">{WAYS.map((x, i) => <i key={x.as} data-on={i <= on ? '' : undefined} />)}</span>
       </div>
+    </div>
     </div>
   );
 }

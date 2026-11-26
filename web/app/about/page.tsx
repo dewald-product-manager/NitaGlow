@@ -15,8 +15,8 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <>
-      <section className="page-hero has-img">
-        <div className="bg" data-parallax="0.1"><img src={asset("/assets/img/beds-wide.webp")} srcSet={`${asset("/assets/img/beds-wide-900.webp")} 1200w, ${asset("/assets/img/beds-wide.webp")} 1920w`} sizes="100vw" alt="Rows of green and red lettuce under the greenhouse roof" /></div>
+      <section className="page-hero hero-ed">
+        <div className="he-bg" aria-hidden="true"><span className="he-buck" /><span className="he-rule" /></div>
         <div className="wrap">
           <div className="eyebrow reveal">About</div>
           <h1 className="reveal" style={{ "--d": ".08s" }}>A collective of investors <em>and operators.</em></h1>
@@ -156,7 +156,7 @@ export default function Page() {
           </ol>
         </div>
       </section>
-      <CtaBand label="Next step" title={<>Considering a role in the <em>next</em> project?</>} secondary={{ href: "/projects", label: "See the projects" }}>
+      <CtaBand image="tilapia-school.webp" label="Next step" title={<>Considering a role in the <em>next</em> project?</>} secondary={{ href: "/projects", label: "See the projects" }}>
         Tell us what you are looking at. We reply personally, and share project detail under a non-disclosure agreement.
       </CtaBand>
       <NextUp href="/projects" title="The projects: one operating, two in development" />

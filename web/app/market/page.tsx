@@ -15,8 +15,8 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <>
-      <section className="page-hero has-img">
-        <div className="bg" data-parallax="0.1"><img src={asset("/assets/img/farm-illustration.webp")} srcSet={`${asset("/assets/img/farm-illustration-900.webp")} 1200w, ${asset("/assets/img/farm-illustration.webp")} 1600w`} sizes="100vw" alt="Illustration of the Okahandja farm from the air, its greenhouse, net house and water storage in the bushveld" fetchPriority="high" decoding="async" /></div>
+      <section className="page-hero hero-ed">
+        <div className="he-bg" aria-hidden="true"><img className="he-animal" src={asset("/assets/img/gemsbok-engraving.webp")} srcSet={`${asset("/assets/img/gemsbok-engraving-900.webp")} 1000w, ${asset("/assets/img/gemsbok-engraving.webp")} 2000w`} sizes="50vw" alt="" width={2000} height={2710} /><span className="he-rule" /></div>
         <div className="wrap">
           <div className="eyebrow reveal">The opportunity</div>
           <h1 className="reveal" style={{ "--d": ".08s" }}>Namibia imports food <em>it could grow and process.</em></h1>
@@ -40,7 +40,7 @@ export default function Page() {
             <p className="reveal" style={{ marginTop: "24px" }}><Link className="clink" href="/flagship"><span>See the Okahandja farm</span><Arrow /></Link></p>
           </div>
           <figure className="photo tall ri">
-            <img src={asset("/assets/img/greenhouse-rows.webp")} srcSet={`${asset("/assets/img/greenhouse-rows-900.webp")} 1200w, ${asset("/assets/img/greenhouse-rows.webp")} 1920w`} sizes="100vw" alt="Raft beds of green and red lettuce under the greenhouse roof" loading="lazy" />
+            <img src={asset("/assets/img/variety-mint-basil-top.webp")} sizes="100vw" alt="Raft beds of green and red lettuce under the greenhouse roof" loading="lazy" />
             <figcaption>Lettuce on the raft beds at Okahandja</figcaption>
           </figure>
         </div>
@@ -124,9 +124,40 @@ export default function Page() {
             </div>
             <div className="scrub" data-scrub><StepLine points={[{ x: "2005", v: 5, at: 0 }, { x: "2012", v: 37.5, at: 50 }, { x: "2014", v: 41.5, at: 64.3 }, { x: "2016–18", v: 44, at: 78.6 }, { x: "2019 on", v: 47, at: 100 }]} /></div>
           </div>
-          <div className="figs" style={{ marginTop: "clamp(44px,5vw,72px)" }}>
-            <div className="fig reveal"><Ring size="sm" value={37} tone="green" /><span className="v"><span data-count="37">37</span>%</span><span className="l">projected local share of formally marketed horticulture in 2025, up from 34%.</span><span className="src">Namibian Agronomic Board, reported by The Brief, Dec 2025</span></div>
-            <div className="fig reveal" style={{ "--d": ".08s" }}><span className="v"><span className="u">N$</span><span data-count="6">6</span><span className="u">bn</span></span><span className="l">of untapped value in grain irrigation, fruit exports and agro-processing.</span><span className="src">Namibian Agronomic Board, reported by The Brief, Dec 2025</span></div>
+          {/* the same hundred-dot plate as 02, read through the policy and the region: each figure is one the page cites */}
+          <div className="gx-band">
+            <div className="gx gx-b" data-gaps>
+              <div className="gx-stage" aria-hidden="true">
+                <div className="gx-plate">
+                  {Array.from({ length: 100 }, (_, k) => <i key={k} style={{ "--k": k, "--a": `${((k * 137.508) % 360).toFixed(2)}deg`, "--r": Math.sqrt(k + 0.6).toFixed(3) }} />)}
+                </div>
+                <div className="gx-read">
+                  <span data-g="0"><b>47%</b>minimum bought locally</span>
+                  <span data-g="1"><b>37%</b>local share, up from 34%</span>
+                  <span data-g="2"><b>US$2.1bn</b>regional investment cases</span>
+                </div>
+              </div>
+              <ol className="gx-steps">
+                <li className="gx-step">
+                  <span className="gx-k"><Icon name="store" />Market Share Promotion</span>
+                  <h3>From <span className="gx-v">5%</span> at the start to <span className="gx-v">47%</span> today</h3>
+                  <p>Importers, wholesalers and retailers must buy at least this share of their fresh fruit and vegetables from Namibian growers each quarter to keep unrestricted import permits. Each dot is one percent.</p>
+                  <span className="src">Namibian Agronomic Board, Market Share Promotion page</span>
+                </li>
+                <li className="gx-step">
+                  <span className="gx-k"><Icon name="chart" />Local share</span>
+                  <h3><span className="gx-v">37%</span> of formally marketed horticulture, projected for 2025</h3>
+                  <p>Up from 34%: the three brighter dots are the gain in a single year. The Agronomic Board also puts the untapped value in grain irrigation, fruit exports and agro-processing at N$6 billion.</p>
+                  <span className="src">Namibian Agronomic Board, reported by The Brief, Dec 2025</span>
+                </li>
+                <li className="gx-step">
+                  <span className="gx-k"><Icon name="globe" />The region</span>
+                  <h3>About <span className="gx-v">US$2.1 billion</span> of regional agri-food investment cases</h3>
+                  <p>Presented by the SADC Secretariat and the FAO in October 2025, across irrigation, mechanisation, agro-processing and trade. Each gold dot is US$100 million. They are investment cases, not committed funds.</p>
+                  <span className="src">SADC Secretariat and FAO, October 2025</span>
+                </li>
+              </ol>
+            </div>
           </div>
         </div>
       </section>
@@ -160,7 +191,7 @@ export default function Page() {
           <p className="muted narrow reveal" style={{ marginTop: "28px" }}>The frozen-fry figure and the lettuce price effect are Oribi estimates. Nothing on this page is an offer or invitation to invest.</p>
         </div>
       </section>
-      <CtaBand label="Next step" title={<>Looking at one of these <em>gaps?</em></>} secondary={{ href: "/projects", label: "See the projects" }}>
+      <CtaBand image="tex-herbs-dark.webp" label="Next step" title={<>Looking at one of these <em>gaps?</em></>} secondary={{ href: "/projects", label: "See the projects" }}>
         Investors, development finance institutions, operators, growers and off-takers are welcome to start a conversation. Participation is by conversation and subject to documentation.
       </CtaBand>
       <NextUp href="/investors" title="Partner with us" />

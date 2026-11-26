@@ -36,6 +36,19 @@ export function sendFish(form: HTMLElement, carry = true): void {
 
   const END = carry ? 6.2 : 7.4;
   const bubbles = Array.from({ length: 34 }, (_, i) => ({ x: ((i * 0.618) % 1) * W, y: ((i * 0.377) % 1), r: 1 + (i % 5) * 0.7, s: 0.25 + (i % 7) * 0.07 }));
+  const motes = Array.from({ length: 90 }, (_, i) => ({ x: ((i * 0.7548) % 1) * W, y: ((i * 0.5698) % 1), r: 0.8 + (i % 3) * 0.5, s: 0.4 + (i % 5) * 0.15 }));
+  /* the caustic net, drawn once: bright where three crossing wave fronts focus the light */
+  const caus = (() => {
+    const c = document.createElement('canvas'); c.width = 256; c.height = 256; const x = c.getContext('2d'); if (!x) return null;
+    const im = x.createImageData(256, 256);
+    for (let j = 0; j < 256; j++) for (let i = 0; i < 256; i++) {
+      const u = (i / 256) * Math.PI * 2, v = (j / 256) * Math.PI * 2;
+      const f = Math.cos(u * 3 + Math.sin(v * 2) * 1.3) + Math.cos(v * 3 + Math.sin(u * 2) * 1.2) + Math.cos((u + v) * 2 + Math.sin(u - v) * 1.4);
+      const k = Math.pow(Math.max(0, 1 - Math.abs(f) / 1.1), 6);
+      const o = (j * 256 + i) * 4; im.data[o] = 190; im.data[o + 1] = 235; im.data[o + 2] = 255; im.data[o + 3] = Math.round(k * 255);
+    }
+    x.putImageData(im, 0, 0); return c;
+  })();
 
   const surface = (x: number, t: number, layer: number) => Math.sin(x * 0.011 + t * (1.5 - layer * 0.3) + layer * 2) * (7 - layer * 1.4) + Math.sin(x * 0.027 - t * 1.9 + layer) * (3.4 - layer * 0.6);
 
@@ -49,7 +62,7 @@ export function sendFish(form: HTMLElement, carry = true): void {
       for (let x = 0; x <= W; x += 8) ctx.lineTo(x, y0 + surface(x, t, l));
       ctx.lineTo(W, H); ctx.closePath();
       const g = ctx.createLinearGradient(0, y0, 0, H);
-      if (l === 0) { g.addColorStop(0, 'rgba(58,150,214,.74)'); g.addColorStop(0.35, 'rgba(18,104,178,.84)'); g.addColorStop(1, 'rgba(4,44,92,.95)'); }
+      if (l === 0) { g.addColorStop(0, 'rgba(70,170,205,.78)'); g.addColorStop(0.18, 'rgba(28,122,176,.86)'); g.addColorStop(0.6, 'rgba(10,70,128,.93)'); g.addColorStop(1, 'rgba(3,30,62,.98)'); }
       else { g.addColorStop(0, `rgba(190,228,248,${0.55 - l * 0.12})`); g.addColorStop(0.3, `rgba(120,190,232,${0.34 - l * 0.08})`); g.addColorStop(1, 'rgba(40,120,190,.1)'); }
       ctx.fillStyle = g;
       ctx.fill();
@@ -67,11 +80,28 @@ export function sendFish(form: HTMLElement, carry = true): void {
       ctx.beginPath(); ctx.moveTo(x - w * 0.4, top + 6); ctx.lineTo(x + w * 0.4, top + 6); ctx.lineTo(x + w * 1.1 - 60, H); ctx.lineTo(x - w * 0.6 - 60, H); ctx.fill();
     }
     ctx.restore();
+    /* caustics: two layers of the light net, drifting at different speeds, strongest just under the surface */
+    if (caus) {
+      ctx.save(); ctx.globalCompositeOperation = 'lighter';
+      ctx.beginPath(); ctx.moveTo(0, H); for (let x = 0; x <= W; x += 8) ctx.lineTo(x, top + surface(x, t, 0) + 4); ctx.lineTo(W, H); ctx.closePath(); ctx.clip();
+      const fade = ctx.createLinearGradient(0, top, 0, H); fade.addColorStop(0, 'rgba(0,0,0,0)'); fade.addColorStop(1, 'rgba(0,0,0,1)');
+      for (const [sp, a, sc] of [[14, 0.16, 1], [-9, 0.11, 1.6]] as const) {
+        ctx.globalAlpha = a * up; ctx.save(); ctx.translate((t * sp) % (256 * sc), top); ctx.scale(sc, sc);
+        ctx.fillStyle = ctx.createPattern(caus, 'repeat')!; ctx.fillRect(-256, 0, W / sc + 512, (H - top) / sc); ctx.restore();
+      }
+      ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'destination-out'; ctx.fillStyle = fade; ctx.globalAlpha = 0.0; ctx.restore();
+    }
+    /* fine particles suspended in the water */
+    ctx.fillStyle = `rgba(210,235,250,${0.35 * up})`;
+    motes.forEach((m) => { const py = top + 14 + (((m.y + t * m.s * 0.02) % 1) * (H - top - 14)); ctx.fillRect(m.x + Math.sin(t * 0.6 + m.x) * 6, py, m.r, m.r); });
+    /* bubbles: a thin rim, a clear middle and a highlight */
     bubbles.forEach((b) => {
       const y = ((b.y - t * b.s * 0.22) % 1 + 1) % 1;
-      const py = top + 22 + y * (H - top);
-      ctx.beginPath(); ctx.arc(b.x + Math.sin(t * 2 + b.x) * 5, py, b.r, 0, 7);
-      ctx.fillStyle = `rgba(220,244,255,${0.42 * up})`; ctx.fill();
+      const py = top + 22 + y * (H - top), px = b.x + Math.sin(t * 2 + b.x) * 5;
+      ctx.beginPath(); ctx.arc(px, py, b.r + 0.6, 0, 7);
+      ctx.strokeStyle = `rgba(225,246,255,${0.5 * up})`; ctx.lineWidth = 0.9; ctx.stroke();
+      ctx.fillStyle = `rgba(200,235,255,${0.12 * up})`; ctx.fill();
+      ctx.beginPath(); ctx.arc(px - b.r * 0.35, py - b.r * 0.35, Math.max(0.6, b.r * 0.32), 0, 7); ctx.fillStyle = `rgba(255,255,255,${0.75 * up})`; ctx.fill();
     });
     return top;
   };
@@ -79,11 +109,11 @@ export function sendFish(form: HTMLElement, carry = true): void {
   /* the fish: the same rendered tilapia as the journey, in a 16-frame swim cycle; turning towards the viewer narrows it */
   const img = sprite();
   const fishSprite = (x: number, y: number, scale: number, turn: number, pitch: number, t: number, speed: number) => {
-    const fw = 520, fh = 300, f = Math.floor(((t * speed) / 6.2832) * 16) % 16, w = 330 * scale, h = w * fh / fw, side = Math.max(0.22, Math.abs(Math.cos(turn)));
+    const fw = 640, fh = 447, f = Math.floor(((t * speed) / 6.2832) * 16) % 16, w = 290 * scale, h = w * fh / fw, side = Math.max(0.22, Math.abs(Math.cos(turn)));
     ctx.save(); ctx.translate(x, y); ctx.rotate(pitch); ctx.scale(side, 1);
     ctx.shadowColor = 'rgba(2, 22, 48, 0.35)'; ctx.shadowBlur = 18 * scale; ctx.shadowOffsetY = 14 * scale;
     ctx.drawImage(img, (f % 4) * fw, Math.floor(f / 4) * fh, fw, fh, -w / 2, -h / 2, w, h); ctx.restore();
-    const c = Math.cos(pitch), s = Math.sin(pitch), mx = w * 0.36 * side;
+    const c = Math.cos(pitch), s = Math.sin(pitch), mx = w * 0.46 * side;
     return { x: x + mx * c, y: y + mx * s + h * 0.02 };
   };
   /* drawn fish, kept for the moment before the picture has loaded: a bending body built from a spine, shaded back to belly */

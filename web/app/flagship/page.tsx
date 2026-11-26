@@ -5,6 +5,7 @@ import { Arrow } from '@/components/Arrow';
 import { NextUp } from '@/components/NextUp';
 import { Icon } from '@/components/Icon';
 import { asset } from '@/lib/site';
+import { FishStory } from '@/components/FishStory';
 import { Range, Ring, Waffle } from '@/components/Viz';
 
 export const metadata: Metadata = {
@@ -264,9 +265,10 @@ export default function Page() {
           </div>
         </div>
       </section>
+      <FishStory />
       <section className="section navy" id="data">
         <div className="wrap">
-          <div className="sec-label reveal"><b>07</b> Run on data</div>
+          <div className="sec-label reveal"><b>08</b> Run on data</div>
           <h2 className="reveal" style={{ maxWidth: "20ch" }}>Every batch tracked from <em>seed to pack.</em></h2>
           <div className="grid g3 rail" style={{ marginTop: "48px" }}>
             <div className="card reveal">
@@ -287,7 +289,7 @@ export default function Page() {
       </section>
       <section className="section tint" id="record">
         <div className="wrap">
-          <div className="sec-label reveal"><b>08</b> What it took</div>
+          <div className="sec-label reveal"><b>09</b> What it took</div>
           <div className="p-head">
             <h2 className="reveal">Built, fixed <em>and measured.</em></h2>
             <p className="reveal" style={{ "--d": ".08s" }}>The farm that supplies retailers today is the result of three years of building, fixing and measuring. This is how it got here.</p>
@@ -314,7 +316,7 @@ export default function Page() {
                 <p>The aquaponic growing area doubled, the net house and seedling house were added, and the packhouse was expanded.</p>
               </li>
           </ol>
-          <div className="sec-label reveal" style={{ marginTop: "clamp(56px,7vw,88px)" }}><b>09</b> Certified</div>
+          <div className="sec-label reveal" style={{ marginTop: "clamp(56px,7vw,88px)" }}><b>10</b> Certified</div>
           <div className="grid g2 rail certs">
             <div className="card cert reveal">
               <span className="ico-chip"><Icon name="shield" /></span>
@@ -348,7 +350,7 @@ export default function Page() {
       <section className="section tint" id="grows">
         <div className="wrap split">
           <div>
-            <div className="sec-label reveal"><b>10</b> What it grows</div>
+            <div className="sec-label reveal"><b>11</b> What it grows</div>
             <h2 className="reveal">Lettuce, herbs <em>and leafy greens.</em></h2>
             <p className="muted reveal">The greenhouse grows lettuce on floating rafts, with celery, leeks, spring onions and soft herbs. The net house grows the crops that prefer soil, such as rocket and baby spinach. Thyme, rosemary, oregano and lemongrass are grown to order.</p>
             <div className="dl-row reveal">
@@ -368,7 +370,7 @@ export default function Page() {
       <section className="section" id="buyers">
         <div className="wrap split">
           <div>
-            <div className="sec-label reveal"><b>11</b> For buyers</div>
+            <div className="sec-label reveal"><b>12</b> For buyers</div>
             <h2 className="reveal">A local supplier <em>you can plan around.</em></h2>
             <p className="muted reveal">Weekly programmes, pack specifications, price lists and lead times for retailers, wholesalers and food service.</p>
             <p className="reveal" style={{ marginTop: "24px" }}><Link className="clink" href="/supply"><span>What we supply today</span><Arrow /></Link></p>
@@ -383,7 +385,7 @@ export default function Page() {
           </div>
         </div>
       </section>
-      <CtaBand label="Next step" title={<>A farm you can <em>visit</em>, and a method you can <em>repeat</em>.</>} secondary={{ href: "/projects", label: "See the projects" }}>
+      <CtaBand image="tex-lettuce-rows.webp" label="Next step" title={<>A farm you can <em>visit</em>, and a method you can <em>repeat</em>.</>} secondary={{ href: "/projects", label: "See the projects" }}>
         Visit the farm and meet the team. Project detail is shared under a non-disclosure agreement, and participation is by conversation and subject to documentation.
       </CtaBand>
 

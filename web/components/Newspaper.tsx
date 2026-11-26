@@ -61,7 +61,7 @@ export function Newspaper({ supplement = false }: { supplement?: boolean }) {
     <div className="np-page np-tech">
       <div className="np-pad">
         <div className="np-scr">
-          <img src={asset('/assets/img/greenhouse-rows-900.webp')} alt="" loading="lazy" decoding="async" />
+          <img src={asset('/assets/img/tex-lettuce-frill.webp')} alt="" loading="lazy" decoding="async" />
           <span className="np-scan" aria-hidden="true" />
           <span className="np-hud" aria-hidden="true">
             <i style={{ left: '22%', top: '58%' }}><b>9,800 m²</b>under cover</i>

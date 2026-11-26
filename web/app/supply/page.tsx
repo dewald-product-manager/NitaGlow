@@ -115,7 +115,7 @@ export default function Page() {
           </div>
         </div>
       </section>
-      <CtaBand label="Next step" title={<>Need a local supplier you can <em>plan around?</em></>} primary={{ href: "/contact?as=off-taker#enquiry", label: "Start a supply conversation" }} secondary={{ href: "/produce", label: "See the range" }}>
+      <CtaBand image="beds-wide.webp" label="Next step" title={<>Need a local supplier you can <em>plan around?</em></>} primary={{ href: "/contact?as=off-taker#enquiry", label: "Start a supply conversation" }} secondary={{ href: "/produce", label: "See the range" }}>
         Weekly programmes, custom packs and short lead times, from a farm 70 kilometres from Windhoek.
       </CtaBand>
       <NextUp href="/contact" title="Contact the team" />
