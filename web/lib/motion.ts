@@ -62,11 +62,12 @@ export function initMotion(reduce: boolean): Cleanup {
     const cards = all('.who-card', deck);
     deck.classList.add('deal');
     const n = cards.length;
-    add(deck, enter(0.42), (p) => {
+    add(deck, enter(0.62), (p) => {
       const w = deck.clientWidth;
       const perRow = cards.length > 1 && cards[1].offsetTop > cards[0].offsetTop + 10 ? 1 : cards.filter((c) => c.offsetTop === cards[0].offsetTop).length;
       cards.forEach((c, i) => {
-        const k = smooth(0.18 + i * 0.07, 0.72 + i * 0.07, p);
+        /* every card is face up, the right way round, well before the deck reaches the middle of the screen */
+        const k = smooth(0.04 + i * 0.06, 0.5 + i * 0.06, p);
         const mid = w / 2 - (c.offsetLeft - deck.offsetLeft + c.offsetWidth / 2);
         const x = (1 - k) * (c.offsetParent === deck ? w / 2 - (c.offsetLeft + c.offsetWidth / 2) : mid) * (perRow > 1 ? 1 : 0);
         const lift = Math.sin(Math.PI * k) * -26;
@@ -234,6 +235,28 @@ export function initMotion(reduce: boolean): Cleanup {
     team.addEventListener('pointermove', move);
     team.addEventListener('pointerout', out);
     off.push(() => { team.removeEventListener('pointermove', move); team.removeEventListener('pointerout', out); team.classList.remove('moving'); people.forEach((m) => m.classList.remove('lit')); });
+  });
+
+  /* the further reading: index cards rise out of the drawer, a little after one another across each row */
+  all('.refs-cards').forEach((list) => {
+    const items = all(':scope > li', list);
+    list.classList.add('drawer');
+    items.forEach((li, i) => add(li, enter(0.7), (p) => li.style.setProperty('--rk', smooth(0.05 + (i % 3) * 0.12, 0.75 + (i % 3) * 0.12, p).toFixed(4))));
+    off.push(() => { list.classList.remove('drawer'); items.forEach((li) => li.style.removeProperty('--rk')); });
+  });
+
+  /* The opportunity, 01: the proof panel's timeline draws from late 2023 to today as it comes up */
+  all('#closed .opr').forEach((o) => {
+    add(o, enter(0.55), (p) => o.style.setProperty('--ok', smooth(0.1, 0.9, p).toFixed(4)));
+    off.push(() => o.style.removeProperty('--ok'));
+  });
+
+  /* photographs that open from a seam as they are reached, the second a beat behind the first */
+  all('[data-imgs]').forEach((g) => {
+    const figs = all('.ri', g);
+    g.classList.add('live');
+    figs.forEach((f, i) => add(f, enter(0.5), (p) => f.style.setProperty('--ri', smooth(0.02 + i * 0.1, 0.8 + i * 0.1, p).toFixed(4))));
+    off.push(() => { g.classList.remove('live'); figs.forEach((f) => f.style.removeProperty('--ri')); });
   });
 
   /* the shelf: each bay's lights come on as it is reached */

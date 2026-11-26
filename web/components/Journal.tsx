@@ -1,10 +1,11 @@
 'use client';
 
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 import type { CSSProperties } from 'react';
 import Link from 'next/link';
 import { Arrow } from './Arrow';
 import { asset } from '@/lib/site';
+import { WhiteboardFrame, WhiteboardStrip } from './Whiteboard';
 
 type Entry = { slug: string; kicker: string; title: string; titleEm: string; summary: string; read: string; date: string };
 
@@ -89,9 +90,14 @@ function Breath() {
 export function Journal({ entries }: { entries: Entry[] }) {
   return (
     <div className="jr" data-journal>
+      <WhiteboardFrame />
+      <WhiteboardStrip n={0} />
       {entries.map((a, i) => (
-        <article className="jr-sheet" key={a.slug} style={{ '--j': i } as CSSProperties}>
+        <Fragment key={a.slug}>
+        {i > 0 && <WhiteboardStrip n={1} />}
+        <article className="jr-sheet" style={{ '--j': i } as CSSProperties}>
           <span className="jr-tape" aria-hidden="true" />
+          <span className="jr-tape b" aria-hidden="true" />
           <div className="jr-plate">{i === 0 ? <Loop /> : <Breath />}</div>
           <div className="jr-text">
             <span className="jr-no">Plate {String(i + 1).padStart(2, '0')} · {a.date}</span>
@@ -101,7 +107,9 @@ export function Journal({ entries }: { entries: Entry[] }) {
             <Link className="clink" href={`/resources/${a.slug}`}><span>Read the article</span><Arrow /></Link>
           </div>
         </article>
+        </Fragment>
       ))}
+      <WhiteboardStrip n={2} />
     </div>
   );
 }

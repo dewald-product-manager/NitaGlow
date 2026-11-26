@@ -10,7 +10,7 @@ const JHB = { x: 1162.7, y: 619.7 };
 const ROAD = `M${JHB.x} ${JHB.y}C1110 596 1060 590 1012 562S940 506 905 482 820 440 766 410 660 350 610 322 520 306 478 310 390 322 ${WHK.x} ${WHK.y}`;
 const at = (p: { x: number; y: number }) => ({ left: `${((p.x - 150) / 1120) * 100}%`, top: `${((p.y - 130) / 640) * 100}%` });
 
-export function Distance() {
+export function Distance({ children }: { children?: React.ReactNode }) {
   return (
     <div className="distance reveal">
       <figure className="dm-map" role="img" aria-label="Relief map of southern Africa: the road from Johannesburg to Windhoek, about 1,600 km, beside the 70 km from Okahandja">
@@ -43,6 +43,7 @@ export function Distance() {
           <p><b>Grown and packed in Okahandja</b><span>A short drive up the road from the Windhoek shelf.</span></p>
         </div>
         <p className="note">Bars drawn to scale; the map route is indicative. Distances as given by Oribi in trade press, November 2025. Map: NASA Blue Marble, terrain USGS and NASA SRTM, borders Natural Earth.</p>
+        {children && <div className="dm-foot">{children}</div>}
       </div>
     </div>
   );

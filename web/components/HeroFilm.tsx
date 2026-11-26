@@ -31,6 +31,19 @@ export function HeroFilm() {
   );
 }
 
+/** Turns the film off (and back on). With the film off, the oribi mascot stands in the hero. Wired in lib/effects.ts. */
+export function FilmToggle() {
+  return (
+    <button className="film-toggle" type="button" aria-pressed="true" hidden>
+      <span className="ft-icon" aria-hidden="true">
+        <svg className="i-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="3.5" y="6" width="12" height="12" rx="2.5" /><path d="m15.5 10.5 5-3v9l-5-3" /></svg>
+        <svg className="i-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="3.5" y="6" width="12" height="12" rx="2.5" /><path d="m15.5 10.5 5-3v9l-5-3M3 3l18 18" /></svg>
+      </span>
+      <span className="ft-label">Film on</span>
+    </button>
+  );
+}
+
 /** Sound control for the film's soundtrack. Started once per visit by lib/effects.ts. */
 export function SoundToggle() {
   return (

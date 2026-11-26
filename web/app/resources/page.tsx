@@ -61,7 +61,7 @@ export default function Page() {
           <p className="note reveal">These links open reports published by third parties. Oribi is not responsible for their content.</p>
         </div>
       </section>
-      <section className="section navy jr-sec" id="articles">
+      <section className="section jr-sec wb-sec" id="articles">
         <div className="wrap">
           <div className="sec-label reveal"><b>02</b> Greenhouse journal, the supplement</div>
           <div className="p-head">

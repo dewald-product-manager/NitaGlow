@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { CtaBand } from '@/components/CtaBand';
-import { Team } from '@/components/Team';
+import { TeamReveal } from '@/components/TeamReveal';
 import Link from 'next/link';
 import { Arrow } from '@/components/Arrow';
 import { NextUp } from '@/components/NextUp';
@@ -63,18 +63,18 @@ export default function Page() {
         <div className="wrap">
           <div className="sec-label reveal"><b>02</b> The people behind Oribi</div>
           <h2 className="reveal" style={{ maxWidth: "22ch" }}>Finance, structuring, farming and energy, <em>at one table.</em></h2>
-          <Team />
+          <TeamReveal />
           <p className="reveal narrow" style={{ marginTop: "32px" }}>The farm is run day to day by its General Manager.<Link className="fn-link" href="/contact"><span>Contact details</span><span className="fn-arrow"><Arrow /></span></Link></p>
         </div>
       </section>
       <section className="section">
         <div className="wrap">
-          <div className="grid g2">
-            <figure className="photo tall px reveal-img">
+          <div className="grid g2 ri-pair" data-imgs>
+            <figure className="photo tall ri">
               <img src={asset("/assets/img/batch-portrait.webp")} srcSet={`${asset("/assets/img/batch-portrait-900.webp")} 1200w, ${asset("/assets/img/batch-portrait.webp")} 1920w`} sizes="100vw" alt="A grower in a green overall crouching beside a raft bed, with a hand-written batch sign" loading="lazy" style={{ objectPosition: "50% 0%" }} />
               <figcaption>On the greenhouse floor</figcaption>
             </figure>
-            <figure className="photo tall px reveal-img" style={{ transitionDelay: ".12s" }}>
+            <figure className="photo tall ri">
               <img src={asset("/assets/img/team-hairnets.webp")} srcSet={`${asset("/assets/img/team-hairnets-900.webp")} 1200w, ${asset("/assets/img/team-hairnets.webp")} 1920w`} sizes="100vw" alt="Two growers in hairnets tending lettuce in the greenhouse" loading="lazy" style={{ objectPosition: "62% 50%" }} />
               <figcaption>35 jobs, most of them permanent</figcaption>
             </figure>

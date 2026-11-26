@@ -13,7 +13,7 @@ const VS = `#version 300 es
 out vec2 v;void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);v=vec2(p.x,1.-p.y);gl_Position=vec4(p*2.-1.,0,1);}`;
 const FS = `#version 300 es
 precision highp float;in vec2 v;out vec4 o;
-uniform sampler2D A,B,M,O,F,G;uniform float k,t,p,fa,oa,ga;uniform vec4 cov,fr,fs,or,os,gr,gs;
+uniform sampler2D A,B,M,O,F,G,Q;uniform float k,t,p,fa,oa,ga,ea;uniform vec4 cov,fr,fs,or,os,gr,gs,er,es;
 vec3 st(vec2 u){return mix(texture(A,u).rgb,texture(B,u).rgb,k);}
 vec4 spr(sampler2D s,vec2 u,vec4 r,vec4 q){vec2 a=(u-r.xy)/r.zw;if(a.x<=0.||a.y<=0.||a.x>=1.||a.y>=1.)return vec4(0);return texture(s,(q.xy+a)*q.zw);}
 void main(){
@@ -29,6 +29,7 @@ void main(){
   vec3 col=st(u+off);
   if(m.b>.01){float f0=fract(t*.012),f1=fract(t*.012+.5);vec3 s=mix(st(u+vec2((f0-.5)*.05,0.)),st(u+vec2((f1-.5)*.05,0.)),abs(1.-2.*f0));col=mix(col,s,m.b);}
   col+=w*pow(max(a*.45,0.),7.)*.035*vec3(1.,.94,.82)*d;
+  if(ea>0.){vec4 s=spr(Q,u,er,es)*ea;col=s.rgb+col*(1.-s.a);}
   if(ga>0.){vec4 s=spr(G,u,gr,gs)*ga;col=s.rgb+col*(1.-s.a);}
   if(oa>0.){vec4 s=spr(O,u,or,os)*oa;col=s.rgb+col*(1.-s.a);}
   if(fa>0.){vec4 s=spr(F,u,fr,fs)*fa;col=s.rgb+col*(1.-s.a);}
@@ -56,8 +57,8 @@ export function initScene(host: HTMLElement): SceneHandle | null {
   if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
   gl.useProgram(prog);
   const U = (n: string) => gl.getUniformLocation(prog, n);
-  const u = { k: U('k'), t: U('t'), p: U('p'), fa: U('fa'), oa: U('oa'), ga: U('ga'), cov: U('cov'), fr: U('fr'), fs: U('fs'), or: U('or'), os: U('os'), gr: U('gr'), gs: U('gs') };
-  (['A', 'B', 'M', 'O', 'F', 'G'] as const).forEach((n, i) => gl.uniform1i(U(n), i));
+  const u = { k: U('k'), t: U('t'), p: U('p'), fa: U('fa'), oa: U('oa'), ga: U('ga'), ea: U('ea'), cov: U('cov'), fr: U('fr'), fs: U('fs'), or: U('or'), os: U('os'), gr: U('gr'), gs: U('gs'), er: U('er'), es: U('es') };
+  (['A', 'B', 'M', 'O', 'F', 'G', 'Q'] as const).forEach((n, i) => gl.uniform1i(U(n), i));
   gl.bindVertexArray(gl.createVertexArray());
 
   let dead = false, ready = false, seen = false, raf = 0, p = 0;
@@ -81,7 +82,7 @@ export function initScene(host: HTMLElement): SceneHandle | null {
   };
 
   const N = meta.stages;
-  let stages: (WebGLTexture | null)[] = [], mask: WebGLTexture | null = null, oribi: WebGLTexture | null = null, fish: WebGLTexture | null = null, gems: WebGLTexture | null = null;
+  let stages: (WebGLTexture | null)[] = [], mask: WebGLTexture | null = null, oribi: WebGLTexture | null = null, fish: WebGLTexture | null = null, gems: WebGLTexture | null = null, eagle: WebGLTexture | null = null;
   const loadAll = async () => {
     const small = host.clientWidth * Math.min(window.devicePixelRatio || 1, 1.5) <= 1000;
     const sfx = small ? '-900' : '';
@@ -93,7 +94,7 @@ export function initScene(host: HTMLElement): SceneHandle | null {
     host.appendChild(canvas);
     requestAnimationFrame(() => host.classList.add('on'));
     wake();
-    [oribi, fish, gems] = await Promise.all([load(img('oribi'), true), load(img('fish'), true), load(img('gems'), true)]);
+    [oribi, fish, gems, eagle] = await Promise.all([load(img('oribi'), true), load(img('fish'), true), load(img('gems'), true), load(img('eagle'), true)]);
   };
 
   const size = () => {
@@ -110,7 +111,7 @@ export function initScene(host: HTMLElement): SceneHandle | null {
 
   /* the animals: the walk follows the scroll; lowering the head, drinking and the jump run on the clock */
   let head = 0, drink = 0, leap = -1.2, last = 0, gHead = 0, gDrink = 0;
-  const O = meta.oribi, F = meta.fish, Gm = meta.gems;
+  const O = meta.oribi, F = meta.fish, Gm = meta.gems, Eg = meta.eagle;
   const draw = (now: number) => {
     const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
     last = now;
@@ -144,6 +145,20 @@ export function initScene(host: HTMLElement): SceneHandle | null {
       bind(5, gems);
       gl.uniform4f(u.gr, Gm.x, Gm.y, Gm.w, Gm.h);
       gl.uniform4f(u.gs, gf % Gm.cols, Math.floor(gf / Gm.cols), 1 / Gm.cols, 1 / Gm.rows);
+    }
+    /* an African fish eagle, small and high: it glides across the sky with a few wingbeats now and then, banking
+       gently, once the oasis has formed. The flight takes 28 seconds and starts again from the other side. */
+    const ea = eagle ? smooth(0.5, 0.58, p) : 0;
+    gl.uniform1f(u.ea, ea);
+    if (ea > 0) {
+      const ft = (now / 1000) % 28, q = ft / 28;
+      const cyc = ft % 7, flap = cyc < 2.2;
+      const e = flap ? Math.floor((cyc / 0.75) * Eg.n) % Eg.n : 0;
+      const dx = (q - 0.35) * 1.15, dy = -0.05 * Math.sin(q * Math.PI * 2.2) - 0.03 * Math.sin(q * 9.1), sc = 0.9 + 0.16 * Math.sin(q * Math.PI);
+      bind(6, eagle);
+      gl.uniform4f(u.er, Eg.x + dx - (sc - 1) * Eg.w * 0.5, Eg.y + dy - (sc - 1) * Eg.h * 0.5, Eg.w * sc, Eg.h * sc);
+      gl.uniform4f(u.es, e % Eg.cols, Math.floor(e / Eg.cols), 1 / Eg.cols, 1 / Eg.rows);
+      gl.uniform1f(u.ea, ea * smooth(0, 0.05, q) * (1 - smooth(0.93, 1, q)));
     }
     const fa = fish ? smooth(0.885, 0.9, p) : 0;
     let shown = 0;

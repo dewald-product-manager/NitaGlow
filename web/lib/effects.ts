@@ -12,6 +12,7 @@ import { initHeadings, initSectionIndex, initAmbient } from './lux';
 import { initJourney, initProofStage, initRoadmap } from './journey';
 import { initMotion } from './motion';
 import { initFootWater } from './footwater';
+import { initGlobe } from './globe';
 /** the hero film is cut on a 97.5 bpm bar grid; the song runs at 98 bpm, so the film plays about 0.5% faster while the music is on */
 const FILM_BAR = (4 * 60) / 97.5;
 
@@ -384,6 +385,28 @@ export function initEffects(): Cleanup {
       filmWatch.observe(film.closest('.hero') ?? film);
       const onVisibility = () => (document.hidden ? film.pause() : play());
       document.addEventListener('visibilitychange', onVisibility);
+      /* the film switch: off pauses the film and lets the mascot stand in the hero; remembered for the visit */
+      const ftg = document.querySelector<HTMLButtonElement>('.film-toggle');
+      if (ftg) {
+        const label = ftg.querySelector('.ft-label');
+        let userOff = false;
+        const setFilm = (on: boolean, remember = true) => {
+          userOff = !on;
+          ftg.setAttribute('aria-pressed', String(on));
+          if (label) label.textContent = on ? 'Film on' : 'Film off';
+          media?.classList.toggle('user-off', !on);
+          if (on) { if (film.classList.contains('playing')) media?.classList.remove('film-off'); play(); }
+          else { film.pause(); media?.classList.add('film-off'); }
+          if (remember) { try { sessionStorage.setItem('oribi-film', on ? '1' : '0'); } catch { /* private mode */ } }
+        };
+        ftg.hidden = false;
+        const onToggle = () => setFilm(userOff);
+        ftg.addEventListener('click', onToggle);
+        try { if (sessionStorage.getItem('oribi-film') === '0') setFilm(false, false); } catch { /* private mode */ }
+        const keep = () => { if (userOff) film.pause(); };
+        film.addEventListener('play', keep);
+        disposers.push(() => { ftg.removeEventListener('click', onToggle); film.removeEventListener('play', keep); ftg.hidden = true; });
+      }
       disposers.push(() => {
         filmWatch.disconnect();
         film.removeEventListener('playing', onPlaying);
@@ -818,6 +841,7 @@ export function initEffects(): Cleanup {
   disposers.push(initRoadmap(reduce));
   disposers.push(initMotion(reduce));
   disposers.push(initFootWater(reduce));
+  disposers.push(initGlobe(reduce));
   disposers.push(initReel(reduce));
   disposers.push(initFooterLight(reduce, finePointer));
   disposers.push(initEnquiryForm());

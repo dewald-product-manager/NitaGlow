@@ -2,7 +2,9 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { EnquiryForm } from '@/components/EnquiryForm';
 import { Arrow } from '@/components/Arrow';
-import { Icon } from '@/components/Icon';
+import { MilestoneIcon } from '@/components/MilestoneIcon';
+import { PartnerPicker } from '@/components/PartnerPicker';
+import { Portfolio } from '@/components/Portfolio';
 import { NextUp } from '@/components/NextUp';
 import { asset } from '@/lib/site';
 
@@ -39,65 +41,34 @@ export default function Page() {
           <h1 className="reveal" style={{ "--d": ".08s" }}>Agribusiness investment in Namibia, built on operating proof.</h1>
           <p className="lede reveal" style={{ "--d": ".16s" }}>Oribi Namibia identifies food imports and develops locally built, locally run production and processing to replace them. The Okahandja farm has supplied Namibian retailers since 2023; potato processing and fish-feed production are the next projects in development.</p>
           <div className="hero-actions reveal" style={{ "--d": ".24s" }}><a className="btn btn-primary" href="#enquiry">Start a conversation <Arrow /></a> <Link className="btn btn-ghost" href="/projects">See the projects</Link></div>
+          <dl className="hero-stats reveal" style={{ "--d": ".32s" }}>
+            <div><dt>Under cover</dt><dd><span data-count="9800" data-format="group">9,800</span> m²</dd></div>
+            <div><dt>Plants a week</dt><dd><span data-count="12000" data-format="group">12,000</span>+</dd></div>
+            <div><dt>Supplying since</dt><dd>2023</dd></div>
+            <div><dt>In development</dt><dd>2 projects</dd></div>
+          </dl>
         </div>
       </section>
 
-      <section className="section tint" id="track-record">
+      <section className="section navy pf-sec" id="track-record">
         <div className="wrap">
           <div className="sec-label reveal"><b>01</b> Operating proof and pipeline</div>
           <div className="p-head">
             <h2 className="reveal">One operating asset. <em>Two projects in development.</em></h2>
             <p className="reveal" style={{ "--d": ".08s" }}>The farm demonstrates Oribi’s ability to build and operate local food production. The projects below are at different stages; dates are targets, not commitments.</p>
           </div>
-          <div className="grid g3 rail gap-cards">
-            <article className="card gap-card reveal">
-              <span className="k">Operating · Okahandja</span>
-              <h3>Commercial horticulture</h3>
-              <p>Phase 1A has operated since September 2023; Phase 1B construction was completed in April 2026. The site has 9,800 m² under cover and capacity to plant out 12,000+ lettuce plants a week.</p>
-              <p><Link href="/flagship">Farm details and operating record</Link></p>
-            </article>
-            <article className="card gap-card reveal" style={{ "--d": ".08s" }}>
-              <span className="k">In development · Potato processing</span>
-              <h3>Local frozen-fries production</h3>
-              <p>Feasibility and the financial model are complete. The current funding target is Q3 2027, followed by planned construction from Q4 2027.</p>
-              <p><Link href="/projects#potato">Project milestones</Link></p>
-            </article>
-            <article className="card gap-card reveal" style={{ "--d": ".16s" }}>
-              <span className="k">In development · Fish feed</span>
-              <h3>Fish-feed production</h3>
-              <p>Feasibility is complete. Oribi is seeking technical industry partners; funding is targeted for 2028/2029.</p>
-              <p><Link href="/projects#fish">Project milestones</Link></p>
-            </article>
-          </div>
+          <Portfolio />
         </div>
       </section>
 
       <section className="section" id="looking-for">
-        <div className="wrap split">
-          <div>
-            <div className="sec-label reveal"><b>02</b> What Oribi looks for</div>
+        <div className="wrap">
+          <div className="sec-label reveal"><b>02</b> What Oribi looks for</div>
+          <div className="p-head">
             <h2 className="reveal">Partners for the <em>next gap.</em></h2>
-            <p className="lead reveal">Every project needs capital, people who can run it, growers who can supply it and buyers who will take what it makes.</p>
-            <p className="muted reveal">Detail on projects in development is shared under a non-disclosure agreement.</p>
+            <p className="reveal" style={{ "--d": ".08s" }}>Every project needs capital, people who can run it, growers who can supply it and buyers who will take what it makes. Choose who you are.</p>
           </div>
-          <div className="pillars">
-            <div className="card pillar reveal">
-              <span className="ico-chip"><Icon name="chart" /></span>
-              <div><span className="k">Investors</span><p>Strategic and financial investors for the projects in development.</p></div>
-            </div>
-            <div className="card pillar reveal" style={{ "--d": ".06s" }}>
-              <span className="ico-chip"><Icon name="globe" /></span>
-              <div><span className="k">Development finance</span><p>Institutions that fund projects which replace imports, create local jobs and buy from local growers.</p></div>
-            </div>
-            <div className="card pillar reveal" style={{ "--d": ".12s" }}>
-              <span className="ico-chip"><Icon name="sprout" /></span>
-              <div><span className="k">Operators and growers</span><p>Growers who can supply the next projects, and operators who can run them.</p></div>
-            </div>
-            <div className="card pillar reveal" style={{ "--d": ".18s" }}>
-              <span className="ico-chip"><Icon name="store" /></span>
-              <div><span className="k">Off-takers</span><p>Retailers, wholesalers and processors who will buy what our projects make.</p></div>
-            </div>
-          </div>
+          <PartnerPicker />
         </div>
       </section>
 
@@ -146,21 +117,25 @@ export default function Page() {
           </div>
           <ol className="stepper">
             <li className="reveal" style={{ "--d": ".00s" }}>
+              <span className="sp-art" aria-hidden="true"><MilestoneIcon name="sign" size={30} /></span>
               <span className="tl-when">Step 1</span>
               <h3>Enquire</h3>
               <p>Tell us who you are and what you are looking at, using the form below.</p>
             </li>
             <li className="reveal" style={{ "--d": ".08s" }}>
+              <span className="sp-art" aria-hidden="true"><MilestoneIcon name="study" size={30} /></span>
               <span className="tl-when">Step 2</span>
               <h3>Introduce</h3>
               <p>A short call with the Oribi team to understand what you are looking for.</p>
             </li>
             <li className="reveal" style={{ "--d": ".16s" }}>
+              <span className="sp-art" aria-hidden="true"><MilestoneIcon name="truck" size={30} /></span>
               <span className="tl-when">Step 3</span>
               <h3>Visit</h3>
               <p>See the farm at Okahandja, by appointment, and meet the people who run it.</p>
             </li>
             <li className="reveal" style={{ "--d": ".24s" }}>
+              <span className="sp-art" aria-hidden="true"><MilestoneIcon name="check" size={30} /></span>
               <span className="tl-when">Step 4</span>
               <h3>Review</h3>
               <p>Project information is shared on request, under a non-disclosure agreement and subject to documentation.</p>

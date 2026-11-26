@@ -3,9 +3,10 @@ import Link from 'next/link';
 import { Arrow } from '@/components/Arrow';
 import { CtaBand } from '@/components/CtaBand';
 import { Distance } from '@/components/Distance';
+import { Globe } from '@/components/Globe';
 import { Icon } from '@/components/Icon';
 import { NextRoadmap } from '@/components/NextRoadmap';
-import { HeroFilm, SoundToggle } from '@/components/HeroFilm';
+import { FilmToggle, HeroFilm, SoundToggle } from '@/components/HeroFilm';
 import { NextUp } from '@/components/NextUp';
 import { PartnerMarquee } from "@/components/Partners";
 import { Newspaper } from '@/components/Newspaper';
@@ -63,7 +64,7 @@ export default function Page() {
       />
       <section className="hero">
         <HeroFilm />
-        <SoundToggle />
+        <div className="hero-ctl"><FilmToggle /><SoundToggle /></div>
         <div className="wrap hero-inner">
           <div className="eyebrow reveal">Namibia · Okahandja · Southern Africa</div>
           <h1 className="reveal" style={{ "--d": ".08s" }}>Replacing Namibia&apos;s food imports with locally built, locally run businesses.</h1>
@@ -90,12 +91,12 @@ export default function Page() {
             </div>
           </div>
           </div>
-          <div className="split wide-l" style={{ marginTop: "clamp(40px,6vw,72px)" }}>
-            <div>
-              <p className="lead reveal">Every kilometre on the road adds cost, and every day in transit is a day of shelf life lost. One of the largest aquaponics facilities in Africa now grows lettuce and herbs a short drive from the shelf.</p>
-              <Link className="btn btn-line reveal" href="/flagship">See the Okahandja farm <Arrow /></Link>
-            </div>
-            <Distance />
+          <div className="split wide-l globe-split" style={{ marginTop: "clamp(40px,6vw,72px)" }}>
+            <Globe />
+            <Distance>
+              <p className="lead">Every kilometre on the road adds cost, and every day in transit is a day of shelf life lost. One of the largest aquaponics facilities in Africa now grows lettuce and herbs a short drive from the shelf.</p>
+              <Link className="btn btn-line" href="/flagship">See the Okahandja farm <Arrow /></Link>
+            </Distance>
           </div>
         </div>
       </section>

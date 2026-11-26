@@ -31,7 +31,7 @@ export default function Page() {
 
       <section className="section" id="closed">
         <div className="wrap">
-        <div className="split">
+        <div className="split ri-pair" data-imgs>
           <div>
             <div className="sec-label reveal"><b>01</b> The gap already closed</div>
             <h2 className="reveal">Fresh leaf: <em>grown at home.</em></h2>
@@ -39,7 +39,7 @@ export default function Page() {
             <p className="muted reveal">We estimate fancy lettuce in Namibia now costs 30 to 50% less than it did before we entered the market, and quality rose as the price fell. That is what closing one gap looks like.</p>
             <p className="reveal" style={{ marginTop: "24px" }}><Link className="clink" href="/flagship"><span>See the Okahandja farm</span><Arrow /></Link></p>
           </div>
-          <figure className="photo tall px reveal-img">
+          <figure className="photo tall ri">
             <img src={asset("/assets/img/greenhouse-rows.webp")} srcSet={`${asset("/assets/img/greenhouse-rows-900.webp")} 1200w, ${asset("/assets/img/greenhouse-rows.webp")} 1920w`} sizes="100vw" alt="Raft beds of green and red lettuce under the greenhouse roof" loading="lazy" />
             <figcaption>Lettuce on the raft beds at Okahandja</figcaption>
           </figure>
