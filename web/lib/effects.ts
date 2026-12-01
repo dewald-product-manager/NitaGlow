@@ -34,6 +34,43 @@ function currentPath(): string {
   return p || '/';
 }
 
+/* Is the section sliding under the header dark? Reads the first painted background just below the header, at the page edge. */
+const toneCache = new WeakMap<Element, boolean | null>();
+function paintTone(el: Element): boolean | null {
+  if (toneCache.has(el)) return toneCache.get(el)!;
+  const cs = getComputedStyle(el);
+  let tone: boolean | null = null;
+  if (el instanceof HTMLImageElement || el instanceof HTMLVideoElement || el instanceof HTMLCanvasElement) tone = true;
+  else {
+    const m = cs.backgroundColor.match(/[\d.]+/g);
+    const a = m ? (m[3] === undefined ? 1 : +m[3]) : 0;
+    if (m && a > 0.5) {
+      tone = 0.2126 * +m[0] + 0.7152 * +m[1] + 0.0722 * +m[2] < 140;
+    } else if (cs.backgroundImage !== 'none') {
+      const g = cs.backgroundImage.match(/rgba?\(([^)]+)\)/);
+      if (g) {
+        const [r, gg, b] = g[1].split(',').map(Number);
+        tone = 0.2126 * r + 0.7152 * gg + 0.0722 * b < 140;
+      } else tone = true; // photography and textures are dark under the header
+    }
+  }
+  toneCache.set(el, tone);
+  return tone;
+}
+function toneUnderHeader(header: HTMLElement): boolean {
+  const y = header.getBoundingClientRect().bottom + 2;
+  const stack = document.elementsFromPoint(6, y); // the page edge: section colour, not an inset photo
+  for (const top of stack) {
+    if (header.contains(top) || top.closest('.progress, .float-cta')) continue;
+    for (let el: Element | null = top; el && el !== document.documentElement; el = el.parentElement) {
+      const t = paintTone(el);
+      if (t !== null) return t;
+    }
+    break;
+  }
+  return false;
+}
+
 export function initEffects(): Cleanup {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -212,9 +249,12 @@ export function initEffects(): Cleanup {
         return r.top < vh && r.bottom > 0;
       });
     }
+    const dark = header ? toneUnderHeader(header) : true;
     writes.push(() => {
       bar.style.setProperty('--p', progress);
       header?.classList.toggle('is-solid', solid);
+      header?.classList.toggle('tone-dark', dark);
+      header?.classList.toggle('tone-light', !dark);
       floatCta?.classList.toggle('show', !hasEnquiry && y > vh * 0.9 && !clash);
     });
 

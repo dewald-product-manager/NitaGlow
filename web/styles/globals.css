@@ -5673,3 +5673,41 @@ section.cta-end.cta-full { padding-block: clamp(80px, 10vw, 150px) !important; }
 /* 149 Rendering: content far below the fold is laid out only when it approaches the screen ------------------------- */
 .site-footer.ft, .fx, .next-up { content-visibility: auto; contain-intrinsic-size: auto 900px; }
 .fx { contain-intrinsic-size: auto 640px; } .next-up { contain-intrinsic-size: auto 260px; }
+
+/* 130 The header follows the section under it: black over dark sections, white over light ones; the new Oribi logo */
+.wordmark .wm-logo { display: block; height: calc(var(--cap) * 1.75); aspect-ratio: 1243.3 / 327.3; background-color: currentColor; -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat; transition: background-color 0.45s var(--ease); }
+.flogo .wordmark .wm-logo { height: calc(var(--cap) * 1.9); }
+.site-header .wordmark { transition: color 0.45s var(--ease); }
+.site-header { transition: background-color 0.45s var(--ease), color 0.45s var(--ease), box-shadow 0.45s var(--ease); }
+:is(.site-header.is-solid, .site-header.on-light, .site-header.menu-open)::before,
+:is(.site-header.is-solid, .site-header.on-light, .site-header.menu-open)::after { opacity: 0 !important; }
+
+:is(.site-header.is-solid, .site-header.on-light).tone-dark {
+  color: #fff; background: rgba(10, 10, 10, 0.9) !important; box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+
+}
+:is(.site-header.is-solid, .site-header.on-light).tone-light {
+  color: #0a0a0a; background: rgba(255, 255, 255, 0.92) !important; box-shadow: 0 1px 0 rgba(10, 10, 10, 0.08) !important;
+
+}
+.site-header.tone-light:is(.is-solid, .on-light) .wordmark,
+.site-header.menu-open .wordmark { color: #0a0a0a !important; }
+.site-header.tone-dark:is(.is-solid, .on-light) .wordmark { color: #fff !important; }
+.site-header.menu-open { background: #fff !important; }
+
+@media (min-width: 1041px) {
+  .site-header.tone-light:is(.is-solid, .on-light) .nav a:not(.btn) { color: rgba(10, 10, 10, 0.78) !important; text-shadow: none !important; }
+  .site-header.tone-light:is(.is-solid, .on-light) .nav a:not(.btn):hover { color: #0a0a0a !important; background: rgba(10, 10, 10, 0.06) !important; }
+  .site-header.tone-light:is(.is-solid, .on-light) .nav a[aria-current="page"] { color: #0a0a0a !important; background: rgba(10, 10, 10, 0.07) !important; }
+  .site-header.tone-light:is(.is-solid, .on-light) .nav .btn-primary { background: #0a0a0a !important; color: #fff !important; box-shadow: none !important; }
+  .site-header.tone-dark:is(.is-solid, .on-light) .nav a:not(.btn) { color: rgba(255, 255, 255, 0.8) !important; }
+  .site-header.tone-dark:is(.is-solid, .on-light) .nav a:not(.btn):hover,
+  .site-header.tone-dark:is(.is-solid, .on-light) .nav a[aria-current="page"] { color: #fff !important; background: rgba(255, 255, 255, 0.12) !important; }
+  .site-header.tone-dark:is(.is-solid, .on-light) .nav .btn-primary { background: #fff !important; color: #0a0a0a !important; }
+  :is(.site-header.is-solid, .site-header.on-light) .nav .btn-primary::before { background: rgba(127, 127, 127, 0.25) !important; }
+}
+@media (max-width: 1040px) {
+  .site-header.tone-light:is(.is-solid, .on-light) .menu-btn { background: rgba(10, 10, 10, 0.06) !important; box-shadow: inset 0 0 0 1px rgba(10, 10, 10, 0.14) !important; color: #0a0a0a !important; }
+}
+/* the frosted header only on desktop: a backdrop-filter would trap the fixed mobile menu sheet inside the header */
+@media (min-width: 1041px) { :is(.site-header.is-solid, .site-header.on-light):is(.tone-dark, .tone-light) { -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); } }
