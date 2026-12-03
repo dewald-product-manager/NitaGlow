@@ -5716,17 +5716,22 @@ section.cta-end.cta-full { padding-block: clamp(80px, 10vw, 150px) !important; }
    the copy (cream italic headline, gold rule), the oribi in its gold ring, and "Inside the project" with the
    figure caption. With the film playing the hero keeps its simple overlay: the copy alone. --------------------- */
 .hero.hero-ed { --cream: #f4e9d2; --gold: #d9a84a; }
-.hero.hero-ed :is(.hero-side, .hero-oribi, .hero-inside, .hero-rule) { display: none; }
+.hero.hero-ed :is(.hero-side, .hero-oribi, .hero-inside) { display: none; }
+.hero.hero-ed .scroll-cue { display: none !important; }
+/* the same layout with the film on or off: only the oribi, its ring and the panel fade in and out over the film */
+.hero.hero-ed :is(.hero-oribi, .hero-inside) { transition: opacity 0.6s var(--ease), visibility 0s linear 0.6s; }
+.hero.hero-ed:not(:has(.film-off)) :is(.hero-oribi, .hero-inside) { opacity: 0; visibility: hidden; }
+.hero.hero-ed:has(.film-off) :is(.hero-oribi, .hero-inside) { opacity: 1; visibility: visible; transition: opacity 0.6s var(--ease), visibility 0s; }
 .hero.hero-ed:has(.film-off) .scroll-cue { display: none !important; }
 .hero.hero-ed:has(.film-off) .hero-mascot .hm-cap { display: none !important; }
-.hero.hero-ed:has(.film-off) .eyebrow { color: var(--cream) !important; }
-.hero.hero-ed:has(.film-off) h1 { font-family: var(--serif) !important; font-style: italic; font-weight: 400 !important; color: var(--cream); letter-spacing: -0.02em !important; line-height: 1 !important; max-width: none !important; }
-.hero.hero-ed:has(.film-off) .hero-rule { display: block; width: 36px; height: 2px; margin: 26px 0 0; background: var(--gold); }
-.hero.hero-ed:has(.film-off) .lede { max-width: 30em !important; margin: 26px 0 0 !important; font: 400 1.06rem/1.55 var(--serif) !important; color: rgba(244, 233, 210, 0.92) !important; }
-.hero.hero-ed:has(.film-off) .hero-actions { margin-top: 40px; gap: 16px; }
-.hero.hero-ed:has(.film-off) .hero-actions .btn { height: 44px; padding: 0 22px; border-radius: 6px; font: 500 16px/1 var(--serif); letter-spacing: 0; }
-.hero.hero-ed:has(.film-off) .hero-actions .btn-primary { background: var(--cream); color: #031a33; border-color: var(--cream); }
-.hero.hero-ed:has(.film-off) .hero-actions .btn-ghost { background: transparent; color: var(--cream); box-shadow: inset 0 0 0 1px rgba(244, 233, 210, 0.55); border-color: transparent; }
+.hero.hero-ed .hero-inner .eyebrow { color: var(--cream) !important; }
+.hero.hero-ed .hero-inner h1 { font-family: var(--serif) !important; font-style: italic; font-weight: 400 !important; color: var(--cream); letter-spacing: -0.02em !important; line-height: 1 !important; max-width: none !important; }
+.hero.hero-ed .hero-inner .hero-rule { display: block; width: 36px; height: 2px; margin: 26px 0 0; background: var(--gold); }
+.hero.hero-ed .hero-inner .lede { max-width: 30em !important; margin: 26px 0 0 !important; font: 400 1.06rem/1.55 var(--serif) !important; color: rgba(244, 233, 210, 0.92) !important; }
+.hero.hero-ed .hero-inner .hero-actions { margin-top: 40px; gap: 16px; }
+.hero.hero-ed .hero-inner .hero-actions .btn { height: 44px; padding: 0 22px; border-radius: 6px; font: 500 16px/1 var(--serif); letter-spacing: 0; }
+.hero.hero-ed .hero-inner .hero-actions .btn-primary { background: var(--cream); color: #031a33; border-color: var(--cream); }
+.hero.hero-ed .hero-inner .hero-actions .btn-ghost { background: transparent; color: var(--cream); box-shadow: inset 0 0 0 1px rgba(244, 233, 210, 0.55); border-color: transparent; }
 .hero.hero-ed:has(.film-off)::after { background: linear-gradient(0deg, rgba(2, 13, 27, 0.5) 0%, transparent 22%) !important; }
 
 /* side label and scroll cue */
@@ -5771,21 +5776,21 @@ section.cta-end.cta-full { padding-block: clamp(80px, 10vw, 150px) !important; }
 @media (min-width: 1101px) {
   /* the engraving moves into its own column, so the full-bleed one behind the hero steps aside */
   .hero.hero-ed:has(.film-off) .hero-mascot .hm-engr, .hero.hero-ed:has(.film-off) .hero-mascot::before, .hero.hero-ed:has(.film-off) .hero-mascot::after { display: none !important; }
-  .hero.hero-ed:has(.film-off) .hero-inner { display: grid; grid-template-columns: auto minmax(0, 1fr) 250px; gap: clamp(28px, 3vw, 52px); align-items: end;
+  .hero.hero-ed .hero-inner { display: grid; grid-template-columns: auto minmax(0, 1fr) 250px; gap: clamp(28px, 3vw, 52px); align-items: end;
     max-width: none; padding-inline: max(var(--gutter), calc(50vw - 690px)); }
-  .hero.hero-ed:has(.film-off) :is(.hero-oribi, .hero-inside) { display: flex; flex-direction: column; }
-  .hero.hero-ed:has(.film-off) .hero-oribi { display: block; min-height: min(62vh, 600px); }
-  .hero.hero-ed:has(.film-off) .hero-inside { align-self: stretch; }
-  .hero.hero-ed:has(.film-off) h1 { font-size: clamp(2.7rem, 3.5vw, 4rem) !important; }
-  .hero.hero-ed:has(.film-off) h1 span { display: block; white-space: nowrap; }
+  .hero.hero-ed :is(.hero-oribi, .hero-inside) { display: flex; flex-direction: column; }
+  .hero.hero-ed .hero-oribi { display: block; min-height: min(62vh, 600px); }
+  .hero.hero-ed .hero-inside { align-self: stretch; }
+  .hero.hero-ed .hero-inner h1 { font-size: clamp(2.7rem, 3.5vw, 4rem) !important; }
+  .hero.hero-ed .hero-inner h1 span { display: block; white-space: nowrap; }
 }
 @media (min-width: 1300px) {
-  .hero.hero-ed:has(.film-off) .hero-inner { grid-template-columns: 92px auto minmax(0, 1fr) 260px; }
-  .hero.hero-ed:has(.film-off) .hero-side { display: block; align-self: start; }
+  .hero.hero-ed .hero-inner { grid-template-columns: 92px auto minmax(0, 1fr) 260px; }
+  .hero.hero-ed .hero-side { display: block; align-self: start; }
 }
 @media (max-width: 860px) {
-  .hero.hero-ed:has(.film-off) .lede { font-size: 1rem !important; }
-  .hero.hero-ed:has(.film-off) .hero-actions { margin-top: 32px; }
+  .hero.hero-ed .hero-inner .lede { font-size: 1rem !important; }
+  .hero.hero-ed .hero-inner .hero-actions { margin-top: 32px; }
 }
 @media (max-width: 1100px) { .hero.hero-ed:has(.film-off) .hero-mascot .hm-engr { opacity: 0.16 !important; } }
 
@@ -5863,7 +5868,6 @@ section.cta-end.cta-full { padding-block: clamp(80px, 10vw, 150px) !important; }
 
 /* 151 Film on and off: the hero copy fades out, the layout changes, and it fades back in (lib/effects.ts adds .hero-swap) */
 .hero.hero-ed .hero-inner, .hero.hero-ed .hero-poster { transition: opacity 0.32s var(--ease), translate 0.32s var(--ease); }
-.hero.hero-ed.hero-swap .hero-inner { opacity: 0; translate: 0 10px; }
 .hero.hero-ed.hero-swap .hero-poster { opacity: 0; }
 .hero.hero-ed:not(.hero-swap) .hero-media.film-off .hero-poster { animation: heroPosterIn 0.7s var(--ease) both; }
 @keyframes heroPosterIn { from { opacity: 0; } to { opacity: 1; } }
@@ -5879,3 +5883,35 @@ section.cta-end.cta-full { padding-block: clamp(80px, 10vw, 150px) !important; }
 
 /* the pinned proof card sits with the same space above and below it */
 .pstage.live .proof-panel { --pH: min(calc(100vh - var(--header) - 56px), 760px); height: var(--pH) !important; max-height: none !important; top: calc(var(--header) + (100vh - var(--header) - var(--pH)) / 2) !important; }
+
+/* 152 Between figures, the card's curve sweeps the whole card left to right (lib/journey.ts): a fine green line rides on it */
+.pstage.live .pp-sweep { position: absolute; inset: 0; z-index: 7; width: 100%; height: 100%; pointer-events: none; overflow: visible; opacity: 0; transition: opacity 0.25s linear; }
+.pstage.live .pp-sweep path { fill: none; stroke: #5fa222; stroke-width: 2px; }
+.pstage.live .pp-nums .item.reveal { transition: opacity 0.12s linear !important; translate: none !important; }
+
+/* 153 Pointer states: a crisp navy arrow everywhere; on anything you can click, the same arrow with a green dot;
+   while pressing, the dot fills darker. Text fields keep the text cursor, draggable strips the grab hands. -------- */
+@media (hover: hover) and (pointer: fine) {
+  html, body, *, *::before, *::after { cursor: url("./cursor/arrow.svg") 4 2, url("./cursor/arrow.png") 4 2, default !important; }
+  a, a *, button, button *, label, select, summary, [role="button"], [role="button"] *, .menu-btn, input[type="submit"], input[type="button"], .press-card *, .hs-card, .tabbar a, .tabbar button, video { cursor: url("./cursor/link.svg") 4 2, url("./cursor/link.png") 4 2, pointer !important; }
+  input:not([type="submit"]):not([type="button"]):not([type="checkbox"]):not([type="radio"]), textarea, [contenteditable="true"] { cursor: text !important; }
+  .farm-strips.live, .farm-strips.live * { cursor: grab !important; }
+  .farm-strips.live.dragging, .farm-strips.live.dragging * { cursor: grabbing !important; }
+  :disabled, [aria-disabled="true"] { cursor: not-allowed !important; }
+  html.pressing, html.pressing * { cursor: url("./cursor/press.svg") 4 2, url("./cursor/press.png") 4 2, pointer !important; }
+}
+
+/* 154 The floating "next project" button, in the header's hand: near-black, the same rounding as Partner with us,
+   white type and a small white arrow tile ---------------------------------------------------------------------- */
+.float-cta { gap: 18px !important; padding: 7px 7px 7px 18px !important; border-radius: 12px !important; border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  background: rgba(10, 10, 10, 0.92) !important; -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2);
+  box-shadow: 0 16px 36px -18px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.18) !important; }
+.float-cta::before { display: none !important; }
+.float-cta .fc-text, .float-cta:hover .fc-text { gap: 4px; color: #fff !important; font: 600 0.82rem/1.2 var(--font) !important; letter-spacing: 0 !important; }
+.float-cta .fc-text small, .float-cta:hover .fc-text small { color: rgba(255, 255, 255, 0.58) !important; font: 600 0.56rem/1 var(--font) !important; letter-spacing: 0.18em !important; }
+.float-cta .fc-live, .float-cta:hover .fc-live { background: #8bd450 !important; }
+.float-cta .fc-go { width: 34px !important; height: 34px !important; border-radius: 8px !important; background: #fff !important; color: #0a0a0a !important; transition: transform 0.4s var(--ease); }
+.float-cta .fc-go svg { width: 14px; height: 14px; }
+.float-cta:hover { translate: 0 -2px; border-color: rgba(255, 255, 255, 0.22) !important; box-shadow: 0 22px 44px -18px rgba(0, 0, 0, 0.6), 0 2px 6px rgba(0, 0, 0, 0.2) !important; }
+.float-cta:hover .fc-go { background: #fff !important; color: #0a0a0a !important; }
+.float-cta:hover .fc-go svg { transform: translateX(3px); }

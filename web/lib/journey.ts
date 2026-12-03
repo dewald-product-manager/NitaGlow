@@ -102,6 +102,14 @@ export function initProofStage(reduce: boolean): Cleanup {
   rail.innerHTML = `<span class="ps-n"><b>01</b> / ${String(total).padStart(2, '0')}</span><span class="ps-bar"><i></i>${items.map(() => '<u></u>').join('')}</span>`;
   nums.appendChild(rail);
   const nEl = rail.querySelector<HTMLElement>('.ps-n b')!;
+  /* the curve that sweeps the card between figures (see paint) */
+  const line = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  line.setAttribute('class', 'pp-sweep');
+  line.setAttribute('viewBox', '0 0 100 100');
+  line.setAttribute('preserveAspectRatio', 'none');
+  line.setAttribute('aria-hidden', 'true');
+  line.innerHTML = `<path d="M${WAVE.map(([x, y]) => `${(50 * x).toFixed(2)} ${(100 * y).toFixed(2)}`).join(' L')}" vector-effect="non-scaling-stroke"/>`;
+  panel.appendChild(line);
   stage.classList.add('live');
   stage.style.setProperty('--ps-n', String(total));
 
@@ -142,24 +150,45 @@ export function initProofStage(reduce: boolean): Cleanup {
     document.body.classList.toggle('stage-proof', p > 0 && p < 1);
     stage.style.setProperty('--pp', p.toFixed(4));
     const pos = p * total;
+    /* One curve sweeps the whole card from left to right for each change of figure: the card's own curve
+       (the photograph's edge), moved across. Left of it is the next figure (photograph and text), right of it
+       the one before, so the text is revealed by the curve as it passes, and a fine green line rides on it. */
+    const kOf = (i: number) => inOut(clamp((pos - i + 0.4) / 0.8, 0, 1));
+    let active = 0, kA = 0, settled = 0;
+    for (let i = 1; i < total; i++) { const k = kOf(i); if (k >= 1) settled = i; else if (k > 0 && !active) { active = i; kA = k; } }
+    const sweep = (k: number) => -0.5 + k * 1.2;  // card units: the curve's offset from where it rests
+    const sA = sweep(kA);
+    const pr = panel.getBoundingClientRect();
+    const edge = (ir: DOMRect) => WAVE.map(([x, y]) => [((0.5 * x + sA) * pr.width - (ir.left - pr.left)) / ir.width * 100, (y * pr.height - (ir.top - pr.top)) / ir.height * 100]);
+    const poly = (pts: number[][], side: number) => `polygon(${side}% ${pts[0][1].toFixed(2)}%, ${pts.map(([x, y]) => `${x.toFixed(2)}% ${y.toFixed(2)}%`).join(', ')}, ${side}% ${pts[pts.length - 1][1].toFixed(2)}%)`;
     items.forEach((it, i) => {
-      const d = pos - (i + 0.5);
-      /* one figure at a time: each has fully left before the next arrives; the first and last hold at the ends */
-      const held = (i === 0 && d < 0) || (i === total - 1 && d > 0) ? 0 : Math.abs(d);
-      const a = clamp(4.4 - held * 9.4, 0, 1);
-      it.style.setProperty('--io', a.toFixed(3));
-      it.style.setProperty('--iy', `${((held ? -d : 0) * 44).toFixed(1)}px`);
+      const inn = active > 0 && i === active, out = active > 0 && i === active - 1, still = !active && i === settled;
+      it.style.setProperty('--io', inn || out || still ? '1' : '0');
+      it.style.setProperty('--iy', '0px');
+      if (inn || out) {
+        const ir = it.getBoundingClientRect();
+        const pts = edge(ir);
+        /* extend the edge to the item's top and bottom so the clip covers it fully */
+        const top = pts[0][1], bot = pts[pts.length - 1][1];
+        if (top > 0) pts.unshift([pts[0][0], -1]);
+        if (bot < 100) pts.push([pts[pts.length - 1][0], 101]);
+        it.style.clipPath = poly(pts, inn ? -1000 : 1100);
+      } else it.style.clipPath = 'none';
       const k = clamp((pos - i + 0.05) / 0.5, 0, 1);
       targets[i].forEach(({ el, to, group }) => { el.textContent = fmt(to * ease(k), group); });
     });
     imgs.forEach((img) => {
       const i = Number(img.dataset.i);
       if (!i) return;
-      const k = inOut(clamp((pos - i + 0.5) / 0.75, 0, 1));
-      /* the next photograph sweeps in from the left behind the card's own curve, so its leading edge is that curve */
-      const dx = (1 - k) * 1.02;
-      img.style.clipPath = k >= 1 ? 'none' : `polygon(0% 0%, ${WAVE.map(([x, y]) => `${((x - dx) * 100).toFixed(2)}% ${(y * 100).toFixed(2)}%`).join(', ')}, 0% 100%)`;
+      const k = kOf(i);
+      /* in the photograph's own box the card's half-width is its full width */
+      const dx = 2 * sweep(k);
+      img.style.clipPath = k >= 1 ? 'none' : k <= 0 ? 'inset(0 0 0 100%)' : `polygon(0% 0%, ${WAVE.map(([x, y]) => `${((x + dx) * 100).toFixed(2)}% ${(y * 100).toFixed(2)}%`).join(', ')}, 0% 100%)`;
     });
+    if (line) {
+      line.style.opacity = active ? '1' : '0';
+      line.style.translate = `${(sA * 100).toFixed(2)}% 0`;
+    }
     const c = clamp(Math.floor(pos), 0, total - 1);
     if (c !== shown) {
       shown = c;
@@ -181,12 +210,13 @@ export function initProofStage(reduce: boolean): Cleanup {
     cancelAnimationFrame(raf);
     preload.disconnect();
     rail.remove();
+    line.remove();
     stage.classList.remove('live');
     document.body.classList.remove('stage-proof');
     stage.style.removeProperty('--pp'); stage.style.removeProperty('--ps-n');
     imgs.forEach((img) => { img.style.clipPath = ''; });
     caps.forEach((el) => el.classList.remove('on'));
-    items.forEach((it, k) => { it.classList.remove('on'); it.style.removeProperty('--io'); it.style.removeProperty('--iy'); targets[k].forEach(({ el, to, group }) => { el.textContent = fmt(to, group); }); });
+    items.forEach((it, k) => { it.classList.remove('on'); it.style.removeProperty('--io'); it.style.removeProperty('--iy'); it.style.clipPath = ''; targets[k].forEach(({ el, to, group }) => { el.textContent = fmt(to, group); }); });
   };
 }
 
