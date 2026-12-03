@@ -5675,7 +5675,7 @@ section.cta-end.cta-full { padding-block: clamp(80px, 10vw, 150px) !important; }
 .fx { contain-intrinsic-size: auto 640px; } .next-up { contain-intrinsic-size: auto 260px; }
 
 /* 130 The header follows the section under it: black over dark sections, white over light ones; the new Oribi logo */
-.wordmark .wm-logo { display: block; height: calc(var(--cap) * 1.75); aspect-ratio: 1243.3 / 327.3; background-color: currentColor; -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat; transition: background-color 0.45s var(--ease); }
+.wordmark .wm-logo { display: block; height: calc(var(--cap) * 1.75); aspect-ratio: 298 / 139; background-color: currentColor; -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat; transition: background-color 0.45s var(--ease); }
 .flogo .wordmark .wm-logo { height: calc(var(--cap) * 1.9); }
 .site-header .wordmark { transition: color 0.45s var(--ease); }
 .site-header { transition: background-color 0.45s var(--ease), color 0.45s var(--ease), box-shadow 0.45s var(--ease); }
