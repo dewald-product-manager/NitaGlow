@@ -5915,3 +5915,5 @@ section.cta-end.cta-full { padding-block: clamp(80px, 10vw, 150px) !important; }
 .float-cta:hover { translate: 0 -2px; border-color: rgba(255, 255, 255, 0.22) !important; box-shadow: 0 22px 44px -18px rgba(0, 0, 0, 0.6), 0 2px 6px rgba(0, 0, 0, 0.2) !important; }
 .float-cta:hover .fc-go { background: #fff !important; color: #0a0a0a !important; }
 .float-cta:hover .fc-go svg { transform: translateX(3px); }
+/* the photograph ends in its curve alone: no line drawn on the edge (the sweeping line between figures stays) */
+.pstage.live .pp-edge { display: none !important; }
