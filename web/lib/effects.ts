@@ -408,7 +408,22 @@ export function initEffects(): Cleanup {
       /* The film fades in once it is actually moving. If it cannot start (blocked autoplay, slow or failed
          load), the mascot appears after a few seconds and the film simply fades in over it if it starts later. */
       let startTimer = 0;
-      const show = () => { window.clearTimeout(startTimer); film.classList.add('playing'); };
+      let userOff = false;
+      const hero = film.closest<HTMLElement>('.hero');
+      /* switching between the film and the editorial hero: the copy fades out, the layout changes, then it fades back in */
+      let swapT = 0;
+      const swap = (change: () => void) => {
+        if (!hero || reduce) { change(); return; }
+        window.clearTimeout(swapT);
+        hero.classList.add('hero-swap');
+        swapT = window.setTimeout(() => { change(); requestAnimationFrame(() => hero.classList.remove('hero-swap')); }, 320);
+      };
+      /* once the film is really moving it takes over from the fallback, unless the visitor switched it off */
+      const show = () => {
+        window.clearTimeout(startTimer);
+        film.classList.add('playing');
+        if (!userOff && media?.classList.contains('film-off')) swap(() => media.classList.remove('film-off'));
+      };
       const onPlaying = () => {
         if (film.readyState >= 3) show();
         else film.addEventListener('canplaythrough', show, { once: true });
@@ -416,6 +431,8 @@ export function initEffects(): Cleanup {
       const onFail = () => { window.clearTimeout(startTimer); film.classList.remove('playing'); film.removeAttribute('src'); film.load(); showFallback(); };
       startTimer = window.setTimeout(() => { if (!film.classList.contains('playing')) showFallback(); }, 5000);
       film.addEventListener('playing', onPlaying);
+      /* a film that was paused and plays again (switched back on) takes over at once */
+      film.addEventListener('play', () => { if (film.classList.contains('playing') && !userOff && media?.classList.contains('film-off')) swap(() => media.classList.remove('film-off')); });
       film.addEventListener('error', onFail, { once: true });
       const filmWatch = new IntersectionObserver(([e]) => {
         inView = e.isIntersecting;
@@ -429,14 +446,14 @@ export function initEffects(): Cleanup {
       const ftg = document.querySelector<HTMLButtonElement>('.film-toggle');
       if (ftg) {
         const label = ftg.querySelector('.ft-label');
-        let userOff = false;
         const setFilm = (on: boolean, remember = true) => {
           userOff = !on;
           ftg.setAttribute('aria-pressed', String(on));
           if (label) label.textContent = on ? 'Film on' : 'Film off';
           media?.classList.toggle('user-off', !on);
-          if (on) { if (film.classList.contains('playing')) media?.classList.remove('film-off'); play(); }
-          else { film.pause(); media?.classList.add('film-off'); }
+          /* on: the editorial hero stays until the film is actually moving (show() swaps it out), so it never sits over the video */
+          if (on) { if (film.classList.contains('playing') && !film.paused) swap(() => media?.classList.remove('film-off')); play(); }
+          else { swap(() => { film.pause(); media?.classList.add('film-off'); }); }
           if (remember) { try { sessionStorage.setItem('oribi-film', on ? '1' : '0'); } catch { /* private mode */ } }
         };
         ftg.hidden = false;
@@ -451,14 +468,14 @@ export function initEffects(): Cleanup {
         filmWatch.disconnect();
         film.removeEventListener('playing', onPlaying);
         window.clearTimeout(startTimer);
+        window.clearTimeout(swapT);
         document.removeEventListener('visibilitychange', onVisibility);
         film.pause();
       });
     }
   }
 
-  /* soundtrack: plays once when someone lands on or reloads the home page, never on a return
-     visit from another page of the site. Browsers may hold sound until the first tap or key. */
+  /* soundtrack: off by default; the sound button invites a tap and starts it */
   const toggle = document.querySelector<HTMLButtonElement>('.sound-toggle');
   if (toggle) {
     type SoundWindow = Window & { __oribiSound?: Soundtrack; __oribiSoundTried?: boolean };
@@ -530,40 +547,10 @@ export function initEffects(): Cleanup {
       else start().catch(() => undefined);
     });
 
-    const navType = (performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined)?.type;
-    let fromSite = false;
-    try {
-      fromSite = !!document.referrer && new URL(document.referrer).origin === window.location.origin;
-    } catch {
-      fromSite = false;
-    }
-    type Conn = { saveData?: boolean };
-    const saveData = !!(navigator as Navigator & { connection?: Conn }).connection?.saveData;
-    const landing = !w.__oribiSoundTried && !saveData && (navType === 'reload' || !fromSite);
-    w.__oribiSoundTried = true;
-    if (landing) {
-      start().catch(() => {
-        /* held by the browser: start on the first tap or key press on this page, unless it opens a link */
-        toggle.classList.add('waiting');
-        if (label) label.textContent = 'Tap for sound';
-        const kick = (e: Event) => {
-          off();
-          const t = e.target as Element | null;
-          if (t?.closest('a, .sound-toggle')) return;
-          start().catch(() => undefined);
-        };
-        const opts = { capture: true } as AddEventListenerOptions;
-        const off = () => {
-          window.removeEventListener('pointerdown', kick, opts);
-          window.removeEventListener('keydown', kick, opts);
-        };
-        window.addEventListener('pointerdown', kick, opts);
-        window.addEventListener('keydown', kick, opts);
-        disposers.push(off);
-      });
-    }
+    /* sound is off by default: the button pulses gently to invite a tap, until it has been used once */
+    toggle.classList.add('invite');
+    listen(toggle, 'click', () => toggle.classList.remove('invite'));
     show();
-    if (toggle.classList.contains('waiting') && label) label.textContent = 'Tap for sound';
     disposers.push(() => {
       if (audio.playing) audio.stop(600);
     });

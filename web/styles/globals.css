@@ -5733,7 +5733,7 @@ section.cta-end.cta-full { padding-block: clamp(80px, 10vw, 150px) !important; }
 .hero-side { color: var(--cream); }
 .hero-side .hsd-tag { margin: 0; font: 500 13px/1.5 var(--serif); letter-spacing: 0.14em; text-transform: uppercase; }
 .hero-side .hsd-rule { display: block; width: 35px; height: 1px; margin-top: 18px; background: rgba(244, 233, 210, 0.55); }
-.hero-side .hsd-cue { display: flex; flex-direction: column; gap: 12px; margin-top: 48px; }
+.hero-side .hsd-cue { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
 .hero-side .hsd-line { width: 1px; height: 120px; margin-left: 4px; background: rgba(244, 233, 210, 0.5); }
 .hero-side .hsd-txt { writing-mode: vertical-rl; transform: rotate(180deg); font: 600 11px/1 var(--font); letter-spacing: 0.22em; text-transform: uppercase; }
 .hero-side .hsd-bar { width: 2px; height: 42px; margin-left: 4px; background: linear-gradient(var(--gold), rgba(217, 168, 74, 0.2)); box-shadow: 0 0 10px rgba(217, 168, 74, 0.5); animation: cue 2.4s var(--ease-io) infinite; transform-origin: top; }
@@ -5860,3 +5860,22 @@ section.cta-end.cta-full { padding-block: clamp(80px, 10vw, 150px) !important; }
   .pstage.live .pp-art { max-height: 110px; }
 }
 .pstage.live .pp-viz.range { width: 100% !important; max-width: none !important; }
+
+/* 151 Film on and off: the hero copy fades out, the layout changes, and it fades back in (lib/effects.ts adds .hero-swap) */
+.hero.hero-ed .hero-inner, .hero.hero-ed .hero-poster { transition: opacity 0.32s var(--ease), translate 0.32s var(--ease); }
+.hero.hero-ed.hero-swap .hero-inner { opacity: 0; translate: 0 10px; }
+.hero.hero-ed.hero-swap .hero-poster { opacity: 0; }
+.hero.hero-ed:not(.hero-swap) .hero-media.film-off .hero-poster { animation: heroPosterIn 0.7s var(--ease) both; }
+@keyframes heroPosterIn { from { opacity: 0; } to { opacity: 1; } }
+.hero.hero-ed .hero-film { transition: opacity 0.6s var(--ease) !important; }
+
+/* sound is off by default; the button pulses softly to invite a tap until it has been used */
+.sound-toggle.invite { animation: soundInvite 2.4s var(--ease-io) infinite; }
+@keyframes soundInvite { 0%, 100% { box-shadow: 0 0 0 0 rgba(184, 224, 140, 0); border-color: rgba(255, 255, 255, 0.35); } 50% { box-shadow: 0 0 0 6px rgba(184, 224, 140, 0.16); border-color: rgba(184, 224, 140, 0.8); } }
+@media (prefers-reduced-motion: reduce) { .sound-toggle.invite { animation: none; border-color: rgba(184, 224, 140, 0.8); } }
+
+/* the header's Partner button, vertically more compact */
+@media (min-width: 1041px) { .site-header .btn.btn-primary[data-nav="/investors"] { padding-block: 9px !important; min-height: 0 !important; height: auto !important; line-height: 1.1 !important; } }
+
+/* the pinned proof card sits with the same space above and below it */
+.pstage.live .proof-panel { --pH: min(calc(100vh - var(--header) - 56px), 760px); height: var(--pH) !important; max-height: none !important; top: calc(var(--header) + (100vh - var(--header) - var(--pH)) / 2) !important; }

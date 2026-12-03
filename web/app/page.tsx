@@ -67,8 +67,6 @@ export default function Page() {
         <div className="hero-ctl"><FilmToggle /><SoundToggle /></div>
         <div className="wrap hero-inner">
           <aside className="hero-side" aria-hidden="true">
-            <p className="hsd-tag">A Namibia food story</p>
-            <span className="hsd-rule" />
             <div className="hsd-cue"><span className="hsd-line" /><span className="hsd-txt">Scroll to explore</span><span className="hsd-bar" /></div>
           </aside>
           <div className="hero-copy">

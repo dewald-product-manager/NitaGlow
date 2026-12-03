@@ -69,6 +69,24 @@ export function initJourney(reduce: boolean): Cleanup {
  * The home page proof: on wide screens the panel pins while you scroll, and the four figures take
  * the stage one at a time, each counting up as it arrives, while the farm picture drifts and zooms.
  */
+/* The card's curve (the photograph's right edge, as #pp-wave in app/page.tsx), sampled top to bottom in 0..1 units. */
+const WAVE: [number, number][] = (() => {
+  const segs: [number, number][][] = [
+    [[0.97, 0], [0.95, 0.22], [0.88, 0.38], [0.83, 0.5]],
+    [[0.83, 0.5], [0.77, 0.64], [0.7, 0.78], [0.74, 0.88]],
+    [[0.74, 0.88], [0.77, 0.95], [0.82, 0.99], [0.84, 1]],
+  ];
+  const out: [number, number][] = [];
+  segs.forEach(([a, b, c, d], n) => {
+    for (let j = n ? 1 : 0; j <= 12; j++) {
+      const t = j / 12, u = 1 - t;
+      const f = (q: 0 | 1) => u * u * u * a[q] + 3 * u * u * t * b[q] + 3 * u * t * t * c[q] + t * t * t * d[q];
+      out.push([f(0), f(1)]);
+    }
+  });
+  return out;
+})();
+
 export function initProofStage(reduce: boolean): Cleanup {
   const stage = document.querySelector<HTMLElement>('[data-pstage]');
   const panel = stage?.querySelector<HTMLElement>('.proof-panel');
@@ -138,7 +156,9 @@ export function initProofStage(reduce: boolean): Cleanup {
       const i = Number(img.dataset.i);
       if (!i) return;
       const k = inOut(clamp((pos - i + 0.5) / 0.75, 0, 1));
-      img.style.clipPath = `inset(0 0 0 ${((1 - k) * 100).toFixed(2)}%)`;
+      /* the next photograph sweeps in from the left behind the card's own curve, so its leading edge is that curve */
+      const dx = (1 - k) * 1.02;
+      img.style.clipPath = k >= 1 ? 'none' : `polygon(0% 0%, ${WAVE.map(([x, y]) => `${((x - dx) * 100).toFixed(2)}% ${(y * 100).toFixed(2)}%`).join(', ')}, 0% 100%)`;
     });
     const c = clamp(Math.floor(pos), 0, total - 1);
     if (c !== shown) {
