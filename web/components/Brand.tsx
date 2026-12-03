@@ -1,16 +1,21 @@
-import type { CSSProperties } from 'react';
-import { asset } from '@/lib/site';
+import { LOGO_BOX, LOGO_MASK } from './logoArt';
 
 /**
- * The Oribi logo: the oribi head rising out of the O of ORIBI (screen cut of assets/brand/oribi-logo-source.svg, built by scripts/build-logo.js).
- * Drawn as a mask over currentColor, so it turns black or white smoothly with the header.
+ * The Oribi logo: the oribi head emblem beside the ORIBI wordmark, on one baseline.
+ * Drawn inline so it renders at full screen resolution, in currentColor, so it turns black or white with the header.
+ * The shapes come from scripts/build-logo.js (built from public/assets/brand/oribi-logo-source.svg).
  */
-export function Wordmark({ className = '' }: { className?: string }) {
-  const url = `url(${asset('/assets/brand/oribi-logo-black.svg?v=5')})`;
-  const style = { WebkitMaskImage: url, maskImage: url } as CSSProperties;
+export function Wordmark({ className = '', id = 'oribi-logo' }: { className?: string; id?: string }) {
+  const mask = `${id}-mask`;
+  const { x, y, w, h } = LOGO_BOX;
   return (
     <span className={`wordmark ${className}`.trim()} role="img" aria-label="Oribi">
-      <span className="wm-logo" style={style} />
+      <svg className="wm-logo" viewBox={`${x} ${y} ${w} ${h}`} style={{ aspectRatio: `${w} / ${h}` }} aria-hidden="true" focusable="false">
+        <defs>
+          <mask id={mask} maskUnits="userSpaceOnUse" x={x} y={y} width={w} height={h} dangerouslySetInnerHTML={{ __html: `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="black"/>${LOGO_MASK}` }} />
+        </defs>
+        <rect x={x} y={y} width={w} height={h} fill="currentColor" mask={`url(#${mask})`} />
+      </svg>
     </span>
   );
 }

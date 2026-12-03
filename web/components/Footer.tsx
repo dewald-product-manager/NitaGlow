@@ -20,7 +20,7 @@ export function Footer() {
         <div className="ft-hero">
           <div className="ft-brand">
             <Link className="flogo" href="/" aria-label="Oribi home">
-              <Wordmark />
+              <Wordmark id="oribi-logo-ft" />
               <i aria-hidden="true" />
             </Link>
             <p>
