@@ -6,7 +6,7 @@ import { asset } from '@/lib/site';
  * Drawn as a mask over currentColor, so it turns black or white smoothly with the header.
  */
 export function Wordmark({ className = '' }: { className?: string }) {
-  const url = `url(${asset('/assets/brand/oribi-logo-black.svg?v=4')})`;
+  const url = `url(${asset('/assets/brand/oribi-logo-black.svg?v=5')})`;
   const style = { WebkitMaskImage: url, maskImage: url } as CSSProperties;
   return (
     <span className={`wordmark ${className}`.trim()} role="img" aria-label="Oribi">
