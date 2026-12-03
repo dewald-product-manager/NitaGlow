@@ -66,26 +66,32 @@ export default function Page() {
         <HeroFilm />
         <div className="hero-ctl"><FilmToggle /><SoundToggle /></div>
         <div className="wrap hero-inner">
-          <div className="eyebrow reveal">Namibia · Okahandja · Southern Africa</div>
-          <h1 className="reveal" style={{ "--d": ".08s" }}><span>Replacing Namibia&apos;s</span> <span>food imports with</span> <span>locally built, locally</span> <span>run businesses.</span></h1>
-          <i className="hero-rule reveal" style={{ "--d": ".12s" }} aria-hidden="true" />
-          <p className="lede reveal" style={{ "--d": ".16s" }}>Oribi Namibia is an import-substitution and agribusiness investment platform: we identify food Namibia imports, then structure, build and run local production or processing to replace it. The Okahandja farm is our operating proof point; potato processing and fish-feed production are in development.</p>
-          <div className="hero-actions reveal" style={{ "--d": ".24s" }}><Link className="btn btn-primary" href="/contact?as=investor#enquiry">Talk to us about a project <Arrow /></Link> <a className="btn btn-ghost" href="#proof">See the proof</a></div>
+          <aside className="hero-side" aria-hidden="true">
+            <p className="hsd-tag">A Namibia food story</p>
+            <span className="hsd-rule" />
+            <div className="hsd-cue"><span className="hsd-line" /><span className="hsd-txt">Scroll to explore</span><span className="hsd-bar" /></div>
+          </aside>
+          <div className="hero-copy">
+            <div className="eyebrow reveal">Namibia · Okahandja · Southern Africa</div>
+            <h1 className="reveal" style={{ "--d": ".08s" }}><span>Replacing Namibia&apos;s</span> <span>food imports with</span> <span>locally built, locally</span> <span>run businesses.</span></h1>
+            <i className="hero-rule reveal" style={{ "--d": ".12s" }} aria-hidden="true" />
+            <p className="lede reveal" style={{ "--d": ".16s" }}>Oribi Namibia is an import-substitution and agribusiness investment platform: we identify food Namibia imports, then structure, build and run local production or processing to replace it. The Okahandja farm is our operating proof point; potato processing and fish-feed production are in development.</p>
+            <div className="hero-actions reveal" style={{ "--d": ".24s" }}><Link className="btn btn-primary" href="/contact?as=investor#enquiry">Talk to us about a project <Arrow /></Link> <a className="btn btn-ghost" href="#proof">See the proof</a></div>
+          </div>
+          <figure className="hero-oribi" aria-hidden="true">
+            <img src={asset('/assets/img/oribi-engraving.webp')} srcSet={`${asset('/assets/img/oribi-engraving-900.webp')} 1000w, ${asset('/assets/img/oribi-engraving.webp')} 2000w`} sizes="34vw" alt="" width={2000} height={2763} loading="lazy" decoding="async" />
+          </figure>
+          <aside className="hero-inside" aria-label="Inside the project">
+            <h2>Inside the project</h2>
+            <ol>
+              <li><span className="n">01</span><div><b>Import substitution</b><em>Turning import dependence into local production</em></div></li>
+              <li><span className="n">02</span><div><b>The Okahandja farm</b><em>Our operating proof point</em></div></li>
+              <li><span className="n">03</span><div><b>What&apos;s next</b><em>Potato processing and fish-feed production</em></div></li>
+            </ol>
+            <p className="hero-fig">Fig. 1&nbsp;&nbsp;The oribi (<i>Ourebia ourebi</i>), a symbol of agility and resilience across southern Africa.</p>
+          </aside>
         </div>
-        <aside className="hero-side" aria-hidden="true">
-          <p className="hsd-tag">A Namibia food story</p>
-          <span className="hsd-rule" />
-          <div className="hsd-cue"><span className="hsd-line" /><span className="hsd-txt">Scroll to explore</span><span className="hsd-bar" /></div>
-        </aside>
-        <aside className="hero-inside" aria-label="Inside the project">
-          <h2>Inside the project</h2>
-          <ol>
-            <li><span className="n">01</span><div><b>Import substitution</b><em>Turning import dependence into local production</em></div></li>
-            <li><span className="n">02</span><div><b>The Okahandja farm</b><em>Our operating proof point</em></div></li>
-            <li><span className="n">03</span><div><b>What&apos;s next</b><em>Potato processing and fish-feed production</em></div></li>
-          </ol>
-        </aside>
-        <p className="hero-fig">Fig. 1&nbsp;&nbsp;The oribi (<i>Ourebia ourebi</i>), a symbol of agility and resilience across southern Africa.</p>
+        <div className="scroll-cue" aria-hidden="true">Scroll to explore</div>
       </section>
       <section className="section sky-fade has-wash" id="proof">
         <div className="wrap">

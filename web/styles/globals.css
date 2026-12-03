@@ -5712,69 +5712,67 @@ section.cta-end.cta-full { padding-block: clamp(80px, 10vw, 150px) !important; }
 /* the frosted header only on desktop: a backdrop-filter would trap the fixed mobile menu sheet inside the header */
 @media (min-width: 1041px) { :is(.site-header.is-solid, .site-header.on-light):is(.tone-dark, .tone-light) { -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); } }
 
-/* 143 Home hero, editorial: a cream italic headline, gold rule and drop cap, a side label and scroll cue on the left,
-   "Inside the project" on the right, the oribi in its gold ring between them, and its figure caption ---------------- */
+/* 143 Home hero, editorial, with the film off: four columns that never overlap. A side label and scroll cue,
+   the copy (cream italic headline, gold rule), the oribi in its gold ring, and "Inside the project" with the
+   figure caption. With the film playing the hero keeps its simple overlay: the copy alone. --------------------- */
 .hero.hero-ed { --cream: #f4e9d2; --gold: #d9a84a; }
-.hero.hero-ed .eyebrow { color: var(--cream) !important; }
-.hero.hero-ed .eyebrow::after { content: ""; width: 26px; height: 1px; background: currentColor; opacity: 0.7; }
-.hero.hero-ed .eyebrow::before { width: 26px; }
-.hero.hero-ed h1 { font-family: var(--serif) !important; font-style: italic; font-weight: 400 !important; color: var(--cream); letter-spacing: -0.02em !important; line-height: 0.96 !important; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45); }
-.hero.hero-ed h1 span { display: block; white-space: nowrap; }
-.hero.hero-ed .hero-rule { display: block; width: 36px; height: 2px; margin: 26px 0 0; background: var(--gold); }
-.hero.hero-ed .lede { max-width: 450px !important; margin: 28px 0 0 !important; font: 400 17px/1.45 var(--serif) !important; color: rgba(244, 233, 210, 0.92) !important; }
-.hero.hero-ed .lede::first-letter { float: left; font: 400 92px/0.78 var(--serif); color: var(--gold); padding: 6px 8px 0 0; }
-.hero.hero-ed .hero-actions { margin-top: 48px; gap: 17px; }
-.hero.hero-ed .hero-actions .btn { height: 44px; padding: 0 22px; border-radius: 6px; font: 500 16px/1 var(--serif); letter-spacing: 0; }
-.hero.hero-ed .hero-actions .btn-primary { background: var(--cream); color: #031a33; border-color: var(--cream); }
-.hero.hero-ed .hero-actions .btn-ghost { background: rgba(3, 26, 51, 0.5); color: var(--cream); box-shadow: inset 0 0 0 1px rgba(244, 233, 210, 0.55); border-color: transparent; }
-.hero.hero-ed .hm-cap { display: none !important; }
+.hero.hero-ed :is(.hero-side, .hero-oribi, .hero-inside, .hero-rule) { display: none; }
+.hero.hero-ed:has(.film-off) .scroll-cue { display: none !important; }
+.hero.hero-ed:has(.film-off) .hero-mascot .hm-cap { display: none !important; }
+.hero.hero-ed:has(.film-off) .eyebrow { color: var(--cream) !important; }
+.hero.hero-ed:has(.film-off) h1 { font-family: var(--serif) !important; font-style: italic; font-weight: 400 !important; color: var(--cream); letter-spacing: -0.02em !important; line-height: 1 !important; max-width: none !important; }
+.hero.hero-ed:has(.film-off) .hero-rule { display: block; width: 36px; height: 2px; margin: 26px 0 0; background: var(--gold); }
+.hero.hero-ed:has(.film-off) .lede { max-width: 30em !important; margin: 26px 0 0 !important; font: 400 1.06rem/1.55 var(--serif) !important; color: rgba(244, 233, 210, 0.92) !important; }
+.hero.hero-ed:has(.film-off) .hero-actions { margin-top: 40px; gap: 16px; }
+.hero.hero-ed:has(.film-off) .hero-actions .btn { height: 44px; padding: 0 22px; border-radius: 6px; font: 500 16px/1 var(--serif); letter-spacing: 0; }
+.hero.hero-ed:has(.film-off) .hero-actions .btn-primary { background: var(--cream); color: #031a33; border-color: var(--cream); }
+.hero.hero-ed:has(.film-off) .hero-actions .btn-ghost { background: transparent; color: var(--cream); box-shadow: inset 0 0 0 1px rgba(244, 233, 210, 0.55); border-color: transparent; }
+.hero.hero-ed:has(.film-off)::after { background: linear-gradient(0deg, rgba(2, 13, 27, 0.5) 0%, transparent 22%) !important; }
 
-/* left edge: the label and the scroll cue */
-.hero-side { position: absolute; z-index: 2; left: max(20px, calc((100vw - var(--max)) / 2 - 110px)); top: calc(var(--header) + 40px); bottom: 0; width: 84px; color: var(--cream); pointer-events: none; }
-.hero-side .hsd-tag { margin: 0; width: 5.5em; font: 500 14px/1.45 var(--serif); letter-spacing: 0.14em; text-transform: uppercase; }
+/* side label and scroll cue */
+.hero-side { color: var(--cream); }
+.hero-side .hsd-tag { margin: 0; font: 500 13px/1.5 var(--serif); letter-spacing: 0.14em; text-transform: uppercase; }
 .hero-side .hsd-rule { display: block; width: 35px; height: 1px; margin-top: 18px; background: rgba(244, 233, 210, 0.55); }
-.hero-side .hsd-cue { position: absolute; left: 0; top: 140px; display: flex; flex-direction: column; gap: 12px; }
-.hero-side .hsd-line { width: 1px; height: 140px; margin-left: 4px; background: rgba(244, 233, 210, 0.5); }
+.hero-side .hsd-cue { display: flex; flex-direction: column; gap: 12px; margin-top: 48px; }
+.hero-side .hsd-line { width: 1px; height: 120px; margin-left: 4px; background: rgba(244, 233, 210, 0.5); }
 .hero-side .hsd-txt { writing-mode: vertical-rl; transform: rotate(180deg); font: 600 11px/1 var(--font); letter-spacing: 0.22em; text-transform: uppercase; }
 .hero-side .hsd-bar { width: 2px; height: 42px; margin-left: 4px; background: linear-gradient(var(--gold), rgba(217, 168, 74, 0.2)); box-shadow: 0 0 10px rgba(217, 168, 74, 0.5); animation: cue 2.4s var(--ease-io) infinite; transform-origin: top; }
 
-/* right: inside the project */
-.hero-inside { position: absolute; z-index: 2; right: max(var(--gutter), calc((100vw - var(--max)) / 2 - 40px)); top: calc(var(--header) + 86px); width: 280px; padding-left: 32px; border-left: 1px solid rgba(244, 233, 210, 0.4); color: var(--cream); }
+/* the oribi in its ring */
+.hero-oribi { position: relative; margin: 0; align-self: stretch; }
+.hero-oribi::before { content: ""; position: absolute; left: 50%; top: 50%; width: min(100%, 460px); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; border: 1px solid rgba(217, 168, 74, 0.5); background: radial-gradient(closest-side, rgba(40, 110, 190, 0.28), transparent); }
+.hero-oribi img { position: absolute; left: 50%; bottom: 0; translate: -50% 0; height: 100%; width: auto; max-width: 100%; object-fit: contain; object-position: 50% 100%; filter: drop-shadow(0 30px 50px rgba(0, 0, 0, 0.35)); }
+
+/* inside the project, with the caption at the foot */
+.hero-inside { color: var(--cream); padding-left: 28px; border-left: 1px solid rgba(244, 233, 210, 0.4); }
 .hero-inside h2 { margin: 0; font: italic 400 25px/1.1 var(--serif) !important; letter-spacing: 0; color: var(--cream); max-width: none; }
-.hero-inside h2::after { content: ""; display: block; width: 30px; height: 1px; margin-top: 20px; background: rgba(217, 168, 74, 0.85); }
-.hero-inside ol { list-style: none; margin: 30px 0 0; padding: 0; }
-.hero-inside li { display: grid; grid-template-columns: 36px 1fr; padding-bottom: 22px; margin-bottom: 22px; border-bottom: 1px solid rgba(244, 233, 210, 0.3); }
+.hero-inside h2::after { content: ""; display: block; width: 30px; height: 1px; margin-top: 18px; background: rgba(217, 168, 74, 0.85); }
+.hero-inside ol { list-style: none; margin: 26px 0 0; padding: 0; }
+.hero-inside li { display: grid; grid-template-columns: 32px 1fr; padding-bottom: 20px; margin-bottom: 20px; border-bottom: 1px solid rgba(244, 233, 210, 0.3); }
 .hero-inside li:last-child { border: 0; margin: 0; padding: 0; }
 .hero-inside .n { font: italic 400 13px/1.9 var(--serif); color: rgba(244, 233, 210, 0.7); }
-.hero-inside b { display: block; font: 700 11px/1.3 var(--font); letter-spacing: 0.17em; text-transform: uppercase; }
+.hero-inside b { display: block; font: 700 11px/1.3 var(--font); letter-spacing: 0.16em; text-transform: uppercase; }
 .hero-inside em { display: block; margin-top: 8px; font: italic 400 15px/1.3 var(--serif); color: rgba(244, 233, 210, 0.92); }
-
-/* the figure caption, shown with the oribi (film off) */
-.hero-fig { position: absolute; z-index: 2; right: max(var(--gutter), calc((100vw - var(--max)) / 2 - 40px)); bottom: 9vh; width: 250px; margin: 0; font: italic 400 14px/1.4 var(--serif); color: rgba(244, 233, 210, 0.78); opacity: 0; transition: opacity 1s var(--ease); }
-.hero-fig::before { content: ""; display: block; width: 28px; height: 1px; margin-bottom: 18px; background: var(--gold); }
-.hero:has(.film-off) .hero-fig { opacity: 1; }
+.hero-fig { margin: auto 0 0; padding-top: 36px; font: italic 400 14px/1.4 var(--serif); color: rgba(244, 233, 210, 0.78); }
+.hero-fig::before { content: ""; display: block; width: 28px; height: 1px; margin-bottom: 16px; background: var(--gold); }
 
 @media (min-width: 1101px) {
-  .hero.hero-ed h1 { max-width: none !important; font-size: clamp(3.4rem, 4.45vw, 4.6rem) !important; }
-  .hero.hero-ed .hero-inner { padding-bottom: clamp(48px, 7vh, 88px); }
-  /* the oribi stands between the copy and the panel, in a smaller ring */
-  .hero.hero-ed .hero-mascot { --D: min(30.7vw, 460px); }
-  .hero.hero-ed .hero-mascot::after { right: auto; left: 62%; top: 53%; translate: -50% -50%; }
-  .hero.hero-ed .hero-mascot::before { right: auto; left: 62%; top: 53%; translate: -50% -50%; width: calc(var(--D) * 1.6); }
-  .hero.hero-ed .hero-mascot .hm-engr { right: 23% !important; bottom: 0 !important; height: 76% !important; max-width: none !important;
-    -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.35) 14%, #000 40%), linear-gradient(180deg, #000 80%, transparent 100%) !important; -webkit-mask-composite: source-in;
-    mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.35) 14%, #000 40%), linear-gradient(180deg, #000 80%, transparent 100%) !important; mask-composite: intersect; }
-  .hero.hero-ed:has(.film-off)::after { background: linear-gradient(90deg, rgba(2, 13, 27, 0.8) 0%, rgba(2, 13, 27, 0.45) 36%, transparent 55%), linear-gradient(0deg, rgba(2, 13, 27, 0.6) 0%, transparent 25%) !important; }
+  /* the engraving moves into its own column, so the full-bleed one behind the hero steps aside */
+  .hero.hero-ed:has(.film-off) .hero-mascot .hm-engr, .hero.hero-ed:has(.film-off) .hero-mascot::before, .hero.hero-ed:has(.film-off) .hero-mascot::after { display: none !important; }
+  .hero.hero-ed:has(.film-off) .hero-inner { display: grid; grid-template-columns: auto minmax(0, 1fr) 250px; gap: clamp(28px, 3vw, 52px); align-items: end;
+    max-width: none; padding-inline: max(var(--gutter), calc(50vw - 690px)); }
+  .hero.hero-ed:has(.film-off) :is(.hero-oribi, .hero-inside) { display: flex; flex-direction: column; }
+  .hero.hero-ed:has(.film-off) .hero-oribi { display: block; min-height: min(62vh, 600px); }
+  .hero.hero-ed:has(.film-off) .hero-inside { align-self: stretch; }
+  .hero.hero-ed:has(.film-off) h1 { font-size: clamp(2.7rem, 3.5vw, 4rem) !important; }
+  .hero.hero-ed:has(.film-off) h1 span { display: block; white-space: nowrap; }
 }
-@media (max-width: 1280px) { .hero-side { display: none; } }
-@media (max-width: 1100px) {
-  .hero-inside, .hero-fig { display: none; }
-  .hero.hero-ed h1 span { display: inline; white-space: normal; }
-  .hero.hero-ed h1 { font-size: clamp(2.4rem, 8vw, 4rem) !important; }
-  .hero.hero-ed .lede { max-width: 450px !important; }
+@media (min-width: 1300px) {
+  .hero.hero-ed:has(.film-off) .hero-inner { grid-template-columns: 92px auto minmax(0, 1fr) 260px; }
+  .hero.hero-ed:has(.film-off) .hero-side { display: block; align-self: start; }
 }
 @media (max-width: 860px) {
-  .hero.hero-ed .eyebrow::after { display: none; }
-  .hero.hero-ed .lede { font-size: 16px !important; }
-  .hero.hero-ed .hero-actions { margin-top: 36px; }
+  .hero.hero-ed:has(.film-off) .lede { font-size: 1rem !important; }
+  .hero.hero-ed:has(.film-off) .hero-actions { margin-top: 32px; }
 }
+@media (max-width: 1100px) { .hero.hero-ed:has(.film-off) .hero-mascot .hm-engr { opacity: 0.16 !important; } }
