@@ -5917,3 +5917,4 @@ section.cta-end.cta-full { padding-block: clamp(80px, 10vw, 150px) !important; }
 .float-cta:hover .fc-go svg { transform: translateX(3px); }
 /* the photograph ends in its curve alone: no line drawn on the edge (the sweeping line between figures stays) */
 .pstage.live .pp-edge { display: none !important; }
+.pstage.live .pp-sweep-box { position: absolute; inset: 0; z-index: 7; pointer-events: none; }

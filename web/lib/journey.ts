@@ -109,7 +109,12 @@ export function initProofStage(reduce: boolean): Cleanup {
   line.setAttribute('preserveAspectRatio', 'none');
   line.setAttribute('aria-hidden', 'true');
   line.innerHTML = `<path d="M${WAVE.map(([x, y]) => `${(50 * x).toFixed(2)} ${(100 * y).toFixed(2)}`).join(' L')}" vector-effect="non-scaling-stroke"/>`;
-  panel.appendChild(line);
+  /* the line is drawn only over the cream side of the card: a still frame clipped to the right of the photograph's curve */
+  const lineBox = document.createElement('div');
+  lineBox.className = 'pp-sweep-box';
+  lineBox.style.clipPath = `polygon(${WAVE.map(([x, y]) => `${(50 * x).toFixed(2)}% ${(100 * y).toFixed(2)}%`).join(', ')}, 100% 100%, 100% 0%)`;
+  lineBox.appendChild(line);
+  panel.appendChild(lineBox);
   stage.classList.add('live');
   stage.style.setProperty('--ps-n', String(total));
 
@@ -210,7 +215,7 @@ export function initProofStage(reduce: boolean): Cleanup {
     cancelAnimationFrame(raf);
     preload.disconnect();
     rail.remove();
-    line.remove();
+    lineBox.remove();
     stage.classList.remove('live');
     document.body.classList.remove('stage-proof');
     stage.style.removeProperty('--pp'); stage.style.removeProperty('--ps-n');
