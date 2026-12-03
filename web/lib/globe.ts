@@ -116,7 +116,7 @@ export function initGlobe(reduce: boolean): () => void {
     const lon = (-38 + spin) * (1 - k) + 17.5 * k, lat = 8 * (1 - k) + -22.5 * k;
     const dist = 5.2 - 2.0 * ease((cur - 0.2) / 0.7);
     /* where Namibia settles: left of the card on wide screens, near the top on phones */
-    const asp = canvas.width / canvas.height, wide = window.innerWidth > 860, tx = wide ? 0.27 : 0.5, ty = wide ? 0.5 : 0.24;
+    const asp = canvas.width / canvas.height, wide = window.innerWidth > 860, tx = wide ? (window.innerWidth > 1060 ? (window.innerWidth < 1560 ? 0.16 : 0.22) : 0.27) : 0.5, ty = 0.5;
     const sx = (tx * 2 - 1) * asp * k, sy = (1 - ty * 2) * k;
     gl.uniform2f(U('shift'), sx, sy);
     gl.uniform2f(U('res'), canvas.width, canvas.height); gl.uniform3f(U('view'), lon * R, lat * R, wide ? 0.46 : 0.7); gl.uniform1f(U('dist'), dist); gl.uniform1f(U('t'), t); gl.uniform1f(U('hi'), ease((cur - 0.5) / 0.35)); gl.uniform1f(U('sa'), saOn * ease((cur - 0.3) / 0.4));

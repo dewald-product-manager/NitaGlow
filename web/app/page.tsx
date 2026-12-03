@@ -158,7 +158,7 @@ export default function Page() {
             <Globe />
             <Distance>
               <p className="lead">Every kilometre on the road adds cost, and every day in transit is a day of shelf life lost. One of the largest aquaponics facilities in Africa now grows lettuce and herbs a short drive from the shelf.</p>
-              <Link className="btn btn-line" href="/flagship">See the Okahandja farm <Arrow /></Link>
+              <Link className="btn btn-primary" href="/flagship">See the Okahandja farm <Arrow /></Link>
             </Distance>
           </div>
         </div>

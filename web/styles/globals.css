@@ -5918,3 +5918,72 @@ section.cta-end.cta-full { padding-block: clamp(80px, 10vw, 150px) !important; }
 /* the photograph ends in its curve alone: no line drawn on the edge (the sweeping line between figures stays) */
 .pstage.live .pp-edge { display: none !important; }
 .pstage.live .pp-sweep-box { position: absolute; inset: 0; z-index: 7; pointer-events: none; }
+
+/* 155 Globe section as an editorial spread: the globe on the left, then a headline with the 23x comparison, bars and
+   farm picture, and a right column with the relief map, the lead paragraph and the call to action. ------------------ */
+.dm-head, .dm-main { display: block; }
+.globe-split > .distance { background: none; border: 0; border-radius: 0; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; overflow: visible; }
+.distance::before, .distance::after { content: none; }
+
+@media (min-width: 1061px) {
+  /* the globe sits at the left of the full-width section (lib/globe.ts centres it at 22% of the screen);
+     the spread starts just past it, at 46% of the screen, and runs to the right gutter */
+  .globe-split { grid-template-columns: minmax(0, 1fr) !important; }
+  .globe-split > .distance { grid-column: 1; display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr); column-gap: clamp(28px, 3.4vw, 56px); align-items: start;
+    margin-left: calc(clamp(46vw, calc(56vw - 64px), 48vw) - (100vw - 100%) / 2); margin-right: calc((100% - 100vw) / 2 + var(--gutter)); }
+  .globe-split .gb-cap { left: var(--gutter) !important; }
+}
+
+.dm-eyebrow { display: flex; align-items: center; gap: 22px; margin-bottom: clamp(14px, 2vw, 24px); font: 600 0.74rem/1 var(--font); letter-spacing: 0.24em; text-transform: uppercase; color: #d9a84a; }
+.dm-eyebrow::after { content: ""; flex: 1; height: 1px; background: rgba(244, 233, 210, 0.28); }
+.dm-head h3 { margin: 0; font: 400 clamp(2.1rem, 3.3vw, 3.1rem)/1.04 var(--serif); letter-spacing: -0.02em; color: #f6ecd8; text-wrap: balance; }
+.dm-head h3 em { font-family: var(--serif); font-style: italic; font-weight: 500; }
+.dm-head p { margin: clamp(16px, 2vw, 26px) 0 0; max-width: 34ch; font: italic 400 clamp(1.1rem, 1.5vw, 1.4rem)/1.4 var(--serif); color: rgba(246, 236, 216, 0.86); }
+
+.dm-body { padding: clamp(24px, 3vw, 44px) 0 0; }
+.dm-main .dm-body { padding-right: clamp(0px, 2.4vw, 36px); }
+.dm-body .k { font: 600 0.76rem/1 var(--font); letter-spacing: 0.22em; color: var(--green-light); }
+.dm-ratio { gap: clamp(18px, 2.4vw, 34px); margin: 12px 0 clamp(20px, 2.6vw, 32px); }
+.dm-ratio .num { font: 300 clamp(4rem, 6.6vw, 6rem)/0.9 var(--serif); letter-spacing: -0.03em; color: #f6ecd8; }
+.dm-ratio .num small { font: 400 0.5em/1 var(--sans, var(--font)); color: var(--green-light); margin-left: 4px; }
+.dm-ratio p { max-width: 20ch; font: 400 clamp(1.1rem, 1.5vw, 1.4rem)/1.3 var(--serif); color: #f6ecd8; }
+.dm-bars dt, .dm-bars dd { font-family: var(--serif); font-size: clamp(1rem, 1.2vw, 1.15rem); }
+.dm-bars dt { color: rgba(246, 236, 216, 0.85); }
+.dm-bars dt b { font-weight: 600; color: #f6ecd8; }
+.dm-bars i { height: 12px; border-radius: 999px; }
+.dm-bars i::after { border-radius: 999px; background: linear-gradient(90deg, #9fd0ee, #6fb0e0); }
+.dm-bars .near i::after { background: var(--green-light); min-width: 8px; }
+.dm-proof { gap: clamp(16px, 2vw, 26px); margin-top: clamp(24px, 3vw, 38px); padding-top: 0; border-top: 0; align-items: center; }
+.dm-proof img { width: clamp(120px, 13vw, 190px); height: auto; aspect-ratio: 3 / 2; border-radius: 12px; object-fit: cover; }
+.dm-proof b { font: 400 clamp(1.25rem, 1.7vw, 1.6rem)/1.2 var(--serif); color: #f6ecd8; }
+.dm-proof span { font: italic 400 clamp(1rem, 1.2vw, 1.15rem)/1.35 var(--serif); color: rgba(246, 236, 216, 0.8); }
+.dm-main .note { margin-top: clamp(14px, 2vw, 22px); }
+
+/* right column */
+.dm-side { display: grid; gap: clamp(20px, 2.6vw, 32px); }
+.dm-side .dm-map { border-radius: 10px; }
+.dm-side .dm-map::after { background: linear-gradient(180deg, rgba(3, 26, 49, 0.18), transparent 30%, transparent 58%, rgba(3, 20, 38, 0.92)); }
+.dm-foot .lead { margin: 0; max-width: 34ch; font: 400 clamp(1.05rem, 1.35vw, 1.28rem)/1.5 var(--serif); color: rgba(246, 236, 216, 0.92); }
+.dm-foot .lead::first-letter { float: left; margin: 0.06em 0.1em 0 0; font: 400 4.6em/0.78 var(--serif); color: #f6ecd8; }
+.dm-foot .btn { margin-top: clamp(24px, 3vw, 36px); }
+.dm-foot .btn-primary { background: #f6ecd8; color: #0e2235; box-shadow: none; }
+.dm-side .dm-foot { margin: 0; border: 0; }
+.dm-foot .lead { padding-bottom: clamp(20px, 2.4vw, 30px); border-bottom: 1px solid rgba(244, 233, 210, 0.2); }
+
+/* tablet and phone: one column, copy first, then the map */
+@media (max-width: 1060px) {
+  .globe-split > .distance { display: block; }
+  .dm-side { margin-top: clamp(28px, 5vw, 44px); }
+}
+
+/* 156 The globe's sky: a low sun glowing behind the upper left of the globe, and a sunlit cloud bank in front of its foot */
+.gb-sun { position: absolute; z-index: -1; left: calc(22vw - 34vh); top: 8%; width: 46vh; aspect-ratio: 1; translate: -30% -20%; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(255, 236, 196, 0.95) 0%, rgba(255, 206, 130, 0.55) 12%, rgba(240, 160, 80, 0.22) 34%, rgba(200, 120, 60, 0.08) 58%, transparent 100%); filter: blur(2px);
+  opacity: calc(0.35 + var(--gk, 0) * 0.65); transition: opacity 0.8s var(--ease); }
+.gb-clouds { position: absolute; z-index: 1; left: -3vw; bottom: -4%; width: min(42vw, 720px); aspect-ratio: 1800 / 1379; pointer-events: none;
+  background: url("/assets/img/globe-cloudbank.webp") left bottom / contain no-repeat;
+  -webkit-mask-image: linear-gradient(90deg, #000 55%, transparent 96%), linear-gradient(0deg, #000 60%, transparent 100%); -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, #000 55%, transparent 96%), linear-gradient(0deg, #000 60%, transparent 100%); mask-composite: intersect;
+  opacity: 0.92; translate: 0 calc((1 - var(--gk, 1)) * 30px); transition: translate 1.2s var(--ease); }
+@media (max-width: 1060px) { .gb-sun { left: calc(50vw - 30vw); top: 2%; width: 40vw; } .gb-clouds { width: 70vw; bottom: auto; top: calc(112vw - 52vw); left: -10vw; } }
+@media (max-width: 860px) { .globe-split > .globe { bottom: auto !important; height: 112vw; } }

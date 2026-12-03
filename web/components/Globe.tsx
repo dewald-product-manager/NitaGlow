@@ -6,6 +6,8 @@ export function Globe() {
   return (
     <figure className="globe reveal" data-globe aria-label="A globe that turns to southern Africa and settles on Namibia, with the sixteen SADC member states highlighted">
       <span className="gb-stars" aria-hidden="true" />
+      <span className="gb-sun" aria-hidden="true" />
+      <span className="gb-clouds" aria-hidden="true" />
       <span className="gb-pin" aria-hidden="true"><i><Buck size={18} tight /></i><span><b>Oribi farm</b>Okahandja, Namibia</span></span>
       <figcaption className="gb-cap">
         <span className="gb-k">Global outlook, Namibian ground</span>

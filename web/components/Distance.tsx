@@ -13,38 +13,47 @@ const at = (p: { x: number; y: number }) => ({ left: `${((p.x - 150) / 1120) * 1
 export function Distance({ children }: { children?: React.ReactNode }) {
   return (
     <div className="distance reveal">
-      <figure className="dm-map" role="img" aria-label="Relief map of southern Africa: the road from Johannesburg to Windhoek, about 1,600 km, beside the 70 km from Okahandja">
-        <img src={asset('/assets/img/map-windhoek.webp')} alt="" width={1200} height={686} loading="lazy" decoding="async" />
-        <svg viewBox="150 130 1120 640" preserveAspectRatio="none" aria-hidden="true">
-          <path className="dm-border" d={BORDERS} />
-          <path className="dm-road-bed" d={ROAD} pathLength={1} />
-          <path className="dm-road" d={ROAD} pathLength={1} />
-          <path className="dm-hop" d={`M${OKA.x} ${OKA.y}L${WHK.x} ${WHK.y}`} />
-        </svg>
-        <span className="dm-land" style={{ left: '13%', top: '62%' }}>Namibia</span>
-        <span className="dm-land" style={{ left: '61%', top: '24%' }}>Botswana</span>
-        <span className="dm-land" style={{ left: '40%', top: '84%' }}>South Africa</span>
-        <span className="dm-pin far" style={at(JHB)}><i />Johannesburg</span>
-        <span className="dm-pin near" style={at(OKA)}><i />Okahandja</span>
-        <span className="dm-pin shelf" style={at(WHK)}><i />Windhoek</span>
-      </figure>
-      <div className="dm-body">
-        <span className="k">To a Windhoek shelf</span>
-        <div className="dm-ratio">
-          <div className="num"><span data-count="23">23</span><small>×</small></div>
-          <p>closer to the shelf than produce trucked in from Johannesburg</p>
+      <div className="dm-main">
+        <header className="dm-head">
+          <span className="dm-eyebrow">Global food supply</span>
+          <h3>From a Namibian Farm to <em>a City Shelf</em></h3>
+          <p>How a short drive from Okahandja is growing one of Africa&apos;s largest aquaponics harvests.</p>
+        </header>
+        <div className="dm-body">
+          <span className="k">To a Windhoek shelf</span>
+          <div className="dm-ratio">
+            <div className="num"><span data-count="23">23</span><small>×</small></div>
+            <p>closer to the shelf than produce trucked in from Johannesburg</p>
+          </div>
+          <dl className="dm-bars">
+            <div className="far"><dt><b>Imported</b> from Johannesburg</dt><dd>about 1,600 km</dd><i aria-hidden="true" style={{ '--w': '100%' } as React.CSSProperties} /></div>
+            <div className="near"><dt><b>Oribi</b> from Okahandja</dt><dd>70 km</dd><i aria-hidden="true" style={{ '--w': '4.375%' } as React.CSSProperties} /></div>
+          </dl>
+          <div className="dm-proof">
+            <img src={asset('/assets/img/farm-illustration-900.webp')} alt="Illustration of the Okahandja farm" width={900} height={600} loading="lazy" decoding="async" />
+            <p><b>Grown and packed in Okahandja</b><span>A short drive up the road from the Windhoek shelf.</span></p>
+          </div>
+          <p className="note">Bars drawn to scale; the map route is indicative. Distances as given by Oribi in trade press, November 2025. Map: NASA Blue Marble, terrain USGS and NASA SRTM, borders Natural Earth.</p>
         </div>
-        <dl className="dm-bars">
-          <div className="far"><dt><b>Imported</b> from Johannesburg</dt><dd>about 1,600 km</dd><i aria-hidden="true" style={{ '--w': '100%' } as React.CSSProperties} /></div>
-          <div className="near"><dt><b>Oribi</b> from Okahandja</dt><dd>70 km</dd><i aria-hidden="true" style={{ '--w': '4.375%' } as React.CSSProperties} /></div>
-        </dl>
-        <div className="dm-proof">
-          <img src={asset('/assets/img/oribi-pillow-packs-900.webp')} alt="Oribi lettuce and spinach packs" width={1000} height={750} loading="lazy" decoding="async" />
-          <p><b>Grown and packed in Okahandja</b><span>A short drive up the road from the Windhoek shelf.</span></p>
-        </div>
-        <p className="note">Bars drawn to scale; the map route is indicative. Distances as given by Oribi in trade press, November 2025. Map: NASA Blue Marble, terrain USGS and NASA SRTM, borders Natural Earth.</p>
-        {children && <div className="dm-foot">{children}</div>}
       </div>
+      <aside className="dm-side">
+        <figure className="dm-map" role="img" aria-label="Relief map of southern Africa: the road from Johannesburg to Windhoek, about 1,600 km, beside the 70 km from Okahandja">
+          <img src={asset('/assets/img/map-windhoek.webp')} alt="" width={1200} height={686} loading="lazy" decoding="async" />
+          <svg viewBox="150 130 1120 640" preserveAspectRatio="none" aria-hidden="true">
+            <path className="dm-border" d={BORDERS} />
+            <path className="dm-road-bed" d={ROAD} pathLength={1} />
+            <path className="dm-road" d={ROAD} pathLength={1} />
+            <path className="dm-hop" d={`M${OKA.x} ${OKA.y}L${WHK.x} ${WHK.y}`} />
+          </svg>
+          <span className="dm-land" style={{ left: '13%', top: '62%' }}>Namibia</span>
+          <span className="dm-land" style={{ left: '61%', top: '24%' }}>Botswana</span>
+          <span className="dm-land" style={{ left: '40%', top: '84%' }}>South Africa</span>
+          <span className="dm-pin far" style={at(JHB)}><i />Johannesburg</span>
+          <span className="dm-pin near" style={at(OKA)}><i />Okahandja</span>
+          <span className="dm-pin shelf" style={at(WHK)}><i />Windhoek</span>
+        </figure>
+        {children && <div className="dm-foot">{children}</div>}
+      </aside>
     </div>
   );
 }
