@@ -136,10 +136,10 @@ export function initProofStage(reduce: boolean): Cleanup {
   const targets = items.map((it) => Array.from(it.querySelectorAll<HTMLElement>('[data-count]')).map((el) => ({ el, to: Number(el.dataset.count), group: el.dataset.format === 'group' })));
   const fmt = (v: number, g: boolean) => (g ? Math.round(v).toLocaleString('en-US') : String(Math.round(v)));
   const ease = (k: number) => 1 - Math.pow(1 - k, 3);
-  const inOut = (k: number) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+  const soft = (k: number) => (1 - Math.cos(Math.PI * k)) / 2;
 
   let raf = 0, lastP = -1, shown = -1;
-  const ease1 = damper(8);
+  const ease1 = damper(5);
   /* everything is tied to the scroll position itself: figures cross-fade and drift as you move, the count
      rises with the scroll, and each photograph is wiped in by the scroll, so nothing steps or jumps */
   const paint = (now: number) => {
@@ -158,7 +158,7 @@ export function initProofStage(reduce: boolean): Cleanup {
     /* One curve sweeps the whole card from left to right for each change of figure: the card's own curve
        (the photograph's edge), moved across. Left of it is the next figure (photograph and text), right of it
        the one before, so the text is revealed by the curve as it passes, and a fine green line rides on it. */
-    const kOf = (i: number) => inOut(clamp((pos - i + 0.4) / 0.8, 0, 1));
+    const kOf = (i: number) => soft(clamp((pos - i + 0.45) / 0.9, 0, 1));
     let active = 0, kA = 0, settled = 0;
     for (let i = 1; i < total; i++) { const k = kOf(i); if (k >= 1) settled = i; else if (k > 0 && !active) { active = i; kA = k; } }
     const sweep = (k: number) => -0.5 + k * 1.2;  // card units: the curve's offset from where it rests

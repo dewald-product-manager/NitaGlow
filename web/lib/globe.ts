@@ -106,6 +106,7 @@ export function initGlobe(reduce: boolean): () => void {
   const loadDetail = () => { if (saLoading) return; saLoading = true; Promise.all([tex(3, asset('/assets/img/globe-sa.webp'), gl.CLAMP_TO_EDGE), tex(4, asset('/assets/img/globe-sa-mask.webp'), gl.CLAMP_TO_EDGE)]).then(() => { saOn = 0.001; }).catch(() => {}); };
   const progress = () => { const r = host.getBoundingClientRect(), vh = window.innerHeight; return clamp((vh * 1.25 - r.top) / (vh * 0.7), 0, 1); };
   let turn = 0, turnWant = 0;
+  const clouds = host.querySelector<HTMLElement>('.gb-clouds');
   const turnAt = () => { const r = host.getBoundingClientRect(), vh = window.innerHeight; return clamp((vh * 0.45 - (r.top + r.height / 2)) / vh, -1, 1); };
   const frame = (now: number) => {
     raf = 0; if (dead || !ready || !seen) return;
@@ -123,6 +124,20 @@ export function initGlobe(reduce: boolean): () => void {
     const asp = canvas.width / canvas.height, wide = window.innerWidth > 860, tx = wide ? (window.innerWidth > 1060 ? (window.innerWidth < 1560 ? 0.16 : 0.22) : 0.27) : 0.5, ty = 0.5;
     const sx = (tx * 2 - 1) * asp * k, sy = (1 - ty * 2) * k;
     gl.uniform2f(U('shift'), sx, sy);
+    /* the cloud bank never shows behind the globe: its circle is cut out of the clouds */
+    /* the sun sits just behind the globe's upper-left edge: the globe's centre and radius, in the frame's own pixels */
+    {
+      const w = canvas.width / (canvas.height || 1), hh = host.clientHeight, vz1 = wide ? 0.46 : 0.7;
+      host.style.setProperty('--gx', `${((sx / w + 1) / 2 * host.clientWidth).toFixed(1)}px`);
+      host.style.setProperty('--gy', `${((1 - sy) / 2 * hh).toFixed(1)}px`);
+      host.style.setProperty('--gr', `${(hh / 2 / (Math.sqrt(dist * dist - 1) * vz1)).toFixed(1)}px`);
+    }
+    if (clouds) {
+      const hr = host.getBoundingClientRect(), cr = clouds.getBoundingClientRect(), vz0 = wide ? 0.46 : 0.7;
+      clouds.style.setProperty('--mx', `${((sx / asp + 1) / 2 * hr.width + hr.left - cr.left).toFixed(1)}px`);
+      clouds.style.setProperty('--my', `${((1 - sy) / 2 * hr.height + hr.top - cr.top).toFixed(1)}px`);
+      clouds.style.setProperty('--mr', `${(hr.height / 2 / (Math.sqrt(dist * dist - 1) * vz0)).toFixed(1)}px`);
+    }
     gl.uniform2f(U('res'), canvas.width, canvas.height); gl.uniform3f(U('view'), lon * R, lat * R, wide ? 0.46 : 0.7); gl.uniform1f(U('dist'), dist); gl.uniform1f(U('t'), t); gl.uniform1f(U('hi'), ease((cur - 0.5) / 0.35)); gl.uniform1f(U('sa'), saOn * ease((cur - 0.3) / 0.4));
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, 3);
     host.style.setProperty('--gk', ease((cur - 0.8) / 0.2).toFixed(3));

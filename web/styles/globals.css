@@ -6003,3 +6003,29 @@ section.cta-end.cta-full { padding-block: clamp(80px, 10vw, 150px) !important; }
 .dm-foot .lead { padding-bottom: clamp(14px, 1.8vw, 22px); }
 .dm-foot .btn { margin-top: clamp(16px, 2vw, 24px); }
 @media (max-width: 1060px) { .gb-clouds { width: 62vw; left: -14vw; top: auto; bottom: -6%; } }
+
+/* 158 Proof card: the figures hand over with a soft fade, not a snap */
+.pstage.live .pp-nums .item.reveal { transition: opacity 0.35s cubic-bezier(0.4, 0, 0.2, 1) !important; }
+
+/* 159 The cloud bank lies low in the corner and is cut away around the globe (lib/globe.ts sets --mx, --my, --mr) */
+.gb-clouds { left: -10vw; bottom: -18%;
+  -webkit-mask-image: radial-gradient(circle at var(--mx, -999px) var(--my, -999px), transparent calc(var(--mr, 0px) + 4px), #000 calc(var(--mr, 0px) + 60px)), linear-gradient(90deg, #000 55%, transparent 96%), linear-gradient(0deg, #000 60%, transparent 100%);
+  -webkit-mask-composite: source-in, source-in;
+  mask-image: radial-gradient(circle at var(--mx, -999px) var(--my, -999px), transparent calc(var(--mr, 0px) + 4px), #000 calc(var(--mr, 0px) + 60px)), linear-gradient(90deg, #000 55%, transparent 96%), linear-gradient(0deg, #000 60%, transparent 100%);
+  mask-composite: intersect, intersect; }
+@media (max-width: 1060px) { .gb-clouds { left: -14vw; bottom: -6%; } }
+
+/* 160 Globe section: the lead paragraph starts plainly, no drop cap */
+.dm-foot .lead::first-letter { float: none; margin: 0; font: inherit; color: inherit; }
+
+/* 161 The sun behind the Earth, shining out past its upper-left edge (lib/globe.ts sets --gx, --gy, --gr);
+   the cloud bank fades softly towards its top */
+.gb-sun { left: calc(var(--gx, 30%) - var(--gr, 200px) * 0.68); top: calc(var(--gy, 50%) - var(--gr, 200px) * 0.68); width: calc(var(--gr, 200px) * 1.7); translate: -50% -50%; filter: blur(4px);
+  background: radial-gradient(closest-side, rgba(255, 244, 220, 1) 0%, rgba(255, 220, 160, 0.75) 14%, rgba(250, 180, 100, 0.32) 34%, rgba(220, 140, 70, 0.12) 60%, transparent 100%); }
+.gb-clouds {
+  -webkit-mask-image: radial-gradient(circle at var(--mx, -999px) var(--my, -999px), transparent calc(var(--mr, 0px) + 4px), #000 calc(var(--mr, 0px) + 60px)), linear-gradient(90deg, #000 55%, transparent 96%), linear-gradient(0deg, #000 30%, rgba(0, 0, 0, 0.45) 62%, transparent 92%);
+  mask-image: radial-gradient(circle at var(--mx, -999px) var(--my, -999px), transparent calc(var(--mr, 0px) + 4px), #000 calc(var(--mr, 0px) + 60px)), linear-gradient(90deg, #000 55%, transparent 96%), linear-gradient(0deg, #000 30%, rgba(0, 0, 0, 0.45) 62%, transparent 92%); }
+.gb-sun { left: calc(var(--gx, 30%) - var(--gr, 200px) * 0.32); top: calc(var(--gy, 50%) - var(--gr, 200px) * 0.86); width: calc(var(--gr, 200px) * 1.6); }
+
+/* 162 Globe section CTA: on hover the navy fill sweeps in, so the label turns light */
+.dm-foot .btn-primary:is(:hover, :focus-visible) { color: #f6ecd8 !important; }
