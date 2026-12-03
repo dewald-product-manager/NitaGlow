@@ -1,7 +1,7 @@
 // The Oribi logo for screens, built from the supplied artwork (public/assets/brand/oribi-logo-source.svg):
-// the oribi head as an emblem beside the ORIBI wordmark (Inter, edited), both on one baseline.
+// the ORIBI wordmark with the oribi head as an emblem to its right (Inter, edited), both on one baseline.
 // usage: node scripts/build-logo.js <sharp module path> public/assets/brand/oribi-logo-source.svg public/assets/brand components/logoArt.ts
-// Options: GAP (cut between ears and head, 10), CUTW (feature weight, 2), SPACE (emblem to wordmark, in source units, 30),
+// Options: GAP (cut between ears and head, 10), CUTW (feature weight, 2), SPACE (wordmark to emblem, in source units, 30),
 // HOLLOWS=1 (inner ears), FEATURES=16,17,13,23,19,20,8 (adds tuft, brows, face line), PREVIEW=1 (writes preview.png).
 const fs = require('fs'), sharp = require(process.argv[2]);
 const src = fs.readFileSync(process.argv[3], 'utf8'), OUT = process.argv[4];
@@ -14,8 +14,9 @@ const halo = (i) => `<path d="${P[i]}" fill="black" stroke="black" stroke-width=
 // Measured in the source: head and ears x 3.1–133.6, y 1.2–125.9; ORIBI x 7.1–297.7, cap height 35.0–138.9 (baseline 138.9).
 const HEAD = { x0: 3.1, x1: 133.6, y0: 1.2, y1: 125.9 }, WORD = { x0: 7.1, x1: 297.7, top: 35.0, base: 138.9 };
 const headDy = WORD.base - HEAD.y1;                     // the chin sits on the baseline
-const wordDx = HEAD.x1 - HEAD.x0 + SPACE - WORD.x0;     // ORIBI starts SPACE after the right ear
-const VX = 0, VY = +(HEAD.y0 + headDy - 1).toFixed(2), VW = +(WORD.x1 + wordDx + 1).toFixed(2), VH = +(WORD.base + 1 - VY).toFixed(2);
+const wordDx = -WORD.x0;                                // ORIBI first, from x 0
+const headDx = WORD.x1 - WORD.x0 + SPACE - HEAD.x0;     // the emblem follows SPACE after the I
+const VX = 0, VY = +(HEAD.y0 + headDy - 1).toFixed(2), VW = +(HEAD.x1 + headDx + 1).toFixed(2), VH = +(WORD.base + 1 - VY).toFixed(2);
 
 const emblem = [
   ink(7),                                               // head and horns
@@ -23,7 +24,7 @@ const emblem = [
   ...(process.env.HOLLOWS !== '1' ? [] : [10, 12]).map(cut),
   ...(process.env.FEATURES || '16,17,13').split(',').map(Number).map(cut), // eyes and nose
 ].join('\n');
-const body = `<g transform="translate(${-HEAD.x0} ${headDy})">\n${emblem}\n</g>\n<g transform="translate(${wordDx} 0)">\n${[4, 0, 1, 2, 3].map(ink).join('\n')}\n</g>`;
+const body = `<g transform="translate(${headDx} ${headDy})">\n${emblem}\n</g>\n<g transform="translate(${wordDx} 0)">\n${[4, 0, 1, 2, 3].map(ink).join('\n')}\n</g>`;
 
 const box = `x="${VX}" y="${VY}" width="${VW}" height="${VH}"`;
 const doc = (fg, px, bg) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${VX} ${VY} ${VW} ${VH}" width="${Math.round(VW * px)}" height="${Math.round(VH * px)}">
