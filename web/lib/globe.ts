@@ -105,6 +105,8 @@ export function initGlobe(reduce: boolean): () => void {
   /* the full-resolution picture of southern Africa is fetched only once the globe starts to come close */
   const loadDetail = () => { if (saLoading) return; saLoading = true; Promise.all([tex(3, asset('/assets/img/globe-sa.webp'), gl.CLAMP_TO_EDGE), tex(4, asset('/assets/img/globe-sa-mask.webp'), gl.CLAMP_TO_EDGE)]).then(() => { saOn = 0.001; }).catch(() => {}); };
   const progress = () => { const r = host.getBoundingClientRect(), vh = window.innerHeight; return clamp((vh * 1.25 - r.top) / (vh * 0.7), 0, 1); };
+  let turn = 0, turnWant = 0;
+  const turnAt = () => { const r = host.getBoundingClientRect(), vh = window.innerHeight; return clamp((vh * 0.45 - (r.top + r.height / 2)) / vh, -1, 1); };
   const frame = (now: number) => {
     raf = 0; if (dead || !ready || !seen) return;
     if (!t0) t0 = now; const t = (now - t0) / 1000;
@@ -113,8 +115,10 @@ export function initGlobe(reduce: boolean): () => void {
     if (cur > 0.05) loadDetail();
     if (saOn > 0) saOn = Math.min(1, saOn + 0.03);
     const spin = (1 - k) * (t * 4);
-    const lon = (-38 + spin) * (1 - k) + 17.5 * k, lat = 8 * (1 - k) + -22.5 * k;
-    const dist = 5.2 - 2.0 * ease((cur - 0.2) / 0.7);
+    /* once settled, the globe keeps turning a little as the section scrolls past */
+    turnWant = reduce ? 0 : turnAt(); turn += (turnWant - turn) * 0.11;
+    const lon = (-38 + spin) * (1 - k) + (17.5 + turn * 14) * k, lat = 8 * (1 - k) + -22.5 * k;
+    const dist = 5.2 - 1.7 * ease((cur - 0.2) / 0.7);
     /* where Namibia settles: left of the card on wide screens, near the top on phones */
     const asp = canvas.width / canvas.height, wide = window.innerWidth > 860, tx = wide ? (window.innerWidth > 1060 ? (window.innerWidth < 1560 ? 0.16 : 0.22) : 0.27) : 0.5, ty = 0.5;
     const sx = (tx * 2 - 1) * asp * k, sy = (1 - ty * 2) * k;

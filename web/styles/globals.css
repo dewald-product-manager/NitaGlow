@@ -5987,3 +5987,19 @@ section.cta-end.cta-full { padding-block: clamp(80px, 10vw, 150px) !important; }
   opacity: 0.92; translate: 0 calc((1 - var(--gk, 1)) * 30px); transition: translate 1.2s var(--ease); }
 @media (max-width: 1060px) { .gb-sun { left: calc(50vw - 30vw); top: 2%; width: 40vw; } .gb-clouds { width: 70vw; bottom: auto; top: calc(112vw - 52vw); left: -10vw; } }
 @media (max-width: 860px) { .globe-split > .globe { bottom: auto !important; height: 112vw; } }
+
+/* 157 Globe section: the globe in front of the clouds, which sit low in the corner; the spread a little more compact */
+.globe-split .gb-canvas { z-index: 1; }
+.globe-split .gb-pin { z-index: 3; }
+.gb-clouds { z-index: 0; left: -8vw; bottom: -14%; width: min(36vw, 620px); }
+@media (min-width: 861px) { .globe-split { min-height: clamp(520px, 54vw, 760px); padding-block: clamp(36px, 4.4vw, 64px); } }
+.dm-eyebrow { margin-bottom: clamp(10px, 1.4vw, 16px); }
+.dm-head p { margin-top: clamp(12px, 1.4vw, 18px); }
+.dm-body { padding-top: clamp(18px, 2.2vw, 30px); }
+.dm-ratio { margin: 8px 0 clamp(14px, 1.8vw, 22px); }
+.dm-proof { margin-top: clamp(16px, 2vw, 26px); }
+.dm-main .note { margin-top: clamp(10px, 1.4vw, 16px); }
+.dm-side { gap: clamp(16px, 2vw, 24px); }
+.dm-foot .lead { padding-bottom: clamp(14px, 1.8vw, 22px); }
+.dm-foot .btn { margin-top: clamp(16px, 2vw, 24px); }
+@media (max-width: 1060px) { .gb-clouds { width: 62vw; left: -14vw; top: auto; bottom: -6%; } }
