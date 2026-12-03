@@ -14,7 +14,7 @@ const halo = (i) => `<path d="${P[i]}" fill="black" stroke="black" stroke-width=
 // Measured in the source: head and ears x 3.1–133.6, y 1.2–125.9; ORIBI x 7.1–297.7, cap height 35.0–138.9 (baseline 138.9).
 const HEAD = { x0: 3.1, x1: 133.6, y0: 1.2, y1: 125.9 }, WORD = { x0: 7.1, x1: 297.7, top: 35.0, base: 138.9 };
 // The emblem: the oribi head, white, inside a black disc centred on the cap height, so it reads the same on black or white.
-const R = +(process.env.DISC || 66), S = +(process.env.HEADSCALE || 0.74);
+const R = +(process.env.DISC || 80), S = +(process.env.HEADSCALE || 0.92);
 const CY = (WORD.top + WORD.base) / 2, CX = WORD.x1 - WORD.x0 + SPACE + R;
 const HC = { x: (HEAD.x0 + HEAD.x1) / 2, y: (HEAD.y0 + HEAD.y1) / 2 + +(process.env.HEADDY || 4) };
 const wordDx = -WORD.x0;                                // ORIBI first, from x 0

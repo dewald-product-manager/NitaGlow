@@ -5675,8 +5675,8 @@ section.cta-end.cta-full { padding-block: clamp(80px, 10vw, 150px) !important; }
 .fx { contain-intrinsic-size: auto 640px; } .next-up { contain-intrinsic-size: auto 260px; }
 
 /* 130 The header follows the section under it: black over dark sections, white over light ones; the new Oribi logo */
-.wordmark .wm-logo { display: block; height: calc(var(--cap) * 1.3); width: auto; overflow: visible; }
-.flogo .wordmark .wm-logo { height: calc(var(--cap) * 1.5); }
+.wordmark .wm-logo { display: block; height: calc(var(--cap) * 1.56); width: auto; overflow: visible; }
+.flogo .wordmark .wm-logo { height: calc(var(--cap) * 1.8); }
 .site-header .wordmark { transition: color 0.45s var(--ease); }
 .site-header { transition: background-color 0.45s var(--ease), color 0.45s var(--ease), box-shadow 0.45s var(--ease); }
 :is(.site-header.is-solid, .site-header.on-light, .site-header.menu-open)::before,
@@ -5741,6 +5741,12 @@ section.cta-end.cta-full { padding-block: clamp(80px, 10vw, 150px) !important; }
 /* the oribi in its ring */
 .hero-oribi { position: relative; margin: 0; align-self: stretch; }
 .hero-oribi::before { content: ""; position: absolute; left: 50%; top: 50%; width: min(100%, 460px); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; border: 1px solid rgba(217, 168, 74, 0.5); background: radial-gradient(closest-side, rgba(40, 110, 190, 0.28), transparent); }
+/* a smooth glow behind the oribi: wide, soft and warm at its heart */
+.hero-oribi::after { content: ""; position: absolute; z-index: 0; left: 50%; top: 52%; width: min(150%, 760px); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(250, 222, 160, 0.34) 0%, rgba(110, 170, 235, 0.32) 30%, rgba(40, 110, 200, 0.2) 56%, transparent 100%); filter: blur(30px); animation: oribiGlow 7s ease-in-out infinite alternate; }
+@keyframes oribiGlow { from { opacity: 0.75; scale: 0.97; } to { opacity: 1; scale: 1.03; } }
+@media (prefers-reduced-motion: reduce) { .hero-oribi::after { animation: none; } }
+.hero-oribi img { z-index: 1; }
 .hero-oribi img { position: absolute; left: 50%; bottom: 0; translate: -50% 0; height: 100%; width: auto; max-width: 100%; object-fit: contain; object-position: 50% 100%; filter: drop-shadow(0 30px 50px rgba(0, 0, 0, 0.35)); }
 
 /* inside the project, with the caption at the foot */
@@ -5748,7 +5754,13 @@ section.cta-end.cta-full { padding-block: clamp(80px, 10vw, 150px) !important; }
 .hero-inside h2 { margin: 0; font: italic 400 25px/1.1 var(--serif) !important; letter-spacing: 0; color: var(--cream); max-width: none; }
 .hero-inside h2::after { content: ""; display: block; width: 30px; height: 1px; margin-top: 18px; background: rgba(217, 168, 74, 0.85); }
 .hero-inside ol { list-style: none; margin: 26px 0 0; padding: 0; }
-.hero-inside li { display: grid; grid-template-columns: 32px 1fr; padding-bottom: 20px; margin-bottom: 20px; border-bottom: 1px solid rgba(244, 233, 210, 0.3); }
+.hero-inside li { padding-bottom: 20px; margin-bottom: 20px; border-bottom: 1px solid rgba(244, 233, 210, 0.3); }
+.hero-inside li a { display: grid; grid-template-columns: 32px 1fr; color: inherit; text-decoration: none; }
+.hero-inside li a b { transition: color 0.3s var(--ease); }
+.hero-inside li a em { transition: transform 0.4s var(--ease); }
+.hero-inside li a:is(:hover, :focus-visible) b { color: var(--gold); }
+.hero-inside li a:is(:hover, :focus-visible) em { transform: translateX(4px); }
+.hero-inside li a:focus-visible { outline: 1px solid var(--gold); outline-offset: 6px; border-radius: 2px; }
 .hero-inside li:last-child { border: 0; margin: 0; padding: 0; }
 .hero-inside .n { font: italic 400 13px/1.9 var(--serif); color: rgba(244, 233, 210, 0.7); }
 .hero-inside b { display: block; font: 700 11px/1.3 var(--font); letter-spacing: 0.16em; text-transform: uppercase; }
@@ -5776,3 +5788,75 @@ section.cta-end.cta-full { padding-block: clamp(80px, 10vw, 150px) !important; }
   .hero.hero-ed:has(.film-off) .hero-actions { margin-top: 32px; }
 }
 @media (max-width: 1100px) { .hero.hero-ed:has(.film-off) .hero-mascot .hm-engr { opacity: 0.16 !important; } }
+
+/* 150 The proof, as one editorial card: a curved photograph edge, a headline and a line of context for each figure,
+   an illustration beside the number and a circle track at the foot. Wide screens only (the pinned, scroll-driven panel);
+   phones and short screens keep the plain figures above. ------------------------------------------------------------- */
+.pp-top, .pp-body, .pp-row, .pp-sub, .pp-h, .pp-d, .pp-art, .pp-edge { display: contents; }
+.pp-h, .pp-d, .pp-art, .pp-sub, .pp-edge, .pp-k i { display: none; }
+.section:has(.pstage.live) .p-head { display: none; }
+
+.pstage.live .proof-panel {
+  --card-cream: #fbf4e9;
+  display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr);
+  border: 0; border-radius: 34px; background: var(--card-cream);
+  box-shadow: 0 60px 90px -50px rgba(14, 34, 53, 0.5), 0 18px 40px -26px rgba(14, 34, 53, 0.28);
+}
+.pstage.live .pp-img { grid-area: 1 / 1; width: 50%; clip-path: url(#pp-wave); }
+.pstage.live .pp-img::before { display: none; }
+.pstage.live .pp-img::after { background: linear-gradient(180deg, transparent 68%, rgba(3, 18, 32, 0.62)); }
+.pstage.live .pp-edge { display: block; position: absolute; inset: 0; z-index: 6; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.pstage.live .pp-edge path { fill: none; stroke: #5fa222; stroke-width: 2px; }
+
+.pstage.live .proof-panel .pp-nums { grid-area: 1 / 1; border: 0; padding: clamp(30px, 3.6vw, 52px) clamp(30px, 3.6vw, 56px) clamp(86px, 8vw, 108px) 46.5%; align-items: stretch; background: none; }
+.pstage.live .pp-nums .item.reveal { display: flex; flex-direction: column; justify-content: space-between; gap: clamp(14px, 2vh, 26px); align-self: stretch; }
+.pstage.live .pp-top, .pstage.live .pp-body { display: block; }
+.pstage.live .pp-top { padding-left: 5%; }
+
+.pstage.live .pp-k { margin: 0 0 clamp(10px, 1.6vh, 18px) 5%; font: 600 0.72rem/1 var(--font); letter-spacing: 0.2em; color: var(--green-ink); }
+.pstage.live .pp-k::before { content: none; }
+.pstage.live .pp-k::after { content: ""; flex: 1; height: 1px; background: rgba(14, 34, 53, 0.22); }
+.pstage.live .pp-k i { display: inline; font: italic 400 1.05rem/1 var(--serif); letter-spacing: 0; padding-right: 14px; margin-right: 2px; border-right: 0; }
+.pstage.live .pp-k i::after { content: ""; display: inline-block; width: 34px; height: 1px; margin-left: 14px; vertical-align: middle; background: rgba(14, 34, 53, 0.35); }
+
+.pstage.live .pp-h { display: block; font: 400 clamp(2.1rem, 3.5vw, 3.3rem)/1.04 var(--serif); letter-spacing: -0.02em; color: var(--navy-ink, #0e2235); text-wrap: balance; }
+.pstage.live .pp-h em { font-style: italic; font-weight: 500; color: var(--green-ink); }
+.pstage.live .pp-big { font-size: 1.28em; line-height: 0.9; }
+.pstage.live .pp-d { display: block; max-width: 40ch; margin-top: clamp(12px, 1.8vh, 20px); font: italic 400 clamp(0.98rem, 1.2vw, 1.12rem)/1.45 var(--serif); color: var(--ink-2); text-wrap: pretty; }
+
+.pstage.live .pp-sub { display: flex; align-items: center; gap: 18px; margin-bottom: clamp(10px, 1.6vh, 18px); font: 600 0.72rem/1 var(--font); letter-spacing: 0.2em; text-transform: uppercase; color: var(--green-ink); }
+.pstage.live .pp-sub::after { content: ""; flex: 1; height: 1px; background: rgba(14, 34, 53, 0.2); }
+.pstage.live .pp-row { display: flex; align-items: center; gap: clamp(18px, 2.4vw, 34px); }
+.pstage.live .pp-row > :first-child { flex: 1; min-width: 0; padding-right: clamp(18px, 2.4vw, 34px); border-right: 1px solid rgba(14, 34, 53, 0.2); }
+.pstage.live .pp-art { display: block; flex: none; width: clamp(88px, 10vw, 148px); height: auto; max-height: 150px; object-fit: contain; }
+.pstage.live .pp-nums .num { font: italic 400 clamp(3rem, 5.8vw, 5.2rem)/0.95 var(--serif); letter-spacing: -0.03em; color: var(--green-ink); }
+.pstage.live .pp-nums .num small { font: 500 0.34em/1 var(--serif); font-style: normal; margin-left: 0.18em; }
+.pstage.live .pp-nums .cap { max-width: none; margin-top: 12px; font: italic 400 clamp(0.98rem, 1.2vw, 1.12rem)/1.35 var(--serif); color: var(--green-ink); }
+.pstage.live .pp-viz { max-width: none; margin-top: clamp(18px, 2.6vh, 30px); }
+.pstage.live .pp-row .pp-viz { margin-top: 0; }
+.pstage.live .pp-viz em { font: italic 400 0.98rem/1 var(--serif); }
+.pstage.live .pp-viz.split i, .pstage.live .pp-viz.bars i, .pstage.live .pp-viz.range i { height: 12px; border-radius: 999px; }
+.pstage.live .pp-viz.dots { grid-template-columns: repeat(16, 1fr); gap: 10px; max-width: 420px; }
+.pstage.live .pp-viz.dots em { color: var(--ink-2); }
+
+/* caption on the photograph, with a short green rule beneath */
+.pstage.live .pp-cap { left: 30px; bottom: 34px; }
+.pstage.live .pp-cap span { font: italic 400 clamp(1.1rem, 1.5vw, 1.4rem)/1.2 var(--serif); }
+.pstage.live .pp-cap::after { content: ""; position: absolute; left: 0; bottom: -16px; width: 48px; height: 1px; background: #8bc34a; }
+
+/* progress: 01 / 04, then four circles joined by a line that fills to the current one */
+.pstage.live .ps-rail { left: 46.5%; right: clamp(30px, 3.6vw, 56px); bottom: clamp(22px, 2.8vw, 38px); padding-top: clamp(16px, 2.2vh, 26px); gap: clamp(20px, 3vw, 44px); border-top: 1px solid rgba(14, 34, 53, 0.2); }
+.pstage.live .ps-n { font: italic 400 clamp(1.1rem, 1.5vw, 1.45rem)/1 var(--serif); letter-spacing: 0; color: var(--green-ink); }
+.pstage.live .ps-n b { font-weight: 400; }
+.pstage.live .ps-bar { height: 2px; margin: 0 clamp(8px, 2vw, 28px); background: #d3d3d0; }
+.pstage.live .ps-bar i { background: #4f9a1a; transform: scaleX(var(--rc, 0)); transition: transform 0.7s var(--ease); }
+.pstage.live .ps-bar u { width: 13px; height: 13px; margin-top: -5.5px; background: var(--card-cream); box-shadow: 0 0 0 2px #cfcfcb; transition: box-shadow 0.4s var(--ease); }
+.pstage.live .ps-bar u.on { box-shadow: 0 0 0 2px #4f9a1a; }
+
+/* short screens: tighten so every slide still fits the pinned card */
+@media (max-height: 800px) {
+  .pstage.live .pp-h { font-size: clamp(1.8rem, 3vw, 2.7rem); }
+  .pstage.live .pp-nums .num { font-size: clamp(2.6rem, 4.8vw, 4.2rem); }
+  .pstage.live .pp-art { max-height: 110px; }
+}
+.pstage.live .pp-viz.range { width: 100% !important; max-width: none !important; }

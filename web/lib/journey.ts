@@ -147,6 +147,8 @@ export function initProofStage(reduce: boolean): Cleanup {
       nEl.textContent = label;
       caps.forEach((el) => el.classList.toggle('on', Number(el.dataset.i) === c));
       items.forEach((it, i) => it.classList.toggle('on', i === c));
+      rail.style.setProperty('--rc', String(c / Math.max(1, total - 1)));
+      rail.querySelectorAll('u').forEach((u, i) => u.classList.toggle('on', i <= c));
     }
   };
   const ask = () => { if (!raf) raf = requestAnimationFrame(paint); };
