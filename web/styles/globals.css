@@ -7109,3 +7109,19 @@ body.stage-next .sec-index { opacity: 0 !important; visibility: hidden; pointer-
 .ww::before { display: none !important; }
 .ww::after { height: 60px !important; background: linear-gradient(180deg, transparent, rgba(40, 24, 10, 0.18)) !important; mix-blend-mode: multiply; }
 @media (max-width: 860px) { .ww-stone { min-width: 760px; } }
+
+/* 211 · 02: a little more of the project photo shows on the left */
+.rm.rm-v2.live .rm-subj::after { background: linear-gradient(90deg, rgba(7, 12, 9, 0.74) 0%, rgba(7, 12, 9, 0.62) 34%, rgba(7, 12, 9, 0.44) 48%, rgba(7, 12, 9, 0.22) 62%, rgba(7, 12, 9, 0.08) 76%, rgba(7, 12, 9, 0) 90%), linear-gradient(180deg, rgba(7, 12, 9, 0.3) 0%, transparent 26%, transparent 78%, rgba(7, 12, 9, 0.45) 100%) !important; }
+
+/* 211 · the header logo fades and slides aside while scrolling down; back on scroll up or at the top */
+.site-header .brand { transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), translate 0.8s cubic-bezier(0.22, 1, 0.36, 1), filter 0.7s ease; }
+.site-header.brand-off:not(.menu-open) .brand { opacity: 0; translate: -14px 0; filter: blur(3px); pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .site-header .brand { transition: opacity 0.3s linear; } .site-header.brand-off .brand { translate: none; filter: none; } }
+
+/* 212 · the hero, everything a touch smaller in the same proportions */
+@media (min-width: 861px) {
+  .hero .hero-inner > * { zoom: 0.9; }
+  .hero .hero-inner { padding-top: 142px !important; padding-bottom: 52px !important; }
+  .hero .hero-ctl { zoom: 0.92; }
+}
+.ww-stone { aspect-ratio: 2400 / 600 !important; }

@@ -66,7 +66,7 @@ void main(){
     float es=(1.-smoothstep(0.,fwr*1.1,abs(m.r-.5)))*hi*rim;float esh=(1.-smoothstep(0.,fwr*4.,abs(m.r-.5)))*hi*rim;
     float ed=(1.-smoothstep(0.,fwg*1.1,abs(m.g-.5)))*hi*rim;
     lit+=vec3(1.,.84,.5)*(es*.62+esh*.1)*(.45+.55*day);
-    lit+=vec3(1.,1.,.94)*smoothstep(.35,.9,m.b)*(.025+.1*m.r)*hi*day*rim+vec3(.84,.97,.6)*ed*(.62+.14*sin(t*2.2));
+    lit+=vec3(1.,1.,.94)*smoothstep(.35,.9,m.b)*(.025+.1*m.r)*hi*day*rim+vec3(.84,.97,.6)*ed*(.6+.18*(.5+.5*sin(t*1.05)));
     vec3 cc=vec3(.97,.98,1.)*(.03+1.12*smoothstep(-.12,.4,dn))*(1.-.35*cself);cc=mix(cc,cc*vec3(1.,.86,.72),smoothstep(.3,0.,abs(dn-.04))*.6);lit=mix(lit,cc,cl);
     /* the atmosphere over the surface: thicker towards the limb, blue in day, deep on the night side */
     float fr=pow(1.-max(dot(n,-rd),0.),2.6);lit=mix(lit,vec3(.36,.60,1.)*(.08+.85*smoothstep(-.2,.6,dn)),fr*.62);
@@ -114,7 +114,7 @@ export function initGlobe(reduce: boolean): () => void {
   /* the full-resolution picture of southern Africa is fetched only once the globe starts to come close */
   const loadDetail = () => { if (saLoading) return; saLoading = true; Promise.all([tex(3, asset('/assets/img/globe-sa.webp'), gl.CLAMP_TO_EDGE), tex(4, asset('/assets/img/globe-sa-mask.webp'), gl.CLAMP_TO_EDGE)]).then(() => { saOn = 0.001; }).catch(() => {}); };
   const progress = () => { const r = host.getBoundingClientRect(), vh = window.innerHeight; return clamp((vh * 1.25 - r.top) / (vh * 0.7), 0, 1); };
-  let turn = 0, turnWant = 0;
+  let turn = 0, turnWant = 0, hiS = 0;
   const clouds = host.querySelector<HTMLElement>('.gb-clouds');
   const turnAt = () => { const r = host.getBoundingClientRect(), vh = window.innerHeight; return clamp((vh * 0.45 - (r.top + r.height / 2)) / vh, -1, 1); };
   const frame = (now: number) => {
@@ -129,6 +129,8 @@ export function initGlobe(reduce: boolean): () => void {
     turnWant = reduce ? 0 : turnAt(); turn += (turnWant - turn) * 0.11;
     const lon = (-38 + spin) * (1 - k) + (17.5 + turn * 14) * k, lat = 8 * (1 - k) + -22.5 * k;
     const dist = 5.2 - 1.0 * ease((cur - 0.2) / 0.7);
+    /* the SADC glow breathes in and out: eased over a long stretch of scroll, then followed slowly, so it swells and ebbs rather than switching */
+    { const w = ease((cur - 0.4) / 0.5); hiS += (w - hiS) * (reduce ? 1 : 0.035); if (Math.abs(w - hiS) < 0.0005) hiS = w; }
     /* where Namibia settles: left of the card on wide screens, near the top on phones */
     const asp = canvas.width / canvas.height, wide = window.innerWidth > 860, tx = wide ? (window.innerWidth > 1060 ? (window.innerWidth < 1560 ? 0.2 : 0.26) : 0.3) : 0.5, ty = 0.5;
     const sx = (tx * 2 - 1) * asp * k, sy = (1 - ty * 2) * k;
@@ -147,7 +149,7 @@ export function initGlobe(reduce: boolean): () => void {
       clouds.style.setProperty('--my', `${((1 - sy) / 2 * hr.height + hr.top - cr.top).toFixed(1)}px`);
       clouds.style.setProperty('--mr', `${(hr.height / 2 / (Math.sqrt(dist * dist - 1) * vz0)).toFixed(1)}px`);
     }
-    gl.uniform2f(U('res'), canvas.width, canvas.height); gl.uniform3f(U('view'), lon * R, lat * R, wide ? 0.46 : 0.7); gl.uniform1f(U('dist'), dist); gl.uniform1f(U('t'), t); gl.uniform1f(U('hi'), ease((cur - 0.5) / 0.35)); gl.uniform1f(U('sa'), saOn * ease((cur - 0.3) / 0.4));
+    gl.uniform2f(U('res'), canvas.width, canvas.height); gl.uniform3f(U('view'), lon * R, lat * R, wide ? 0.46 : 0.7); gl.uniform1f(U('dist'), dist); gl.uniform1f(U('t'), t); gl.uniform1f(U('hi'), hiS); gl.uniform1f(U('sa'), saOn * ease((cur - 0.3) / 0.4));
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, 3);
     host.style.setProperty('--gk', ease((cur - 0.8) / 0.2).toFixed(3));
     if (pin) {

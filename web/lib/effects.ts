@@ -100,6 +100,21 @@ export function initEffects(): Cleanup {
     else a.removeAttribute('aria-current');
   });
 
+  /* the logo steps aside while you read down the page, and comes back when you scroll up or reach the top */
+  if (header) {
+    let lastY = window.scrollY, ticking = 0;
+    const onBrand = () => {
+      ticking = 0;
+      const y = window.scrollY, dy = y - lastY;
+      if (y < 140 || dy < -6) header.classList.remove('brand-off');
+      else if (dy > 8) header.classList.add('brand-off');
+      if (Math.abs(dy) > 6 || y < 140) lastY = y;
+    };
+    const onScrollBrand = () => { if (!ticking) ticking = requestAnimationFrame(onBrand); };
+    window.addEventListener('scroll', onScrollBrand, { passive: true });
+    disposers.push(() => { window.removeEventListener('scroll', onScrollBrand); cancelAnimationFrame(ticking); header.classList.remove('brand-off'); });
+  }
+
   /* scroll progress line */
   const bar = document.createElement('div');
   bar.className = 'progress';
