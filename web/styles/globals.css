@@ -6341,7 +6341,6 @@ body.stage-next .sec-index { opacity: 0 !important; visibility: hidden; pointer-
 /* 173 The steps, more minimal: no borders or rings on the pills; the step you are on is a slightly brighter fill, the
    current stage a plain lime fill; "We are here" is a small lime label with a hairline leading to it, no box. */
 .rm.rm-v2 .rm-stops li .rm-node, .rm.rm-v2 .rm-stops li:not(.now) .rm-node, .rm.rm-v2.live .rm-stops li .rm-node, .rm.rm-v2.live .rm-stops li:not(.now) .rm-node { border: 0 !important; box-shadow: none !important; }
-.rm.rm-v2.live .rm-stops li.seen:not(.now) .rm-node { background: rgba(255, 255, 255, 0.09) !important; }
 .rm.rm-v2.live .rm-stops li.cur:not(.now) .rm-node { background: rgba(255, 255, 255, 0.16) !important; }
 .rm.rm-v2 .rm-stops li.now .rm-node, .rm.rm-v2.live .rm-stops li.now .rm-node { box-shadow: none !important; }
 .rm.rm-v2 .rm-stops li .rm-here, .rm.rm-v2.live .rm-stops li .rm-here { display: inline-flex; align-items: center; gap: 10px; padding: 0 !important; background: none !important; clip-path: none !important; border-radius: 0 !important; color: #c8e86a !important; font: 600 0.6rem/1 var(--font); letter-spacing: 0.22em; }
@@ -6570,3 +6569,60 @@ body.stage-next .sec-index { opacity: 0 !important; visibility: hidden; pointer-
 /* 186 A larger wordmark in the header, with the same proportions */
 .site-header .wordmark.wm-text .wm-word { font-size: calc(var(--cap) * 1.72); }
 @media (max-width: 860px) { .site-header .wordmark.wm-text .wm-word { font-size: calc(var(--cap) * 1.5); } }
+
+/* 187 Clearer journey.
+   Pills: solid in every state, so the line runs behind them and never through. Hover: the pill lifts and brightens with
+   a lime hairline ring, its icon turns lime, the number brightens and the title slides on. The pan: lighter overlays,
+   so the landscape reads clear and true. Tabs: the chosen project sits in a sliding glass capsule, no underline. */
+.rm.rm-v2.live .rm-project .rm-stops > li .rm-node { position: relative; z-index: 1; background: linear-gradient(180deg, #2a332c, #182019) !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 8px 20px -12px rgba(0, 0, 0, 0.7) !important; -webkit-backdrop-filter: none; backdrop-filter: none;
+  transition: background 0.4s var(--ease-refined, ease), box-shadow 0.4s var(--ease-refined, ease), transform 0.5s var(--ease-refined, ease) !important; }
+.rm.rm-v2.live .rm-project .rm-stops > li.cur:not(.now) .rm-node { background: linear-gradient(180deg, #344036, #1e271f) !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 0 0 1px rgba(200, 232, 106, 0.55), 0 10px 24px -12px rgba(0, 0, 0, 0.7) !important; }
+.rm.rm-v2.live .rm-project .rm-stops > li.now .rm-node { background: linear-gradient(180deg, #dcf388, #bcdd58) !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -1px 0 rgba(40, 70, 10, 0.25), 0 12px 32px -12px rgba(200, 232, 106, 0.55) !important; }
+.rm.rm-v2.live .rm-project .rm-plane > svg { z-index: 0; }
+.rm.rm-v2.live .rm-project .rm-stops { z-index: 1; }
+.rm.rm-v2.live .rm-road { stroke: rgba(255, 255, 255, 0.16) !important; stroke-width: 1.5 !important; }
+.rm.rm-v2 .rm-stops li .rm-n { transition: color 0.4s; }
+@media (hover: hover) {
+  .rm.rm-v2 .rm-stops > li { cursor: pointer; }
+  .rm.rm-v2.live .rm-project .rm-stops > li:not(.now):hover .rm-node { transform: translateX(6px) scale(1.04); background: linear-gradient(180deg, #3b4a3d, #222d24) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 0 0 1px rgba(200, 232, 106, 0.75), 0 0 0 4px rgba(200, 232, 106, 0.1), 0 14px 30px -12px rgba(0, 0, 0, 0.8), 0 0 24px -6px rgba(200, 232, 106, 0.35) !important; }
+  .rm.rm-v2.live .rm-project .rm-stops > li.now:hover .rm-node { transform: translateX(6px) scale(1.04); }
+  .rm.rm-v2.live .rm-project .rm-stops > li:hover .rm-node > * { opacity: 1 !important; }
+  .rm.rm-v2.live .rm-project .rm-stops > li:not(.now):hover .rm-node .mi, .rm.rm-v2.live .rm-project .rm-stops > li:not(.now):hover .rm-node .mi * { color: #d4f07a; }
+  .rm.rm-v2.live .rm-project .rm-stops > li:not(.now):hover .rm-n { color: #fff; }
+  .rm.rm-v2.live .rm-project .rm-stops > li:hover .rm-lab { transform: translateX(10px); color: #fff !important; }
+}
+.rm.rm-v2.live .rm-project .rm-stops > li:not(.now):focus-visible .rm-node { transform: translateX(6px) scale(1.04); box-shadow: inset 0 0 0 1px rgba(200, 232, 106, 0.8), 0 0 0 4px rgba(200, 232, 106, 0.25) !important; }
+
+/* the pan, clear: no colour cast or grain over the photograph, a lighter shade that only darkens behind the text */
+.rm.rm-v2.live .rm-view img { filter: saturate(1.06) contrast(1.06) brightness(1) !important; }
+.rm.rm-v2.live .rm-view::before, .rm.rm-v2.live .rm-view::after { content: none !important; }
+.rm.rm-v2.live .rm-wash { background: linear-gradient(90deg, var(--rm-dark) 0%, var(--rm-dark) 36%, rgba(10, 18, 13, 0.85) 44%, rgba(10, 18, 13, 0.55) 56%, rgba(10, 18, 13, 0.15) 70%, rgba(10, 18, 13, 0) 80%) !important; }
+.rm.rm-v2.live .rm-vig { background: linear-gradient(180deg, rgba(4, 8, 5, 0.4) 0%, rgba(4, 8, 5, 0) 14%, rgba(4, 8, 5, 0) 82%, rgba(4, 8, 5, 0.6) 100%) !important; box-shadow: inset 0 0 120px 0 rgba(0, 0, 0, 0.3) !important; }
+.rm.rm-v2.live .rm-lab { text-shadow: 0 1px 12px rgba(0, 0, 0, 0.6), 0 1px 2px rgba(0, 0, 0, 0.5); }
+
+/* tabs: the chosen project in a glass capsule that slides between them; no underline */
+.rm.rm-v2 .rm-tabs::after { display: none !important; }
+.rm.rm-v2 .rm-tabs::before { top: 50%; height: 60px; left: 0; width: var(--pw, 0); transform: translate(calc(var(--px, 0px) - 8px), -50%); padding-right: 30px; border-radius: 999px; box-sizing: content-box;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.03)) !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 0 0 1px rgba(200, 232, 106, 0.35), 0 12px 30px -16px rgba(0, 0, 0, 0.8), 0 0 30px -10px rgba(200, 232, 106, 0.25); }
+.rm.rm-v2 .rm-tabs.slid::before { transition: transform 0.6s var(--ease-refined, ease), width 0.6s var(--ease-refined, ease), opacity 0.3s; }
+.rm.rm-v2 .rm-tabs button[aria-selected="true"] > * { transform: none; }
+.rm.rm-v2 .rm-tabs button { position: relative; z-index: 1; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+.rm.rm-v2:not(.rm-plain) .rm-tabs button .mk { width: 44px; height: 44px; }
+.rm.rm-v2 .rm-tabs button[aria-selected="true"] .mk { box-shadow: 0 0 0 1px rgba(200, 232, 106, 0.6) !important; }
+@media (max-width: 860px) { .rm.rm-v2 .rm-tabs::before { height: 48px; } .rm.rm-v2:not(.rm-plain) .rm-tabs button .mk { width: 34px; height: 34px; } }
+
+/* the globe band starts on a straight line: no cloud above it */
+.globe-split > .gb-fade-top { display: block !important; top: 0; height: 1px !important; background: rgba(255, 255, 255, 0.1) !important; }
+.globe-split > .gb-fade-top .cloudbank { display: none !important; }
+.globe-split { --gtop: clamp(48px, 5vw, 80px); }
+.globe-split::before { -webkit-mask-image: none !important; mask-image: none !important; }
+@media (max-width: 860px) { .globe-split { --gtop: 40px; } }
+
+/* 188 The pan's stages hand over cleanly: each still holds on its own for most of its stretch of the scroll, then
+   dissolves into the next over a short window, so two stages never sit half-blended for long. A slow push-in with the
+   scroll gives depth while the stills change. */
+.rm.rm-v2.live .rm-view { scale: calc(1.06 - var(--pp, 0) * 0.06) !important; transform-origin: 62% 70%; will-change: scale; }
+.rm.rm-v2.live .rm-view img { opacity: clamp(0, calc((var(--pp, 0) * 3 - var(--i) + 1 - 0.3) / 0.4), 1); transition: opacity 0.6s cubic-bezier(0.33, 1, 0.68, 1) !important; will-change: opacity; }
+.rm.rm-v2.live .rm-view img:first-child { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .rm.rm-v2.live .rm-view { scale: 1 !important; } }

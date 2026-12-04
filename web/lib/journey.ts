@@ -347,6 +347,14 @@ export function initRoadmap(reduce: boolean): Cleanup {
     if (!t || !tablist) return;
     tablist.style.setProperty('--tx', `${t.offsetLeft}px`);
     tablist.style.setProperty('--tw', `${t.offsetWidth}px`);
+    /* the chosen tab's capsule hugs its mark and name */
+    const kids = Array.from(t.children) as HTMLElement[];
+    if (kids.length) {
+      const lr = tablist.getBoundingClientRect();
+      const a = kids[0].getBoundingClientRect(), b = kids[kids.length - 1].getBoundingClientRect();
+      tablist.style.setProperty('--px', `${a.left - lr.left + tablist.scrollLeft}px`);
+      tablist.style.setProperty('--pw', `${b.right - a.left}px`);
+    }
     tablist.classList.add('slid');
   };
   const slideRO = tablist ? new ResizeObserver(slide) : null;
