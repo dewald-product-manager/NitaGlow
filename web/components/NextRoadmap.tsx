@@ -62,7 +62,7 @@ export function NextRoadmap({ plain = false }: { plain?: boolean }) {
         <div className="rm-pin">
           {!plain && <Scene />}
           {!plain && (
-            <div className="rm-cue" aria-hidden="true"><span>Scroll for the steps</span><i><b /></i></div>
+            <div className="rm-cue" aria-hidden="true"><span>Scroll</span><i><b /></i></div>
           )}
           {!plain && (
             <div className="rm-play" data-play hidden>

@@ -5,11 +5,11 @@ import { CtaBand } from '@/components/CtaBand';
 import { Distance } from '@/components/Distance';
 import { Globe } from '@/components/Globe';
 import { CloudBank } from '@/components/CloudBank';
-import { Icon } from '@/components/Icon';
 import { NextRoadmap } from '@/components/NextRoadmap';
 import { FilmToggle, HeroFilm, SoundToggle } from '@/components/HeroFilm';
 import { NextUp } from '@/components/NextUp';
 import { ShelvesSpread } from "@/components/Partners";
+import { WorkWithUs } from '@/components/WorkWithUs';
 import { Newspaper } from '@/components/Newspaper';
 import { TeamReveal } from '@/components/TeamReveal';
 import { asset, siteUrl } from '@/lib/site';
@@ -179,26 +179,7 @@ export default function Page() {
         </div>
       </section>
       <ShelvesSpread />
-      <section className="section tint" id="partners-wanted">
-        <div className="wrap">
-          <div className="sec-label reveal"><b>03</b> Who we want to hear from</div>
-          <div className="p-head">
-            <h2 className="reveal">Four ways <em>to work with us.</em></h2>
-            <p className="reveal" style={{ "--d": ".08s" }}>Every project needs capital, people who can run it, growers who can supply it and buyers who will take what it makes.</p>
-          </div>
-          <div className="who-cards rail">
-            <article className="who-card reveal"><span className="wc-back" aria-hidden="true"><i /></span><span className="ico-chip"><Icon name="chart" /></span><h3>Investors</h3><p><b>We bring</b> an operating farm you can inspect and a pipeline built on import gaps that have been sized.</p><p><b>We look for</b> strategic and financial investors for the projects in development.</p><Link className="clink" href="/contact?as=investor#enquiry"><span>Start a conversation</span><Arrow /></Link></article>
-            <article className="who-card reveal" style={{ "--d": ".06s" }}><span className="wc-back" aria-hidden="true"><i /></span><span className="ico-chip"><Icon name="globe" /></span><h3>Development finance institutions</h3><p><b>We bring</b> projects that replace imports, create local jobs and buy from local growers.</p><p><b>We look for</b> development finance partners for projects in development.</p><Link className="clink" href="/contact?as=development-finance#enquiry"><span>Start a conversation</span><Arrow /></Link></article>
-            <article className="who-card reveal" style={{ "--d": ".12s" }}><span className="wc-back" aria-hidden="true"><i /></span><span className="ico-chip"><Icon name="sprout" /></span><h3>Operators and growers</h3><p><b>We bring</b> a structured project and a route to market around your crop or your skills.</p><p><b>We look for</b> growers who can supply the next projects, and operators who can run them.</p><Link className="clink" href="/contact?as=grower#enquiry"><span>Start a conversation</span><Arrow /></Link></article>
-            <article className="who-card reveal" style={{ "--d": ".18s" }}><span className="wc-back" aria-hidden="true"><i /></span><span className="ico-chip"><Icon name="store" /></span><h3>Off-takers</h3><p><b>We bring</b> local supply on a shorter road, with fresher product and steadier availability.</p><p><b>We look for</b> retailers, wholesalers and processors who will buy what our projects make.</p><Link className="clink" href="/contact?as=off-taker#enquiry"><span>Start a conversation</span><Arrow /></Link></article>
-          </div>
-          <div className="wc-ctl reveal">
-            <span className="wc-tile" aria-hidden="true"><i /><i /><i /></span>
-            <span className="wc-tl"><b>Our deck</b><small>Four ways to work with us</small></span>
-            <button type="button" className="wc-toggle" aria-pressed="false"><span>Close deck</span><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg></button>
-          </div>
-        </div>
-      </section>
+      <WorkWithUs />
       <section className="section">
         <div className="wrap">
           <div className="sec-label reveal"><b>04</b> The people</div>
