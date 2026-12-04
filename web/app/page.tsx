@@ -155,6 +155,7 @@ export default function Page() {
             </div>
           </div>
           </div>
+          <div className="sec-next-wrap"><a className="sec-next" href="#farm" aria-label="Skip to the next section"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 5v13.5M6.5 13 12 18.5 17.5 13" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg></a></div>
           <div className="split wide-l globe-split" id="farm" style={{ marginTop: "clamp(40px,6vw,72px)" }}>
             <span className="gb-starfield" aria-hidden="true" /><span className="gb-fade-top" aria-hidden="true"><CloudBank id="gbt" tone="day" /></span>
             <Globe />

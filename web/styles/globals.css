@@ -7001,3 +7001,64 @@ body.stage-next .sec-index { opacity: 0 !important; visibility: hidden; pointer-
 .nx-veil .cv { -webkit-mask-image: linear-gradient(180deg, transparent 0, rgba(0, 0, 0, 0.12) 12%, rgba(0, 0, 0, 0.4) 26%, rgba(0, 0, 0, 0.78) 40%, #000 54%), radial-gradient(closest-side, #000 34%, rgba(0, 0, 0, 0.55) 66%, transparent 100%) !important;
   mask-image: linear-gradient(180deg, transparent 0, rgba(0, 0, 0, 0.12) 12%, rgba(0, 0, 0, 0.4) 26%, rgba(0, 0, 0, 0.78) 40%, #000 54%), radial-gradient(closest-side, #000 34%, rgba(0, 0, 0, 0.55) 66%, transparent 100%) !important; }
 @media (min-width: 861px) { .ww-stage { margin-inline: calc(50% - min(610px, 50vw - 100px)); } }
+
+/* 204 The sandstone as a 3D platform: the stone's surface tilted back in perspective, so its far, broken edge
+   recedes and its sides draw in; a thick front face below, cut from the same stone, shaded and lit along its lip;
+   a soft shadow where it meets the ground. The cards stand on it. ------------------------------------------------ */
+.ww { --plat-face: clamp(46px, 5.2vw, 78px); padding-bottom: calc(var(--plat-face) + clamp(70px, 7vw, 110px)); }
+.ww-stone { left: 50%; bottom: calc(var(--plat-face) - 1px); width: 94%; height: clamp(380px, 42vw, 640px); object-fit: cover; object-position: 50% 0;
+  translate: -50% 0; transform: perspective(1100px) rotateX(56deg); transform-origin: 50% 100%;
+  filter: contrast(1.12) saturate(1.06) brightness(1.02) !important; }
+.ww::before { content: ""; position: absolute; z-index: 0; left: 3%; right: 3%; bottom: 0; height: var(--plat-face); pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 240, 214, 0.55) 0, rgba(255, 240, 214, 0) 3px), linear-gradient(180deg, rgba(40, 24, 10, 0.18) 0%, rgba(40, 24, 10, 0.5) 100%), linear-gradient(90deg, rgba(30, 18, 6, 0.35), rgba(30, 18, 6, 0) 14%, rgba(30, 18, 6, 0) 86%, rgba(30, 18, 6, 0.35)), url("/assets/img/ww-stone-1000.webp") center 70% / 100% auto;
+  box-shadow: 0 18px 30px -12px rgba(60, 36, 14, 0.45); }
+.ww::after { left: 0; right: 0; bottom: 0; height: calc(var(--plat-face) + 22px); background: radial-gradient(ellipse 52% 60% at 50% 100%, rgba(60, 36, 14, 0.22), transparent 72%) !important; mix-blend-mode: multiply; }
+@media (max-width: 860px) {
+  .ww { --plat-face: 40px; }
+  .ww-stone { width: 160%; height: 300px; transform: perspective(700px) rotateX(52deg); }
+  .ww::before { left: 0; right: 0; }
+}
+
+/* 204b The platform stands on ground: lifted clear of the section's edge, with its shadow below. 02: the step
+   column reads clearly over the bright landscape. ----------------------------------------------------------------- */
+.ww { --plat-gap: clamp(26px, 3vw, 44px); padding-bottom: calc(var(--plat-face) + var(--plat-gap) + clamp(70px, 7vw, 110px)); }
+.ww-stone { bottom: calc(var(--plat-face) + var(--plat-gap) - 1px); }
+.ww::before { bottom: var(--plat-gap); }
+.ww::after { bottom: 0; height: calc(var(--plat-gap) + 26px); background: radial-gradient(ellipse 50% 70% at 50% 30%, rgba(60, 36, 14, 0.3), transparent 74%) !important; }
+.rm.rm-v2.live .rm-map::before { content: ""; position: absolute; z-index: 0; left: 36%; right: 16%; top: 6%; bottom: 6%; pointer-events: none; background: radial-gradient(ellipse 50% 52% at 50% 50%, rgba(6, 10, 7, 0.42), rgba(6, 10, 7, 0.16) 60%, transparent 82%); filter: blur(10px); }
+.rm.rm-v2.live .rm-lab { text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55), 0 2px 18px rgba(0, 0, 0, 0.6); }
+.rm.rm-v2.live .rm-lab small { text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7); }
+
+/* 205 A way on from the proof: a round arrow that rides the bottom right of the screen through the whole section
+   (above the next-project note) and jumps to the next one. The farm's label on the globe: the mark on the place,
+   a small, short label centred beneath it. --------------------------------------------------------------------- */
+.sec-next-wrap { position: sticky; bottom: clamp(92px, 9vh, 104px); z-index: 20; height: 0; display: flex; justify-content: flex-end; padding-right: 28px; pointer-events: none; }
+.sec-next { pointer-events: auto; display: grid; place-items: center; width: 52px; height: 52px; translate: 0 -100%; border-radius: 50%; color: #f4efe4; background: rgba(10, 18, 13, 0.72); -webkit-backdrop-filter: blur(12px) saturate(1.2); backdrop-filter: blur(12px) saturate(1.2); box-shadow: inset 0 0 0 1px rgba(244, 239, 228, 0.22), 0 14px 28px -14px rgba(0, 0, 0, 0.6); transition: translate 0.4s var(--ease), background-color 0.4s var(--ease), color 0.4s var(--ease); }
+.sec-next svg { animation: secNext 2.4s var(--ease-io, ease-in-out) infinite; }
+.sec-next:is(:hover, :focus-visible) { translate: 0 calc(-100% + 3px); background: #c8e86a; color: #0a120d; }
+.sec-next:focus-visible { outline: 2px solid #c8e86a; outline-offset: 3px; }
+@keyframes secNext { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(3px); } }
+@media (prefers-reduced-motion: reduce) { .sec-next svg { animation: none; } }
+@media (max-width: 860px) { .sec-next-wrap { padding-right: 16px; bottom: 84px; } .sec-next { width: 46px; height: 46px; } }
+
+.gb-pin { flex-direction: column; gap: 6px !important; padding: 0 !important; background: none !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; translate: -50% -15px !important; }
+.gb-pin > i { width: 30px !important; height: 30px !important; box-shadow: 0 0 0 3px rgba(212, 176, 104, 0.5), 0 8px 18px -6px rgba(0, 0, 0, 0.6) !important; }
+.gb-pin > span { justify-items: center; gap: 2px; padding: 5px 10px 6px; border-radius: 9px; background: rgba(2, 13, 27, 0.72); box-shadow: inset 0 0 0 1px rgba(212, 176, 104, 0.45), 0 10px 22px -12px rgba(0, 0, 0, 0.7); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font-size: 0.6rem; line-height: 1; white-space: nowrap; }
+.gb-pin > span b { font-size: 0.72rem; }
+.sec-next-wrap { margin-right: calc(50% - 50vw); }
+
+/* 206 · shelves: each sign box sits exactly on its lit panel, so logos centre in it; the hover glow and the logo stay inside their own bay */
+@media (min-width: 861px) {
+  .shelves .shl-stage .sh-sign { top: 1.6%; height: 15.4%; left: 0.9%; right: 0.2%; overflow: hidden; border-radius: 2px; }
+  .shelves .shl-stage .sh-sign img { inset: 15% 13%; width: 74%; height: 70%; object-fit: contain; object-position: 50% 50%; transform-origin: 50% 50%; }
+  .shelves .shl-stage .sh-lit { overflow: hidden; }
+  .shelves .shl-stage .sh-lit::after { inset: 0; background: radial-gradient(70% 22% at 50% 10%, rgba(255, 248, 228, 0.5), transparent 72%); }
+  .shelves .shl-stage .sh-sign::before { inset: 0; border-radius: 2px; }
+}
+@media (hover: hover) and (min-width: 861px) {
+  .shelves .shl-stage .sh-bay:hover .sh-sign img { scale: 1.035; }
+}
+@media (max-width: 860px) {
+  .shelves .shl-m .sh-sign { top: 3.7%; overflow: hidden; }
+  .shelves .shl-m .sh-sign img { inset: 17% 12%; height: 66%; object-fit: contain; }
+}
