@@ -6246,3 +6246,29 @@ body.stage-next .sec-index { opacity: 0 !important; visibility: hidden; pointer-
 .rm.rm-v2:not(.live) .rm-stops li.now .rm-n { border-left-color: rgba(255, 255, 255, 0.3); }
 .rm.rm-v2:not(.live) .rm-stops li .rm-here { background: #2c5a14; color: #fff; }
 .rm.rm-v2:not(.live) .rm-hud .rm-pill { background: #2c5a14 !important; color: #fff !important; }
+
+/* 167 Proof card: a figure is shown or hidden only by the sweep's clip, never faded on a timer. A fade let the outgoing
+   figure flash unclipped over the incoming one for a moment after each sweep, so the text doubled, jumped and vanished. */
+.pstage.live .pp-nums .item.reveal { transition: none !important; }
+
+/* 168 From 01 into 02 through the clouds: the corner cloud bank gives way to one bank across the whole width, drawn
+   from noise in page.tsx (sharp at any size): dusky tops against the night, a dense cream underside that becomes 02. */
+.globe-split { --gfade: clamp(220px, 24vw, 360px); }
+.globe-split .gb-clouds { display: none; }
+.globe-split > .gb-fade { overflow: hidden; background: linear-gradient(180deg, rgba(246, 239, 227, 0) 0%, rgba(112, 130, 152, 0.18) 34%, rgba(196, 200, 204, 0.5) 56%, rgba(236, 230, 220, 0.9) 76%, #f6efe3 92%); }
+.globe-split > .gb-fade svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+@media (max-width: 860px) { .globe-split { --gfade: 170px; } }
+
+/* 169 The project marks are still: no drip, swim, leaf or hover motion anywhere they appear */
+.mk, .mk * { animation: none !important; transition: none !important; }
+:is(a, button, article, .rm-mark, .proj-card):is(:hover, :focus-visible, [aria-selected="true"]) .mk { transform: none !important; translate: none !important; scale: none !important; rotate: none !important; }
+
+/* 170 The logo is a wordmark only: ORIBI in Newsreader capitals, widely spaced (Brand.tsx). The last letter's spacing
+   is taken back so the word sits optically centred and flush. The footer's giant word is set the same way. */
+.wordmark.wm-text { --cap: 25px; display: inline-flex; align-items: center; gap: 0 !important; color: inherit; }
+.wordmark.wm-text .wm-word { display: block; font-family: var(--serif); font-weight: 500; font-size: calc(var(--cap) * 1.16); line-height: 1; letter-spacing: 0.24em; margin-right: -0.24em; font-feature-settings: "kern", "liga"; text-rendering: geometricPrecision; -webkit-font-smoothing: antialiased; }
+.flogo .wordmark.wm-text { --cap: 30px; }
+.ft .flogo .wordmark.wm-text { --cap: 40px; }
+@media (max-width: 860px) { .wordmark.wm-text { --cap: 22px; } }
+@media (max-width: 560px) { .ft .flogo .wordmark.wm-text { --cap: 32px; } }
+.ft-giant .ft-word { font-family: var(--serif); font-weight: 400; font-size: 248px; letter-spacing: 0.16em; }

@@ -38,7 +38,7 @@ export const projects: Project[] = [
   {
     id: 'potato',
     name: 'Potato processing',
-    short: 'Potato',
+    short: 'Potato processing',
     status: 'In development',
     summary: 'Now at Regulatory, with Supply next. Funding is targeted for Q3 2027.',
     mark: '/assets/img/potato-icon.png',
@@ -56,7 +56,7 @@ export const projects: Project[] = [
   {
     id: 'fish',
     name: 'Fish feed production',
-    short: 'Fish feed',
+    short: 'Fish feed production',
     status: 'In development',
     summary: 'Feasibility is complete. Now looking for technical industry partners. Funding is targeted for 2028/2029.',
     mark: '/assets/img/fish-icon.png',

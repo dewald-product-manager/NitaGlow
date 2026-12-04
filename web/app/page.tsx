@@ -160,7 +160,21 @@ export default function Page() {
               <p className="lead">Every kilometre on the road adds cost, and every day in transit is a day of shelf life lost. One of the largest aquaponics facilities in Africa now grows lettuce and herbs a short drive from the shelf.</p>
               <Link className="btn btn-primary" href="/flagship">See the Okahandja farm <Arrow /></Link>
             </Distance>
-            <span className="gb-fade" aria-hidden="true" />
+            <span className="gb-fade" aria-hidden="true">
+              {/* a cloud bank drawn from noise: dusky tops against the night, a dense cream underside that becomes 02 */}
+              <svg viewBox="0 0 1600 400" preserveAspectRatio="xMidYMax slice" focusable="false">
+                <defs>
+                  <filter id="gbc-a" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.004 0.016" numOctaves="6" seed="7" /><feColorMatrix values="0 0 0 0 0.7  0 0 0 0 0.73  0 0 0 0 0.79  0 0 0 4.2 -2.15" /></filter>
+                  <filter id="gbc-b" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.0034 0.013" numOctaves="6" seed="21" /><feColorMatrix values="0 0 0 0 0.965  0 0 0 0 0.937  0 0 0 0 0.89  0 0 0 5 -1.9" /></filter>
+                  <linearGradient id="gbc-ma" x1="0" y1="0" x2="0" y2="1"><stop offset="0.1" stopColor="#fff" stopOpacity="0" /><stop offset="0.45" stopColor="#fff" stopOpacity="0.22" /><stop offset="0.7" stopColor="#fff" stopOpacity="0.12" /><stop offset="0.9" stopColor="#fff" stopOpacity="0" /></linearGradient>
+                  <linearGradient id="gbc-mb" x1="0" y1="0" x2="0" y2="1"><stop offset="0.3" stopColor="#fff" stopOpacity="0" /><stop offset="0.58" stopColor="#fff" stopOpacity="0.95" /><stop offset="0.78" stopColor="#fff" stopOpacity="1" /></linearGradient>
+                  <mask id="gbc-ka"><rect width="1600" height="400" fill="url(#gbc-ma)" /></mask>
+                  <mask id="gbc-kb"><rect width="1600" height="400" fill="url(#gbc-mb)" /></mask>
+                </defs>
+                <rect width="1600" height="400" filter="url(#gbc-a)" mask="url(#gbc-ka)" />
+                <rect width="1600" height="400" filter="url(#gbc-b)" mask="url(#gbc-kb)" />
+              </svg>
+            </span>
           </div>
         </div>
       </section>

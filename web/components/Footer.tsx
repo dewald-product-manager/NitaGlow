@@ -1,7 +1,6 @@
 import { asset } from '@/lib/site';
 import Link from 'next/link';
 import { Wordmark } from './Brand';
-import { BUCK_SOLID } from './Symbol';
 import { Arrow } from './Arrow';
 
 /** A footer link whose label rolls up and is replaced by a copy on hover. */
@@ -97,15 +96,9 @@ export function Footer() {
       <div className="ft-giant" aria-hidden="true">
         <svg viewBox="0 0 1090 300" focusable="false">
           <defs>
-            <mask id="ftType" maskUnits="userSpaceOnUse" x="-5" y="65" width="792" height="239"><image href={asset('/assets/img/oribi-type.png')} x="-5" y="65" width="792" height="239" /></mask>
             <linearGradient id="ftInk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#c8d6e6" stopOpacity="0.2" /><stop offset="0.55" stopColor="#8fa6c0" stopOpacity="0.11" /><stop offset="1" stopColor="#5d7896" stopOpacity="0.04" /></linearGradient>
           </defs>
-          <g mask="url(#ftType)">
-            <rect x="-5" y="0" width="800" height="320" fill="url(#ftInk)" />
-          </g>
-          <g transform="translate(803 -32.9) scale(3.395)">
-            <path className="fg-buck" d={BUCK_SOLID} fillRule="evenodd" fill="url(#ftInk)" />
-          </g>
+          <text className="ft-word" x="545" y="276" textAnchor="middle" fill="url(#ftInk)">ORIBI</text>
         </svg>
       </div>
     </footer>
