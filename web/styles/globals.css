@@ -7062,3 +7062,23 @@ body.stage-next .sec-index { opacity: 0 !important; visibility: hidden; pointer-
   .shelves .shl-m .sh-sign { top: 3.7%; overflow: hidden; }
   .shelves .shl-m .sh-sign img { inset: 17% 12%; height: 66%; object-fit: contain; }
 }
+
+/* 207 · above 02: one rendered, moonlit cloud band (two depths of it) in place of the photo cut-outs */
+.nx-veil .cv { -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 34%, #000 78%, transparent 100%), linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%) !important; -webkit-mask-composite: source-in; mask-image: linear-gradient(180deg, transparent 0, #000 34%, #000 78%, transparent 100%), linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%) !important; mask-composite: intersect; aspect-ratio: 2400 / 460 !important; background: url("/assets/img/night-clouds.webp") center / 100% 100% no-repeat !important; filter: none !important; }
+.nx-veil .cv-a { left: -4vw !important; width: 108vw !important; top: 40% !important; opacity: 0.95 !important; transform: none !important; }
+.nx-veil .cv-b { right: -10vw !important; left: auto !important; width: 80vw !important; top: 24% !important; opacity: 0.38 !important; transform: scaleX(-1) !important; filter: blur(1.5px) !important; }
+.nx-veil .cv-c { display: none !important; }
+@media (max-width: 860px) { .nx-veil .cv { background-image: url("/assets/img/night-clouds-1200.webp") !important; } .nx-veil .cv-a { width: 200vw !important; left: -50vw !important; } .nx-veil .cv-b { width: 160vw !important; right: -50vw !important; } }
+
+/* 207 · 02 steps: no trail line between the stops, and every stop legible, not only the ones passed */
+.rm.rm-v2.live .rm-road, .rm.rm-v2.live .rm-route, .rm.rm-v2.live .rm-marker { display: none !important; }
+.rm.rm-v2.live .rm-stops li.next:not(.seen) .rm-node > * { opacity: 0.92 !important; }
+.rm.rm-v2.live .rm-project .rm-stops > li .rm-lab { opacity: 1 !important; color: #fff !important; }
+.rm.rm-v2.live .rm-project .rm-stops > li .rm-lab small { color: #d6ef8a !important; opacity: 1 !important; }
+.rm.rm-v2.live .rm-project .rm-stops > li:not(.now) .rm-node { background: linear-gradient(180deg, rgba(40, 50, 42, 0.92), rgba(20, 27, 22, 0.94)) !important; backdrop-filter: blur(8px) saturate(1.2); -webkit-backdrop-filter: blur(8px) saturate(1.2); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 0 0 1px rgba(255, 255, 255, 0.16), 0 10px 26px -10px rgba(0, 0, 0, 0.7) !important; }
+
+/* 207 · 03: the platform cut from real rock, broken top and layered face */
+.ww::before { background: linear-gradient(180deg, rgba(255, 238, 210, 0.5) 0, rgba(255, 238, 210, 0) 3px), linear-gradient(180deg, rgba(40, 24, 10, 0.1) 0%, rgba(40, 24, 10, 0.45) 100%), linear-gradient(90deg, rgba(30, 18, 6, 0.35), rgba(30, 18, 6, 0) 12%, rgba(30, 18, 6, 0) 88%, rgba(30, 18, 6, 0.35)), url("/assets/img/ww-face.webp") center 40% / cover !important; }
+.ww-stone { filter: drop-shadow(0 -10px 18px rgba(92, 60, 26, 0.2)) contrast(1.04) !important; object-position: 50% 0; }
+.nx-veil .cv-a { filter: brightness(1.35) contrast(1.05) !important; }
+.nx-veil .cv-b { filter: brightness(1.2) blur(1.5px) !important; opacity: 0.45 !important; }
