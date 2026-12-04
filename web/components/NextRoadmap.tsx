@@ -35,7 +35,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
 /** `plain` is the projects page's version: the same journey, drawn as one open river on paper, without the landscape. */
 export function NextRoadmap({ plain = false }: { plain?: boolean }) {
-  const FIRST = plain ? 'farm' : 'potato';
+  const FIRST = 'farm';
   const W = plain ? 1120 : 800;
   const H = plain ? 330 : 760;
   return (
