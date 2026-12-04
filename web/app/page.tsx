@@ -160,10 +160,11 @@ export default function Page() {
               <p className="lead">Every kilometre on the road adds cost, and every day in transit is a day of shelf life lost. One of the largest aquaponics facilities in Africa now grows lettuce and herbs a short drive from the shelf.</p>
               <Link className="btn btn-primary" href="/flagship">See the Okahandja farm <Arrow /></Link>
             </Distance>
+            <span className="gb-fade" aria-hidden="true" />
           </div>
         </div>
       </section>
-      <section className="section navy" id="next">
+      <section className="section next-light" id="next">
         <div className="wrap">
           <div className="sec-label reveal"><b>02</b> What is next</div>
           <div className="p-head">

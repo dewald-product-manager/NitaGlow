@@ -6122,3 +6122,49 @@ section.cta-end.cta-full { padding-block: clamp(80px, 10vw, 150px) !important; }
 .rm.rm-v2 .rm-stops li:not(.now) .rm-node { background: rgba(250, 247, 240, 0.85) !important; color: var(--rm-ink) !important; }
 .rm.rm-v2 .rm-stops li.done .rm-node { border-color: rgba(61, 107, 31, 0.3); }
 .rm.rm-v2 .rm-stops li .rm-node .mi, .rm.rm-v2 .rm-stops li .rm-node .mi * { color: var(--rm-ink); }
+
+/* 165 From 01 into 02: the globe's night dissolves into the cream of 02 (no light strip, no overlapping sheet), and
+   02 is one light section, its heading set like the card below it. The page index and the floating "next project"
+   card step aside while the journey is on screen, so nothing sits over its text. ---------------------------------- */
+#proof:has(.globe-split) { padding-bottom: 0 !important; }
+.globe-split { --gfade: clamp(150px, 16vw, 240px); padding-bottom: calc(clamp(36px, 4.4vw, 64px) + var(--gfade)) !important; }
+.globe-split > .gb-fade { position: absolute; z-index: -1; left: calc(50% - 50vw); width: 100vw; bottom: 0; height: var(--gfade); background: linear-gradient(180deg, rgba(246, 239, 227, 0) 0%, rgba(214, 170, 132, 0.22) 30%, rgba(234, 205, 172, 0.62) 58%, rgba(244, 230, 212, 0.94) 82%, #f6efe3 100%); }
+.globe-split .gb-cap { bottom: calc(var(--gfade) - 10px) !important; }
+@media (max-width: 860px) { .globe-split { --gfade: 120px; } .globe-split > .globe { bottom: 0 !important; height: auto; } }
+
+#next.next-light { --ink-n: #13301d; --green-n: #3d6b1f; padding-top: clamp(40px, 5vw, 72px); background: linear-gradient(180deg, #f6efe3 0%, #f6efe3 82%, var(--paper) 100%); color: var(--ink-n); }
+#next.next-light > .amb { display: none; }
+#next.next-light .sec-label { color: rgba(19, 48, 29, 0.66); }
+#next.next-light .sec-label b { color: var(--green-n); font-family: var(--serif); font-style: italic; font-weight: 400; }
+#next.next-light .sec-label::before, #next.next-light .sec-label::after { background: rgba(19, 48, 29, 0.25); border-color: rgba(19, 48, 29, 0.25); }
+#next.next-light .p-head { align-items: end; }
+#next.next-light .p-head h2 { font: 400 clamp(2.4rem, 4.4vw, 4rem)/1.04 var(--serif); letter-spacing: -0.02em; color: var(--ink-n); text-shadow: none; }
+#next.next-light .p-head h2 em { font-style: italic; font-weight: 400; color: var(--green-n); }
+#next.next-light .p-head p { max-width: 44ch; font: 400 clamp(1.05rem, 1.3vw, 1.2rem)/1.5 var(--serif); color: rgba(19, 48, 29, 0.8); }
+#next.next-light .clink { color: var(--green-n); }
+
+/* the project tabs: a light bar with hairlines, the chosen project underlined in green */
+.rm.rm-v2 .rm-tabbar { background: rgba(246, 239, 227, 0.9) !important; backdrop-filter: blur(14px) saturate(1.1); -webkit-backdrop-filter: blur(14px) saturate(1.1); box-shadow: inset 0 1px 0 var(--rm-line), inset 0 -1px 0 var(--rm-line) !important; }
+.rm.rm-v2 .rm-tabs { background: none !important; box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; border-radius: 0 !important; }
+.rm.rm-v2 .rm-tabs button { color: rgba(19, 48, 29, 0.6) !important; box-shadow: inset -1px 0 0 var(--rm-line) !important; }
+.rm.rm-v2 .rm-tabs button:first-child { box-shadow: inset 1px 0 0 var(--rm-line), inset -1px 0 0 var(--rm-line) !important; }
+.rm.rm-v2 .rm-tabs button:is(:hover, :focus-visible) { background: rgba(255, 255, 255, 0.4) !important; color: var(--rm-ink) !important; }
+.rm.rm-v2 .rm-tabs button[aria-selected="true"] { background: rgba(255, 255, 255, 0.55) !important; color: var(--rm-ink) !important; }
+.rm.rm-v2 .rm-tabs button::after { left: 0; right: 0; height: 2px; border-radius: 0; background: var(--rm-green); }
+.rm.rm-v2 .rm-tabs button b { font: 400 1.12rem/1.1 var(--serif); color: inherit !important; }
+.rm.rm-v2 .rm-tabs i, .rm.rm-v2 .rm-tabs button:is(:hover, :focus-visible) i { color: var(--rm-green) !important; font-size: 0.6rem; letter-spacing: 0.18em; }
+.rm.rm-v2 .rm-tabs i[data-s="dev"], .rm.rm-v2 .rm-tabs button:is(:hover, :focus-visible) i[data-s="dev"] { color: rgba(19, 48, 29, 0.55) !important; }
+.rm.rm-v2 .rm-tabs button .mk { filter: drop-shadow(0 4px 8px rgba(19, 48, 29, 0.18)) !important; }
+.rm.rm-v2 .rm-arr { color: rgba(19, 48, 29, 0.55); background: transparent !important; box-shadow: none !important; border: 0 !important; }
+.rm.rm-v2 .rm-arr:is(:hover, :focus-visible) { color: var(--rm-ink); background: rgba(255, 255, 255, 0.4); }
+
+/* the steps over the photograph: a stronger wash behind the label column, and future steps no fainter than readable */
+.rm.rm-v2 .rm-wash { background:
+  linear-gradient(90deg, rgba(246, 239, 227, 0.97) 0%, rgba(246, 239, 227, 0.92) 34%, rgba(246, 239, 227, 0.8) 60%, rgba(246, 239, 227, 0.35) 80%, rgba(246, 239, 227, 0.08) 100%),
+  linear-gradient(180deg, rgba(246, 239, 227, 0.7) 0%, rgba(246, 239, 227, 0.15) 40%, rgba(246, 239, 227, 0) 60%, rgba(246, 239, 227, 0.5) 100%); }
+.rm.rm-v2 .rm-stops li:not(.seen):not(.now) .rm-lab { color: rgba(19, 48, 29, 0.74); }
+
+/* the project card under the journey sits on cream now: give it an edge */
+#next.next-light .rm-feature > * { box-shadow: 0 0 0 1px rgba(19, 48, 29, 0.08), 0 30px 60px -40px rgba(19, 48, 29, 0.35); }
+
+body.stage-next .sec-index { opacity: 0 !important; visibility: hidden; pointer-events: none; transition: opacity 0.4s, visibility 0.4s; }

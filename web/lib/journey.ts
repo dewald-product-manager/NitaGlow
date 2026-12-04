@@ -314,7 +314,7 @@ export function initRoadmap(reduce: boolean): Cleanup {
     const s = ease2(auto >= 0 ? auto : clamp(-(r.top - top) / Math.max(1, r.height - pin.offsetHeight), 0, 1), now);
     if (s.moving) raf = requestAnimationFrame(paint);
     const p = s.value;
-    document.body.classList.toggle('stage-next', r.top < window.innerHeight * 0.25 && root.getBoundingClientRect().bottom > window.innerHeight * 0.6);
+    document.body.classList.toggle('stage-next', root.getBoundingClientRect().top < window.innerHeight * 1.2 && root.getBoundingClientRect().bottom > window.innerHeight * 0.6);
     const n = g.stops.length;
     const t = p * (n - 1);
     const i0 = Math.min(n - 1, Math.floor(t));
