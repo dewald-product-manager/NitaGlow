@@ -9,7 +9,7 @@ import { Icon } from '@/components/Icon';
 import { NextRoadmap } from '@/components/NextRoadmap';
 import { FilmToggle, HeroFilm, SoundToggle } from '@/components/HeroFilm';
 import { NextUp } from '@/components/NextUp';
-import { PartnerMarquee } from "@/components/Partners";
+import { ShelvesSpread } from "@/components/Partners";
 import { Newspaper } from '@/components/Newspaper';
 import { TeamReveal } from '@/components/TeamReveal';
 import { asset, siteUrl } from '@/lib/site';
@@ -178,16 +178,7 @@ export default function Page() {
           <p className="reveal" style={{ marginTop: "clamp(28px,4vw,44px)" }}><Link className="clink" href="/projects"><span>All projects, and where each one stands</span><Arrow /></Link></p>
         </div>
       </section>
-      <section className="partners" aria-labelledby="partners-h">
-        <div className="wrap">
-          <div className="sec-label reveal">Operating proof in the market</div>
-          <div className="p-head">
-            <h2 className="reveal" id="partners-h">Local production, <em>on Namibian shelves.</em></h2>
-            <p className="reveal" style={{ "--d": ".08s" }}>The Okahandja farm supplies lettuce and herbs to established Namibian retailers and wholesalers. This route to market is the operating proof behind Oribi&apos;s next import-substitution projects.</p>
-          </div>
-          <PartnerMarquee />
-        </div>
-      </section>
+      <ShelvesSpread />
       <section className="section tint" id="partners-wanted">
         <div className="wrap">
           <div className="sec-label reveal"><b>03</b> Who we want to hear from</div>

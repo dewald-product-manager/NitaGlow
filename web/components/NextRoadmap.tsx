@@ -67,6 +67,9 @@ export function NextRoadmap({ plain = false }: { plain?: boolean }) {
                 <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M9 17.5V6l10-2v11.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /><circle cx="6.5" cy="17.5" r="2.5" fill="none" stroke="currentColor" strokeWidth="1.6" /><circle cx="16.5" cy="15.5" r="2.5" fill="none" stroke="currentColor" strokeWidth="1.6" /></svg>
                 <span>Score off</span>
               </button>
+              <a className="rp-down" href="#shelves" aria-label="Skip to the next section">
+                <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M12 5v13.5M6.5 13 12 18.5 17.5 13" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+              </a>
             </div>
           )}
           {projects.map((p) => {

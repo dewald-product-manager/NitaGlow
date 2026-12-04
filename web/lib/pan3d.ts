@@ -45,10 +45,32 @@ void main(){
   u+=vec2(cos(q.x*17.-q.y*9.+t*1.1)*.0008,a*.0016)*(.3+d)*wb;
   /* grass in the foreground stirs */
   u.x+=sin(t*1.3+u0.x*38.+u0.y*9.)*.0012*smoothstep(.86,1.,u0.y);
-  vec3 col=S(u);
+  /* a real lens: a touch of colour fringing towards the corners */
+  vec2 cd=v-.5;vec2 ca=cd*dot(cd,cd)*.007;
+  vec3 col=vec3(S(u+ca).r,S(u).g,S(u-ca).b);
   /* sharpen: lift the fine detail the renders lost */
   vec3 bl=(S(u+vec2(px.x,0.))+S(u-vec2(px.x,0.))+S(u+vec2(0.,px.y))+S(u-vec2(0.,px.y)))*.25;
-  col+=(col-bl)*.9;
+  /* deband: the stills' smooth skies are stepped every few rows; where there is no detail, soften the steps */
+  vec2 dy=vec2(0.,px.y);
+  vec3 db=col;
+  for(int i=1;i<=6;i++){float o=float(i)*2.5;db+=S(u+dy*o)+S(u-dy*o);}
+  db/=13.;
+  float fl=1.-smoothstep(.018,.06,length(col-db));
+  col=mix(col,db,fl);
+  vec3 dd=col-bl;col+=dd*.9*smoothstep(.008,.025,length(dd))*(1.-fl);
+  /* clarity: wider local contrast in the midtones, the bite a photograph has and a render lacks */
+  vec2 R=px*7.;
+  vec3 bw=(S(u+vec2(R.x,0.))+S(u-vec2(R.x,0.))+S(u+vec2(0.,R.y))+S(u-vec2(0.,R.y)))*.25;
+  float lm=dot(col,vec3(.299,.587,.114));
+  col+=(col-bw)*.4*(1.-fl)*clamp(1.-abs(lm-.5)*1.5,0.,1.);
+  /* grain of sand and cracked mud, fixed to the ground so it travels with the camera, coarser nearer to you */
+  float gnd=smoothstep(.55,.63,u0.y)*(1.-wb*.85);
+  float tx=n(u*vec2(820.,1300.))*.55+n(u*vec2(2100.,3300.))*.45;
+  col*=1.+(tx-.5)*.09*gnd*(.35+z);
+  /* bloom: sunlit cloud tops and glints bleed a little warm light, as they do on a sensor */
+  vec3 bh=vec3(0.);
+  for(int i=0;i<8;i++){float a=float(i)*.7854;bh+=max(S(u+vec2(cos(a),sin(a))*px*16.)-.8,0.);}
+  col+=bh*.11*vec3(1.,.94,.82);
   /* glints on the water */
   col+=wb*pow(max(a*.42,0.),7.)*.05*vec3(1.,.95,.85)*(.4+d);
   /* cloud shadows drift over the dunes and the floor */
@@ -57,9 +79,12 @@ void main(){
   /* aerial haze on the far dunes, warm light from the low sun on the right */
   col=mix(col,vec3(.78,.83,.9),(1.-smoothstep(.2,.7,u0.y))*smoothstep(.18,.4,u0.y)*.07);
   col*=1.+vec3(.07,.04,0.)*smoothstep(.35,1.,u0.x)*(1.-z*.5);
+  /* towards the top of the frame the sky deepens, as it does looking up towards the zenith, cooler and darker */
+  float zen=pow(1.-smoothstep(0.,.42,v.y),1.6);
+  col=mix(col,col*vec3(.5,.6,.78)+vec3(.01,.02,.05),zen*.75);
   /* a gentle S-curve for depth in the tones, then fine grain */
   col=clamp(col,0.,1.);col=mix(col,col*col*(3.-2.*col),.3);
-  col+=(h(v*vec2(1913.,1171.)+fract(t*7.))-.5)*.022;
+  uvec2 gq=uvec2(gl_FragCoord.xy)+uvec2(uint(t*24.)*7919u,uint(t*24.)*104729u);gq*=uvec2(1597334673u,3812015801u);uint gn=(gq.x^gq.y)*1597334673u;col+=(float(gn)*(1./4294967295.)-.5)*.022;
   o=vec4(col,1.);
 }`;
 
@@ -69,7 +94,7 @@ export function initPan(view: HTMLElement): PanHandle | null {
   canvas.setAttribute('aria-hidden', 'true');
   const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, powerPreference: 'low-power' });
   if (!gl) return null;
-  const sh = (type: number, src: string) => { const s = gl.createShader(type)!; gl.shaderSource(s, src); gl.compileShader(s); return s; };
+  const sh = (type: number, src: string) => { const s = gl.createShader(type)!; gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.warn('pan3d shader:', gl.getShaderInfoLog(s)); return s; };
   const prog = gl.createProgram()!;
   gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS));
   gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));

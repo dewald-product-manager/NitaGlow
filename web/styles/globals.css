@@ -6642,3 +6642,109 @@ body.stage-next .sec-index { opacity: 0 !important; visibility: hidden; pointer-
 .rm.rm-v2.live .rm-view.gl .rm-pan3d { opacity: 1; }
 .rm.rm-v2.live .rm-view.gl { scale: 1 !important; }
 .rm.rm-v2.live .rm-view.gl img { visibility: hidden; transition: none !important; }
+
+
+/* 191 Namibian shelves as one warm room: the headline, the line and three points laid over the picture; the real
+   logos in the light boxes. Narrow screens stack the text above the room, which scrolls sideways. ---------------- */
+.shelves { position: relative; background: #3a322b; color: #f6efe4; border: 0; padding: 0; overflow: hidden; }
+.shelves { container-type: inline-size; }
+.shelves .shl-stage { margin: 0; perspective: none; container-type: inline-size; position: relative; }
+.shelves .sh-scroll { border-radius: 0; box-shadow: none; }
+.shelves .sh-cab { min-width: 760px; aspect-ratio: 2324 / 1594; border-radius: 0; background: #3a322b; }
+.shelves .sh-bay { width: 13.855%; top: 25.094%; height: 50.19%; }
+.shelves .sh-sign { left: 0; right: 0; height: 15.6%; }
+.shelves .sh-sign img { inset: 16% 14%; width: 72%; height: 68%; }
+.shelves .sh-note { position: absolute; left: 1.2cqw; bottom: 0.9cqw; margin: 0; font: italic 400 clamp(0.72rem, 1.1cqw, 0.9rem)/1.2 var(--font); color: rgba(246, 239, 228, 0.78); }
+.shelves .shl-copy { position: absolute; inset: 0 0 auto; z-index: 3; display: grid; grid-template-columns: 8cqw minmax(0, 52cqw) 1px minmax(0, 33cqw); grid-template-rows: auto auto; column-gap: 0; padding: 3.4cqw 0 0; pointer-events: none; }
+.shelves .shl-copy > * { pointer-events: auto; }
+.shelves .shl-eyebrow { grid-column: 2; grid-row: 1; margin: 0 0 0.4cqw; font: 500 clamp(0.62rem, 0.95cqw, 0.9rem)/1 var(--font); letter-spacing: 0.34em; text-transform: uppercase; color: rgba(246, 239, 228, 0.86); }
+.shelves .shl-eyebrow::after { content: ""; display: inline-block; width: 8.8cqw; height: 1px; margin-left: 2cqw; vertical-align: middle; background: #c99a5a; }
+.shelves h2 { grid-column: 2; grid-row: 2; margin: 0; font: italic 400 clamp(2.4rem, 6.1cqw, 6.4rem)/1 var(--serif); letter-spacing: -0.02em; color: #fbf6ee; text-shadow: 0 2px 30px rgba(20, 12, 4, 0.35); }
+.shelves h2 em { color: inherit; font-style: italic; }
+.shelves .shl-lede { grid-column: 4; grid-row: 1 / span 2; align-self: center; margin: 0; padding-left: 3cqw; max-width: none; font: 400 clamp(0.95rem, 1.55cqw, 1.5rem)/1.4 var(--font); color: #f6efe4; text-wrap: pretty; text-shadow: 0 1px 18px rgba(20, 12, 4, 0.4); }
+.shelves .shl-copy::before { content: ""; grid-column: 3; grid-row: 1 / span 2; width: 1px; background: rgba(201, 154, 90, 0.7); margin: 0.2cqw 0; }
+.shelves .shl-points { position: absolute; left: 84cqw; top: 25cqw; margin: 0; padding: 0; list-style: none; display: grid; gap: 3.2cqw; }
+.shelves .shl-points li { display: grid; grid-template-columns: 4.6cqw auto; column-gap: 1.6cqw; align-items: center; font: 500 clamp(0.62rem, 0.98cqw, 0.9rem)/1.5 var(--font); letter-spacing: 0.2em; text-transform: uppercase; color: rgba(246, 239, 228, 0.9); width: 15cqw; }
+.shelves .shl-ico { display: grid; place-items: center; width: 3.4cqw; height: 3.4cqw; min-width: 36px; min-height: 36px; border: 1px solid rgba(201, 154, 90, 0.8); border-radius: 50%; color: #d9a96a; }
+.shelves .shl-points { top: 17.2cqw; }
+.shelves .shl-points li:nth-child(3) span:last-child { max-width: 9em; }
+@media (max-width: 860px) {
+  .shelves { padding: clamp(40px, 9vw, 64px) 0 0; }
+  .shelves .shl-copy { position: static; display: block; padding: 0 var(--gutter, 20px) 28px; }
+  .shelves .shl-copy::before { display: none; }
+  .shelves .shl-eyebrow { font-size: 0.68rem; margin-bottom: 14px; }
+  .shelves .shl-eyebrow::after { width: 56px; margin-left: 14px; }
+  .shelves h2 { font-size: clamp(2.6rem, 13vw, 3.6rem); margin-bottom: 14px; }
+  .shelves .shl-lede { padding: 0; font-size: 1.02rem; margin-bottom: 22px; }
+  .shelves .shl-points { position: static; gap: 14px; margin-bottom: 4px; }
+  .shelves .shl-points li { width: auto; grid-template-columns: 40px auto; column-gap: 14px; font-size: 0.7rem; }
+  .shelves .shl-ico { width: 40px; height: 40px; }
+  .shelves .sh-note { position: static; padding: 12px var(--gutter, 20px) 18px; font-size: 0.78rem; }
+}
+.shelves h2, .shelves h2 em { font-family: var(--serif); }
+.shelves .shl-points { left: 83cqw; }
+.shelves .shl-points li { width: 16cqw; letter-spacing: 0.16em; grid-template-columns: 4.2cqw minmax(0, 1fr); column-gap: 1.4cqw; font-size: clamp(0.58rem, 0.9cqw, 0.84rem); }
+.shelves .shl-points li:nth-child(3) span:last-child { max-width: none; }
+@media (max-width: 860px) { .shelves .shl-points li { width: auto; letter-spacing: 0.2em; } }
+@media (max-width: 860px) { .shelves .shl-points li { grid-template-columns: 40px auto; column-gap: 14px; font-size: 0.7rem; } }
+
+/* 191b Phones: one tall freestanding fridge, the logos running from top to bottom ---------------------------------- */
+.shelves .shl-m { display: none; }
+@media (max-width: 860px) {
+  .shelves .shl-stage { display: none; }
+  .shelves .shl-m { display: block; position: relative; margin: 0; }
+  .shelves .shl-tall { position: relative; aspect-ratio: 1000 / 4636; overflow: hidden; background: #40362e; }
+  .shelves .shl-tall .sh-off { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+  .shelves .shl-tall .sh-bays { position: absolute; inset: 0; }
+  .shelves .shl-m .sh-bay { left: 18.4%; width: 63.1%; top: var(--t); height: 22.8%; scroll-snap-align: none; }
+  .shelves .shl-m .sh-sign { left: 0; right: 0; height: 22.6%; }
+  .shelves .shl-m .sh-sign img { inset: 18% 12%; width: 76%; height: 64%; }
+  .shelves .shl-m .sh-note { position: static; padding: 12px var(--gutter, 20px) 18px; }
+  .shelves .shl-m.coldshelf.wired .sh-off { scale: none; translate: none; }
+}
+/* 191c Tablets: the tall fridge keeps a phone-like width instead of stretching to thousands of pixels */
+@media (max-width: 860px) and (min-width: 521px) { .shelves .shl-m .shl-tall { max-width: 440px; margin-inline: auto; } .shelves .shl-copy { max-width: 640px; } }
+
+
+/* 192 Journey: a down arrow beside "Score off", in the same outline, to skip on to the next section --------------- */
+.rp-down { display: inline-grid; place-items: center; width: 38px; height: 38px; flex: none; border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 999px; color: rgba(244, 239, 230, 0.86); transition: background-color 0.4s, border-color 0.4s, color 0.4s, transform 0.3s; }
+.rm.rm-v2 .rp-down { border-color: var(--rm-line); color: rgba(19, 48, 29, 0.6); }
+.rm.rm-v2.live .rp-down { border-color: rgba(255, 255, 255, 0.2); color: rgba(244, 239, 228, 0.7); }
+.rm .rp-down:is(:hover, :focus-visible) { color: #fff; border-color: rgba(255, 255, 255, 0.4); }
+.rm.rm-v2:not(.live) .rp-down:is(:hover, :focus-visible) { color: var(--rm-ink); border-color: rgba(19, 48, 29, 0.4); }
+.rp-down:focus-visible { outline: 2px solid #d4b068; outline-offset: 3px; }
+.rp-down svg { animation: rpDown 2.6s var(--ease-io) infinite; }
+.rp-down:active { transform: scale(0.94); }
+@keyframes rpDown { 0%, 100% { transform: translateY(-1.5px); } 50% { transform: translateY(1.5px); } }
+@media (prefers-reduced-motion: reduce) { .rp-down svg { animation: none; } }
+@media (max-width: 860px) { .rp-down { width: 44px; height: 44px; } }
+
+/* 193 The step you're on: dark glass lit from within, a lime ring and a soft halo, instead of a flat lime fill; its
+   label brighter beside it. The step the scroll has reached gets a quieter version of the same. ------------------- */
+.rm.rm-v2.live .rm-project .rm-stops > li.now .rm-node {
+  background: radial-gradient(120% 150% at 28% -10%, rgba(214, 242, 120, 0.34), transparent 62%), linear-gradient(180deg, #2d3b22, #121a0e) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), inset 0 0 0 1.5px #c8e86a, 0 0 0 5px rgba(200, 232, 106, 0.13), 0 0 38px -4px rgba(200, 232, 106, 0.5), 0 16px 32px -14px rgba(0, 0, 0, 0.85) !important;
+  transform: scale(1.06);
+}
+.rm.rm-v2.live .rm-project .rm-stops > li.now .rm-node .mi, .rm.rm-v2.live .rm-project .rm-stops > li.now .rm-node .mi * { color: #dcf384 !important; }
+.rm.rm-v2.live .rm-project .rm-stops > li.now .rm-n { color: #fff !important; text-shadow: 0 0 18px rgba(200, 232, 106, 0.55); }
+.rm.rm-v2.live .rm-project .rm-stops > li.now .rm-lab { color: #fff; }
+.rm.rm-v2.live .rm-project .rm-stops > li.now .rm-lab small { color: #d4f07a; }
+.rm.rm-v2.live .rm-project .rm-stops > li.cur:not(.now) .rm-node { transform: scale(1.03); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 0 0 1px rgba(200, 232, 106, 0.7), 0 0 26px -8px rgba(200, 232, 106, 0.35), 0 10px 24px -12px rgba(0, 0, 0, 0.7) !important; }
+.rm.rm-v2.live .rm-project .rm-stops > li.cur:not(.now) .rm-node .mi, .rm.rm-v2.live .rm-project .rm-stops > li.cur:not(.now) .rm-node .mi * { color: #cfe98a; }
+@media (hover: hover) { .rm.rm-v2.live .rm-project .rm-stops > li.now:hover .rm-node { transform: translateX(6px) scale(1.09); } }
+
+/* 194 The scene's top falls off into the dark like light, not a band: a long eased ramp (the shader already deepens
+   the sky towards the zenith), the bottom unchanged ------------------------------------------------------------ */
+.rm.rm-v2.live .rm-vig { background:
+  linear-gradient(180deg, rgba(3, 6, 4, 0.92) 0%, rgba(3, 6, 4, 0.74) 4%, rgba(3, 6, 4, 0.52) 9%, rgba(3, 6, 4, 0.32) 15%, rgba(3, 6, 4, 0.17) 22%, rgba(3, 6, 4, 0.07) 30%, rgba(3, 6, 4, 0) 40%, rgba(3, 6, 4, 0) 80%, rgba(3, 6, 4, 0.7) 100%) !important; }
+
+/* 195 From the pale sky above into the globe's night as a climb out of the atmosphere, not a cut: the night fades in
+   on an eased curve over a tall band, a thin layer of cloud thins out on the way up and a soft blue scatter sits
+   between them. The top edge stays straight and starts on the colour of the section above, so there is no line. -- */
+.globe-split { --gtop: clamp(200px, 22vw, 340px); }
+.globe-split::before { -webkit-mask-image: linear-gradient(180deg, transparent 0, rgba(0, 0, 0, 0.04) calc(var(--gtop) * 0.12), rgba(0, 0, 0, 0.14) calc(var(--gtop) * 0.26), rgba(0, 0, 0, 0.34) calc(var(--gtop) * 0.42), rgba(0, 0, 0, 0.6) calc(var(--gtop) * 0.6), rgba(0, 0, 0, 0.84) calc(var(--gtop) * 0.78), rgba(0, 0, 0, 0.96) calc(var(--gtop) * 0.92), #000 var(--gtop)) !important; mask-image: linear-gradient(180deg, transparent 0, rgba(0, 0, 0, 0.04) calc(var(--gtop) * 0.12), rgba(0, 0, 0, 0.14) calc(var(--gtop) * 0.26), rgba(0, 0, 0, 0.34) calc(var(--gtop) * 0.42), rgba(0, 0, 0, 0.6) calc(var(--gtop) * 0.6), rgba(0, 0, 0, 0.84) calc(var(--gtop) * 0.78), rgba(0, 0, 0, 0.96) calc(var(--gtop) * 0.92), #000 var(--gtop)) !important; }
+.globe-split > .gb-fade-top { height: var(--gtop) !important; background: linear-gradient(180deg, rgba(222, 234, 244, 0) 0%, rgba(150, 190, 226, 0.18) 34%, rgba(70, 118, 170, 0.2) 58%, rgba(20, 52, 94, 0.12) 80%, rgba(4, 21, 40, 0) 100%) !important; }
+.globe-split > .gb-fade-top .cloudbank { display: block !important; position: absolute; left: 0; top: 0; width: 100%; height: 72%; transform: scaleY(-1); opacity: 0.55; -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.6) 40%, transparent 100%); mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.6) 40%, transparent 100%); }
+.globe-split > .gb-starfield { -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 calc(var(--gtop) * 0.8)); mask-image: linear-gradient(180deg, transparent 0, #000 calc(var(--gtop) * 0.8)); }
+@media (max-width: 860px) { .globe-split { --gtop: 150px; } .globe-split > .gb-fade-top .cloudbank { opacity: 0.4; } }
