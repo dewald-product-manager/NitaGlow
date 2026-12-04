@@ -340,8 +340,20 @@ export function initRoadmap(reduce: boolean): Cleanup {
   };
   const ask = () => { if (!raf) raf = requestAnimationFrame(paint); };
 
+  /* one indicator slides under the tab bar to the chosen project */
+  const tablist = root.querySelector<HTMLElement>('.rm-tabs');
+  const slide = () => {
+    const t = tabs.find((x) => x.getAttribute('aria-selected') === 'true');
+    if (!t || !tablist) return;
+    tablist.style.setProperty('--tx', `${t.offsetLeft}px`);
+    tablist.style.setProperty('--tw', `${t.offsetWidth}px`);
+    tablist.classList.add('slid');
+  };
+  const slideRO = tablist ? new ResizeObserver(slide) : null;
+  if (tablist) slideRO?.observe(tablist);
   const select = (id: string) => {
     tabs.forEach((t) => { const on = t.dataset.rm === id; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; });
+    slide();
     panes.forEach((p) => { const on = p.id === `rm-${id}`; p.classList.toggle('on', on); if (on) current = p; });
     features.forEach((f) => { f.hidden = f.dataset.for !== id; });
     root.style.setProperty('--rm-n', String(current.dataset.n ?? 7));
@@ -475,6 +487,7 @@ export function initRoadmap(reduce: boolean): Cleanup {
     tabBar?.removeEventListener('keydown', keys);
     root.classList.remove('live');
     scene?.destroy();
+    slideRO?.disconnect();
     document.body.classList.remove('stage-next');
     root.style.removeProperty('--pp'); root.style.removeProperty('--rm-n'); delete root.dataset.era;
     geo.forEach((g) => { g.path.style.strokeDasharray = ''; g.path.style.strokeDashoffset = ''; g.stops.forEach((li) => li.classList.remove('seen', 'cur')); g.shown = -1; });

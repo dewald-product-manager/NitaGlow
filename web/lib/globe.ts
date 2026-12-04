@@ -119,7 +119,7 @@ export function initGlobe(reduce: boolean): () => void {
     /* once settled, the globe keeps turning a little as the section scrolls past */
     turnWant = reduce ? 0 : turnAt(); turn += (turnWant - turn) * 0.11;
     const lon = (-38 + spin) * (1 - k) + (17.5 + turn * 14) * k, lat = 8 * (1 - k) + -22.5 * k;
-    const dist = 5.2 - 1.7 * ease((cur - 0.2) / 0.7);
+    const dist = 5.2 - 1.3 * ease((cur - 0.2) / 0.7);
     /* where Namibia settles: left of the card on wide screens, near the top on phones */
     const asp = canvas.width / canvas.height, wide = window.innerWidth > 860, tx = wide ? (window.innerWidth > 1060 ? (window.innerWidth < 1560 ? 0.16 : 0.22) : 0.27) : 0.5, ty = 0.5;
     const sx = (tx * 2 - 1) * asp * k, sy = (1 - ty * 2) * k;
