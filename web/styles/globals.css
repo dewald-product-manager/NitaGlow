@@ -6566,3 +6566,7 @@ body.stage-next .sec-index { opacity: 0 !important; visibility: hidden; pointer-
 .globe-split > .gb-starfield { position: absolute; z-index: -1; left: calc(50% - 50vw); width: 100vw; top: calc(var(--gtop) * 0.5); bottom: calc(var(--gfade) * 0.6); pointer-events: none; opacity: 0.75;
   background: url("/assets/img/stars-a.svg") 0 0 / 620px 620px repeat, url("/assets/img/stars-b.svg") 210px 140px / 970px 970px repeat;
   -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 22%, #000 70%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 22%, #000 70%, transparent 100%); }
+
+/* 186 A larger wordmark in the header, with the same proportions */
+.site-header .wordmark.wm-text .wm-word { font-size: calc(var(--cap) * 1.72); }
+@media (max-width: 860px) { .site-header .wordmark.wm-text .wm-word { font-size: calc(var(--cap) * 1.5); } }
