@@ -51,10 +51,19 @@ export function NextRoadmap({ plain = false }: { plain?: boolean }) {
         ))}
       </div>
       <button type="button" className="rm-arr" data-step="1" aria-label="Next project"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg></button>
+      {!plain && (
+        <div className="rm-where" aria-hidden="true">
+          <span className="rm-dots">{projects.map((p) => <i key={p.id} data-rm={p.id} />)}</span>
+          <span className="rm-swipe"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M7 9 4 12l3 3M17 9l3 3-3 3M4 12h16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg><b className="t-touch">Swipe between projects</b><b className="t-ptr">Use the arrows to change project</b></span>
+        </div>
+      )}
       </div>
       <div className="rm-scroll">
         <div className="rm-pin">
           {!plain && <Scene />}
+          {!plain && (
+            <div className="rm-cue" aria-hidden="true"><span>Scroll for the steps</span><i><b /></i></div>
+          )}
           {!plain && (
             <div className="rm-play" data-play hidden>
               <button type="button" className="rp-btn" aria-label="Play the journey" data-state="idle">

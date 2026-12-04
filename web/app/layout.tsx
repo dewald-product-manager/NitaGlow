@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   title: 'Oribi',
   description:
     'Oribi builds and operates food production and processing in Namibia that replaces imports, and is building the next projects across Southern Africa.',
-  icons: { icon: asset('/assets/img/favicon.png'), apple: asset('/assets/img/apple-touch-icon.png') },
+  icons: { icon: [{ url: asset('/assets/img/favicon.svg'), type: 'image/svg+xml' }, { url: asset('/assets/img/favicon.png'), sizes: '64x64', type: 'image/png' }], apple: asset('/assets/img/apple-touch-icon.png') },
   openGraph: { type: 'website', siteName: 'Oribi', images: [asset('/assets/img/farm-illustration-og.jpg')] },
   manifest: asset('/manifest.webmanifest'),
   appleWebApp: { capable: true, title: 'Oribi', statusBarStyle: 'default' },

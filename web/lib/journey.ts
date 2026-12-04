@@ -363,25 +363,44 @@ export function initRoadmap(reduce: boolean): Cleanup {
   };
   const slideRO = tablist ? new ResizeObserver(slide) : null;
   if (tablist) slideRO?.observe(tablist);
+  const dots = Array.from(root.querySelectorAll<HTMLElement>('.rm-dots i'));
   const select = (id: string) => {
     tabs.forEach((t) => { const on = t.dataset.rm === id; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; });
     slide();
     panes.forEach((p) => { const on = p.id === `rm-${id}`; p.classList.toggle('on', on); if (on) current = p; });
     features.forEach((f) => { f.hidden = f.dataset.for !== id; });
+    dots.forEach((d) => d.classList.toggle('on', d.dataset.rm === id));
     root.style.setProperty('--rm-n', String(current.dataset.n ?? 7));
     ask();
   };
   const handlers = tabs.map((t) => { const h = () => select(t.dataset.rm ?? ''); t.addEventListener('click', h); return h; });
   /* the arrows either side of the bar step through the projects in turn, and bring the chosen tab into view */
   const arrows = Array.from(root.querySelectorAll<HTMLButtonElement>('.rm-arr'));
-  const step = (e: Event) => {
-    const d = Number((e.currentTarget as HTMLElement).dataset.step ?? 1);
+  const step = (e: Event) => go(Number((e.currentTarget as HTMLElement).dataset.step ?? 1));
+  const go = (d: number) => {
     const i = tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true');
     const next = tabs[(i + d + tabs.length) % tabs.length];
     select(next.dataset.rm ?? '');
     next.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduce ? 'auto' : 'smooth' });
   };
   arrows.forEach((a) => a.addEventListener('click', step));
+  /* a sideways swipe anywhere in the section moves to the next or previous project; the tab strip keeps its own scroll */
+  let sx = 0, sy = 0, sOn = false;
+  const tStart = (e: TouchEvent) => {
+    sOn = !(e.target as Element).closest('.rm-tabs');
+    if (!sOn) return;
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+  };
+  const tEnd = (e: TouchEvent) => {
+    if (!sOn) return;
+    sOn = false;
+    const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) < 56 || Math.abs(dx) < Math.abs(dy) * 1.6) return;
+    root.classList.add('swiped');
+    go(dx < 0 ? 1 : -1);
+  };
+  root.addEventListener('touchstart', tStart, { passive: true });
+  root.addEventListener('touchend', tEnd, { passive: true });
   const keys = (e: Event) => {
     const ev = e as KeyboardEvent;
     const i = tabs.indexOf(document.activeElement as HTMLButtonElement);
@@ -497,6 +516,8 @@ export function initRoadmap(reduce: boolean): Cleanup {
     tabs.forEach((t, i) => t.removeEventListener('click', handlers[i]));
     arrows.forEach((a) => a.removeEventListener('click', step));
     tabBar?.removeEventListener('keydown', keys);
+    root.removeEventListener('touchstart', tStart);
+    root.removeEventListener('touchend', tEnd);
     root.classList.remove('live');
     scene?.destroy();
     pan?.destroy();
