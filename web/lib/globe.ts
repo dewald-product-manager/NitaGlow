@@ -37,13 +37,20 @@ void main(){
     vec3 m=texture(M,euv(g)).rgb;
     {vec2 dd=g*180./PI;vec2 sq=vec2((dd.x-SB.x)/(SB.y-SB.x),(SB.w-dd.y)/(SB.w-SB.z));if(det>0.)m=mix(m,texture(K,sq).rgb,det);}
     /* clouds drift slowly; their shadows fall a little towards the sun's far side; they thin as the view settles */
-    vec2 cg=g+vec2(t*.004,0.);float cl=smoothstep(.12,.8,texture(C,euv(cg)).r)*.92*(1.-.72*hi);
-    float csh=smoothstep(.12,.8,texture(C,euv(cg+vec2(.006,-.004))).r)*(1.-.72*hi);
+    /* soft, layered cloud: a blurred sample for the body and a sharp one for the edges, so they read as vapour rather than
+       cut-outs; close in, only the thicker clouds remain, still white, instead of a grey veil over the land */
+    vec2 cg=g+vec2(t*.004,0.);float br=mix(.006,.0022,hi);
+    float c0=(texture(C,euv(cg+vec2(br,0.))).r+texture(C,euv(cg-vec2(br,0.))).r+texture(C,euv(cg+vec2(0.,br))).r+texture(C,euv(cg-vec2(0.,br))).r)*.25;
+    float c1=texture(C,euv(cg)).r;float cv=mix(c0,c1,.35);
+    float lo=mix(.1,.42,hi);float cl=smoothstep(lo,lo+.95,cv)*mix(.9,.8,hi);
+    float csh=smoothstep(lo,lo+.95,texture(C,euv(cg+vec2(.006,-.004)),2.).r)*(1.-.4*hi);
+    /* self-shadow: cloud thicker on the side away from the sun is a touch darker */
+    float cself=clamp(texture(C,euv(cg-vec2(.0035,-.0025)),1.2).r-c0,0.,1.);
     float d=dot(nb,L),day=smoothstep(-.08,.30,d);float dn=dot(n,L);
     vec3 H=normalize(L-rd);float fr0=pow(1.-max(dot(n,-rd),0.),5.);
     float glint=pow(max(dot(n,H),0.),180.)*water*(.6+2.*fr0)*smoothstep(-.05,.2,dn);
     float sadc=m.r*hi,nam=m.g*hi;
-    vec3 base=mix(alb*vec3(1.04,1.02,.97),alb*vec3(.62,.78,1.)*.82,water);
+    vec3 base=mix(alb*vec3(1.04,1.02,.97),alb*vec3(.56,.72,.94)*.74,water);
     base=mix(base,mix(vec3(dot(alb,vec3(.3,.59,.11))),alb,.35)*.62,hi*(1.-m.r)*(1.-water)*.8);
     base=mix(base,base*vec3(1.04,1.12,.92)*1.1,sadc*.75);
     vec3 lit=base*(.025+1.15*day)*(1.-.55*csh*day);
@@ -58,7 +65,7 @@ void main(){
     float ed=(1.-smoothstep(0.,fwg*1.1,abs(m.g-.5)))*hi*rim;
     lit+=vec3(1.,.84,.5)*(es*.62+esh*.1)*(.45+.55*day);
     lit+=vec3(1.,1.,.94)*smoothstep(.35,.9,m.b)*(.025+.1*m.r)*hi*day*rim+vec3(.84,.97,.6)*ed*(.62+.14*sin(t*2.2));
-    vec3 cc=vec3(.95,.97,1.)*(.04+1.1*smoothstep(-.12,.4,dn));lit=mix(lit,cc,cl*.92);
+    vec3 cc=vec3(.97,.98,1.)*(.03+1.12*smoothstep(-.12,.4,dn))*(1.-.35*cself);cc=mix(cc,cc*vec3(1.,.86,.72),smoothstep(.3,0.,abs(dn-.04))*.6);lit=mix(lit,cc,cl);
     /* the atmosphere over the surface: thicker towards the limb, blue in day, deep on the night side */
     float fr=pow(1.-max(dot(n,-rd),0.),2.6);lit=mix(lit,vec3(.36,.60,1.)*(.08+.85*smoothstep(-.2,.6,dn)),fr*.62);
     col=lit;a=1.;

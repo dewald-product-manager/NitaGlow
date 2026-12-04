@@ -167,6 +167,7 @@ export default function Page() {
         </div>
       </section>
       <section className="section next-light" id="next">
+        <div className="nx-veil" aria-hidden="true"><i className="cv cv-a" /><i className="cv cv-b" /><i className="cv cv-c" /></div>
         <div className="wrap">
           <div className="sec-label reveal"><b>02</b> What is next</div>
           <div className="p-head">

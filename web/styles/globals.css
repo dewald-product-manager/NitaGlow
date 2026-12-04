@@ -6401,3 +6401,76 @@ body.stage-next .sec-index { opacity: 0 !important; visibility: hidden; pointer-
   .pstage .reveal, .who-cards .reveal, .press .reveal, .stepper .reveal, .js h2.kin.reveal, .js .ladder.reveal, .js .farm-strips.reveal { filter: none !important; }
 }
 @media (prefers-reduced-motion: reduce) { .js .reveal, .js :is(h1, h2).reveal { filter: none !important; } }
+
+/* 179 The top of 02 is a cloud bank, not a line: a real photograph of cumulus, twice at different scales so it never
+   reads as a mirror image, rising out of the night into the green-black of 02. It overlaps both sections, so the
+   seam between them sits under cloud. Graded cool and dim for moonlight, with a warm trace of the coming dawn. */
+#next.next-light { --veil: clamp(240px, 28vw, 460px); }
+#next > .wrap { position: relative; z-index: 2; }
+.nx-veil { position: absolute; z-index: 1; left: 0; right: 0; top: calc(var(--veil) * -0.9); height: calc(var(--veil) * 1.55); pointer-events: none; overflow: hidden; }
+.nx-veil::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10, 18, 13, 0) 0%, rgba(10, 18, 13, 0) 42%, rgba(10, 18, 13, 0.55) 66%, rgba(10, 18, 13, 0.92) 84%, #0a120d 100%); }
+.nx-veil .cv { position: absolute; display: block; aspect-ratio: 1800 / 1379; background: url("/assets/img/globe-cloudbank.webp") center top / 100% auto no-repeat;
+  filter: brightness(0.66) saturate(0.5) contrast(1.08);
+  -webkit-mask-image: radial-gradient(ellipse 62% 56% at 46% 40%, #000 52%, transparent 100%); mask-image: radial-gradient(ellipse 62% 56% at 46% 40%, #000 52%, transparent 100%); }
+.nx-veil .cv-a { left: -10vw; top: 6%; width: 66vw; }
+.nx-veil .cv-b { right: -12vw; top: 20%; width: 54vw; transform: scaleX(-1); filter: brightness(0.56) saturate(0.45) contrast(1.08); }
+.nx-veil .cv-c { left: 30vw; top: 34%; width: 46vw; transform: scaleX(-1) rotate(4deg); filter: brightness(0.46) saturate(0.4); opacity: 0.85; }
+.globe-split > .gb-fade .cloudbank { display: none; }
+@media (max-width: 860px) { #next.next-light { --veil: 200px; } .nx-veil .cv-a { width: 120vw; left: -30vw; } .nx-veil .cv-b { width: 100vw; right: -40vw; } .nx-veil .cv-c { display: none; } }
+/* no frame edges: each photograph dissolves from its top and sides, so only the cloud's own silhouette draws the line */
+.nx-veil .cv { -webkit-mask-image: linear-gradient(180deg, transparent 0, rgba(0, 0, 0, 0.5) 14%, #000 30%), radial-gradient(ellipse 56% 62% at 50% 44%, #000 38%, transparent 96%); -webkit-mask-composite: source-in; mask-image: linear-gradient(180deg, transparent 0, rgba(0, 0, 0, 0.5) 14%, #000 30%), radial-gradient(ellipse 56% 62% at 50% 44%, #000 38%, transparent 96%); mask-composite: intersect; }
+.nx-veil .cv-c { transform: scaleX(-1); top: 30%; }
+
+/* 180 Tabs, polished: no panels and no per-tab underline. One soft lime glow and hairline slide together to the chosen
+   tab; the chosen name is bright and lifts a touch, the others rest at half strength and brighten on hover. */
+.rm.rm-v2 .rm-tabbar { background: linear-gradient(180deg, #060a07, #0a110c) !important; }
+.rm.rm-v2 .rm-tabs button, .rm.rm-v2 .rm-tabs button:first-child, .rm.rm-v2 .rm-tabs button[aria-selected="true"], .rm.rm-v2 .rm-tabs button:is(:hover, :focus-visible) { background: transparent !important; box-shadow: none !important; }
+.rm.rm-v2 .rm-tabs button::after, .rm.rm-v2 .rm-tabs button[aria-selected="true"]::after { display: none !important; content: none !important; }
+.rm.rm-v2 .rm-tabs button { color: rgba(244, 239, 228, 0.5) !important; transition: color 0.45s var(--ease-refined, ease) !important; }
+.rm.rm-v2 .rm-tabs button > * { transition: transform 0.6s var(--ease-refined, ease), opacity 0.45s var(--ease-refined, ease), filter 0.45s; }
+.rm.rm-v2 .rm-tabs button .mk { opacity: 0.6; filter: grayscale(0.4) !important; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14); transition: opacity 0.45s, box-shadow 0.45s, filter 0.45s, transform 0.6s var(--ease-refined, ease); }
+.rm.rm-v2 .rm-tabs button:is(:hover, :focus-visible) { color: rgba(244, 239, 228, 0.86) !important; }
+.rm.rm-v2 .rm-tabs button:is(:hover, :focus-visible) .mk { opacity: 0.9; filter: none !important; }
+.rm.rm-v2 .rm-tabs button:not([aria-selected="true"]):is(:hover, :focus-visible) > * { transform: translateY(-1px); }
+.rm.rm-v2 .rm-tabs button[aria-selected="true"] { color: #fff !important; }
+.rm.rm-v2 .rm-tabs button[aria-selected="true"] > * { transform: translateY(-2px) scale(1.03); }
+.rm.rm-v2 .rm-tabs button[aria-selected="true"] .mk { opacity: 1; filter: none !important; box-shadow: 0 0 0 1px rgba(200, 232, 106, 0.7), 0 0 0 5px rgba(200, 232, 106, 0.1), 0 6px 18px -6px rgba(200, 232, 106, 0.35); }
+.rm.rm-v2 .rm-tabs button:focus-visible { outline: none; }
+.rm.rm-v2 .rm-tabs button:focus-visible b { text-decoration: underline; text-decoration-color: rgba(200, 232, 106, 0.7); text-underline-offset: 4px; }
+.rm.rm-v2 .rm-tabs::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: var(--tw, 0); transform: translateX(var(--tx, 0)); pointer-events: none; opacity: 0;
+  background: radial-gradient(60% 90% at 50% 100%, rgba(200, 232, 106, 0.14), rgba(200, 232, 106, 0) 70%); }
+.rm.rm-v2 .rm-tabs.slid::before { opacity: 1; transition: transform 0.6s var(--ease-refined, ease), width 0.6s var(--ease-refined, ease), opacity 0.3s; }
+.rm.rm-v2 .rm-tabs::after { left: 0; height: 2px; background: linear-gradient(90deg, rgba(200, 232, 106, 0), #c8e86a 22%, #c8e86a 78%, rgba(200, 232, 106, 0)); box-shadow: 0 0 16px rgba(200, 232, 106, 0.4); }
+
+/* 181 Steps: clear, calm states. Ahead: quiet, at half strength. Reached (as the route is drawn): full strength, and
+   the hairline under the title fills with lime from the left. Passing (the step the scroll is on): lifted, brighter,
+   nudged forward. Current: the lime pill with a soft glow. Hover: lighter pill, title nudges right. */
+.rm.rm-v2 .rm-stops li .rm-node { transition: background-color 0.5s var(--ease-refined, ease), color 0.5s, transform 0.6s var(--ease-refined, ease), opacity 0.5s, box-shadow 0.5s !important; }
+.rm.rm-v2 .rm-stops li .rm-node .mi { transition: opacity 0.5s; }
+.rm.rm-v2 .rm-lab, .rm.rm-v2.live .rm-lab, .rm.rm-v2.live li.cur .rm-lab, .rm.rm-v2.live li.seen .rm-lab { position: relative !important; inset: auto !important; transition: color 0.5s, transform 0.6s var(--ease-refined, ease) !important; border-bottom-color: rgba(255, 255, 255, 0.1) !important; }
+.rm.rm-v2 .rm-lab::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: linear-gradient(90deg, #c8e86a, rgba(200, 232, 106, 0.15)); transform: scaleX(0); transform-origin: left; transition: transform 0.9s var(--ease-refined, ease); }
+.rm.rm-v2 .rm-stops li:is(.seen, .now, .done) .rm-lab::after { transform: scaleX(1); }
+.rm.rm-v2 .rm-stops li.next:not(.seen) .rm-node { opacity: 0.55; }
+.rm.rm-v2 .rm-stops li.next:not(.seen) .rm-lab small { opacity: 0.6; }
+.rm.rm-v2.live .rm-stops li.cur:not(.now) .rm-node { background: rgba(255, 255, 255, 0.14) !important; transform: translateX(6px); }
+.rm.rm-v2.live .rm-stops li.cur:not(.now) .rm-lab { transform: translateX(6px); color: #fff !important; }
+.rm.rm-v2 .rm-stops li.now .rm-node, .rm.rm-v2.live .rm-stops li.now .rm-node { box-shadow: 0 0 0 6px rgba(200, 232, 106, 0.1), 0 10px 30px -10px rgba(200, 232, 106, 0.45) !important; background: linear-gradient(180deg, #d4f07a, #bfe05c) !important; }
+.rm.rm-v2 .rm-stops li { cursor: default; }
+@media (hover: hover) {
+  .rm.rm-v2 .rm-stops li:hover .rm-node { opacity: 1; }
+  .rm.rm-v2 .rm-stops li:not(.now):hover .rm-node { background: rgba(255, 255, 255, 0.16) !important; transform: translateX(4px); }
+  .rm.rm-v2 .rm-stops li.now:hover .rm-node { transform: translateX(4px); }
+  .rm.rm-v2 .rm-stops li:hover .rm-lab { transform: translateX(4px); color: #fff !important; }
+  .rm.rm-v2 .rm-stops li:hover .rm-lab::after { transform: scaleX(1); }
+}
+@media (prefers-reduced-motion: reduce) { .rm.rm-v2 .rm-stops li .rm-node, .rm.rm-v2 .rm-lab, .rm.rm-v2 .rm-lab::after { transition: none !important; } }
+
+/* 182 The pan, more true to the Namib: harder light and deeper colour in the stills, a clear blue sky deepening
+   overhead, low warm sun glancing off the dunes from the right, and soft depth haze on the horizon. */
+.rm.rm-v2.live .rm-view img { filter: saturate(1.04) contrast(1.14) brightness(0.94) sepia(0.05) !important; }
+.rm.rm-v2.live .rm-view::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; mix-blend-mode: soft-light;
+  background: linear-gradient(180deg, rgba(30, 80, 160, 0.75) 0%, rgba(60, 120, 200, 0.35) 22%, rgba(0, 0, 0, 0) 40%),
+    radial-gradient(42% 34% at 88% 44%, rgba(255, 176, 96, 0.9), rgba(255, 176, 96, 0) 70%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0) 58%, rgba(70, 36, 10, 0.5) 100%); }
+.rm.rm-v2.live .rm-view::after { z-index: 2; }
+.rm.rm-v2.live .rm-vig { background: linear-gradient(180deg, rgba(4, 8, 5, 0.55) 0%, rgba(4, 8, 5, 0) 18%, rgba(4, 8, 5, 0) 76%, rgba(4, 8, 5, 0.72) 100%); box-shadow: inset 0 0 180px 20px rgba(0, 0, 0, 0.5); }
