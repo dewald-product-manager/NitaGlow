@@ -121,6 +121,9 @@ const panels: Record<string, Panel> = {
   },
 };
 
+/** The project's photograph, for the faded picture behind the journey's left column. */
+export const projectPhoto = (id: string) => (panels[id] ? { img: panels[id].img, imgSm: panels[id].imgSm } : null);
+
 /** The panel under the journey map: a picture with the headline figure, then where the chosen project stands. */
 export function Feature({ id }: { id: string }) {
   const c = panels[id];

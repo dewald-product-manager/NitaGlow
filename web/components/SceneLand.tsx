@@ -25,6 +25,7 @@ export function Scene() {
         ))}
       </div>
       <div className="rm-wash" />
+      <div className="rm-vig" />
       <div className="rm-era">
         <span className="era-k">A changing landscape</span>
         <span className="era-l"><b data-e="0">The dry pan</b><b data-e="1">The water returns</b><b data-e="2">An oasis takes root</b></span>

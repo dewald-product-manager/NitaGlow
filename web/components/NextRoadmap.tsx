@@ -2,7 +2,8 @@ import Link from 'next/link';
 import { Mark, type MarkId } from './Mark';
 import { MilestoneIcon } from './MilestoneIcon';
 import { Scene } from './SceneLand';
-import { Feature, projects } from './ProjectTrack';
+import { Feature, projectPhoto, projects } from './ProjectTrack';
+import { asset } from '@/lib/site';
 
 /* "What is next" as a journey: each project is a trail that winds down a desert scene. Scrolling drives a
    marker along it, milestone by milestone, and the current stop opens in the panel on the left. Without
@@ -71,8 +72,14 @@ export function NextRoadmap({ plain = false }: { plain?: boolean }) {
           {projects.map((p) => {
             const g = plain ? river(p.steps.length) : column(p.steps.length, W, H);
             const cur = p.steps[p.now];
+            const ph = plain ? null : projectPhoto(p.id);
             return (
               <div key={p.id} className={`rm-project${p.id === FIRST ? ' on' : ''}`} id={`rm-${p.id}`} role="tabpanel" aria-labelledby={`rm-tab-${p.id}`} data-n={p.steps.length} data-now={p.now}>
+                {ph && (
+                  <div className="rm-subj" aria-hidden="true">
+                    <img src={asset(ph.imgSm)} srcSet={`${asset(ph.imgSm)} 900w, ${asset(ph.img)} 1600w`} sizes="50vw" alt="" loading="lazy" decoding="async" />
+                  </div>
+                )}
                 <div className="rm-side">
                   <div className="rm-hud">
                     {plain && <span className="rm-mark"><Mark id={p.id as MarkId} size={132} /></span>}

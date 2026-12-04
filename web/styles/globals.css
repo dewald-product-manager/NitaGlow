@@ -6168,3 +6168,81 @@ section.cta-end.cta-full { padding-block: clamp(80px, 10vw, 150px) !important; }
 #next.next-light .rm-feature > * { box-shadow: 0 0 0 1px rgba(19, 48, 29, 0.08), 0 30px 60px -40px rgba(19, 48, 29, 0.35); }
 
 body.stage-next .sec-index { opacity: 0 !important; visibility: hidden; pointer-events: none; transition: opacity 0.4s, visibility 0.4s; }
+
+/* 166 What is next as a dark, cinematic card: a black tab bar, the project's photograph faded into the left, the pan
+   landscape open on the right, darker edges all round. Lime is kept for accents on dark, where it has contrast. ----- */
+.rm.rm-v2 { --rm-dark: #0a120d; --rm-cream: #f4efe4; --rm-lime: #c8e86a; }
+
+/* tab bar: near black, cream names, a lime rule under the chosen project */
+.rm.rm-v2 .rm-tabbar { background: #070b08 !important; box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.08) !important; }
+.rm.rm-v2 .rm-tabs button { color: rgba(244, 239, 228, 0.62) !important; box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.08) !important; }
+.rm.rm-v2 .rm-tabs button:first-child { box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.08), inset -1px 0 0 rgba(255, 255, 255, 0.08) !important; }
+.rm.rm-v2 .rm-tabs button:is(:hover, :focus-visible) { background: rgba(255, 255, 255, 0.04) !important; color: var(--rm-cream) !important; }
+.rm.rm-v2 .rm-tabs button[aria-selected="true"] { background: rgba(255, 255, 255, 0.06) !important; color: #fff !important; }
+.rm.rm-v2 .rm-tabs button::after { background: var(--rm-lime); height: 2px; }
+.rm.rm-v2 .rm-tabs i, .rm.rm-v2 .rm-tabs button:is(:hover, :focus-visible) i { color: var(--rm-lime) !important; }
+.rm.rm-v2 .rm-tabs i[data-s="dev"], .rm.rm-v2 .rm-tabs button:is(:hover, :focus-visible) i[data-s="dev"] { color: rgba(244, 239, 228, 0.55) !important; }
+.rm.rm-v2 .rm-tabs button .mk { border-radius: 50%; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.22); filter: none !important; }
+.rm.rm-v2 .rm-arr { color: rgba(244, 239, 228, 0.6); }
+.rm.rm-v2 .rm-arr:is(:hover, :focus-visible) { color: #fff; background: rgba(255, 255, 255, 0.05) !important; }
+
+/* the card: dark ground, landscape on the right, darker edges */
+.rm.rm-v2.live .rm-pin, .rm.rm-v2.live:not(.rm-plain) .rm-scroll .rm-pin { background: var(--rm-dark) !important; }
+.rm.rm-v2.live .rm-scene { background: var(--rm-dark); }
+.rm.rm-v2.live .rm-view { left: 34%; }
+.rm.rm-v2.live .rm-view img { object-position: 60% 80%; filter: saturate(0.95) contrast(1.02) brightness(0.92) !important; }
+.rm.rm-v2.live .rm-wash { background: linear-gradient(90deg, var(--rm-dark) 0%, var(--rm-dark) 34%, rgba(10, 18, 13, 0.9) 46%, rgba(10, 18, 13, 0.72) 60%, rgba(10, 18, 13, 0.3) 76%, rgba(10, 18, 13, 0) 90%); }
+.rm.rm-v2 .rm-vig { position: absolute; inset: 0; z-index: 1; pointer-events: none; display: none; }
+.rm.rm-v2.live .rm-vig { display: block; background: linear-gradient(180deg, rgba(4, 8, 5, 0.6) 0%, rgba(4, 8, 5, 0) 22%, rgba(4, 8, 5, 0) 74%, rgba(4, 8, 5, 0.7) 100%); box-shadow: inset 0 0 160px 30px rgba(0, 0, 0, 0.55); }
+.rm.rm-v2.live .rm-era { z-index: 2; }
+.rm.rm-v2.live :is(.era-k, .era-l) { color: var(--rm-cream); text-shadow: 0 1px 14px rgba(0, 0, 0, 0.6); }
+.rm.rm-v2.live .era-bar { background: rgba(255, 255, 255, 0.2); }
+.rm.rm-v2.live .era-bar i { background: var(--rm-lime); }
+
+/* the project's photograph, faded into the left */
+.rm-subj { display: none; }
+.rm.rm-v2.live .rm-subj { display: block; position: absolute; z-index: -1; top: 0; bottom: 0; left: 0; width: 58%; pointer-events: none; -webkit-mask-image: linear-gradient(90deg, #000 20%, transparent 96%), linear-gradient(180deg, transparent 0%, #000 22%, #000 70%, transparent 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, #000 20%, transparent 96%), linear-gradient(180deg, transparent 0%, #000 22%, #000 70%, transparent 100%); mask-composite: intersect; }
+.rm.rm-v2.live .rm-subj img { width: 100%; height: 100%; max-width: none; object-fit: cover; opacity: 0.3; filter: saturate(0.7) contrast(1.05); }
+.rm.rm-v2.live .rm-project { isolation: isolate; }
+
+/* left column on dark */
+.rm.rm-v2.live .rm-hud .rm-pill { background: rgba(200, 232, 106, 0.12) !important; color: var(--rm-lime) !important; box-shadow: inset 0 0 0 1px rgba(200, 232, 106, 0.4) !important; }
+.rm.rm-v2.live .rm-hud h3 { color: var(--rm-cream) !important; }
+.rm.rm-v2.live .rm-hud p { color: rgba(244, 239, 228, 0.78) !important; }
+.rm.rm-v2.live .rn-when { color: var(--rm-lime); }
+.rm.rm-v2.live :is(.rn-title, .rn-count, .rn-count b) { color: var(--rm-cream); }
+.rm.rm-v2.live .rn-note, .rm.rm-v2.live .rn-count small { color: rgba(244, 239, 228, 0.72); }
+.rm.rm-v2.live .rn-count { border-left-color: rgba(255, 255, 255, 0.18); }
+.rm.rm-v2.live .rn-bar i { background: rgba(255, 255, 255, 0.16); }
+.rm.rm-v2.live .rn-bar i.d { background: var(--rm-lime); }
+
+/* the steps on dark: glass pills, cream labels, lime only where it matters */
+.rm.rm-v2.live .rm-road { stroke: rgba(255, 255, 255, 0.16); }
+.rm.rm-v2.live .rm-route { stroke: var(--rm-lime); }
+.rm.rm-v2.live .rm-stops li .rm-node, .rm.rm-v2.live .rm-stops li:not(.now) .rm-node { background: rgba(255, 255, 255, 0.06) !important; border-color: rgba(255, 255, 255, 0.14); color: var(--rm-cream) !important; box-shadow: none; backdrop-filter: blur(10px); }
+.rm.rm-v2.live .rm-stops li .rm-node .mi, .rm.rm-v2.live .rm-stops li .rm-node .mi * { color: var(--rm-cream); }
+.rm.rm-v2.live .rm-n { border-left-color: rgba(255, 255, 255, 0.16); }
+.rm.rm-v2.live .rm-stops li.seen:not(.now) .rm-node { border-color: rgba(200, 232, 106, 0.45); }
+.rm.rm-v2.live .rm-stops li.cur:not(.now) .rm-node { border-color: var(--rm-lime); box-shadow: 0 0 0 1px var(--rm-lime); }
+.rm.rm-v2.live .rm-stops li.now .rm-node { background: var(--rm-lime) !important; border-color: var(--rm-lime); color: var(--rm-dark) !important; box-shadow: 0 0 0 4px rgba(200, 232, 106, 0.18); }
+.rm.rm-v2.live .rm-stops li.now .rm-node .mi, .rm.rm-v2.live .rm-stops li.now .rm-node .mi * { color: var(--rm-dark); }
+.rm.rm-v2.live .rm-stops li.now .rm-n { border-left-color: rgba(10, 18, 13, 0.25); }
+.rm.rm-v2.live .rm-lab, .rm.rm-v2.live li.cur .rm-lab, .rm.rm-v2.live li.seen .rm-lab { color: var(--rm-cream); border-bottom-color: rgba(255, 255, 255, 0.14); text-shadow: 0 1px 12px rgba(0, 0, 0, 0.55) !important; }
+.rm.rm-v2.live .rm-lab small { color: var(--rm-lime); }
+.rm.rm-v2.live .rm-stops li:not(.seen):not(.now) .rm-lab { color: rgba(244, 239, 228, 0.66); }
+.rm.rm-v2.live .rm-stops li .rm-here { background: var(--rm-lime); color: var(--rm-dark); }
+
+/* play on dark */
+.rm.rm-v2.live .rp-btn { color: var(--rm-cream); border-color: rgba(244, 239, 228, 0.7); }
+.rm.rm-v2.live .rp-btn:is(:hover, :focus-visible) { background: rgba(255, 255, 255, 0.08); }
+.rm.rm-v2.live .rp-ring circle { stroke: var(--rm-lime); }
+.rm.rm-v2.live .rp-label { color: var(--rm-cream); }
+.rm.rm-v2.live .rp-sound { border-color: rgba(255, 255, 255, 0.2); color: rgba(244, 239, 228, 0.7); }
+.rm.rm-v2.live .rp-sound:hover { color: #fff; border-color: rgba(255, 255, 255, 0.4); }
+
+/* phones stay light; the current step turns deep green with white text so it reads clearly on cream */
+.rm.rm-v2:not(.live) .rm-stops li.now .rm-node { background: #2c5a14 !important; border-color: #2c5a14; color: #fff !important; }
+.rm.rm-v2:not(.live) .rm-stops li.now .rm-node .mi, .rm.rm-v2:not(.live) .rm-stops li.now .rm-node .mi * { color: #fff; }
+.rm.rm-v2:not(.live) .rm-stops li.now .rm-n { border-left-color: rgba(255, 255, 255, 0.3); }
+.rm.rm-v2:not(.live) .rm-stops li .rm-here { background: #2c5a14; color: #fff; }
+.rm.rm-v2:not(.live) .rm-hud .rm-pill { background: #2c5a14 !important; color: #fff !important; }
