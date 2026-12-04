@@ -4,6 +4,7 @@
  */
 import { damper } from './motion';
 import { initScene } from './scene';
+import { initPan } from './pan3d';
 import { Score } from './score';
 
 type Cleanup = () => void;
@@ -279,9 +280,12 @@ export function initRoadmap(reduce: boolean): Cleanup {
   let score: Score | null = null;
   const view = root.querySelector<HTMLElement>('[data-scene]');
   const scene = !reduce && view ? initScene(view) : null;
+  const panView = root.classList.contains('rm-v2') ? root.querySelector<HTMLElement>('.rm-view') : null;
+  const pan = isLive && panView ? initPan(panView) : null;
   const ease2 = damper(6.5);
   const setPP = (p: number) => {
     scene?.set(p);
+    pan?.set(p);
     score?.set(p);
     const q = Math.round(p * 1000) / 1000;
     if (q === lastPP) return;
@@ -495,6 +499,7 @@ export function initRoadmap(reduce: boolean): Cleanup {
     tabBar?.removeEventListener('keydown', keys);
     root.classList.remove('live');
     scene?.destroy();
+    pan?.destroy();
     slideRO?.disconnect();
     document.body.classList.remove('stage-next');
     root.style.removeProperty('--pp'); root.style.removeProperty('--rm-n'); delete root.dataset.era;
