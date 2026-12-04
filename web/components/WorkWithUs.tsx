@@ -44,8 +44,8 @@ export function WorkWithUs() {
       <img className="ww-leaves" src={asset('/assets/img/ww-leaves.webp')} alt="" aria-hidden="true" width={988} height={430} loading="lazy" decoding="async" />
       <img
         className="ww-stone"
-        src={asset('/assets/img/ww-stone.webp')}
-        srcSet={`${asset('/assets/img/ww-stone-1000.webp')} 1000w, ${asset('/assets/img/ww-stone.webp')} 2000w`}
+        src={asset('/assets/img/ww-ridge.webp')}
+        srcSet={`${asset('/assets/img/ww-ridge-1200.webp')} 1200w, ${asset('/assets/img/ww-ridge.webp')} 2400w`}
         sizes="110vw"
         alt=""
         aria-hidden="true"

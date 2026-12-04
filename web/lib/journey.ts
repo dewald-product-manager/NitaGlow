@@ -282,7 +282,9 @@ export function initRoadmap(reduce: boolean): Cleanup {
   const scene = !reduce && view ? initScene(view) : null;
   const panView = root.classList.contains('rm-v2') ? root.querySelector<HTMLElement>('.rm-view') : null;
   const pan = isLive && panView ? initPan(panView) : null;
-  const ease2 = damper(6.5);
+  /* two dampers in a row: the scene eases into a move and settles out of it, rather than starting with a jolt */
+  const ease2a = damper(4.2), ease2b = damper(5.2);
+  const ease2 = (target: number, now: number) => { const a = ease2a(target, now); const b = ease2b(a.value, now); return { value: b.value, moving: a.moving || b.moving }; };
   const setPP = (p: number) => {
     scene?.set(p);
     pan?.set(p);
@@ -327,7 +329,7 @@ export function initRoadmap(reduce: boolean): Cleanup {
     const pt = g.path.getPointAtLength(len);
     g.marker?.setAttribute('transform', `translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)})`);
     const k = Math.round(t);
-    g.stops.forEach((li, i) => { li.classList.toggle('seen', i <= t + 0.04); li.classList.toggle('cur', i === k); });
+    g.stops.forEach((li, i) => { li.classList.toggle('seen', i <= t + 0.04); li.classList.toggle('cur', i === k); li.style.setProperty('--f', Math.max(0, 1 - Math.abs(i - t)).toFixed(3)); });
     if (g.card && g.shown !== k) {
       g.shown = k;
       const li = g.stops[k];
