@@ -6272,3 +6272,82 @@ body.stage-next .sec-index { opacity: 0 !important; visibility: hidden; pointer-
 @media (max-width: 860px) { .wordmark.wm-text { --cap: 22px; } }
 @media (max-width: 560px) { .ft .flogo .wordmark.wm-text { --cap: 32px; } }
 .ft-giant .ft-word { font-family: var(--serif); font-weight: 400; font-size: 248px; letter-spacing: 0.16em; }
+
+/* 171 The wordmark with impact: ORIBI in Roboto Serif at its narrowest and heaviest (layout.tsx loads just these five
+   letters), set tight. The footer's giant word uses the same face. */
+.wordmark.wm-text .wm-word { font-family: 'Roboto Serif', Georgia, serif; font-weight: 800; font-stretch: 50%; font-variation-settings: 'opsz' 144, 'wdth' 50; font-size: calc(var(--cap) * 1.36); letter-spacing: 0.045em; margin-right: -0.045em; line-height: 0.9; }
+.ft-giant .ft-word { font-family: 'Roboto Serif', Georgia, serif; font-weight: 800; font-variation-settings: 'opsz' 144, 'wdth' 50; font-size: 330px; letter-spacing: 0.03em; }
+
+/* 172 02 is dark from the clouds down: night above, a moonlit cloud bank, then the deep green-black of 02, so the heading,
+   the black tabs and the journey card read as one piece. The project card that sat below is now the brief in the card. */
+#next.next-light { background: #0a120d; color: #f4efe4; padding-bottom: clamp(56px, 7vw, 96px); }
+#next.next-light .sec-label { color: rgba(244, 239, 228, 0.62); }
+#next.next-light .sec-label b { color: #c8e86a; }
+#next.next-light .sec-label::before, #next.next-light .sec-label::after { background: rgba(244, 239, 228, 0.25); border-color: rgba(244, 239, 228, 0.25); }
+#next.next-light .p-head h2 { color: #f4efe4; }
+#next.next-light .p-head h2 em { color: #c8e86a; }
+#next.next-light .p-head p { color: rgba(244, 239, 228, 0.74); }
+#next.next-light .clink { color: #c8e86a; }
+.globe-split > .gb-fade { background: linear-gradient(180deg, rgba(10, 18, 13, 0) 0%, rgba(10, 18, 13, 0) 55%, rgba(10, 18, 13, 0.75) 82%, #0a120d 100%); }
+
+/* the brief in the left column, on dark */
+.rm.rm-v2 .rm-hud h3 { font-size: clamp(2rem, 3vh + 1.2vw, 2.9rem) !important; margin: 14px 0 10px !important; }
+.rb { display: grid; gap: clamp(12px, 1.8vh, 20px); max-width: 360px; color: #f4efe4; }
+.rb-text { margin: 0; font: 400 clamp(0.95rem, 0.6vh + 0.6vw, 1.08rem)/1.45 var(--serif); color: rgba(244, 239, 228, 0.8); }
+.rb-fig { display: flex; align-items: baseline; gap: 12px; padding-top: clamp(10px, 1.4vh, 16px); border-top: 1px solid rgba(255, 255, 255, 0.14); }
+.rb-fig b { font: italic 400 clamp(2.2rem, 3vh + 1.2vw, 3rem)/1 var(--serif); color: #fff; white-space: nowrap; }
+.rb-fig small { margin-left: 3px; font-size: 0.5em; font-style: normal; color: #c8e86a; }
+.rb-fig span { font: 400 0.9rem/1.3 var(--serif); color: rgba(244, 239, 228, 0.72); }
+.rb-facts { display: grid; margin: 0; }
+.rb-facts div { display: grid; grid-template-columns: 9.5em 1fr; gap: 12px; padding: 7px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.1); font-size: 0.84rem; line-height: 1.3; }
+.rb-facts dt { color: rgba(244, 239, 228, 0.58); }
+.rb-facts dd { margin: 0; color: #f4efe4; }
+.rb-bar { display: grid; gap: 7px; font-size: 0.8rem; }
+.rb-bark { color: rgba(244, 239, 228, 0.62); }
+.rb-track { display: flex; height: 4px; border-radius: 2px; overflow: hidden; background: rgba(255, 255, 255, 0.12); }
+.rb-track i { width: var(--w); height: 100%; }
+.rb-track .a, .rb-legend .a i { background: #c8e86a; } .rb-track .b, .rb-legend .b i { background: #6fa334; } .rb-track .c, .rb-legend .c i { background: #8fb7dc; }
+.rb-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; color: rgba(244, 239, 228, 0.72); }
+.rb-legend > span { display: inline-flex; align-items: center; gap: 6px; }
+.rb-legend i { width: 8px; height: 8px; border-radius: 50%; }
+.rb-legend b { color: #fff; font-weight: 600; }
+.rb-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; pointer-events: auto; }
+.rb-btn { display: inline-flex; align-items: center; gap: 10px; padding: 11px 18px; border-radius: 999px; background: #c8e86a; color: #0a120d; font: 600 0.84rem/1 var(--font); text-decoration: none; transition: background-color 0.3s; }
+.rb-btn:is(:hover, :focus-visible) { background: #dbf29a; }
+.rb-link { display: inline-flex; align-items: center; gap: 8px; color: #f4efe4; font: 500 0.86rem/1 var(--font); text-decoration: none; }
+.rb-link:is(:hover, :focus-visible) { color: #c8e86a; }
+.rb-btn svg, .rb-link svg { width: 15px; height: 15px; }
+.rb-src { margin: 0; font-size: 0.7rem; line-height: 1.4; color: rgba(244, 239, 228, 0.48); }
+.rm.rm-v2.live .rm-side { justify-content: center; pointer-events: auto; }
+.rm.rm-v2.live .rm-hud { pointer-events: auto; }
+
+/* phones: the journey is dark too, so the list, pills and labels take the dark styling */
+.rm.rm-v2:not(.live) .rm-pin, .rm.rm-v2:not(.live) .rm-project { background: #0a120d; }
+.rm.rm-v2:not(.live) .rm-hud .rm-pill { background: rgba(200, 232, 106, 0.12) !important; color: #c8e86a !important; box-shadow: inset 0 0 0 1px rgba(200, 232, 106, 0.4) !important; }
+.rm.rm-v2:not(.live) .rm-hud h3 { color: #f4efe4 !important; }
+.rm.rm-v2:not(.live) .rm-stops li .rm-node, .rm.rm-v2:not(.live) .rm-stops li:not(.now) .rm-node { background: rgba(255, 255, 255, 0.06) !important; border-color: rgba(255, 255, 255, 0.14); color: #f4efe4 !important; box-shadow: none !important; }
+.rm.rm-v2:not(.live) .rm-stops li .rm-node .mi, .rm.rm-v2:not(.live) .rm-stops li .rm-node .mi * { color: #f4efe4; }
+.rm.rm-v2:not(.live) .rm-n { border-left-color: rgba(255, 255, 255, 0.16); }
+.rm.rm-v2:not(.live) .rm-stops li.now .rm-node { background: #c8e86a !important; border-color: #c8e86a; color: #0a120d !important; }
+.rm.rm-v2:not(.live) .rm-stops li.now .rm-node .mi, .rm.rm-v2:not(.live) .rm-stops li.now .rm-node .mi * { color: #0a120d; }
+.rm.rm-v2:not(.live) .rm-stops li.now .rm-n { border-left-color: rgba(10, 18, 13, 0.25); }
+.rm.rm-v2:not(.live) .rm-stops li .rm-here { background: #c8e86a; color: #0a120d; }
+.rm.rm-v2:not(.live) .rm-lab { color: #f4efe4 !important; border-bottom-color: rgba(255, 255, 255, 0.14); text-shadow: none !important; }
+.rm.rm-v2:not(.live) .rm-lab small { color: #c8e86a; }
+.rm.rm-v2:not(.live) .rm-stops li:not(.seen):not(.now) .rm-lab { color: rgba(244, 239, 228, 0.7) !important; }
+.rm.rm-v2:not(.live) .rm-wash { background: linear-gradient(180deg, rgba(10, 18, 13, 0) 50%, #0a120d 100%); }
+.rm.rm-v2:not(.live) .rm-side { margin-bottom: 26px; }
+
+/* 173 The steps, more minimal: no borders or rings on the pills; the step you are on is a slightly brighter fill, the
+   current stage a plain lime fill; "We are here" is a small lime label with a hairline leading to it, no box. */
+.rm.rm-v2 .rm-stops li .rm-node, .rm.rm-v2 .rm-stops li:not(.now) .rm-node, .rm.rm-v2.live .rm-stops li .rm-node, .rm.rm-v2.live .rm-stops li:not(.now) .rm-node { border: 0 !important; box-shadow: none !important; }
+.rm.rm-v2.live .rm-stops li.seen:not(.now) .rm-node { background: rgba(255, 255, 255, 0.09) !important; }
+.rm.rm-v2.live .rm-stops li.cur:not(.now) .rm-node { background: rgba(255, 255, 255, 0.16) !important; }
+.rm.rm-v2 .rm-stops li.now .rm-node, .rm.rm-v2.live .rm-stops li.now .rm-node { box-shadow: none !important; }
+.rm.rm-v2 .rm-stops li .rm-here, .rm.rm-v2.live .rm-stops li .rm-here { display: inline-flex; align-items: center; gap: 10px; padding: 0 !important; background: none !important; clip-path: none !important; border-radius: 0 !important; color: #c8e86a !important; font: 600 0.6rem/1 var(--font); letter-spacing: 0.22em; }
+.rm.rm-v2 .rm-stops li .rm-here::after { content: ""; width: 28px; height: 1px; background: currentColor; opacity: 0.8; }
+.rm.rm-v2:not(.live) .rm-stops li .rm-here::after { display: none; }
+.rm.rm-v2 .rm-hud p.rb-src { max-width: none; font: 400 0.7rem/1.45 var(--font) !important; color: rgba(244, 239, 228, 0.48) !important; }
+.rm.rm-v2 .rm-hud p.rb-text { max-width: 34ch; }
+.rm.rm-v2:not(.live) :is(.era-k, .era-l) { color: #f4efe4 !important; text-shadow: 0 1px 12px rgba(0, 0, 0, 0.65) !important; }
+.rm.rm-v2:not(.live) .era-bar { background: rgba(255, 255, 255, 0.25); }

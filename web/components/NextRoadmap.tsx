@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { Mark, type MarkId } from './Mark';
 import { MilestoneIcon } from './MilestoneIcon';
 import { Scene } from './SceneLand';
-import { Feature, projectPhoto, projects } from './ProjectTrack';
+import { Brief, projectPhoto, projects } from './ProjectTrack';
 import { asset } from '@/lib/site';
 
 /* "What is next" as a journey: each project is a trail that winds down a desert scene. Scrolling drives a
@@ -85,7 +85,7 @@ export function NextRoadmap({ plain = false }: { plain?: boolean }) {
                     {plain && <span className="rm-mark"><Mark id={p.id as MarkId} size={132} /></span>}
                     <span className="rm-pill" data-s={live(p.status)}>{p.status}</span>
                     <h3>{p.name}</h3>
-                    <p>{p.summary}</p>
+                    {plain ? <p>{p.summary}</p> : <Brief id={p.id} />}
                     {plain && (
                       <Link className="rm-go" href={p.id === 'farm' ? '/flagship' : `#${p.id}`}>
                         <span>Take me to project</span>
@@ -93,16 +93,18 @@ export function NextRoadmap({ plain = false }: { plain?: boolean }) {
                       </Link>
                     )}
                   </div>
-                  <div className="rm-now" aria-hidden="true">
-                    <div className="rn-top">
-                      <span className="rn-ico"><MilestoneIcon name={cur.ico} size={34} /></span>
-                      <span className="rn-count"><b>{pad(p.now + 1)}</b><small>/ {pad(p.steps.length)}</small></span>
+                  {plain && (
+                    <div className="rm-now" aria-hidden="true">
+                      <div className="rn-top">
+                        <span className="rn-ico"><MilestoneIcon name={cur.ico} size={34} /></span>
+                        <span className="rn-count"><b>{pad(p.now + 1)}</b><small>/ {pad(p.steps.length)}</small></span>
+                      </div>
+                      <span className="rn-when">{cur.when}{cur.phase ? ` · ${cur.phase}` : ''}</span>
+                      <strong className="rn-title">{cur.title}</strong>
+                      <span className="rn-note">{cur.note}</span>
+                      <span className="rn-bar">{p.steps.map((_, j) => <i key={j} className={j <= p.now ? 'd' : undefined} />)}</span>
                     </div>
-                    <span className="rn-when">{cur.when}{cur.phase ? ` · ${cur.phase}` : ''}</span>
-                    <strong className="rn-title">{cur.title}</strong>
-                    <span className="rn-note">{cur.note}</span>
-                    <span className="rn-bar">{p.steps.map((_, j) => <i key={j} className={j <= p.now ? 'd' : undefined} />)}</span>
-                  </div>
+                  )}
                 </div>
                 <div className="rm-map" style={{ '--ar': `${W} / ${H}` } as React.CSSProperties}>
                   <div className="rm-plane">
@@ -141,11 +143,6 @@ export function NextRoadmap({ plain = false }: { plain?: boolean }) {
           })}
         </div>
       </div>
-      {!plain && projects.map((p) => (
-        <div key={p.id} className="rm-feature" data-for={p.id} hidden={p.id !== FIRST}>
-          <Feature id={p.id} />
-        </div>
-      ))}
     </div>
   );
 }

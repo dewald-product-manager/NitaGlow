@@ -124,6 +124,36 @@ const panels: Record<string, Panel> = {
 /** The project's photograph, for the faded picture behind the journey's left column. */
 export const projectPhoto = (id: string) => (panels[id] ? { img: panels[id].img, imgSm: panels[id].imgSm } : null);
 
+/** The project's brief, set in the journey's left column: what it is, the headline figure, the facts, where the
+    supply comes from today, the next step for a visitor, and the source. */
+export function Brief({ id }: { id: string }) {
+  const c = panels[id];
+  if (!c) return null;
+  return (
+    <div className="rb">
+      <p className="rb-text">{c.text}</p>
+      <div className="rb-fig"><b>{c.figure}{c.unit && <small>{c.unit}</small>}</b><span>{c.figureLabel}</span></div>
+      {c.facts && (
+        <dl className="rb-facts">
+          {c.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+        </dl>
+      )}
+      {c.bar && (
+        <div className="rb-bar">
+          <span className="rb-bark">{c.bar.label}</span>
+          <span className="rb-track" aria-hidden="true">{c.bar.parts.filter((b) => b.share > 0).map((b) => <i key={b.name} className={b.cls} style={{ '--w': `${b.share}%` } as React.CSSProperties} />)}</span>
+          <span className="rb-legend">{c.bar.parts.map((b) => <span key={b.name} className={b.cls}><i aria-hidden="true" />{b.name} <b>{b.value}</b></span>)}</span>
+        </div>
+      )}
+      <div className="rb-actions">
+        <Link className="rb-btn" href={c.primary[1]}>{c.primary[0]} <Arrow /></Link>
+        <Link className="rb-link" href={c.second[1]}><span>{c.second[0]}</span><Arrow /></Link>
+      </div>
+      {c.src && <p className="rb-src">{c.src}</p>}
+    </div>
+  );
+}
+
 /** The panel under the journey map: a picture with the headline figure, then where the chosen project stands. */
 export function Feature({ id }: { id: string }) {
   const c = panels[id];
