@@ -156,7 +156,7 @@ export default function Page() {
           </div>
           </div>
           <div className="split wide-l globe-split" id="farm" style={{ marginTop: "clamp(40px,6vw,72px)" }}>
-            <span className="gb-fade-top" aria-hidden="true"><CloudBank id="gbt" tone="day" /></span>
+            <span className="gb-starfield" aria-hidden="true" /><span className="gb-fade-top" aria-hidden="true"><CloudBank id="gbt" tone="day" /></span>
             <Globe />
             <Distance>
               <p className="lead">Every kilometre on the road adds cost, and every day in transit is a day of shelf life lost. One of the largest aquaponics facilities in Africa now grows lettuce and herbs a short drive from the shelf.</p>

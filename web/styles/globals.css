@@ -6474,3 +6474,95 @@ body.stage-next .sec-index { opacity: 0 !important; visibility: hidden; pointer-
     linear-gradient(180deg, rgba(0, 0, 0, 0) 58%, rgba(70, 36, 10, 0.5) 100%); }
 .rm.rm-v2.live .rm-view::after { z-index: 2; }
 .rm.rm-v2.live .rm-vig { background: linear-gradient(180deg, rgba(4, 8, 5, 0.55) 0%, rgba(4, 8, 5, 0) 18%, rgba(4, 8, 5, 0) 76%, rgba(4, 8, 5, 0.72) 100%); box-shadow: inset 0 0 180px 20px rgba(0, 0, 0, 0.5); }
+
+/* 183 The journey, refined.
+   Project focus: choosing a project brings its brief, photograph and steps in on one soft, staggered entrance.
+   Line: a fine rail, the travelled part drawn in lime with a faint glow, and a small lit bead at its head that moves
+   with the scroll. Pills: dark glass with a hairline highlight. States: ahead is quiet; reached is full strength with a
+   lime-tinted icon; the step being passed gets a lime hairline ring; the current step is the lime pill with a slow
+   halo; hover and keyboard focus lift the step and open a small card with its note beside it. */
+@keyframes rmIn { from { opacity: 0; transform: translateY(12px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes rmInX { from { opacity: 0; transform: translateX(-14px); } to { opacity: 1; transform: none; } }
+@keyframes rmPhoto { from { opacity: 0; transform: scale(1.06); } to { opacity: 1; transform: none; } }
+@keyframes rmHalo { 0%, 100% { opacity: 0.55; transform: scale(1); } 50% { opacity: 0; transform: scale(1.18, 1.32); } }
+.rm.rm-v2.live .rm-project.on .rm-hud > * { animation: rmIn 0.8s var(--ease-refined, ease) both; }
+.rm.rm-v2.live .rm-project.on .rm-hud > :nth-child(2) { animation-delay: 0.06s; }
+.rm.rm-v2.live .rm-project.on .rm-hud > :nth-child(3) { animation-delay: 0.12s; }
+.rm.rm-v2.live .rm-project.on .rm-hud > :nth-child(n+4) { animation-delay: 0.18s; }
+.rm.rm-v2.live .rm-project.on .rm-subj { animation: rmPhoto 1.4s var(--ease-refined, ease) both; }
+.rm.rm-v2.live .rm-project.on .rm-stops > li { animation: rmInX 0.7s var(--ease-refined, ease) both; }
+.rm.rm-v2.live .rm-project.on .rm-stops > li:nth-child(2) { animation-delay: 0.05s; }
+.rm.rm-v2.live .rm-project.on .rm-stops > li:nth-child(3) { animation-delay: 0.1s; }
+.rm.rm-v2.live .rm-project.on .rm-stops > li:nth-child(4) { animation-delay: 0.15s; }
+.rm.rm-v2.live .rm-project.on .rm-stops > li:nth-child(5) { animation-delay: 0.2s; }
+.rm.rm-v2.live .rm-project.on .rm-stops > li:nth-child(6) { animation-delay: 0.25s; }
+.rm.rm-v2.live .rm-project.on .rm-stops > li:nth-child(n+7) { animation-delay: 0.3s; }
+.rm.rm-v2.live .rm-project.on .rm-plane > svg { animation: rmIn 0.9s var(--ease-refined, ease) 0.1s both; }
+
+/* the line */
+.rm.rm-v2.live .rm-road { stroke: rgba(255, 255, 255, 0.12) !important; stroke-width: 1 !important; stroke-dasharray: none; }
+.rm.rm-v2.live .rm-route { stroke: #c8e86a !important; stroke-width: 2 !important; stroke-linecap: round; filter: drop-shadow(0 0 4px rgba(200, 232, 106, 0.55)); }
+.rm.rm-v2.live .rm-marker { display: inline !important; }
+.rm.rm-v2.live .rm-marker circle { fill: #e6f7b0; filter: drop-shadow(0 0 6px rgba(200, 232, 106, 0.9)); }
+.rm.rm-v2.live .rm-marker circle.rm-halo { fill: rgba(200, 232, 106, 0.14); filter: none; }
+.rm.rm-v2.live .rm-marker circle:not(.rm-halo) { r: 4.5px; }
+.rm.rm-v2.live .rm-marker circle.rm-halo { r: 12px; }
+
+/* the pills */
+.rm.rm-v2.live .rm-stops li .rm-node, .rm.rm-v2.live .rm-stops li:not(.now) .rm-node { background: linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.035)) !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), inset 0 0 0 1px rgba(255, 255, 255, 0.06) !important; -webkit-backdrop-filter: blur(12px) saturate(1.2); backdrop-filter: blur(12px) saturate(1.2); }
+.rm.rm-v2 .rm-n { border-left-color: rgba(255, 255, 255, 0.1) !important; letter-spacing: 0.01em; }
+.rm.rm-v2.live .rm-stops li:is(.seen, .done):not(.now) .rm-node .mi, .rm.rm-v2.live .rm-stops li:is(.seen, .done):not(.now) .rm-node .mi * { color: #c8e86a; }
+.rm.rm-v2.live .rm-stops li.next:not(.seen) .rm-node { opacity: 0.5; }
+.rm.rm-v2.live .rm-stops li.cur:not(.now) .rm-node { background: linear-gradient(180deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.07)) !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 0 0 1px rgba(200, 232, 106, 0.55), 0 8px 24px -12px rgba(0, 0, 0, 0.6) !important; opacity: 1; }
+.rm.rm-v2 .rm-stops li.now .rm-node, .rm.rm-v2.live .rm-stops li.now .rm-node { position: relative; background: linear-gradient(180deg, #dcf388, #bcdd58) !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -1px 0 rgba(40, 70, 10, 0.25), 0 12px 32px -12px rgba(200, 232, 106, 0.55) !important; }
+.rm.rm-v2.live .rm-stops li.now .rm-node::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; box-shadow: 0 0 0 1px rgba(200, 232, 106, 0.6); animation: rmHalo 3.6s ease-in-out infinite; pointer-events: none; }
+
+/* hover and focus: the step lifts and its note opens beside it */
+.rm.rm-v2 .rm-stops li { outline: none; }
+.rm.rm-v2.live .rm-stops li .rm-tip { display: block !important; position: absolute; left: calc(100% + 28px); top: 50%; width: 250px; padding: 14px 16px 15px; border-radius: 14px; pointer-events: none;
+  background: linear-gradient(180deg, rgba(14, 22, 16, 0.86), rgba(10, 16, 12, 0.92)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), inset 0 0 0 1px rgba(255, 255, 255, 0.07), 0 24px 48px -20px rgba(0, 0, 0, 0.8);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); opacity: 0; transform: translate(-8px, -50%); transition: opacity 0.35s var(--ease-refined, ease), transform 0.5s var(--ease-refined, ease); }
+.rm.rm-v2.live .rm-stops li .rm-tip .rm-when { font: 600 0.6rem/1 var(--font); letter-spacing: 0.2em; text-transform: uppercase; color: #c8e86a; }
+.rm.rm-v2.live .rm-stops li .rm-tip h4 { margin: 8px 0 6px; font: 400 1.1rem/1.15 var(--serif); color: #fff; }
+.rm.rm-v2.live .rm-stops li .rm-tip p { margin: 0; font: 400 0.84rem/1.45 var(--font); color: rgba(244, 239, 228, 0.74) !important; text-shadow: none !important; }
+.rm.rm-v2.live .rm-stops li:focus-visible .rm-tip { opacity: 1; transform: translate(0, -50%); }
+.rm.rm-v2 .rm-stops li:focus-visible .rm-node { transform: translateX(4px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5), 0 0 0 3px rgba(200, 232, 106, 0.35) !important; opacity: 1 !important; }
+.rm.rm-v2 .rm-stops li:focus-visible .rm-lab { transform: translateX(4px); color: #fff !important; }
+.rm.rm-v2 .rm-stops li:focus-visible .rm-lab::after { transform: scaleX(1); }
+@media (hover: hover) {
+  .rm.rm-v2.live .rm-stops li:hover .rm-tip { opacity: 1; transform: translate(0, -50%); }
+  .rm.rm-v2.live .rm-stops li:not(.now):hover .rm-node { background: linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.08)) !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 0 0 1px rgba(255, 255, 255, 0.22), 0 10px 26px -12px rgba(0, 0, 0, 0.7) !important; }
+  .rm.rm-v2.live .rm-stops li:hover .rm-node .mi, .rm.rm-v2.live .rm-stops li:hover .rm-node .mi * { opacity: 1; }
+}
+/* the note card needs room beside the line; on narrower screens it stays closed */
+@media (max-width: 1299px) { .rm.rm-v2.live .rm-stops li .rm-tip { display: none !important; } }
+@media (prefers-reduced-motion: reduce) {
+  .rm.rm-v2.live .rm-project.on :is(.rm-hud > *, .rm-subj, .rm-stops > li, .rm-plane > svg), .rm.rm-v2.live .rm-stops li.now .rm-node::before { animation: none !important; }
+  .rm.rm-v2.live .rm-stops li .rm-tip { transition: none; }
+}
+/* the line runs behind the pills, not through them */
+.rm.rm-v2.live .rm-stops li .rm-node, .rm.rm-v2.live .rm-stops li:not(.now) .rm-node { background: linear-gradient(180deg, rgba(40, 48, 42, 0.94), rgba(22, 29, 24, 0.94)) !important; }
+.rm.rm-v2.live .rm-stops li.cur:not(.now) .rm-node { background: linear-gradient(180deg, rgba(52, 62, 52, 0.96), rgba(30, 38, 31, 0.96)) !important; }
+@media (hover: hover) { .rm.rm-v2.live .rm-stops li:not(.now):hover .rm-node { background: linear-gradient(180deg, rgba(62, 72, 62, 0.97), rgba(36, 44, 37, 0.97)) !important; } }
+.rm.rm-v2.live .rm-stops li.next:not(.seen) .rm-node { opacity: 1; }
+.rm.rm-v2.live .rm-stops li.next:not(.seen) .rm-node > * { opacity: 0.5; }
+/* the globe's pin carries the farm's own mark, the same black disc as the project tabs */
+.gb-pin > i { background: #000 !important; overflow: hidden; }
+.gb-pin > i .mk { width: 30px; height: 30px; display: block; }
+
+/* 184 "Grown and packed in Okahandja": the farm's own photograph, full width of the column, with the caption set on
+   it over a soft shade, instead of a small picture beside a narrow, broken caption. */
+.dm-proof { position: relative; display: block !important; margin-top: clamp(20px, 2.4vw, 30px) !important; padding: 0 !important; border: 0 !important; border-radius: 16px; overflow: hidden; isolation: isolate; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 24px 48px -28px rgba(0, 0, 0, 0.8); }
+.dm-proof img { display: block; width: 100% !important; height: auto !important; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 60%; border-radius: 0 !important; filter: saturate(0.92) contrast(1.04); transition: transform 1.2s var(--ease-refined, ease); }
+.dm-proof:hover img { transform: scale(1.03); }
+.dm-proof::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(3, 12, 24, 0) 30%, rgba(3, 12, 24, 0.55) 62%, rgba(3, 12, 24, 0.9) 100%); }
+.dm-proof p { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; display: grid; gap: 4px; margin: 0; padding: 16px 18px 15px; }
+.dm-proof b { font: 400 clamp(1.15rem, 1.4vw, 1.4rem)/1.15 var(--serif) !important; color: #fff !important; }
+.dm-proof span { font: italic 400 clamp(0.92rem, 1vw, 1.02rem)/1.3 var(--serif) !important; color: rgba(246, 236, 216, 0.84) !important; }
+
+/* 185 Stars over the globe band: two fine, sparse fields at different scales so the pattern never repeats visibly,
+   faint, and gone where the cloud banks begin. The old few dots in the globe's frame are retired. */
+.globe-split .gb-stars { display: none; }
+.globe-split > .gb-starfield { position: absolute; z-index: -1; left: calc(50% - 50vw); width: 100vw; top: calc(var(--gtop) * 0.5); bottom: calc(var(--gfade) * 0.6); pointer-events: none; opacity: 0.75;
+  background: url("/assets/img/stars-a.svg") 0 0 / 620px 620px repeat, url("/assets/img/stars-b.svg") 210px 140px / 970px 970px repeat;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 22%, #000 70%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 22%, #000 70%, transparent 100%); }

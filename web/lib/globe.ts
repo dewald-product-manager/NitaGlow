@@ -39,10 +39,12 @@ void main(){
     /* clouds drift slowly; their shadows fall a little towards the sun's far side; they thin as the view settles */
     /* soft, layered cloud: a blurred sample for the body and a sharp one for the edges, so they read as vapour rather than
        cut-outs; close in, only the thicker clouds remain, still white, instead of a grey veil over the land */
-    vec2 cg=g+vec2(t*.004,0.);float br=mix(.006,.0022,hi);
-    float c0=(texture(C,euv(cg+vec2(br,0.))).r+texture(C,euv(cg-vec2(br,0.))).r+texture(C,euv(cg+vec2(0.,br))).r+texture(C,euv(cg-vec2(0.,br))).r)*.25;
-    float c1=texture(C,euv(cg)).r;float cv=mix(c0,c1,.35);
-    float lo=mix(.1,.42,hi);float cl=smoothstep(lo,lo+.95,cv)*mix(.9,.8,hi);
+    vec2 cg=g+vec2(t*.004,0.);float br=.0075;
+    /* coverage from a wide, soft average, so small isolated fragments fall below the threshold and only real cloud
+       masses remain; the sharp sample adds texture inside them */
+    float c0=0.;for(int i=0;i<8;i++){float an=float(i)*.785398;c0+=texture(C,euv(cg+vec2(cos(an),sin(an))*br),1.).r;}c0=c0*.0833+texture(C,euv(cg),1.).r*.3333;
+    float c1=texture(C,euv(cg)).r;
+    float lo=mix(.2,.38,hi)+.1*smoothstep(-.5,-1.,g.y);float cl=pow(smoothstep(lo-.04,lo+.72,c0),1.25)*(.6+.4*smoothstep(.1,.8,c1))*mix(.9,.78,hi);
     float csh=smoothstep(lo,lo+.95,texture(C,euv(cg+vec2(.006,-.004)),2.).r)*(1.-.4*hi);
     /* self-shadow: cloud thicker on the side away from the sun is a touch darker */
     float cself=clamp(texture(C,euv(cg-vec2(.0035,-.0025)),1.2).r-c0,0.,1.);

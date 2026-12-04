@@ -124,6 +124,7 @@ export function NextRoadmap({ plain = false }: { plain?: boolean }) {
                           data-note={s.note}
                           data-ico={s.ico}
                           aria-current={j === p.now ? 'step' : undefined}
+                          tabIndex={0}
                         >
                           <span className="rm-node"><MilestoneIcon name={s.ico} size={30} /><i className="rm-n">{pad(j + 1)}</i></span>
                           <span className="rm-lab"><small>{s.when}</small>{s.title}</span>

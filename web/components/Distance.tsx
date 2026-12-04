@@ -30,7 +30,7 @@ export function Distance({ children }: { children?: React.ReactNode }) {
             <div className="near"><dt><b>Oribi</b> from Okahandja</dt><dd>70 km</dd><i aria-hidden="true" style={{ '--w': '4.375%' } as React.CSSProperties} /></div>
           </dl>
           <div className="dm-proof">
-            <img src={asset('/assets/img/farm-illustration-900.webp')} alt="Illustration of the Okahandja farm" width={900} height={600} loading="lazy" decoding="async" />
+            <img src={asset('/assets/img/greenhouse-rows-900.webp')} srcSet={`${asset('/assets/img/greenhouse-rows-900.webp')} 900w, ${asset('/assets/img/greenhouse-rows.webp')} 1200w`} sizes="(max-width: 860px) 92vw, 340px" alt="Rows of green and red lettuce under the net house at the Okahandja farm" width={1200} height={675} loading="lazy" decoding="async" />
             <p><b>Grown and packed in Okahandja</b><span>A short drive up the road from the Windhoek shelf.</span></p>
           </div>
           <p className="note">Bars drawn to scale; the map route is indicative. Distances as given by Oribi in trade press, November 2025. Map: NASA Blue Marble, terrain USGS and NASA SRTM, borders Natural Earth.</p>
