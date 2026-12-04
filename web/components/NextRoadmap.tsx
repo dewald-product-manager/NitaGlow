@@ -9,14 +9,12 @@ import { Feature, projects } from './ProjectTrack';
    JavaScript, or on narrow screens, the same stops read as a plain vertical list. */
 const H = 760;
 
-function geometry(n: number) {
-  const pts = Array.from({ length: n }, (_, i) => ({ x: 300 + Math.sin(i * 1.35 + 0.4) * 135, y: 44 + (n === 1 ? 336 : ((H - 88) / (n - 1)) * i) }));
-  let d = `M${pts[0].x.toFixed(1)},${pts[0].y.toFixed(1)}`;
-  for (let i = 0; i < n - 1; i++) {
-    const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(n - 1, i + 2)];
-    d += ` C${(p1.x + (p2.x - p0.x) / 6).toFixed(1)},${(p1.y + (p2.y - p0.y) / 6).toFixed(1)} ${(p2.x - (p3.x - p1.x) / 6).toFixed(1)},${(p2.y - (p3.y - p1.y) / 6).toFixed(1)} ${p2.x.toFixed(1)},${p2.y.toFixed(1)}`;
-  }
-  return { pts, d };
+/* the home page: the steps stand in one column, evenly spaced and centred, joined by a thin vertical line */
+function column(n: number, W: number, H: number) {
+  const x = W * 0.122, pitch = Math.min(92, (H - 160) / Math.max(1, n - 1));
+  const y0 = H / 2 - ((n - 1) * pitch) / 2;
+  const pts = Array.from({ length: n }, (_, i) => ({ x, y: y0 + i * pitch }));
+  return { pts, d: `M${x.toFixed(1)},${pts[0].y.toFixed(1)}L${x.toFixed(1)},${pts[n - 1].y.toFixed(1)}` };
 }
 
 /* the projects page: the river runs left to right, rising and falling between the stops */
@@ -37,10 +35,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
 /** `plain` is the projects page's version: the same journey, drawn as one open river on paper, without the landscape. */
 export function NextRoadmap({ plain = false }: { plain?: boolean }) {
   const FIRST = plain ? 'farm' : 'potato';
-  const W = plain ? 1120 : 600;
+  const W = plain ? 1120 : 800;
   const H = plain ? 330 : 760;
   return (
-    <div className={`rm${plain ? ' rm-plain' : ''}`} data-roadmap data-first={FIRST}>
+    <div className={`rm${plain ? ' rm-plain' : ' rm-v2'}`} data-roadmap data-first={FIRST}>
       <div className="rm-tabbar">
       <button type="button" className="rm-arr" data-step="-1" aria-label="Previous project"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg></button>
       <div className="rm-tabs" role="tablist" aria-label="Choose a project">
@@ -71,7 +69,7 @@ export function NextRoadmap({ plain = false }: { plain?: boolean }) {
             </div>
           )}
           {projects.map((p) => {
-            const g = plain ? river(p.steps.length) : geometry(p.steps.length);
+            const g = plain ? river(p.steps.length) : column(p.steps.length, W, H);
             const cur = p.steps[p.now];
             return (
               <div key={p.id} className={`rm-project${p.id === FIRST ? ' on' : ''}`} id={`rm-${p.id}`} role="tabpanel" aria-labelledby={`rm-tab-${p.id}`} data-n={p.steps.length} data-now={p.now}>
@@ -118,7 +116,7 @@ export function NextRoadmap({ plain = false }: { plain?: boolean }) {
                           data-ico={s.ico}
                           aria-current={j === p.now ? 'step' : undefined}
                         >
-                          <span className="rm-node"><MilestoneIcon name={s.ico} size={30} /></span>
+                          <span className="rm-node"><MilestoneIcon name={s.ico} size={30} /><i className="rm-n">{pad(j + 1)}</i></span>
                           <span className="rm-lab"><small>{s.when}</small>{s.title}</span>
                           {j === p.now && <span className="rm-here">We are here</span>}
                           <div className="rm-tip">

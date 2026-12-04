@@ -1,21 +1,20 @@
 import { asset } from '@/lib/site';
 
-/* The land behind "What is next": one view of a Namib clay pan below red dunes, rendered stage by stage. It starts
-   cracked and dry under a clear sky, clouds build until the rain comes and the pan floods, heavy weather returns with
-   bright days between, and it greens into an oasis where an oribi and a herd of gemsbok come to drink. These four
-   stills cross-fade on their own; lib/scene.ts lays the living version over them. */
+/* The land behind "What is next": one view of a Namib clay pan below red dunes, rendered stage by stage, from cracked
+   and dry to an oasis. The four stills cross-fade with the scroll position (--pp, set by lib/journey.ts) and sit under
+   a light cream wash, so the landscape stays a quiet backdrop to the steps. No live layer: nothing moves on its own. */
 const STILLS = [0, 6, 13, 19];
 
 export function Scene() {
   return (
     <div className="rm-scene" aria-hidden="true">
-      <div className="rm-view" data-scene>
+      <div className="rm-view">
         {STILLS.map((n, i) => (
           <img
             key={n}
             src={asset(`/assets/img/scene/pan-${n}-900.webp`)}
             srcSet={`${asset(`/assets/img/scene/pan-${n}-900.webp`)} 900w, ${asset(`/assets/img/scene/pan-${n}.webp`)} 1600w`}
-            sizes="(max-width: 860px) 100vw, 1200px"
+            sizes="100vw"
             alt=""
             width={1600}
             height={1088}
@@ -25,6 +24,7 @@ export function Scene() {
           />
         ))}
       </div>
+      <div className="rm-wash" />
       <div className="rm-era">
         <span className="era-k">A changing landscape</span>
         <span className="era-l"><b data-e="0">The dry pan</b><b data-e="1">The water returns</b><b data-e="2">An oasis takes root</b></span>

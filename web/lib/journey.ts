@@ -119,12 +119,13 @@ export function initProofStage(reduce: boolean): Cleanup {
   stage.style.setProperty('--ps-n', String(total));
 
   const imgs = Array.from(panel.querySelectorAll<HTMLImageElement>('.pp-img img[data-i]'));
+  const arts = Array.from(panel.querySelectorAll<HTMLImageElement>('.pp-art'));
   const caps = Array.from(panel.querySelectorAll<HTMLElement>('.pp-cap span'));
   let warmed = false;
   const warmImages = () => {
     if (warmed) return;
     warmed = true;
-    imgs.forEach((img) => {
+    [...imgs, ...arts].forEach((img) => {
       img.loading = 'eager';
       img.decode?.().catch(() => {});
     });
@@ -179,7 +180,8 @@ export function initProofStage(reduce: boolean): Cleanup {
         if (bot < 100) pts.push([pts[pts.length - 1][0], 101]);
         it.style.clipPath = poly(pts, inn ? -1000 : 1100);
       } else it.style.clipPath = 'none';
-      const k = clamp((pos - i + 0.05) / 0.5, 0, 1);
+      /* the first figure counts up as the card opens; the others arrive complete, revealed by the sweep */
+      const k = i ? 1 : clamp((pos + 0.05) / 0.5, 0, 1);
       targets[i].forEach(({ el, to, group }) => { el.textContent = fmt(to * ease(k), group); });
     });
     imgs.forEach((img) => {

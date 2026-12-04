@@ -6029,3 +6029,96 @@ section.cta-end.cta-full { padding-block: clamp(80px, 10vw, 150px) !important; }
 
 /* 162 Globe section CTA: on hover the navy fill sweeps in, so the label turns light */
 .dm-foot .btn-primary:is(:hover, :focus-visible) { color: #f6ecd8 !important; }
+
+/* 163 Proof card: each figure arrives complete as the curve sweeps it in, charts already drawn, nothing grows afterwards */
+.pstage.live .pp-viz.dots i { scale: 1 !important; opacity: 1 !important; transition: none !important; }
+.pstage.live .pp-viz.split i, .pstage.live .pp-viz.bars i { transform: none !important; transition: none !important; }
+
+/* 164 What is next, version 2: a light, quiet card. The pan stills sit under a cream wash, the steps stand as one
+   column of numbered pills on a hairline, the project reads top left and the current step bottom left. -------------- */
+.rm.rm-v2 { --pp: 0; --rm-ink: #13301d; --rm-green: #3d6b1f; --rm-lime: #cde879; --rm-line: rgba(19, 48, 29, 0.16); --rm-cream: #f6efe3; }
+
+/* the card and the landscape: switch off the dark veils, grain and drift of the earlier layers */
+.rm.rm-v2:not(.rm-plain) .rm-scroll .rm-pin, .rm.rm-v2 .rm-pin { background: var(--rm-cream) !important; border: 0; box-shadow: none !important; }
+.rm.rm-v2:not(.rm-plain) .rm-scene::before, .rm.rm-v2:not(.rm-plain) .rm-scene::after, .rm.rm-v2:not(.rm-plain) .rm-pin::before, .rm.rm-v2:not(.rm-plain) .rm-pin::after { content: none !important; background: none !important; animation: none !important; }
+.rm.rm-v2 .rm-scene { background: var(--rm-cream); }
+.rm.rm-v2 .rm-view { animation: none !important; scale: 1; }
+.rm.rm-v2 .rm-view img { object-position: 50% 78%; filter: saturate(0.82) contrast(0.96) brightness(1.04) !important; transition: opacity 1.2s ease; }
+.rm.rm-v2 .rm-wash { position: absolute; inset: 0; z-index: 1; pointer-events: none; background:
+  linear-gradient(90deg, rgba(246, 239, 227, 0.97) 0%, rgba(246, 239, 227, 0.9) 30%, rgba(246, 239, 227, 0.55) 52%, rgba(246, 239, 227, 0.12) 78%, rgba(246, 239, 227, 0) 100%),
+  linear-gradient(180deg, rgba(246, 239, 227, 0.78) 0%, rgba(246, 239, 227, 0.2) 42%, rgba(246, 239, 227, 0) 60%, rgba(246, 239, 227, 0.55) 100%); }
+
+/* era label, top right */
+.rm.rm-v2 .rm-era { z-index: 2; }
+.rm.rm-v2.live .rm-era { top: 28px; right: 32px; gap: 8px; }
+.rm.rm-v2 .era-k { font: 600 0.62rem/1 var(--font); letter-spacing: 0.22em; color: var(--rm-ink); text-shadow: none; }
+.rm.rm-v2 .era-l { height: 1.5em; font: italic 400 1.3rem/1.2 var(--serif); color: var(--rm-ink); text-shadow: none; }
+.rm.rm-v2 .era-l b { font-weight: 400; }
+.rm.rm-v2 .era-bar { width: 112px; height: 1px; border-radius: 0; background: var(--rm-line); }
+.rm.rm-v2 .era-bar i { background: var(--rm-green); }
+
+/* left column: the project, and the current step */
+.rm.rm-v2 .rm-hud .rm-pill { display: inline-block; padding: 8px 14px; border: 0 !important; border-radius: 999px; background: rgba(205, 232, 121, 0.55) !important; color: var(--rm-green) !important; font: 600 0.66rem/1 var(--font); letter-spacing: 0.2em; text-transform: uppercase; box-shadow: none; }
+.rm.rm-v2 .rm-hud h3 { margin: 18px 0 14px; font: 400 clamp(2.2rem, 3.6vw, 3.3rem)/1.02 var(--serif); letter-spacing: -0.02em; color: var(--rm-ink) !important; text-shadow: none !important; }
+.rm.rm-v2 .rm-hud p { max-width: 26ch; font: 400 clamp(1.02rem, 1.3vw, 1.2rem)/1.4 var(--serif); color: rgba(19, 48, 29, 0.82) !important; text-shadow: none !important; }
+.rm.rm-v2.live .rm-now { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "when count" "title count" "note count" "bar bar"; column-gap: 28px; align-items: end; max-width: 440px; padding: 0 !important; border: 0 !important; border-radius: 0; background: none !important; backdrop-filter: none !important; box-shadow: none !important; }
+.rm.rm-v2 .rm-now * { text-shadow: none !important; }
+.rm.rm-v2 .rn-top { display: contents; }
+.rm.rm-v2 .rn-ico { display: none; }
+.rm.rm-v2 .rn-when { grid-area: when; font: 600 0.66rem/1 var(--font); letter-spacing: 0.2em; text-transform: uppercase; color: var(--rm-green); }
+.rm.rm-v2 .rn-title { grid-area: title; margin-top: 10px; font: 400 clamp(1.9rem, 2.7vw, 2.5rem)/1 var(--serif); letter-spacing: -0.02em; color: var(--rm-ink); }
+.rm.rm-v2 .rn-note { grid-area: note; margin-top: 10px; font: 400 1rem/1.4 var(--serif); color: rgba(19, 48, 29, 0.78); }
+.rm.rm-v2 .rn-count { grid-area: count; align-self: center; padding-left: 26px; border-left: 1px solid var(--rm-line); font: italic 400 1rem/1 var(--serif); color: var(--rm-ink); }
+.rm.rm-v2 .rn-count b { font: italic 400 clamp(2.2rem, 3.2vw, 3rem)/1 var(--serif); color: var(--rm-ink); letter-spacing: 0; }
+.rm.rm-v2 .rn-count small { margin-left: 6px; font-size: 1rem; color: rgba(19, 48, 29, 0.6); letter-spacing: 0; }
+.rm.rm-v2 .rn-bar { grid-area: bar; display: flex; gap: 6px; margin-top: 20px; }
+.rm.rm-v2 .rn-bar i { flex: none; width: clamp(20px, 2.2vw, 30px); height: 2px; border-radius: 1px; background: var(--rm-line); }
+.rm.rm-v2 .rn-bar i.d { background: var(--rm-green); }
+
+/* right column: numbered pills on a hairline, a label beside each */
+.rm.rm-v2.live .rm-plane { aspect-ratio: auto; width: min(100%, 440px); margin: 0 auto 0 clamp(110px, 11vw, 160px); }
+.rm.rm-v2.live .rm-plane > svg { display: block; }
+.rm.rm-v2 .rm-road { stroke: var(--rm-line); stroke-width: 1; fill: none; vector-effect: non-scaling-stroke; }
+.rm.rm-v2 .rm-route { stroke: var(--rm-green); stroke-width: 1.5; fill: none; vector-effect: non-scaling-stroke; }
+.rm.rm-v2 .rm-marker, .rm.rm-v2 .rm-tip { display: none !important; }
+.rm.rm-v2 .rm-stops li { display: grid; grid-template-columns: 156px minmax(0, 1fr); align-items: center; column-gap: 22px; }
+.rm.rm-v2.live .rm-stops li { position: absolute; left: 0; top: var(--y); width: 100%; height: 50px; translate: 0 -50%; }
+.rm.rm-v2 .rm-stops li > .rm-node { grid-column: 1; }
+.rm.rm-v2 .rm-stops li > .rm-lab { grid-column: 2; }
+.rm.rm-v2 .rm-node { position: relative; inset: auto; width: auto; height: 50px; margin: 0; padding: 0 18px 0 16px; display: flex; align-items: center; gap: 12px; border: 1px solid rgba(19, 48, 29, 0.1); border-radius: 999px; background: rgba(250, 247, 240, 0.78); color: var(--rm-ink); box-shadow: 0 6px 18px -14px rgba(19, 48, 29, 0.45); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); opacity: 1; scale: 1; translate: none; transition: background-color 0.5s var(--ease), border-color 0.5s var(--ease); }
+.rm.rm-v2 .rm-node .mi { width: 26px; height: 26px; flex: none; opacity: 0.85; }
+.rm.rm-v2 .rm-n { flex: 1; align-self: stretch; display: flex; align-items: center; justify-content: center; margin: 12px 0 12px 2px; border-left: 1px solid var(--rm-line); font: italic 400 1.6rem/1 var(--serif); font-style: italic; }
+.rm.rm-v2 .rm-stops li.seen .rm-node, .rm.rm-v2.live .rm-stops li.seen .rm-node { background: rgba(250, 247, 240, 0.9); border-color: rgba(61, 107, 31, 0.3); color: var(--rm-ink); }
+.rm.rm-v2 .rm-stops li.cur .rm-node { scale: 1; border-color: var(--rm-green); box-shadow: 0 0 0 1px var(--rm-green), 0 6px 18px -14px rgba(19, 48, 29, 0.45); }
+.rm.rm-v2 .rm-stops li.now .rm-node { background: var(--rm-lime) !important; border-color: rgba(61, 107, 31, 0.35); }
+.rm.rm-v2 .rm-lab, .rm.rm-v2.live .rm-lab, .rm.rm-v2.live li.cur .rm-lab, .rm.rm-v2.live li.seen .rm-lab { display: block; position: static; inset: auto; width: 100%; max-width: none; translate: none !important; justify-self: start; padding: 0 0 9px; border: 0; border-bottom: 1px solid var(--rm-line); border-radius: 0; background: none !important; text-align: left !important; font: 400 clamp(1.2rem, 1.6vw, 1.45rem)/1.1 var(--serif); color: var(--rm-ink); text-shadow: 0 0 14px rgba(246, 239, 227, 0.9) !important; }
+.rm.rm-v2 .rm-lab small, .rm.rm-v2.live .rm-lab small { display: block; margin-bottom: 6px; font: 600 0.62rem/1 var(--font); letter-spacing: 0.2em; text-transform: uppercase; color: var(--rm-green); }
+.rm.rm-v2 .rm-stops li:not(.seen):not(.now) .rm-lab { color: rgba(19, 48, 29, 0.62); }
+.rm.rm-v2 .rm-here, .rm.rm-v2.live .rm-stops li .rm-here { position: absolute; left: auto; right: calc(100% + 10px); top: 50%; width: auto; translate: 0 -50%; margin: 0; padding: 8px 18px 8px 12px; border-radius: 0; background: var(--rm-lime); color: var(--rm-ink); font: 600 0.6rem/1 var(--font); letter-spacing: 0.2em; text-transform: uppercase; text-align: left; white-space: nowrap; text-shadow: none; box-shadow: none; clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 50%, calc(100% - 9px) 100%, 0 100%); }
+
+/* play, bottom centre: a plain outline button and a label, no dark pill */
+.rm.rm-v2 .rm-play { background: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; box-shadow: none !important; padding: 0; }
+.rm.rm-v2.live .rm-play { right: auto !important; left: 50%; bottom: 24px; translate: -50% 0; gap: 14px; }
+.rm.rm-v2 .rp-btn { width: 42px; height: 42px; background: transparent; color: var(--rm-ink); border: 1px solid var(--rm-ink); box-shadow: none; }
+.rm.rm-v2 .rp-btn:is(:hover, :focus-visible) { background: rgba(255, 255, 255, 0.6); }
+.rm.rm-v2 .rp-ring circle { stroke: var(--rm-green); }
+.rm.rm-v2 .rp-label { min-width: 0; font: 600 0.68rem/1.2 var(--font); letter-spacing: 0.22em; color: var(--rm-ink); text-shadow: none; }
+.rm.rm-v2 .rp-sound { background: transparent; border-color: var(--rm-line); color: rgba(19, 48, 29, 0.6); }
+.rm.rm-v2 .rp-sound:hover { color: var(--rm-ink); border-color: rgba(19, 48, 29, 0.4); }
+.rm.rm-v2 .rp-sound[aria-pressed="true"] { background: rgba(205, 232, 121, 0.5); border-color: var(--rm-green); color: var(--rm-ink); }
+
+/* phones and anywhere the section is not pinned: the same pills, stacked, under a sticky window onto the landscape */
+.rm.rm-v2:not(.live) .rm-project { padding: 22px 16px 30px; }
+.rm.rm-v2:not(.live) .rm-stops { display: grid; gap: 14px; padding: 0; }
+.rm.rm-v2:not(.live) .rm-stops::before { display: none; }
+.rm.rm-v2:not(.live) .rm-stops li { position: relative; grid-template-columns: 132px minmax(0, 1fr); grid-template-rows: auto; column-gap: 14px; }
+.rm.rm-v2:not(.live) .rm-node { height: 46px; padding: 0 14px; }
+.rm.rm-v2:not(.live) .rm-node .mi { width: 22px; height: 22px; }
+.rm.rm-v2:not(.live) .rm-n { font-size: 1.35rem; margin-block: 10px; }
+.rm.rm-v2:not(.live) .rm-stops li .rm-here { position: static; translate: none; grid-column: 1 / -1; justify-self: start; margin-top: 8px; clip-path: none; border-radius: 999px; padding: 7px 12px; }
+.rm.rm-v2:not(.live) .rm-hud h3 { font-size: 2rem; }
+.rm.rm-v2:not(.live) .rm-hud p { max-width: none; font-size: 1.05rem; }
+.rm.rm-v2 .rm-stops li .rm-node { scale: 1 !important; }
+.rm.rm-v2 .rm-stops li:not(.now) .rm-node { background: rgba(250, 247, 240, 0.85) !important; color: var(--rm-ink) !important; }
+.rm.rm-v2 .rm-stops li.done .rm-node { border-color: rgba(61, 107, 31, 0.3); }
+.rm.rm-v2 .rm-stops li .rm-node .mi, .rm.rm-v2 .rm-stops li .rm-node .mi * { color: var(--rm-ink); }
