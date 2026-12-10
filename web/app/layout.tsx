@@ -11,8 +11,10 @@ import { asset, enquiryApi, siteUrl } from '@/lib/site';
 
 const fonts =
   'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Inter+Tight:wght@200;300;400;500&family=Newsreader:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Proza+Libre:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Caveat:wght@500;600&display=swap';
-/* the wordmark's face: Gloock, loaded for the five letters of ORIBI only */
-const logoFont = 'https://fonts.googleapis.com/css2?family=Gloock&text=ORIBI&display=block';
+/* the wordmark's face: Gloock, cut to the letters of ORIBI (3 KB) and served from the site itself, preloaded and declared
+   inline so the logo draws with the first paint instead of waiting on two requests to Google */
+const logoFont = asset('/assets/fonts/gloock-oribi.woff2');
+const logoFace = `@font-face{font-family:'Gloock';font-style:normal;font-weight:400;font-display:block;src:url(${logoFont}) format('woff2');unicode-range:U+42,U+49,U+4F,U+52}`;
 const turnstileSiteKey = enquiryApi ? process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY : undefined;
 
 export const metadata: Metadata = {
@@ -36,7 +38,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link rel="stylesheet" href={fonts} />
-        <link rel="stylesheet" href={logoFont} />
+        <link rel="preload" href={logoFont} as="font" type="font/woff2" crossOrigin="" />
+        <style dangerouslySetInnerHTML={{ __html: logoFace }} />
         {turnstileSiteKey ? (
           <script
             src="https://challenges.cloudflare.com/turnstile/v0/api.js"
