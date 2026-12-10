@@ -100,20 +100,32 @@ export function initEffects(): Cleanup {
     else a.removeAttribute('aria-current');
   });
 
-  /* the logo steps aside while you read down the page, and comes back when you scroll up or reach the top */
-  if (header) {
-    let lastY = window.scrollY, ticking = 0;
-    const onBrand = () => {
-      ticking = 0;
-      const y = window.scrollY, dy = y - lastY;
-      if (y < 140 || dy < -6) header.classList.remove('brand-off');
-      else if (dy > 8) header.classList.add('brand-off');
-      if (Math.abs(dy) > 6 || y < 140) lastY = y;
+  /* the logo stays in the header at all times: it no longer steps aside on scroll */
+  header?.classList.remove('brand-off');
+
+  /* About 01: the step line fills as the section scrolls through the screen; the drop rides at the tip, and each step
+     comes into full focus as the line reaches its medallion */
+  document.querySelectorAll<HTMLElement>('.how-steps').forEach((steps) => {
+    const lis = Array.from(steps.querySelectorAll<HTMLElement>('ol > li'));
+    let raf = 0;
+    const tick = () => {
+      raf = 0;
+      const r = steps.getBoundingClientRect(), vh = window.innerHeight;
+      const p = reduce ? 1 : Math.min(1, Math.max(0, (vh * 0.86 - r.top) / (vh * 0.62)));
+      steps.style.setProperty('--hp', p.toFixed(4));
+      const w = r.width;
+      lis.forEach((li) => {
+        const ico = li.querySelector<HTMLElement>('.how-ico');
+        const x = ico ? ico.getBoundingClientRect().left + ico.offsetWidth / 2 - r.left : 0;
+        li.classList.toggle('on', p * w >= x - 2);
+      });
     };
-    const onScrollBrand = () => { if (!ticking) ticking = requestAnimationFrame(onBrand); };
-    window.addEventListener('scroll', onScrollBrand, { passive: true });
-    disposers.push(() => { window.removeEventListener('scroll', onScrollBrand); cancelAnimationFrame(ticking); header.classList.remove('brand-off'); });
-  }
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(tick); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    tick();
+    disposers.push(() => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); cancelAnimationFrame(raf); });
+  });
 
   /* scroll progress line */
   const bar = document.createElement('div');

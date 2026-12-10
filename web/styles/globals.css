@@ -7512,3 +7512,84 @@ div.rm.rm-v2 .rm-stops li.now .rm-lab::after { background: linear-gradient(90deg
 .how-ed { padding-top: clamp(96px, 10vw, 150px); }
 .ppl-foot .fn-link { margin-left: 0.5em; }
 .how-note { padding-right: clamp(0px, 18vw, 320px); }
+
+/* 230 The milestone pills, refined: one fixed width, the icon in its own small disc, a clean sans numeral (no serif
+   italic, no divider); done steps carry a lime-tinted disc, steps ahead are quieter, and the current step is a solid lime
+   pill. Nothing shifts or scales on focus, so the column stays perfectly aligned. */
+div.rm.rm-v2.live .rm-project .rm-stops > li .rm-node {
+  width: 116px !important; height: 46px !important; padding: 0 16px 0 6px !important; gap: 12px !important; justify-content: flex-start;
+  border: 0 !important; border-radius: 999px !important; scale: 1 !important; translate: none !important;
+  background: rgba(14, 20, 16, 0.5) !important; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 10px 22px -14px rgba(0, 0, 0, 0.8) !important;
+}
+div.rm.rm-v2.live .rm-project .rm-stops > li .rm-node .mi { width: 34px !important; height: 34px !important; padding: 7px; border-radius: 50%; box-sizing: border-box; background: rgba(255, 255, 255, 0.06); opacity: 1 !important; flex: none; }
+div.rm.rm-v2.live .rm-project .rm-stops > li .rm-n {
+  flex: none !important; margin: 0 !important; border: 0 !important; align-self: center !important;
+  font: 500 0.95rem/1 var(--font) !important; font-style: normal !important; letter-spacing: 0.12em; font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.78) !important;
+}
+div.rm.rm-v2.live .rm-project .rm-stops > li.done .rm-node .mi { background: rgba(212, 240, 122, 0.14); }
+div.rm.rm-v2.live .rm-project .rm-stops > li.done .rm-node .mi, div.rm.rm-v2.live .rm-project .rm-stops > li.done .rm-node .mi * { color: #cfe98a !important; }
+div.rm.rm-v2.live .rm-project .rm-stops > li.next .rm-node { background: rgba(14, 20, 16, 0.32) !important; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08) !important; }
+div.rm.rm-v2.live .rm-project .rm-stops > li.next .rm-n { color: rgba(255, 255, 255, 0.45) !important; }
+div.rm.rm-v2.live .rm-project .rm-stops > li.next .rm-node .mi, div.rm.rm-v2.live .rm-project .rm-stops > li.next .rm-node .mi * { color: rgba(255, 255, 255, 0.42) !important; }
+div.rm.rm-v2.live .rm-project .rm-stops > li.cur:not(.now) .rm-node { background: rgba(255, 255, 255, 0.1) !important; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.36), 0 10px 22px -14px rgba(0, 0, 0, 0.8) !important; }
+div.rm.rm-v2.live .rm-project .rm-stops > li.cur:not(.now) .rm-n { color: #fff !important; }
+div.rm.rm-v2.live .rm-project .rm-stops > li.now .rm-node { background: #d4f07a !important; box-shadow: 0 0 0 5px rgba(212, 240, 122, 0.14), 0 14px 30px -14px rgba(0, 0, 0, 0.8) !important; }
+div.rm.rm-v2.live .rm-project .rm-stops > li.now .rm-node .mi { background: #13210f; }
+div.rm.rm-v2.live .rm-project .rm-stops > li.now .rm-node .mi, div.rm.rm-v2.live .rm-project .rm-stops > li.now .rm-node .mi * { color: #d4f07a !important; }
+div.rm.rm-v2.live .rm-project .rm-stops > li.now .rm-n { color: #13210f !important; font-weight: 700 !important; }
+div.rm.rm-v2.live .rm-project .rm-stops > li .rm-lab { translate: none !important; }
+@media (hover: hover) { div.rm.rm-v2.live .rm-project .rm-stops > li:not(.now):hover .rm-node { background: rgba(255, 255, 255, 0.12) !important; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.4) !important; } }
+/* the note beside the step in focus stays on screen; hovering another step shows that one's note instead */
+div.rm.rm-v2.live .rm-stops > li.cur .rm-tip { opacity: 1 !important; transform: translate(0, -50%) !important; }
+@media (hover: hover) { div.rm.rm-v2.live .rm-stops:has(> li:hover) > li.cur:not(:hover) .rm-tip { opacity: 0 !important; } }
+div.rm.rm-v2.live .rm-project .rm-stops > li .rm-lab, div.rm.rm-v2.live .rm-project .rm-stops > li:is(.cur, .now) .rm-lab { transform: none !important; translate: none !important; margin-left: 0 !important; }
+
+/* 231 The people banner continues the rock of 03: the ridge image, sized and placed exactly as at the foot of 03 (the full
+   section width, at least 1100px, centred), flipped top to bottom so its bottom row meets itself at the section edge. */
+.ppl { container-type: inline-size; }
+.ppl-land.ppl-land-rock { aspect-ratio: 1400 / 377; -webkit-mask: var(--mask) center / 100% 100% no-repeat; mask: var(--mask) center / 100% 100% no-repeat; overflow: hidden; }
+.ppl-land.ppl-land-rock i {
+  --rw: max(100cqw, 1100px);
+  position: absolute; inset: 0; transform: scaleY(-1);
+  background: var(--rock) no-repeat;
+  background-size: var(--rw) auto;
+  background-position: calc((100cqw - var(--rw)) / 2 - (100cqw - 100%)) 100%;
+  filter: contrast(1.04);
+}
+.ppl-land.ppl-land-rock::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(40, 24, 10, 0) 0%, rgba(40, 24, 10, 0.16) 100%); }
+/* the continuation is its own image now (the same rock face, matched to the ridge's last row): not flipped, top-aligned */
+.ppl-land.ppl-land-rock i { transform: none !important; background-position: calc((100cqw - var(--rw)) / 2 - (100cqw - 100%)) 0 !important; filter: none !important; }
+.ppl-land.ppl-land-rock::after { background: linear-gradient(180deg, rgba(40, 24, 10, 0) 40%, rgba(40, 24, 10, 0.12) 100%) !important; }
+.ppl-land.ppl-land-rock i { --bw: min(54cqw, 1000px); background-position: calc((100cqw - var(--rw)) / 2 - (100cqw - var(--bw))) 0 !important; }
+@media (max-width: 860px) { .ppl-land.ppl-land-rock i { --bw: 100cqw; } }
+/* the footnote link under the people: a small inline arrow, not the bare SVG at full size */
+.ppl-foot .fn-link { display: inline-flex; align-items: center; gap: 6px; color: inherit; }
+.ppl-foot .fn-arrow { display: inline-grid; place-items: center; width: 14px; height: 14px; }
+.ppl-foot .fn-arrow svg { width: 14px !important; height: 14px !important; }
+.site-header.brand-off .brand { opacity: 1 !important; transform: none !important; visibility: visible !important; }
+/* the portrait cards leave headroom: the frame is a little taller than the cut-out, which fills the width and stands on
+   the bottom edge, and the hover zoom grows from the shoulders, so no head ever meets the top edge */
+.ppl-pick .ppl-pic { aspect-ratio: 0.79 / 1 !important; }
+.ppl-pick .ppl-pic img { transform-origin: 50% 100% !important; }
+@media (hover: hover) { .ppl-pick:hover .ppl-pic img, .ppl-card:hover .ppl-pick .ppl-pic img { scale: 1.025 !important; } }
+
+/* 232 The paper's dummy text columns: the gutters are cut out with a mask (so the real paper shows through, no pale
+   bars), and the type is a touch softer, closer to ink on newsprint. */
+.np .np-lines { background-image: none !important; position: relative; opacity: 1 !important; }
+.np .np-lines::before { content: ""; position: absolute; inset: 0; background: inherit; }
+.np .np-lines::before { background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='126' height='72' fill='%231d1b17'><rect x='0' y='1' width='11' height='2.8' rx='.7' opacity='.5'/><rect x='13.8' y='1' width='11' height='2.6' rx='.7' opacity='.64'/><rect x='28.0' y='1' width='4' height='2.8' rx='.7' opacity='.5'/><rect x='34.8' y='1' width='7' height='2.8' rx='.7' opacity='.5'/><rect x='44.199999999999996' y='1' width='13' height='2.6' rx='.7' opacity='.64'/><rect x='60.39999999999999' y='1' width='9' height='2.6' rx='.7' opacity='.64'/><rect x='71.8' y='1' width='6' height='2.8' rx='.7' opacity='.5'/><rect x='81.0' y='1' width='9' height='2.8' rx='.7' opacity='.5'/><rect x='93.2' y='1' width='16' height='2.4' rx='.7' opacity='.5'/><rect x='112.4' y='1' width='4' height='2.6' rx='.7' opacity='.5'/><rect x='0' y='7' width='11' height='2.8' rx='.7' opacity='.58'/><rect x='14.2' y='7' width='16' height='2.6' rx='.7' opacity='.58'/><rect x='33.4' y='7' width='16' height='2.8' rx='.7' opacity='.58'/><rect x='51.8' y='7' width='7' height='2.4' rx='.7' opacity='.5'/><rect x='61.199999999999996' y='7' width='9' height='2.4' rx='.7' opacity='.58'/><rect x='73.39999999999999' y='7' width='9' height='2.8' rx='.7' opacity='.58'/><rect x='85.19999999999999' y='7' width='11' height='2.6' rx='.7' opacity='.64'/><rect x='98.99999999999999' y='7' width='11' height='2.8' rx='.7' opacity='.58'/><rect x='113.19999999999999' y='7' width='4.800000000000011' height='2.6' rx='.7' opacity='.64'/><rect x='0' y='13' width='11' height='2.8' rx='.7' opacity='.64'/><rect x='13.4' y='13' width='13' height='2.6' rx='.7' opacity='.64'/><rect x='29.6' y='13' width='11' height='2.4' rx='.7' opacity='.64'/><rect x='43.8' y='13' width='6' height='2.8' rx='.7' opacity='.64'/><rect x='52.599999999999994' y='13' width='7' height='2.4' rx='.7' opacity='.5'/><rect x='62.39999999999999' y='13' width='16' height='2.8' rx='.7' opacity='.58'/><rect x='80.79999999999998' y='13' width='7' height='2.4' rx='.7' opacity='.58'/><rect x='90.19999999999999' y='13' width='4' height='2.6' rx='.7' opacity='.58'/><rect x='96.99999999999999' y='13' width='16' height='2.4' rx='.7' opacity='.5'/><rect x='0' y='19' width='13' height='2.8' rx='.7' opacity='.58'/><rect x='16.2' y='19' width='7' height='2.8' rx='.7' opacity='.5'/><rect x='25.6' y='19' width='7' height='2.4' rx='.7' opacity='.5'/><rect x='35.0' y='19' width='11' height='2.8' rx='.7' opacity='.5'/><rect x='48.4' y='19' width='9' height='2.6' rx='.7' opacity='.64'/><rect x='60.2' y='19' width='6' height='2.8' rx='.7' opacity='.5'/><rect x='69.0' y='19' width='7' height='2.6' rx='.7' opacity='.5'/><rect x='78.8' y='19' width='9' height='2.6' rx='.7' opacity='.64'/><rect x='90.6' y='19' width='13' height='2.8' rx='.7' opacity='.64'/><rect x='106.8' y='19' width='4' height='2.8' rx='.7' opacity='.64'/><rect x='113.6' y='19' width='4.400000000000006' height='2.8' rx='.7' opacity='.64'/><rect x='0' y='25' width='9' height='2.6' rx='.7' opacity='.64'/><rect x='11.8' y='25' width='11' height='2.6' rx='.7' opacity='.5'/><rect x='25.6' y='25' width='11' height='2.6' rx='.7' opacity='.5'/><rect x='39.400000000000006' y='25' width='11' height='2.8' rx='.7' opacity='.64'/><rect x='52.800000000000004' y='25' width='4' height='2.8' rx='.7' opacity='.64'/><rect x='59.6' y='25' width='9' height='2.6' rx='.7' opacity='.64'/><rect x='6' y='31' width='13' height='2.6' rx='.7' opacity='.64'/><rect x='21.8' y='31' width='4' height='2.8' rx='.7' opacity='.5'/><rect x='29.0' y='31' width='4' height='2.6' rx='.7' opacity='.58'/><rect x='36.2' y='31' width='9' height='2.6' rx='.7' opacity='.64'/><rect x='48.400000000000006' y='31' width='7' height='2.4' rx='.7' opacity='.58'/><rect x='57.800000000000004' y='31' width='7' height='2.6' rx='.7' opacity='.64'/><rect x='67.60000000000001' y='31' width='7' height='2.6' rx='.7' opacity='.5'/><rect x='77.00000000000001' y='31' width='11' height='2.8' rx='.7' opacity='.64'/><rect x='90.40000000000002' y='31' width='7' height='2.8' rx='.7' opacity='.5'/><rect x='100.60000000000002' y='31' width='16' height='2.6' rx='.7' opacity='.5'/><rect x='0' y='37' width='13' height='2.6' rx='.7' opacity='.64'/><rect x='16.2' y='37' width='4' height='2.4' rx='.7' opacity='.64'/><rect x='23.0' y='37' width='7' height='2.8' rx='.7' opacity='.5'/><rect x='32.8' y='37' width='16' height='2.4' rx='.7' opacity='.5'/><rect x='51.599999999999994' y='37' width='13' height='2.8' rx='.7' opacity='.5'/><rect x='67.8' y='37' width='9' height='2.6' rx='.7' opacity='.5'/><rect x='79.2' y='37' width='4' height='2.8' rx='.7' opacity='.5'/><rect x='86.0' y='37' width='16' height='2.8' rx='.7' opacity='.5'/><rect x='104.8' y='37' width='7' height='2.8' rx='.7' opacity='.5'/><rect x='115.0' y='37' width='3.0' height='2.8' rx='.7' opacity='.5'/><rect x='0' y='43' width='11' height='2.6' rx='.7' opacity='.58'/><rect x='13.8' y='43' width='13' height='2.6' rx='.7' opacity='.58'/><rect x='29.6' y='43' width='11' height='2.6' rx='.7' opacity='.5'/><rect x='43.400000000000006' y='43' width='6' height='2.4' rx='.7' opacity='.5'/><rect x='52.2' y='43' width='16' height='2.8' rx='.7' opacity='.64'/><rect x='71.0' y='43' width='11' height='2.8' rx='.7' opacity='.5'/><rect x='84.4' y='43' width='13' height='2.6' rx='.7' opacity='.64'/><rect x='100.60000000000001' y='43' width='11' height='2.6' rx='.7' opacity='.64'/><rect x='114.4' y='43' width='3.5999999999999943' height='2.4' rx='.7' opacity='.64'/><rect x='0' y='49' width='16' height='2.4' rx='.7' opacity='.5'/><rect x='18.4' y='49' width='16' height='2.8' rx='.7' opacity='.64'/><rect x='36.8' y='49' width='9' height='2.8' rx='.7' opacity='.5'/><rect x='48.199999999999996' y='49' width='9' height='2.8' rx='.7' opacity='.5'/><rect x='59.599999999999994' y='49' width='11' height='2.6' rx='.7' opacity='.5'/><rect x='73.8' y='49' width='4' height='2.8' rx='.7' opacity='.64'/><rect x='80.6' y='49' width='4' height='2.8' rx='.7' opacity='.5'/><rect x='87.39999999999999' y='49' width='6' height='2.6' rx='.7' opacity='.64'/><rect x='96.19999999999999' y='49' width='16' height='2.4' rx='.7' opacity='.58'/><rect x='114.6' y='49' width='3.4000000000000057' height='2.4' rx='.7' opacity='.64'/><rect x='0' y='55' width='16' height='2.6' rx='.7' opacity='.5'/><rect x='18.4' y='55' width='9' height='2.8' rx='.7' opacity='.64'/><rect x='30.2' y='55' width='4' height='2.6' rx='.7' opacity='.5'/><rect x='37.0' y='55' width='11' height='2.8' rx='.7' opacity='.64'/><rect x='50.8' y='55' width='4' height='2.6' rx='.7' opacity='.58'/><rect x='57.199999999999996' y='55' width='7.800000000000004' height='2.4' rx='.7' opacity='.5'/><rect x='0' y='61' width='4' height='2.4' rx='.7' opacity='.58'/><rect x='6.4' y='61' width='16' height='2.8' rx='.7' opacity='.5'/><rect x='25.6' y='61' width='11' height='2.6' rx='.7' opacity='.58'/><rect x='39.0' y='61' width='7' height='2.4' rx='.7' opacity='.58'/><rect x='48.8' y='61' width='13' height='2.6' rx='.7' opacity='.64'/><rect x='64.6' y='61' width='7' height='2.6' rx='.7' opacity='.5'/><rect x='74.39999999999999' y='61' width='9' height='2.4' rx='.7' opacity='.5'/><rect x='86.6' y='61' width='4' height='2.8' rx='.7' opacity='.64'/><rect x='93.39999999999999' y='61' width='16' height='2.4' rx='.7' opacity='.64'/><rect x='111.79999999999998' y='61' width='4' height='2.6' rx='.7' opacity='.58'/><rect x='6' y='67' width='16' height='2.8' rx='.7' opacity='.58'/><rect x='25.2' y='67' width='16' height='2.4' rx='.7' opacity='.64'/><rect x='44.0' y='67' width='4' height='2.6' rx='.7' opacity='.64'/><rect x='50.8' y='67' width='16' height='2.8' rx='.7' opacity='.58'/><rect x='69.6' y='67' width='13' height='2.6' rx='.7' opacity='.58'/><rect x='85.0' y='67' width='6' height='2.4' rx='.7' opacity='.64'/><rect x='93.8' y='67' width='13' height='2.8' rx='.7' opacity='.5'/><rect x='109.6' y='67' width='6' height='2.6' rx='.7' opacity='.5'/></svg>") 0 0 / calc(100% / var(--c)) auto !important; -webkit-mask: linear-gradient(90deg, #000 calc(100% - 12px), transparent 0) 0 0 / calc(100% / var(--c)) 100%; mask: linear-gradient(90deg, #000 calc(100% - 12px), transparent 0) 0 0 / calc(100% / var(--c)) 100%; opacity: 0.78; mix-blend-mode: multiply; }
+
+/* 233 About 01 moves with the scroll: the green line fills to --hp, the blue drop rides its tip, and each step comes into
+   full focus as the line reaches its medallion (the same scroll-led pace as the home sections). */
+.how-line { background: rgba(14, 34, 53, 0.14) !important; overflow: visible; }
+.how-line::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--hp, 1) * 100%); background: linear-gradient(90deg, #4f7a1e 0%, #4f7a1e calc(100% - 70px), #0d63c9 100%); border-radius: 2px; }
+.how-drop { left: calc(var(--hp, 1) * 100%) !important; transition: none; }
+.how-steps li > :is(.how-step, h3, p) { transition: opacity 0.6s var(--ease), color 0.6s var(--ease); }
+.how-steps li:not(.on) > :is(.how-step, h3, p) { opacity: 0.42; }
+.how-steps li .how-ico { transition: color 0.6s var(--ease), box-shadow 0.6s var(--ease), scale 0.6s var(--ease); }
+.how-steps li:not(.on) .how-ico { color: rgba(14, 34, 53, 0.38) !important; box-shadow: 0 6px 14px -10px rgba(14, 34, 53, 0.3), inset 0 0 0 1px rgba(14, 34, 53, 0.08); scale: 0.94; }
+.how-steps li.on .how-ico { color: #4f7a1e !important; }
+.how-steps li:nth-child(4) h3 { font-style: normal; color: #0e2235; }
+.how-steps li:nth-child(4) p { color: #1f2d3b; }
+@media (max-width: 900px) { .how-steps li:not(.on) > :is(.how-step, h3, p) { opacity: 1; } .how-steps li:not(.on) .how-ico { color: #4f7a1e !important; scale: 1; } }

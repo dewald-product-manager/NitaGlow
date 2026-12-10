@@ -61,7 +61,7 @@ export function initSectionIndex(): Cleanup {
   if (!window.matchMedia('(min-width: 1100px) and (hover: hover)').matches) return () => {};
 
   const items: { section: HTMLElement; num: string; text: string }[] = [];
-  page.querySelectorAll<HTMLElement>('.sec-label').forEach((label) => {
+  page.querySelectorAll<HTMLElement>('.sec-label, .ww-label, .ppl-label').forEach((label) => {
     const b = label.querySelector('b');
     const section = label.closest('section');
     if (!b || !section) return;

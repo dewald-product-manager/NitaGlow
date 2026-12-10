@@ -12,7 +12,7 @@ const row = order.map((s) => people.find((p) => p.slug === s)!);
 
 /**
  * "The people", set as an editorial spread: the five portraits on a slate studio colour, and a profile beside them that
- * shows whichever portrait is selected, under a curved banner of the selected person's backdrop. The names, roles and biographies
+ * shows whichever portrait is selected, under a curved banner where the rock of 03 runs on. The names, roles and biographies
  * are the same as everywhere else on the site.
  */
 export function PeopleSpread({ num = '04', id, foot }: { num?: string; id?: string; foot?: ReactNode } = {}) {
@@ -21,11 +21,10 @@ export function PeopleSpread({ num = '04', id, foot }: { num?: string; id?: stri
   const [first, ...rest] = p.name.split(' ');
   return (
     <section className="ppl" id={id} aria-labelledby="ppl-h">
-      {/* the curved banner at the top right shows the selected person's own backdrop, cross-fading as the choice changes */}
-      <div className="ppl-land ppl-land-bg" aria-hidden="true" style={{ '--mask': `url(${asset('/assets/img/people-land.webp')})` } as CSSProperties}>
-        {row.map((m, i) => (
-          <i key={m.slug} className={i === sel ? 'on' : undefined} style={{ backgroundImage: `url(${asset(`/assets/img/scene-${m.slug}.webp`)})` }} />
-        ))}
+      {/* the curved banner at the top right carries on the rock from the foot of 03: the same rock face, matched at the
+          section edge so it runs on as one stone */}
+      <div className="ppl-land ppl-land-rock" aria-hidden="true" style={{ '--mask': `url(${asset('/assets/img/people-land.webp')})`, '--rock': `url(${asset('/assets/img/ppl-rock.webp')})` } as CSSProperties}>
+        <i />
       </div>
       <div className="ppl-inner">
         <div className="ppl-main">
