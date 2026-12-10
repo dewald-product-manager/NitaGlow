@@ -44,19 +44,19 @@ void main(){
        masses remain; the sharp sample adds texture inside them */
     float c0=0.;for(int i=0;i<8;i++){float an=float(i)*.785398;c0+=texture(C,euv(cg+vec2(cos(an),sin(an))*br),1.).r;}c0=c0*.0833+texture(C,euv(cg),1.).r*.3333;
     float c1=texture(C,euv(cg)).r;
-    float lo=mix(.22,.36,hi)+.1*smoothstep(-.5,-1.,g.y);float cm=mix(c0,c1,.62);float cl=pow(smoothstep(lo,lo+.62,cm),1.6)*mix(.82,.62,hi);
+    float lo=mix(.22,.36,hi)+.1*smoothstep(-.5,-1.,g.y);float cm=mix(c0,c1,.62);float cl=smoothstep(lo-.08,lo+.74,mix(c1,c0,.25))*mix(.62,.44,hi);cl*=cl*(3.-2.*cl);
     float csh=smoothstep(lo,lo+.95,texture(C,euv(cg+vec2(.006,-.004)),2.).r)*(1.-.4*hi);
     /* self-shadow: cloud thicker on the side away from the sun is a touch darker */
     float cself=clamp(texture(C,euv(cg-vec2(.0035,-.0025)),1.2).r-c0,0.,1.);
     float d=dot(nb,L),day=smoothstep(-.08,.30,d);float dn=dot(n,L);
     vec3 H=normalize(L-rd);float fr0=pow(1.-max(dot(n,-rd),0.),5.);
-    float glint=pow(max(dot(n,H),0.),180.)*water*(.6+2.*fr0)*smoothstep(-.05,.2,dn);
+    float glint=pow(max(dot(n,H),0.),420.)*water*(.4+1.2*fr0)*smoothstep(-.05,.2,dn);
     float sadc=m.r*hi,nam=m.g*hi;
     vec3 base=mix(mix(vec3(dot(alb,vec3(.3,.59,.11))),alb,.86)*vec3(1.05,1.01,.93),alb*vec3(.5,.66,.9)*.66,water);
     base=mix(base,mix(vec3(dot(alb,vec3(.3,.59,.11))),alb,.6)*.78,hi*(1.-m.r)*(1.-water)*.6);
     base=mix(base,base*vec3(1.03,1.02,.98)*1.04,sadc*.6);
     vec3 lit=base*(.025+1.15*day)*(1.-.55*csh*day);
-    lit+=vec3(1.,.95,.86)*glint*.9+vec3(.55,.7,.9)*pow(max(dot(n,H),0.),12.)*water*.1*day;
+    lit+=vec3(1.,.95,.86)*glint*.1+vec3(.55,.7,.9)*pow(max(dot(n,H),0.),40.)*water*.025*day;
     /* a warm band along the terminator */
     lit+=vec3(.35,.12,.03)*smoothstep(.25,0.,abs(dn-.02))*.12*alb;
     /* borders as fine anti-aliased contours of the masks: a hairline gold edge round SADC with a faint halo, a lit line round

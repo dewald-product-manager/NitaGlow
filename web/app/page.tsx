@@ -13,6 +13,7 @@ import { WorkWithUs } from '@/components/WorkWithUs';
 import { PeopleSpread } from '@/components/PeopleSpread';
 import { Newspaper } from '@/components/Newspaper';
 import { coverage } from '@/components/Press';
+import { HeroInside, ORIBI_FIG } from '@/components/HeroInside';
 import { asset, siteUrl } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -81,15 +82,11 @@ export default function Page() {
           <figure className="hero-oribi" aria-hidden="true">
             <img src={asset('/assets/img/oribi-engraving.webp')} srcSet={`${asset('/assets/img/oribi-engraving-900.webp')} 1000w, ${asset('/assets/img/oribi-engraving.webp')} 2000w`} sizes="34vw" alt="" width={2000} height={2763} loading="lazy" decoding="async" />
           </figure>
-          <aside className="hero-inside" aria-label="Inside the project">
-            <h2>Inside the project</h2>
-            <ol>
-              <li><a href="#proof"><span className="n">01</span><div><b>Import substitution</b><em>Turning import dependence into local production</em></div></a></li>
-              <li><a href="#farm"><span className="n">02</span><div><b>The Okahandja farm</b><em>Our operating proof point</em></div></a></li>
-              <li><a href="#next"><span className="n">03</span><div><b>What&apos;s next</b><em>Potato processing and fish-feed production</em></div></a></li>
-            </ol>
-            <p className="hero-fig">Fig. 1&nbsp;&nbsp;The oribi (<i>Ourebia ourebi</i>), a symbol of agility and resilience across southern Africa.</p>
-          </aside>
+          <HeroInside title="Inside the project" fig={ORIBI_FIG} items={[
+            { href: '#proof', title: 'Import substitution', note: 'Turning import dependence into local production' },
+            { href: '#farm', title: 'The Okahandja farm', note: 'Our operating proof point' },
+            { href: '#next', title: "What's next", note: 'Potato processing and fish-feed production' },
+          ]} />
         </div>
         <div className="scroll-cue" aria-hidden="true">Scroll to explore</div>
       </section>

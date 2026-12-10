@@ -7,6 +7,7 @@ import { Arrow } from '@/components/Arrow';
 import { NextUp } from '@/components/NextUp';
 import { MilestoneIcon } from '@/components/MilestoneIcon';
 import { asset } from '@/lib/site';
+import { HeroInside, ORIBI_FIG } from '@/components/HeroInside';
 
 export const metadata: Metadata = {
   title: "About: a collective of investors and operators | Oribi",
@@ -23,6 +24,12 @@ export default function Page() {
           <h1 className="reveal" style={{ "--d": ".08s" }}>A collective of investors <em>and operators.</em></h1>
           <p className="lede reveal" style={{ "--d": ".16s" }}>Oribi brings together people from finance, farming, energy and business structuring. We find food Namibia imports that it could produce or process at home, and we build and run the operations that replace it.</p>
         </div>
+        <HeroInside className="page-inside" title="On this page" fig={ORIBI_FIG} items={[
+          { href: '#how', title: 'How the collective works', note: 'One method, four steps' },
+          { href: '#people', title: 'The people behind Oribi', note: 'Finance, structuring, farming and energy, at one table' },
+          { href: '#partners', title: 'Partners in the collective', note: 'Two partners, at the table from the start' },
+          { href: '#timeline', title: 'Timeline', note: 'Three years in, and just getting started' },
+        ]} />
       </section>
       <section className="section" id="how">
         <div className="wrap">
@@ -60,7 +67,7 @@ export default function Page() {
           <p className="reveal narrow" style={{ marginTop: "32px" }}>The first project is the Okahandja farm, one of the largest aquaponics facilities in Africa, with 9,800 m² under cover. It began supplying Namibian retailers in late 2023. Potato processing and fish feed production are in development. <Link href="/projects">See the projects.</Link></p>
         </div>
       </section>
-      <section className="section tint">
+      <section className="section tint" id="people">
         <div className="wrap">
           <div className="sec-label reveal"><b>02</b> The people behind Oribi</div>
           <h2 className="reveal" style={{ maxWidth: "22ch" }}>Finance, structuring, farming and energy, <em>at one table.</em></h2>
@@ -125,7 +132,7 @@ export default function Page() {
           <p className="by reveal" style={{ "--d": ".12s" }}>Oribi Collective</p>
         </div>
       </section>
-      <section className="section">
+      <section className="section" id="timeline">
         <div className="wrap">
           <div className="sec-label reveal"><b>04</b> Timeline</div>
           <h2 className="reveal">Three years in, <em>and just getting started.</em></h2>
