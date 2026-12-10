@@ -7339,3 +7339,31 @@ div.rm.rm-v2 .rm-stops li.now .rm-lab::after { background: linear-gradient(90deg
 .press-sec .pt-index a:is(:hover, :focus-visible) { color: var(--navy) !important; }
 .np.live .np-story a { grid-template-rows: auto auto auto auto !important; align-content: start; }
 .np .np-story .np-go { margin-top: 6px; }
+
+/* 221 About hero = the home hero with the film off. Section 143 made .hero-ed a size container and measured the ring with 100cqh, which
+   comes out as 0 here, so the glow collapsed; and `.he-oribi::after { display: none }` also hid the new ring, because .he-bg and .he-oribi
+   are the same element. About now takes the home film-off numbers one for one: same height, same navy, ring D = min(40vw, 620px), the oribi
+   at 84% of the hero standing on the bottom edge, caption top right. Scoped to About, so the other heroes are untouched. -------------------- */
+@media (min-width: 861px) {
+  .page-hero.hero-ed:has(.he-oribi) { container-type: normal; min-height: clamp(620px, 88svh, 900px); padding-bottom: clamp(56px, 8vh, 96px); background: radial-gradient(70% 90% at 76% 52%, #0c3766 0%, #05213f 48%, #020d1b 100%) !important; }
+  .page-hero.hero-ed:has(.he-oribi) h1 { max-width: 14ch; font-size: clamp(2.8rem, 5.4vw, 5.4rem); }
+  .page-hero.hero-ed:has(.he-oribi) .lede { max-width: 50ch !important; margin: 24px 0 0; }
+  .page-hero.hero-ed .he-bg.he-oribi { --R: max(1vw, calc(50vw - 690px)); --D: min(40vw, 620px); }
+  .page-hero.hero-ed .he-bg.he-oribi .he-glow { right: calc(var(--R) - var(--D) * 0.35) !important; top: calc(50% + var(--header) / 2) !important; bottom: auto !important; width: calc(var(--D) * 1.7) !important; translate: 0 -50% !important; }
+  .page-hero.hero-ed .he-bg.he-oribi::after { display: block !important; content: ""; position: absolute; z-index: 0; right: var(--R); top: calc(50% + var(--header) / 2); width: var(--D); aspect-ratio: 1; translate: 0 -50%; border-radius: 50%; border: 1px solid rgba(212, 176, 104, 0.38); box-shadow: 0 0 0 14px rgba(212, 176, 104, 0.04), inset 0 0 0 30px rgba(212, 176, 104, 0.025), 0 0 80px rgba(212, 176, 104, 0.08); }
+  .page-hero.hero-ed .he-bg.he-oribi .he-animal { z-index: 1; right: calc(var(--R) + var(--D) * 0.04) !important; bottom: 0 !important; height: min(84%, calc(100% - var(--header) - 90px)) !important; max-width: calc(var(--D) * 1.02) !important; -webkit-mask-image: linear-gradient(180deg, #000 82%, transparent 100%) !important; mask-image: linear-gradient(180deg, #000 82%, transparent 100%) !important; -webkit-mask-composite: source-over !important; mask-composite: add !important; filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.35)); }
+  .page-hero.hero-ed .he-bg.he-oribi .he-cap { z-index: 1; }
+  .page-hero.hero-ed .he-bg.he-oribi .he-cap b { font: 500 0.78rem/1 var(--font); letter-spacing: 0.38em; text-transform: uppercase; }
+  .page-hero.hero-ed .he-bg.he-oribi .he-cap em { font: italic 300 1rem/1 var(--serif); }
+}
+@media (max-width: 860px) {
+  .page-hero.hero-ed:has(.he-oribi) { background: radial-gradient(70% 90% at 76% 52%, #0c3766 0%, #05213f 48%, #020d1b 100%) !important; }
+  .page-hero.hero-ed .he-bg.he-oribi .he-glow { display: none; }
+  .page-hero.hero-ed .he-bg.he-oribi .he-animal { opacity: 0.5 !important; }
+  .page-hero.hero-ed .he-bg.he-oribi::after { display: block !important; content: ""; position: absolute; inset: 0; width: auto; aspect-ratio: auto; translate: none; border: 0; border-radius: 0; box-shadow: none; animation: none; z-index: 2; background: linear-gradient(180deg, transparent 0%, transparent 30%, rgba(3, 22, 44, 0.6) 48%, rgba(3, 22, 44, 0.92) 70%); }
+}
+@media (min-width: 861px) {
+  /* the copy keeps clear of the ring at every width: the heading sets in three lines, the lede stops short of the circle */
+  .page-hero.hero-ed:has(.he-oribi) h1 { max-width: 10.5ch !important; text-wrap: balance; }
+  .page-hero.hero-ed:has(.he-oribi) .lede { max-width: min(44ch, calc(100vw - max(1vw, calc(50vw - 690px)) - min(40vw, 620px) - max(var(--gutter), calc(50vw - 690px)) - 48px)) !important; }
+}
