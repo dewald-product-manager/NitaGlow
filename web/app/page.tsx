@@ -12,6 +12,7 @@ import { ShelvesSpread } from "@/components/Partners";
 import { WorkWithUs } from '@/components/WorkWithUs';
 import { PeopleSpread } from '@/components/PeopleSpread';
 import { Newspaper } from '@/components/Newspaper';
+import { coverage } from '@/components/Press';
 import { asset, siteUrl } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -182,12 +183,21 @@ export default function Page() {
       <ShelvesSpread />
       <WorkWithUs />
       <PeopleSpread />
-      <section className="section tint" id="press">
+      <section className="section tint press-sec" id="press">
         <div className="wrap">
           <div className="sec-label reveal"><b>05</b> In the press</div>
-          <div className="p-head">
-            <h2 className="reveal">What the trade has <em>written about us.</em></h2>
-            <p className="reveal" style={{ "--d": ".08s" }}>Independent coverage of the farm and of the plans for the next projects, from the horticulture and farming press.</p>
+          <div className="press-top">
+            <div className="pt-head">
+              <h2 className="reveal">What the trade has <em>written about us.</em></h2>
+              <p className="reveal" style={{ "--d": ".08s" }}>Independent coverage of the farm and of the plans for the next projects, from the horticulture and farming press.</p>
+              <span className="pt-rule" aria-hidden="true" />
+            </div>
+            <ol className="pt-index reveal" style={{ "--d": ".14s" }} aria-label="The four reports">
+              {coverage.map((c, i) => (
+                <li key={c.url}><a href={c.url} target="_blank" rel="noopener"><b>{String(i + 1).padStart(2, "0")}</b><span><small>{c.pub} · {c.when}</small>{c.title}</span></a></li>
+              ))}
+            </ol>
+            <p className="pt-count reveal" style={{ "--d": ".2s" }}><b>{coverage.length}</b><span>independent reports, each one linked to the original.</span></p>
           </div>
           <Newspaper />
           <p className="reveal" style={{ marginTop: "28px" }}><Link className="clink" href="/resources"><span>All coverage, plus our own articles</span><Arrow /></Link></p>

@@ -12,16 +12,22 @@ function Lines({ n, cols = 2 }: { n: number; cols?: number }) {
   return <span className="np-lines" aria-hidden="true" style={{ '--n': n, '--c': cols } as CSSProperties} />;
 }
 
-function Story({ i, lead = false }: { i: number; lead?: boolean }) {
+/* A headline set in two tones: the first half upright, the rest in italic blue, as in a magazine spread. */
+function Split({ text }: { text: string }) {
+  const w = text.split(' ');
+  const k = Math.ceil(w.length / 2);
+  return <>{w.slice(0, k).join(' ')} <em>{w.slice(k).join(' ')}</em></>;
+}
+
+function Story({ i, lead = false, compact = false }: { i: number; lead?: boolean; compact?: boolean }) {
   const c = coverage[i];
   return (
-    <article className={`np-story${lead ? ' lead' : ''}`}>
+    <article className={`np-story${lead ? ' lead' : ''}${compact ? ' compact' : ''}`}>
       <a href={c.url} target="_blank" rel="noopener">
         <span className="np-src"><b>{c.pub}</b><span>{c.when}</span></span>
-        <h3>{c.title}</h3>
+        <h3>{lead ? <Split text={c.title} /> : c.title}</h3>
         <span className="np-ph"><img src={asset(c.img)} alt={c.alt} width={1200} height={750} loading="lazy" decoding="async" /></span>
-        <Lines n={lead ? 9 : 6} cols={lead ? 3 : 2} />
-        <span className="np-go">Read at {c.pub}</span>
+        <span className="np-go">Read at {c.pub}<i aria-hidden="true">→</i></span>
       </a>
     </article>
   );
@@ -42,7 +48,7 @@ function Cover() {
       <div className="np-ear"><span>Collected coverage</span><span>Okahandja, Namibia</span></div>
       <p className="np-mast">In the Press</p>
       <div className="np-rule"><span>Reports on Oribi from the farming and horticulture press</span><span>{coverage.length} reports</span></div>
-      <p className="np-head">{coverage[0].title}</p>
+      <p className="np-head"><Split text={coverage[0].title} /></p>
       <span className="np-ph big"><img src={asset(coverage[0].img)} alt="" width={1200} height={750} loading="lazy" decoding="async" /></span>
       <div className="np-teasers">
         {coverage.slice(1).map((c) => (
@@ -55,8 +61,8 @@ function Cover() {
 }
 
 export function Newspaper({ supplement = false }: { supplement?: boolean }) {
-  const left = <Page n="2" head="In the Press"><Story i={0} lead /><Story i={1} /></Page>;
-  const right = <Page n="3" head="In the Press"><Story i={2} /><Story i={3} lead /></Page>;
+  const left = <Page n="04" head="In the Press"><Story i={0} lead /><Story i={1} compact /></Page>;
+  const right = <Page n="05" head="In the Press" cls="np-right"><Story i={2} /><Story i={3} lead /></Page>;
   const insert = (
     <div className="np-page np-tech">
       <div className="np-pad">

@@ -1,20 +1,24 @@
+'use client';
+
 import Link from 'next/link';
+import { useState } from 'react';
 import type { CSSProperties } from 'react';
 import { Arrow } from './Arrow';
 import { people, tidy } from './Team';
 import { asset } from '@/lib/site';
 
-const slugs = ['willem-bodenstein', 'ryno-postma', 'ian-matthews', 'jan-conradie'];
-const row = slugs.map((s) => people.find((p) => p.slug === s)!);
-const feat = people.find((p) => p.slug === 'stuart-batchelor')!;
+const order = ['willem-bodenstein', 'ryno-postma', 'ian-matthews', 'jan-conradie', 'stuart-batchelor'];
+const row = order.map((s) => people.find((p) => p.slug === s)!);
 
 /**
- * "The people", set as an editorial spread: four management portraits on a slate studio colour, and the energy partner
- * as a featured profile that runs off the right edge, under a landscape with a curved lower edge. The names, roles and
- * the energy partner's text are the same as everywhere else on the site.
+ * "The people", set as an editorial spread: the five portraits on a slate studio colour, and a profile beside them that
+ * shows whichever portrait is selected, under a landscape with a curved lower edge. The names, roles and biographies
+ * are the same as everywhere else on the site.
  */
 export function PeopleSpread() {
-  const [first, ...rest] = feat.name.split(' ');
+  const [sel, setSel] = useState(0);
+  const p = row[sel];
+  const [first, ...rest] = p.name.split(' ');
   return (
     <section className="ppl" aria-labelledby="ppl-h">
       <img className="ppl-land" src={asset('/assets/img/people-land.webp')} alt="" aria-hidden="true" width={1400} height={377} loading="lazy" decoding="async" />
@@ -25,28 +29,30 @@ export function PeopleSpread() {
             <h2 className="reveal" id="ppl-h"><span>A collective of</span> <em><span>investors and</span> <span>operators.</span></em></h2>
             <p className="reveal" style={{ '--d': '.08s' } as CSSProperties}>Finance, structuring, energy and growing, brought together in Agtech Management Trust, the management collective behind Oribi.</p>
           </div>
-          <ul className="ppl-team">
-            {row.map((p, i) => (
-              <li className="ppl-card reveal" key={p.slug} style={{ '--d': `${i * 0.08}s` } as CSSProperties}>
-                <span className="ppl-pic"><img src={asset(`/assets/img/cut-${p.slug}.webp`)} alt={`Portrait of ${p.name}, ${p.role}`} width={820} height={983} loading="lazy" decoding="async" /></span>
-                <span className="ppl-role">{p.role}</span>
-                <h3>{p.name}</h3>
+          <ul className="ppl-team" aria-label="Choose a person to read about">
+            {row.map((m, i) => (
+              <li className="ppl-card reveal" key={m.slug} style={{ '--d': `${i * 0.06}s` } as CSSProperties}>
+                <button type="button" className={`ppl-pick${i === sel ? ' on' : ''}`} aria-pressed={i === sel} aria-controls="ppl-feat" onClick={() => setSel(i)}>
+                  <span className="ppl-pic"><img src={asset(`/assets/img/cut-${m.slug}.webp`)} alt="" width={820} height={983} loading="lazy" decoding="async" /></span>
+                  <span className="ppl-role">{m.role}</span>
+                  <span className="ppl-name">{m.name}</span>
+                </button>
               </li>
             ))}
           </ul>
         </div>
 
-        <aside className="ppl-feat reveal" aria-label={`${feat.role}: ${feat.name}`}>
-          <div className="ppl-ftext">
-            <p className="ppl-role">{feat.role}</p>
+        <aside className="ppl-feat reveal" id="ppl-feat" aria-live="polite" aria-label={`${p.role}: ${p.name}`}>
+          <div className="ppl-ftext" key={`t-${p.slug}`}>
+            <p className="ppl-role">{p.role}</p>
             <h3>{first} <em>{rest.join(' ')}</em></h3>
             <i className="ppl-bar" aria-hidden="true" />
-            <p className="ppl-bio">{tidy(feat.bio)}</p>
+            <p className="ppl-bio">{tidy(p.bio)}</p>
             <Link className="ppl-link" href="/about"><span>Who we are and how we work</span><Arrow /></Link>
           </div>
-          <figure className="ppl-fpic">
-            <i style={{ backgroundImage: `url(${asset('/assets/img/bg-stuart-batchelor.webp')})` }} aria-hidden="true" />
-            <img src={asset('/assets/img/cut-stuart-batchelor.webp')} alt={`Portrait of ${feat.name}, ${feat.role}`} width={820} height={983} loading="lazy" decoding="async" />
+          <figure className="ppl-fpic" key={`f-${p.slug}`}>
+            <i style={{ backgroundImage: `url(${asset(`/assets/img/bg-${p.slug}.webp`)})` }} aria-hidden="true" />
+            <img src={asset(`/assets/img/cut-${p.slug}.webp`)} alt={`Portrait of ${p.name}, ${p.role}`} width={820} height={983} decoding="async" />
           </figure>
         </aside>
       </div>
