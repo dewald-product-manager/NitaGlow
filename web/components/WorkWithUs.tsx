@@ -100,6 +100,8 @@ export function WorkWithUs() {
           <p className="ww-sr" aria-live="polite">{cards[a].title}, {a + 1} of {n}</p>
         </div>
       </div>
+      {/* the arch of the people section below, carried on to the left edge as one curve */}
+      <i className="ww-join" aria-hidden="true" style={{ '--join': `url(${asset('/assets/img/join-rock.svg')})` } as CSSProperties} />
     </section>
   );
 }

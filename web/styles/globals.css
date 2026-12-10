@@ -7637,3 +7637,106 @@ body.stage-next .sec-index.show { opacity: 1 !important; visibility: visible !im
     -24px 30px 18px -4px rgba(40, 28, 12, calc(0.28 * var(--open, 0))),
     -50px 64px 56px -6px rgba(40, 28, 12, calc(0.16 * var(--open, 0))) !important;
 }
+
+/* 238 The hero section panel, clearer: each number in a small gold-ringed badge, titles in full white, notes brighter,
+   rules a touch firmer, and a soft highlight on hover */
+.hero-inside li a { align-items: flex-start !important; gap: 14px !important; border-radius: 10px; transition: background 0.3s var(--ease); }
+.hero-inside li a .n { flex: none; display: grid !important; place-items: center; width: 30px; height: 30px; margin-top: -3px; border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(217, 168, 74, 0.7); background: rgba(217, 168, 74, 0.1);
+  font: 600 0.72rem/1 var(--font) !important; font-style: normal !important; letter-spacing: 0.04em; color: #f0c977 !important; opacity: 1 !important; }
+.hero-inside li a b { color: #fff !important; opacity: 1 !important; }
+.hero-inside li a em { color: rgba(244, 238, 226, 0.82) !important; opacity: 1 !important; }
+.hero-inside li { border-color: rgba(255, 255, 255, 0.16) !important; }
+.hero-inside h2 { color: #fff !important; opacity: 1 !important; }
+@media (hover: hover) { .hero-inside li a:hover .n { background: #f0c977; color: #0b2540 !important; box-shadow: none; } }
+
+/* 239 The join: the arch's curve carried on to the left edge, so the section above meets the people section along
+   one unbroken curve instead of a straight line. The curve leaves the arch at the arch's own slope. */
+.ww-join, .how-join { position: absolute; z-index: 1; left: 0; bottom: -1px; right: min(54vw, 1000px); height: 141px; pointer-events: none;
+  background: var(--join) right bottom / 2400px 141px no-repeat; }
+.how-ed { position: relative; }
+@media (max-width: 860px) { .ww-join, .how-join { display: none; } }
+
+/* About 03 and 04 numbered like 01 and 02; on the navy section, in light ink */
+.navy .how-label b { color: #c8e86a; }
+.navy .how-label i { background: rgba(200, 232, 106, 0.5) !important; }
+.navy .how-label span { color: rgba(244, 239, 228, 0.78); }
+
+/* 240 About 01's step line moves without jitter: the fill scales and the drop slides on the compositor */
+.how-line::before { width: 100% !important; transform: scaleX(var(--hp, 1)); transform-origin: 0 50%; will-change: transform;
+  background: linear-gradient(90deg, #4f7a1e 0%, #4f7a1e 88%, #0d63c9 100%) !important; }
+.how-drop { left: 0 !important; transform: translate3d(var(--hx, 0px), 0, 0); will-change: transform; transition: none !important; }
+/* room under the note for the curve that carries the people arch on to the left edge */
+.how-ed { padding-bottom: calc(clamp(64px, 8vw, 120px) + 90px) !important; }
+/* the rock of 03 carries no shading of its own at the section's foot, so it meets the banner's rock in one tone */
+.ww::after { display: none !important; }
+/* About: the arch's shadow stays under its own curve and does not spill past its left end, where the join takes over */
+.ppl-land.ppl-land-flow { clip-path: inset(0 -40px -80px 0); }
+/* the About join runs 50px on into the people section, so its shadow fades out there instead of stopping at the edge */
+.how-ed { overflow-x: clip !important; overflow-y: visible !important; }
+.how-join { bottom: -50px; height: 191px; background-size: 2400px 191px; z-index: 2; }
+
+/* 241 Roadmap pills as real cards: a solid dark fill with a fine rim and a lift, the selected one lit, and the
+   note card beside it on the same fill */
+div.rm.rm-v2.live .rm-project .rm-stops > li:not(.now) .rm-node {
+  background: linear-gradient(180deg, rgba(34, 46, 34, 0.94), rgba(18, 27, 19, 0.94)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  box-shadow: 0 12px 26px -12px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+div.rm.rm-v2.live .rm-project .rm-stops > li.seen:not(.now) .rm-node { border-color: rgba(200, 232, 106, 0.42) !important; }
+div.rm.rm-v2.live .rm-project .rm-stops > li.cur:not(.now) .rm-node {
+  background: linear-gradient(180deg, rgba(62, 82, 44, 0.97), rgba(36, 52, 28, 0.97)) !important;
+  border-color: #c8e86a !important;
+  box-shadow: 0 0 0 3px rgba(200, 232, 106, 0.18), 0 14px 30px -12px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important; }
+@media (hover: hover) { div.rm.rm-v2.live .rm-project .rm-stops > li:not(.now):hover .rm-node { border-color: rgba(200, 232, 106, 0.8) !important; } }
+div.rm.rm-v2.live .rm-project .rm-stops > li .rm-n { color: #f4efe4 !important; font-weight: 600 !important; }
+div.rm.rm-v2.live .rm-project .rm-stops > li.now .rm-n { color: #13210f !important; }
+div.rm.rm-v2.live .rm-project .rm-stops > li .rm-tip {
+  background: linear-gradient(180deg, rgba(30, 42, 30, 0.96), rgba(16, 24, 17, 0.96)) !important;
+  border: 1px solid rgba(200, 232, 106, 0.32) !important; box-shadow: 0 24px 48px -20px rgba(0, 0, 0, 0.8) !important; }
+
+/* 242 The selected portrait stands on the plain slate studio colour, without a photograph behind it */
+.ppl-fpic i { display: none !important; }
+
+/* The side index as clear glass: the page shows through, frosted, with a fine bright rim; the panel widens with the
+   label so the label stays inside it */
+.sec-index { background: linear-gradient(160deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04)) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(1.5) brightness(0.82) !important; backdrop-filter: blur(14px) saturate(1.5) brightness(0.82) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 16px 34px -18px rgba(0, 0, 0, 0.45) !important;
+  transition: opacity 0.6s var(--ease), padding 0.5s var(--ease) !important; }
+.sec-index a { text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45) !important; opacity: 0.8 !important; }
+.sec-index a:hover, .sec-index a[aria-current] { opacity: 1 !important; }
+.sec-index span { max-width: none !important; display: none; }
+.sec-index a:hover span, .sec-index a:focus-visible span { display: inline; }
+
+/* 243 Roadmap pills in light: cream cards with dark ink stand clear of the dark greenhouse photograph; the selected
+   one ringed in lime, the current step solid lime */
+div.rm.rm-v2.live .rm-project .rm-stops > li:not(.now) .rm-node {
+  background: linear-gradient(180deg, rgba(250, 247, 240, 0.97), rgba(232, 228, 214, 0.95)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.9) !important;
+  box-shadow: 0 12px 26px -12px rgba(0, 0, 0, 0.8) !important; }
+div.rm.rm-v2.live .rm-project .rm-stops > li:not(.now) .rm-n { color: #13210f !important; border-left-color: rgba(19, 33, 15, 0.18) !important; }
+div.rm.rm-v2.live .rm-project .rm-stops > li:not(.now) .rm-node .mi,
+div.rm.rm-v2.live .rm-project .rm-stops > li:not(.now) .rm-node .mi * { color: #2c5a14 !important; }
+div.rm.rm-v2.live .rm-project .rm-stops > li.cur:not(.now) .rm-node {
+  background: #fff !important; border-color: #c8e86a !important;
+  box-shadow: 0 0 0 4px rgba(200, 232, 106, 0.55), 0 14px 30px -12px rgba(0, 0, 0, 0.85) !important; }
+@media (hover: hover) { div.rm.rm-v2.live .rm-project .rm-stops > li:not(.now):hover .rm-node { background: #fff !important; } }
+
+/* 244 Roadmap: no growing on hover or selection; the pill is highlighted in place (fill and lime ring), nothing moves */
+div.rm.rm-v2.live .rm-project .rm-stops > li .rm-node,
+div.rm.rm-v2.live .rm-project .rm-stops > li:hover .rm-node,
+div.rm.rm-v2.live .rm-project .rm-stops > li.cur .rm-node,
+div.rm.rm-v2.live .rm-project .rm-stops > li.now .rm-node { transform: none !important; scale: 1 !important; translate: none !important; }
+div.rm.rm-v2.live .rm-project .rm-stops > li .rm-node .mi { transform: none !important; scale: 1 !important; }
+div.rm.rm-v2.live .rm-project .rm-stops > li:hover .rm-lab { transform: none !important; translate: none !important; }
+div.rm.rm-v2.live .rm-project .rm-stops > li.cur:not(.now) .rm-n { color: #13210f !important; }
+@media (hover: hover) { div.rm.rm-v2.live .rm-project .rm-stops > li:not(.now):hover .rm-node { border-color: #c8e86a !important; box-shadow: 0 0 0 3px rgba(200, 232, 106, 0.45), 0 12px 26px -12px rgba(0, 0, 0, 0.8) !important; } }
+
+/* 245 A clear divide between the roadmap and the shelves: the shelves rise as a panel with rounded top corners over the
+   foot of the dark roadmap, a warm rim of light along its top edge and a shadow cast up onto the dark */
+#next + .shelves { position: relative; z-index: 2; margin-top: -44px; border-radius: 44px 44px 0 0; overflow: hidden;
+  box-shadow: 0 -18px 40px -12px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 226, 180, 0.28); }
+#next + .shelves::after { content: ""; position: absolute; z-index: 5; left: 10%; right: 10%; top: 0; height: 1px; pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(232, 196, 130, 0.65), transparent); }
+@media (max-width: 760px) { #next + .shelves { margin-top: -28px; border-radius: 28px 28px 0 0; } }

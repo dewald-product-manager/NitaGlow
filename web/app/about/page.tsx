@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import type { CSSProperties } from 'react';
 import { HeroArt } from '@/components/HeroArt';
 import { CtaBand } from '@/components/CtaBand';
 import { PeopleSpread } from '@/components/PeopleSpread';
@@ -60,6 +61,7 @@ export default function Page() {
           </div>
           <p className="how-note reveal">The first project is the Okahandja farm, one of the largest aquaponics facilities in Africa, with 9,800 m² under cover. It began supplying Namibian retailers in late 2023. Potato processing and fish feed production are in development. <Link href="/projects">See the projects</Link>.</p>
         </div>
+        <i className="how-join" aria-hidden="true" style={{ '--join': `url(${asset('/assets/img/join-flow.svg')})` } as CSSProperties} />
       </section>
       <PeopleSpread num="02" id="people" land="flow" foot={<p>The farm is run day to day by its General Manager.<Link className="fn-link" href="/contact"><span>Contact details</span><span className="fn-arrow"><Arrow /></span></Link></p>} />
       <section className="section">
@@ -78,7 +80,7 @@ export default function Page() {
       </section>
       <section className="section navy" id="partners">
         <div className="wrap">
-          <div className="sec-label reveal"><b>03</b> Partners in the collective</div>
+          <p className="how-label reveal"><b>03</b><i aria-hidden="true" /><span>Partners in the collective</span></p>
           <div className="p-head">
             <h2 className="reveal">Two partners, at the table <em>from the start.</em></h2>
             <p className="reveal">Bravura brings structuring, governance and investor relationships. SolarSaver brings the energy. Both are part of the management collective through their principals.</p>
@@ -121,7 +123,7 @@ export default function Page() {
       </section>
       <section className="section" id="timeline">
         <div className="wrap">
-          <div className="sec-label reveal"><b>04</b> Timeline</div>
+          <p className="how-label reveal"><b>04</b><i aria-hidden="true" /><span>Timeline</span></p>
           <h2 className="reveal">Three years in, <em>and just getting started.</em></h2>
           <ol className="stepper">
             <li className="reveal" style={{ "--d": ".00s" }}>

@@ -107,18 +107,24 @@ export function initEffects(): Cleanup {
      comes into full focus as the line reaches its medallion */
   document.querySelectorAll<HTMLElement>('.how-steps').forEach((steps) => {
     const lis = Array.from(steps.querySelectorAll<HTMLElement>('ol > li'));
-    let raf = 0;
+    let raf = 0, cur = -1;
+    /* the line eases towards where the scroll says it should be, so a coarse wheel step glides instead of jumping;
+       the fill is scaled and the drop translated (no layout per frame) */
     const tick = () => {
       raf = 0;
       const r = steps.getBoundingClientRect(), vh = window.innerHeight;
-      const p = reduce ? 1 : Math.min(1, Math.max(0, (vh * 0.86 - r.top) / (vh * 0.62)));
-      steps.style.setProperty('--hp', p.toFixed(4));
+      const target = reduce ? 1 : Math.min(1, Math.max(0, (vh * 0.86 - r.top) / (vh * 0.62)));
+      cur = cur < 0 || reduce ? target : cur + (target - cur) * 0.14;
+      if (Math.abs(target - cur) < 0.0005) cur = target;
       const w = r.width;
+      steps.style.setProperty('--hp', cur.toFixed(4));
+      steps.style.setProperty('--hx', `${(cur * w).toFixed(1)}px`);
       lis.forEach((li) => {
         const ico = li.querySelector<HTMLElement>('.how-ico');
         const x = ico ? ico.getBoundingClientRect().left + ico.offsetWidth / 2 - r.left : 0;
-        li.classList.toggle('on', p * w >= x - 2);
+        li.classList.toggle('on', cur * w >= x - 2);
       });
+      if (cur !== target) raf = requestAnimationFrame(tick);
     };
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(tick); };
     window.addEventListener('scroll', onScroll, { passive: true });
