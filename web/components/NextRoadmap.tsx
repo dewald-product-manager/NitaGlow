@@ -156,6 +156,8 @@ export function NextRoadmap({ plain = false }: { plain?: boolean }) {
           })}
         </div>
       </div>
+      {/* a way past the long pinned roadmap, straight to the section after it */}
+      {!plain && <a className="rm-skip" href="#shelves"><span>Skip</span><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg></a>}
     </div>
   );
 }

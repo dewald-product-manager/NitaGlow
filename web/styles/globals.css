@@ -7740,3 +7740,50 @@ div.rm.rm-v2.live .rm-project .rm-stops > li.cur:not(.now) .rm-n { color: #13210
 #next + .shelves::after { content: ""; position: absolute; z-index: 5; left: 10%; right: 10%; top: 0; height: 1px; pointer-events: none;
   background: linear-gradient(90deg, transparent, rgba(232, 196, 130, 0.65), transparent); }
 @media (max-width: 760px) { #next + .shelves { margin-top: -28px; border-radius: 28px 28px 0 0; } }
+
+/* 246 The proof card's sweep line drawn finer */
+.pstage.live .pp-sweep path, .pstage.live .pp-edge path { stroke-width: 1px !important; vector-effect: non-scaling-stroke; }
+
+/* A skip arrow while the roadmap is pinned: bottom centre, clear glass, takes the reader on to the shelves */
+.rm-skip { position: fixed; z-index: 30; left: 50%; bottom: 26px; translate: -50% 12px; display: inline-flex; align-items: center; gap: 10px;
+  padding: 10px 16px 10px 20px; border-radius: 999px; text-decoration: none; color: #f4efe4;
+  font: 600 0.68rem/1 var(--font); letter-spacing: 0.22em; text-transform: uppercase;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.05));
+  -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28), 0 14px 30px -14px rgba(0, 0, 0, 0.6);
+  opacity: 0; pointer-events: none; transition: opacity 0.4s var(--ease), translate 0.4s var(--ease), background 0.3s; }
+.rm-skip svg { color: #c8e86a; animation: rmSkip 1.8s ease-in-out infinite; }
+body.stage-next .rm-skip { opacity: 1; translate: -50% 0; pointer-events: auto; }
+.rm-skip:hover { background: rgba(200, 232, 106, 0.22); }
+.rm-skip:focus-visible { outline: 2px solid #c8e86a; outline-offset: 3px; opacity: 1; pointer-events: auto; }
+@keyframes rmSkip { 0%, 100% { translate: 0 -2px; } 50% { translate: 0 3px; } }
+@media (prefers-reduced-motion: reduce) { .rm-skip svg { animation: none; } }
+
+/* 247 One curve from edge to edge: the arch and the join are cut from the same smooth function (a two-sided ease that
+   is continuous in slope and in curvature where they meet), and the join scales with the arch, so the line runs on
+   without a kink or a ripple at any width. Units: the arch's 1400-wide drawing, scaled by the arch's width (--bw). */
+.ww-join, .how-join { --bw: min(54vw, 1000px); right: var(--bw) !important; left: auto !important; width: calc(var(--bw) * 3000 / 1400) !important;
+  height: calc(var(--bw) * 182 / 1400 + 1px) !important; bottom: -1px !important; background-size: 100% 100% !important; background-position: right bottom !important; }
+.how-join { height: calc(var(--bw) * 252 / 1400 + 1px) !important; bottom: calc(var(--bw) * -70 / 1400 - 1px) !important; }
+
+/* About: the arch and the join carry no shadow, so the one curve reads as a single clean edge between the two tones */
+.ppl-land.ppl-land-flow { filter: none !important; clip-path: none !important; }
+/* About: the people section a shade warmer than the section above, so the curve between them reads clearly */
+.how-ed + .ppl { background: #f5ece0 !important; }
+
+/* 248 Press pages: hovering a story frames the whole story (masthead, headline, photograph and link) in one soft panel */
+.np .np-story { position: relative; }
+.np .np-story a { position: relative; isolation: isolate; }
+.np .np-story a::before { content: ""; position: absolute; z-index: -1; inset: -10px -12px; border-radius: 10px; pointer-events: none;
+  background: rgba(14, 34, 53, 0.045); box-shadow: inset 0 0 0 1px rgba(14, 34, 53, 0.22), 0 10px 26px -18px rgba(14, 34, 53, 0.5);
+  opacity: 0; transition: opacity 0.35s var(--ease); }
+.np .np-story a:is(:hover, :focus-visible)::before { opacity: 1; }
+.np .np-story a:focus-visible { outline: none; }
+
+/* 249 About 04, the timeline, set like 01: the same medallion line that fills with the scroll, serif steps, the date in
+   the step's place; no join curve below it */
+.how-ed.tl-ed { padding-bottom: clamp(64px, 8vw, 120px) !important; }
+.tl-ed .how-steps p a { color: #0d63c9; text-decoration: underline; text-underline-offset: 3px; }
+.tl-ed .how-top { display: block !important; }
+.tl-ed .how-top h2 { max-width: 18ch !important; }
+.tl-ed .how-top h2 em { display: inline; }

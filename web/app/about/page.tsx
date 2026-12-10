@@ -121,36 +121,32 @@ export default function Page() {
           <p className="by reveal" style={{ "--d": ".12s" }}>Oribi Collective</p>
         </div>
       </section>
-      <section className="section" id="timeline">
+      <section className="section how-ed tl-ed" id="timeline">
         <div className="wrap">
-          <p className="how-label reveal"><b>04</b><i aria-hidden="true" /><span>Timeline</span></p>
-          <h2 className="reveal">Three years in, <em>and just getting started.</em></h2>
-          <ol className="stepper">
-            <li className="reveal" style={{ "--d": ".00s" }}>
-              <span className="sp-art" aria-hidden="true"><MilestoneIcon name="truck" size={30} /></span>
-              <span className="tl-when">Late 2023</span>
-              <h3>Market entry</h3>
-              <p>Oribi begins supplying Namibian retailers.</p>
-            </li>
-            <li className="reveal" style={{ "--d": ".08s" }}>
-              <span className="sp-art" aria-hidden="true"><MilestoneIcon name="market" size={30} /></span>
-              <span className="tl-when">2025</span>
-              <h3>Run on data</h3>
-              <p>Production tracking begins in April 2025 across all six systems.</p>
-            </li>
-            <li className="reveal" style={{ "--d": ".16s" }}>
-              <span className="sp-art" aria-hidden="true"><MilestoneIcon name="check" size={30} /></span>
-              <span className="tl-when">2026</span>
-              <h3>Phase 1B</h3>
-              <p>The aquaponic growing area doubles; net house, seedling house and expanded packhouse added.</p>
-            </li>
-            <li className="reveal" style={{ "--d": ".24s" }}>
-              <span className="sp-art" aria-hidden="true"><MilestoneIcon name="grow" size={30} /></span>
-              <span className="tl-when">Next</span>
-              <h3>The next project</h3>
-              <p>Potato processing and fish feed production are in development. <Link href="/projects">See the projects.</Link></p>
-            </li>
-          </ol>
+          <div className="how-top">
+            <div>
+              <p className="how-label reveal"><b>04</b><i aria-hidden="true" /><span>Timeline</span></p>
+              <h2 className="reveal">Three years in, <em>and just getting started.</em></h2>
+            </div>
+          </div>
+          <div className="how-steps">
+            <span className="how-line" aria-hidden="true"><i className="how-drop" /></span>
+            <ol>
+              {([
+                ['truck', 'Late 2023', 'Market entry', <>Oribi begins supplying Namibian retailers.</>],
+                ['market', '2025', 'Run on data', <>Production tracking begins in April 2025 across all six systems.</>],
+                ['check', '2026', 'Phase 1B', <>The aquaponic growing area doubles; net house, seedling house and expanded packhouse added.</>],
+                ['grow', 'Next', 'The next project', <>Potato processing and fish feed production are in development. <Link href="/projects">See the projects.</Link></>],
+              ] as const).map(([ico, when, title, text], i) => (
+                <li key={title} className="reveal" style={{ "--d": `${i * 0.08}s` }}>
+                  <span className="how-ico" aria-hidden="true"><MilestoneIcon name={ico} size={30} /></span>
+                  <span className="how-step">{when}</span>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
       </section>
       <CtaBand image="tilapia-school.webp" label="Next step" title={<>Considering a role in the <em>next</em> project?</>} secondary={{ href: "/projects", label: "See the projects" }}>

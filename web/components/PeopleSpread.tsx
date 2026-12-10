@@ -23,7 +23,7 @@ export function PeopleSpread({ num = '04', id, foot, land = 'rock' }: { num?: st
     <section className="ppl" id={id} aria-labelledby="ppl-h">
       {/* the curved banner at the top right carries on the rock from the foot of 03: the same rock face, matched at the
           section edge so it runs on as one stone */}
-      <div className={`ppl-land ppl-land-rock${land === 'flow' ? ' ppl-land-flow' : ''}`} aria-hidden="true" style={{ '--mask': `url(${asset('/assets/img/people-land.webp')})`, '--rock': `url(${asset('/assets/img/ppl-rock.webp')})` } as CSSProperties}>
+      <div className={`ppl-land ppl-land-rock${land === 'flow' ? ' ppl-land-flow' : ''}`} aria-hidden="true" style={{ '--mask': `url(${asset('/assets/img/people-land.svg')})`, '--rock': `url(${asset('/assets/img/ppl-rock.webp')})` } as CSSProperties}>
         <i />
       </div>
       <div className="ppl-inner">
