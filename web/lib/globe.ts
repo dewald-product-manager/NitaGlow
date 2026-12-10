@@ -44,7 +44,7 @@ void main(){
        masses remain; the sharp sample adds texture inside them */
     float c0=0.;for(int i=0;i<8;i++){float an=float(i)*.785398;c0+=texture(C,euv(cg+vec2(cos(an),sin(an))*br),1.).r;}c0=c0*.0833+texture(C,euv(cg),1.).r*.3333;
     float c1=texture(C,euv(cg)).r;
-    float lo=mix(.2,.38,hi)+.1*smoothstep(-.5,-1.,g.y);float cl=pow(smoothstep(lo-.04,lo+.72,c0),1.25)*(.6+.4*smoothstep(.1,.8,c1))*mix(.9,.78,hi);
+    float lo=mix(.22,.36,hi)+.1*smoothstep(-.5,-1.,g.y);float cm=mix(c0,c1,.62);float cl=pow(smoothstep(lo,lo+.62,cm),1.6)*mix(.82,.62,hi);
     float csh=smoothstep(lo,lo+.95,texture(C,euv(cg+vec2(.006,-.004)),2.).r)*(1.-.4*hi);
     /* self-shadow: cloud thicker on the side away from the sun is a touch darker */
     float cself=clamp(texture(C,euv(cg-vec2(.0035,-.0025)),1.2).r-c0,0.,1.);
@@ -52,9 +52,9 @@ void main(){
     vec3 H=normalize(L-rd);float fr0=pow(1.-max(dot(n,-rd),0.),5.);
     float glint=pow(max(dot(n,H),0.),180.)*water*(.6+2.*fr0)*smoothstep(-.05,.2,dn);
     float sadc=m.r*hi,nam=m.g*hi;
-    vec3 base=mix(alb*vec3(1.04,1.02,.97),alb*vec3(.56,.72,.94)*.74,water);
-    base=mix(base,mix(vec3(dot(alb,vec3(.3,.59,.11))),alb,.35)*.62,hi*(1.-m.r)*(1.-water)*.8);
-    base=mix(base,base*vec3(1.04,1.12,.92)*1.1,sadc*.75);
+    vec3 base=mix(mix(vec3(dot(alb,vec3(.3,.59,.11))),alb,.86)*vec3(1.05,1.01,.93),alb*vec3(.5,.66,.9)*.66,water);
+    base=mix(base,mix(vec3(dot(alb,vec3(.3,.59,.11))),alb,.6)*.78,hi*(1.-m.r)*(1.-water)*.6);
+    base=mix(base,base*vec3(1.03,1.02,.98)*1.04,sadc*.6);
     vec3 lit=base*(.025+1.15*day)*(1.-.55*csh*day);
     lit+=vec3(1.,.95,.86)*glint*.9+vec3(.55,.7,.9)*pow(max(dot(n,H),0.),12.)*water*.1*day;
     /* a warm band along the terminator */
@@ -67,13 +67,13 @@ void main(){
     float ed=(1.-smoothstep(0.,fwg*1.1,abs(m.g-.5)))*hi*rim;
     lit+=vec3(1.,.84,.5)*(es*.62+esh*.1)*(.45+.55*day);
     lit+=vec3(1.,1.,.94)*smoothstep(.35,.9,m.b)*(.025+.1*m.r)*hi*day*rim+vec3(.84,.97,.6)*ed*(.6+.18*(.5+.5*sin(t*1.05)));
-    vec3 cc=vec3(.97,.98,1.)*(.03+1.12*smoothstep(-.12,.4,dn))*(1.-.35*cself);cc=mix(cc,cc*vec3(1.,.86,.72),smoothstep(.3,0.,abs(dn-.04))*.6);lit=mix(lit,cc,cl);
+    vec3 cc=vec3(.93,.95,.98)*(.03+1.02*smoothstep(-.12,.5,dn))*(1.-.5*cself)*(.86+.14*smoothstep(.3,.9,c1));cc=mix(cc,cc*vec3(1.,.86,.72),smoothstep(.3,0.,abs(dn-.04))*.6);lit=mix(lit,cc,cl);
     /* the atmosphere over the surface: thicker towards the limb, blue in day, deep on the night side */
-    float fr=pow(1.-max(dot(n,-rd),0.),2.6);lit=mix(lit,vec3(.36,.60,1.)*(.08+.85*smoothstep(-.2,.6,dn)),fr*.62);
+    float fr=pow(1.-max(dot(n,-rd),0.),2.6);lit=mix(lit,vec3(.42,.62,.95)*(.05+.8*smoothstep(-.2,.6,dn)),fr*.45);
     col=lit;a=1.;
   }
   /* the limb: a thin bright edge and a soft outer glow on the lit side */
-  float limb=near>1.?exp(-(near-1.)*46.)*.85+exp(-(near-1.)*12.)*.3+exp(-(near-1.)*4.)*.06:0.;
+  float limb=near>1.?exp(-(near-1.)*70.)*.8+exp(-(near-1.)*16.)*.2+exp(-(near-1.)*5.)*.04:0.;
   float side=.25+.75*max(dot(normalize(q+1e-4),normalize(L.xy)),0.);
   col+=vec3(.42,.66,1.)*limb*side*(1.-a*.85);a=max(a,clamp(limb*side,0.,1.));
   o=vec4(aces(col*1.08),a);

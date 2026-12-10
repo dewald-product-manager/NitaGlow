@@ -7125,3 +7125,94 @@ body.stage-next .sec-index { opacity: 0 !important; visibility: hidden; pointer-
   .hero .hero-ctl { zoom: 0.92; }
 }
 .ww-stone { aspect-ratio: 2400 / 600 !important; }
+
+/* 213 The cloud band above 02 is gone; the globe's sun is a faint warm haze off its edge, not a lit blob */
+.nx-veil .cv { display: none !important; }
+.gb-sun { opacity: calc(0.12 + var(--gk, 0) * 0.16) !important; filter: blur(18px) !important; }
+
+/* 214 02 without the landscape animation: only the project's own photo, across the full width, under a calm dark scrim */
+.rm.rm-v2 .rm-scene, .rm.rm-v2 .rm-play, .rm.rm-v2 .rm-cue { display: none !important; }
+.rm.rm-v2.live .rm-subj { left: 0 !important; width: 100% !important;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 86%, transparent 100%) !important; mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 86%, transparent 100%) !important; -webkit-mask-composite: source-over !important; mask-composite: add !important; }
+.rm.rm-v2.live .rm-subj img { filter: saturate(0.8) contrast(1.04) brightness(0.86) !important; }
+.rm.rm-v2.live .rm-subj::after { background: linear-gradient(90deg, rgba(7, 12, 9, 0.78) 0%, rgba(7, 12, 9, 0.62) 36%, rgba(7, 12, 9, 0.5) 50%, rgba(7, 12, 9, 0.56) 72%, rgba(7, 12, 9, 0.7) 100%), linear-gradient(180deg, rgba(7, 12, 9, 0.3) 0%, transparent 26%, transparent 76%, rgba(7, 12, 9, 0.5) 100%) !important; }
+
+/* 215 Four ways, quieter and more corporate: level cards with a hairline border and one navy accent on the selected card,
+   plain line icons in a square tile, a sans call to action, and slimmer controls */
+.ww-card { border-radius: 14px !important; background: #fbf7f0 !important; box-shadow: 0 0 0 1px rgba(11, 34, 57, 0.1), 0 18px 30px -24px rgba(40, 28, 14, 0.45) !important; scale: 1 !important; translate: 0 0 !important; transition: box-shadow 0.5s var(--ease), background-color 0.5s var(--ease) !important; }
+.ww-card::before { height: 3px !important; background: transparent !important; box-shadow: none !important; transition: background-color 0.5s var(--ease); }
+.ww-card::after { background: rgba(251, 247, 240, 0.35) !important; }
+.ww-card.on { background: #fffdf9 !important; box-shadow: 0 0 0 1px rgba(11, 34, 57, 0.16), 0 28px 44px -26px rgba(30, 22, 12, 0.5) !important; }
+.ww-card.on::before { background: #0b2e57 !important; }
+@media (hover: hover) { .ww-card:not(.on):hover { scale: 1 !important; translate: 0 0 !important; box-shadow: 0 0 0 1px rgba(11, 34, 57, 0.2), 0 18px 30px -24px rgba(40, 28, 14, 0.45) !important; } .ww-card:not(.on):hover::after { opacity: 0 !important; } }
+.ww-ico { width: 46px !important; border-radius: 10px !important; background: rgba(11, 46, 87, 0.06) !important; box-shadow: inset 0 0 0 1px rgba(11, 46, 87, 0.12) !important; color: #0b2e57 !important; }
+.ww-ico .ico { width: 60% !important; height: 60% !important; }
+.ww-card h3 { color: #0b2239 !important; }
+.ww-card p b { color: #5b6b7a !important; letter-spacing: 0.16em !important; }
+.ww-card p { color: #2a3744 !important; }
+.ww-cta { font: 600 0.92rem/1.2 var(--font) !important; letter-spacing: 0.01em !important; border-top-color: rgba(11, 34, 57, 0.12) !important; }
+.ww-steps { padding: 5px !important; background: rgba(255, 253, 249, 0.96) !important; box-shadow: 0 0 0 1px rgba(11, 34, 57, 0.1), 0 14px 26px -18px rgba(40, 28, 14, 0.5) !important; }
+.ww-steps button { height: 40px !important; font-size: 0.86rem !important; }
+.ww-steps button b { font: 600 0.74rem/1 var(--font) !important; letter-spacing: 0.08em; color: #8a97a4 !important; }
+.ww-steps button.on b { color: rgba(255, 255, 255, 0.7) !important; }
+.ww-arrow { width: 46px !important; height: 46px !important; box-shadow: 0 10px 20px -12px rgba(5, 25, 50, 0.6) !important; }
+@media (max-width: 860px) { .ww-card { opacity: 0; } .ww-card.on { opacity: 1; } .ww-card:not(.on) { translate: 46px 0 !important; } }
+
+/* 216 The people as a spread: four slate portraits, the energy partner as a featured profile that runs off the right
+   edge, under a landscape with a curved lower edge. Phones stack it. ----------------------------------------------- */
+.ppl { position: relative; isolation: isolate; overflow: hidden; background: #faf3ec; padding: clamp(46px, 5.6vw, 84px) 0 clamp(44px, 5vw, 76px); border: 0; }
+.ppl-land { position: absolute; z-index: 0; top: 0; right: 0; width: min(54vw, 1000px); height: auto; max-width: none; pointer-events: none; }
+.ppl-inner { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr); column-gap: clamp(24px, 3vw, 52px); padding-left: max(var(--gutter), calc((100vw - 1440px) / 2 + var(--gutter))); padding-right: 0; }
+.ppl-main { min-width: 0; padding-right: clamp(0px, 1vw, 16px); }
+.ppl-label { display: flex; align-items: center; gap: 18px; color: #4d5d66; }
+.ppl-label b { font: italic 400 clamp(2rem, 3vw, 2.8rem)/1 var(--serif); color: #5a7f1b; }
+.ppl-label i { width: clamp(36px, 5vw, 70px); height: 1px; background: rgba(90, 127, 27, 0.55); }
+.ppl-label span { font: 700 clamp(0.64rem, 0.85vw, 0.8rem)/1 var(--font); letter-spacing: 0.3em; text-transform: uppercase; }
+.ppl-head { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr); gap: clamp(22px, 3vw, 48px); align-items: center; margin-top: clamp(12px, 1.6vw, 22px); }
+.ppl-head h2 { margin: 0; font: 400 clamp(2.7rem, 4.6vw, 4.7rem)/0.98 var(--serif); letter-spacing: -0.03em; color: #0b2239; text-wrap: balance; }
+.ppl-head h2 em { font-family: var(--serif); font-style: italic; color: #0a4a9a; }
+.ppl-head p { margin: 0; padding-left: clamp(18px, 2.4vw, 36px); border-left: 1px solid rgba(110, 125, 70, 0.55); font: italic 400 clamp(1.05rem, 1.45vw, 1.35rem)/1.4 var(--serif); color: #14283b; text-wrap: pretty; }
+.ppl-team { list-style: none; margin: clamp(28px, 3.6vw, 52px) 0 0; padding: 0 0 clamp(22px, 2.6vw, 36px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.4vw, 20px); border-bottom: 1px solid rgba(110, 125, 70, 0.5); }
+.ppl-pic { position: relative; display: block; aspect-ratio: 1.1 / 1; overflow: hidden; border-radius: clamp(14px, 1.4vw, 22px); background: radial-gradient(120% 95% at 50% 18%, #5a6b80 0%, #3b4859 52%, #27313e 100%); box-shadow: 0 18px 30px -22px rgba(14, 26, 40, 0.6); }
+.ppl-pic img { position: absolute; left: 11%; bottom: 0; width: 78%; height: auto; max-width: none; transition: scale 0.9s var(--ease); transform-origin: 50% 100%; }
+@media (hover: hover) { .ppl-card:hover .ppl-pic img { scale: 1.04; } }
+.ppl-role { display: block; margin: clamp(14px, 1.5vw, 20px) 0 5px; font: 700 clamp(0.62rem, 0.78vw, 0.74rem)/1.3 var(--font); letter-spacing: 0.17em; text-transform: uppercase; color: #4d7a19; }
+.ppl-card h3 { margin: 0; font: 500 clamp(1.15rem, 1.55vw, 1.5rem)/1.12 var(--serif); letter-spacing: -0.015em; color: #0b2239; }
+
+.ppl-feat { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) clamp(170px, 15vw, 270px); column-gap: clamp(18px, 2vw, 32px); align-items: start; margin-top: clamp(90px, 13vw, 190px); padding: clamp(6px, 0.8vw, 12px) 0 0 clamp(22px, 2.6vw, 40px); border-left: 1px solid rgba(110, 125, 70, 0.5); }
+.ppl-ftext { padding-top: clamp(0px, 0.4vw, 6px); }
+.ppl-feat .ppl-role { margin: 0 0 clamp(2px, 0.4vw, 6px); font-size: clamp(0.66rem, 0.9vw, 0.84rem); letter-spacing: 0.2em; }
+.ppl-feat h3 { margin: 0; font: 500 clamp(2.4rem, 3.9vw, 3.9rem)/0.95 var(--serif); letter-spacing: -0.03em; color: #0b2239; }
+.ppl-feat h3 em { display: block; font-family: var(--serif); font-style: italic; color: #0a4a9a; }
+.ppl-bar { display: block; width: clamp(44px, 4.6vw, 68px); height: 4px; margin: clamp(16px, 1.8vw, 26px) 0; background: #0a4a9a; }
+.ppl-bio { margin: 0; max-width: 34ch; font: 400 clamp(1rem, 1.25vw, 1.2rem)/1.42 var(--serif); color: #14283b; text-wrap: pretty; }
+.ppl-link { white-space: nowrap; display: inline-flex; align-items: center; gap: 12px; margin-top: clamp(20px, 2.6vw, 36px); font: italic 500 clamp(1rem, 1.3vw, 1.2rem)/1.2 var(--serif); text-decoration: none; color: #0a4a9a; }
+.ppl-link svg { width: 16px; height: 16px; transition: translate 0.4s var(--ease); }
+.ppl-link:is(:hover, :focus-visible) svg { translate: 4px 0; }
+.ppl-link:focus-visible { outline: 2px solid #0a4a9a; outline-offset: 4px; }
+.ppl-fpic { position: relative; margin: 0; aspect-ratio: 0.8 / 1; overflow: hidden; border-radius: clamp(18px, 2vw, 30px) 0 0 clamp(18px, 2vw, 30px); background: #2f3d4e; box-shadow: 0 24px 40px -26px rgba(14, 26, 40, 0.55); }
+.ppl-fpic i { position: absolute; inset: -6%; background-size: cover; background-position: 50% 70%; filter: blur(5px) saturate(1.05); }
+.ppl-fpic img { position: absolute; left: 0; bottom: -2%; width: 100%; height: auto; max-width: none; }
+
+@media (max-width: 1100px) and (min-width: 861px) {
+  .ppl-inner { grid-template-columns: minmax(0, 1fr); padding-right: var(--gutter); }
+  .ppl-head { grid-template-columns: minmax(0, 1fr); }
+  .ppl-feat { margin-top: clamp(40px, 6vw, 64px); padding-right: 0; grid-template-columns: minmax(0, 1fr) 260px; margin-right: calc(-1 * var(--gutter)); }
+}
+@media (max-width: 860px) {
+  .ppl { padding-top: clamp(150px, 38vw, 210px); }
+  .ppl-land { width: 100%; }
+  .ppl-inner { grid-template-columns: minmax(0, 1fr); padding: 0 var(--gutter); }
+  .ppl-head { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .ppl-head h2 { font-size: clamp(2.6rem, 12.5vw, 3.6rem); }
+  .ppl-head p { padding: 0 0 0 16px; }
+  .ppl-team { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; padding-bottom: 28px; }
+  .ppl-pic { aspect-ratio: 1 / 1.05; }
+  .ppl-feat { margin: 30px 0 0; padding: 0; border: 0; grid-template-columns: minmax(0, 1fr); row-gap: 22px; }
+  .ppl-fpic { order: -1; border-radius: 22px; aspect-ratio: 1 / 1; }
+  .ppl-bio { max-width: none; }
+}
+
+@media (min-width: 861px) { .ppl-head h2 span { display: block; } }
+@media (max-width: 860px) { .ppl-pic img { left: 12%; width: 76%; } }
+@media (max-width: 860px) { .ppl-fpic img { left: 7%; width: 86%; bottom: 0; } }

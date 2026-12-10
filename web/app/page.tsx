@@ -10,8 +10,8 @@ import { FilmToggle, HeroFilm, SoundToggle } from '@/components/HeroFilm';
 import { NextUp } from '@/components/NextUp';
 import { ShelvesSpread } from "@/components/Partners";
 import { WorkWithUs } from '@/components/WorkWithUs';
+import { PeopleSpread } from '@/components/PeopleSpread';
 import { Newspaper } from '@/components/Newspaper';
-import { TeamReveal } from '@/components/TeamReveal';
 import { asset, siteUrl } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -181,17 +181,7 @@ export default function Page() {
       </section>
       <ShelvesSpread />
       <WorkWithUs />
-      <section className="section">
-        <div className="wrap">
-          <div className="sec-label reveal"><b>04</b> The people</div>
-          <div className="p-head">
-            <h2 className="reveal">A collective of <em>investors and operators.</em></h2>
-            <p className="reveal" style={{ "--d": ".08s" }}>Finance, structuring, energy and growing, brought together in Agtech Management Trust, the management collective behind Oribi.</p>
-          </div>
-          <TeamReveal />
-          <p className="reveal" style={{ marginTop: "clamp(28px,4vw,44px)" }}><Link className="clink" href="/about"><span>Who we are and how we work</span><Arrow /></Link></p>
-        </div>
-      </section>
+      <PeopleSpread />
       <section className="section tint" id="press">
         <div className="wrap">
           <div className="sec-label reveal"><b>05</b> In the press</div>
