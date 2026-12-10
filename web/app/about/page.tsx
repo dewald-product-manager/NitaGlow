@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { HeroArt } from '@/components/HeroArt';
 import { CtaBand } from '@/components/CtaBand';
-import { TeamReveal } from '@/components/TeamReveal';
+import { PeopleSpread } from '@/components/PeopleSpread';
 import Link from 'next/link';
 import { Arrow } from '@/components/Arrow';
 import { NextUp } from '@/components/NextUp';
@@ -31,50 +31,38 @@ export default function Page() {
           { href: '#timeline', title: 'Timeline', note: 'Three years in, and just getting started' },
         ]} />
       </section>
-      <section className="section" id="how">
+      <section className="section how-ed" id="how">
         <div className="wrap">
-          <div className="sec-label reveal"><b>01</b> How the collective works</div>
-          <div className="p-head">
-            <h2 className="reveal">One method, <em>four steps.</em></h2>
-            <p className="reveal" style={{ "--d": ".08s" }}>The collective is managed through the Agtech Management Trust. Each project follows the same path, and the same people stay with it from the first numbers to the first delivery.</p>
+          <span className="how-num" aria-hidden="true">01</span>
+          <div className="how-top">
+            <div>
+              <p className="how-label reveal"><i aria-hidden="true" />How the collective works</p>
+              <h2 className="reveal">One method, <em>four steps.</em></h2>
+            </div>
+            <p className="how-lede reveal" style={{ "--d": ".08s" }}>The collective is managed through the Agtech Management Trust. Each project follows the same path, and the same people stay with it from the first numbers to the first delivery.</p>
           </div>
-          <ol className="stepper">
-            <li className="reveal" style={{ "--d": ".00s" }}>
-              <span className="sp-art" aria-hidden="true"><MilestoneIcon name="study" size={30} /></span>
-              <span className="tl-when">Step 1</span>
-              <h3>Identify an import gap</h3>
-              <p>Find food that Namibia imports at a cost it should not have to carry, and size the gap.</p>
-            </li>
-            <li className="reveal" style={{ "--d": ".08s" }}>
-              <span className="sp-art" aria-hidden="true"><MilestoneIcon name="sign" size={30} /></span>
-              <span className="tl-when">Step 2</span>
-              <h3>Structure</h3>
-              <p>Build the technical and financial case, and put supply, offtake and funding in place.</p>
-            </li>
-            <li className="reveal" style={{ "--d": ".16s" }}>
-              <span className="sp-art" aria-hidden="true"><MilestoneIcon name="crane" size={30} /></span>
-              <span className="tl-when">Step 3</span>
-              <h3>Build</h3>
-              <p>Choose the technology that does the job best, and build the operation.</p>
-            </li>
-            <li className="reveal" style={{ "--d": ".24s" }}>
-              <span className="sp-art" aria-hidden="true"><MilestoneIcon name="leaf" size={30} /></span>
-              <span className="tl-when">Step 4</span>
-              <h3>Operate</h3>
-              <p>Run it, supply Namibian customers, and carry what we learn into the next project.</p>
-            </li>
-          </ol>
-          <p className="reveal narrow" style={{ marginTop: "32px" }}>The first project is the Okahandja farm, one of the largest aquaponics facilities in Africa, with 9,800 m² under cover. It began supplying Namibian retailers in late 2023. Potato processing and fish feed production are in development. <Link href="/projects">See the projects.</Link></p>
+          <div className="how-steps">
+            <span className="how-line" aria-hidden="true"><i className="how-drop" /></span>
+            <ol>
+              {[
+                ['study', 'Identify an import gap', 'Find food that Namibia imports at a cost it should not have to carry, and size the gap.'],
+                ['sign', 'Structure', 'Build the technical and financial case, and put supply, offtake and funding in place.'],
+                ['crane', 'Build', 'Choose the technology that does the job best, and build the operation.'],
+                ['leaf', 'Operate', 'Run it, supply Namibian customers, and carry what we learn into the next project.'],
+              ].map(([ico, title, text], i) => (
+                <li key={title} className="reveal" style={{ "--d": `${i * 0.08}s` }}>
+                  <span className="how-ico" aria-hidden="true"><MilestoneIcon name={ico as "study"} size={30} /></span>
+                  <span className="how-step">Step {i + 1}</span>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <p className="how-note reveal">The first project is the Okahandja farm, one of the largest aquaponics facilities in Africa, with 9,800 m² under cover. It began supplying Namibian retailers in late 2023. Potato processing and fish feed production are in development. <Link href="/projects">See the projects</Link>.</p>
         </div>
       </section>
-      <section className="section tint" id="people">
-        <div className="wrap">
-          <div className="sec-label reveal"><b>02</b> The people behind Oribi</div>
-          <h2 className="reveal" style={{ maxWidth: "22ch" }}>Finance, structuring, farming and energy, <em>at one table.</em></h2>
-          <TeamReveal />
-          <p className="reveal narrow" style={{ marginTop: "32px" }}>The farm is run day to day by its General Manager.<Link className="fn-link" href="/contact"><span>Contact details</span><span className="fn-arrow"><Arrow /></span></Link></p>
-        </div>
-      </section>
+      <PeopleSpread num="02" id="people" foot={<p>The farm is run day to day by its General Manager.<Link className="fn-link" href="/contact"><span>Contact details</span><span className="fn-arrow"><Arrow /></span></Link></p>} />
       <section className="section">
         <div className="wrap">
           <div className="grid g2 ri-pair" data-imgs>

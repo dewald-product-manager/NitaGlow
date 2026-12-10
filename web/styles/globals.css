@@ -7440,3 +7440,75 @@ div.rm.rm-v2 .rm-stops li.now .rm-lab::after { background: linear-gradient(90deg
 .np .np-stage > .np-cam { position: relative; z-index: 1; }
 .press-sec { overflow-x: clip; }
 @media (max-width: 860px) { .np-sun { display: none; } }
+
+/* 227 The people backdrops are real photographs of the work (greenhouse, team, retail shelf, spinach, the farm from the air):
+   sharp in the curved banner, out of focus behind the portrait like a lens at f/2. */
+.ppl-land.ppl-land-bg i { background-position: center 55%; }
+.ppl-fpic i { filter: blur(7px) saturate(0.95) brightness(0.92) !important; background-position: 50% 55% !important; }
+.ppl-fpic::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(90% 70% at 50% 60%, transparent 40%, rgba(12, 20, 28, 0.32)); }
+.ppl-fpic img { z-index: 1; }
+
+/* 228 The paper casts a real shadow: the window light comes from the upper left, so the shadow falls offset to the lower
+   right, a tight dark contact line at the edge, a crisper cast shadow, then a faint ambient spread; not a centred glow. */
+.np.live .np-under {
+  box-shadow:
+    1px 2px 2px rgba(40, 28, 12, 0.32),
+    22px 30px 16px -2px rgba(40, 28, 12, 0.36),
+    44px 60px 50px -6px rgba(40, 28, 12, 0.22),
+    60px 80px 110px 0 rgba(40, 28, 12, 0.1),
+    5px 4px 0 -1px #e9e0cd, 9px 8px 0 -2px #ddd3bd !important;
+}
+.np.live .np-leaf .np-face.b {
+  box-shadow:
+    1px 2px 2px rgba(40, 28, 12, calc(0.3 * var(--open, 0))),
+    22px 30px 16px -2px rgba(40, 28, 12, calc(0.34 * var(--open, 0))),
+    44px 60px 50px -6px rgba(40, 28, 12, calc(0.2 * var(--open, 0))) !important;
+}
+
+/* 229 About 01, "How the collective works", as an editorial spread: a faint oversized numeral, spaced caps label, serif
+   headline beside an italic lede on a green rule; four steps on one line of white medallions (green where done, a blue
+   drop where the line hands over, grey ahead), hairline columns, and the closing note between rules with a green bar. */
+.how-ed { position: relative; overflow: hidden; background: #f7f3ec; }
+.how-ed .wrap { position: relative; }
+.how-num { position: absolute; left: calc(-1 * clamp(40px, 6vw, 110px)); top: clamp(-30px, -2vw, -10px); font: italic 300 clamp(9rem, 15vw, 15rem)/0.9 var(--serif); color: rgba(120, 150, 90, 0.2); letter-spacing: -0.04em; pointer-events: none; user-select: none; }
+.how-top { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 6vw, 110px); align-items: start; }
+.how-label { display: flex; align-items: center; gap: 18px; margin: 0 0 clamp(18px, 2vw, 28px); font: 600 0.78rem/1 var(--font); letter-spacing: 0.34em; text-transform: uppercase; color: #13243a; }
+.how-label i { width: 30px; height: 1.5px; background: #4f7a1e; }
+.how-top h2 { margin: 0; font: 500 clamp(2.6rem, 5.2vw, 4.9rem)/0.98 var(--serif); letter-spacing: -0.03em; color: #0e2235; }
+.how-top h2 em { display: block; font-style: italic; color: #0d4fb0; }
+.how-lede { margin: clamp(36px, 4vw, 52px) 0 0; padding-left: clamp(24px, 3.4vw, 52px); border-left: 1.5px solid rgba(79, 122, 30, 0.75); max-width: 40ch; font: italic 400 clamp(1.15rem, 1.6vw, 1.5rem)/1.45 var(--serif); color: #1b2b3c; }
+.how-steps { position: relative; margin-top: clamp(56px, 7vw, 96px); }
+.how-line { position: absolute; left: 0; right: 0; top: 29px; height: 2px; background: linear-gradient(90deg, #4f7a1e 0%, #4f7a1e 66%, #8fb0d0 72%, #0d63c9 76%, rgba(14, 34, 53, 0.14) 80%, rgba(14, 34, 53, 0.14) 100%); }
+.how-drop { position: absolute; left: 76%; top: 50%; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%; background: #fff; box-shadow: 0 6px 14px -6px rgba(14, 34, 53, 0.35); }
+.how-drop::after { content: ""; position: absolute; left: 50%; top: 50%; width: 11px; height: 11px; margin: -4px 0 0 -5.5px; background: #0d63c9; border-radius: 50% 0 50% 50%; transform: rotate(-45deg); }
+.how-steps ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.how-steps li { position: relative; padding: 0 clamp(16px, 2.4vw, 40px); border-left: 1px solid rgba(14, 34, 53, 0.12); background: none !important; box-shadow: none !important; border-radius: 0 !important; }
+.how-steps li:first-child { border-left: 0; padding-left: 0; }
+.how-ico { position: relative; z-index: 1; display: grid; place-items: center; width: 60px; height: 60px; margin: 0 0 clamp(36px, 4vw, 52px) 0; border-radius: 50%; background: #fff; color: #4f7a1e; box-shadow: 0 10px 22px -10px rgba(14, 34, 53, 0.4), inset 0 0 0 1px rgba(14, 34, 53, 0.06); border-top: 0; }
+.how-steps li:nth-child(4) .how-ico { color: #3b4652; }
+.how-steps li:not(:first-child) .how-ico { margin-left: 0; }
+.how-steps li { border-left-color: transparent; }
+.how-steps li > .how-step, .how-steps li > h3, .how-steps li > p { position: relative; }
+.how-steps li:not(:first-child)::before { content: ""; position: absolute; left: 0; top: 96px; bottom: 0; width: 1px; background: rgba(14, 34, 53, 0.12); }
+.how-step { display: block; font: 700 0.74rem/1 var(--font); letter-spacing: 0.3em; text-transform: uppercase; color: #4f7a1e; }
+.how-steps h3 { margin: 14px 0 14px; font: 500 clamp(1.6rem, 2.3vw, 2.2rem)/1.05 var(--serif); letter-spacing: -0.02em; color: #0e2235; }
+.how-steps li:nth-child(4) h3 { font-style: italic; color: #4a5560; }
+.how-steps p { margin: 0; font: 400 clamp(1rem, 1.15vw, 1.12rem)/1.55 var(--serif); color: #1f2d3b; max-width: 30ch; }
+.how-steps li:nth-child(4) p { color: #4a5560; }
+.how-note { position: relative; margin: clamp(44px, 5vw, 72px) 0 0; padding: clamp(22px, 2.4vw, 32px) 0 clamp(22px, 2.4vw, 32px) clamp(30px, 3vw, 46px); border-top: 1px solid rgba(79, 122, 30, 0.4); border-bottom: 1px solid rgba(79, 122, 30, 0.4); max-width: none; font: italic 400 clamp(1.1rem, 1.5vw, 1.4rem)/1.5 var(--serif); color: #1b2b3c; }
+.how-note::before { content: ""; position: absolute; left: 0; top: clamp(22px, 2.4vw, 32px); bottom: clamp(22px, 2.4vw, 32px); width: 5px; background: #4f7a1e; }
+.how-note a { color: #0d4fb0; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; background: none !important; padding: 0 !important; }
+.ppl-foot { margin-top: 22px; font-size: 0.95rem; color: #4d5d66; }
+.ppl-foot p { margin: 0; }
+@media (max-width: 900px) {
+  .how-top { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .how-steps ol { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; }
+  .how-line { display: none; }
+  .how-steps li:nth-child(3) { padding-left: 0; } .how-steps li:nth-child(3)::before { display: none; }
+}
+@media (max-width: 560px) { .how-steps ol { grid-template-columns: minmax(0, 1fr); } .how-steps li { padding-left: 0; } .how-steps li::before { display: none; } }
+.how-ed .how-note a { margin-left: 0.3em; color: #0d4fb0 !important; text-decoration: underline !important; text-decoration-color: rgba(13, 79, 176, 0.45) !important; }
+.how-num { top: clamp(8px, 1.6vw, 24px) !important; }
+.how-ed { padding-top: clamp(96px, 10vw, 150px); }
+.ppl-foot .fn-link { margin-left: 0.5em; }
+.how-note { padding-right: clamp(0px, 18vw, 320px); }

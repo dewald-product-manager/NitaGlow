@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import type { CSSProperties } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { Arrow } from './Arrow';
 import { people, tidy } from './Team';
 import { asset } from '@/lib/site';
@@ -15,21 +15,21 @@ const row = order.map((s) => people.find((p) => p.slug === s)!);
  * shows whichever portrait is selected, under a curved banner of the selected person's backdrop. The names, roles and biographies
  * are the same as everywhere else on the site.
  */
-export function PeopleSpread() {
+export function PeopleSpread({ num = '04', id, foot }: { num?: string; id?: string; foot?: ReactNode } = {}) {
   const [sel, setSel] = useState(0);
   const p = row[sel];
   const [first, ...rest] = p.name.split(' ');
   return (
-    <section className="ppl" aria-labelledby="ppl-h">
+    <section className="ppl" id={id} aria-labelledby="ppl-h">
       {/* the curved banner at the top right shows the selected person's own backdrop, cross-fading as the choice changes */}
       <div className="ppl-land ppl-land-bg" aria-hidden="true" style={{ '--mask': `url(${asset('/assets/img/people-land.webp')})` } as CSSProperties}>
         {row.map((m, i) => (
-          <i key={m.slug} className={i === sel ? 'on' : undefined} style={{ backgroundImage: `url(${asset(`/assets/img/bg-${m.slug}.webp`)})` }} />
+          <i key={m.slug} className={i === sel ? 'on' : undefined} style={{ backgroundImage: `url(${asset(`/assets/img/scene-${m.slug}.webp`)})` }} />
         ))}
       </div>
       <div className="ppl-inner">
         <div className="ppl-main">
-          <div className="ppl-label reveal"><b>04</b><i aria-hidden="true" /><span>The people</span></div>
+          <div className="ppl-label reveal"><b>{num}</b><i aria-hidden="true" /><span>The people</span></div>
           <div className="ppl-head">
             <h2 className="reveal" id="ppl-h"><span>A collective of</span> <em><span>investors and</span> <span>operators.</span></em></h2>
             <p className="reveal" style={{ '--d': '.08s' } as CSSProperties}>Finance, structuring, energy and growing, brought together in Agtech Management Trust, the management collective behind Oribi.</p>
@@ -45,6 +45,7 @@ export function PeopleSpread() {
               </li>
             ))}
           </ul>
+          {foot && <div className="ppl-foot">{foot}</div>}
         </div>
 
         <aside className="ppl-feat reveal" id="ppl-feat" aria-live="polite" aria-label={`${p.role}: ${p.name}`}>
@@ -56,7 +57,7 @@ export function PeopleSpread() {
             <Link className="ppl-link" href="/about"><span>Who we are and how we work</span><Arrow /></Link>
           </div>
           <figure className="ppl-fpic" key={`f-${p.slug}`}>
-            <i style={{ backgroundImage: `url(${asset(`/assets/img/bg-${p.slug}.webp`)})` }} aria-hidden="true" />
+            <i style={{ backgroundImage: `url(${asset(`/assets/img/scene-${p.slug}.webp`)})` }} aria-hidden="true" />
             <img src={asset(`/assets/img/cut-${p.slug}.webp`)} alt={`Portrait of ${p.name}, ${p.role}`} width={820} height={983} decoding="async" />
           </figure>
         </aside>
