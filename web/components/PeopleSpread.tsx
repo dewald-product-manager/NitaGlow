@@ -15,7 +15,7 @@ const row = order.map((s) => people.find((p) => p.slug === s)!);
  * shows whichever portrait is selected, under a curved banner where the rock of 03 runs on. The names, roles and biographies
  * are the same as everywhere else on the site.
  */
-export function PeopleSpread({ num = '04', id, foot }: { num?: string; id?: string; foot?: ReactNode } = {}) {
+export function PeopleSpread({ num = '04', id, foot, land = 'rock' }: { num?: string; id?: string; foot?: ReactNode; land?: 'rock' | 'flow' } = {}) {
   const [sel, setSel] = useState(0);
   const p = row[sel];
   const [first, ...rest] = p.name.split(' ');
@@ -23,7 +23,7 @@ export function PeopleSpread({ num = '04', id, foot }: { num?: string; id?: stri
     <section className="ppl" id={id} aria-labelledby="ppl-h">
       {/* the curved banner at the top right carries on the rock from the foot of 03: the same rock face, matched at the
           section edge so it runs on as one stone */}
-      <div className="ppl-land ppl-land-rock" aria-hidden="true" style={{ '--mask': `url(${asset('/assets/img/people-land.webp')})`, '--rock': `url(${asset('/assets/img/ppl-rock.webp')})` } as CSSProperties}>
+      <div className={`ppl-land ppl-land-rock${land === 'flow' ? ' ppl-land-flow' : ''}`} aria-hidden="true" style={{ '--mask': `url(${asset('/assets/img/people-land.webp')})`, '--rock': `url(${asset('/assets/img/ppl-rock.webp')})` } as CSSProperties}>
         <i />
       </div>
       <div className="ppl-inner">

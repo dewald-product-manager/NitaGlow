@@ -33,10 +33,9 @@ export default function Page() {
       </section>
       <section className="section how-ed" id="how">
         <div className="wrap">
-          <span className="how-num" aria-hidden="true">01</span>
           <div className="how-top">
             <div>
-              <p className="how-label reveal"><i aria-hidden="true" />How the collective works</p>
+              <p className="how-label reveal"><b>01</b><i aria-hidden="true" /><span>How the collective works</span></p>
               <h2 className="reveal">One method, <em>four steps.</em></h2>
             </div>
             <p className="how-lede reveal" style={{ "--d": ".08s" }}>The collective is managed through the Agtech Management Trust. Each project follows the same path, and the same people stay with it from the first numbers to the first delivery.</p>
@@ -62,7 +61,7 @@ export default function Page() {
           <p className="how-note reveal">The first project is the Okahandja farm, one of the largest aquaponics facilities in Africa, with 9,800 m² under cover. It began supplying Namibian retailers in late 2023. Potato processing and fish feed production are in development. <Link href="/projects">See the projects</Link>.</p>
         </div>
       </section>
-      <PeopleSpread num="02" id="people" foot={<p>The farm is run day to day by its General Manager.<Link className="fn-link" href="/contact"><span>Contact details</span><span className="fn-arrow"><Arrow /></span></Link></p>} />
+      <PeopleSpread num="02" id="people" land="flow" foot={<p>The farm is run day to day by its General Manager.<Link className="fn-link" href="/contact"><span>Contact details</span><span className="fn-arrow"><Arrow /></span></Link></p>} />
       <section className="section">
         <div className="wrap">
           <div className="grid g2 ri-pair" data-imgs>
