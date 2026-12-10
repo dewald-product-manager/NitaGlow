@@ -97,6 +97,8 @@ export function Newspaper({ supplement = false }: { supplement?: boolean }) {
   return (
     <div className="np" data-news style={{ '--ln': leaves.length } as CSSProperties}>
       <div className="np-stage">
+        {/* soft window light falling across the table, to the left of the paper */}
+        <span className="np-sun" aria-hidden="true" />
         <div className="np-cam">
           <div className="np-paper">
             <span className="np-under" aria-hidden="true" />

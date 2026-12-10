@@ -12,7 +12,7 @@ const row = order.map((s) => people.find((p) => p.slug === s)!);
 
 /**
  * "The people", set as an editorial spread: the five portraits on a slate studio colour, and a profile beside them that
- * shows whichever portrait is selected, under a landscape with a curved lower edge. The names, roles and biographies
+ * shows whichever portrait is selected, under a curved banner of the selected person's backdrop. The names, roles and biographies
  * are the same as everywhere else on the site.
  */
 export function PeopleSpread() {
@@ -21,7 +21,12 @@ export function PeopleSpread() {
   const [first, ...rest] = p.name.split(' ');
   return (
     <section className="ppl" aria-labelledby="ppl-h">
-      <img className="ppl-land" src={asset('/assets/img/people-land.webp')} alt="" aria-hidden="true" width={1400} height={377} loading="lazy" decoding="async" />
+      {/* the curved banner at the top right shows the selected person's own backdrop, cross-fading as the choice changes */}
+      <div className="ppl-land ppl-land-bg" aria-hidden="true" style={{ '--mask': `url(${asset('/assets/img/people-land.webp')})` } as CSSProperties}>
+        {row.map((m, i) => (
+          <i key={m.slug} className={i === sel ? 'on' : undefined} style={{ backgroundImage: `url(${asset(`/assets/img/bg-${m.slug}.webp`)})` }} />
+        ))}
+      </div>
       <div className="ppl-inner">
         <div className="ppl-main">
           <div className="ppl-label reveal"><b>04</b><i aria-hidden="true" /><span>The people</span></div>
