@@ -7825,3 +7825,10 @@ div.rm.rm-v2.live .rm-project .rm-stops > li .rm-node > * { opacity: 1 !importan
 
 /* 255 The header is plain white everywhere: at 92% it turned grey over the dark sections */
 html body .site-header.tone-light.on-light { background: #fff !important; }
+
+/* 256 The marker riding the step lines points the way forward: an arrow on a green disc, in place of the leaf-like mark */
+.how-drop { background: #4f7a1e !important; }
+.how-drop::after { width: 16px !important; height: 16px !important; margin: -8px 0 0 -8px !important; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h15.500M13 5.500 19.500 12 13 18.500'/%3E%3C/svg%3E") center / contain no-repeat !important; }
+
+/* 257 The footer without the large word */
+.site-footer.ft { padding-bottom: clamp(28px, 3vw, 44px); }

@@ -93,14 +93,6 @@ export function Footer() {
           </span>
         </div>
       </div>
-      <div className="ft-giant" aria-hidden="true">
-        <svg viewBox="0 0 1090 300" focusable="false">
-          <defs>
-            <linearGradient id="ftInk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#c8d6e6" stopOpacity="0.2" /><stop offset="0.55" stopColor="#8fa6c0" stopOpacity="0.11" /><stop offset="1" stopColor="#5d7896" stopOpacity="0.04" /></linearGradient>
-          </defs>
-          <text className="ft-word" x="545" y="276" textAnchor="middle" fill="url(#ftInk)">ORIBI</text>
-        </svg>
-      </div>
     </footer>
   );
 }
