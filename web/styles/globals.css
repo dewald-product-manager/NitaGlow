@@ -7787,3 +7787,7 @@ body.stage-next .rm-skip { opacity: 1; translate: -50% 0; pointer-events: auto; 
 .tl-ed .how-top { display: block !important; }
 .tl-ed .how-top h2 { max-width: 18ch !important; }
 .tl-ed .how-top h2 em { display: inline; }
+
+/* 250 The marker riding the step lines (About 01 and 04): the Oribi mark, small, in place of the water drop */
+.how-drop::after { width: 14px !important; height: 17px !important; margin: -8.5px 0 0 -7px !important; border-radius: 0 !important; transform: none !important;
+  background: url("/assets/img/oribi-mark.svg") center / contain no-repeat !important; }
