@@ -7791,3 +7791,37 @@ body.stage-next .rm-skip { opacity: 1; translate: -50% 0; pointer-events: auto; 
 /* 250 The marker riding the step lines (About 01 and 04): the Oribi mark, small, in place of the water drop */
 .how-drop::after { width: 14px !important; height: 17px !important; margin: -8.5px 0 0 -7px !important; border-radius: 0 !important; transform: none !important;
   background: url("/assets/img/oribi-mark.svg") center / contain no-repeat !important; }
+
+/* 251 The selected portrait: rounder corners on its open side, and lifted a little */
+@media (min-width: 861px) { .ppl-fpic { border-radius: clamp(36px, 3.6vw, 68px) 0 0 clamp(36px, 3.6vw, 68px) !important; margin-top: calc(-1 * clamp(22px, 2.4vw, 46px)) !important; } }
+@media (max-width: 860px) { .ppl-fpic { border-radius: 36px !important; } }
+
+/* 252 Roadmap pills fade cleanly: a gradient cannot blend into a flat colour (it vanished at once and left the pill
+   see-through while the white came up), so every state is an opaque flat colour with the same three shadow layers,
+   and only colour, rim and shadow ease between them */
+div.rm.rm-v2.live .rm-project .rm-stops > li:not(.now) .rm-node,
+div.rm.rm-v2.live .rm-project .rm-stops > li.cur:not(.now) .rm-node,
+div.rm.rm-v2.live .rm-project .rm-stops > li:not(.now):hover .rm-node {
+  background-image: none !important; opacity: 1 !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+  transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease !important; }
+div.rm.rm-v2.live .rm-project .rm-stops > li:not(.now) .rm-node { background-color: #f1ede2 !important; border-color: #f1ede2 !important;
+  box-shadow: 0 0 0 0 rgba(200, 232, 106, 0), 0 12px 26px -12px rgba(0, 0, 0, 0.8), inset 0 -10px 16px -10px rgba(120, 112, 84, 0.28) !important; }
+div.rm.rm-v2.live .rm-project .rm-stops > li.cur:not(.now) .rm-node { background-color: #fff !important; border-color: #c8e86a !important;
+  box-shadow: 0 0 0 4px rgba(200, 232, 106, 0.55), 0 14px 30px -12px rgba(0, 0, 0, 0.85), inset 0 -10px 16px -10px rgba(120, 112, 84, 0) !important; }
+@media (hover: hover) { div.rm.rm-v2.live .rm-project .rm-stops > li:not(.now):hover .rm-node { background-color: #fff !important; border-color: #c8e86a !important;
+  box-shadow: 0 0 0 3px rgba(200, 232, 106, 0.45), 0 12px 26px -12px rgba(0, 0, 0, 0.8), inset 0 -10px 16px -10px rgba(120, 112, 84, 0) !important; } }
+div.rm.rm-v2.live .rm-project .rm-stops > li .rm-node > * { opacity: 1 !important; }
+
+/* 253 The open paper tilts back, which puts its upper half behind the flat plane of its own 3D holder; the holder took
+   the pointer there, so stories in the top half could not be hovered or clicked. Only the pages take the pointer. */
+.np.live :is(.np-cam, .np-paper, .np-under, .np-leaf) { pointer-events: none; }
+.np.live .np-base, .np.live .np-leaf.turned .np-face.b, .np.live .np-leaf:not(.turned) .np-face.f { pointer-events: auto; }
+
+/* 254 A hovered story: one frame, fitted to the story (the lead story no longer takes the site's text-link fill) */
+.np .np-story a:is(:hover, :focus-visible) { background: none !important; }
+.np.live .np-story a { align-self: flex-start; }
+.np .np-story a::before { inset: -8px -12px; }
+
+/* 255 The header is plain white everywhere: at 92% it turned grey over the dark sections */
+html body .site-header.tone-light.on-light { background: #fff !important; }

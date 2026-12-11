@@ -6,7 +6,7 @@ import { NavIcon, iconFor } from './NavIcon';
 
 export function Header() {
   return (
-    <header className="site-header" id="top">
+    <header className="site-header on-light tone-light" id="top">
       <div className="wrap">
         <Link className="brand" href="/" aria-label="Oribi home">
           <Wordmark />
