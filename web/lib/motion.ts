@@ -193,7 +193,7 @@ export function initMotion(reduce: boolean): Cleanup {
 
   /* the journal: each plate swings up from the table and its diagram switches on */
   all('[data-journal]').forEach((j) => {
-    all('.jr-sheet', j).forEach((s) => add(s, enter(0.34), (p) => { s.style.setProperty('--jk', smooth(0.05, 0.95, p).toFixed(3)); s.classList.toggle('on', p > 0.6); }));
+    all('.jr-row', j).forEach((s) => add(s, enter(0.34), (p) => { s.style.setProperty('--jk', smooth(0.05, 0.95, p).toFixed(3)); s.classList.toggle('on', p > 0.6); }));
     j.classList.add('live');
     off.push(() => j.classList.remove('live'));
   });

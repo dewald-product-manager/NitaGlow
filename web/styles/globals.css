@@ -8016,3 +8016,73 @@ html body .site-header.tone-light.on-light { background: #fff !important; }
 .edp figcaption { margin-top: 20px; font-size: clamp(0.92rem, 1vw, 1.02rem); color: #6b6b6b; gap: 14px; }
 .edp figcaption::before { width: 32px; background: #8a8a8a; }
 @media (max-width: 860px) { .edp-fig { margin: 48px 0 28px !important; } .edp-fig span { max-width: none; } .section:has(> .wrap > .edp) { padding: 64px 0 72px; } }
+
+/* 267 Home 02, blending and contrast: a long, soft fade from the night globe into the paper; the farm photograph
+   a flat, even grey print well behind the type; tab names and statuses readable; the current step's number in white */
+.globe-split > .gb-fade { background: linear-gradient(180deg, rgba(244, 244, 242, 0) 0%, rgba(244, 244, 242, 0.18) 30%, rgba(244, 244, 242, 0.55) 58%, rgba(244, 244, 242, 0.88) 80%, #f4f4f2 100%) !important; }
+#next div.rm.rm-v2.live .rm-subj img { filter: grayscale(1) brightness(1.18) contrast(0.7) !important; opacity: 0.2 !important; }
+#next div.rm.rm-v2.live .rm-subj::after { background: linear-gradient(90deg, #f4f4f2 0%, rgba(244, 244, 242, 0.9) 34%, rgba(244, 244, 242, 0.55) 62%, rgba(244, 244, 242, 0.35) 100%), linear-gradient(180deg, #f4f4f2 0%, rgba(244, 244, 242, 0) 18%, rgba(244, 244, 242, 0) 78%, #f4f4f2 100%) !important; }
+#next .rm.rm-v2 .rm-tabs button { color: rgba(19, 19, 19, 0.66) !important; }
+#next .rm.rm-v2 .rm-tabs button .mk { opacity: 0.85 !important; filter: none !important; }
+#next .rm.rm-v2 .rm-tabs i, #next .rm.rm-v2 .rm-tabs button:is(:hover, :focus-visible) i { color: #3d6b1f !important; }
+#next .rm.rm-v2 .rm-tabs i[data-s="dev"], #next .rm.rm-v2 .rm-tabs button:is(:hover, :focus-visible) i[data-s="dev"] { color: #6b6b6b !important; }
+#next .rm.rm-v2 .rm-dots { filter: none !important; }
+#next .rm-dots i { background: rgba(19, 19, 19, 0.2) !important; box-shadow: none !important; }
+#next .rm-dots i.on { background: #131313 !important; box-shadow: none !important; }
+#next div.rm.rm-v2.live .rm-project .rm-stops > li.now .rm-n { color: #fff !important; }
+#next div.rm.rm-v2.live .rm-project .rm-stops > li.now .rm-node .mi { background: rgba(255, 255, 255, 0.14) !important; }
+#next div.rm.rm-v2.live .rm-project .rm-stops > li .rm-node .mi { background: rgba(19, 19, 19, 0.05) !important; }
+#next div.rm.rm-v2.live .rm-project .rm-stops > li.now .rm-node .mi, #next div.rm.rm-v2.live .rm-project .rm-stops > li.now .rm-node .mi * { color: #fff !important; }
+#next div.rm.rm-v2.live .rm-subj img { filter: grayscale(1) brightness(1.35) contrast(0.55) blur(1px) !important; opacity: 0.18 !important; }
+
+/* 268 Projects: photographs in place of the project icons (the tabs, the brief beside the route, the cards), and the
+   route's step circles given room inside: a larger circle with the drawing and its number stacked and centred */
+.rm-plain .mk.mk-ph { display: block; flex: none; width: 44px; height: 44px; overflow: hidden; border-radius: 50%; background: #e6e6e6; box-shadow: 0 0 0 1px rgba(19, 19, 19, 0.12) !important; }
+.rm-plain .mk.mk-ph img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.rm-plain .rm-mark.rm-mark-ph { display: block; width: clamp(112px, 10vw, 140px); aspect-ratio: 1; overflow: hidden; border-radius: 50%; background: #e6e6e6; box-shadow: 0 18px 36px -22px rgba(19, 19, 19, 0.55); }
+.rm-plain .rm-mark.rm-mark-ph img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.rm-plain.live .rm-node { left: -31px !important; top: -31px !important; width: 62px !important; height: 62px !important; display: flex !important; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 0 !important; }
+.rm-plain.live .rm-node svg { width: 22px !important; height: 22px !important; }
+.rm-plain.live .rm-node .rm-n { font-size: 0.68rem !important; line-height: 1 !important; letter-spacing: 0.04em; margin: 0 !important; position: static !important; }
+.proj-card.wide .pj-img { flex: 0 0 clamp(240px, 34%, 420px); aspect-ratio: auto; }
+.proj-card.dev .pj-img { aspect-ratio: 16 / 8; }
+@media (min-width: 861px) { .proj-card.dev.wide .pj-img { aspect-ratio: auto; } }
+.rm-plain.live .rm-node { scale: 0.94 !important; }
+.rm-plain.live .rm-stops li.cur .rm-node { scale: 1.12 !important; }
+.rm-plain.live .rm-node svg { width: 24px !important; height: 24px !important; }
+.rm-plain.live .rm-node .rm-n { font-size: 0.72rem !important; }
+
+/* 269 Every page hero: the animal stands clear of the hero's foot, with room under its hooves */
+@media (min-width: 861px) {
+  .page-hero.hero-ed .he-bg.he-oribi:not(.he-eagle) .he-animal { bottom: clamp(40px, 6vh, 72px) !important; height: min(78%, calc(100% - var(--header) - 150px)) !important; }
+}
+
+/* 270 Resources 02 without the whiteboard: plain paper, and each article a ruled editorial row (number and kicker,
+   serif headline, summary, date and reading time, then the link) beside its working diagram, set flat on pale grey;
+   the second row mirrors the first */
+.jr-sec.wb-sec { background: #fff !important; }
+.jr-ed { display: grid; margin-top: clamp(40px, 5vw, 80px); border-bottom: 1px solid rgba(19, 19, 19, 0.14); }
+.jr-row { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: clamp(36px, 5.4vw, 100px); align-items: center; padding: clamp(44px, 5.4vw, 88px) 0; border-top: 1px solid rgba(19, 19, 19, 0.14); }
+.jr-row:nth-child(even) .jr-text { order: 2; }
+.jr-ed .jr-text { display: flex; flex-direction: column; align-items: flex-start; gap: 0; max-width: 46ch; }
+.jr-ed .jr-no { display: flex; align-items: center; gap: 14px; margin: 0 0 22px; font: 600 0.7rem/1.3 var(--font); letter-spacing: 0.22em; text-transform: uppercase; color: #6b6b6b; }
+.jr-ed .jr-no b { font: italic 400 1.35rem/1 var(--serif); letter-spacing: 0; text-transform: none; color: #3d6b1f; }
+.jr-ed .jr-no b::after { content: ""; display: inline-block; width: 32px; height: 1px; margin-left: 14px; vertical-align: middle; background: rgba(19, 19, 19, 0.3); }
+.jr-ed h3 { margin: 0 0 18px; font: 400 clamp(1.9rem, 3vw, 2.9rem)/1.06 var(--serif); letter-spacing: -0.02em; color: #131313; }
+.jr-ed h3 a { color: inherit; text-decoration: none; }
+.jr-ed h3 em { font-style: italic; color: #3d6b1f; }
+.jr-ed h3 a:is(:hover, :focus-visible) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+.jr-ed .jr-text > p { margin: 0 0 20px; font: 400 clamp(1rem, 1.15vw, 1.12rem)/1.6 var(--serif); color: #555; }
+.jr-ed .jr-meta { margin: 0 0 26px; font: italic 400 0.92rem/1.3 var(--serif); color: #8a8a8a; }
+.jr-ed .clink { color: #131313; }
+.jr-ed .jr-plate { position: relative; margin: 0; padding: clamp(24px, 3vw, 48px); border-radius: 4px; background: #f4f4f2; box-shadow: none; border: 0; transform: none; rotate: none; }
+@media (max-width: 860px) {
+  .jr-row { grid-template-columns: minmax(0, 1fr); row-gap: 32px; }
+  .jr-row:nth-child(even) .jr-text { order: 0; }
+}
+.jr-ed .jr-text { padding: 0 !important; margin: 0 !important; }
+.jr-row:nth-child(even) { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+.jr-ed .jr-photo { rotate: none !important; transform: none !important; padding: 0 !important; background: none !important; box-shadow: none !important; border-radius: 3px; overflow: hidden; }
+.jr-ed .jr-plate { align-self: stretch; display: flex; flex-direction: column; justify-content: center; }
+.jr-ed .jr-photo { border: 0 !important; }
+@media (max-width: 860px) { .jr-row:nth-child(even) { grid-template-columns: minmax(0, 1fr); } .jr-ed .jr-photo { width: 100%; } .jr-ed .jr-ctl { flex-direction: row; } }

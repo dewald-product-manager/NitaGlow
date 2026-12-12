@@ -1,11 +1,10 @@
 'use client';
 
-import { Fragment, useState } from 'react';
+import { useState } from 'react';
 import type { CSSProperties } from 'react';
 import Link from 'next/link';
 import { Arrow } from './Arrow';
 import { asset } from '@/lib/site';
-import { WhiteboardFrame, WhiteboardStrip } from './Whiteboard';
 
 type Entry = { slug: string; kicker: string; title: string; titleEm: string; summary: string; read: string; date: string };
 
@@ -89,30 +88,19 @@ function Breath() {
 
 export function Journal({ entries }: { entries: Entry[] }) {
   return (
-    <div className="jr" data-journal>
-      <WhiteboardFrame />
-      <WhiteboardStrip n={0} />
+    <div className="jr-ed" data-journal>
       {entries.map((a, i) => (
-        <Fragment key={a.slug}>
-        {i > 0 && <WhiteboardStrip n={1} />}
-        <article className={`jr-sheet${i % 2 ? ' mag' : ' taped'}`} style={{ '--j': i } as CSSProperties}>
-          {i % 2 ? (
-            <><span className="jr-mag l" aria-hidden="true" /><span className="jr-mag r" aria-hidden="true" /></>
-          ) : (
-            <span className="jr-tape" aria-hidden="true"><i /></span>
-          )}
-          <div className="jr-plate">{i === 0 ? <Loop /> : <Breath />}</div>
+        <article key={a.slug} className="jr-row">
           <div className="jr-text">
-            <span className="jr-no">Plate {String(i + 1).padStart(2, '0')} · {a.date}</span>
-            <span className="jr-k">{a.kicker} · {a.read}</span>
+            <span className="jr-no"><b>{String(i + 1).padStart(2, '0')}</b>{a.kicker}</span>
             <h3><Link href={`/resources/${a.slug}`}>{a.title} <em>{a.titleEm}</em></Link></h3>
             <p>{a.summary}</p>
+            <span className="jr-meta">{a.date} · {a.read}</span>
             <Link className="clink" href={`/resources/${a.slug}`}><span>Read the article</span><Arrow /></Link>
           </div>
+          <div className="jr-plate">{i === 0 ? <Loop /> : <Breath />}</div>
         </article>
-        </Fragment>
       ))}
-      <WhiteboardStrip n={2} />
     </div>
   );
 }

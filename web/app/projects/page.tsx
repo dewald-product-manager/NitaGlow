@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { Arrow } from '@/components/Arrow';
 import { NextUp } from '@/components/NextUp';
 import { NextRoadmap } from '@/components/NextRoadmap';
-import { Mark } from '@/components/Mark';
 import { asset } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -60,7 +59,7 @@ export default function Page() {
               </div>
             </article>
             <article className="proj-card dev reveal" id="potato" style={{ "--d": ".08s" }}>
-              <div className="pj-mark" aria-hidden="true"><Mark id="potato" size={132} /></div>
+              <figure className="pj-img"><img src={asset("/assets/img/potato-field-900.webp")} srcSet={`${asset("/assets/img/potato-field-900.webp")} 800w, ${asset("/assets/img/potato-field.webp")} 1200w`} sizes="(max-width: 860px) 100vw, 50vw" alt="Rows of potato plants in a field" loading="lazy" decoding="async" /></figure>
               <div className="pj-body">
                 <span className="pj-stage"><i aria-hidden="true" />In development</span>
                 <h3>Potato processing, Namibia</h3>
@@ -72,7 +71,7 @@ export default function Page() {
               </div>
             </article>
             <article className="proj-card dev wide reveal" id="fish" style={{ "--d": ".16s" }}>
-              <div className="pj-mark" aria-hidden="true"><Mark id="fish" size={132} /></div>
+              <figure className="pj-img"><img src={asset("/assets/img/tilapia-school-900.webp")} srcSet={`${asset("/assets/img/tilapia-school-900.webp")} 1200w, ${asset("/assets/img/tilapia-school.webp")} 1920w`} sizes="(max-width: 860px) 100vw, 40vw" alt="Red tilapia schooling in a farm tank" loading="lazy" decoding="async" /></figure>
               <div className="pj-body">
                 <span className="pj-stage"><i aria-hidden="true" />In development</span>
                 <h3>Fish feed production</h3>

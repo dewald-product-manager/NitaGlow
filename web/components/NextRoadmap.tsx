@@ -45,7 +45,7 @@ export function NextRoadmap({ plain = false }: { plain?: boolean }) {
       <div className="rm-tabs" role="tablist" aria-label="Choose a project">
         {projects.map((p) => (
           <button key={p.id} type="button" role="tab" id={`rm-tab-${p.id}`} aria-controls={`rm-${p.id}`} aria-selected={p.id === FIRST} tabIndex={p.id === FIRST ? 0 : -1} data-rm={p.id}>
-            <Mark id={p.id as MarkId} size={44} />
+            {plain && projectPhoto(p.id) ? <span className="mk mk-ph"><img src={asset(projectPhoto(p.id)!.imgSm)} alt="" loading="lazy" decoding="async" /></span> : <Mark id={p.id as MarkId} size={44} />}
             <span><b>{p.short ?? p.name}</b><i data-s={live(p.status)}>{p.status}</i></span>
           </button>
         ))}
@@ -94,7 +94,7 @@ export function NextRoadmap({ plain = false }: { plain?: boolean }) {
                 )}
                 <div className="rm-side">
                   <div className="rm-hud">
-                    {plain && <span className="rm-mark"><Mark id={p.id as MarkId} size={132} /></span>}
+                    {plain && projectPhoto(p.id) && <span className="rm-mark rm-mark-ph"><img src={asset(projectPhoto(p.id)!.imgSm)} alt="" loading="lazy" decoding="async" /></span>}
                     <span className="rm-pill" data-s={live(p.status)}>{p.status}</span>
                     <h3>{p.name}</h3>
                     {plain ? <p>{p.summary}</p> : <Brief id={p.id} />}
