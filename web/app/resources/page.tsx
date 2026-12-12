@@ -70,7 +70,7 @@ export default function Page() {
       </section>
       <section className="section jr-sec wb-sec" id="articles">
         <div className="wrap">
-          <div className="sec-label reveal"><b>02</b> Greenhouse journal, the supplement</div>
+          <div className="sec-label reveal"><b>02</b> Greenhouse journal</div>
           <div className="p-head">
             <h2 className="reveal">Notes from <em>the greenhouse floor.</em></h2>
             <p className="reveal">Short, sourced pieces on aquaponics, fresh supply and farming in a dry country, written for buyers, partners and anyone curious about how the food gets to the shelf.</p>

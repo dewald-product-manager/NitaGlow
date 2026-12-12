@@ -6,8 +6,8 @@ import type { ReactNode } from 'react';
  * (the `ink-rough` filter in the layout) so it reads as drawn by hand rather than by a ruler.
  */
 const B = '#e3e3e3'; // water and sky
-const G = '#b8e08c'; // leaf
-const D = '#6db52a'; // deep leaf
+const G = '#b7c9a8'; // leaf
+const D = '#3d6b1f'; // deep leaf
 const S = '#f6d77a'; // sun
 
 const art: Record<string, ReactNode> = {

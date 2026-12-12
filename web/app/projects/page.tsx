@@ -4,7 +4,7 @@ import { HeroInside } from '@/components/HeroInside';
 import Link from 'next/link';
 import { Arrow } from '@/components/Arrow';
 import { NextUp } from '@/components/NextUp';
-import { NextRoadmap } from '@/components/NextRoadmap';
+import { Pipeline } from '@/components/Pipeline';
 import { asset } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -36,7 +36,7 @@ export default function Page() {
             <h2 className="reveal">Where each project <em>stands.</em></h2>
             <p className="reveal" style={{ "--d": ".08s" }}>Choose a project to see its milestones, from funding to operation. A project is listed once real work exists behind it.</p>
           </div>
-          <NextRoadmap plain />
+          <Pipeline />
         </div>
       </section>
 

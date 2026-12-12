@@ -41,7 +41,6 @@ export function WorkWithUs() {
 
   return (
     <section className="ww" id="partners-wanted" aria-labelledby="ww-h">
-      <img className="ww-leaves" src={asset('/assets/img/ww-leaves.webp')} alt="" aria-hidden="true" width={988} height={430} loading="lazy" decoding="async" />
       <img
         className="ww-stone"
         src={asset('/assets/img/ww-ridge.webp')}
