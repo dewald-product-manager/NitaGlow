@@ -3,8 +3,6 @@ import Link from 'next/link';
 import { Arrow } from '@/components/Arrow';
 import { CtaBand } from '@/components/CtaBand';
 import { Distance } from '@/components/Distance';
-import { Globe } from '@/components/Globe';
-import { CloudBank } from '@/components/CloudBank';
 import { NextRoadmap } from '@/components/NextRoadmap';
 import { FilmToggle, HeroFilm, SoundToggle } from '@/components/HeroFilm';
 import { NextUp } from '@/components/NextUp';
@@ -154,14 +152,11 @@ export default function Page() {
           </div>
           </div>
           <div className="sec-next-wrap"><a className="sec-next" href="#farm" aria-label="Skip to the next section"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 5v13.5M6.5 13 12 18.5 17.5 13" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg></a></div>
-          <div className="split wide-l globe-split" id="farm" style={{ marginTop: "clamp(40px,6vw,72px)" }}>
-            <span className="gb-starfield" aria-hidden="true" /><span className="gb-fade-top" aria-hidden="true"><CloudBank id="gbt" tone="day" /></span>
-            <Globe />
+          <div className="dist-ed" id="farm">
             <Distance>
               <p className="lead">Every kilometre on the road adds cost, and every day in transit is a day of shelf life lost. One of the largest aquaponics facilities in Africa now grows lettuce and herbs a short drive from the shelf.</p>
               <Link className="btn btn-primary" href="/flagship">See the Okahandja farm <Arrow /></Link>
             </Distance>
-            <span className="gb-fade" aria-hidden="true"><CloudBank id="gbc" tone="night" /></span>
           </div>
         </div>
       </section>

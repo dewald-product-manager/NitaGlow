@@ -8115,3 +8115,87 @@ html body .site-header.tone-light.on-light { background: #fff !important; }
 #next .rm.rm-v2 .rm-map::before, #next .rm.rm-v2 .rm-map::after { display: none !important; }
 /* selected text: dark ink on the lime accent, readable on light and dark sections alike */
 ::selection { background: #c8e86a !important; color: #131313 !important; -webkit-text-fill-color: #131313; }
+
+/* 272 Home, the distance without the globe: a light, ruled editorial spread under 01. Left, the headline, standfirst,
+   the 23× figure and the two distances as hairline bars; right, the relief map framed flat, the paragraph and the link.
+   No stars, clouds or glows, and a plain rule above instead of a fade */
+.dist-ed { margin-top: clamp(72px, 8vw, 128px); padding-top: clamp(56px, 6vw, 96px); border-top: 1px solid rgba(19, 19, 19, 0.14); color: #131313; }
+.dist-ed .distance { display: grid !important; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr) !important; column-gap: clamp(40px, 6vw, 110px) !important; align-items: start !important; background: none !important; padding: 0 !important; box-shadow: none !important; border: 0 !important; color: #131313 !important; }
+.dist-ed .dm-main, .dist-ed .dm-side { background: none !important; box-shadow: none !important; border: 0 !important; padding: 0 !important; margin: 0 !important; }
+.dist-ed .dm-head { margin: 0 0 clamp(36px, 4vw, 56px) !important; padding: 0 !important; border: 0 !important; }
+.dist-ed .dm-eyebrow { display: flex; align-items: center; gap: 16px; font: 600 0.72rem/1 var(--font) !important; letter-spacing: 0.24em !important; text-transform: uppercase; color: #6b6b6b !important; }
+.dist-ed .dm-eyebrow::after { content: ""; flex: 1; height: 1px; background: rgba(19, 19, 19, 0.16); }
+.dist-ed .dm-head h3 { margin: 22px 0 18px !important; font: 400 clamp(2.4rem, 4.2vw, 4rem)/1.04 var(--serif) !important; letter-spacing: -0.02em; color: #131313 !important; text-shadow: none !important; }
+.dist-ed .dm-head h3 em { font-style: italic; color: #3d6b1f !important; }
+.dist-ed .dm-head p { max-width: 40ch; margin: 0 !important; font: italic 400 clamp(1.1rem, 1.4vw, 1.3rem)/1.5 var(--serif) !important; color: #555 !important; }
+.dist-ed .dm-body .k { display: block; margin: 0 0 14px; font: 600 0.7rem/1 var(--font) !important; letter-spacing: 0.22em !important; text-transform: uppercase; color: #3d6b1f !important; }
+.dist-ed .dm-ratio { display: grid !important; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: clamp(20px, 2.4vw, 36px); padding: 0 0 clamp(28px, 3vw, 40px) !important; margin: 0 0 clamp(28px, 3vw, 40px) !important; border-bottom: 1px solid rgba(19, 19, 19, 0.14); }
+.dist-ed .dm-ratio .num { font: 400 clamp(4.4rem, 7.5vw, 7rem)/0.9 var(--serif) !important; letter-spacing: -0.04em; color: #131313 !important; text-shadow: none !important; }
+.dist-ed .dm-ratio .num small { font-size: 0.42em; color: #3d6b1f !important; margin-left: 4px; }
+.dist-ed .dm-ratio p { max-width: 22ch; margin: 0 !important; font: 400 clamp(1.15rem, 1.5vw, 1.45rem)/1.35 var(--serif) !important; color: #131313 !important; }
+.dist-ed .dm-bars { display: grid; gap: 22px; margin: 0 0 clamp(32px, 3.4vw, 48px) !important; }
+.dist-ed .dm-bars > div { display: grid !important; grid-template-columns: minmax(0, 1fr) auto; row-gap: 10px; }
+.dist-ed .dm-bars dt, .dist-ed .dm-bars dd { margin: 0; font: 400 1.02rem/1.3 var(--serif) !important; color: #555 !important; }
+.dist-ed .dm-bars dt b { font-weight: 600; color: #131313 !important; }
+.dist-ed .dm-bars dd { font-weight: 600 !important; color: #131313 !important; }
+.dist-ed .dm-bars .near dd { color: #3d6b1f !important; }
+.dist-ed .dm-bars i { grid-column: 1 / -1; position: relative; display: block; height: 2px !important; border-radius: 0 !important; background: rgba(19, 19, 19, 0.1) !important; box-shadow: none !important; }
+.dist-ed .dm-bars i::before, .dist-ed .dm-bars i::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: var(--w) !important; border-radius: 0 !important; background: #131313 !important; box-shadow: none !important; transform: none !important; }
+.dist-ed .dm-bars i::after { display: none; }
+.dist-ed .dm-bars .near i::before { background: #3d6b1f !important; min-width: 6px; }
+.dist-ed .dm-proof { display: grid !important; grid-template-columns: minmax(0, 1fr); gap: 14px; margin: 0 0 18px !important; background: none !important; box-shadow: none !important; border: 0 !important; border-radius: 0 !important; overflow: visible !important; }
+.dist-ed .dm-proof img { position: static !important; width: 100% !important; height: auto !important; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 4px !important; filter: none !important; }
+.dist-ed .dm-proof::before, .dist-ed .dm-proof::after { display: none !important; }
+.dist-ed .dm-proof p { position: static !important; display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; margin: 0 !important; padding: 0 !important; background: none !important; text-shadow: none !important; }
+.dist-ed .dm-proof p b { font: 400 1.05rem/1.3 var(--serif) !important; color: #131313 !important; }
+.dist-ed .dm-proof p span { font: italic 400 1rem/1.3 var(--serif) !important; color: #6b6b6b !important; }
+.dist-ed .note { max-width: 60ch; margin: 0 !important; font: 400 0.78rem/1.5 var(--font) !important; color: #8a8a8a !important; }
+.dist-ed .dm-map { margin: 0 0 clamp(32px, 3.4vw, 48px) !important; border-radius: 4px !important; overflow: hidden; box-shadow: none !important; border: 0 !important; }
+.dist-ed .dm-foot { padding: 0 !important; border: 0 !important; background: none !important; }
+.dist-ed .dm-foot .lead { margin: 0 0 clamp(24px, 2.6vw, 36px) !important; padding: 0 0 clamp(24px, 2.6vw, 36px) !important; border-bottom: 1px solid rgba(19, 19, 19, 0.14); font: 400 clamp(1.1rem, 1.35vw, 1.3rem)/1.55 var(--serif) !important; color: #131313 !important; }
+.dist-ed .dm-foot .btn { background: #131313 !important; color: #fff !important; box-shadow: none !important; border: 0 !important; }
+.dist-ed .dm-foot .btn:is(:hover, :focus-visible) { background: #3d6b1f !important; }
+@media (max-width: 960px) { .dist-ed .distance { grid-template-columns: minmax(0, 1fr) !important; row-gap: 48px; } }
+
+/* 273 The section index as dark, smoked glass: near-black tint over a strong blur, a fine light edge on top and a hairline
+   all round, soft depth below; numbers in clean white, the current one in lime with its longer rule */
+.sec-index { background: linear-gradient(180deg, rgba(28, 28, 28, 0.78), rgba(10, 10, 10, 0.86)) !important; -webkit-backdrop-filter: blur(18px) saturate(1.4) !important; backdrop-filter: blur(18px) saturate(1.4) !important; border: 1px solid rgba(255, 255, 255, 0.08) !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 18px 40px -18px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.18) !important; border-radius: 16px !important; padding: 12px 16px 12px 18px !important; }
+.sec-index a { color: #f2f2f2 !important; text-shadow: none !important; opacity: 0.58 !important; }
+.sec-index a:hover, .sec-index a[aria-current] { opacity: 1 !important; }
+.sec-index a[aria-current] b { color: #c8e86a !important; }
+.sec-index a[aria-current] i { background: #c8e86a !important; }
+.sec-index i { opacity: 0.8; }
+
+/* 274 Namibian shelves, minimal on white: the room around the cabinet is cut away, so the oak cabinet stands alone on
+   the white page; the copy in ink with a plain grey rule, the points as a ruled list */
+.shelves { background: #fff !important; color: #131313 !important; }
+.shelves .shl-stage .sh-cab, .shelves .shl-stage .shl-cab { background: #fff !important; }
+.shelves .shl-stage .sh-off { clip-path: inset(21.5% 18.8% 17.4% 17.9%); filter: none !important; }
+.shelves .shl-stage :is(.gl-sheen, .sh-cab::before, .sh-cab::after) { display: none !important; }
+.shelves .shl-stage .gl-room::before, .shelves .shl-stage .gl-room::after, .shelves::before, .shelves::after { display: none !important; }
+.shelves .shl-eyebrow { color: #6b6b6b !important; }
+.shelves .shl-eyebrow::after { background: rgba(19, 19, 19, 0.2) !important; }
+.shelves h2, .shelves h2 em { color: #131313 !important; text-shadow: none !important; }
+.shelves .shl-lede { color: #555 !important; text-shadow: none !important; font-family: var(--serif) !important; }
+.shelves .shl-copy::before { background: rgba(19, 19, 19, 0.16) !important; }
+.shelves .shl-points li { color: #131313 !important; border-top-color: rgba(19, 19, 19, 0.14) !important; text-shadow: none !important; }
+.shelves .shl-points li:last-child { border-bottom-color: rgba(19, 19, 19, 0.14) !important; }
+.shelves .shl-points .shl-ico { color: #3d6b1f !important; }
+.shelves .sh-note { color: #8a8a8a !important; }
+.shelves .shl-stage .sh-off { clip-path: inset(22.1% 19.2% 17.9% 18.3%) !important; }
+/* 275 Home 05: tighter rhythm, the paper starts close under the index instead of far below it */
+.press-sec { padding-top: clamp(88px, 8vw, 128px) !important; padding-bottom: clamp(88px, 8vw, 128px) !important; }
+.press-sec .sec-label { margin-bottom: clamp(26px, 2.6vw, 40px) !important; }
+.press-sec .press-top { margin-top: 0 !important; padding-bottom: clamp(40px, 4vw, 64px); border-bottom: 1px solid rgba(19,19,19,.12); align-items: start; }
+.press-sec .pt-head h2 { margin-top: -6px; }
+.press-sec .pt-head p { margin-top: clamp(20px, 2vw, 28px) !important; max-width: 40ch; }
+.press-sec .pt-rule { margin-top: clamp(24px, 2.4vw, 34px) !important; }
+.press-sec .pt-index li a { padding-top: 16px !important; padding-bottom: 16px !important; }
+.press-sec .pt-index li:first-child a { padding-top: 0 !important; }
+.press-sec .pt-index { padding-top: 0 !important; }
+.press-sec .pt-count { padding-top: 0 !important; }
+.press-sec .np { margin-top: 0 !important; }
+.press-sec .np.live .np-stage { perspective-origin: 50% 20%; }
+.press-sec .np.live .np-paper { transform: translateX(calc((1 - var(--open, 0)) * -25%)) translateY(calc((1 - var(--lift, 0)) * -14%)) rotateX(calc(6deg + (1 - var(--lift, 0)) * 50deg)) rotateZ(calc((1 - var(--lift, 0)) * -15deg)) scale(calc(0.8 + var(--lift, 0) * 0.2)); }
+.press-sec .wrap > p:last-child { margin-top: clamp(36px, 3.6vw, 52px) !important; padding-top: 24px; border-top: 1px solid rgba(19,19,19,.12); }
+.press-sec { padding-top: clamp(80px, 7vw, 112px) !important; padding-bottom: clamp(64px, 5.5vw, 96px) !important; }
