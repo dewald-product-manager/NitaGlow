@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import { HeroArt } from '@/components/HeroArt';
+import { HeroArt, heroFig } from '@/components/HeroArt';
+import { HeroInside } from '@/components/HeroInside';
 import Link from 'next/link';
 import { EnquiryForm } from '@/components/EnquiryForm';
 import { Arrow } from '@/components/Arrow';
@@ -49,6 +50,13 @@ export default function Page() {
             <div><dt>In development</dt><dd>2 projects</dd></div>
           </dl>
         </div>
+        <HeroInside className="page-inside" title="On this page" fig={heroFig("springbok")} items={[
+          { href: '#track-record', title: 'Operating proof and pipeline', note: 'One operating asset, two projects in development' },
+          { href: '#looking-for', title: 'What Oribi looks for', note: 'Partners for the next gap' },
+          { href: '#investment-context', title: 'Namibia investment context', note: 'Market demand, policy direction and project realities' },
+          { href: '#process', title: 'How a conversation works', note: 'From first message to farm gate' },
+          { href: '#enquiry-section', title: 'Start a conversation', note: 'Tell us what you are looking at' },
+        ]} />
       </section>
 
       <section className="section navy pf-sec" id="track-record">

@@ -62,11 +62,11 @@ export function sendFish(form: HTMLElement, carry = true): void {
       for (let x = 0; x <= W; x += 8) ctx.lineTo(x, y0 + surface(x, t, l));
       ctx.lineTo(W, H); ctx.closePath();
       const g = ctx.createLinearGradient(0, y0, 0, H);
-      if (l === 0) { g.addColorStop(0, 'rgba(70,170,205,.78)'); g.addColorStop(0.18, 'rgba(28,122,176,.86)'); g.addColorStop(0.6, 'rgba(10,70,128,.93)'); g.addColorStop(1, 'rgba(3,30,62,.98)'); }
-      else { g.addColorStop(0, `rgba(190,228,248,${0.55 - l * 0.12})`); g.addColorStop(0.3, `rgba(120,190,232,${0.34 - l * 0.08})`); g.addColorStop(1, 'rgba(40,120,190,.1)'); }
+      if (l === 0) { g.addColorStop(0, 'rgba(151, 151, 151,.78)'); g.addColorStop(0.18, 'rgba(66, 66, 66,.86)'); g.addColorStop(0.6, 'rgba(38, 38, 38,.93)'); g.addColorStop(1, 'rgba(16, 16, 16,.98)'); }
+      else { g.addColorStop(0, `rgba(190,228,248,${0.55 - l * 0.12})`); g.addColorStop(0.3, `rgba(120,190,232,${0.34 - l * 0.08})`); g.addColorStop(1, 'rgba(67, 67, 67,.1)'); }
       ctx.fillStyle = g;
       ctx.fill();
-      if (l === 0) { ctx.strokeStyle = 'rgba(235,249,255,.9)'; ctx.lineWidth = 2; ctx.beginPath(); for (let x = 0; x <= W; x += 8) { const y = y0 + surface(x, t, 0); if (x) ctx.lineTo(x, y); else ctx.moveTo(x, y); } ctx.stroke(); }
+      if (l === 0) { ctx.strokeStyle = 'rgba(246, 246, 246,.9)'; ctx.lineWidth = 2; ctx.beginPath(); for (let x = 0; x <= W; x += 8) { const y = y0 + surface(x, t, 0); if (x) ctx.lineTo(x, y); else ctx.moveTo(x, y); } ctx.stroke(); }
     }
     /* shafts of light */
     ctx.save();
@@ -75,7 +75,7 @@ export function sendFish(form: HTMLElement, carry = true): void {
     for (let i = 0; i < 7; i++) {
       const x = ((i + 0.5) / 7) * W + Math.sin(t * 0.5 + i) * 34, w = 40 + (i % 3) * 26;
       const g = ctx.createLinearGradient(0, top, 0, H);
-      g.addColorStop(0, `rgba(170,225,255,${0.13 * up})`); g.addColorStop(1, 'rgba(170,225,255,0)');
+      g.addColorStop(0, `rgba(170,225,255,${0.13 * up})`); g.addColorStop(1, 'rgba(215, 215, 215,0)');
       ctx.fillStyle = g;
       ctx.beginPath(); ctx.moveTo(x - w * 0.4, top + 6); ctx.lineTo(x + w * 0.4, top + 6); ctx.lineTo(x + w * 1.1 - 60, H); ctx.lineTo(x - w * 0.6 - 60, H); ctx.fill();
     }
@@ -111,7 +111,7 @@ export function sendFish(form: HTMLElement, carry = true): void {
   const fishSprite = (x: number, y: number, scale: number, turn: number, pitch: number, t: number, speed: number) => {
     const fw = 640, fh = 447, f = Math.floor(((t * speed) / 6.2832) * 16) % 16, w = 290 * scale, h = w * fh / fw, side = Math.max(0.22, Math.abs(Math.cos(turn)));
     ctx.save(); ctx.translate(x, y); ctx.rotate(pitch); ctx.scale(side, 1);
-    ctx.shadowColor = 'rgba(2, 22, 48, 0.35)'; ctx.shadowBlur = 18 * scale; ctx.shadowOffsetY = 14 * scale;
+    ctx.shadowColor = 'rgba(12, 12, 12, 0.35)'; ctx.shadowBlur = 18 * scale; ctx.shadowOffsetY = 14 * scale;
     ctx.drawImage(img, (f % 4) * fw, Math.floor(f / 4) * fh, fw, fh, -w / 2, -h / 2, w, h); ctx.restore();
     const c = Math.cos(pitch), s = Math.sin(pitch), mx = w * 0.46 * side;
     return { x: x + mx * c, y: y + mx * s + h * 0.02 };
@@ -142,7 +142,7 @@ export function sendFish(form: HTMLElement, carry = true): void {
     botE.slice().reverse().forEach(([a, b]) => ctx.lineTo(a, b));
     ctx.closePath();
     const g = ctx.createLinearGradient(0, -L * 0.24, 0, L * 0.22);
-    g.addColorStop(0, '#c8502a'); g.addColorStop(0.3, '#ee7a45'); g.addColorStop(0.62, '#f8b48c'); g.addColorStop(1, '#fff0e4');
+    g.addColorStop(0, '#c8502a'); g.addColorStop(0.3, '#ee7a45'); g.addColorStop(0.62, '#f8b48c'); g.addColorStop(1, '#f2f2f2');
     ctx.fillStyle = g; ctx.fill();
     ctx.save(); ctx.clip();
     ctx.strokeStyle = 'rgba(160,52,20,.20)'; ctx.lineWidth = 1;
@@ -157,7 +157,7 @@ export function sendFish(form: HTMLElement, carry = true): void {
     const fl = Math.sin(t * speed * 0.8) * 0.35;
     ctx.save(); ctx.translate(px(0.31), L * 0.05); ctx.rotate(0.5 + fl); ctx.beginPath(); ctx.ellipse(-L * 0.07, 0, L * 0.085, L * 0.036, 0, 0, 7); ctx.fill(); ctx.restore();
     const ex = px(0.115), ey = spine(0.1) * 0.35 - L * 0.035;
-    ctx.fillStyle = '#fff3d6'; ctx.beginPath(); ctx.arc(ex, ey, L * 0.03, 0, 7); ctx.fill();
+    ctx.fillStyle = '#f3f3f3'; ctx.beginPath(); ctx.arc(ex, ey, L * 0.03, 0, 7); ctx.fill();
     ctx.fillStyle = '#15161a'; ctx.beginPath(); ctx.arc(ex + L * 0.004, ey, L * 0.018, 0, 7); ctx.fill();
     ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(ex + L * 0.011, ey - L * 0.009, L * 0.006, 0, 7); ctx.fill();
     ctx.restore();
@@ -172,30 +172,30 @@ export function sendFish(form: HTMLElement, carry = true): void {
     /* an envelope: cream paper, folded flaps with their own shading, an Oribi wax seal, a stamp and a postmark */
     const L = -w / 2, T = -h / 2, R = w / 2, B = h / 2, rr = 2 * s;
     const body = () => { ctx.beginPath(); ctx.moveTo(L + rr, T); ctx.lineTo(R - rr, T); ctx.quadraticCurveTo(R, T, R, T + rr); ctx.lineTo(R, B - rr); ctx.quadraticCurveTo(R, B, R - rr, B); ctx.lineTo(L + rr, B); ctx.quadraticCurveTo(L, B, L, B - rr); ctx.lineTo(L, T + rr); ctx.quadraticCurveTo(L, T, L + rr, T); ctx.closePath(); };
-    ctx.shadowColor = 'rgba(2,20,44,.45)'; ctx.shadowBlur = 16 * s; ctx.shadowOffsetY = 7 * s;
-    const paper = ctx.createLinearGradient(0, T, 0, B); paper.addColorStop(0, '#fbf6ea'); paper.addColorStop(1, '#efe6d2');
+    ctx.shadowColor = 'rgba(11, 11, 11,.45)'; ctx.shadowBlur = 16 * s; ctx.shadowOffsetY = 7 * s;
+    const paper = ctx.createLinearGradient(0, T, 0, B); paper.addColorStop(0, '#f6f6f6'); paper.addColorStop(1, '#e6e6e6');
     body(); ctx.fillStyle = paper; ctx.fill(); ctx.shadowColor = 'transparent';
     ctx.save(); body(); ctx.clip();
     /* side flaps, then the bottom flap over them */
-    ctx.fillStyle = 'rgba(120,96,60,.10)'; ctx.beginPath(); ctx.moveTo(L, T); ctx.lineTo(-w * 0.04, h * 0.06); ctx.lineTo(L, B); ctx.fill();
+    ctx.fillStyle = 'rgba(99, 99, 99,.10)'; ctx.beginPath(); ctx.moveTo(L, T); ctx.lineTo(-w * 0.04, h * 0.06); ctx.lineTo(L, B); ctx.fill();
     ctx.beginPath(); ctx.moveTo(R, T); ctx.lineTo(w * 0.04, h * 0.06); ctx.lineTo(R, B); ctx.fill();
-    const bf = ctx.createLinearGradient(0, 0, 0, B); bf.addColorStop(0, '#f3ead6'); bf.addColorStop(1, '#e6dbc3');
+    const bf = ctx.createLinearGradient(0, 0, 0, B); bf.addColorStop(0, '#eaeaea'); bf.addColorStop(1, '#dcdcdc');
     ctx.fillStyle = bf; ctx.beginPath(); ctx.moveTo(L, B); ctx.lineTo(0, -h * 0.02); ctx.lineTo(R, B); ctx.closePath(); ctx.fill();
     ctx.strokeStyle = 'rgba(110,88,52,.22)'; ctx.lineWidth = 0.8 * s; ctx.stroke();
     /* the top flap, closed, casting a soft shadow */
     ctx.shadowColor = 'rgba(70,52,24,.28)'; ctx.shadowBlur = 4 * s; ctx.shadowOffsetY = 1.5 * s;
-    const tf = ctx.createLinearGradient(0, T, 0, h * 0.14); tf.addColorStop(0, '#fdf9ef'); tf.addColorStop(1, '#f1e8d4');
+    const tf = ctx.createLinearGradient(0, T, 0, h * 0.14); tf.addColorStop(0, '#f9f9f9'); tf.addColorStop(1, '#e8e8e8');
     ctx.fillStyle = tf; ctx.beginPath(); ctx.moveTo(L, T); ctx.lineTo(0, h * 0.14); ctx.lineTo(R, T); ctx.closePath(); ctx.fill();
     ctx.shadowColor = 'transparent';
     /* a stamp with perforated edges and the drop, and a wavy postmark */
     const sx = R - 13 * s, sy = T + 4 * s, sw = 9 * s, shh = 11 * s;
     ctx.fillStyle = '#fff'; ctx.fillRect(sx - 1 * s, sy - 1 * s, sw + 2 * s, shh + 2 * s);
-    ctx.fillStyle = '#2b8edb'; ctx.fillRect(sx, sy, sw, shh);
+    ctx.fillStyle = '#7f7f7f'; ctx.fillRect(sx, sy, sw, shh);
     ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.moveTo(sx + sw / 2, sy + 2 * s); ctx.quadraticCurveTo(sx + sw * 0.85, sy + shh * 0.6, sx + sw / 2, sy + shh - 2 * s); ctx.quadraticCurveTo(sx + sw * 0.15, sy + shh * 0.6, sx + sw / 2, sy + 2 * s); ctx.fill();
-    ctx.strokeStyle = 'rgba(60,60,70,.35)'; ctx.lineWidth = 0.7 * s;
+    ctx.strokeStyle = 'rgba(38, 38, 38,.35)'; ctx.lineWidth = 0.7 * s;
     for (let k = 0; k < 3; k++) { ctx.beginPath(); for (let q = 0; q <= 10; q++) { const xx = sx - 10 * s + q * 1.6 * s, yy = sy + 3 * s + k * 2.6 * s + Math.sin(q * 1.3) * 0.7 * s; if (q) ctx.lineTo(xx, yy); else ctx.moveTo(xx, yy); } ctx.stroke(); }
     /* underwater, the paper takes a little of the blue */
-    ctx.fillStyle = 'rgba(40,120,190,.07)'; ctx.fillRect(L, T, w, h);
+    ctx.fillStyle = 'rgba(67, 67, 67,.07)'; ctx.fillRect(L, T, w, h);
     ctx.restore();
     /* the wax seal */
     const cx0 = 0, cy0 = h * 0.12, sr = 5.6 * s;
@@ -247,7 +247,7 @@ export function sendFish(form: HTMLElement, carry = true): void {
     for (let px = 0; px <= W; px += 10) ctx.lineTo(px, top + (H - top) * 0.6 + Math.sin(px * 0.014 - t * 1.3) * 9);
     ctx.lineTo(W, H); ctx.closePath();
     const v = ctx.createLinearGradient(0, top + (H - top) * 0.5, 0, H);
-    v.addColorStop(0, 'rgba(20,110,186,.10)'); v.addColorStop(1, 'rgba(3,38,82,.66)');
+    v.addColorStop(0, 'rgba(60, 60, 60,.10)'); v.addColorStop(1, 'rgba(21, 21, 21,.66)');
     ctx.fillStyle = v; ctx.globalAlpha = up; ctx.fill(); ctx.globalAlpha = 1;
     if (t < END) requestAnimationFrame(frame); else box.remove();
   };

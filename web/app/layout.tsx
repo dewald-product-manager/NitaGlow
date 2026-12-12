@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   appleWebApp: { capable: true, title: 'Oribi', statusBarStyle: 'default' },
 };
 
-export const viewport: Viewport = { themeColor: '#04203d', viewportFit: 'cover' };
+export const viewport: Viewport = { themeColor: '#111111', viewportFit: 'cover' };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (

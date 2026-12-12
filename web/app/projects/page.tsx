@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import { HeroArt } from '@/components/HeroArt';
+import { HeroArt, heroFig } from '@/components/HeroArt';
+import { HeroInside } from '@/components/HeroInside';
 import Link from 'next/link';
 import { Arrow } from '@/components/Arrow';
 import { NextUp } from '@/components/NextUp';
@@ -23,6 +24,10 @@ export default function Page() {
           <p className="lede reveal" style={{ "--d": ".16s" }}>Every Oribi project starts with an import gap that has been sized. We build the case, put supply, offtake and funding in place, then build and operate. Each project has its own timeline, so you can see exactly where it stands.</p>
           <div className="hero-actions reveal" style={{ "--d": ".24s" }}><a className="btn btn-primary" href="#pipeline">See the pipeline <Arrow /></a> <Link className="btn btn-ghost" href="/flagship">The Okahandja farm</Link></div>
         </div>
+        <HeroInside className="page-inside" title="On this page" fig={heroFig("buffalo")} items={[
+          { href: '#pipeline', title: 'The pipeline', note: 'Where each project stands' },
+          { href: '#projects', title: 'The projects', note: 'One operating, two in development' },
+        ]} />
       </section>
 
       <section className="section" id="pipeline">

@@ -26,7 +26,7 @@ function Lens({ src, x, y, r, on, label }: { src: string; x: number; y: number; 
       <circle className="jr-rim" r={r + 7} />
       <image href={asset(`/assets/img/${src}`)} x={-r * 1.25} y={-r * 1.25} width={r * 2.5} height={r * 2.5} preserveAspectRatio="xMidYMid slice" clipPath={`url(#${id})`} />
       <circle className="jr-glass" r={r} />
-      <text y={r + 26} textAnchor="middle" className="jr-name" paintOrder="stroke" stroke="#f4eee0" strokeWidth="5">{label}</text>
+      <text y={r + 26} textAnchor="middle" className="jr-name" paintOrder="stroke" stroke="#eeeeee" strokeWidth="5">{label}</text>
     </g>
   );
 }
@@ -38,7 +38,7 @@ function Loop() {
     <div className="jr-fig">
       <svg viewBox="0 0 520 330" role="img" aria-label="Water runs from the fish tank to the bacteria on the roots, to the plants, and back to the fish">
         <defs>
-          <linearGradient id="jrTube" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ffffff" stopOpacity=".85" /><stop offset=".35" stopColor="#cfe4f1" stopOpacity=".35" /><stop offset=".8" stopColor="#8bb4cc" stopOpacity=".45" /><stop offset="1" stopColor="#ffffff" stopOpacity=".7" /></linearGradient>
+          <linearGradient id="jrTube" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ffffff" stopOpacity=".85" /><stop offset=".35" stopColor="#e0e0e0" stopOpacity=".35" /><stop offset=".8" stopColor="#adadad" stopOpacity=".45" /><stop offset="1" stopColor="#ffffff" stopOpacity=".7" /></linearGradient>
         </defs>
         <path id="jrLoop" className="jr-tube" d={path} />
         <path className="jr-water" d={path} />

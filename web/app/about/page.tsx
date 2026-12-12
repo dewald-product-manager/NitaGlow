@@ -66,14 +66,14 @@ export default function Page() {
       <PeopleSpread num="02" id="people" land="flow" foot={<p>The farm is run day to day by its General Manager.<Link className="fn-link" href="/contact"><span>Contact details</span><span className="fn-arrow"><Arrow /></span></Link></p>} />
       <section className="section">
         <div className="wrap">
-          <div className="grid g2 ri-pair" data-imgs>
-            <figure className="photo tall ri">
-              <img src={asset("/assets/img/batch-portrait.webp")} srcSet={`${asset("/assets/img/batch-portrait-900.webp")} 1200w, ${asset("/assets/img/batch-portrait.webp")} 1920w`} sizes="100vw" alt="A grower in a green overall crouching beside a raft bed, with a hand-written batch sign" loading="lazy" style={{ objectPosition: "50% 0%" }} />
+          <div className="edp">
+            <figure className="edp-a reveal">
+              <img src={asset("/assets/img/batch-portrait.webp")} srcSet={`${asset("/assets/img/batch-portrait-900.webp")} 800w, ${asset("/assets/img/batch-portrait.webp")} 1400w`} sizes="(max-width: 860px) 80vw, 40vw" alt="A grower in a green overall crouching beside a raft bed, with a hand-written batch sign" width={1400} height={2100} loading="lazy" decoding="async" />
               <figcaption>On the greenhouse floor</figcaption>
             </figure>
-            <figure className="photo tall ri">
-              <img src={asset("/assets/img/team-hairnets.webp")} srcSet={`${asset("/assets/img/team-hairnets-900.webp")} 1200w, ${asset("/assets/img/team-hairnets.webp")} 1920w`} sizes="100vw" alt="Two growers in hairnets tending lettuce in the greenhouse" loading="lazy" style={{ objectPosition: "62% 50%" }} />
-              <figcaption>35 jobs, most of them permanent</figcaption>
+            <p className="edp-fig reveal"><b>35</b> <span>jobs, <em>most of them permanent</em></span></p>
+            <figure className="edp-b reveal" style={{ "--d": ".1s" }}>
+              <img src={asset("/assets/img/team-hairnets.webp")} srcSet={`${asset("/assets/img/team-hairnets-900.webp")} 1200w, ${asset("/assets/img/team-hairnets.webp")} 1920w`} sizes="(max-width: 860px) 100vw, 60vw" alt="Two growers in hairnets tending lettuce in the greenhouse" width={1920} height={1280} loading="lazy" decoding="async" />
             </figure>
           </div>
         </div>
@@ -85,30 +85,34 @@ export default function Page() {
             <h2 className="reveal">Two partners, at the table <em>from the start.</em></h2>
             <p className="reveal">Bravura brings structuring, governance and investor relationships. SolarSaver brings the energy. Both are part of the management collective through their principals.</p>
           </div>
-          <div className="allies duo" data-duo>
-            <article className="ally reveal" style={{ "--bg": `url(${asset("/assets/img/bg-willem-bodenstein.webp")})` }}>
-              <div className="logo-tile"><img src={asset("/assets/img/logo-bravura@2x.png")} alt="Bravura logo" width={520} height={170} loading="lazy" decoding="async" /></div>
-              <div className="ally-body">
-                <span className="tag">Management collective · Founding team</span>
+          <div className="led">
+            <article className="led-row reveal">
+              <div className="led-logo"><img src={asset("/assets/img/logo-bravura@2x.png")} alt="Bravura logo" width={520} height={170} loading="lazy" decoding="async" /></div>
+              <div className="led-words">
+                <span className="led-tag">Management collective · Founding team</span>
                 <h3>Bravura</h3>
                 <p>Bravura is part of the management collective through its principals. Our chairman, Willem Bodenstein, heads Bravura Namibia, the Windhoek office of the Bravura advisory group, which supports structuring, governance and investor relationships.</p>
-                <ul className="chips"><li>Structuring</li><li>Governance</li><li>Investor relationships</li></ul>
-                <span className="lead"><img src={asset("/assets/img/team-willem-bodenstein.webp")} alt="" width={44} height={44} loading="lazy" decoding="async" /><span>Led by Willem Bodenstein<small>Chairman, Oribi · Head of Bravura Namibia</small></span></span>
+              </div>
+              <div className="led-side">
+                <ul><li>Structuring</li><li>Governance</li><li>Investor relationships</li></ul>
+                <div className="led-who"><img src={asset("/assets/img/team-willem-bodenstein.webp")} alt="" width={72} height={90} loading="lazy" decoding="async" /><span>Led by Willem Bodenstein<small>Chairman, Oribi · Head of Bravura Namibia</small></span></div>
               </div>
             </article>
-            <article className="ally reveal" style={{ "--d": ".1s", "--bg": `url(${asset("/assets/img/bg-stuart-batchelor.webp")})` }}>
-              <div className="logo-tile"><img className="tall" src={asset("/assets/img/logo-solarsaver.png")} alt="SolarSaver logo" width={306} height={200} loading="lazy" decoding="async" /></div>
-              <div className="ally-body">
-                <span className="tag">Management collective · Energy partner</span>
+            <article className="led-row reveal">
+              <div className="led-logo"><img src={asset("/assets/img/logo-solarsaver.png")} alt="SolarSaver logo" width={306} height={200} loading="lazy" decoding="async" /></div>
+              <div className="led-words">
+                <span className="led-tag">Management collective · Energy partner</span>
                 <h3>SolarSaver</h3>
                 <p>SolarSaver finances, builds and operates solar systems for businesses across southern Africa, so clients pay for the power rather than the equipment. It is part of the management collective through its principals, and supplies the off-grid solar system that runs the Okahandja farm, backed by a generator.</p>
-                <ul className="chips"><li>Off-grid solar</li><li>Generator backup</li><li>Renewable strategy that scales</li></ul>
-                <span className="lead"><img src={asset("/assets/img/team-stuart-batchelor.webp")} alt="" width={44} height={44} loading="lazy" decoding="async" /><span>Led by Stuart Batchelor<small>Director of SolarSaver</small></span></span>
+              </div>
+              <div className="led-side">
+                <ul><li>Off-grid solar</li><li>Generator backup</li><li>Renewable strategy that scales</li></ul>
+                <div className="led-who"><img src={asset("/assets/img/team-stuart-batchelor.webp")} alt="" width={72} height={90} loading="lazy" decoding="async" /><span>Led by Stuart Batchelor<small>Director of SolarSaver</small></span></div>
               </div>
             </article>
           </div>
-          <figure className="photo cine px reveal-img" style={{ marginTop: "clamp(28px,3.4vw,44px)" }}>
-            <img src={asset("/assets/img/farm-illustration.webp")} alt="Illustration of the Okahandja farm from the air: rows of solar panels beside the greenhouse bays, water storage under net and packhouse, with bushveld around them" width={1080} height={566} loading="lazy" decoding="async" />
+          <figure className="led-fig reveal">
+            <img src={asset("/assets/img/farm-illustration.webp")} alt="Illustration of the Okahandja farm from the air: rows of solar panels beside the greenhouse bays, water storage under net and packhouse, with bushveld around them" width={1920} height={1007} loading="lazy" decoding="async" />
             <figcaption>Illustration: the solar field beside the greenhouses at Okahandja</figcaption>
           </figure>
         </div>

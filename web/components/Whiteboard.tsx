@@ -84,7 +84,7 @@ export function WhiteboardFrame() {
             <feComposite in="core" in2="cov" operator="in" result="core2" />
             <feMerge><feMergeNode in="core2" /><feMergeNode in="rim" /><feMergeNode in="rim" /></feMerge>
           </filter>
-          <marker id="wbArr" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="9" markerHeight="9" orient="auto"><path d="M1 1L10 6L1 11" fill="none" stroke="#1f5fae" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></marker>
+          <marker id="wbArr" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="9" markerHeight="9" orient="auto"><path d="M1 1L10 6L1 11" fill="none" stroke="#363636" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></marker>
         </defs>
       </svg>
       <img className="wb-markers" src={asset('/assets/img/wb-markers.webp')} alt="" width={1705} height={61} loading="lazy" decoding="async" />

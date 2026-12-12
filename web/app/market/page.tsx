@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import { HeroArt } from '@/components/HeroArt';
+import { HeroArt, heroFig } from '@/components/HeroArt';
+import { HeroInside } from '@/components/HeroInside';
 import { CtaBand } from '@/components/CtaBand';
 import Link from 'next/link';
 import { Arrow } from '@/components/Arrow';
@@ -25,6 +26,13 @@ export default function Page() {
           <p className="src reveal" style={{ "--d": ".2s" }}>FAO Food Outlook, reported by Food Business MEA, 20 Nov 2025</p>
           <div className="hero-actions reveal" style={{ "--d": ".24s" }}><a className="btn btn-primary" href="#open">See the open gaps <Arrow /></a> <Link className="btn btn-ghost" href="/projects">See the projects</Link></div>
         </div>
+        <HeroInside className="page-inside" title="On this page" fig={heroFig("gemsbok")} items={[
+          { href: '#closed', title: 'The gap already closed', note: 'Fresh leaf: grown at home' },
+          { href: '#open', title: 'The gaps still open', note: 'Processed products, potatoes and fruit' },
+          { href: '#policy', title: 'The policy', note: 'Local share of the market, raised step by step' },
+          { href: '#region', title: 'The region', note: 'The same gaps, across Southern Africa' },
+          { href: '#sources', title: 'Sources', note: 'Every figure, attributed' },
+        ]} />
       </section>
       <nav className="subnav" aria-label="On this page">
         <div className="wrap"><a href="#closed">Closed</a><a href="#open">Still open</a><a href="#policy">Policy</a><a href="#region">Region</a><a href="#sources">Sources</a> <Link className="cta" href="/investors">Partner with us</Link></div>

@@ -1,6 +1,7 @@
 import type React from 'react';
 import type { Metadata } from 'next';
-import { HeroArt } from '@/components/HeroArt';
+import { HeroArt, heroFig } from '@/components/HeroArt';
+import { HeroInside } from '@/components/HeroInside';
 import Link from 'next/link';
 import { Arrow, ArrowOut } from '@/components/Arrow';
 import { CtaBand } from '@/components/CtaBand';
@@ -50,6 +51,11 @@ export default function Page() {
           <p className="lede reveal" style={{ '--d': '.16s' }}>What the trade and farming press have written about Oribi, our own notes on how the method works, and the public sources behind the numbers on this site.</p>
           <div className="hero-actions reveal" style={{ '--d': '.24s' }}><a className="btn btn-primary" href="#press">Press coverage <Arrow /></a><a className="btn btn-ghost" href="#articles">Oribi articles</a></div>
         </div>
+        <HeroInside className="page-inside" title="On this page" fig={heroFig("zebra")} items={[
+          { href: '#press', title: 'Oribi in the press', note: 'What the trade has written about us' },
+          { href: '#articles', title: 'Greenhouse journal', note: 'Notes from the greenhouse floor' },
+          { href: '#reading', title: 'Further reading', note: 'The sources behind the numbers' },
+        ]} />
       </section>
       <section className="section" id="press">
         <div className="wrap">

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import { HeroArt } from '@/components/HeroArt';
+import { HeroArt, heroFig } from '@/components/HeroArt';
+import { HeroInside } from '@/components/HeroInside';
 import { EnquiryForm } from '@/components/EnquiryForm';
 import { NextUp } from '@/components/NextUp';
 
@@ -11,13 +12,17 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <>
-      <section className="page-hero hero-ed hero-short">
+      <section className="page-hero hero-ed">
         <HeroArt animal="eagle" />
         <div className="wrap">
           <div className="eyebrow reveal">Contact</div>
           <h1 className="reveal" style={{ "--d": ".08s" }}>Talk to <em>the people who run it.</em></h1>
           <p className="lede reveal" style={{ "--d": ".16s" }}>Use the form, or reach us directly. Every message is read and answered by the Oribi team.</p>
         </div>
+        <HeroInside className="page-inside" title="On this page" fig={heroFig("eagle")} items={[
+          { href: '#contact', title: 'Direct details', note: 'General enquiries' },
+          { href: '#enquiry-wrap', title: 'Send an enquiry', note: 'Tell us what you have in mind' },
+        ]} />
       </section>
       <section className="section" id="contact">
         <div className="wrap split top">

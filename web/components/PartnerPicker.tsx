@@ -8,8 +8,8 @@ import { Arrow } from './Arrow';
 /* Four ways to partner, as one choice: pick who you are and see what you bring, what Oribi brings, and start the
    enquiry below with that already chosen. The wording is the same as the home page's "Four ways to work with us". */
 const WAYS = [
-  { as: 'investor', icon: 'chart', name: 'Investors', cta: 'Start as an investor', tone: '#2b8edb', bring: 'Strategic or financial capital for the projects in development.', we: 'An operating farm you can inspect and a pipeline built on import gaps that have been sized.' },
-  { as: 'development-finance', icon: 'globe', name: 'Development finance', cta: 'Start as a development finance partner', tone: '#1f6fbf', bring: 'Development finance for projects in development.', we: 'Projects that replace imports, create local jobs and buy from local growers.' },
+  { as: 'investor', icon: 'chart', name: 'Investors', cta: 'Start as an investor', tone: '#7f7f7f', bring: 'Strategic or financial capital for the projects in development.', we: 'An operating farm you can inspect and a pipeline built on import gaps that have been sized.' },
+  { as: 'development-finance', icon: 'globe', name: 'Development finance', cta: 'Start as a development finance partner', tone: '#3e3e3e', bring: 'Development finance for projects in development.', we: 'Projects that replace imports, create local jobs and buy from local growers.' },
   { as: 'grower', icon: 'sprout', name: 'Operators and growers', cta: 'Start as a grower or operator', tone: '#5aa52a', bring: 'Supply for the next projects, or the skills to run them.', we: 'A structured project and a route to market around your crop or your skills.' },
   { as: 'off-taker', icon: 'store', name: 'Off-takers', cta: 'Start as an off-taker', tone: '#e08a2c', bring: 'Demand: retail, wholesale or processing that will buy what the projects make.', we: 'Local supply on a shorter road, with fresher product and steadier availability.' },
 ] as const;

@@ -8,8 +8,8 @@ import { Icon } from './Icon';
 import { asset } from '@/lib/site';
 
 const cards = [
-  { key: 'investor', short: 'Investors', title: 'Investors', icon: 'chart', tone: '#1a8fe0', href: '/contact?as=investor#enquiry', bring: 'an operating farm you can inspect and a pipeline built on import gaps that have been sized.', look: 'strategic and financial investors for the projects in development.' },
-  { key: 'dfi', short: 'Development finance', title: 'Development finance institutions', icon: 'globe', tone: '#0d4f9a', href: '/contact?as=development-finance#enquiry', bring: 'projects that replace imports, create local jobs and buy from local growers.', look: 'development finance partners for projects in development.' },
+  { key: 'investor', short: 'Investors', title: 'Investors', icon: 'chart', tone: '#7c7c7c', href: '/contact?as=investor#enquiry', bring: 'an operating farm you can inspect and a pipeline built on import gaps that have been sized.', look: 'strategic and financial investors for the projects in development.' },
+  { key: 'dfi', short: 'Development finance', title: 'Development finance institutions', icon: 'globe', tone: '#2c2c2c', href: '/contact?as=development-finance#enquiry', bring: 'projects that replace imports, create local jobs and buy from local growers.', look: 'development finance partners for projects in development.' },
   { key: 'grower', short: 'Operators and growers', title: 'Operators and growers', icon: 'sprout', tone: '#5aa52a', href: '/contact?as=grower#enquiry', bring: 'a structured project and a route to market around your crop or your skills.', look: 'growers who can supply the next projects, and operators who can run them.' },
   { key: 'offtaker', short: 'Off-takers', title: 'Off-takers', icon: 'store', tone: '#e08a2c', href: '/contact?as=off-taker#enquiry', bring: 'local supply on a shorter road, with fresher product and steadier availability.', look: 'retailers, wholesalers and processors who will buy what our projects make.' },
 ] as const;

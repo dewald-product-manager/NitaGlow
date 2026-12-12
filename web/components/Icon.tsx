@@ -5,7 +5,7 @@ import type { ReactNode } from 'react';
  * slightly offset like watercolour on paper, and a single ink line run through a gentle wobble
  * (the `ink-rough` filter in the layout) so it reads as drawn by hand rather than by a ruler.
  */
-const B = '#cfe7fa'; // water and sky
+const B = '#e3e3e3'; // water and sky
 const G = '#b8e08c'; // leaf
 const D = '#6db52a'; // deep leaf
 const S = '#f6d77a'; // sun
@@ -41,7 +41,7 @@ const art: Record<string, ReactNode> = {
       <path d="M6 24c6-8 18-11 27-4l7-6v20l-7-6C24 35 12 32 6 24z" fill={B} />
       <path d="M6 24c6-8 18-11 27-4l7-6v20l-7-6C24 35 12 32 6 24z" />
       <path d="M16 18c3 3 3 9 0 12M22 17c3 4 3 10 0 14" opacity=".6" />
-      <circle cx="11.5" cy="22.5" r="1.4" fill="#04203d" stroke="none" />
+      <circle cx="11.5" cy="22.5" r="1.4" fill="#111111" stroke="none" />
       <circle cx="40" cy="8" r="2" fill="#fff" /><circle cx="35" cy="5" r="1.3" fill="#fff" />
     </>
   ),
@@ -75,7 +75,7 @@ const art: Record<string, ReactNode> = {
       <path d="M8 16l16-8 16 8v18l-16 8-16-8z" fill={B} />
       <path d="M8 16l16-8 16 8v18l-16 8-16-8zM8 16l16 8 16-8M24 24v18" />
       <path d="M14 28c0-3 2-5 5-5 0 3-2 5-5 5z" fill={G} />
-      <path d="M36 4v8M32 8h8M33.2 5.2l5.6 5.6M38.8 5.2l-5.6 5.6" stroke="#5fb2ee" />
+      <path d="M36 4v8M32 8h8M33.2 5.2l5.6 5.6M38.8 5.2l-5.6 5.6" stroke="#a5a5a5" />
     </>
   ),
   sun: (
@@ -130,7 +130,7 @@ const art: Record<string, ReactNode> = {
       <path d="M8 10c10 0 6 14 16 14s8 14 16 14" stroke={D} strokeDasharray="3 3" />
       <circle cx="8" cy="10" r="4" fill={B} /><circle cx="8" cy="10" r="4" />
       <path d="M40 30c-3.5 0-6 2.6-6 5.8C34 40 40 45 40 45s6-5 6-9.2c0-3.2-2.5-5.8-6-5.8z" fill={G} />
-      <circle cx="40" cy="36" r="1.6" fill="#04203d" stroke="none" />
+      <circle cx="40" cy="36" r="1.6" fill="#111111" stroke="none" />
     </>
   ),
   store: (
