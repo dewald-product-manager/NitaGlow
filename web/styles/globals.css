@@ -8086,3 +8086,32 @@ html body .site-header.tone-light.on-light { background: #fff !important; }
 .jr-ed .jr-plate { align-self: stretch; display: flex; flex-direction: column; justify-content: center; }
 .jr-ed .jr-photo { border: 0 !important; }
 @media (max-width: 860px) { .jr-row:nth-child(even) { grid-template-columns: minmax(0, 1fr); } .jr-ed .jr-photo { width: 100%; } .jr-ed .jr-ctl { flex-direction: row; } }
+
+/* 271 Home 02, cleaned up: a straight edge where the night globe ends (no smeared fade), tabs as names only with a
+   black underline for the chosen one, no shadows anywhere in the journey, no faded photograph behind it; instead the
+   project's photograph sits crisp and whole at the head of the brief */
+.globe-split > .gb-fade { display: none !important; }
+#next.next-light { background: #f4f4f2 !important; }
+#next div.rm.rm-v2 .rm-subj { display: none !important; }
+#next .rm.rm-v2 .rm-tabbar, #next .rm.rm-v2 .rm-tabs { box-shadow: none !important; }
+#next .rm.rm-v2 .rm-tabs::before { display: none !important; }
+#next .rm.rm-v2 .rm-tabs button, #next .rm.rm-v2 .rm-tabs button[aria-selected="true"], #next .rm.rm-v2 .rm-tabs button:is(:hover, :focus-visible) { background: transparent !important; box-shadow: none !important; filter: none !important; }
+#next .rm.rm-v2 .rm-tabs button b { font: 400 clamp(1.15rem, 1.4vw, 1.4rem)/1.2 var(--serif) !important; }
+#next .rm.rm-v2 .rm-tabs button { color: #8a8a8a !important; }
+#next .rm.rm-v2 .rm-tabs button[aria-selected="true"] { color: #131313 !important; }
+#next .rm.rm-v2 .rm-tabs .slid, #next .rm.rm-v2 .rm-tabs .slid::before, #next .rm.rm-v2 .rm-tabs .slid::after { background: none !important; box-shadow: none !important; }
+#next .rm.rm-v2 :is(.rm-node, .rm-tip, .rm-skip, .rm-arr) { box-shadow: none !important; filter: none !important; }
+#next .rm.rm-v2 .rm-stops li .rm-node, #next .rm.rm-v2.live .rm-stops li .rm-node, #next .rm.rm-v2.live .rm-stops li:not(.now) .rm-node { box-shadow: inset 0 0 0 1px rgba(19, 19, 19, 0.16) !important; }
+#next .rm.rm-v2.live .rm-stops li.cur:not(.now) .rm-node { box-shadow: inset 0 0 0 1px #131313 !important; }
+#next .rm.rm-v2 .rm-stops li.now .rm-node, #next .rm.rm-v2.live .rm-stops li.now .rm-node { box-shadow: none !important; }
+#next .rm.rm-v2.live .rm-stops li.now .rm-node::before { display: none !important; }
+#next .rm.rm-v2.live .rm-stops li .rm-tip { box-shadow: none !important; border: 1px solid rgba(19, 19, 19, 0.14) !important; }
+#next .rm.rm-v2 .rm-skip { box-shadow: inset 0 0 0 1px rgba(19, 19, 19, 0.2) !important; }
+#next .rm.rm-v2 .rm-arr { filter: none !important; background: transparent !important; color: #131313 !important; box-shadow: inset 0 0 0 1px rgba(19, 19, 19, 0.22) !important; }
+#next .rm.rm-v2 .rm-ph { margin: 0 0 clamp(14px, 2vh, 22px); width: min(100%, 360px); aspect-ratio: 16 / 9; overflow: hidden; border-radius: 4px; background: #e6e6e6; }
+#next .rm.rm-v2 .rm-ph img { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (max-height: 820px) { #next .rm.rm-v2 .rm-ph { aspect-ratio: 21 / 9; } }
+#next .rm.rm-v2 .rm-lab, #next .rm.rm-v2.live li.seen .rm-lab { border-bottom-color: rgba(19, 19, 19, 0.14) !important; }
+#next .rm.rm-v2 .rm-map::before, #next .rm.rm-v2 .rm-map::after { display: none !important; }
+/* selected text: dark ink on the lime accent, readable on light and dark sections alike */
+::selection { background: #c8e86a !important; color: #131313 !important; -webkit-text-fill-color: #131313; }

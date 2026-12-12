@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { Mark, type MarkId } from './Mark';
 import { MilestoneIcon } from './MilestoneIcon';
 import { Scene } from './SceneLand';
 import { Brief, projectPhoto, projects } from './ProjectTrack';
@@ -45,8 +44,8 @@ export function NextRoadmap({ plain = false }: { plain?: boolean }) {
       <div className="rm-tabs" role="tablist" aria-label="Choose a project">
         {projects.map((p) => (
           <button key={p.id} type="button" role="tab" id={`rm-tab-${p.id}`} aria-controls={`rm-${p.id}`} aria-selected={p.id === FIRST} tabIndex={p.id === FIRST ? 0 : -1} data-rm={p.id}>
-            {plain && projectPhoto(p.id) ? <span className="mk mk-ph"><img src={asset(projectPhoto(p.id)!.imgSm)} alt="" loading="lazy" decoding="async" /></span> : <Mark id={p.id as MarkId} size={44} />}
-            <span><b>{p.short ?? p.name}</b><i data-s={live(p.status)}>{p.status}</i></span>
+            {plain && projectPhoto(p.id) && <span className="mk mk-ph"><img src={asset(projectPhoto(p.id)!.imgSm)} alt="" loading="lazy" decoding="async" /></span>}
+            {plain ? <span><b>{p.short ?? p.name}</b><i data-s={live(p.status)}>{p.status}</i></span> : <span><b>{p.short ?? p.name}</b></span>}
           </button>
         ))}
       </div>
@@ -95,6 +94,7 @@ export function NextRoadmap({ plain = false }: { plain?: boolean }) {
                 <div className="rm-side">
                   <div className="rm-hud">
                     {plain && projectPhoto(p.id) && <span className="rm-mark rm-mark-ph"><img src={asset(projectPhoto(p.id)!.imgSm)} alt="" loading="lazy" decoding="async" /></span>}
+                    {ph && <figure className="rm-ph"><img src={asset(ph.imgSm)} srcSet={`${asset(ph.imgSm)} 900w, ${asset(ph.img)} 1600w`} sizes="360px" alt="" loading="lazy" decoding="async" /></figure>}
                     <span className="rm-pill" data-s={live(p.status)}>{p.status}</span>
                     <h3>{p.name}</h3>
                     {plain ? <p>{p.summary}</p> : <Brief id={p.id} />}
