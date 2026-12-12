@@ -17,7 +17,7 @@ export default function Page() {
   return (
     <>
       <section className="page-hero has-img">
-        <div className="bg" data-parallax="0.1"><img src={asset("/assets/img/farm-illustration.webp")} srcSet={`${asset("/assets/img/farm-illustration-900.webp")} 1200w, ${asset("/assets/img/farm-illustration.webp")} 1920w`} sizes="100vw" alt="Illustration of the Okahandja farm from the air, with the greenhouse bays and water storage under net in farmland" /></div>
+        <div className="bg" data-parallax="0.1"><img src={asset("/assets/img/farm-illustration.webp")} srcSet={`${asset("/assets/img/farm-illustration-900.webp")} 1200w, ${asset("/assets/img/farm-illustration.webp")} 1672w`} sizes="100vw" alt="Illustration of the Okahandja farm from the air, with the greenhouse bays and water storage under net in farmland" /></div>
         <div className="wrap">
           <div className="eyebrow reveal">The Okahandja farm · Operating since late 2023</div>
           <h1 className="reveal" style={{ "--d": ".08s" }}>A market gap, <em>filled.</em></h1>
@@ -74,13 +74,13 @@ export default function Page() {
           <h2 className="reveal" style={{ maxWidth: "22ch" }}>One site. <em>Seed to shelf.</em></h2>
           <p className="muted reveal narrow">Everything the product needs is on one farm, so nothing waits on a supplier or a truck.</p>
           <div className="map reveal-img" style={{ marginTop: "48px" }}>
-            <img src={asset("/assets/img/farm-illustration.webp")} alt="Illustration of the Okahandja farm from the air, with its greenhouse, net house, water storage, packhouse, seedling house and solar field marked" width={1920} height={1006} loading="lazy" />
-            <div className="hot hot-reverse" style={{ left: "65.9%", top: "46.5%" }}><b></b><span>Aquaponic greenhouse, 5,000 m²</span></div>
-            <div className="hot" style={{ left: "47.1%", top: "24.7%" }}><b></b><span>Net house, 4,800 m²</span></div>
-            <div className="hot" style={{ left: "56.5%", top: "31.3%" }}><b></b><span>Water storage under net</span></div>
-            <div className="hot" style={{ left: "43.1%", top: "38%" }}><b></b><span>Packhouse</span></div>
-            <div className="hot" style={{ left: "38.7%", top: "70.5%" }}><b></b><span>Seedling house</span></div>
-            <div className="hot" style={{ left: "17%", top: "50%" }}><b></b><span>Solar field</span></div>
+            <img src={asset("/assets/img/farm-illustration.webp")} alt="Illustration of the Okahandja farm from the air, with its greenhouse, net house, water storage, packhouse, seedling house and solar field marked" width={1672} height={941} loading="lazy" />
+            <div className="hot hot-reverse" style={{ left: "64.6%", top: "50%" }}><b></b><span>Aquaponic greenhouse, 5,000 m²</span></div>
+            <div className="hot" style={{ left: "43.7%", top: "30.5%" }}><b></b><span>Net house, 4,800 m²</span></div>
+            <div className="hot" style={{ left: "54.6%", top: "36.8%" }}><b></b><span>Water storage under net</span></div>
+            <div className="hot" style={{ left: "41.8%", top: "43%" }}><b></b><span>Packhouse</span></div>
+            <div className="hot" style={{ left: "38.3%", top: "71.5%" }}><b></b><span>Seedling house</span></div>
+            <div className="hot" style={{ left: "16.7%", top: "53%" }}><b></b><span>Solar field</span></div>
           </div>
           <div className="facilities rail" style={{ marginTop: "56px" }}>
             <div className="card fac reveal">

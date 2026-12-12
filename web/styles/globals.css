@@ -7897,3 +7897,9 @@ html body .site-header.tone-light.on-light { background: #fff !important; }
 }
 @media (min-width: 1180px) { .page-hero.hero-ed:has(.page-inside) { align-items: center; padding-top: calc(var(--header) + 40px) !important; padding-bottom: 40px !important; } }
 @media (min-width: 1180px) { .page-hero.hero-ed .he-bg.he-eagle .he-animal { top: calc(50% + var(--header) / 2) !important; bottom: auto !important; translate: 0 -50% !important; height: auto !important; width: calc(var(--D) * 0.96) !important; max-width: none !important; right: calc(var(--R) + var(--D) * 0.02) !important; -webkit-mask-image: none !important; mask-image: none !important; } }
+/* 262 About's step lines in black, white and grey only: no green */
+.how-ed .how-line::before { background: linear-gradient(90deg, #131313 0%, #131313 calc(100% - 70px), #555 100%) !important; }
+.how-ed .how-drop { background: #131313 !important; }
+.how-ed .how-step { color: #131313 !important; }
+.how-ed .how-steps li.on .how-ico, .how-ed .how-ico { color: #131313 !important; }
+@media (max-width: 900px) { .how-ed .how-steps li:not(.on) .how-ico { color: #131313 !important; } }
