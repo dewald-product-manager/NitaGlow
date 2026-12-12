@@ -8199,3 +8199,44 @@ html body .site-header.tone-light.on-light { background: #fff !important; }
 .press-sec .np.live .np-paper { transform: translateX(calc((1 - var(--open, 0)) * -25%)) translateY(calc((1 - var(--lift, 0)) * -14%)) rotateX(calc(6deg + (1 - var(--lift, 0)) * 50deg)) rotateZ(calc((1 - var(--lift, 0)) * -15deg)) scale(calc(0.8 + var(--lift, 0) * 0.2)); }
 .press-sec .wrap > p:last-child { margin-top: clamp(36px, 3.6vw, 52px) !important; padding-top: 24px; border-top: 1px solid rgba(19,19,19,.12); }
 .press-sec { padding-top: clamp(80px, 7vw, 112px) !important; padding-bottom: clamp(64px, 5.5vw, 96px) !important; }
+
+/* 276 A quieter system. Three colours (ink, white, warm grey) with one accent (deep green) and lime used sparingly;
+   two typefaces (Newsreader for headlines, Inter for text); flat backgrounds; no pointer-following or decorative motion. */
+:root {
+  --paper: #ffffff; --paper-2: #f4f4f2; --sky: #f4f4f2;
+  --ink: #131313; --ink-2: #555555; --navy: #131313; --navy-ink: #131313; --navy-deep: #0f0f0f; --blue: #7a7a7a;
+  --green: #3d6b1f; --green-ink: #3d6b1f; --green-light: #c8e86a; --green-wash: #eef1e8;
+  --display: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --head: var(--serif);
+  --grain: none;
+  --dark-a: #131313; --dark-b: #131313;
+  --card-shadow: none; --card-shadow-hover: none; --lift: 0px;
+}
+body { font-family: var(--font); }
+.wb-t, .wb-ghost text { font-family: var(--serif) !important; font-style: italic; }
+.wordmark .wm-group { font-family: var(--font) !important; font-weight: 300 !important; }
+.section.tint, .section.sky-fade, .tint { background: var(--paper-2) !important; }
+.section.sky-fade { background: var(--paper) !important; }
+:is(.card, .step, .market, .ally, .article-card, .press-card, .fig-card, .route, .line-card):hover { translate: none !important; box-shadow: none !important; }
+.np.live .np-hint { display: none !important; }
+.progress { background: var(--ink) !important; }
+/* 277 Flat: no glows, washes or drop shadows on sections, cards, portraits and buttons */
+.he-glow, .section.sky-fade::before, .rm-map::before, .rm-view.gl::before, .nx-veil::before, .next-up::before, .press-card::before, .spot, .jr-frost, .sh-lit::after, .hero-oribi::before, .hero-oribi::after { display: none !important; }
+.page-hero.hero-ed, .section.how-ed { background-image: none !important; }
+:is(.proof-panel, .ww, .ww-card, .ww-card.on, .ww-arrow, .ww-steps, .ppl-pic, .ppl-fpic, .rm-mark-ph, .rm-go, .rn-ico, .rm-node, .go, .how-drop, .sound-toggle, .hsd-bar, .float-cta, .sec-index) { box-shadow: none !important; }
+.ww::before, .scroll-cue::after, .rm-node::after { box-shadow: none !important; }
+.ppl-pic { outline: 0 !important; }
+.ppl-pic, .ppl-fpic { background-image: none !important; }
+.ppl-fpic::after { display: none !important; }
+.proof-panel { border: 1px solid var(--line) !important; }
+/* 278 No gold: the page heroes use white and the one lime accent */
+.page-hero.hero-ed h1 em, .page-hero.has-img h1 em, .hero-mascot .hm-cap em, .page-hero.hero-ed .he-cap em, .fs-lead-in h2 em, .fs-community h3 em { color: #c8e86a !important; }
+.page-hero.hero-ed .eyebrow, .page-hero.has-img .eyebrow, .page-hero.hero-ed .he-cap, .hero-mascot .hm-cap, .fs-community .fs-k, .dm-eyebrow, .hero-inside .n { color: rgba(255, 255, 255, 0.66) !important; }
+.page-hero.hero-ed .eyebrow::before, .page-hero.hero-ed .he-rule, .hero-inside h2::after { background: rgba(255, 255, 255, 0.3) !important; }
+.page-hero.hero-ed .lede, .page-hero.has-img:not(.article-hero) .lede { border-color: rgba(255, 255, 255, 0.24) !important; }
+.page-hero.hero-ed .he-buck { color: #fff !important; border-color: rgba(255, 255, 255, 0.4) !important; }
+.hero.hero-ed .hero-side .hsd-bar { background: #c8e86a !important; }
+.page-hero.hero-ed .he-bg::after, .page-hero.hero-ed .he-bg.he-oribi::after, .he-oribi::after, .hero-fig::before, .hero-mascot::before, .hero-mascot::after { display: none !important; }
+html body :is(.hero, .page-hero, .hero-inside) .n { color: #fff !important; border-color: rgba(255, 255, 255, 0.4) !important; background: transparent !important; box-shadow: none !important; }
+html body :is(.hero, .page-hero, .hero-inside) .n::before, html body :is(.hero, .page-hero, .hero-inside) .n::after { border-color: rgba(255, 255, 255, 0.4) !important; background: transparent !important; box-shadow: none !important; }
+html body .hero .hero-rule, html body .hero .hsd-bar, html body .hero .scroll-cue::after { background: #c8e86a !important; box-shadow: none !important; }

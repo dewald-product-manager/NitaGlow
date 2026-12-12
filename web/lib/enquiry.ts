@@ -4,7 +4,6 @@
  * inbox instead.
  */
 import { inboxFor, mailHref } from './mail';
-import { sendFish } from './sendfish';
 
 declare global {
   interface Window {
@@ -101,7 +100,6 @@ export function initEnquiryForm(): () => void {
       if (String(data.get('website') ?? '')) return;
       window.location.href = mailto(data);
       show(MESSAGES.mail, 'ok');
-      sendFish(form, false);
       return;
     }
     const payload: Record<string, string> = { page: window.location.pathname };
@@ -118,7 +116,6 @@ export function initEnquiryForm(): () => void {
         form.reset();
         window.turnstile?.reset();
         show(MESSAGES.sent, 'ok');
-        sendFish(form);
       } else if (res.status === 403) {
         const body = (await res.json()) as { code?: string };
         if (body.code === 'challenge_failed') {

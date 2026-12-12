@@ -849,19 +849,19 @@ export function initEffects(): Cleanup {
   }
 
   disposers.push(initNextUp(reduce, finePointer));
-  disposers.push(initSheets(reduce));
-  disposers.push(initTilt(reduce, finePointer));
-  disposers.push(initHeadings(reduce));
+  disposers.push(initSheets(true));
+  disposers.push(initTilt(true, false));
+  disposers.push(initHeadings(true));
   disposers.push(initSectionIndex());
-  disposers.push(initAmbient(reduce, finePointer));
+  disposers.push(initAmbient(true, false));
   disposers.push(initJourney(reduce));
   disposers.push(initProofStage(reduce));
   disposers.push(initRoadmap(reduce));
   disposers.push(initMotion(reduce));
   disposers.push(initGlobe(reduce));
-  disposers.push(initMascot(reduce));
+  disposers.push(initMascot(true));
   disposers.push(initReel(reduce));
-  disposers.push(initFooterLight(reduce, finePointer));
+  disposers.push(initFooterLight(true, false));
   disposers.push(initEnquiryForm());
 
   const year = document.getElementById('yr');

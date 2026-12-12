@@ -1,8 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react';
-import Link from 'next/link';
 import { asset } from '@/lib/site';
 import { coverage } from './Press';
-import { articles } from '@/lib/articles';
 
 /* The coverage as a newspaper lying on a table. On wide screens the paper lifts, opens and turns its pages with the scroll
    (lib/motion.ts); on phones and without JavaScript the same pages read one under the other. Only the headline, publisher
@@ -60,40 +58,10 @@ function Cover() {
   );
 }
 
-export function Newspaper({ supplement = false }: { supplement?: boolean }) {
+export function Newspaper() {
   const left = <Page n="04" head="In the Press"><Story i={0} lead /><Story i={1} compact /></Page>;
   const right = <Page n="05" head="In the Press" cls="np-right"><Story i={2} /><Story i={3} lead /></Page>;
-  const insert = (
-    <div className="np-page np-tech">
-      <div className="np-pad">
-        <div className="np-scr">
-          <img src={asset('/assets/img/tex-lettuce-frill.webp')} alt="" loading="lazy" decoding="async" />
-          <span className="np-scan" aria-hidden="true" />
-          <span className="np-hud" aria-hidden="true">
-            <i style={{ left: '22%', top: '58%' }}><b>9,800 m²</b>under cover</i>
-            <i style={{ left: '60%', top: '30%' }}><b>Up to 90%</b>less water*</i>
-            <i style={{ left: '56%', top: '72%' }}><b>70 km</b>to Windhoek</i>
-          </span>
-          <div className="np-tcap"><span>Supplement</span><p className="np-tmast">Notes from <em>the greenhouse floor</em></p></div>
-        </div>
-      </div>
-      <p className="np-tnote">The method, measured: short, sourced pieces on aquaponics and fresh supply, with working diagrams. *Oribi estimate.</p>
-    </div>
-  );
-  const contents = (
-    <div className="np-page np-tech np-toc-page">
-      <div className="np-run"><span>Contents</span><span>{String(articles.length).padStart(2, '0')} pieces</span></div>
-      <ol className="np-toc">
-        {articles.map((a, i) => (
-          <li key={a.slug}>
-            <Link href={`/resources/${a.slug}`}><b>{String(i + 1).padStart(2, '0')}</b><span><small>{a.kicker} · {a.read}</small>{a.title} {a.titleEm}<em>{a.summary}</em></span></Link>
-          </li>
-        ))}
-      </ol>
-      <a className="np-tgo" href="#articles">Open the journal</a>
-    </div>
-  );
-  const leaves: [ReactNode, ReactNode][] = supplement ? [[<Cover key="c" />, left], [right, insert]] : [[<Cover key="c" />, left]];
+  const leaves: [ReactNode, ReactNode][] = [[<Cover key="c" />, left]];
   return (
     <div className="np" data-news style={{ '--ln': leaves.length } as CSSProperties}>
       <div className="np-stage">
@@ -102,7 +70,7 @@ export function Newspaper({ supplement = false }: { supplement?: boolean }) {
         <div className="np-cam">
           <div className="np-paper">
             <span className="np-under" aria-hidden="true" />
-            <div className="np-base">{supplement ? contents : right}</div>
+            <div className="np-base">{right}</div>
             {leaves.map(([f, b], i) => (
               <div className="np-leaf" key={i} style={{ '--l': i } as CSSProperties}>
                 <div className="np-face f">{f}</div>

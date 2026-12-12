@@ -10,7 +10,7 @@ import { Effects } from '@/components/Effects';
 import { asset, enquiryApi, siteUrl } from '@/lib/site';
 
 const fonts =
-  'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Inter+Tight:wght@200;300;400;500&family=Newsreader:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Proza+Libre:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Caveat:wght@500;600&display=swap';
+  'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Newsreader:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap';
 /* the wordmark's face: Gloock, cut to the letters of ORIBI (3 KB) and served from the site itself, preloaded and declared
    inline so the logo draws with the first paint instead of waiting on two requests to Google */
 const logoFont = asset('/assets/fonts/gloock-oribi.woff2');
