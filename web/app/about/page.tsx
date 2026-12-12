@@ -68,12 +68,13 @@ export default function Page() {
         <div className="wrap">
           <div className="edp">
             <figure className="edp-a reveal">
-              <img src={asset("/assets/img/batch-portrait.webp")} srcSet={`${asset("/assets/img/batch-portrait-900.webp")} 800w, ${asset("/assets/img/batch-portrait.webp")} 1400w`} sizes="(max-width: 860px) 80vw, 40vw" alt="A grower in a green overall crouching beside a raft bed, with a hand-written batch sign" width={1400} height={2100} loading="lazy" decoding="async" />
-              <figcaption>On the greenhouse floor</figcaption>
+              <img src={asset("/assets/img/hands-red.webp")} srcSet={`${asset("/assets/img/hands-red-900.webp")} 1200w, ${asset("/assets/img/hands-red.webp")} 1920w`} sizes="(max-width: 860px) 100vw, 60vw" alt="Two hands setting red lettuce seedlings into the holes of a raft board" width={1920} height={1280} loading="lazy" decoding="async" />
+              <figcaption>Seedlings, set by hand</figcaption>
             </figure>
             <p className="edp-fig reveal"><b>35</b> <span>jobs, <em>most of them permanent</em></span></p>
             <figure className="edp-b reveal" style={{ "--d": ".1s" }}>
-              <img src={asset("/assets/img/team-hairnets.webp")} srcSet={`${asset("/assets/img/team-hairnets-900.webp")} 1200w, ${asset("/assets/img/team-hairnets.webp")} 1920w`} sizes="(max-width: 860px) 100vw, 60vw" alt="Two growers in hairnets tending lettuce in the greenhouse" width={1920} height={1280} loading="lazy" decoding="async" />
+              <img src={asset("/assets/img/raft-red.webp")} srcSet={`${asset("/assets/img/raft-red-900.webp")} 1200w, ${asset("/assets/img/raft-red.webp")} 1920w`} sizes="(max-width: 860px) 100vw, 40vw" alt="A grower in a green overall carrying a board of red lettuce seedlings" width={1920} height={1280} loading="lazy" decoding="async" />
+              <figcaption>A board of red-leaf seedlings</figcaption>
             </figure>
           </div>
         </div>
