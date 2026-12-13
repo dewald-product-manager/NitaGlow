@@ -7,7 +7,7 @@ import { NextUp } from '@/components/NextUp';
 import { Icon } from '@/components/Icon';
 import { asset } from '@/lib/site';
 import { FishStory } from '@/components/FishStory';
-import { Range, Ring, Waffle } from '@/components/Viz';
+import { Bars, Dots, Range, Waffle } from '@/components/Viz';
 
 export const metadata: Metadata = pageMeta({
   path: '/flagship',
@@ -136,12 +136,12 @@ export default function Page() {
               <p className="muted">estimated fall in the price of fancy lettuce since we entered the market in late 2023, with quality rising as price fell.</p>
             </div>
             <div className="reveal" style={{ "--d": ".08s" }}>
-              <div className="stat-viz"><Ring size="sm" value={90} tone="green" /></div>
+              <div className="stat-viz"><Bars rows={[{ label: "Field farming", v: 100, shown: "100" }, { label: "Oribi, at the full saving", v: 10, shown: "10", us: true }]} /></div>
               <div className="stat-big"><span className="pre">Up to</span><span data-count="90">90</span>%</div>
               <p className="muted">less water than growing the same crop in a field. Rainwater harvested from the roof reduces borehole use.</p>
             </div>
             <div className="reveal" style={{ "--d": ".16s" }}>
-              <div className="stat-viz" style={{ "--ww": "120px" }}><Waffle size="sm" on={12} total={12} cols={6} onLabel="Plants a week, in thousands" /></div>
+              <div className="stat-viz"><Dots n={48} cols={16} unit="Each square is 250 plants" /></div>
               <div className="stat-big"><span data-count="12000" data-format="group">12,000</span>+</div>
               <p className="muted">lettuce plants a week at full capacity, grown to a fixed specification all year round.</p>
             </div>

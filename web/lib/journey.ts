@@ -103,19 +103,6 @@ export function initProofStage(reduce: boolean): Cleanup {
   rail.innerHTML = `<span class="ps-n"><b>01</b> / ${String(total).padStart(2, '0')}</span><span class="ps-bar"><i></i>${items.map(() => '<u></u>').join('')}</span>`;
   nums.appendChild(rail);
   const nEl = rail.querySelector<HTMLElement>('.ps-n b')!;
-  /* the curve that sweeps the card between figures (see paint) */
-  const line = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  line.setAttribute('class', 'pp-sweep');
-  line.setAttribute('viewBox', '0 0 100 100');
-  line.setAttribute('preserveAspectRatio', 'none');
-  line.setAttribute('aria-hidden', 'true');
-  line.innerHTML = `<path d="M${WAVE.map(([x, y]) => `${(50 * x).toFixed(2)} ${(100 * y).toFixed(2)}`).join(' L')}" vector-effect="non-scaling-stroke"/>`;
-  /* the line is drawn only over the cream side of the card: a still frame clipped to the right of the photograph's curve */
-  const lineBox = document.createElement('div');
-  lineBox.className = 'pp-sweep-box';
-  lineBox.style.clipPath = `polygon(${WAVE.map(([x, y]) => `${(50 * x).toFixed(2)}% ${(100 * y).toFixed(2)}%`).join(', ')}, 100% 100%, 100% 0%)`;
-  lineBox.appendChild(line);
-  panel.appendChild(lineBox);
   stage.classList.add('live');
   stage.style.setProperty('--ps-n', String(total));
 
@@ -135,78 +122,39 @@ export function initProofStage(reduce: boolean): Cleanup {
     if (entry.isIntersecting) { warmImages(); preload.disconnect(); }
   }, { rootMargin: '900px 0px' });
   preload.observe(stage);
-  const targets = items.map((it) => Array.from(it.querySelectorAll<HTMLElement>('[data-count]')).map((el) => ({ el, to: Number(el.dataset.count), group: el.dataset.format === 'group' })));
-  const fmt = (v: number, g: boolean) => (g ? Math.round(v).toLocaleString('en-US') : String(Math.round(v)));
-  const ease = (k: number) => 1 - Math.pow(1 - k, 3);
-  const soft = (k: number) => (1 - Math.cos(Math.PI * k)) / 2;
 
-  let raf = 0, lastP = -1, shown = -1;
-  const ease1 = damper(5);
-  /* everything is tied to the scroll position itself: figures cross-fade and drift as you move, the count
-     rises with the scroll, and each photograph is wiped in by the scroll, so nothing steps or jumps */
-  const paint = (now: number) => {
+  /* The stage holds while the reader scrolls through the four figures. The scroll only chooses which figure is shown;
+     each change then plays as one short, timed transition (the photograph dissolves into the next and settles, the
+     words leave and the next arrive line by line), so the card is never caught half-way between two figures. */
+  let raf = 0, shown = -1, settle = 0;
+  const show = (c: number) => {
+    const prev = shown;
+    shown = c;
+    nEl.textContent = String(c + 1).padStart(2, '0');
+    items.forEach((it, i) => {
+      it.classList.toggle('on', i === c);
+      it.setAttribute('aria-hidden', i === c ? 'false' : 'true');
+    });
+    caps.forEach((el) => el.classList.toggle('on', Number(el.dataset.i) === c));
+    /* the photograph that was showing stays underneath, whole, while the next fades in over it */
+    imgs.forEach((img) => {
+      const i = Number(img.dataset.i);
+      img.classList.toggle('on', i === c);
+      img.classList.toggle('was', i === prev && prev !== c);
+    });
+    clearTimeout(settle);
+    settle = window.setTimeout(() => imgs.forEach((img) => img.classList.remove('was')), 1100);
+    rail.style.setProperty('--rc', String(c / Math.max(1, total - 1)));
+    rail.querySelectorAll('u').forEach((u, i) => u.classList.toggle('on', i <= c));
+  };
+  const paint = () => {
     raf = 0;
     const r = stage.getBoundingClientRect();
     const span = Math.max(1, r.height - panel.offsetHeight);
-    const want = clamp(-(r.top - parseFloat(getComputedStyle(panel).top || '0')) / span, 0, 1);
-    const s = ease1(want, now);
-    const p = s.value;
-    if (s.moving) raf = requestAnimationFrame(paint);
-    if (p === lastP) return;
-    lastP = p;
+    const p = clamp(-(r.top - parseFloat(getComputedStyle(panel).top || '0')) / span, 0, 1);
     document.body.classList.toggle('stage-proof', p > 0 && p < 1);
-    stage.style.setProperty('--pp', p.toFixed(4));
-    const pos = p * total;
-    /* One curve sweeps the whole card from left to right for each change of figure: the card's own curve
-       (the photograph's edge), moved across. Left of it is the next figure (photograph and text), right of it
-       the one before, so the text is revealed by the curve as it passes, and a fine green line rides on it. */
-    const kOf = (i: number) => soft(clamp((pos - i + 0.45) / 0.9, 0, 1));
-    let active = 0, kA = 0, settled = 0;
-    for (let i = 1; i < total; i++) { const k = kOf(i); if (k >= 1) settled = i; else if (k > 0 && !active) { active = i; kA = k; } }
-    const sweep = (k: number) => -0.5 + k * 1.2;  // card units: the curve's offset from where it rests
-    const sA = sweep(kA);
-    const pr = panel.getBoundingClientRect();
-    const edge = (ir: DOMRect) => WAVE.map(([x, y]) => [((0.5 * x + sA) * pr.width - (ir.left - pr.left)) / ir.width * 100, (y * pr.height - (ir.top - pr.top)) / ir.height * 100]);
-    const poly = (pts: number[][], side: number) => `polygon(${side}% ${pts[0][1].toFixed(2)}%, ${pts.map(([x, y]) => `${x.toFixed(2)}% ${y.toFixed(2)}%`).join(', ')}, ${side}% ${pts[pts.length - 1][1].toFixed(2)}%)`;
-    items.forEach((it, i) => {
-      const inn = active > 0 && i === active, out = active > 0 && i === active - 1, still = !active && i === settled;
-      it.style.setProperty('--io', inn || out || still ? '1' : '0');
-      it.style.setProperty('--iy', '0px');
-      if (inn || out) {
-        const ir = it.getBoundingClientRect();
-        const pts = edge(ir);
-        /* extend the edge to the item's top and bottom so the clip covers it fully */
-        const top = pts[0][1], bot = pts[pts.length - 1][1];
-        if (top > 0) pts.unshift([pts[0][0], -1]);
-        if (bot < 100) pts.push([pts[pts.length - 1][0], 101]);
-        it.style.clipPath = poly(pts, inn ? -1000 : 1100);
-      } else it.style.clipPath = 'none';
-      /* the first figure counts up as the card opens; the others arrive complete, revealed by the sweep */
-      const k = i ? 1 : clamp((pos + 0.05) / 0.5, 0, 1);
-      targets[i].forEach(({ el, to, group }) => { el.textContent = fmt(to * ease(k), group); });
-    });
-    imgs.forEach((img) => {
-      const i = Number(img.dataset.i);
-      if (!i) return;
-      const k = kOf(i);
-      /* in the photograph's own box the card's half-width is its full width */
-      const dx = 2 * sweep(k);
-      img.style.clipPath = k >= 1 ? 'none' : k <= 0 ? 'inset(0 0 0 100%)' : `polygon(0% 0%, ${WAVE.map(([x, y]) => `${((x + dx) * 100).toFixed(2)}% ${(y * 100).toFixed(2)}%`).join(', ')}, 0% 100%)`;
-    });
-    if (line) {
-      line.style.opacity = active ? '1' : '0';
-      line.style.translate = `${(sA * 100).toFixed(2)}% 0`;
-    }
-    const c = clamp(Math.floor(pos), 0, total - 1);
-    if (c !== shown) {
-      shown = c;
-      const label = String(c + 1).padStart(2, '0');
-      nEl.textContent = label;
-      caps.forEach((el) => el.classList.toggle('on', Number(el.dataset.i) === c));
-      items.forEach((it, i) => it.classList.toggle('on', i === c));
-      rail.style.setProperty('--rc', String(c / Math.max(1, total - 1)));
-      rail.querySelectorAll('u').forEach((u, i) => u.classList.toggle('on', i <= c));
-    }
+    const c = clamp(Math.floor(p * total), 0, total - 1);
+    if (c !== shown) show(c);
   };
   const ask = () => { if (!raf) raf = requestAnimationFrame(paint); };
   window.addEventListener('scroll', ask, { passive: true });
@@ -216,15 +164,15 @@ export function initProofStage(reduce: boolean): Cleanup {
     window.removeEventListener('scroll', ask);
     window.removeEventListener('resize', ask);
     cancelAnimationFrame(raf);
+    clearTimeout(settle);
     preload.disconnect();
     rail.remove();
-    lineBox.remove();
     stage.classList.remove('live');
     document.body.classList.remove('stage-proof');
-    stage.style.removeProperty('--pp'); stage.style.removeProperty('--ps-n');
-    imgs.forEach((img) => { img.style.clipPath = ''; });
+    stage.style.removeProperty('--ps-n');
+    imgs.forEach((img) => img.classList.remove('on', 'was'));
     caps.forEach((el) => el.classList.remove('on'));
-    items.forEach((it, k) => { it.classList.remove('on'); it.style.removeProperty('--io'); it.style.removeProperty('--iy'); it.style.clipPath = ''; targets[k].forEach(({ el, to, group }) => { el.textContent = fmt(to, group); }); });
+    items.forEach((it) => { it.classList.remove('on'); it.removeAttribute('aria-hidden'); });
   };
 }
 

@@ -221,3 +221,31 @@ export function Range({ from, to }: { from: number; to: number }) {
     </div>
   );
 }
+
+/* Dots: a count drawn as units, `n` squares in rows of `cols`, filling in reading order; `unit` says what one is. */
+export function Dots({ n, cols = 16, unit }: { n: number; cols?: number; unit?: string }) {
+  return (
+    <div className="viz cdots" aria-hidden="true">
+      <div className="cd-grid" style={{ '--cols': cols } as Style}>
+        {Array.from({ length: n }, (_, i) => <i key={i} style={{ '--i': i } as Style} />)}
+      </div>
+      {unit && <span className="cd-unit">{unit}</span>}
+    </div>
+  );
+}
+
+/* Bars: two to four values on one scale, each labelled, its value at the bar's end; `us` marks Oribi's. */
+export function Bars({ rows, max }: { rows: { label: string; v: number; shown?: string; us?: boolean }[]; max?: number }) {
+  const m = max ?? Math.max(...rows.map((r) => r.v));
+  return (
+    <div className="viz cbars" aria-hidden="true">
+      {rows.map((r, i) => (
+        <span key={r.label} className={r.us ? 'us' : undefined} style={{ '--w': `${Math.max(1.5, (r.v / m) * 100)}%`, '--i': i } as Style}>
+          <em>{r.label}</em>
+          <i />
+          <b>{r.shown ?? r.v}</b>
+        </span>
+      ))}
+    </div>
+  );
+}

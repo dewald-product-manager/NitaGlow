@@ -26,10 +26,10 @@ export function PortfolioLedger() {
           {ROWS.map((r) => (
             <tr key={r.name}>
               <th scope="row">{r.name}</th>
-              <td>{r.sector}</td>
-              <td><span className={`lg-status${r.on ? ' on' : ''}`}>{r.status}</span><small>{r.since}</small></td>
-              <td>{r.stage}<small>{r.stageWhen}</small></td>
-              <td>{r.funding}<small>{r.fundingWhen}</small></td>
+              <td data-label="Sector">{r.sector}</td>
+              <td data-label="Status"><span className={`lg-status${r.on ? ' on' : ''}`}>{r.status}</span><small>{r.since}</small></td>
+              <td data-label="Where it stands">{r.stage}<small>{r.stageWhen}</small></td>
+              <td data-label="Funding">{r.funding}<small>{r.fundingWhen}</small></td>
             </tr>
           ))}
         </tbody>

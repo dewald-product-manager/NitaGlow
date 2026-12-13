@@ -7,7 +7,7 @@ import Link from 'next/link';
 import { Arrow, ArrowOut } from '@/components/Arrow';
 import { CtaBand } from '@/components/CtaBand';
 import { NextUp } from '@/components/NextUp';
-import { Newspaper } from '@/components/Newspaper';
+import { PressList } from '@/components/PressList';
 import { Journal } from '@/components/Journal';
 import { articles } from '@/lib/articles';
 import { asset } from '@/lib/site';
@@ -65,7 +65,7 @@ export default function Page() {
             <h2 className="reveal">What the trade has <em>written about us.</em></h2>
             <p className="reveal">Independent coverage from the horticulture and farming press, in Namibia, South Africa and internationally. Each link opens the original article.</p>
           </div>
-          <Newspaper />
+          <PressList />
           <p className="note reveal">These links open reports published by third parties. Oribi is not responsible for their content.</p>
         </div>
       </section>

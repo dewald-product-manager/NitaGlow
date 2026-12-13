@@ -91,7 +91,7 @@ export function ShelvesSpread() {
     <section className="shelves shl-ed" id="shelves" aria-labelledby="partners-h">
       <div className="wrap shl-grid">
         <figure className="shl-photo reveal">
-          <img src={asset('/assets/img/spinach-shelf.webp')} srcSet={`${asset('/assets/img/spinach-shelf-900.webp')} 900w`} sizes="(max-width: 860px) 100vw, 40vw" alt="Packs of spinach on a retail shelf" width={900} height={2000} loading="lazy" decoding="async" />
+          <img src={asset('/assets/img/oribi-pillow-packs.webp')} sizes="(max-width: 860px) 100vw, 50vw" alt="Oribi pillow packs of mixed leaf salad, cos lettuce, spinach and butter lettuce" width={1000} height={750} loading="lazy" decoding="async" />
         </figure>
         <div className="shl-text">
           <p className="shl-eyebrow reveal">Local retail, lasting impact</p>

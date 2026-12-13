@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { Arrow } from '@/components/Arrow';
 import { NextUp } from '@/components/NextUp';
 import { Pipeline } from '@/components/Pipeline';
+import { PortfolioTimeline } from '@/components/PortfolioTimeline';
 import { asset } from '@/lib/site';
 
 export const metadata: Metadata = pageMeta({
@@ -46,6 +47,7 @@ export default function Page() {
         <div className="wrap">
           <div className="sec-label reveal"><b>02</b> The projects</div>
           <h2 className="reveal" style={{ maxWidth: "20ch" }}>One operating, <em>two in development.</em></h2>
+          <PortfolioTimeline />
           <div className="proj-cards">
             <article className="proj-card reveal" id="okahandja">
               <figure className="pj-img pj-tri">

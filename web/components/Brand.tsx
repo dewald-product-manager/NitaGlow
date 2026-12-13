@@ -1,18 +1,19 @@
 /**
  * The Oribi logo: the mark and the wordmark. ORIBI is set in Gloock capitals (layout.tsx loads the five letters), a
- * high-contrast display serif. The mark is the O of that wordmark, filled and quartered: the cuts follow the letters'
- * contrast, a wider vertical cut like a stem and a hairline across, and one quarter is green. Live text and inline
- * SVG in currentColor, so the lockup turns black or white with its ground and stays crisp at any size.
+ * high-contrast display serif. The mark is the O of that wordmark, filled, with one quarter cut away and set apart in
+ * green. Live text and inline SVG in currentColor, so the lockup turns black or white with its ground and stays crisp
+ * at any size.
  */
 
-/** The quartered O. Drawn on the O's own outline (804 x 778 units of Gloock), so it sits at the height of the O. */
+/**
+ * The mark: the O of the wordmark with its lower right quarter cut away and set slightly apart, in green. Drawn on the
+ * O's own outline (804 x 778 units of Gloock, plus the 30-unit offset of the quarter), so it sits at the height of the O.
+ */
 export function OribiMark({ className = '' }: { className?: string }) {
   return (
-    <svg className={`oribi-mark ${className}`.trim()} viewBox="0 0 804 778" aria-hidden="true" focusable="false">
-      <path fill="currentColor" d="M0.1 380Q2 268.6 50.5 184.5Q101 97 191.5 48.5Q273.6 4.5 380 0.4L380 380Z" />
-      <path fill="currentColor" d="M424 0.4Q530.4 4.5 612.5 48.5Q703 97 753.5 184.5Q802 268.6 803.9 380L424 380Z" />
-      <path fill="currentColor" d="M380 777.6Q273.6 773.5 191.5 729.5Q101 681 50.5 593.5Q2 509.4 0.1 398L380 398Z" />
-      <path className="om-q" d="M803.9 398Q802 509.4 753.5 593.5Q703 681 612.5 729.5Q530.4 773.5 424 777.6L424 398Z" />
+    <svg className={`oribi-mark ${className}`.trim()} viewBox="0 0 834 808" aria-hidden="true" focusable="false">
+      <path fill="currentColor" d="M402 778Q282 778 191.5 729.5Q101 681 50.5 593.5Q0 506 0 389Q0 272 50.5 184.5Q101 97 191.5 48.5Q282 0 402 0Q522 0 612.5 48.5Q703 97 753.5 184.5Q804 272 804 389L402 389Z" />
+      <path className="om-q" d="M834 419Q834 536 783.5 623.5Q733 711 642.5 759.5Q552 808 432 808L432 419Z" />
     </svg>
   );
 }

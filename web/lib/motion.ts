@@ -215,6 +215,27 @@ export function initMotion(reduce: boolean): Cleanup {
     });
     off.push(() => { g.classList.remove('live'); delete g.dataset.g; });
   });
+  /* the portfolio timeline: time runs left to right with the scroll, from 2022 to the end of the plans; each bar extends
+     as far as the line and each milestone lights as the line reaches it */
+  all('[data-tl]').forEach((t) => {
+    const marks = all('.tl-mark, .tl-span', t);
+    t.classList.add('live');
+    add(t, (r, vh) => clamp((vh * 0.86 - r.top) / (vh * 0.62), 0, 1), (p) => {
+      t.style.setProperty('--tp', p.toFixed(4));
+      marks.forEach((m) => m.classList.toggle('on', parseFloat(m.dataset.at ?? '0') / 100 <= p + 0.004));
+    });
+    off.push(() => { t.classList.remove('live'); t.style.removeProperty('--tp'); marks.forEach((m) => m.classList.remove('on')); });
+  });
+  /* steps in a row: a line runs along the top rule with the scroll and each step lights as the line reaches it */
+  all('[data-steps]').forEach((l) => {
+    const steps = all(':scope > li', l), n = Math.max(1, steps.length);
+    l.classList.add('live');
+    add(l, (r, vh) => clamp((vh * 0.84 - r.top) / (vh * 0.46), 0, 1), (p) => {
+      l.style.setProperty('--sp', p.toFixed(4));
+      steps.forEach((st, i) => st.classList.toggle('on', p >= i / n + 0.02));
+    });
+    off.push(() => { l.classList.remove('live'); l.style.removeProperty('--sp'); steps.forEach((st) => st.classList.remove('on')); });
+  });
   all('[data-scrub]').forEach((s) => {
     const pts = all('.s-pt', s);
     s.classList.add('live');

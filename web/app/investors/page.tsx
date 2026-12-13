@@ -7,6 +7,8 @@ import { EnquiryForm } from '@/components/EnquiryForm';
 import { Arrow } from '@/components/Arrow';
 import { PartnerPicker } from '@/components/PartnerPicker';
 import { Portfolio } from '@/components/Portfolio';
+import { PortfolioTimeline } from '@/components/PortfolioTimeline';
+import { Indicators } from '@/components/Indicators';
 import { PortfolioLedger } from '@/components/PortfolioLedger';
 import { NextUp } from '@/components/NextUp';
 import { asset } from '@/lib/site';
@@ -50,6 +52,7 @@ export default function Page() {
             <h2 className="reveal">One operating asset. <em>Two projects in development.</em></h2>
             <p className="reveal" style={{ "--d": ".08s" }}>The farm demonstrates Oribi’s ability to build and operate local food production. The projects below are at different stages; dates are targets, not commitments.</p>
           </div>
+          <PortfolioTimeline tone="dark" />
           <PortfolioLedger />
           <Portfolio />
         </div>
@@ -73,32 +76,7 @@ export default function Page() {
             <h2 className="reveal">Market demand, <em>policy direction and project realities.</em></h2>
             <p className="reveal" style={{ "--d": ".08s" }}>These indicators help explain the opportunity. They are context, not a forecast of returns or a guarantee of demand for any individual project.</p>
           </div>
-          <ul className="facts detailed-facts reveal" style={{ marginTop: "36px" }}>
-            <li>
-              <span>Greenfield FDI performance</span>
-              <span>Namibia ranked second globally in the 2026 fDi Intelligence index for greenfield FDI relative to economy size; this is a country-wide ranking, not an agribusiness ranking. <a href="https://thebrief.com.na/2026/07/namibia-ranks-second-globally-for-greenfield-foreign-investment/" target="_blank" rel="noopener noreferrer">The Brief, reporting the index</a></span>
-            </li>
-            <li>
-              <span>Agriculture’s contribution to GDP</span>
-              <span>Published estimates vary: Namibia&apos;s High Commission reports around 5.1%; the U.S. International Trade Administration reported just over 4% over the five years to February 2024, excluding fishing. <a href="https://www.nhcdelhi.com/agricultural-sector/" target="_blank" rel="noopener noreferrer">Namibia High Commission</a> · <a href="https://www.trade.gov/country-commercial-guides/namibia-agricultural-sector" target="_blank" rel="noopener noreferrer">U.S. International Trade Administration</a></span>
-            </li>
-            <li>
-              <span>Policy direction</span>
-              <span>Namibia’s 2024 Strategy for the Transformation of the Agri-Food Sector sets objectives around investment, productivity, competitive value chains and food security. <a href="https://www.nafsan.org/wp-content/uploads/2024/11/Final_MAWLR-STAS-Document-2024-web-quality.pdf" target="_blank" rel="noopener noreferrer">Government of Namibia, STAS (2024)</a></span>
-            </li>
-            <li>
-              <span>Market Share Promotion</span>
-              <span>The NAB’s 47% minimum is calculated by monetary value per quarter and is a prerequisite for unrestricted horticulture imports. It supports demand for local produce but does not guarantee a project-specific off-take agreement. <a href="https://www.nab.com.na/horticulture/market-share-price/" target="_blank" rel="noopener noreferrer">Namibian Agronomic Board</a></span>
-            </li>
-            <li>
-              <span>Import gaps</span>
-              <span>Oribi estimates frozen-fries imports at about 4,800 tonnes a year, based on NAB data for 2023/24. The NAB has reported that about 97% of fruit consumed is imported. <a href="/projects#potato">Potato project</a> · <a href="https://thebrief.com.na/2026/02/namibia-imports-97-of-its-fruit-spends-n224m-annually-on-apples-bananas-and-citrus/" target="_blank" rel="noopener noreferrer">The Brief, citing the NAB</a></span>
-            </li>
-            <li>
-              <span>Agricultural land and foreign investment</span>
-              <span>Namibia’s Agricultural (Commercial) Land Reform Act regulates acquisition of agricultural land by foreign nationals and certain long-term occupation rights. Requirements depend on the land and transaction structure; obtain current Namibian legal advice before structuring a purchase or lease. <a href="https://www.npc.gov.na/wp-content/uploads/2022/06/1995-Commercial-Land-Reform-Act.pdf" target="_blank" rel="noopener noreferrer">Act 6 of 1995</a></span>
-            </li>
-          </ul>
+          <Indicators />
         </div>
       </section>
 
@@ -109,7 +87,7 @@ export default function Page() {
             <h2 className="reveal">From first message to <em>farm gate.</em></h2>
             <p className="reveal" style={{ "--d": ".08s" }}>A conversation, a visit and the information you need to decide, at your own pace.</p>
           </div>
-          <ol className="pl-steps pl-plain reveal" style={{ "--n": 4 } as React.CSSProperties}>
+          <ol className="pl-steps pl-plain reveal" data-steps style={{ "--n": 4 } as React.CSSProperties}>
             <li>
               <span className="pl-n">01</span>
               <small>Step 1</small>

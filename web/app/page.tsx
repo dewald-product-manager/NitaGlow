@@ -10,8 +10,7 @@ import { NextUp } from '@/components/NextUp';
 import { ShelvesSpread } from "@/components/Partners";
 import { WorkWithUs } from '@/components/WorkWithUs';
 import { PeopleSpread } from '@/components/PeopleSpread';
-import { Newspaper } from '@/components/Newspaper';
-import { coverage } from '@/components/Press';
+import { PressList } from '@/components/PressList';
 import { HeroInside, ORIBI_FIG } from '@/components/HeroInside';
 import { asset } from '@/lib/site';
 
@@ -94,7 +93,7 @@ export default function Page() {
                 </div>
                 <div className="pp-body">
                   <span className="pp-sub">Water use</span>
-                  <div className="pp-row"><div className="pp-viz bars" aria-hidden="true"><span><em>Field farming</em><i style={{ "--w": "100%" }} /></span><span className="us"><em>Oribi, at the full saving</em><i style={{ "--w": "10%" }} /></span></div><img className="pp-art" src={asset("/assets/img/art-lettuce-leaf.webp")} alt="" loading="lazy" decoding="async" /></div>
+                  <div className="pp-row"><div className="pp-viz bars" aria-hidden="true"><span><em>Field farming</em><i style={{ "--w": "100%" }} /><b>100</b></span><span className="us"><em>Oribi, at the full saving</em><i style={{ "--w": "10%" }} /><b>10</b></span></div><img className="pp-art" src={asset("/assets/img/art-lettuce-leaf.webp")} alt="" loading="lazy" decoding="async" /></div>
                 </div>
               </div>
               <div className="item reveal" style={{ "--d": ".18s" }}>
@@ -134,24 +133,15 @@ export default function Page() {
       </section>
       <ShelvesSpread />
       <WorkWithUs />
-      <PeopleSpread num="04" id="people" land="flow" foot={<p>The farm is run day to day by its General Manager.<Link className="fn-link" href="/contact"><span>Contact details</span><span className="fn-arrow"><Arrow /></span></Link></p>} />
+      <PeopleSpread num="04" id="people" foot={<p>The farm is run day to day by its General Manager.<Link className="fn-link" href="/contact"><span>Contact details</span><span className="fn-arrow"><Arrow /></span></Link></p>} />
       <section className="section tint press-sec" id="press">
         <div className="wrap">
           <div className="sec-label reveal"><b>05</b> In the press</div>
-          <div className="press-top">
-            <div className="pt-head">
-              <h2 className="reveal">What the trade has <em>written about us.</em></h2>
-              <p className="reveal" style={{ "--d": ".08s" }}>Independent coverage of the farm and of the plans for the next projects, from the horticulture and farming press.</p>
-              <span className="pt-rule" aria-hidden="true" />
-            </div>
-            <ol className="pt-index reveal" style={{ "--d": ".14s" }} aria-label="The four reports">
-              {coverage.map((c, i) => (
-                <li key={c.url}><a href={c.url} target="_blank" rel="noopener"><b>{String(i + 1).padStart(2, "0")}</b><span><small>{c.pub} · {c.when}</small>{c.title}</span></a></li>
-              ))}
-            </ol>
-            <p className="pt-count reveal" style={{ "--d": ".2s" }}><b>{coverage.length}</b><span>independent reports, each one linked to the original.</span></p>
+          <div className="p-head">
+            <h2 className="reveal">What the trade has <em>written about us.</em></h2>
+            <p className="reveal" style={{ "--d": ".08s" }}>Independent coverage of the farm and of the plans for the next projects, from the horticulture and farming press.</p>
           </div>
-          <Newspaper />
+          <PressList />
           <p className="reveal" style={{ marginTop: "28px" }}><Link className="clink" href="/resources"><span>All coverage, plus our own articles</span><Arrow /></Link></p>
         </div>
       </section>
