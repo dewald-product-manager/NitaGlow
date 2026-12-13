@@ -8357,3 +8357,135 @@ html body .pstage.live .pp-cap { font-style: normal !important; }
 html body .page-hero.has-img::after { content: "" !important; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: var(--scrim-hero) !important; }
 html body .page-hero.has-img .bg::after { display: none !important; }
 html body .page-hero.has-img > .wrap { position: relative; z-index: 2; }
+
+/* 287 Home 02: the projects as an editorial spread, the photograph large */
+#next { background: var(--paper-2) !important; }
+.ne { margin-top: clamp(36px, 4vw, 60px); }
+.ne-tabs { display: flex; gap: clamp(24px, 3vw, 48px); border-bottom: 1px solid var(--line); }
+.ne-tabs button { appearance: none; background: none; border: 0; border-bottom: 1px solid transparent; margin-bottom: -1px; padding: 0 0 16px; display: inline-flex; align-items: baseline; gap: 10px; font: 400 1.05rem/1.2 var(--font); color: var(--ink-3); cursor: pointer; transition: color .3s var(--ease), border-color .3s var(--ease); }
+.ne-tabs button span { font-size: .78rem; font-variant-numeric: tabular-nums; color: var(--ink-3); }
+.ne-tabs button:hover, .ne-tabs button.on { color: var(--ink); }
+.ne-tabs button.on { border-bottom-color: var(--ink); }
+.ne-tabs button:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.ne-panel { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(36px, 5vw, 88px); align-items: start; padding-top: clamp(36px, 4vw, 56px); animation: neIn .5s var(--ease) both; }
+@keyframes neIn { from { opacity: 0; } to { opacity: 1; } }
+.ne-photo { margin: 0; }
+.ne-photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 0; }
+.ne-photo figcaption { margin-top: 12px; font: 400 .82rem/1.4 var(--font); color: var(--ink-3); }
+.ne-body { display: flex; flex-direction: column; }
+.ne-status { font: 500 .7rem/1 var(--font); letter-spacing: .16em; text-transform: uppercase; color: var(--green); }
+.ne-body h3 { margin: 14px 0 0; font: 400 clamp(2rem, 3vw, 2.8rem)/1.06 var(--serif); letter-spacing: -.01em; color: var(--ink); }
+.ne-text { margin: 18px 0 0; font: 400 1.06rem/1.6 var(--serif); color: var(--ink-2); max-width: 42ch; }
+.ne-fig { display: flex; align-items: baseline; gap: 14px; margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--line-2); }
+.ne-fig b { font: 400 clamp(2.2rem, 3vw, 2.8rem)/1 var(--serif); letter-spacing: -.02em; color: var(--ink); font-variant-numeric: lining-nums; }
+.ne-fig small { font-size: .45em; color: var(--ink-3); margin-left: 4px; }
+.ne-fig span { font: 400 .9rem/1.4 var(--font); color: var(--ink-2); }
+.ne-steps { list-style: none; margin: 26px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+.ne-steps li { display: flex; flex-direction: column; gap: 4px; padding: 14px 12px 0 0; }
+.ne-steps small { font: 500 .66rem/1.2 var(--font); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
+.ne-steps li.now small { color: var(--green); }
+.ne-steps b { font: 400 1rem/1.25 var(--serif); color: var(--ink); }
+.ne-steps li.next b { color: var(--ink-3); }
+.ne-steps li > span { font: 400 .82rem/1.4 var(--font); color: var(--ink-3); }
+.ne-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; margin-top: 32px; }
+@media (max-width: 860px) {
+  .ne-tabs { overflow-x: auto; gap: 22px; }
+  .ne-tabs button { white-space: nowrap; }
+  .ne-panel { grid-template-columns: 1fr; gap: 28px; }
+}
+
+/* 288 Local retail: an editorial spread. A real shelf photograph, the copy, three numbered points and the retailers
+   in one quiet row. No illustrated room, signage, lights or icons. */
+.shelves.shl-ed { background: var(--paper) !important; padding: var(--section) 0 !important; border-top: 1px solid var(--line); }
+.shelves.shl-ed::before, .shelves.shl-ed::after { display: none !important; }
+.shl-ed .shl-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(40px, 6vw, 112px); align-items: center; }
+.shl-ed .shl-photo { margin: 0; }
+.shl-ed .shl-photo img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 58%; }
+.shl-ed .shl-eyebrow { margin: 0 !important; font: 500 .72rem/1 var(--font) !important; letter-spacing: .2em !important; text-transform: uppercase; color: var(--ink-3) !important; }
+.shl-ed h2 { margin: 18px 0 0 !important; font: 400 clamp(2.6rem, 4.6vw, 4.4rem)/1.02 var(--serif) !important; letter-spacing: -.02em !important; color: var(--ink) !important; font-style: normal !important; }
+.shl-ed .shl-lede { margin: 24px 0 0 !important; max-width: 46ch; font: 400 clamp(1.05rem, 1.25vw, 1.18rem)/1.6 var(--serif) !important; color: var(--ink-2) !important; border: 0 !important; padding: 0 !important; }
+.shl-ed .shl-list { list-style: none; margin: clamp(32px, 3.4vw, 48px) 0 0; padding: 0; border-top: 1px solid var(--line-2); }
+.shl-ed .shl-list li { display: flex; align-items: baseline; gap: 22px; padding: 16px 0; border-bottom: 1px solid var(--line); font: 400 1.08rem/1.3 var(--serif); color: var(--ink); }
+.shl-ed .shl-list li span { font: 400 .78rem/1 var(--font); font-variant-numeric: tabular-nums; color: var(--ink-3); min-width: 22px; }
+.shl-ed .shl-by { margin-top: clamp(32px, 3.4vw, 48px); }
+.shl-ed .shl-by p { margin: 0 0 16px; font: 500 .68rem/1 var(--font); letter-spacing: .18em; text-transform: uppercase; color: var(--ink-3); }
+.shl-ed .shl-by ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.shl-ed .shl-by li { display: grid; place-items: center; height: 84px; padding: 14px 18px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.shl-ed .shl-by img { max-width: 100%; max-height: 40px; width: auto; height: auto; object-fit: contain; filter: grayscale(1) contrast(1.05); opacity: .78; transition: filter .3s var(--ease), opacity .3s var(--ease); }
+.shl-ed .shl-by li:hover img { filter: none; opacity: 1; }
+@media (max-width: 860px) {
+  .shl-ed .shl-grid { grid-template-columns: 1fr; }
+  .shl-ed .shl-photo img { aspect-ratio: 4 / 3; }
+  .shl-ed .shl-by ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.ne-photo img, .shl-ed .shl-photo img { height: auto !important; max-height: none !important; }
+
+/* 289 The press paper at rest: a gentle tilt, as if laid on a table, with a neutral contact shadow and a soft ambient
+   shadow instead of a large brown blur */
+html body .np.live .np-stage { perspective: 2600px !important; perspective-origin: 50% 30% !important; }
+html body .np.live .np-paper,
+html body .press-sec .np.live .np-paper { transform: translateX(calc((1 - var(--open, 0)) * -25%)) translateY(calc((1 - var(--lift, 0)) * -4%)) rotateX(calc(4deg + (1 - var(--lift, 0)) * 26deg)) rotateZ(calc((1 - var(--lift, 0)) * -5deg)) scale(calc(0.9 + var(--lift, 0) * 0.1)) !important; }
+html body .np.live .np-under { box-shadow:
+  0 1px 1px rgba(0, 0, 0, 0.12),
+  0 3px 6px rgba(0, 0, 0, 0.10),
+  0 18px 36px -12px rgba(0, 0, 0, calc(0.22 - var(--lift, 0) * 0.06)),
+  0 48px 90px -30px rgba(0, 0, 0, calc(0.20 - var(--lift, 0) * 0.06)),
+  4px 3px 0 -1px #e4e4e4, 7px 6px 0 -2px #d9d9d9 !important; }
+html body .np.live .np-sun, html body .np-sun { display: none !important; }
+html body .np.live .np-page { box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06) !important; }
+
+/* 290 Investors 04: the four steps as a ruled timeline, like the project pipeline */
+.pl-steps.pl-plain { margin-top: clamp(40px, 4vw, 64px); border-top-color: var(--ink); }
+.pl-steps.pl-plain li::before { display: none; }
+.pl-steps.pl-plain h3 { margin: 0; font: 400 clamp(1.3rem, 1.7vw, 1.6rem)/1.15 var(--serif); color: var(--ink); }
+.pl-steps.pl-plain .pl-note { margin-top: 6px; max-width: 30ch; font-size: .92rem; }
+.pl-steps.pl-plain li { padding-top: 26px; padding-right: clamp(16px, 2vw, 32px); }
+
+/* Footer credit: the Crafted wordmark, small and quiet, no box */
+.site-footer .made-by { display: inline-flex !important; align-items: center !important; gap: 14px !important; padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; border-radius: 0 !important; opacity: .7; transition: opacity .3s var(--ease); }
+.site-footer .made-by:hover { opacity: 1; }
+.site-footer .made-by span { font: 500 .66rem/1 var(--font) !important; letter-spacing: .18em !important; text-transform: uppercase; color: rgba(255, 255, 255, .6) !important; }
+.site-footer .made-by img { width: auto !important; height: 18px !important; max-width: none !important; filter: none !important; }
+.site-footer .made-by::before, .site-footer .made-by::after { display: none !important; }
+.pl-steps.pl-plain small { display: none; }
+
+/* 291 Resources 01: the aquaponic loop as a ruled process diagram, three stages joined by labelled arrows */
+.jr-ed .jr-flowfig { padding: clamp(32px, 3.4vw, 48px) !important; background: var(--paper-2) !important; }
+.jf-stages { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--ink); }
+.jf-stages li { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 22px clamp(18px, 2vw, 30px) 0 0; }
+.jf-n { font: 400 .78rem/1 var(--font); font-variant-numeric: tabular-nums; color: var(--ink-3); }
+.jf-stages b { font: 400 clamp(1.3rem, 1.6vw, 1.55rem)/1.1 var(--serif); color: var(--ink); }
+.jf-stages p { margin: 0; font: 400 .9rem/1.5 var(--font); color: var(--ink-2); }
+.jf-arrow { position: absolute; top: -1px; right: 14px; transform: translateY(-50%); display: flex; align-items: center; gap: 8px; background: var(--paper-2); padding-left: 10px; }
+.jf-arrow i { font: italic 400 .86rem/1 var(--serif); color: var(--ink-2); }
+.jf-arrow::after { content: ""; width: 9px; height: 9px; border-top: 1px solid var(--ink); border-right: 1px solid var(--ink); transform: rotate(45deg); margin-left: -2px; }
+.jf-return { position: relative; margin-top: 30px; height: 26px; border: 1px solid rgba(19, 19, 19, .32); border-top: 0; }
+.jf-return::before { content: ""; position: absolute; left: -5px; top: -2px; width: 9px; height: 9px; border-top: 1px solid rgba(19, 19, 19, .5); border-left: 1px solid rgba(19, 19, 19, .5); transform: rotate(45deg); }
+.jf-return span { position: absolute; left: 50%; bottom: -9px; transform: translateX(-50%); padding: 0 12px; background: var(--paper-2); font: italic 400 .88rem/1 var(--serif); color: var(--ink-2); white-space: nowrap; }
+.jr-flowfig .jr-src { margin-top: 34px !important; }
+@media (max-width: 640px) {
+  .jf-stages { grid-template-columns: 1fr; border-top: 0; border-left: 1px solid var(--ink); }
+  .jf-stages li { padding: 0 0 22px 20px; }
+  .jf-arrow { position: static; transform: none; padding: 4px 0 0; background: none; }
+  .jf-return { display: none; }
+}
+.jr-ed .jr-plate:has(.jr-flowfig) { padding: 0 !important; }
+.jr-ed .jr-flowfig { padding: clamp(36px, 3.6vw, 52px) clamp(32px, 3.2vw, 48px) !important; }
+.jf-stages li { padding-right: clamp(14px, 1.6vw, 24px); }
+
+/* 292: the home hero opens on the film's first frame (a still), so it is never empty while the film loads; the film fades in over it. Hidden whenever the mascot stands in. */
+.hero-media .hero-still { position: absolute; inset: 0; width: 100%; height: 100% !important; object-fit: cover; object-position: center 55%; }
+.hero-media.film-off .hero-still, .hero-media.user-off .hero-still { display: none; }
+.hero:has(.hero-media:not(.film-off):not(.user-off) .hero-still)::after { background: var(--grain), linear-gradient(180deg, rgba(14, 14, 14, 0.7) 0%, rgba(14, 14, 14, 0.28) 28%, rgba(14, 14, 14, 0.5) 62%, rgba(14, 14, 14, 0.92) 100%), linear-gradient(90deg, rgba(14, 14, 14, 0.62), transparent 64%); }
+
+/* 293: flagship 08, run on data: the batch photograph beside the heading; the three figures as a ruled list, not cards */
+html body #data .dt-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 80px); align-items: start; margin-top: 8px; }
+html body #data .dt-photo { margin: 0; }
+html body #data .dt-photo img { display: block; width: 100%; height: auto !important; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; border-radius: 0; }
+html body #data .dt-photo figcaption { margin-top: 10px; font-size: 0.8rem; color: rgba(255, 255, 255, 0.6); }
+html body #data .dt-body .grid.g3 { display: block; margin-top: 32px !important; border-top: 1px solid rgba(255, 255, 255, 0.18); }
+html body #data .dt-body .card { display: grid; grid-template-columns: minmax(0, 9rem) minmax(0, 1fr); gap: 24px; align-items: baseline; padding: 22px 0; background: none !important; border: 0 !important; border-bottom: 1px solid rgba(255, 255, 255, 0.18) !important; border-radius: 0 !important; box-shadow: none !important; }
+html body #data .dt-body .card .stat-big { font-size: clamp(2rem, 3vw, 2.6rem); line-height: 1; }
+html body #data .dt-body .card p { margin: 0; }
+@media (max-width: 860px) { html body #data .dt-grid { grid-template-columns: minmax(0, 1fr); } html body #data .dt-photo img { aspect-ratio: 4 / 3; } html body #data .dt-body .card { grid-template-columns: minmax(0, 1fr); gap: 6px; } }
+html body #data .dt-photo, html body #data .dt-photo img { border-radius: 0 !important; }

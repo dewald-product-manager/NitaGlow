@@ -10,7 +10,7 @@ export function ArticlePage({ article }: { article: Article }) {
   return (
     <>
       <section className="page-hero has-img article-hero">
-        <div className="bg" data-parallax="0.1"><img src={asset(article.image)} alt={article.imageAlt} fetchPriority="high" /></div>
+        <div className="bg" data-parallax="0.1"><img src={asset(article.image)} srcSet={`${asset(article.image.replace(/\.webp$/, "-900.webp"))} 1200w, ${asset(article.image)} 1920w`} sizes="100vw" alt={article.imageAlt} fetchPriority="high" decoding="async" /></div>
         <div className="wrap">
           <div className="eyebrow reveal"><Link href="/resources">Resources</Link> · Oribi articles</div>
           <h1 className="reveal" style={{ '--d': '.08s' }}>{article.title} <em>{article.titleEm}</em></h1>

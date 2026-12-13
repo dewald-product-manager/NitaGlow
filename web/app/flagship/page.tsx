@@ -17,7 +17,7 @@ export default function Page() {
   return (
     <>
       <section className="page-hero has-img">
-        <div className="bg" data-parallax="0.1"><img src={asset("/assets/img/farm-illustration.webp")} srcSet={`${asset("/assets/img/farm-illustration-900.webp")} 1200w, ${asset("/assets/img/farm-illustration.webp")} 1672w`} sizes="100vw" alt="Illustration of the Okahandja farm from the air, with the greenhouse bays and water storage under net in farmland" /></div>
+        <div className="bg" data-parallax="0.1"><img src={asset("/assets/img/farm-illustration.webp")} srcSet={`${asset("/assets/img/farm-illustration-900.webp")} 1200w, ${asset("/assets/img/farm-illustration.webp")} 1672w`} sizes="100vw" alt="Illustration of the Okahandja farm from the air, with the greenhouse bays and water storage under net in farmland" fetchPriority="high" decoding="async" /></div>
         <div className="wrap">
           <div className="eyebrow reveal">The Okahandja farm · Operating since late 2023</div>
           <h1 className="reveal" style={{ "--d": ".08s" }}>A market gap, <em>filled.</em></h1>
@@ -269,6 +269,12 @@ export default function Page() {
       <section className="section navy" id="data">
         <div className="wrap">
           <div className="sec-label reveal"><b>08</b> Run on data</div>
+          <div className="dt-grid">
+          <figure className="dt-photo reveal-img">
+            <img src={asset("/assets/img/batch-portrait-900.webp")} srcSet={`${asset("/assets/img/batch-portrait-900.webp")} 800w, ${asset("/assets/img/batch-portrait.webp")} 1400w`} sizes="(max-width: 860px) 100vw, 40vw" alt="A grower kneeling at a seedling bed beside a batch label" width={1400} height={2100} loading="lazy" decoding="async" />
+            <figcaption>A batch label at the seedling bed</figcaption>
+          </figure>
+          <div className="dt-body">
           <h2 className="reveal" style={{ maxWidth: "20ch" }}>Every batch tracked from <em>seed to pack.</em></h2>
           <div className="grid g3 rail" style={{ marginTop: "48px" }}>
             <div className="card reveal">
@@ -285,6 +291,8 @@ export default function Page() {
             </div>
           </div>
           <p className="lead reveal" style={{ marginTop: "40px" }}>When a number drifts, we see it before the crop does.</p>
+          </div>
+          </div>
         </div>
       </section>
       <section className="section tint" id="record">

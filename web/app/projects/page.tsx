@@ -59,7 +59,7 @@ export default function Page() {
               </div>
             </article>
             <article className="proj-card dev reveal" id="potato" style={{ "--d": ".08s" }}>
-              <figure className="pj-img"><img src={asset("/assets/img/potato-field-900.webp")} srcSet={`${asset("/assets/img/potato-field-900.webp")} 800w, ${asset("/assets/img/potato-field.webp")} 1200w`} sizes="(max-width: 860px) 100vw, 50vw" alt="Rows of potato plants in a field" loading="lazy" decoding="async" /></figure>
+              <figure className="pj-img"><img src={asset("/assets/img/potato-hydroponic-900.webp")} srcSet={`${asset("/assets/img/potato-hydroponic-900.webp")} 900w, ${asset("/assets/img/potato-hydroponic.webp")} 1448w`} sizes="(max-width: 860px) 100vw, 50vw" alt="Potato tubers forming on the hanging roots of plants grown hydroponically" loading="lazy" decoding="async" /></figure>
               <div className="pj-body">
                 <span className="pj-stage"><i aria-hidden="true" />In development</span>
                 <h3>Potato processing, Namibia</h3>

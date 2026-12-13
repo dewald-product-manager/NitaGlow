@@ -88,74 +88,29 @@ const points = [
  */
 export function ShelvesSpread() {
   return (
-    <section className="shelves" id="shelves" aria-labelledby="partners-h">
-      <div className="shl-copy">
-        <p className="shl-eyebrow reveal">Local retail, lasting impact</p>
-        <h2 className="reveal" id="partners-h"><em>Namibian shelves.</em></h2>
-        <p className="shl-lede reveal" style={{ '--d': '.08s' } as React.CSSProperties}>A route to market for established Namibian retailers and wholesalers. This route to market is the operating proof behind Oribi&apos;s next import-substitution projects.</p>
-        <ul className="shl-points reveal" style={{ '--d': '.14s' } as React.CSSProperties}>
-          {points.map((pt) => (
-            <li key={pt.label}>
-              <span className="shl-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">{pt.icon}</svg></span>
-              <span>{pt.label}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      {/* wide screens: the room, four bays side by side */}
-      <div className="shl-stage coldshelf gallery">
-        <div className="sh-scroll" role="group" aria-label="Retail partners" tabIndex={0}>
-          <div className="sh-cab gl-room shl-cab">
-            <img
-              className="sh-off"
-              src={asset('/assets/img/shelves-room.webp')}
-              srcSet={`${asset('/assets/img/shelves-room-1100.webp')} 1100w, ${asset('/assets/img/shelves-room.webp')} 2400w`}
-              sizes="100vw"
-              alt="Illustration of a gallery wall with an oak-framed, LED-lit shelf stocked with Oribi lettuce, spinach and herb packs"
-              width={2400}
-              height={1646}
-              loading="lazy"
-              decoding="async"
-            />
-            <ul className="sh-bays">
-              {partners.map((p, i) => (
-                <li className="sh-bay" key={p.name} style={{ '--x': `${SHELF_X[i]}%` } as React.CSSProperties}>
-                  <i className="sh-lit" aria-hidden="true" />
-                  <span className="sh-sign"><img src={asset(p.src)} alt={p.name} decoding="async" /></span>
-                </li>
+    <section className="shelves shl-ed" id="shelves" aria-labelledby="partners-h">
+      <div className="wrap shl-grid">
+        <figure className="shl-photo reveal">
+          <img src={asset('/assets/img/spinach-shelf.webp')} srcSet={`${asset('/assets/img/spinach-shelf-900.webp')} 900w`} sizes="(max-width: 860px) 100vw, 40vw" alt="Packs of spinach on a retail shelf" width={900} height={2000} loading="lazy" decoding="async" />
+        </figure>
+        <div className="shl-text">
+          <p className="shl-eyebrow reveal">Local retail, lasting impact</p>
+          <h2 className="reveal" id="partners-h">Namibian shelves.</h2>
+          <p className="shl-lede reveal" style={{ '--d': '.08s' } as React.CSSProperties}>A route to market for established Namibian retailers and wholesalers. This route to market is the operating proof behind Oribi&apos;s next import-substitution projects.</p>
+          <ol className="shl-list reveal" style={{ '--d': '.12s' } as React.CSSProperties}>
+            {points.map((pt, i) => (
+              <li key={pt.label}><span>{String(i + 1).padStart(2, '0')}</span>{pt.label}</li>
+            ))}
+          </ol>
+          <div className="shl-by reveal" style={{ '--d': '.16s' } as React.CSSProperties}>
+            <p>Stocked by</p>
+            <ul aria-label="Retail partners">
+              {partners.map((p) => (
+                <li key={p.name}><img src={asset(p.src)} alt={p.name} width={p.w} height={p.h} loading="lazy" decoding="async" /></li>
               ))}
             </ul>
-            <i className="gl-sheen" aria-hidden="true" />
           </div>
         </div>
-        <p className="sh-note">Pack photographs are real; the gallery is an illustration.</p>
-      </div>
-
-      {/* phones: one tall, freestanding fridge, the four retailers stacked from top to bottom */}
-      <div className="shl-m coldshelf gallery" role="group" aria-label="Retail partners">
-        <div className="shl-tall">
-          <img
-            className="sh-off"
-            src={asset('/assets/img/shelves-tall.webp')}
-            srcSet={`${asset('/assets/img/shelves-tall-600.webp')} 600w, ${asset('/assets/img/shelves-tall.webp')} 1000w`}
-            sizes="100vw"
-            alt="Illustration of one tall, oak-framed, LED-lit fridge stocked with Oribi lettuce, spinach and herb packs"
-            width={1000}
-            height={4636}
-            loading="lazy"
-            decoding="async"
-          />
-          <ul className="sh-bays">
-            {partners.map((p, i) => (
-              <li className="sh-bay" key={p.name} style={{ '--t': `${TALL_TOP[i]}%` } as React.CSSProperties}>
-                <i className="sh-lit" aria-hidden="true" />
-                <span className="sh-sign"><img src={asset(p.src)} alt={p.name} decoding="async" /></span>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <p className="sh-note">Pack photographs are real; the gallery is an illustration.</p>
       </div>
     </section>
   );

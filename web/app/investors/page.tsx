@@ -4,7 +4,6 @@ import { HeroInside } from '@/components/HeroInside';
 import Link from 'next/link';
 import { EnquiryForm } from '@/components/EnquiryForm';
 import { Arrow } from '@/components/Arrow';
-import { MilestoneIcon } from '@/components/MilestoneIcon';
 import { PartnerPicker } from '@/components/PartnerPicker';
 import { Portfolio } from '@/components/Portfolio';
 import { NextUp } from '@/components/NextUp';
@@ -124,30 +123,30 @@ export default function Page() {
             <h2 className="reveal">From first message to <em>farm gate.</em></h2>
             <p className="reveal" style={{ "--d": ".08s" }}>A conversation, a visit and the information you need to decide, at your own pace.</p>
           </div>
-          <ol className="stepper">
-            <li className="reveal" style={{ "--d": ".00s" }}>
-              <span className="sp-art" aria-hidden="true"><MilestoneIcon name="sign" size={30} /></span>
-              <span className="tl-when">Step 1</span>
+          <ol className="pl-steps pl-plain reveal" style={{ "--n": 4 } as React.CSSProperties}>
+            <li>
+              <span className="pl-n">01</span>
+              <small>Step 1</small>
               <h3>Enquire</h3>
-              <p>Tell us who you are and what you are looking at, using the form below.</p>
+              <span className="pl-note">Tell us who you are and what you are looking at, using the form below.</span>
             </li>
-            <li className="reveal" style={{ "--d": ".08s" }}>
-              <span className="sp-art" aria-hidden="true"><MilestoneIcon name="study" size={30} /></span>
-              <span className="tl-when">Step 2</span>
+            <li>
+              <span className="pl-n">02</span>
+              <small>Step 2</small>
               <h3>Introduce</h3>
-              <p>A short call with the Oribi team to understand what you are looking for.</p>
+              <span className="pl-note">A short call with the Oribi team to understand what you are looking for.</span>
             </li>
-            <li className="reveal" style={{ "--d": ".16s" }}>
-              <span className="sp-art" aria-hidden="true"><MilestoneIcon name="truck" size={30} /></span>
-              <span className="tl-when">Step 3</span>
+            <li>
+              <span className="pl-n">03</span>
+              <small>Step 3</small>
               <h3>Visit</h3>
-              <p>See the farm at Okahandja, by appointment, and meet the people who run it.</p>
+              <span className="pl-note">See the farm at Okahandja, by appointment, and meet the people who run it.</span>
             </li>
-            <li className="reveal" style={{ "--d": ".24s" }}>
-              <span className="sp-art" aria-hidden="true"><MilestoneIcon name="check" size={30} /></span>
-              <span className="tl-when">Step 4</span>
+            <li>
+              <span className="pl-n">04</span>
+              <small>Step 4</small>
               <h3>Review</h3>
-              <p>Project information is shared on request, under a non-disclosure agreement and subject to documentation.</p>
+              <span className="pl-note">Project information is shared on request, under a non-disclosure agreement and subject to documentation.</span>
             </li>
           </ol>
         </div>

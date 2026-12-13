@@ -154,7 +154,7 @@ export default function Page() {
           </div>
         </div>
       </section>
-      <CtaBand image="tilapia-school.webp" label="Next step" title={<>Considering a role in the <em>next</em> project?</>} secondary={{ href: "/projects", label: "See the projects" }}>
+      <CtaBand image="potato-hydroponic.webp" label="Next step" title={<>Considering a role in the <em>next</em> project?</>} secondary={{ href: "/projects", label: "See the projects" }}>
         Tell us what you are looking at. We reply personally, and share project detail under a non-disclosure agreement.
       </CtaBand>
       <NextUp href="/projects" title="The projects: one operating, two in development" />

@@ -4,7 +4,7 @@ import { asset } from '@/lib/site';
    become fresh food for the people around the farm. Wording kept to what the farm does; no figures are claimed here. */
 const STEPS = [
   { img: 'tilapia-underwater', k: 'In the tanks', h: 'The engine of the system', p: 'Tilapia grow in recirculating water. What they give off is turned by bacteria into the nitrate the lettuce and herbs feed on, so the fish feed the farm.' },
-  { img: 'tilapia-hands', k: 'At maturity', h: 'Grown, then harvested by hand', p: 'When the fish reach maturity they are taken from the tanks by the people who raised them.' },
+  { img: 'team-fish', w: [540, 900], pos: '50% 42%', k: 'At maturity', h: 'Grown, then harvested by hand', p: 'When the fish reach maturity they are taken from the tanks by the people who raised them.' },
   { img: 'tilapia-kitchen', k: 'On local tables', h: 'Fresh fish, close to home', p: 'Mature tilapia become a food source for the local community: fresh protein from a farm a short drive away.' },
 ];
 
@@ -23,7 +23,7 @@ export function FishStory() {
         <ol className="fs-steps">
           {STEPS.map((s, i) => (
             <li className="fs-step reveal" key={s.img} style={{ '--d': `${i * 0.08}s` } as React.CSSProperties}>
-              <figure className="fs-ph"><img src={asset(`/assets/img/${s.img}-900.webp`)} srcSet={`${asset(`/assets/img/${s.img}-900.webp`)} 1200w, ${asset(`/assets/img/${s.img}.webp`)} 2400w`} sizes="(max-width: 860px) 100vw, 34vw" alt="" loading="lazy" decoding="async" /></figure>
+              <figure className="fs-ph"><img src={asset(`/assets/img/${s.img}-900.webp`)} srcSet={`${asset(`/assets/img/${s.img}-900.webp`)} ${s.w?.[0] ?? 1200}w, ${asset(`/assets/img/${s.img}.webp`)} ${s.w?.[1] ?? 2400}w`} sizes="(max-width: 860px) 100vw, 34vw" alt="" loading="lazy" decoding="async" style={s.pos ? { objectPosition: s.pos } : undefined} /></figure>
               <span className="fs-k"><b>{String(i + 1).padStart(2, '0')}</b>{s.k}</span>
               <h3>{s.h}</h3>
               <p>{s.p}</p>

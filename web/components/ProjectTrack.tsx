@@ -72,6 +72,7 @@ export const projects: Project[] = [
 type Panel = {
   img: string;
   imgSm: string;
+  wSm?: number;
   w: number;
   h: number;
   alt: string;
@@ -101,8 +102,8 @@ const panels: Record<string, Panel> = {
     primary: ['See the farm', '/flagship'], second: ['What it grows', '/produce'],
   },
   potato: {
-    img: '/assets/img/potato-field.webp', imgSm: '/assets/img/potato-field-900.webp', w: 1200, h: 1135,
-    alt: '', caption: 'Illustration',
+    img: '/assets/img/potato-hydroponic.webp', imgSm: '/assets/img/potato-hydroponic-900.webp', wSm: 900, w: 1448, h: 1086,
+    alt: 'Potato tubers forming on the hanging roots of plants grown hydroponically', caption: 'Potatoes grown hydroponically, tubers forming on the roots',
     kicker: 'Next project · In development', title: 'Potato processing, Namibia',
     figure: '4,800', unit: 't', figureLabel: 'of frozen fries imported a year',
     text: 'Namibia imports all of its frozen French fries. Oribi is developing a processing plant to make them locally, supplied increasingly by Namibian growers.',
@@ -120,6 +121,9 @@ const panels: Record<string, Panel> = {
     primary: ['Talk to us about this project', '/contact?as=investor#enquiry'], second: ['See the project', '/projects#fish'],
   },
 };
+
+/** The project's panel: photograph, headline figure, description and links. */
+export const panelFor = (id: string) => panels[id] ?? null;
 
 /** The project's photograph, for the faded picture behind the journey's left column. */
 export const projectPhoto = (id: string) => (panels[id] ? { img: panels[id].img, imgSm: panels[id].imgSm } : null);
@@ -168,7 +172,7 @@ export function Feature({ id }: { id: string }) {
   return (
     <article className="pf" data-n={stands.length}>
       <figure className="pf-media">
-        <img src={asset(c.img)} srcSet={`${asset(c.imgSm)} ${c.w === 1200 ? 800 : 1200}w, ${asset(c.img)} ${c.w}w`} sizes="(max-width: 860px) 100vw, 480px" alt={c.alt} width={c.w} height={c.h} loading="lazy" decoding="async" />
+        <img src={asset(c.img)} srcSet={`${asset(c.imgSm)} ${c.wSm ?? 1200}w, ${asset(c.img)} ${c.w}w`} sizes="(max-width: 860px) 100vw, 480px" alt={c.alt} width={c.w} height={c.h} loading="lazy" decoding="async" />
         <figcaption>
           <span className="pf-fig"><b>{c.figure}</b>{c.unit && <small>{c.unit}</small>}</span>
           <span className="pf-figl">{c.figureLabel}</span>

@@ -82,7 +82,7 @@ export function Footer() {
             </p>
             <a className="made-by" href="https://www.terrahealthtech.co.za" target="_blank" rel="noopener">
               <span>Website by</span>
-              <img src={asset('/assets/img/terrahealthtech-white.svg')} alt="Terrahealthtech" width={1197} height={816} loading="lazy" />
+              <img src={asset('/assets/img/crafted-white.svg')} alt="Crafted" width={354} height={100} loading="lazy" />
             </a>
           </div>
         </div>

@@ -14,7 +14,7 @@ export default function Page() {
   return (
     <>
       <section className="page-hero has-img">
-        <div className="bg" data-parallax="0.1"><img src={asset("/assets/img/raft-red.webp")} srcSet={`${asset("/assets/img/raft-red-900.webp")} 1200w, ${asset("/assets/img/raft-red.webp")} 1920w`} sizes="100vw" alt="A raft of red oak lettuce seedlings in the greenhouse" /></div>
+        <div className="bg" data-parallax="0.1"><img src={asset("/assets/img/raft-red.webp")} srcSet={`${asset("/assets/img/raft-red-900.webp")} 1200w, ${asset("/assets/img/raft-red.webp")} 1920w`} sizes="100vw" alt="A raft of red oak lettuce seedlings in the greenhouse" fetchPriority="high" decoding="async" /></div>
         <div className="wrap">
           <div className="eyebrow reveal">Produce</div>
           <h1 className="reveal" style={{ "--d": ".08s" }}>Washed. Ready to eat. <em>Grown here.</em></h1>

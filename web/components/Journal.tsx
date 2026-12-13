@@ -17,43 +17,21 @@ const STAGES = [
   { id: 'plants', name: 'Plants', img: 'variety-butter-top.webp', note: 'Plants feed on the nitrate and return cleaner water to the fish.' },
 ];
 
-function Lens({ src, x, y, r, on, label }: { src: string; x: number; y: number; r: number; on: boolean; label: string }) {
-  const id = `jl-${label}`;
-  return (
-    <g className={`jr-lens${on ? ' on' : ''}`} transform={`translate(${x} ${y})`}>
-      <clipPath id={id}><circle r={r} /></clipPath>
-      <circle className="jr-rim" r={r + 7} />
-      <image href={asset(`/assets/img/${src}`)} x={-r * 1.25} y={-r * 1.25} width={r * 2.5} height={r * 2.5} preserveAspectRatio="xMidYMid slice" clipPath={`url(#${id})`} />
-      <circle className="jr-glass" r={r} />
-      <text y={r + 26} textAnchor="middle" className="jr-name" paintOrder="stroke" stroke="#eeeeee" strokeWidth="5">{label}</text>
-    </g>
-  );
-}
-
 function Loop() {
-  const [on, setOn] = useState(0);
-  const path = 'M150 120C150 40 370 40 370 120S420 250 260 258S100 250 150 120Z';
+  const flows = ['Ammonia', 'Nitrate'];
   return (
-    <div className="jr-fig">
-      <svg viewBox="0 0 520 330" role="img" aria-label="Water runs from the fish tank to the bacteria on the roots, to the plants, and back to the fish">
-        <defs>
-          <linearGradient id="jrTube" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ffffff" stopOpacity=".85" /><stop offset=".35" stopColor="#e0e0e0" stopOpacity=".35" /><stop offset=".8" stopColor="#adadad" stopOpacity=".45" /><stop offset="1" stopColor="#ffffff" stopOpacity=".7" /></linearGradient>
-        </defs>
-        <path id="jrLoop" className="jr-tube" d={path} />
-        <path className="jr-water" d={path} />
-        <path className="jr-shine" d={path} />
-        {[0, 1, 2, 3, 4, 5, 6, 7].map((k) => (
-          <circle key={k} className="jr-bub" r={2 + (k % 3)}><animateMotion dur="7s" repeatCount="indefinite" begin={`${-k * 0.9}s`}><mpath href="#jrLoop" /></animateMotion></circle>
+    <div className="jr-fig jr-flowfig">
+      <ol className="jf-stages" aria-label="Water runs from the fish to the bacteria, to the plants, and back to the fish">
+        {STAGES.map((s, i) => (
+          <li key={s.id}>
+            <span className="jf-n">{String(i + 1).padStart(2, '0')}</span>
+            <b>{s.name}</b>
+            <p>{s.note}</p>
+            {i < flows.length && <span className="jf-arrow" aria-hidden="true"><i>{flows[i]}</i></span>}
+          </li>
         ))}
-        <Lens src={STAGES[0].img} x={150} y={120} r={54} on={on === 0} label="Fish" />
-        <Lens src={STAGES[1].img} x={370} y={120} r={54} on={on === 1} label="Bacteria" />
-        <Lens src={STAGES[2].img} x={260} y={250} r={46} on={on === 2} label="Plants" />
-        <text x="260" y="40" className="jr-lab" textAnchor="middle">ammonia → nitrate</text>
-      </svg>
-      <div className="jr-ctl" role="group" aria-label="Show a part of the loop">
-        {STAGES.map((s, i) => <button key={s.id} type="button" aria-pressed={on === i} onClick={() => setOn(i)} onPointerEnter={(e) => { if (e.pointerType === 'mouse') setOn(i); }}>{s.name}</button>)}
-      </div>
-      <p className="jr-read" aria-live="polite">{STAGES[on].note}</p>
+      </ol>
+      <div className="jf-return" aria-hidden="true"><span>Cleaner water returns to the fish</span></div>
       <p className="jr-src">Up to 90% less water than the same crop in a field (Oribi estimate). Process after FAO Technical Paper 589.</p>
     </div>
   );

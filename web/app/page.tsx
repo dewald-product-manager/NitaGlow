@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { Arrow } from '@/components/Arrow';
 import { CtaBand } from '@/components/CtaBand';
 import { Distance } from '@/components/Distance';
-import { NextRoadmap } from '@/components/NextRoadmap';
+import { NextEditorial } from '@/components/NextEditorial';
 import { FilmToggle, HeroFilm, SoundToggle } from '@/components/HeroFilm';
 import { NextUp } from '@/components/NextUp';
 import { ShelvesSpread } from "@/components/Partners";
@@ -161,14 +161,13 @@ export default function Page() {
         </div>
       </section>
       <section className="section next-light" id="next">
-        <div className="nx-veil" aria-hidden="true"><i className="cv cv-a" /><i className="cv cv-b" /><i className="cv cv-c" /></div>
         <div className="wrap">
           <div className="sec-label reveal"><b>02</b> What is next</div>
           <div className="p-head">
             <h2 className="reveal">The same method, <em>applied to the next gap.</em></h2>
             <p className="reveal" style={{ "--d": ".08s" }}>The Okahandja farm closed one import gap. The next one is in processing: a product Namibia buys entirely from outside the country.</p>
           </div>
-          <NextRoadmap />
+          <NextEditorial />
           <p className="reveal" style={{ marginTop: "clamp(28px,4vw,44px)" }}><Link className="clink" href="/projects"><span>All projects, and where each one stands</span><Arrow /></Link></p>
         </div>
       </section>
@@ -195,7 +194,7 @@ export default function Page() {
           <p className="reveal" style={{ marginTop: "28px" }}><Link className="clink" href="/resources"><span>All coverage, plus our own articles</span><Arrow /></Link></p>
         </div>
       </section>
-      <CtaBand image="tilapia-feeding.webp" label="Start here" title={<>Have a project, or the means to build one? <em>Talk to us.</em></>} secondary={{ href: "/projects", label: "See the projects" }}>
+      <CtaBand image="team-hairnets.webp" label="Start here" title={<>Have a project, or the means to build one? <em>Talk to us.</em></>} secondary={{ href: "/projects", label: "See the projects" }}>
         Participation is discussed privately, one conversation at a time. Tell us who you are and what you are looking at, and a member of the Oribi team will reply personally.
       </CtaBand>
       <NextUp href="/about" title="Who we are, and how we work" />

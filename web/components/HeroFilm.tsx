@@ -26,6 +26,18 @@ export function HeroFilm() {
         />
         <p className="hm-cap" aria-hidden="true"><b>Oribi</b><em>Ourebia ourebi</em></p>
       </div>
+      {/* the film's opening frame, shown at once so the hero is never empty while the film loads; the film fades in over it on the same frame */}
+      <img
+        className="hero-still"
+        src={img('hero-still.webp')}
+        srcSet={`${img('hero-still-960.webp')} 960w, ${img('hero-still.webp')} 1920w`}
+        sizes="100vw"
+        alt=""
+        width={1920}
+        height={1080}
+        fetchPriority="high"
+        decoding="async"
+      />
       <div dangerouslySetInnerHTML={{ __html: video }} />
     </div>
   );
