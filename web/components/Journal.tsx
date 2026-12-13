@@ -1,6 +1,5 @@
 'use client';
 
-import { useState } from 'react';
 import type { CSSProperties } from 'react';
 import Link from 'next/link';
 import { Arrow } from './Arrow';
@@ -44,23 +43,31 @@ const TEMPS = [
 ];
 
 function Breath() {
-  const [i, setI] = useState(0);
-  const c = TEMPS[i];
   return (
-    <div className="jr-fig">
-      <div className={`jr-photo ${c.cls}`} style={{ '--s': `${c.s}s` } as CSSProperties}>
+    <figure className="jr-fig jr-fresh">
+      <div className="jr-photo">
         <img src={asset('/assets/img/variety-cos-top.webp')} alt="A head of cos lettuce, seen from above" loading="lazy" decoding="async" />
-        <span className="jr-frost" aria-hidden="true" />
-        <span className="jr-breath" aria-hidden="true">{[0, 1, 2, 3, 4, 5, 6, 7, 8].map((k) => <i key={k} style={{ '--k': k } as CSSProperties} />)}</span>
-        <span className="jr-therm" aria-hidden="true"><i style={{ '--l': `${8 + c.lvl * 3.6}%` } as CSSProperties} /><b>{c.t}</b></span>
-        <span className="jr-gauge" aria-hidden="true"><em>CO₂ ml/kg/h</em>{[0, 10, 20, 30].map((v) => <u key={v} style={{ bottom: `${v / 30 * 100}%` }}>{v}</u>)}{c.hi > 0 && <i style={{ bottom: `${c.lo / 30 * 100}%`, height: `${(c.hi - c.lo) / 30 * 100}%` }} />}</span>
       </div>
-      <div className="jr-ctl" role="group" aria-label="Storage temperature">
-        {TEMPS.map((x, k) => <button key={x.t} type="button" aria-pressed={i === k} onClick={() => setI(k)} onPointerEnter={(e) => { if (e.pointerType === 'mouse') setI(k); }}>{x.t}</button>)}
+      <div className="jf2" role="table" aria-label="Crisphead lettuce by storage temperature">
+        <div className="jf2-row jf2-head" role="row">
+          <span role="columnheader">Stored at</span>
+          <span role="columnheader">Carbon dioxide given off, ml per kg per hour</span>
+          <span role="columnheader">Keeps for</span>
+        </div>
+        {TEMPS.map((x) => (
+          <div className={`jf2-row ${x.cls}`} role="row" key={x.t}>
+            <b role="cell">{x.t}</b>
+            <span className="jf2-bar" role="cell">
+              {x.hi > 0 ? <i style={{ '--lo': `${(x.lo / 30) * 100}%`, '--hi': `${(x.hi / 30) * 100}%` } as CSSProperties} /> : null}
+              <em>{x.co2 ? x.co2.replace(' ml', '') : ''}</em>
+            </span>
+            <span role="cell">{x.keep ?? ''}</span>
+          </div>
+        ))}
+        <div className="jf2-axis" aria-hidden="true">{[0, 10, 20, 30].map((v) => <u key={v} style={{ left: `${(v / 30) * 100}%` }}>{v}</u>)}</div>
       </div>
-      <p className="jr-read" aria-live="polite">At {c.t}{c.keep ? `, crisphead lettuce keeps for ${c.keep}` : ''}{c.co2 ? `${c.keep ? ' and' : ', it'} gives off ${c.co2} of carbon dioxide per kilogram per hour` : ''}.</p>
-      <p className="jr-src">UC Davis Postharvest Research and Extension Center.</p>
-    </div>
+      <figcaption className="jr-src">Crisphead lettuce. UC Davis Postharvest Research and Extension Center.</figcaption>
+    </figure>
   );
 }
 

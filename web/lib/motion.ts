@@ -218,13 +218,25 @@ export function initMotion(reduce: boolean): Cleanup {
   /* the portfolio timeline: time runs left to right with the scroll, from 2022 to the end of the plans; each bar extends
      as far as the line and each milestone lights as the line reaches it */
   all('[data-tl]').forEach((t) => {
+    /* the timeline draws once, in time rather than with the scroll, when it is well into view: 2.4s from the first year
+       to the last, each milestone lighting as the line reaches it; it never stops half drawn */
     const marks = all('.tl-mark, .tl-span', t);
     t.classList.add('live');
-    add(t, (r, vh) => clamp((vh * 0.86 - r.top) / (vh * 0.62), 0, 1), (p) => {
-      t.style.setProperty('--tp', p.toFixed(4));
-      marks.forEach((m) => m.classList.toggle('on', parseFloat(m.dataset.at ?? '0') / 100 <= p + 0.004));
-    });
-    off.push(() => { t.classList.remove('live'); t.style.removeProperty('--tp'); marks.forEach((m) => m.classList.remove('on')); });
+    t.style.setProperty('--tp', '0');
+    let raf = 0, done = false;
+    const run = () => {
+      const t0 = performance.now(), D = 2400;
+      const step = (now: number) => {
+        const k = Math.min(1, (now - t0) / D), p = 1 - Math.pow(1 - k, 2.2);
+        t.style.setProperty('--tp', p.toFixed(4));
+        marks.forEach((m) => m.classList.toggle('on', parseFloat(m.dataset.at ?? '0') / 100 <= p + 0.004));
+        if (k < 1) raf = requestAnimationFrame(step);
+      };
+      raf = requestAnimationFrame(step);
+    };
+    const io = new IntersectionObserver((es) => { if (!done && es.some((e) => e.isIntersecting)) { done = true; io.disconnect(); run(); } }, { rootMargin: '0px 0px -22% 0px', threshold: 0.2 });
+    io.observe(t);
+    off.push(() => { io.disconnect(); cancelAnimationFrame(raf); t.classList.remove('live'); t.style.removeProperty('--tp'); marks.forEach((m) => m.classList.remove('on')); });
   });
   /* steps in a row: a line runs along the top rule with the scroll and each step lights as the line reaches it */
   all('[data-steps]').forEach((l) => {

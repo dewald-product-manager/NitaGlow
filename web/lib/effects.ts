@@ -459,12 +459,38 @@ export function initEffects(): Cleanup {
         ftg.hidden = false;
         const onToggle = () => setFilm(userOff);
         ftg.addEventListener('click', onToggle);
-        try { if (sessionStorage.getItem('oribi-film') === '0') setFilm(false, false); } catch { /* private mode */ }
+        /* the film is always where a visit starts; switching it off holds only for the page it was switched on */
         const keep = () => { if (userOff) film.pause(); };
         film.addEventListener('play', keep);
         disposers.push(() => { ftg.removeEventListener('click', onToggle); film.removeEventListener('play', keep); ftg.hidden = true; });
       }
+      /* as the reader scrolls on, the film gives way to the engraving: over the first half screen of scroll the film
+         dims out and settles back while the oribi and "Inside the project" come in over the same ground (--hs, 0 to 1,
+         eased towards the scroll so a wheel step glides) */
+      const heroEl = film.closest<HTMLElement>('.hero');
+      let hsRaf = 0, hs = -1;
+      const hsTick = () => {
+        hsRaf = 0;
+        if (!heroEl) return;
+        const r = heroEl.getBoundingClientRect();
+        /* on wide screens the hero holds in place (sticky) while the change plays over the first half screen of scroll,
+           then the proof slides up over it; elsewhere it plays as the hero scrolls away */
+        const pinned = getComputedStyle(heroEl).position === 'sticky';
+        const target = Math.min(1, Math.max(0, pinned ? window.scrollY / (window.innerHeight * 0.5) : -r.top / (r.height * 0.45)));
+        hs = hs < 0 ? target : hs + (target - hs) * 0.16;
+        if (Math.abs(target - hs) < 0.001) hs = target;
+        heroEl.style.setProperty('--hs', hs.toFixed(4));
+        heroEl.classList.toggle('hs-on', hs > 0.5);
+        /* the film rests once it has given way entirely, and picks up again on the way back up */
+        if (hs > 0.98) { if (!film.paused) film.pause(); } else if (film.paused && !userOff && film.classList.contains('playing')) play();
+        if (hs !== target) hsRaf = requestAnimationFrame(hsTick);
+      };
+      const hsAsk = () => { if (!hsRaf) hsRaf = requestAnimationFrame(hsTick); };
+      if (!reduce) { window.addEventListener('scroll', hsAsk, { passive: true }); hsTick(); }
       disposers.push(() => {
+        window.removeEventListener('scroll', hsAsk);
+        cancelAnimationFrame(hsRaf);
+        heroEl?.style.removeProperty('--hs');
         filmWatch.disconnect();
         film.removeEventListener('playing', onPlaying);
         window.clearTimeout(startTimer);

@@ -81,6 +81,7 @@ export function PortfolioTimeline({ tone = 'light', caption = 'The portfolio ove
           </div>
           <div className="tl-rows">
             <div className="tl-lines" aria-hidden="true">
+              <i className="tl-past" style={{ width: `${TODAY}%` }} />
               {years.map((y) => <i key={y} style={{ left: `${x(y)}%` }} />)}
               <b className="tl-today tl-mark" data-at={TODAY} style={{ left: `${TODAY}%` }}><em>Today</em></b>
             </div>
@@ -115,6 +116,7 @@ export function PortfolioTimeline({ tone = 'light', caption = 'The portfolio ove
         <li><i className="k-run" />Operating</li>
         <li><i className="k-built" />Built</li>
         <li><i className="k-plan" />Planned</li>
+        <li><i className="k-bplan" />Planned build</li>
         <li><i className="k-target" />Funding target</li>
       </ul>
     </figure>

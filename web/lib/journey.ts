@@ -130,6 +130,8 @@ export function initProofStage(reduce: boolean): Cleanup {
   const show = (c: number) => {
     const prev = shown;
     shown = c;
+    /* the direction of travel: forward, the next photograph wipes up from below; back, it wipes down from above */
+    stage.classList.toggle('back', prev > c);
     nEl.textContent = String(c + 1).padStart(2, '0');
     items.forEach((it, i) => {
       it.classList.toggle('on', i === c);
@@ -153,6 +155,7 @@ export function initProofStage(reduce: boolean): Cleanup {
     const span = Math.max(1, r.height - panel.offsetHeight);
     const p = clamp(-(r.top - parseFloat(getComputedStyle(panel).top || '0')) / span, 0, 1);
     document.body.classList.toggle('stage-proof', p > 0 && p < 1);
+    rail.style.setProperty('--rp', p.toFixed(4));
     const c = clamp(Math.floor(p * total), 0, total - 1);
     if (c !== shown) show(c);
   };

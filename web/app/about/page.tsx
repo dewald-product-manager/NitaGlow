@@ -50,9 +50,9 @@ export default function Page() {
                 ['sign', 'Structure', 'Build the technical and financial case, and put supply, offtake and funding in place.'],
                 ['crane', 'Build', 'Choose the technology that does the job best, and build the operation.'],
                 ['leaf', 'Operate', 'Run it, supply Namibian customers, and carry what we learn into the next project.'],
-              ].map(([ico, title, text], i) => (
+              ].map(([, title, text], i) => (
                 <li key={title} className="reveal" style={{ "--d": `${i * 0.08}s` }}>
-                  <span className="how-ico" aria-hidden="true"><MilestoneIcon name={ico as "study"} size={30} /></span>
+                  <span className="how-ico how-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
                   <span className="how-step">Step {i + 1}</span>
                   <h3>{title}</h3>
                   <p>{text}</p>
@@ -96,7 +96,7 @@ export default function Page() {
               </div>
               <div className="led-side">
                 <ul><li>Structuring</li><li>Governance</li><li>Investor relationships</li></ul>
-                <div className="led-who"><img src={asset("/assets/img/team-willem-bodenstein.webp")} alt="" width={72} height={90} loading="lazy" decoding="async" /><span>Led by Willem Bodenstein<small>Chairman, Oribi · Head of Bravura Namibia</small></span></div>
+                <div className="led-who"><img src={asset("/assets/img/cut-willem-bodenstein.webp")} alt="" width={72} height={90} loading="lazy" decoding="async" /><span>Led by Willem Bodenstein<small>Chairman, Oribi · Head of Bravura Namibia</small></span></div>
               </div>
             </article>
             <article className="led-row reveal">
@@ -108,7 +108,7 @@ export default function Page() {
               </div>
               <div className="led-side">
                 <ul><li>Off-grid solar</li><li>Generator backup</li><li>Renewable strategy that scales</li></ul>
-                <div className="led-who"><img src={asset("/assets/img/team-stuart-batchelor.webp")} alt="" width={72} height={90} loading="lazy" decoding="async" /><span>Led by Stuart Batchelor<small>Director of SolarSaver</small></span></div>
+                <div className="led-who"><img src={asset("/assets/img/cut-stuart-batchelor.webp")} alt="" width={72} height={90} loading="lazy" decoding="async" /><span>Led by Stuart Batchelor<small>Director of SolarSaver</small></span></div>
               </div>
             </article>
           </div>

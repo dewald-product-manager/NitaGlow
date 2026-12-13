@@ -93,7 +93,7 @@ export default function Page() {
               <li className="gx-step">
                 <span className="gx-k"><Icon name="pack" />Processed products</span>
                 <h3><span className="gx-v">4,800</span> tonnes of frozen fries a year, all imported</h3>
-                <p>Namibia imports all of its frozen French fries. Oribi is developing a processing plant to make them locally. <Link href="/projects#potato">See the project.</Link></p>
+                <p>Namibia imports all of its frozen French fries. Oribi is developing a processing plant to make them locally. <Link className="gx-link" href="/projects#potato">See the project</Link></p>
                 <span className="src">Oribi estimate based on Namibian Agronomic Board data, 2023/24</span>
               </li>
               <li className="gx-step">
