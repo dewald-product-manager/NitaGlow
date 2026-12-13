@@ -8489,3 +8489,52 @@ html body #data .dt-body .card .stat-big { font-size: clamp(2rem, 3vw, 2.6rem); 
 html body #data .dt-body .card p { margin: 0; }
 @media (max-width: 860px) { html body #data .dt-grid { grid-template-columns: minmax(0, 1fr); } html body #data .dt-photo img { aspect-ratio: 4 / 3; } html body #data .dt-body .card { grid-template-columns: minmax(0, 1fr); gap: 6px; } }
 html body #data .dt-photo, html body #data .dt-photo img { border-radius: 0 !important; }
+
+/* 294: home 03, four ways to work with us: a light, minimal section. No ridge photograph or rock join; white ground,
+   flat cards with hairlines and straight edges, no icons; the steps as a plain ruled row. */
+html body .ww { background: var(--paper, #fff) !important; padding-top: clamp(80px, 9vw, 128px) !important; padding-bottom: clamp(80px, 9vw, 128px) !important; overflow: visible; }
+html body .ww::before, html body .ww::after { display: none !important; }
+html body .ww .ww-card { background: #fff !important; border-radius: 0 !important; box-shadow: none !important; border: 1px solid rgba(19, 19, 19, 0.12) !important; }
+html body .ww .ww-card.on { background: #fff !important; box-shadow: none !important; border-color: rgba(19, 19, 19, 0.28) !important; }
+html body .ww .ww-card::before, html body .ww .ww-card::after { display: none !important; }
+html body .ww .ww-card.on { border-top: 2px solid var(--ink, #131313) !important; }
+html body .ww .ww-steps { background: transparent !important; box-shadow: none !important; border-radius: 0 !important; border-top: 1px solid rgba(19, 19, 19, 0.12); padding: 0 !important; }
+html body .ww .ww-steps button { border-radius: 0 !important; background: transparent !important; color: rgba(19, 19, 19, 0.55) !important; box-shadow: none !important; }
+html body .ww .ww-steps button.on { color: var(--ink, #131313) !important; box-shadow: inset 0 2px 0 var(--ink, #131313) !important; }
+html body .ww .ww-arrow { box-shadow: none !important; border-radius: 0 !important; background: transparent !important; color: var(--ink, #131313) !important; border: 1px solid rgba(19, 19, 19, 0.2) !important; }
+html body .ww .ww-arrow svg { stroke: currentColor !important; }
+html body section.ppl { background-color: var(--paper-2) !important; }
+
+/* 295: projects 02, the Okahandja card as three farm photographs: the farm from the air large, the greenhouse and the shelf beside it */
+html body .proj-card .pj-img.pj-tri { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; gap: 3px; background: #fff; }
+html body .proj-card .pj-img.pj-tri img { width: 100%; height: 100% !important; min-height: 0; object-fit: cover; display: block; }
+html body .proj-card .pj-img.pj-tri img:first-child { grid-row: 1 / span 2; object-position: 50% 60%; }
+
+/* 296: one reveal language for the whole site. Text and blocks rise 14px and fade in over 0.8s; headings the same
+   (no masks); photographs fade in while settling from 1.05 to 1, with straight edges (no rounded clip). One ease-out
+   curve throughout. Scroll-linked pieces with their own, more specific rules (proof slides, steppers, cards) keep them. */
+:root { --rv-ease: cubic-bezier(0.22, 1, 0.36, 1); }
+html.js .reveal { opacity: 0; translate: 0 14px; transform: none; clip-path: none; filter: none; transition: opacity 0.8s var(--rv-ease) var(--d, 0s), translate 0.9s var(--rv-ease) var(--d, 0s), box-shadow 0.5s var(--ease), border-color 0.4s var(--ease), background-color 0.4s var(--ease); }
+html.js :is(h1, h2).reveal { opacity: 0; translate: 0 14px; transform: none; clip-path: none; filter: none; transition: opacity 0.8s var(--rv-ease) var(--d, 0s), translate 0.9s var(--rv-ease) var(--d, 0s); }
+html.js .reveal.in, html.js :is(h1, h2).reveal.in { opacity: 1; translate: none; }
+html.js .reveal-img { clip-path: none; opacity: 0; transition: opacity 0.9s var(--rv-ease) var(--d, 0s); }
+html.js .reveal-img.in { opacity: 1; clip-path: none; }
+html.js .reveal-img img { transform: scale(1.05); translate: none; transition: transform 1.4s var(--rv-ease) var(--d, 0s); }
+html.js .reveal-img.in img { transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html.js .reveal, html.js :is(h1, h2).reveal, html.js .reveal-img { opacity: 1; translate: none; transition: none; }
+  html.js .reveal-img img { transform: none; transition: none; }
+}
+
+/* 297: section edges. Flat grounds in three tones only (white, warm grey, ink): no faint glows on white sections,
+   one ink for every dark band. Where two neighbouring sections share a ground, a single hairline divides them
+   (lib/effects.ts marks the second one .same-bg). */
+html body main .section:not(.navy) { background-image: none !important; }
+html body .cta-end.cta-full, html body .lines-garden { background-color: var(--ink, #131313) !important; }
+html body main .same-bg { box-shadow: inset 0 1px 0 rgba(19, 19, 19, 0.1); }
+html body main .same-bg.on-dark { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12); }
+html body main section.ppl.ppl { background-color: var(--paper-2) !important; }
+
+/* 298: icons as single ink lines: no colour washes, no hand-drawn wobble, no second pass or hatching */
+html body svg.ico, html body svg.ico *, html body svg.mi, html body svg.mi * { filter: none !important; }
+html body svg.ico .lines * { fill: none !important; }

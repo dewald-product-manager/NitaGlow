@@ -22,9 +22,7 @@ export function MilestoneIcon({ name, size = 32 }: { name: NavIconName; size?: n
     <svg className="mi" viewBox="0 0 48 48" width={size} height={size} fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
       {a && (
         <>
-          <path className="mi-h" d={a[2]} strokeWidth="1" opacity="0.62" />
-          <path className="mi-s" d={a[1]} strokeWidth="1" opacity="0.6" />
-          <path className="mi-l" d={a[0]} strokeWidth="1.9" />
+          <path className="mi-l" d={a[0]} strokeWidth="1.5" />
         </>
       )}
     </svg>

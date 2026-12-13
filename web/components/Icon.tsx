@@ -1,9 +1,7 @@
 import type { ReactNode } from 'react';
 
 /**
- * Hand-drawn line illustrations for the story. Each one is drawn twice: a soft colour wash,
- * slightly offset like watercolour on paper, and a single ink line run through a gentle wobble
- * (the `ink-rough` filter in the layout) so it reads as drawn by hand rather than by a ruler.
+ * Line icons for the story: a single ink line in the text colour, with no colour wash or hand-drawn wobble.
  */
 const B = '#e3e3e3'; // water and sky
 const G = '#b7c9a8'; // leaf
@@ -182,8 +180,7 @@ export type IconName = keyof typeof art;
 
 export function Icon({ name, size = 44 }: { name: IconName; size?: number }) {
   return (
-    <svg className="ico" viewBox="0 0 48 48" width={size} height={size} fill="none" stroke="currentColor" strokeWidth="1.45" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <g className="wash" transform="translate(1.6 1.8)">{art[name]}</g>
+    <svg className="ico" viewBox="0 0 48 48" width={size} height={size} fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <g className="lines">{art[name]}</g>
     </svg>
   );

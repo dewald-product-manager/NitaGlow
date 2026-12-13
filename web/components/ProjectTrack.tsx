@@ -113,8 +113,8 @@ const panels: Record<string, Panel> = {
     primary: ['Talk to us about this project', '/contact?as=investor#enquiry'], second: ['See the project', '/projects#potato'],
   },
   fish: {
-    img: '/assets/img/tilapia-school.webp', imgSm: '/assets/img/tilapia-school-900.webp', w: 1920, h: 1280,
-    alt: 'Red tilapia at the Okahandja farm', caption: 'Red tilapia at the Okahandja farm',
+    img: '/assets/img/fish-feed.webp', imgSm: '/assets/img/fish-feed-900.webp', wSm: 900, w: 1800, h: 1200,
+    alt: 'A handful of fish feed pellets held out beside a tank', caption: 'Fish feed pellets, the product the plant would make',
     kicker: 'Project · In development', title: 'Fish feed production',
     figure: '2028/2029', figureLabel: 'funding target',
     text: 'Feasibility is complete. The project is in development, and we are looking for technical industry partners to take it forward.',

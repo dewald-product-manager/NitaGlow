@@ -4,8 +4,6 @@ import Link from 'next/link';
 import { useRef, useState } from 'react';
 import type { CSSProperties, KeyboardEvent, PointerEvent } from 'react';
 import { Arrow } from './Arrow';
-import { Icon } from './Icon';
-import { asset } from '@/lib/site';
 
 const cards = [
   { key: 'investor', short: 'Investors', title: 'Investors', icon: 'chart', tone: '#7c7c7c', href: '/contact?as=investor#enquiry', bring: 'an operating farm you can inspect and a pipeline built on import gaps that have been sized.', look: 'strategic and financial investors for the projects in development.' },
@@ -41,18 +39,6 @@ export function WorkWithUs() {
 
   return (
     <section className="ww" id="partners-wanted" aria-labelledby="ww-h">
-      <img
-        className="ww-stone"
-        src={asset('/assets/img/ww-ridge.webp')}
-        srcSet={`${asset('/assets/img/ww-ridge-1200.webp')} 1200w, ${asset('/assets/img/ww-ridge.webp')} 2400w`}
-        sizes="110vw"
-        alt=""
-        aria-hidden="true"
-        width={2000}
-        height={692}
-        loading="lazy"
-        decoding="async"
-      />
       <div className="wrap ww-wrap">
         <div className="ww-label reveal"><b>03</b><i aria-hidden="true" /><span>Who we want to hear from</span></div>
         <div className="ww-head">
@@ -73,7 +59,6 @@ export function WorkWithUs() {
                   aria-label={`${i + 1} of ${n}: ${c.title}`}
                   onClick={() => { if (!on) go(i); }}
                 >
-                  <span className="ww-ico" aria-hidden="true"><Icon name={c.icon} size={40} /></span>
                   <h3>{c.title}</h3>
                   <p><b>We bring</b>{c.bring}</p>
                   <p><b>We look for</b>{c.look}</p>
@@ -99,8 +84,6 @@ export function WorkWithUs() {
           <p className="ww-sr" aria-live="polite">{cards[a].title}, {a + 1} of {n}</p>
         </div>
       </div>
-      {/* the arch of the people section below, carried on to the left edge as one curve */}
-      <i className="ww-join" aria-hidden="true" style={{ '--join': `url(${asset('/assets/img/join-rock.svg')})` } as CSSProperties} />
     </section>
   );
 }

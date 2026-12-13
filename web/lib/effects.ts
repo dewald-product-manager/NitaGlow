@@ -766,6 +766,17 @@ export function initEffects(): Cleanup {
 
   /* reveal on scroll. Masked headings are fully clipped before they reveal, which the observer
      treats as invisible, so they are watched through their parent element instead. */
+  /* section edges: where a section sits on the same ground as the one before it, mark it so CSS can draw a hairline */
+  all('main .page > section').forEach((s) => {
+    const prev = s.previousElementSibling;
+    if (!prev || prev.tagName !== 'SECTION') return;
+    const bg = getComputedStyle(s).backgroundColor;
+    if (bg === 'rgba(0, 0, 0, 0)' || bg !== getComputedStyle(prev).backgroundColor) return;
+    s.classList.add('same-bg');
+    const [r, g, b] = (bg.match(/\d+/g) ?? ['255', '255', '255']).map(Number);
+    if (r * 0.299 + g * 0.587 + b * 0.114 < 128) s.classList.add('on-dark');
+  });
+
   const revealEls = all(REVEAL);
   if (reduce || !('IntersectionObserver' in window)) {
     revealEls.forEach((el) => el.classList.add('in'));
@@ -776,13 +787,22 @@ export function initEffects(): Cleanup {
       const target = el.closest('.rail') ?? (el.matches('h1, h2') ? (el.parentElement ?? el) : el);
       groups.set(target, [...(groups.get(target) ?? []), el]);
     });
+    /* everything that comes into view in the same moment reveals in reading order, 80ms apart (at most 0.4s),
+       so the rhythm is the same everywhere instead of depending on hand-set delays */
     const io = new IntersectionObserver(
-      (entries) =>
+      (entries) => {
+        const batch: HTMLElement[] = [];
         entries.forEach((en) => {
           if (!en.isIntersecting) return;
-          groups.get(en.target)?.forEach((el) => el.classList.add('in'));
+          groups.get(en.target)?.forEach((el) => batch.push(el as HTMLElement));
           io.unobserve(en.target);
-        }),
+        });
+        if (batch.length > 1) {
+          batch.sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
+          batch.forEach((el, i) => el.style.setProperty('--d', `${Math.min(i, 5) * 0.08}s`));
+        }
+        batch.forEach((el) => el.classList.add('in'));
+      },
       { threshold: 0, rootMargin: '0px 0px -10% 0px' },
     );
     groups.forEach((_, target) => io.observe(target));

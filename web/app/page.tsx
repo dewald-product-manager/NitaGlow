@@ -173,7 +173,7 @@ export default function Page() {
       </section>
       <ShelvesSpread />
       <WorkWithUs />
-      <PeopleSpread />
+      <PeopleSpread num="04" id="people" land="flow" foot={<p>The farm is run day to day by its General Manager.<Link className="fn-link" href="/contact"><span>Contact details</span><span className="fn-arrow"><Arrow /></span></Link></p>} />
       <section className="section tint press-sec" id="press">
         <div className="wrap">
           <div className="sec-label reveal"><b>05</b> In the press</div>
