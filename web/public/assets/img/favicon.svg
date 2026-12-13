@@ -1,4 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" fill="#131313"/>
-  <path fill="#ffffff" fill-rule="evenodd" d="M256 86c-88 0-158 76-158 170s70 170 158 170 158-76 158-170S344 86 256 86zm0 18c-52 0-96 68-96 152s44 152 96 152 96-68 96-152-44-152-96-152z"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><title>Oribi</title><rect width="512" height="512" fill="#131313"/><g fill="#fff"><path d="M245 96v149H96A149 149 0 0 1 245 96z"/><path d="M267 96a149 149 0 0 1 149 149H267z"/><path d="M96 267h149v149A149 149 0 0 1 96 267z"/></g><path fill="#b7c9a8" d="M267 267h149a149 149 0 0 1-149 149z"/></svg>

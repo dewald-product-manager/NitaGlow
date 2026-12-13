@@ -8559,3 +8559,36 @@ html body .ledger tbody th { font-family: var(--serif, Newsreader, serif) !impor
 /* 300: calm. Nothing loops on its own: no drifting backgrounds, pulsing dots or bouncing cues. Marks stay, still. */
 html body :is(.cta-full .cb-bg, .cta-full .cb-light, .rm-view, .member .lp-land, .member .lp-person img, .scroll-cue::after, .hot b, .fc-live, .ladder li .ld-dot::after, .tab-cta-dot::after, .opr-live i, .rm-marker .rm-halo, .gb-pin i, .gb-pin > i, .pf-rail li i, .rp-down svg, .rm-swipe svg, .rm-cue b, .rm.rm-v2 .rm-cue b, .rm.rm-v2 .rm-cue i::after, .sec-next svg, .rm-skip svg, .sound-toggle.invite, .sound-toggle.waiting) { animation: none !important; }
 html body .cta-full .cb-bg { transform: none !important; inset: 0 !important; }
+
+/* 301: one surface style. Flat grounds meet at a hairline, never a shadow; cards, panels and photographs have straight
+   edges and a 1px rule where they need an edge; no glows, sheens or washes. Photographs carry only the one bottom scrim,
+   and only where words sit on them. The newspaper and the press cuttings keep their paper. */
+html body main :is(.proj-card, .card, .market, .buyer-card, .supply-contact, .story-media, .fs-ph, .fs-community, .unlock li, .form, .press-card):not(.press li *) { box-shadow: inset 0 0 0 1px rgba(19, 19, 19, 0.1) !important; }
+html body main :is(.opr, .pk-panel, .cb-glass, .sh-scroll, .rg-row, .gx-plate) { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14) !important; }
+html body :is(main, footer) :is(.btn-primary, .sec-next, .how-ico, .jr-therm, .rg-ph, .map span, .pk-list button, .ppl-pic) { box-shadow: none !important; }
+html body main .pk-list button[aria-selected="true"] { box-shadow: inset 3px 0 0 #b7c9a8 !important; }
+html body main .page > section:not(.same-bg) { box-shadow: none !important; }
+html body main .page > section.same-bg.same-bg { box-shadow: inset 0 1px 0 rgba(19, 19, 19, 0.1) !important; }
+html body main .page > section.same-bg.on-dark.on-dark { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12) !important; }
+html body main .shelves.shelves { box-shadow: inset 0 1px 0 rgba(19, 19, 19, 0.1) !important; }
+html body :is(.he-animal, main img, main figure, main svg) { filter: none !important; }
+html body main :is(figure, picture, video, iframe, .card, .proj-card, .press-card, .pk-panel, .pk-list button, .market, .supply-contact, .story-media, .fs-ph, .fs-community, .map, .photo, .proof-panel, .opr, .m-photo, .rg-ph, .cb-glass, .dm-map, .jr-photo, .unlock li, .buyer-card, .pcard):not(.ppl-fpic, .ppl-pic, [class*="np-"]),
+html body main :is(figure, picture, .card, .proj-card, .photo, .story-media, .fs-ph, .map, .m-photo) img { border-radius: 0 !important; }
+html body main .section.has-wash::after, html body main .section.has-wash::before, html body main .unlock li::before, html body main .market::before, html body main .rg-row::before, html body main .rg-row::after, html body main .sh-sign::before { display: none !important; }
+html body main .section.has-wash { background-image: none !important; }
+/* the chapter index: numbers and rules only, no panel */
+html body .sec-index { background: none !important; border: 0 !important; border-radius: 0 !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; box-shadow: none !important; mix-blend-mode: difference !important; padding: 0 !important; }
+html body .sec-index a { color: #fff !important; text-shadow: none !important; opacity: 0.55 !important; }
+html body .sec-index a:hover, html body .sec-index a[aria-current] { opacity: 1 !important; }
+html body .sec-index a[aria-current] :is(b, i) { color: #fff !important; }
+html body .sec-index a[aria-current] i { background: #fff !important; }
+/* 301b: the partner picker in the same style: a flat ink panel, ruled boxes, plain icon squares, a white button */
+html body main .pk-panel { background: #131313 !important; animation: none !important; }
+html body main .pk-panel::before, html body main .pk-panel::after { display: none !important; }
+html body main .pk-cols > * { border-radius: 0 !important; background: transparent !important; box-shadow: none !important; border: 1px solid rgba(255, 255, 255, 0.14) !important; }
+html body main .pk-ico { border-radius: 0 !important; background: transparent !important; box-shadow: none !important; border: 1px solid rgba(19, 19, 19, 0.14) !important; }
+html body main .pk-list button[aria-selected="true"] .pk-ico { border-color: rgba(255, 255, 255, 0.3) !important; background: transparent !important; color: #fff !important; }
+html body main .pk-list button[aria-selected="true"] .pk-ico svg { color: #fff !important; }
+html body main .pk-list button[aria-selected="true"] .pk-ico svg [stroke], html body main .pk-list button[aria-selected="true"] .pk-ico svg .lines * { stroke: #fff !important; }
+html body main .pk-panel .btn { background: #fff !important; color: #131313 !important; box-shadow: none !important; }
+html body main .pk-panel .btn::before, html body main .pk-panel .btn::after { display: none !important; }
