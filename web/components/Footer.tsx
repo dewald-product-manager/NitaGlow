@@ -19,6 +19,10 @@ export function Footer() {
         <div className="ft-hero">
           <div className="ft-brand">
             <Link className="flogo" href="/" aria-label="Oribi home">
+              <svg className="ft-mark" viewBox="0 0 512 512" aria-hidden="true" focusable="false">
+                <g fill="currentColor"><path d="M244 16v228H16A228 228 0 0 1 244 16z" /><path d="M268 16a228 228 0 0 1 228 228H268z" /><path d="M16 268h228v228A228 228 0 0 1 16 268z" /></g>
+                <path fill="#b7c9a8" d="M268 268h228a228 228 0 0 1-228 228z" />
+              </svg>
               <Wordmark id="oribi-logo-ft" />
               <i aria-hidden="true" />
             </Link>

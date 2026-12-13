@@ -8592,3 +8592,7 @@ html body main .pk-list button[aria-selected="true"] .pk-ico svg { color: #fff !
 html body main .pk-list button[aria-selected="true"] .pk-ico svg [stroke], html body main .pk-list button[aria-selected="true"] .pk-ico svg .lines * { stroke: #fff !important; }
 html body main .pk-panel .btn { background: #fff !important; color: #131313 !important; box-shadow: none !important; }
 html body main .pk-panel .btn::before, html body main .pk-panel .btn::after { display: none !important; }
+/* 302: the mark beside the wordmark in the footer */
+html body .ft .flogo { display: inline-flex !important; align-items: center; gap: 18px; }
+html body .ft .flogo .ft-mark { flex: none; width: 44px; height: 44px; color: #fff; }
+@media (max-width: 560px) { html body .ft .flogo .ft-mark { width: 36px; height: 36px; } html body .ft .flogo { gap: 14px; } }
