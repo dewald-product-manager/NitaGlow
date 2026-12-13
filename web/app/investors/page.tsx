@@ -6,6 +6,7 @@ import { EnquiryForm } from '@/components/EnquiryForm';
 import { Arrow } from '@/components/Arrow';
 import { PartnerPicker } from '@/components/PartnerPicker';
 import { Portfolio } from '@/components/Portfolio';
+import { PortfolioLedger } from '@/components/PortfolioLedger';
 import { NextUp } from '@/components/NextUp';
 import { asset } from '@/lib/site';
 
@@ -65,6 +66,7 @@ export default function Page() {
             <h2 className="reveal">One operating asset. <em>Two projects in development.</em></h2>
             <p className="reveal" style={{ "--d": ".08s" }}>The farm demonstrates Oribi’s ability to build and operate local food production. The projects below are at different stages; dates are targets, not commitments.</p>
           </div>
+          <PortfolioLedger />
           <Portfolio />
         </div>
       </section>

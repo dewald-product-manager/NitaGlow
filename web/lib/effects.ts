@@ -19,6 +19,8 @@ const FILM_BAR = (4 * 60) / 97.5;
 type Cleanup = () => void;
 
 const ITEMS = '.card, .step, .numbered li, .unlock li, .route, .thesis > div, .press-card, .market, .ally';
+/* calm motion: no parallax, no scroll-tied word lighting or sliding rows; content reveals once, as it enters */
+const CALM = true;
 const REVEAL = '.reveal, .reveal-img, .bars, .dots, .distance, .stepper, .viz';
 
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
@@ -121,7 +123,8 @@ export function initEffects(): Cleanup {
     el.setAttribute('aria-label', (el.textContent ?? '').replace(/\s+/g, ' ').trim());
     el.innerHTML = out.join('');
     el.dataset.split = '1';
-    if (reduce) all('.w', el).forEach((w) => w.classList.add('on'));
+    /* statement text is shown whole; it reveals with its block rather than word by word as you scroll */
+    if (reduce || CALM) all('.w', el).forEach((w) => w.classList.add('on'));
   });
 
   const heroes = all('.hero, .page-hero.has-img');
@@ -258,12 +261,13 @@ export function initEffects(): Cleanup {
         writes.push(() => {
           h.style.setProperty('--hp', p.toFixed(3));
           h.style.setProperty('--hd', (p * 0.55).toFixed(3));
-          if (media) media.style.transform = `translate3d(0,${(y * 0.28).toFixed(1)}px,0) scale(${(1 + p * 0.12).toFixed(4)})`;
+          /* the hero photograph stays still under calm motion: no drift or zoom with the scroll */
+          if (media) media.style.transform = CALM ? '' : `translate3d(0,${(y * 0.28).toFixed(1)}px,0) scale(${(1 + p * 0.12).toFixed(4)})`;
         });
       });
 
       parallax.forEach((el) => {
-        if (el.closest('.hero, .page-hero')) return;
+        if (CALM || el.closest('.hero, .page-hero')) return;
         const box = parallaxBox(el);
         if (!near.has(box)) return;
         const r = box.getBoundingClientRect();
@@ -272,14 +276,14 @@ export function initEffects(): Cleanup {
       });
 
       framed.forEach((f) => {
-        if (!near.has(f)) return;
+        if (CALM || !near.has(f)) return;
         const r = f.getBoundingClientRect();
         const c = (r.top + r.height / 2 - vh / 2) / vh;
         writes.push(() => f.style.setProperty('--py', `${(c * -r.height * 0.12).toFixed(1)}px`));
       });
 
       words.forEach((el) => {
-        if (!near.has(el)) return;
+        if (CALM || !near.has(el)) return;
         const r = el.getBoundingClientRect();
         const list = wordLists.get(el) ?? [];
         const p = clamp((vh * 0.88 - r.top) / (vh * 0.55 + r.height * 0.4), 0, 1);
@@ -288,7 +292,7 @@ export function initEffects(): Cleanup {
       });
 
       bigs.forEach((b) => {
-        if (!near.has(b)) return;
+        if (CALM || !near.has(b)) return;
         const r = b.getBoundingClientRect();
         const p = clamp((vh - r.top) / (vh + r.height), 0, 1);
         const rows = bigRows.get(b) ?? [];

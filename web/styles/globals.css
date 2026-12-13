@@ -8538,3 +8538,24 @@ html body main section.ppl.ppl { background-color: var(--paper-2) !important; }
 /* 298: icons as single ink lines: no colour washes, no hand-drawn wobble, no second pass or hatching */
 html body svg.ico, html body svg.ico *, html body svg.mi, html body svg.mi * { filter: none !important; }
 html body svg.ico .lines * { fill: none !important; }
+
+/* 299: investors 01, the portfolio as a ruled ledger above the project cards; the cards flat, square and without badges */
+html body .ledger { margin: clamp(36px, 5vw, 56px) 0 clamp(40px, 5vw, 64px); overflow-x: auto; }
+html body .ledger table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; color: #fff; }
+html body .ledger caption { text-align: left; padding-bottom: 14px; font: 600 0.7rem/1 var(--sans, Inter, sans-serif); letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255, 255, 255, 0.6); }
+html body .ledger thead th { text-align: left; padding: 0 16px 12px 0; font: 500 0.72rem/1.2 var(--sans, Inter, sans-serif); letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255, 255, 255, 0.55); border-bottom: 1px solid rgba(255, 255, 255, 0.4); }
+html body .ledger tbody th, html body .ledger tbody td { text-align: left; vertical-align: top; padding: 18px 16px 18px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.14); font: 400 0.95rem/1.4 var(--sans, Inter, sans-serif); color: rgba(255, 255, 255, 0.86); }
+html body .ledger tbody th { font: 400 1.15rem/1.3 var(--display, serif); color: #fff; }
+html body .ledger small { display: block; margin-top: 4px; font-size: 0.8rem; color: rgba(255, 255, 255, 0.55); }
+html body .ledger .lg-status::before { content: ''; display: inline-block; width: 6px; height: 6px; margin: 0 8px 2px 0; border-radius: 50%; background: rgba(255, 255, 255, 0.45); }
+html body .ledger .lg-status.on::before { background: var(--green-light, #b7c9a8); }
+html body .ledger .lg-note { margin: 14px 0 0; font-size: 0.8rem; color: rgba(255, 255, 255, 0.55); }
+@media (max-width: 860px) { html body .ledger table { min-width: 720px; } }
+html body .pf-sec .pf-card { border-radius: 0 !important; box-shadow: none !important; background: transparent !important; border: 1px solid rgba(255, 255, 255, 0.14) !important; }
+html body .pf-sec .pf-card::before, html body .pf-sec .pf-card::after { display: none !important; }
+html body .pf-sec .pf-mark { display: none !important; }
+html body .ledger tbody th { font-family: var(--serif, Newsreader, serif) !important; font-size: 1.2rem !important; }
+
+/* 300: calm. Nothing loops on its own: no drifting backgrounds, pulsing dots or bouncing cues. Marks stay, still. */
+html body :is(.cta-full .cb-bg, .cta-full .cb-light, .rm-view, .member .lp-land, .member .lp-person img, .scroll-cue::after, .hot b, .fc-live, .ladder li .ld-dot::after, .tab-cta-dot::after, .opr-live i, .rm-marker .rm-halo, .gb-pin i, .gb-pin > i, .pf-rail li i, .rp-down svg, .rm-swipe svg, .rm-cue b, .rm.rm-v2 .rm-cue b, .rm.rm-v2 .rm-cue i::after, .sec-next svg, .rm-skip svg, .sound-toggle.invite, .sound-toggle.waiting) { animation: none !important; }
+html body .cta-full .cb-bg { transform: none !important; inset: 0 !important; }

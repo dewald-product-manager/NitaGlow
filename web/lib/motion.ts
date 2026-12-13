@@ -51,6 +51,9 @@ export function initMotion(reduce: boolean): Cleanup {
   const add = (el: HTMLElement, get: Track['get'], apply: Track['apply']) => { tracks.push({ el, get, apply, cur: NaN, near: false }); io.observe(el); };
   const all = <T extends HTMLElement>(s: string, root: ParentNode = document) => Array.from(root.querySelectorAll<T>(s));
   const wide = () => window.matchMedia('(min-width: 861px)').matches;
+  /* Calm: these scenes no longer follow the scroll; they arrive with the site's one fade and rise instead */
+  const CALM = true;
+  const calm = <T extends HTMLElement>(s: string) => (CALM ? [] as T[] : all<T>(s));
   /* 0 as the element's top reaches the bottom of the screen, 1 once it has risen to `end` of the screen's height */
   const enter = (end: number) => (r: DOMRect, vh: number) => clamp((vh - r.top) / (vh * (1 - end) + 1), 0, 1);
   /* -1 below the middle of the screen, 0 at the middle, 1 above it */
@@ -223,7 +226,7 @@ export function initMotion(reduce: boolean): Cleanup {
   });
 
   /* the partners: two halves of one table slide together, and the one pointed at opens wider */
-  all('[data-duo]').forEach((d) => {
+  calm('[data-duo]').forEach((d) => {
     d.classList.add('live');
     add(d, enter(0.5), (p) => d.style.setProperty('--dv', smooth(0.1, 0.9, p).toFixed(3)));
     off.push(() => { d.classList.remove('live'); d.style.removeProperty('--dv'); });
@@ -232,7 +235,7 @@ export function initMotion(reduce: boolean): Cleanup {
   /* the portraits: each drifts at its own depth, and the light moves from one to the next as the row is read */
   all('.team.living').forEach((team) => {
     const people = all('.member', team);
-    team.classList.add('moving');
+    if (!CALM) team.classList.add('moving');
     add(team, pass, (v) => {
       team.style.setProperty('--tv', v.toFixed(4));
       const row = wide();
@@ -264,7 +267,7 @@ export function initMotion(reduce: boolean): Cleanup {
   });
 
   /* the further reading: index cards rise out of the drawer, a little after one another across each row */
-  all('.refs-cards').forEach((list) => {
+  calm('.refs-cards').forEach((list) => {
     const items = all(':scope > li', list);
     list.classList.add('drawer');
     items.forEach((li, i) => add(li, enter(0.7), (p) => li.style.setProperty('--rk', smooth(0.05 + (i % 3) * 0.12, 0.75 + (i % 3) * 0.12, p).toFixed(4))));
@@ -272,25 +275,25 @@ export function initMotion(reduce: boolean): Cleanup {
   });
 
   /* the next-step band: the water behind drifts with the scroll, the copy and the glass rise into place */
-  all('.cta-full').forEach((b) => {
+  calm('.cta-full').forEach((b) => {
     b.classList.add('live');
     add(b, enter(0.35), (p) => b.style.setProperty('--cv', smooth(0, 1, p).toFixed(4)));
     off.push(() => { b.classList.remove('live'); b.style.removeProperty('--cv'); });
   });
 
   /* Partner with us: the portfolio cards tilt up out of the page one after another; the picker panel slides in */
-  all('.pf-grid').forEach((g) => {
+  calm('.pf-grid').forEach((g) => {
     const cards = all('.pf-card', g);
     g.classList.add('live');
     cards.forEach((c, i) => add(c, enter(0.65), (p) => c.style.setProperty('--pv', smooth(0.05 + i * 0.12, 0.7 + i * 0.12, p).toFixed(4))));
     off.push(() => { g.classList.remove('live'); cards.forEach((c) => c.style.removeProperty('--pv')); });
   });
-  all('.pk').forEach((k) => {
+  calm('.pk').forEach((k) => {
     k.classList.add('live');
     add(k, enter(0.6), (p) => k.style.setProperty('--kv', smooth(0.05, 0.85, p).toFixed(4)));
     off.push(() => { k.classList.remove('live'); k.style.removeProperty('--kv'); });
   });
-  all('.hero-stats').forEach((h) => {
+  calm('.hero-stats').forEach((h) => {
     add(h, (r, vh) => clamp(1 - r.top / vh, 0, 1), (p) => h.style.setProperty('--hs', p.toFixed(4)));
   });
 
@@ -301,7 +304,7 @@ export function initMotion(reduce: boolean): Cleanup {
   });
 
   /* photographs that open from a seam as they are reached, the second a beat behind the first */
-  all('[data-imgs]').forEach((g) => {
+  calm('[data-imgs]').forEach((g) => {
     const figs = all('.ri', g);
     g.classList.add('live');
     figs.forEach((f, i) => add(f, enter(0.5), (p) => f.style.setProperty('--ri', smooth(0.02 + i * 0.1, 0.8 + i * 0.1, p).toFixed(4))));
