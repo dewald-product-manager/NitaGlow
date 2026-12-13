@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import type { CSSProperties } from 'react';
 import { HeroArt } from '@/components/HeroArt';
 import { CtaBand } from '@/components/CtaBand';
@@ -10,10 +11,11 @@ import { MilestoneIcon } from '@/components/MilestoneIcon';
 import { asset } from '@/lib/site';
 import { HeroInside, ORIBI_FIG } from '@/components/HeroInside';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
+  path: '/about',
   title: "About: a collective of investors and operators | Oribi",
   description: "Oribi is a collective of investors and operators. We identify food Namibia imports, structure the project, build it and run it.",
-};
+});
 
 export default function Page() {
   return (

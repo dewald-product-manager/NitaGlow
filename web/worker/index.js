@@ -12,7 +12,8 @@
  */
 
 const TYPES = ['Investor', 'Development finance institution', 'Operator', 'Grower', 'Off-taker', 'Press', 'Other'];
-const INTERESTS = ['Our projects', 'The Okahandja farm', 'Buying Oribi produce', 'Visiting the farm', 'Something else'];
+const INTERESTS = ['Equity in Oribi', 'Investing in a future project', 'Our projects', 'The Okahandja farm', 'Buying Oribi produce', 'Visiting the farm', 'Something else'];
+const BASES = ['United States or Canada', 'United Kingdom', 'European Union or EEA', 'Switzerland', 'Middle East', 'Southern Africa', 'Elsewhere'];
 const ORIGINS = ['https://www.oribi.com.na', 'https://oribi.com.na'];
 const LIMITS = { name: 200, organisation: 200, email: 254, message: 5000 };
 
@@ -67,6 +68,7 @@ async function enquiry(request, env) {
   const email = oneLine(clean(data.email, LIMITS.email));
   const type = TYPES.includes(data.type) ? data.type : 'Other';
   const interest = INTERESTS.includes(data.region) ? data.region : 'Something else';
+  const based = BASES.includes(data.based) ? data.based : '';
   const message = clean(data.message, LIMITS.message);
   const page = oneLine(clean(data.page, 200));
 
@@ -87,6 +89,7 @@ async function enquiry(request, env) {
     `Email: ${email}`,
     `I am: ${type}`,
     `Interested in: ${interest}`,
+    based ? `Based in: ${based}` : null,
     '',
     message ? `Message:\n${message}` : '(No message)',
     '',

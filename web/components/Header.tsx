@@ -9,7 +9,7 @@ export function Header() {
     <header className="site-header on-light tone-light" id="top">
       <div className="wrap">
         <Link className="brand" href="/" aria-label="Oribi home">
-          <Wordmark />
+          <Wordmark mark />
           <i className="brand-rule" aria-hidden="true" />
         </Link>
         <button className="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
@@ -31,8 +31,8 @@ export function Header() {
               <svg className="nav-go" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M10 7l5 5-5 5" /></svg>
             </Link>
           ))}
-          <Link className="btn btn-primary" href="/investors" data-nav="/investors">
-            Partner with us <Arrow />
+          <Link className="btn btn-primary" href="/investors#enquiry-section" data-nav="/investors">
+            Start a conversation <Arrow />
           </Link>
           <p className="nav-foot">
             <span>General enquiries</span>

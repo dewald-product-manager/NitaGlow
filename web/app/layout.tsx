@@ -8,6 +8,7 @@ import { TabBar } from '@/components/TabBar';
 import { InkFilter } from '@/components/Icon';
 import { Effects } from '@/components/Effects';
 import { asset, enquiryApi, siteUrl } from '@/lib/site';
+import { organisationGraph } from '@/lib/seo';
 
 const fonts =
   'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Newsreader:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap';
@@ -23,7 +24,8 @@ export const metadata: Metadata = {
   description:
     'Oribi builds and operates food production and processing in Namibia that replaces imports, and is building the next projects across Southern Africa.',
   icons: { icon: [{ url: asset('/assets/img/favicon.svg'), type: 'image/svg+xml' }, { url: asset('/assets/img/favicon.png'), sizes: '64x64', type: 'image/png' }], apple: asset('/assets/img/apple-touch-icon.png') },
-  openGraph: { type: 'website', siteName: 'Oribi', images: [asset('/assets/img/farm-illustration-og.jpg')] },
+  openGraph: { type: 'website', siteName: 'Oribi', locale: 'en_GB', images: [{ url: asset('/assets/img/og-oribi.jpg'), width: 1200, height: 630 }] },
+  twitter: { card: 'summary_large_image' },
   manifest: asset('/manifest.webmanifest'),
   appleWebApp: { capable: true, title: 'Oribi', statusBarStyle: 'default' },
 };
@@ -52,6 +54,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <a className="skip" href="#main">
           Skip to content
         </a>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organisationGraph()) }} />
         <Header />
         <main id="main">{children}</main>
         <Footer />

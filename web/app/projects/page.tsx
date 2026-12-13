@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import { HeroArt, heroFig } from '@/components/HeroArt';
 import { HeroInside } from '@/components/HeroInside';
 import Link from 'next/link';
@@ -7,10 +8,11 @@ import { NextUp } from '@/components/NextUp';
 import { Pipeline } from '@/components/Pipeline';
 import { asset } from '@/lib/site';
 
-export const metadata: Metadata = {
-  title: 'Projects: the Okahandja farm and what comes next | Oribi',
+export const metadata: Metadata = pageMeta({
+  path: '/projects',
+  title: 'Projects: the Okahandja farm and the pipeline | Oribi',
   description: 'Every Oribi project starts with an import gap that has been sized. The Okahandja farm is operating; potato processing and fish feed production are in development. See the milestones and dates for each project.',
-};
+});
 
 export default function Page() {
   return (

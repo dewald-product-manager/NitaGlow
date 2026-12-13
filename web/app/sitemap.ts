@@ -4,11 +4,11 @@ import { basePath, siteUrl } from '@/lib/site';
 export const dynamic = 'force-static';
 
 const pages: { path: string; lastModified?: Date }[] = [
-  { path: '/', lastModified: new Date('2026-11-23') },
-  { path: '/investors', lastModified: new Date('2026-11-23') },
-  { path: '/projects' },
+  { path: '/', lastModified: new Date('2026-12-13') },
+  { path: '/investors', lastModified: new Date('2026-12-13') },
+  { path: '/projects', lastModified: new Date('2026-12-13') },
   { path: '/flagship' },
-  { path: '/market' },
+  { path: '/market', lastModified: new Date('2026-12-13') },
   { path: '/about' },
   { path: '/produce' },
   { path: '/supply' },

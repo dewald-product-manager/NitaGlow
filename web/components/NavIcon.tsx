@@ -24,7 +24,7 @@ export type NavIconName = keyof typeof paths;
 
 /** The icon for each page path. */
 export const iconFor: Record<string, NavIconName> = {
-  '/': 'home', '/about': 'about', '/projects': 'projects', '/market': 'market', '/resources': 'resources', '/contact': 'contact',
+  '/': 'home', '/about': 'about', '/projects': 'projects', '/market': 'market', '/investors': 'funds', '/resources': 'resources', '/contact': 'contact',
 };
 
 /** At any size the line keeps the same drawn weight (1.6 units at the menu's 22px, about 1.5px). */

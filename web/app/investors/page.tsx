@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import { HeroArt, heroFig } from '@/components/HeroArt';
 import { HeroInside } from '@/components/HeroInside';
 import Link from 'next/link';
@@ -10,28 +11,11 @@ import { PortfolioLedger } from '@/components/PortfolioLedger';
 import { NextUp } from '@/components/NextUp';
 import { asset } from '@/lib/site';
 
-export const metadata: Metadata = {
-  title: 'Namibia Agribusiness Investment | Oribi Namibia',
-  description:
-    'Explore Oribi Namibia’s operating Okahandja farm and food-processing pipeline. Strategic investors, DFIs and project partners are invited to start a conversation.',
-  keywords: [
-    'Namibia agribusiness investment',
-    'agribusiness investment Namibia',
-    'Namibia food processing investment',
-    'Namibia development finance agriculture',
-    'Namibia import substitution projects',
-  ],
-  alternates: { canonical: asset('/investors') },
-  openGraph: {
-    type: 'website',
-    siteName: 'Oribi Namibia',
-    title: 'Namibia Agribusiness Investment | Oribi Namibia',
-    description:
-      'Explore the operating Okahandja farm and Oribi Namibia’s food-processing pipeline. Strategic investors, DFIs and project partners are invited.',
-    url: asset('/investors'),
-    images: [asset('/assets/img/farm-illustration-og.jpg')],
-  },
-};
+export const metadata: Metadata = pageMeta({
+  path: '/investors',
+  title: 'Agribusiness investment in Namibia and Southern Africa | Oribi',
+  description: 'An operating farm in Namibia since 2023, two food-processing projects in development, and the next projects across Southern Africa. Investors, DFIs and project partners: start a private conversation.',
+});
 
 export default function Page() {
   return (

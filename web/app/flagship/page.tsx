@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import { CtaBand } from '@/components/CtaBand';
 import Link from 'next/link';
 import { Arrow } from '@/components/Arrow';
@@ -8,10 +9,11 @@ import { asset } from '@/lib/site';
 import { FishStory } from '@/components/FishStory';
 import { Range, Ring, Waffle } from '@/components/Viz';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
+  path: '/flagship',
   title: "The Okahandja farm: an import gap, closed | Oribi",
   description: "Namibia imported most of its lettuce and herbs. The Okahandja farm grows them locally: 9,800 m\u00b2 under cover, with a hatchery, greenhouse, net house and high-care packhouse on one off-grid site.",
-};
+});
 
 export default function Page() {
   return (

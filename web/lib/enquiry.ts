@@ -29,6 +29,7 @@ const LABELS: Record<string, string> = {
   email: 'Email',
   type: 'I am',
   region: 'Interested in',
+  based: 'Based in',
 };
 
 /** A ready-written email to the right inbox, used when no enquiry API is configured. */

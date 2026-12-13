@@ -8592,7 +8592,12 @@ html body main .pk-list button[aria-selected="true"] .pk-ico svg { color: #fff !
 html body main .pk-list button[aria-selected="true"] .pk-ico svg [stroke], html body main .pk-list button[aria-selected="true"] .pk-ico svg .lines * { stroke: #fff !important; }
 html body main .pk-panel .btn { background: #fff !important; color: #131313 !important; box-shadow: none !important; }
 html body main .pk-panel .btn::before, html body main .pk-panel .btn::after { display: none !important; }
-/* 302: the mark beside the wordmark in the footer */
-html body .ft .flogo { display: inline-flex !important; align-items: center; gap: 18px; }
-html body .ft .flogo .ft-mark { flex: none; width: 44px; height: 44px; color: #fff; }
-@media (max-width: 560px) { html body .ft .flogo .ft-mark { width: 36px; height: 36px; } html body .ft .flogo { gap: 14px; } }
+/* 302: the lockup. The quartered O sits inline before ORIBI at the O's own height (778 of 1000 units) and dips below
+   the baseline by the O's overshoot, so it scales with the wordmark everywhere. Green on light grounds, sage on dark. */
+html body .wordmark .wm-mark { display: inline-block; width: 0.804em; height: 0.778em; margin-right: 0.3em; vertical-align: -0.014em; overflow: visible; }
+html body .wordmark .wm-mark .om-q { fill: var(--mark-accent, #3d6b1f); }
+html body .ft .wordmark .wm-mark { --mark-accent: #b7c9a8; }
+/* 303: the enquiry form in the same style: a ruled panel with straight edges and a flat ink button */
+html body main form.form { border-radius: 0 !important; background-image: none !important; }
+html body main form.form .btn-primary { background: #131313 !important; background-image: none !important; color: #fff !important; box-shadow: none !important; border-radius: 0 !important; }
+html body main form.form .btn-primary::before, html body main form.form .btn-primary::after { display: none !important; }

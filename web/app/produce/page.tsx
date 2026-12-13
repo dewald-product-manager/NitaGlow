@@ -1,14 +1,16 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import { CtaBand } from '@/components/CtaBand';
 import Link from 'next/link';
 import { NextUp } from '@/components/NextUp';
 import { Icon } from '@/components/Icon';
 import { asset } from '@/lib/site';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
+  path: '/produce',
   title: "Produce: lettuce, herbs and greens | Oribi",
   description: "Washed, ready-to-eat pillow packs, fresh herbs, celery, leeks, spring onions and salad bowls, grown and packed in Namibia.",
-};
+});
 
 export default function Page() {
   return (

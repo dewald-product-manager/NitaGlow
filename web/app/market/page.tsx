@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import { HeroArt, heroFig } from '@/components/HeroArt';
 import { HeroInside } from '@/components/HeroInside';
 import { CtaBand } from '@/components/CtaBand';
@@ -9,10 +10,11 @@ import { NextUp } from '@/components/NextUp';
 import { asset } from '@/lib/site';
 import { Range, Ring, StepLine, Waffle } from '@/components/Viz';
 
-export const metadata: Metadata = {
-  title: "The opportunity: Namibia's import gaps, category by category | Oribi",
-  description: "Namibia imports food it could grow and process. One gap, fresh leaf, has been closed; processed products, potatoes and fruit are still open, and national policy pulls toward local supply. Every figure is attributed.",
-};
+export const metadata: Metadata = pageMeta({
+  path: '/market',
+  title: "The opportunity: Namibia's food import gaps | Oribi",
+  description: "Namibia imports food it could grow and process. Fresh leaf has been closed; processed products, potatoes and fruit are still open, policy pulls toward local supply, and the same gaps run across Southern Africa. Every figure is attributed.",
+});
 
 export default function Page() {
   return (

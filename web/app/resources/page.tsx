@@ -1,5 +1,6 @@
 import type React from 'react';
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import { HeroArt, heroFig } from '@/components/HeroArt';
 import { HeroInside } from '@/components/HeroInside';
 import Link from 'next/link';
@@ -11,11 +12,11 @@ import { Journal } from '@/components/Journal';
 import { articles } from '@/lib/articles';
 import { asset } from '@/lib/site';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
+  path: '/resources',
   title: 'Resources: press coverage and articles | Oribi',
-  description:
-    'Everything written about Oribi in the trade and farming press, our own articles on aquaponics and fresh supply, and the public sources behind the numbers on this site.',
-};
+  description: 'Everything written about Oribi in the trade and farming press, our own articles on aquaponics and fresh supply, and the public sources behind the numbers on this site.',
+});
 
 const reading = [
   {

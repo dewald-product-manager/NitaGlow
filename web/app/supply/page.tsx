@@ -1,14 +1,16 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import { Arrow } from '@/components/Arrow';
 import { CtaBand } from '@/components/CtaBand';
 import { PartnerMarquee } from '@/components/Partners';
 import { NextUp } from '@/components/NextUp';
 import { asset } from '@/lib/site';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
+  path: '/supply',
   title: "Supply: a local fresh-produce supplier in Namibia | Oribi",
   description: "Year-round weekly supply for retailers, wholesalers and food service. Local GAP certified. Custom packs and private label.",
-};
+});
 
 export default function Page() {
   return (

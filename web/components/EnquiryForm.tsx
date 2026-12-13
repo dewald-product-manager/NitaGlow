@@ -3,7 +3,8 @@ import { asset, enquiryApi } from '@/lib/site';
 
 const turnstileSiteKey = enquiryApi ? process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? '' : '';
 const types = ['Investor', 'Development finance institution', 'Operator', 'Grower', 'Off-taker', 'Press', 'Other'];
-const interests = ['Our projects', 'The Okahandja farm', 'Buying Oribi produce', 'Visiting the farm', 'Something else'];
+const interests = ['Equity in Oribi', 'Investing in a future project', 'The Okahandja farm', 'Buying Oribi produce', 'Visiting the farm', 'Something else'];
+const bases = ['United States or Canada', 'United Kingdom', 'European Union or EEA', 'Switzerland', 'Middle East', 'Southern Africa', 'Elsewhere'];
 
 export function EnquiryForm() {
   return (
@@ -45,6 +46,15 @@ export function EnquiryForm() {
             ))}
           </select>
         </div>
+      </div>
+      <div>
+        <label htmlFor="f-based">Based in <span className="ef-opt">Optional</span></label>
+        <select id="f-based" name="based" defaultValue="">
+          <option value="">Choose one</option>
+          {bases.map((b) => (
+            <option key={b}>{b}</option>
+          ))}
+        </select>
       </div>
       <div>
         <label htmlFor="f-msg">Your message <span className="ef-opt">Optional</span></label>

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import Link from 'next/link';
 import { Arrow } from '@/components/Arrow';
 import { CtaBand } from '@/components/CtaBand';
@@ -12,57 +13,17 @@ import { PeopleSpread } from '@/components/PeopleSpread';
 import { Newspaper } from '@/components/Newspaper';
 import { coverage } from '@/components/Press';
 import { HeroInside, ORIBI_FIG } from '@/components/HeroInside';
-import { asset, siteUrl } from '@/lib/site';
+import { asset } from '@/lib/site';
 
-export const metadata: Metadata = {
-  title: 'Oribi Namibia | Import Substitution & Agribusiness Investment Platform',
-  description:
-    'We identify what Namibia imports and build local production to replace it. One operating farm, two projects in development. Strategic investors and partners invited.',
-  keywords: [
-    'import substitution Namibia',
-    'Namibia agribusiness investment',
-    'local food production Namibia',
-    'commercial greenhouse Namibia',
-  ],
-  alternates: { canonical: asset('/') },
-  openGraph: {
-    type: 'website',
-    siteName: 'Oribi Namibia',
-    title: 'Oribi Namibia | Import Substitution & Agribusiness Investment Platform',
-    description:
-      'We identify what Namibia imports and build local production to replace it. One operating farm, two projects in development. Strategic investors and partners invited.',
-    url: asset('/'),
-    images: [asset('/assets/img/farm-illustration-og.jpg')],
-  },
-};
+export const metadata: Metadata = pageMeta({
+  path: '/',
+  title: 'Oribi | Import substitution in Namibia and Southern Africa',
+  description: 'A collective of investors and operators replacing food imports with local production in Namibia, and building the next projects across Southern Africa. One farm operating since 2023, two projects in development.',
+});
 
 export default function Page() {
-  const siteRoot = new URL(asset('/'), siteUrl).toString();
-  const organization = {
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
-    '@id': `${siteRoot}#organization`,
-    name: 'Oribi Namibia',
-    alternateName: 'Oribi',
-    url: siteRoot,
-    description:
-      'A Namibia-focused collective of investors and operators developing and operating local food production and processing to replace imports.',
-    areaServed: { '@type': 'Country', name: 'Namibia' },
-    knowsAbout: [
-      'Agribusiness investment in Namibia',
-      'Food import substitution',
-      'Commercial horticulture',
-      'Aquaponics',
-      'Food processing',
-    ],
-  };
-
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }}
-      />
       <section className="hero hero-ed">
         <HeroFilm />
         <div className="hero-ctl"><FilmToggle /><SoundToggle /></div>

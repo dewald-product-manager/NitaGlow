@@ -1,13 +1,15 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import { HeroArt, heroFig } from '@/components/HeroArt';
 import { HeroInside } from '@/components/HeroInside';
 import { EnquiryForm } from '@/components/EnquiryForm';
 import { NextUp } from '@/components/NextUp';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
+  path: '/contact',
   title: 'Contact | Oribi',
   description: 'Send Oribi an enquiry, or reach us directly: general enquiries, buyers and orders, the head office in Windhoek and the farm outside Okahandja, which can be visited by appointment.',
-};
+});
 
 export default function Page() {
   return (

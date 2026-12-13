@@ -134,7 +134,8 @@ export function initEffects(): Cleanup {
   const galleries = all<HTMLElement & { _dist?: number }>('.hscroll');
   const clashers = all('.cta-band, .next-up, .site-footer');
   const hasEnquiry = !!document.getElementById('enquiry');
-  /* one form for the whole site: ?as=investor (or operator, off-taker...) preselects "I am" */
+  /* one form for the whole site: ?as=investor (or operator, off-taker...) preselects "I am",
+     ?interest=equity or ?interest=project preselects "Interested in" */
   {
     const as = new URLSearchParams(location.search).get('as');
     const sel = document.getElementById('f-type') as HTMLSelectElement | null;
@@ -143,6 +144,10 @@ export function initEffects(): Cleanup {
       const opt = [...sel.options].find((o) => o.value.toLowerCase().replace(/-/g, ' ').startsWith(want));
       if (opt) sel.value = opt.value;
     }
+    const interest = new URLSearchParams(location.search).get('interest');
+    const isel = document.getElementById('f-region') as HTMLSelectElement | null;
+    const pick = interest === 'equity' ? 'Equity in Oribi' : interest === 'project' ? 'Investing in a future project' : '';
+    if (pick && isel) isel.value = pick;
   }
 
   const sizeGalleries = () => {
