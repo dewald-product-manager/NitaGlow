@@ -9140,7 +9140,6 @@ html body .wordmark .wm-mark { width: 0.99em; height: 0.96em; margin-right: 0.32
    settle back a little, while the oribi and "Inside the project" come in over the same dark ground (--hs from
    effects.ts, 0 at the top of the page, 1 once 45% of the hero has passed). The film switch still works as before. */
 html body .hero.hero-ed:not(:has(.film-off)) .hero-media { opacity: calc(1 - var(--hs, 0)); }
-html body .hero.hero-ed:not(:has(.film-off)) .hero-media :is(.hero-film, .hero-still) { scale: calc(1 + var(--hs, 0) * 0.06); }
 html body .hero.hero-ed:not(:has(.film-off)) :is(.hero-oribi, .hero-inside) { opacity: var(--hs, 0) !important; visibility: visible !important; translate: calc((1 - var(--hs, 0)) * 28px) 0 !important; filter: blur(calc((1 - var(--hs, 0)) * 6px)) !important; transition: none !important; pointer-events: none; }
 html body .hero.hero-ed.hs-on:not(:has(.film-off)) .hero-inside { pointer-events: auto; }
 html body .hero.hero-ed:not(:has(.film-off)) .scroll-cue { opacity: calc(1 - var(--hs, 0) * 2); }
@@ -9148,6 +9147,93 @@ html body .hero.hero-ed:not(:has(.film-off)) .scroll-cue { opacity: calc(1 - var
 /* the hold: on wide screens the hero stays put under the header while the film turns into the engraving, and the proof
    then slides up over it on its own white ground */
 @media (min-width: 861px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
-  html body .hero.hero-ed:not(:has(.film-off)) { position: sticky; top: calc(var(--header) - 1px); z-index: 0; }
-  html body .hero.hero-ed:not(:has(.film-off)) + #proof { position: relative; z-index: 1; margin-top: 60vh; background: #fff; box-shadow: 0 -1px 0 rgba(19, 19, 19, 0.08); }
+  html body .hero.hero-ed { position: sticky; top: 0; z-index: 0; }
+  html body .hero.hero-ed + #proof { position: relative; z-index: 1; margin-top: 60vh; background: #fff; box-shadow: 0 -1px 0 rgba(19, 19, 19, 0.08); }
 }
+
+/* 330 Home, the sections stacking: each holds at its foot and the next slides up over it on its own opaque ground, with
+   a hairline at the meeting edge (effects.ts sets .stack, the layer order and --stack-top). */
+html body section.stack { position: sticky !important; top: var(--stack-top, 0px); }
+html body section.stack:not(.navy):not(.tint):not(.press-sec) { background-color: #fff; }
+html body section.stack.tint, html body section.stack.press-sec { background-color: #f4f4f2; }
+html body section.stack { box-shadow: 0 -1px 0 rgba(19, 19, 19, 0.08); }
+
+/* 331 About 01, the method with its drawings back: small numbered nodes on the line (deep green once reached), and
+   under each the step's hand-drawn line drawing, larger, in ink, above the title; no column rules. */
+html body .how-ed .how-steps li .how-num { width: 34px !important; height: 34px !important; font-size: 12px !important; }
+@media (min-width: 901px) { html body .how-ed .how-steps li .how-num { top: -2px !important; margin-bottom: 30px !important; } }
+html body .how-ed .how-steps li.on .how-num { background: #3d6b1f !important; border-color: #3d6b1f !important; }
+html body .how-ed .how-steps li { border-left: 0 !important; }
+html body .how-ed .how-steps li::before { display: none !important; }
+html body .how-art { display: block; width: 56px; height: 56px; margin: 0 0 18px; color: #131313; opacity: 0.35; transform: translateY(8px); transition: opacity 0.6s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+html body .how-steps li.on .how-art { opacity: 1; transform: none; }
+html body .how-art svg { width: 56px !important; height: 56px !important; stroke-width: 1.2; }
+@media (max-width: 900px) { html body .how-ed .how-steps li .how-art { grid-column: 2; width: 44px; height: 44px; margin: 4px 0 10px; opacity: 1; transform: none; } html body .how-art svg { width: 44px !important; height: 44px !important; } }
+@media (max-width: 900px) { html body .how-ed .how-steps li { grid-template-columns: 34px minmax(0, 1fr); } html body .how-ed .how-steps li::after { left: 17px; top: 34px; } }
+
+/* 332 Investors, operating proof and pipeline: the timeline and the ledger only (the project cards that repeated the
+   Projects page are gone); each holding's name in the ledger is its link, with a small arrow that moves on hover. */
+html body .ledger a.lg-name { display: inline-flex; align-items: baseline; gap: 10px; padding: 0; background: none !important; color: #fff; text-decoration: none; }
+html body .ledger a.lg-name svg { width: 13px; height: 13px; color: #b7c9a8; transition: translate 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+html body .ledger a.lg-name:hover span { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+html body .ledger a.lg-name:hover svg { translate: 4px 0; }
+
+/* 333 Resources, the article figures set as in a journal: white plates, no grey ground; the cycle drawn as three ruled
+   boxes joined by labelled arrows; the storage figures as a ruled table (heavy rules above and below, a fine rule under
+   the heads), serif throughout with tabular figures; a numbered caption under each, "Figure 1." / "Table 1.", with its
+   source. */
+html body .jr-ed .jr-plate:has(.jr-flowfig), html body .jr-ed .jr-plate:has(.jr-fresh) { background: #fff !important; }
+html body .jr-ed .jr-flowfig { background: #fff !important; padding: clamp(28px, 3vw, 44px) 0 0 !important; }
+html body .jf-stages li { position: relative; padding: 18px 18px 20px !important; margin-right: 26px; border: 1px solid #131313; background: #fff; }
+html body .jf-stages li:last-child { margin-right: 0; }
+html body .jf-stages { border-top: 0 !important; gap: 0; }
+html body .jf-n { font: 400 12px/1 var(--serif) !important; font-style: italic !important; color: #6b6b6b !important; }
+html body .jf-stages li b, html body .jf-stages li strong, html body .jf-stages li h4 { font-family: var(--serif) !important; }
+html body .jf-stages li p, html body .jf-stages li > span:not(.jf-n):not(.jf-arrow) { font: 400 15px/1.5 var(--serif) !important; color: #2b2b2b !important; }
+html body .jr-src { margin-top: 18px !important; padding-top: 12px; border-top: 1px solid #d9d8d3; font: 400 13.5px/1.55 var(--serif) !important; color: #4a4a4a !important; }
+html body .jr-src b { font-weight: 600; color: #131313; }
+html body .jr-src i { font-style: italic; }
+/* the table */
+html body .jf2 { margin-top: 26px; border-top: 1.5px solid #131313; border-bottom: 1.5px solid #131313; padding-bottom: 30px; }
+html body .jf2-head { padding: 10px 0 8px !important; border-bottom: 0.75px solid #131313 !important; }
+html body .jf2-head span, html body .jf2-head span:last-child { font: 400 13px/1.35 var(--serif) !important; font-style: italic !important; letter-spacing: 0 !important; text-transform: none !important; color: #131313 !important; }
+html body .jf2-row:not(.jf2-head) { border-bottom: 0 !important; padding: 10px 0 !important; }
+html body .jf2-row > b { font: 400 17px/1 var(--serif) !important; }
+html body .jf2-row > span:last-child { font: 400 15px/1.3 var(--serif) !important; font-variant-numeric: tabular-nums; }
+html body .jf2-bar { background: linear-gradient(90deg, #e6e5e0 0 1px, transparent 1px) 0 0 / 33.333% 100% repeat-x; }
+html body .jf2-bar i { height: 8px !important; top: 7px !important; }
+html body .jf2-bar em { font: 400 13px/16px var(--serif) !important; font-style: normal; color: #4a4a4a !important; }
+html body .jf2-axis { bottom: 8px; }
+html body .jf2-axis u { font: 400 11px/1 var(--serif) !important; color: #6b6b6b; }
+html body .jr-fresh .jr-src { border-top: 0; padding-top: 0; }
+html body .jr-fresh { background: #fff; }
+html body .jf2-head > span:last-child { font: 400 13px/1.35 var(--serif) !important; font-style: italic !important; }
+@media (min-width: 761px) {
+  html body .jf-stages li { margin-right: 76px; }
+  html body .jf-stages li:last-child { margin-right: 0; }
+  html body .jf-stages .jf-arrow { position: absolute !important; top: 50% !important; left: 100% !important; right: auto !important; width: 76px !important; height: 0 !important; padding: 0 !important; margin: 0 !important; transform: none !important; border-top: 1px solid #131313; background: none !important; }
+  html body .jf-stages .jf-arrow::after { content: ""; position: absolute; right: 0; top: -4.5px; width: 8px; height: 8px; border-top: 1px solid #131313; border-right: 1px solid #131313; rotate: 45deg; translate: -1px 0; }
+  html body .jf-stages .jf-arrow i { position: absolute; left: 50%; bottom: 6px; translate: -50% 0; padding: 0 !important; background: none !important; font: italic 400 12.5px/1 var(--serif) !important; color: #4a4a4a; white-space: nowrap; }
+  html body .jf-stages .jf-arrow svg, html body .jf-stages .jf-arrow::before { display: none !important; }
+}
+html body .jf-return span { background: #fff !important; font-family: var(--serif) !important; }
+html body .jf-stages { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 0 56px !important; padding: 0 !important; border: 0 !important; }
+html body .jf-stages li { margin: 0 !important; }
+@media (min-width: 761px) {
+  html body .jf-stages .jf-arrow { left: calc(100% + 1px) !important; width: 54px !important; height: 10px !important; margin-top: -5px !important; border: 0 !important; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 54 10' fill='none' stroke='%23131313' stroke-width='1'%3E%3Cpath d='M0 5h53M48 1l5 4-5 4'/%3E%3C/svg%3E") center / 100% 100% no-repeat !important; }
+  html body .jf-stages .jf-arrow::after { display: none !important; }
+  html body .jf-stages .jf-arrow i { bottom: 14px; }
+}
+@media (max-width: 760px) {
+  html body .jf-stages { grid-template-columns: minmax(0, 1fr) !important; gap: 44px 0 !important; }
+  html body .jf-stages li { padding: 16px 16px 18px !important; }
+  html body .jf-stages .jf-arrow { position: absolute !important; top: 100% !important; left: 28px !important; width: 10px !important; height: 44px !important; padding: 0 !important; transform: none !important; border: 0 !important; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 44' fill='none' stroke='%23131313' stroke-width='1'%3E%3Cpath d='M5 0v43M1 38l4 5 4-5'/%3E%3C/svg%3E") center / 100% 100% no-repeat !important; }
+  html body .jf-stages .jf-arrow::after { display: none !important; }
+  html body .jf-stages .jf-arrow i { position: absolute; left: 20px; top: 50%; translate: 0 -50%; font: italic 400 12.5px/1 var(--serif) !important; white-space: nowrap; }
+}
+
+/* 334 The four ways: each card opens with its hand-drawn line drawing in ink, drawn a little larger, then the title. */
+html body .ww-card .ww-ico { display: block; width: 52px; height: 52px; margin: 0 0 22px; color: #131313; }
+html body .ww-card .ww-ico svg { width: 52px !important; height: 52px !important; }
+html body .ww-card:not(.on) .ww-ico { opacity: 0.55; }
+html body .ww-card .ww-ico { background: none !important; box-shadow: none !important; border: 0 !important; border-radius: 0 !important; padding: 0 !important; }

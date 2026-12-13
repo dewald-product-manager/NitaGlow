@@ -31,7 +31,7 @@ function Loop() {
         ))}
       </ol>
       <div className="jf-return" aria-hidden="true"><span>Cleaner water returns to the fish</span></div>
-      <p className="jr-src">Up to 90% less water than the same crop in a field (Oribi estimate). Process after FAO Technical Paper 589.</p>
+      <p className="jr-src"><b>Figure 1.</b> The water cycle in an aquaponic system. Up to 90% less water than the same crop in a field (Oribi estimate). <i>Source:</i> process after FAO Technical Paper 589.</p>
     </div>
   );
 }
@@ -66,7 +66,7 @@ function Breath() {
         ))}
         <div className="jf2-axis" aria-hidden="true">{[0, 10, 20, 30].map((v) => <u key={v} style={{ left: `${(v / 30) * 100}%` }}>{v}</u>)}</div>
       </div>
-      <figcaption className="jr-src">Crisphead lettuce. UC Davis Postharvest Research and Extension Center.</figcaption>
+      <figcaption className="jr-src"><b>Table 1.</b> Crisphead lettuce by storage temperature: carbon dioxide given off and how long it keeps. <i>Source:</i> UC Davis Postharvest Research and Extension Center.</figcaption>
     </figure>
   );
 }

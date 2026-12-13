@@ -96,6 +96,29 @@ export function initEffects(): Cleanup {
     disposers.push(() => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); cancelAnimationFrame(raf); });
   });
 
+  /* Home: every section slides up over the one before it, as the proof does over the hero. Each section scrolls through
+     as usual until its foot meets the bottom of the screen; there it holds (sticky, its top set to screen height minus
+     its own height) while the next section, one layer higher on its own ground, comes up over it. Wide screens only. */
+  if (document.querySelector('.hero.hero-ed') && !reduce) {
+    const stackQ = window.matchMedia('(min-width: 861px) and (min-height: 640px)');
+    const secs = Array.from(document.querySelectorAll<HTMLElement>('#main > .page > section, #main > .page > .section, #main > section'));
+    const layout = () => {
+      const on = stackQ.matches;
+      secs.forEach((sec, i) => {
+        if (i === 0) return; /* the hero has its own hold */
+        if (!on) { sec.classList.remove('stack'); sec.style.removeProperty('--stack-top'); sec.style.removeProperty('z-index'); return; }
+        sec.classList.add('stack');
+        sec.style.zIndex = String(i + 1);
+        sec.style.setProperty('--stack-top', `${Math.min(0, window.innerHeight - sec.offsetHeight)}px`);
+      });
+    };
+    layout();
+    const ro = new ResizeObserver(() => layout());
+    secs.forEach((sec) => ro.observe(sec));
+    window.addEventListener('resize', layout);
+    disposers.push(() => { ro.disconnect(); window.removeEventListener('resize', layout); secs.forEach((sec) => { sec.classList.remove('stack'); sec.style.removeProperty('--stack-top'); sec.style.removeProperty('z-index'); }); });
+  }
+
   /* scroll progress line */
   const bar = document.createElement('div');
   bar.className = 'progress';
@@ -465,7 +488,7 @@ export function initEffects(): Cleanup {
         disposers.push(() => { ftg.removeEventListener('click', onToggle); film.removeEventListener('play', keep); ftg.hidden = true; });
       }
       /* as the reader scrolls on, the film gives way to the engraving: over the first half screen of scroll the film
-         dims out and settles back while the oribi and "Inside the project" come in over the same ground (--hs, 0 to 1,
+         dims out while the oribi and "Inside the project" come in over the same ground (--hs, 0 to 1,
          eased towards the scroll so a wheel step glides) */
       const heroEl = film.closest<HTMLElement>('.hero');
       let hsRaf = 0, hs = -1;

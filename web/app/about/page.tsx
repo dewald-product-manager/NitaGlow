@@ -50,9 +50,10 @@ export default function Page() {
                 ['sign', 'Structure', 'Build the technical and financial case, and put supply, offtake and funding in place.'],
                 ['crane', 'Build', 'Choose the technology that does the job best, and build the operation.'],
                 ['leaf', 'Operate', 'Run it, supply Namibian customers, and carry what we learn into the next project.'],
-              ].map(([, title, text], i) => (
+              ].map(([ico, title, text], i) => (
                 <li key={title} className="reveal" style={{ "--d": `${i * 0.08}s` }}>
                   <span className="how-ico how-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="how-art" aria-hidden="true"><MilestoneIcon name={ico as "study"} size={44} /></span>
                   <span className="how-step">Step {i + 1}</span>
                   <h3>{title}</h3>
                   <p>{text}</p>

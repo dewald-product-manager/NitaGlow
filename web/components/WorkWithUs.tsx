@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useRef, useState } from 'react';
 import type { CSSProperties, KeyboardEvent, PointerEvent } from 'react';
 import { Arrow } from './Arrow';
+import { Icon } from './Icon';
 
 const cards = [
   { key: 'investor', short: 'Investors', title: 'Investors', icon: 'chart', tone: '#7c7c7c', href: '/contact?as=investor#enquiry', bring: 'an operating farm you can inspect and a pipeline built on import gaps that have been sized.', look: 'strategic and financial investors for the projects in development.' },
@@ -59,6 +60,7 @@ export function WorkWithUs() {
                   aria-label={`${i + 1} of ${n}: ${c.title}`}
                   onClick={() => { if (!on) go(i); }}
                 >
+                  <span className="ww-ico" aria-hidden="true"><Icon name={c.icon} /></span>
                   <h3>{c.title}</h3>
                   <p><b>We bring</b>{c.bring}</p>
                   <p><b>We look for</b>{c.look}</p>

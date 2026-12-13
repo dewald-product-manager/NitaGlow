@@ -6,7 +6,6 @@ import Link from 'next/link';
 import { EnquiryForm } from '@/components/EnquiryForm';
 import { Arrow } from '@/components/Arrow';
 import { PartnerPicker } from '@/components/PartnerPicker';
-import { Portfolio } from '@/components/Portfolio';
 import { PortfolioTimeline } from '@/components/PortfolioTimeline';
 import { Indicators } from '@/components/Indicators';
 import { PortfolioLedger } from '@/components/PortfolioLedger';
@@ -54,7 +53,6 @@ export default function Page() {
           </div>
           <PortfolioTimeline tone="dark" />
           <PortfolioLedger />
-          <Portfolio />
         </div>
       </section>
 
