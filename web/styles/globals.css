@@ -9930,3 +9930,21 @@ html body .hchip { border-radius: 8px; }
 html body main :is(section.section, section.ww, section.shelves, section.next-up):not(.navy):not(.on-dark):not(.has-img):not(.band) {
   background-image: radial-gradient(38% 32% at 12% 30%, rgba(169, 199, 159, 0.3), transparent 72%), radial-gradient(36% 32% at 90% 70%, rgba(186, 212, 222, 0.34), transparent 72%), radial-gradient(28% 24% at 55% 50%, rgba(255, 255, 255, 0.6), transparent 70%);
 }
+
+/* 381 — a step rounder everywhere: cards and panels, photographs inside the page column, controls, fields, and the small tags and number boxes; full-width bands stay square to the edge */
+:root { --gl-r: 22px; --gl-in: 14px; --r-ctl: 12px; --r-sm: 7px; --r-img: 16px; }
+html body :is(.btn, .site-header .btn, .cta-end .cb-glass .actions .btn, .float-cta, .to-top) { border-radius: var(--r-ctl) !important; }
+html body .next-up .go { border-radius: 16px !important; }
+html body .hchip { border-radius: 9px; }
+html body main .wrap :is(figure, .photo, .pp-img, .fs-ph, .story-media, .m-photo, .jr-photo, .rm-view, .dm-map, .map, .ppl-pic, .ppl-fpic, .prl-pic, .pp2-pic, .pl-pic, .shl-photo, .ne-photo, .gx-plate, .pk-panel, .pf-media, .ri):not(.hchip) { border-radius: var(--r-img) !important; overflow: hidden; }
+html body main .wrap :is(figure, .photo, .pp-img, .fs-ph, .story-media, .m-photo, .jr-photo, .shl-photo, .ne-photo, .prl-pic, .pp2-pic, .pl-pic) img { border-radius: 0 !important; }
+html body main .wrap :is(.press-card, .card, .market, .buyer-card, .supply-contact, .member, .pf-card, .opr, .proof-panel, .ind-card, .pcard) { border-radius: var(--gl-r) !important; }
+html body :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) { border-radius: 10px !important; }
+html body :is(.subnav a, .site-header nav a, .pj-stage, .ww-k i, .pc-n, .sec-index, .tabbar a) { border-radius: 10px !important; }
+html body main :is(.how-num, .pl-n, .ww-k i, .pk-k i, .mx-n, .tl-n, .ms-n, .rm-n) { border-radius: var(--r-sm) !important; }
+html body .sec-label b { border-radius: 0; }
+html body main :is(.pc-bar, .ww-bar, .pc-bar i, .ww-bar i) { border-radius: 2px; }
+html body main :is(.pp-k i, .fac-no, .story-step .no, .fs-k b, .ne-tabs button > span, .ww-steps button > b, .ww-steps button > span, button > b, .how-num, .pl-n) { border-radius: var(--r-sm) !important; }
+html body main :is(.ne-tabs button, .ww-steps button) { border-radius: 10px; }
+html body main#main :is(.ne-tabs button > span, .ne-tabs button > b, button.on > b, button.on > span, button > b) { border-radius: var(--r-sm) !important; }
+html body main#main#main :is(.pl-panel .pl-steps .pl-n, .ne-tabs button > span, .fac-no, .hero-inside .n, #timeline .how-steps li .how-num, .pl-plain .pl-n, .story-step .no, .fs-k b, .ww-steps button b, .pp-k i) { border-radius: var(--r-sm) !important; }
