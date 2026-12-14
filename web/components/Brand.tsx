@@ -6,14 +6,17 @@
  */
 
 /**
- * The mark: the O of the wordmark with its lower right quarter cut away and set slightly apart, in green. Drawn on the
- * O's own outline (804 x 778 units of Gloock, plus the 44-unit offset of the quarter); in the lockup it is set a little larger than the letters and centred on them.
+ * The mark: the head of an oribi seen from the front, with the male's short straight horns, and the ears drawn as two
+ * leaves in green (sage on dark). In the lockup it sits a little taller than the capitals, centred on them.
  */
 export function OribiMark({ className = '' }: { className?: string }) {
   return (
-    <svg className={`oribi-mark ${className}`.trim()} viewBox="0 0 848 822" aria-hidden="true" focusable="false">
-      <path fill="currentColor" d="M402 778Q282 778 191.5 729.5Q101 681 50.5 593.5Q0 506 0 389Q0 272 50.5 184.5Q101 97 191.5 48.5Q282 0 402 0Q522 0 612.5 48.5Q703 97 753.5 184.5Q804 272 804 389L402 389Z" />
-      <path className="om-q" d="M848 433Q848 550 797.5 637.5Q747 725 656.5 773.5Q566 822 446 822L446 433Z" />
+    <svg className={`oribi-mark ${className}`.trim()} viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+      <path className="om-q" d="M41.5 45C27 55 9 52 1 31C20 22 35 28 43.5 39Z" />
+      <path className="om-q" d="M78.5 45C93 55 111 52 119 31C100 22 85 28 76.5 39Z" />
+      <path fill="currentColor" d="M46 44L49.4 3L52.6 3L54.5 44Z" />
+      <path fill="currentColor" d="M74 44L70.6 3L67.4 3L65.5 44Z" />
+      <path fill="currentColor" d="M39 37C48 30.5 72 30.5 81 37C84 62 73 93 64.5 110.5C62.2 115 57.8 115 55.5 110.5C47 93 36 62 39 37Z" />
     </svg>
   );
 }

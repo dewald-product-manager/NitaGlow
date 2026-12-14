@@ -86,26 +86,24 @@ export default function Page() {
             <h2 className="reveal">The sources <em>behind the numbers.</em></h2>
             <p className="reveal">Public research and policy documents we draw on. The full list of market figures and their sources is on the <Link href="/market">Market page</Link>.</p>
           </div>
-          <ul className="press press-3 rail refs-cards">
+          <ol className="ref-list">
             {reading.map((r, i) => {
               const [pub, when] = r.src.split(' · ');
               return (
-                <li className="reveal" key={r.url} style={{ '--d': `${(i % 3) * 0.08}s` } as React.CSSProperties}>
-                  <a className="press-card" href={r.url} target="_blank" rel="noopener">
-                    <span className="pc-top">
-                      <span className="pub">{pub}</span>
-                      <span className="go" aria-hidden="true"><ArrowOut /></span>
+                <li className="reveal" key={r.url} style={{ '--d': `${i * 0.06}s` } as React.CSSProperties}>
+                  <a className="ref-row" href={r.url} target="_blank" rel="noopener">
+                    <span className="ref-n">[{i + 1}]</span>
+                    <span className="ref-body">
+                      <span className="ref-pub">{pub}{when ? <i>, {when}</i> : null}</span>
+                      <span className="ref-ttl">{r.title}</span>
                     </span>
-                    <span className="ttl">{r.title}</span>
-                    <span className="pc-foot">
-                      <span className="pc-chip">{when ?? 'Reference'}</span>
-                      <span className="pc-read">Open the source</span>
-                    </span>
+                    <span className="ref-go"><span>Open the source</span><ArrowOut /></span>
+                    <span className="vh"> (opens in a new tab)</span>
                   </a>
                 </li>
               );
             })}
-          </ul>
+          </ol>
         </div>
       </section>
       <CtaBand image="spinach-greenhouse.webp" label="Next step" title={<>Rather see it <em>for yourself?</em></>} secondary={{ href: '/contact', label: 'Arrange a visit' }}>
