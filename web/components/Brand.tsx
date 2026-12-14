@@ -6,17 +6,14 @@
  */
 
 /**
- * The mark: the head of an oribi seen from the front, with the male's short straight horns, and the ears drawn as two
- * leaves in green (sage on dark). In the lockup it sits a little taller than the capitals, centred on them.
+ * The mark: the O of the wordmark drawn as a donut chart, three quarters in ink and one share, the upper right quarter, in
+ * green (sage on dark). In the lockup it sits a little larger than the capitals, centred on them.
  */
 export function OribiMark({ className = '' }: { className?: string }) {
   return (
     <svg className={`oribi-mark ${className}`.trim()} viewBox="0 0 120 120" aria-hidden="true" focusable="false">
-      <path className="om-q" d="M41.5 45C27 55 9 52 1 31C20 22 35 28 43.5 39Z" />
-      <path className="om-q" d="M78.5 45C93 55 111 52 119 31C100 22 85 28 76.5 39Z" />
-      <path fill="currentColor" d="M46 44L49.4 3L52.6 3L54.5 44Z" />
-      <path fill="currentColor" d="M74 44L70.6 3L67.4 3L65.5 44Z" />
-      <path fill="currentColor" d="M39 37C48 30.5 72 30.5 81 37C84 62 73 93 64.5 110.5C62.2 115 57.8 115 55.5 110.5C47 93 36 62 39 37Z" />
+      <path fill="currentColor" d="M116.82 64.5A57 57 0 1 1 55.5 3.18L55.52 30.34A30 30 0 1 0 89.66 64.48Z" />
+      <path className="om-q" d="M64.5 3.18A57 57 0 0 1 116.82 55.5L89.66 55.52A30 30 0 0 0 64.48 30.34Z" />
     </svg>
   );
 }
