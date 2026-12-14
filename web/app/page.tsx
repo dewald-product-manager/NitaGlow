@@ -136,7 +136,7 @@ export default function Page() {
         <div className="wrap">
           <div className="sec-label reveal"><b>02</b> What is next</div>
           <div className="p-head">
-            <h2 className="reveal">The same <HChip src="/assets/img/greenhouse-rows-900.webp" /> method, <em>applied to the next <HChip src="/assets/img/potato-hydroponic-900.webp" /> gap.</em></h2>
+            <h2 className="reveal">The same <HChip src="/assets/img/greenhouse-rows-900.webp" cap="Raft beds of green and red lettuce, under the shade roof" /> method, <em>applied to the next <HChip src="/assets/img/potato-hydroponic-900.webp" cap="Potatoes grown hydroponically, tubers forming on the roots" /> gap.</em></h2>
             <p className="reveal" style={{ "--d": ".08s" }}>The Okahandja farm closed one import gap. The next one is in processing: a product Namibia buys entirely from outside the country.</p>
           </div>
           <NextEditorial />

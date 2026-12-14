@@ -330,11 +330,7 @@ export function initMotion(reduce: boolean): Cleanup {
     add(h, (r, vh) => clamp(1 - r.top / vh, 0, 1), (p) => h.style.setProperty('--hs', p.toFixed(4)));
   });
 
-  /* The opportunity, 01: the proof panel's timeline draws from late 2023 to today as it comes up */
-  all('#closed .opr').forEach((o) => {
-    add(o, enter(0.55), (p) => o.style.setProperty('--ok', smooth(0.1, 0.9, p).toFixed(4)));
-    off.push(() => o.style.removeProperty('--ok'));
-  });
+  /* The opportunity, 01: the proof panel arrives once, in CSS (.opr.in), not tied to the scroll */
 
   /* photographs that open from a seam as they are reached, the second a beat behind the first */
   calm('[data-imgs]').forEach((g) => {

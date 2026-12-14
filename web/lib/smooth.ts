@@ -33,13 +33,17 @@ export function initSmoothWheel(): Cleanup {
     return false;
   };
 
-  const step = () => {
+  /* time-based easing: the same glide at 60, 120 or 144 Hz and through a dropped frame, so it never stutters or drags */
+  let last = 0;
+  const step = (now: number) => {
     raf = 0;
-    cur += (target - cur) * 0.1;
+    const dt = last ? Math.min(now - last, 50) : 16.7;
+    last = now;
+    cur += (target - cur) * (1 - Math.exp(-dt / 95));
     if (Math.abs(target - cur) < 0.5) cur = target;
     window.scrollTo({ top: cur, behavior: 'instant' as ScrollBehavior });
     if (cur !== target) raf = requestAnimationFrame(step);
-    else gliding = false;
+    else { gliding = false; last = 0; }
   };
 
   const onWheel = (e: WheelEvent) => {
@@ -56,7 +60,7 @@ export function initSmoothWheel(): Cleanup {
 
   /* any other scroll (keys, scrollbar, anchors, a script) takes over from the glide */
   const onScroll = () => { if (!gliding) { cur = target = window.scrollY; } };
-  const stop = () => { if (gliding) { cancelAnimationFrame(raf); raf = 0; gliding = false; cur = target = window.scrollY; } };
+  const stop = () => { if (gliding) { cancelAnimationFrame(raf); raf = 0; gliding = false; last = 0; cur = target = window.scrollY; } };
 
   window.addEventListener('wheel', onWheel, { passive: false });
   window.addEventListener('scroll', onScroll, { passive: true });

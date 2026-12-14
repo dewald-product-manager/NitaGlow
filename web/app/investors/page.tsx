@@ -61,7 +61,7 @@ export default function Page() {
         <div className="wrap">
           <div className="sec-label reveal"><b>02</b> What Oribi looks for</div>
           <div className="p-head">
-            <h2 className="reveal">Partners <HChip src="/assets/img/team-hairnets-900.webp" /> for the <em>next gap.</em></h2>
+            <h2 className="reveal">Partners <HChip src="/assets/img/team-hairnets-900.webp" cap="The team at work on the raft beds at Okahandja" /> for the <em>next gap.</em></h2>
             <p className="reveal" data-fill style={{ "--d": ".08s" }}>Every project needs capital, people who can run it, growers who can supply it and buyers who will take what it makes. Choose who you are.</p>
           </div>
           <PartnerPicker />

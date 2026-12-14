@@ -9948,3 +9948,79 @@ html body main :is(.pp-k i, .fac-no, .story-step .no, .fs-k b, .ne-tabs button >
 html body main :is(.ne-tabs button, .ww-steps button) { border-radius: 10px; }
 html body main#main :is(.ne-tabs button > span, .ne-tabs button > b, button.on > b, button.on > span, button > b) { border-radius: var(--r-sm) !important; }
 html body main#main#main :is(.pl-panel .pl-steps .pl-n, .ne-tabs button > span, .fac-no, .hero-inside .n, #timeline .how-steps li .how-num, .pl-plain .pl-n, .story-step .no, .fs-k b, .ww-steps button b, .pp-k i) { border-radius: var(--r-sm) !important; }
+
+/* 382 — consistent rounding on photographs: the picture itself carries the corners, so an image with a caption under it, or one that runs to the edge of the column, is rounded on all four corners like the rest */
+html body main#main .wrap :is(figure, .photo, .pp-img, .fs-ph, .story-media, .m-photo, .jr-photo, .shl-photo, .ne-photo, .prl-pic, .pp2-pic, .pl-pic, .ppl-pic, .ppl-fpic, .pf-media, .ri, .edp-a, .edp-b, .pc-img, .ww-img, .pj-img:not(.pj-tri)) :is(img, video, picture) { border-radius: var(--r-img) !important; }
+html body main#main .wrap :is(.pc-img, .ww-img, .pj-img:not(.pj-tri)) :is(img, video) { border-radius: var(--gl-in) !important; }
+html body main#main .wrap :is(.edp-a, .edp-b) { overflow: visible !important; border-radius: 0 !important; }
+@media (min-width: 861px) {
+  html body main#main .edp { column-gap: clamp(24px, 3vw, 52px); grid-template-columns: minmax(0, 6.6fr) minmax(0, 5.4fr); }
+  html body main#main .edp-a { width: 100% !important; margin-left: 0 !important; }
+  html body main#main .edp-a figcaption { margin-left: 0 !important; }
+  html body main#main .edp-a img { aspect-ratio: 5 / 4 !important; }
+  html body main#main .edp-fig { margin-bottom: clamp(18px, 2vw, 30px) !important; }
+}
+@media (max-width: 860px) { html body main#main .edp-a { width: 100% !important; margin-left: 0 !important; } html body main#main .edp-a figcaption { margin-left: 0 !important; } html body main#main .edp-b { width: 100% !important; } }
+
+/* 383 — every remaining square panel, card and picture takes the same corners (found by a sweep of every page) */
+html body main#main#main :is(.proj-card.dev, .proj-card, .cta-end .cb-glass, .card, .buyer-card, .cert, .fac, .pcard, .fs-community, .jr-plate, .jr-fig, .market, .supply-contact, .opr) { border-radius: var(--gl-r) !important; }
+html body main#main#main :is(.proj-card, .card, .market, .supply-contact, .opr, .fs-community, .jr-plate, .fac, .pcard, .buyer-card, .cert) { overflow: hidden; }
+html body main#main#main :is(.sc-person, .pl-steps, .gx-read, .jf-stages li) { border-radius: 10px !important; }
+html body main#main#main :is(.prl-thumb, .prl-thumb img, .led-who img) { border-radius: 10px !important; }
+html body main#main#main .market.has-photo img { border-radius: 0 !important; }
+html body .sec-next { border-radius: 12px !important; }
+
+/* 384 — the portfolio timeline in the same soft corners: the shaded past, every bar, the funding band and the key */
+html body .tl .tl-lines > i.tl-past { border-radius: 14px !important; }
+html body .tl .tl-span:not(.plan) { border-radius: 999px !important; }
+html body .tl .tl-mark.tl-range > i { border-radius: 8px !important; box-shadow: none !important; border-left: 2px solid var(--t-run) !important; }
+html body .tl .tl-key i:not(.k-plan) { border-radius: 999px !important; }
+html body .tl .tl-lines > i.tl-past { top: 8px !important; bottom: 8px !important; height: auto !important; }
+html body .tl-dark .tl-lines > i.tl-past { background: rgba(255, 255, 255, 0.06) !important; }
+
+/* 385 — project tabs on the home page: a soft selected pill and a rounded indicator that slides along the rule */
+html body main#main .ne-tabs { position: relative; gap: clamp(8px, 1.4vw, 20px) !important; padding-bottom: 10px; border-bottom: 1px solid rgba(19, 19, 19, 0.1) !important; }
+html body main#main .ne-tabs button { position: relative; align-items: center !important; padding: 7px 18px 7px 7px !important; margin: 0 !important; border: 0 !important; border-radius: 14px !important; background: transparent; transition: background-color .45s cubic-bezier(.22,1,.36,1), box-shadow .45s cubic-bezier(.22,1,.36,1), color .3s ease !important; }
+html body main#main .ne-tabs button > span { margin-right: 4px !important; transition: background-color .45s ease, color .45s ease !important; }
+html body main#main .ne-tabs button::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: -11.5px; height: 3px; border-radius: 999px; background: #2f5d2a; transform: scaleX(0); transform-origin: 50% 50%; transition: transform .55s cubic-bezier(.22,1,.36,1); }
+html body main#main .ne-tabs button.on { background: #fff !important; box-shadow: 0 0 0 1px rgba(19, 40, 19, 0.07), 0 10px 24px -14px rgba(30, 60, 30, 0.35) !important; color: #131313 !important; }
+html body main#main .ne-tabs button.on::after { transform: scaleX(1); }
+@media (hover: hover) { html body main#main .ne-tabs button:not(.on):hover { background: rgba(255, 255, 255, 0.6); color: #131313; } }
+html body main#main .ne-tabs button:focus-visible { outline: 2px solid #2f5d2a !important; outline-offset: 2px !important; }
+
+/* 386 — headline photographs: corners that hold through the opening, and a captioned card on hover */
+html body .hchip-w { position: relative; display: inline-block; vertical-align: 0.06em; line-height: 0; }
+html body .hchip-w .hchip { vertical-align: 0 !important; border-radius: 10px !important; clip-path: inset(0 50% 0 50% round 10px); }
+html body .in .hchip-w .hchip, html:not(.js) .hchip-w .hchip { clip-path: inset(0 round 10px); }
+html body .hchip img { border-radius: 10px !important; }
+html body .hc-tip { position: absolute; left: 50%; bottom: calc(100% + 14px); z-index: 30; width: 260px; padding: 6px 6px 12px; box-sizing: border-box; border-radius: 16px; background: #fff; box-shadow: 0 0 0 1px rgba(19, 40, 19, 0.08), 0 28px 56px -22px rgba(19, 40, 19, 0.45); line-height: 1.35; text-align: left; pointer-events: none; opacity: 0; transform: translate(-50%, 8px) scale(.96); transform-origin: 50% 100%; transition: opacity .3s ease, transform .45s cubic-bezier(.22,1,.36,1); }
+html body .hc-tip img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 11px; }
+html body .hc-cap { display: block; padding: 10px 6px 0; font: 400 13px/1.4 var(--font, Inter), sans-serif; letter-spacing: 0; font-style: normal; color: #3a3a3a; white-space: normal; }
+@media (hover: hover) and (pointer: fine) {
+  html body .hchip-w { cursor: zoom-in; }
+  html body .hchip-w:hover .hc-tip { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+@media (hover: none), (pointer: coarse) { html body .hc-tip { display: none; } }
+
+/* 387 — butter-smooth scrolling: no live blur behind cards that sit on a still ground (it was repainted every frame) */
+html body main :is(.pcar .pc-card, .ww .ww-stage .ww-cards > .ww-card, .ind-card, .proj-card:not(.dev), form.form, ol.unlock.tiles > li) { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: linear-gradient(155deg, rgba(255, 255, 255, 0.94), rgba(255, 255, 255, 0.78)) !important; }
+html body main .proj-card.dev { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: linear-gradient(160deg, #222, #111) !important; }
+html body main .proj-cards[data-stack] > .proj-card { will-change: transform; }
+
+/* 388 — Operating proof: one calm, orchestrated arrival, not tied to the scroll */
+html body #closed .opr .opr-rail i { scale: 1 1 !important; transform: scaleX(0); transition: transform 1.6s cubic-bezier(.65,0,.35,1) .15s !important; }
+html body #closed .opr.in .opr-rail i { transform: scaleX(1); }
+html body #closed .opr .opr-grid li { opacity: 0; translate: none !important; transform: translateY(16px); transition: opacity .9s cubic-bezier(.22,1,.36,1), transform 1.1s cubic-bezier(.22,1,.36,1) !important; }
+html body #closed .opr.in .opr-grid li { opacity: 1; transform: none; }
+html body #closed .opr.in .opr-grid li:nth-child(1) { transition-delay: .35s !important; }
+html body #closed .opr.in .opr-grid li:nth-child(2) { transition-delay: .5s !important; }
+html body #closed .opr.in .opr-grid li:nth-child(3) { transition-delay: .65s !important; }
+html body #closed .opr.in .opr-grid li:nth-child(4) { transition-delay: .8s !important; }
+html body #closed .opr .viz.cdots i { border-radius: 2px; transition: opacity .5s ease calc(.6s + (mod(var(--i), 16) + round(down, var(--i) / 16)) * 28ms), scale .7s cubic-bezier(.22,1,.36,1) calc(.6s + (mod(var(--i), 16) + round(down, var(--i) / 16)) * 28ms) !important; }
+html body #closed .opr .viz.cbars i { border-radius: 999px; }
+html body #closed .opr .viz.cbars i { transition: scale 1.3s cubic-bezier(.22,1,.36,1) calc(1.1s + var(--i) * .2s) !important; }
+html body #closed .opr .viz.range .rg-band { border-radius: 999px !important; }
+@media (prefers-reduced-motion: reduce) { html body #closed .opr :is(.opr-rail i, .opr-grid li, .viz i) { transition: none !important; transform: none !important; opacity: 1 !important; } }
+html body #closed .opr .viz :is(.wf i, [class*="waffle"] i) { border-radius: 2px; }
+html body .hc-tip { bottom: auto !important; top: calc(100% + 14px); transform: translate(-50%, -8px) scale(.96); transform-origin: 50% 0; }
+html body :is(section, .wrap, h2):has(.hchip-w:hover) { position: relative; z-index: 40; overflow: visible !important; }

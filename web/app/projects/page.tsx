@@ -47,7 +47,7 @@ export default function Page() {
       <section className="section tint" id="projects">
         <div className="wrap">
           <div className="sec-label reveal"><b>02</b> The projects</div>
-          <h2 className="reveal" style={{ maxWidth: "20ch" }}>One operating, <HChip src="/assets/img/beds-wide-900.webp" /> <em>two in development.</em></h2>
+          <h2 className="reveal" style={{ maxWidth: "20ch" }}>One operating, <HChip src="/assets/img/beds-wide-900.webp" cap="Rows of lettuce growing in recirculating water at the Okahandja farm" /> <em>two in development.</em></h2>
           <PortfolioTimeline />
           <div className="proj-cards" data-stack>
             <article className="proj-card reveal" id="okahandja">
