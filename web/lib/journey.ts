@@ -521,7 +521,9 @@ export function initProofCarousel(reduce: boolean): Cleanup {
     /* each card brightens as it nears the middle and its photograph drifts a little against the card */
     cards.forEach((el, i) => {
       const d = i - cur;
-      el.style.setProperty('opacity', (1 - Math.min(1, Math.abs(d)) * 0.5).toFixed(3), 'important');
+      /* the neighbours dim, and fade almost away when the row is at either end, so it lets go clean */
+      const edge = Math.min(1, Math.min(cur, total - 1 - cur) + 0.15);
+      el.style.setProperty('opacity', (1 - Math.min(1, Math.abs(d)) * (0.5 + 0.42 * (1 - edge))).toFixed(3), 'important');
       const img = el.querySelector<HTMLElement>('.pc-img img');
       if (img) img.style.transform = `translate3d(${(Math.max(-1, Math.min(1, d)) * -4).toFixed(2)}%, 0, 0) scale(1.1)`;
     });
