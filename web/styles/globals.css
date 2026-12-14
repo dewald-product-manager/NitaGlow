@@ -9268,3 +9268,22 @@ html body .wordmark .wm-mark { width: 1.12em !important; height: 1.12em !importa
 
 /* 338 — the mark as the O drawn as a donut chart: round, a little larger than the capitals, centred on them */
 html body .wordmark .wm-mark { width: 0.86em !important; height: 0.86em !important; margin-right: 0.28em !important; vertical-align: -0.09em !important; }
+
+/* 339 — the mark as the O drawn as a chart (ring and rising bars): a little larger than the capitals, centred on them */
+html body .wordmark .wm-mark { width: 1.08em !important; height: 1.08em !important; margin-right: 0.2em !important; vertical-align: -0.2em !important; }
+
+/* 340 — the proof as a carousel: scrolling on moves the photographs and words left, the next coming in from the right; scrolling back moves them right */
+html body .pstage.live .proof-panel .pp-img { overflow: hidden !important; }
+html body .pstage.live .proof-panel .pp-img img[data-i] { opacity: 1 !important; clip-path: none !important; scale: 1 !important; z-index: 1 !important; translate: calc(var(--off, 1) * 100%) 0 !important; transition: translate 1.05s cubic-bezier(0.65, 0, 0.35, 1) !important; will-change: translate; }
+html body .pstage.live .proof-panel .pp-nums .item.reveal { translate: none !important; }
+html body .pstage.live .proof-panel .pp-nums .item.reveal > * { translate: calc(var(--off, 1) * 56px) 0; }
+html body .pstage.live .proof-panel .pp-nums .item.reveal.on > * { translate: 0 0; }
+@media (prefers-reduced-motion: reduce) { html body .pstage.live .proof-panel .pp-img img[data-i] { transition: none !important; } }
+
+/* 341 — the four ways as a carousel on wide screens: about two and a half cards in view, the track sliding one card at a time with the scroll */
+@media (min-width: 861px) {
+  html body .ww { overflow-x: clip; }
+  html body .ww .ww-stage .ww-cards { display: flex !important; gap: 32px !important; grid-template-columns: none !important; --cw: calc((100% - 64px) / 2.4); translate: calc(min(var(--a, 0), 1.6) * -1 * (var(--cw) + 32px)) 0 !important; transition: translate 0.95s cubic-bezier(0.65, 0, 0.35, 1) !important; }
+  html body .ww .ww-stage .ww-cards > .ww-card { flex: 0 0 var(--cw) !important; width: auto !important; max-width: none !important; min-width: 0 !important; }
+}
+@media (min-width: 861px) and (prefers-reduced-motion: reduce) { html body .ww .ww-stage .ww-cards { transition: none !important; } }

@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties, KeyboardEvent, PointerEvent } from 'react';
 import { Arrow } from './Arrow';
 import { Icon } from './Icon';
@@ -14,8 +14,8 @@ const cards = [
 ] as const;
 
 /**
- * "Four ways to work with us" as a stepper: one card is selected, larger and lifted, the other three stand slightly
- * behind it. The arrows, the numbered steps, the arrow keys, a tap on a card and a swipe all move the selection.
+ * "Four ways to work with us" as a carousel: one card is selected and the track slides to bring it to the front; on
+ * wide screens the scroll moves it. The arrows, the numbered steps, the arrow keys, a tap on a card and a swipe all move the selection.
  * Only the selected card's link is live, so a tap on a side card brings it forward instead of leaving the page.
  */
 export function WorkWithUs() {
@@ -23,6 +23,35 @@ export function WorkWithUs() {
   const start = useRef<{ x: number; y: number } | null>(null);
   const n = cards.length;
   const go = (i: number) => setA(((i % n) + n) % n);
+  const stage = useRef<HTMLDivElement>(null);
+
+  /* On wide screens the cards run as a track that the scroll moves: as the section rises through the window the
+     track slides left one card at a time, and back again on the way up. The controls still move it by hand. */
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const wide = window.matchMedia('(min-width: 861px) and (min-height: 560px)');
+    let raf = 0, last = -1;
+    const paint = () => {
+      raf = 0;
+      const el = stage.current;
+      if (!el || !wide.matches) return;
+      const vh = window.innerHeight;
+      /* the section holds at its foot while the next one slides over it, so the scroll is read from the next section:
+         where the stage would be if the section had kept moving */
+      const sec = el.closest('section');
+      const nx = sec?.nextElementSibling as HTMLElement | null;
+      let top = el.getBoundingClientRect().top;
+      if (sec && nx) top = nx.getBoundingClientRect().top - parseFloat(getComputedStyle(nx).marginTop || '0') - (sec.getBoundingClientRect().bottom - top);
+      const p = Math.min(1, Math.max(0, (vh * 0.6 - top) / (vh * 0.5)));
+      const i = Math.round(p * (n - 1));
+      if (i !== last) { last = i; setA(i); }
+    };
+    const ask = () => { if (!raf) raf = requestAnimationFrame(paint); };
+    window.addEventListener('scroll', ask, { passive: true });
+    window.addEventListener('resize', ask);
+    ask();
+    return () => { window.removeEventListener('scroll', ask); window.removeEventListener('resize', ask); cancelAnimationFrame(raf); };
+  }, [n]);
 
   const onKey = (e: KeyboardEvent) => {
     if (e.key === 'ArrowRight') { e.preventDefault(); go(a + 1); }
@@ -47,8 +76,8 @@ export function WorkWithUs() {
           <p className="reveal" style={{ '--d': '.08s' } as CSSProperties}>Every project needs capital, people who can run it, growers who can supply it and buyers who will take what it makes.</p>
         </div>
 
-        <div className="ww-stage reveal" role="group" aria-roledescription="carousel" aria-label="Four ways to work with us" onKeyDown={onKey} onPointerDown={down} onPointerUp={up} onPointerCancel={() => { start.current = null; }}>
-          <ul className="ww-cards">
+        <div ref={stage} className="ww-stage reveal" role="group" aria-roledescription="carousel" aria-label="Four ways to work with us" onKeyDown={onKey} onPointerDown={down} onPointerUp={up} onPointerCancel={() => { start.current = null; }}>
+          <ul className="ww-cards" style={{ '--a': a } as CSSProperties}>
             {cards.map((c, i) => {
               const on = i === a;
               return (

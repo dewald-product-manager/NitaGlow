@@ -134,6 +134,8 @@ export function initProofStage(reduce: boolean): Cleanup {
     stage.classList.toggle('back', prev > c);
     nEl.textContent = String(c + 1).padStart(2, '0');
     items.forEach((it, i) => {
+      /* a carousel: what has been read sits to the left, what is still to come to the right */
+      it.style.setProperty('--off', String(Math.sign(i - c)));
       it.classList.toggle('on', i === c);
       it.setAttribute('aria-hidden', i === c ? 'false' : 'true');
     });
@@ -141,6 +143,7 @@ export function initProofStage(reduce: boolean): Cleanup {
     /* the photograph that was showing stays underneath, whole, while the next fades in over it */
     imgs.forEach((img) => {
       const i = Number(img.dataset.i);
+      img.style.setProperty('--off', String(i - c));
       img.classList.toggle('on', i === c);
       img.classList.toggle('was', i === prev && prev !== c);
     });
@@ -173,9 +176,9 @@ export function initProofStage(reduce: boolean): Cleanup {
     stage.classList.remove('live');
     document.body.classList.remove('stage-proof');
     stage.style.removeProperty('--ps-n');
-    imgs.forEach((img) => img.classList.remove('on', 'was'));
+    imgs.forEach((img) => { img.classList.remove('on', 'was'); img.style.removeProperty('--off'); });
     caps.forEach((el) => el.classList.remove('on'));
-    items.forEach((it) => { it.classList.remove('on'); it.removeAttribute('aria-hidden'); });
+    items.forEach((it) => { it.classList.remove('on'); it.removeAttribute('aria-hidden'); it.style.removeProperty('--off'); });
   };
 }
 
