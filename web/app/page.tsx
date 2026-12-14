@@ -12,6 +12,7 @@ import { WorkWithUs } from '@/components/WorkWithUs';
 import { PeopleSpread } from '@/components/PeopleSpread';
 import { PressList } from '@/components/PressList';
 import { HeroInside, ORIBI_FIG } from '@/components/HeroInside';
+import { HChip } from '@/components/HChip';
 import { asset } from '@/lib/site';
 
 export const metadata: Metadata = pageMeta({
@@ -135,7 +136,7 @@ export default function Page() {
         <div className="wrap">
           <div className="sec-label reveal"><b>02</b> What is next</div>
           <div className="p-head">
-            <h2 className="reveal">The same method, <em>applied to the next gap.</em></h2>
+            <h2 className="reveal">The same <HChip src="/assets/img/greenhouse-rows-900.webp" /> method, <em>applied to the next <HChip src="/assets/img/potato-hydroponic-900.webp" /> gap.</em></h2>
             <p className="reveal" style={{ "--d": ".08s" }}>The Okahandja farm closed one import gap. The next one is in processing: a product Namibia buys entirely from outside the country.</p>
           </div>
           <NextEditorial />

@@ -569,3 +569,80 @@ function initOneCarousel(root: HTMLElement | null, reduce: boolean): Cleanup {
     track.style.transform = '';
   };
 }
+
+/**
+ * Cards that stack as the page scrolls: each card holds near the top while the next one slides up over it, and the
+ * card underneath eases back a little and dims. Wide screens only; the CSS decides when the stack is sticky.
+ */
+export function initStackCards(reduce: boolean): Cleanup {
+  const roots = Array.from(document.querySelectorAll<HTMLElement>('[data-stack]'));
+  if (!roots.length) return () => {};
+  const cards = roots.map((r) => Array.from(r.children).filter((c): c is HTMLElement => c instanceof HTMLElement));
+  let raf = 0;
+  const clear = () => cards.flat().forEach((c) => { c.style.removeProperty('transform'); c.style.removeProperty('--cover'); });
+  const paint = () => {
+    raf = 0;
+    const live = !reduce && window.matchMedia('(min-width: 861px) and (min-height: 620px)').matches;
+    if (!live) { clear(); return; }
+    cards.forEach((list) => list.forEach((c, i) => {
+      const next = list[i + 1];
+      if (!next) { c.style.removeProperty('transform'); c.style.setProperty('--cover', '0'); return; }
+      const a = c.getBoundingClientRect(), b = next.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, 1 - (b.top - a.top) / Math.max(1, a.height)));
+      const e = p * p * (3 - 2 * p);
+      c.style.transform = `scale(${(1 - 0.06 * e).toFixed(4)})`;
+      c.style.setProperty('--cover', e.toFixed(3));
+    }));
+  };
+  const ask = () => { if (!raf) raf = requestAnimationFrame(paint); };
+  window.addEventListener('scroll', ask, { passive: true });
+  window.addEventListener('resize', ask);
+  ask();
+  return () => { window.removeEventListener('scroll', ask); window.removeEventListener('resize', ask); cancelAnimationFrame(raf); clear(); };
+}
+
+/**
+ * A statement that fills in as it is read: the words start pale and darken one after another as the paragraph
+ * travels up the screen. The text itself is untouched; each word is wrapped in a span at run time.
+ */
+export function initFillText(reduce: boolean): Cleanup {
+  const els = Array.from(document.querySelectorAll<HTMLElement>('[data-fill]'));
+  if (!els.length || reduce) return () => {};
+  const sets = els.map((el) => {
+    if (el.classList.contains('fill-on')) return { el, words: Array.from(el.querySelectorAll<HTMLElement>('.fw')) };
+    const words: HTMLElement[] = [];
+    const walk = (node: Node) => {
+      Array.from(node.childNodes).forEach((n) => {
+        if (n.nodeType === Node.TEXT_NODE) {
+          const parts = (n.textContent || '').split(/(\s+)/);
+          const frag = document.createDocumentFragment();
+          parts.forEach((t) => {
+            if (!t) return;
+            if (/^\s+$/.test(t)) { frag.appendChild(document.createTextNode(t)); return; }
+            const s = document.createElement('span'); s.className = 'fw'; s.textContent = t; words.push(s); frag.appendChild(s);
+          });
+          n.parentNode?.replaceChild(frag, n);
+        } else if (n.nodeType === Node.ELEMENT_NODE) walk(n);
+      });
+    };
+    walk(el);
+    el.classList.add('fill-on');
+    return { el, words };
+  });
+  let raf = 0;
+  const paint = () => {
+    raf = 0;
+    const vh = window.innerHeight;
+    sets.forEach(({ el, words }) => {
+      const r = el.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, (vh * 0.86 - r.top) / Math.max(1, vh * 0.86 - vh * 0.38 + r.height * 0.4)));
+      const at = p * (words.length + 2);
+      words.forEach((w, i) => { w.style.opacity = String(0.18 + 0.82 * Math.min(1, Math.max(0, at - i))); });
+    });
+  };
+  const ask = () => { if (!raf) raf = requestAnimationFrame(paint); };
+  window.addEventListener('scroll', ask, { passive: true });
+  window.addEventListener('resize', ask);
+  ask();
+  return () => { window.removeEventListener('scroll', ask); window.removeEventListener('resize', ask); cancelAnimationFrame(raf); };
+}

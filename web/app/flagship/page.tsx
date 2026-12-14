@@ -157,8 +157,8 @@ export default function Page() {
         <div className="wrap">
           <div className="sec-label reveal"><b>05</b> What it makes possible</div>
           <h2 className="reveal" style={{ maxWidth: "20ch" }}>A closed gap creates <em>room to build.</em></h2>
-          <p className="lead muted narrow reveal" style={{ "--d": ".08s", marginTop: "18px" }}>One farm does not close a national import gap. What it does is prove the gap can be closed, and show four groups of people exactly what that is worth to them.</p>
-          <ol className="unlock">
+          <p className="lead statement reveal" data-fill style={{ "--d": ".08s" }}>One farm does not close a national import gap. What it does is <b>prove the gap can be closed</b>, and show four groups of people exactly what that is worth to them.</p>
+          <ol className="unlock tiles">
             <li className="reveal">
               <span className="n">01</span>
               <div>

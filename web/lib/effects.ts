@@ -9,7 +9,7 @@ import { Soundtrack, BAR } from './sound';
 import { initNextUp } from './nextup';
 import { initSheets, initTilt, initReel, initFooterLight } from './polish';
 import { initHeadings, initSectionIndex, initAmbient } from './lux';
-import { initJourney, initProofCarousel, initProofStage, initRoadmap } from './journey';
+import { initJourney, initProofCarousel, initProofStage, initRoadmap, initStackCards, initFillText } from './journey';
 import { initMotion } from './motion';
 import { initGlobe } from './globe';
 import { initMascot } from './mascot';
@@ -946,6 +946,8 @@ export function initEffects(): Cleanup {
   disposers.push(initJourney(reduce));
   disposers.push(initProofStage(reduce));
   disposers.push(initProofCarousel(reduce));
+  disposers.push(initStackCards(reduce));
+  disposers.push(initFillText(reduce));
   disposers.push(initRoadmap(reduce));
   disposers.push(initMotion(reduce));
   disposers.push(initGlobe(reduce));

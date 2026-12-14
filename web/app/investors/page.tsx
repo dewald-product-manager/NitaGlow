@@ -10,6 +10,7 @@ import { PortfolioTimeline } from '@/components/PortfolioTimeline';
 import { Indicators } from '@/components/Indicators';
 import { PortfolioLedger } from '@/components/PortfolioLedger';
 import { NextUp } from '@/components/NextUp';
+import { HChip } from '@/components/HChip';
 import { asset } from '@/lib/site';
 
 export const metadata: Metadata = pageMeta({
@@ -60,8 +61,8 @@ export default function Page() {
         <div className="wrap">
           <div className="sec-label reveal"><b>02</b> What Oribi looks for</div>
           <div className="p-head">
-            <h2 className="reveal">Partners for the <em>next gap.</em></h2>
-            <p className="reveal" style={{ "--d": ".08s" }}>Every project needs capital, people who can run it, growers who can supply it and buyers who will take what it makes. Choose who you are.</p>
+            <h2 className="reveal">Partners <HChip src="/assets/img/team-hairnets-900.webp" /> for the <em>next gap.</em></h2>
+            <p className="reveal" data-fill style={{ "--d": ".08s" }}>Every project needs capital, people who can run it, growers who can supply it and buyers who will take what it makes. Choose who you are.</p>
           </div>
           <PartnerPicker />
         </div>

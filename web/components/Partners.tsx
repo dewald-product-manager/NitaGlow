@@ -104,11 +104,20 @@ export function ShelvesSpread() {
           </ol>
           <div className="shl-by reveal" style={{ '--d': '.16s' } as React.CSSProperties}>
             <p>Stocked by</p>
-            <ul aria-label="Retail partners">
-              {partners.map((p) => (
-                <li key={p.name}><img src={asset(p.src)} alt={p.name} width={p.w} height={p.h} loading="lazy" decoding="async" /></li>
+            <div className="shl-run">
+              <ul aria-label="Retail partners">
+                {partners.map((p) => (
+                  <li key={p.name}><img src={asset(p.src)} alt={p.name} width={p.w} height={p.h} loading="lazy" decoding="async" /></li>
+                ))}
+              </ul>
+              {[1, 2].map((k) => (
+                <ul aria-hidden="true" key={k}>
+                  {partners.map((p) => (
+                    <li key={p.name}><img src={asset(p.src)} alt="" width={p.w} height={p.h} loading="lazy" decoding="async" /></li>
+                  ))}
+                </ul>
               ))}
-            </ul>
+            </div>
           </div>
         </div>
       </div>
