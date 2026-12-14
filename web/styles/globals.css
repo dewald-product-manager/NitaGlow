@@ -9878,3 +9878,55 @@ html body .cta-end .cb-glass .cb-routes a { font-size: 14.5px !important; white-
 html body .cta-end .cb-glass .cb-routes { column-gap: 24px !important; }
 @media (max-width: 520px) { html body .cta-end .cb-glass .cb-routes { grid-template-columns: minmax(0, 1fr) !important; } html body .cta-end .cb-glass .cb-routes a { min-height: 52px; } }
 html body .cta-end .cb-glass .cb-routes { grid-template-columns: minmax(0, 1fr) !important; } html body .cta-end .cb-glass .cb-routes a { min-height: 52px; }
+
+/* 380 — glass, after Gifo: a faint leaf-green and sky haze on the light sections so the glass has something to catch; cards as frosted panes (milky white, blurred, a bright edge and a soft wide shadow) with gently rounded corners; photographs set inside the cards like glass in a bezel; the dark panels as smoked glass; the header frosted. Buttons a little softer to match */
+:root { --gl-r: 18px; --gl-in: 12px; }
+html body main :is(section.section, section.ww, section.shelves, section.next-up):not(.navy):not(.on-dark):not(.has-img):not(.band) {
+  background-image: radial-gradient(36% 30% at 12% 28%, rgba(169, 199, 159, 0.2), transparent 72%), radial-gradient(34% 30% at 90% 72%, rgba(186, 212, 222, 0.24), transparent 72%), radial-gradient(28% 24% at 55% 50%, rgba(255, 255, 255, 0.6), transparent 70%);
+}
+
+html body main :is(.pcar .pc-card, .ww .ww-stage .ww-cards > .ww-card, .ind-card, .proj-card:not(.dev), form.form, ol.unlock.tiles > li) {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.52)) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(1.5); backdrop-filter: blur(20px) saturate(1.5);
+  border: 1px solid rgba(255, 255, 255, 0.92) !important;
+  border-radius: var(--gl-r) !important;
+  box-shadow: 0 0 0 1px rgba(19, 40, 19, 0.06), 0 2px 4px rgba(19, 40, 19, 0.03), 0 30px 60px -36px rgba(30, 60, 30, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+  overflow: hidden;
+}
+/* photographs in a bezel */
+html body main :is(.pcar .pc-card, .ww .ww-stage .ww-cards > .ww-card, .proj-card:not(.dev)) { padding: 8px !important; }
+html body main :is(.pcar .pc-card .pc-img, .ww .ww-card .ww-img, .proj-card .pj-img) { border-radius: var(--gl-in) !important; overflow: hidden; isolation: isolate; }
+html body main :is(.pcar .pc-card .pc-img, .ww .ww-card .ww-img, .proj-card .pj-img) img { border-radius: 0 !important; outline: 0 !important; }
+html body main .proj-card .pj-img.pj-tri { background: transparent !important; gap: 6px !important; }
+html body main .proj-card .pj-img.pj-tri img { border-radius: 8px !important; }
+html body main .proj-card .pj-img.pj-tri { border-radius: 0 !important; }
+
+/* the four groups on the farm page: separate panes rather than one ruled grid */
+html body main ol.unlock.tiles { gap: 14px !important; border: 0 !important; }
+html body main ol.unlock.tiles > li { border-right: 1px solid rgba(255, 255, 255, 0.92) !important; border-bottom: 1px solid rgba(255, 255, 255, 0.92) !important; }
+@media (hover: hover) { html body main ol.unlock.tiles > li:hover { background: linear-gradient(155deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.7)) !important; box-shadow: 0 0 0 1px rgba(19, 40, 19, 0.08), 0 36px 64px -34px rgba(30, 60, 30, 0.4), inset 0 1px 0 #fff !important; } }
+html body main ol.unlock.tiles > li .n { border-radius: 999px; }
+
+/* smoked glass on dark grounds */
+html body :is(.cta-end .cb-glass, main .proj-card.dev) {
+  background: linear-gradient(160deg, rgba(34, 34, 34, 0.62), rgba(12, 12, 12, 0.5)) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(1.4) !important; backdrop-filter: blur(22px) saturate(1.4) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: var(--gl-r) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 40px 80px -44px rgba(0, 0, 0, 0.75) !important;
+}
+html body main .proj-card.dev { background: linear-gradient(160deg, #222 0%, #131313 100%) !important; padding: 8px !important; }
+
+/* header frosted */
+html body .site-header { background: rgba(255, 255, 255, 0.74) !important; -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6); }
+html body main .subnav { background: rgba(255, 255, 255, 0.8) !important; -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6); }
+
+/* softer controls to sit with the glass */
+html body :is(.btn, .site-header .btn, .cta-end .cb-glass .actions .btn) { border-radius: 10px !important; }
+html body .float-cta { border-radius: 12px !important; overflow: hidden; }
+html body .to-top { border-radius: 12px !important; background: rgba(255, 255, 255, 0.72); -webkit-backdrop-filter: blur(16px) saturate(1.5); backdrop-filter: blur(16px) saturate(1.5); border-color: rgba(255, 255, 255, 0.9); box-shadow: 0 0 0 1px rgba(19, 40, 19, 0.08), 0 16px 32px -18px rgba(30, 60, 30, 0.4); }
+html body .next-up .go { border-radius: 14px !important; }
+html body .hchip { border-radius: 8px; }
+html body main :is(section.section, section.ww, section.shelves, section.next-up):not(.navy):not(.on-dark):not(.has-img):not(.band) {
+  background-image: radial-gradient(38% 32% at 12% 30%, rgba(169, 199, 159, 0.3), transparent 72%), radial-gradient(36% 32% at 90% 70%, rgba(186, 212, 222, 0.34), transparent 72%), radial-gradient(28% 24% at 55% 50%, rgba(255, 255, 255, 0.6), transparent 70%);
+}
