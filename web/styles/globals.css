@@ -8566,7 +8566,7 @@ html body .cta-full .cb-bg { transform: none !important; inset: 0 !important; }
 html body main :is(.proj-card, .card, .market, .buyer-card, .supply-contact, .story-media, .fs-ph, .fs-community, .unlock li, .form, .press-card):not(.press li *) { box-shadow: inset 0 0 0 1px rgba(19, 19, 19, 0.1) !important; }
 html body main :is(.opr, .pk-panel, .cb-glass, .sh-scroll, .rg-row, .gx-plate) { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14) !important; }
 html body :is(main, footer) :is(.btn-primary, .sec-next, .how-ico, .jr-therm, .rg-ph, .map span, .pk-list button, .ppl-pic) { box-shadow: none !important; }
-html body main .pk-list button[aria-selected="true"] { box-shadow: inset 3px 0 0 #a9c79f !important; }
+html body main .pk-list button[aria-selected="true"] { box-shadow: none !important; }
 html body main .page > section:not(.same-bg) { box-shadow: none !important; }
 html body main .page > section.same-bg.same-bg { box-shadow: inset 0 1px 0 rgba(19, 19, 19, 0.1) !important; }
 html body main .page > section.same-bg.on-dark.on-dark { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12) !important; }
@@ -8870,7 +8870,7 @@ html body .il-axis { display: flex; justify-content: space-between; margin-top: 
 html body .pl-steps[data-steps] { position: relative; }
 html body .pl-steps[data-steps].live::after { content: ''; position: absolute; left: 0; top: -1px; height: 2px; width: calc(var(--sp, 1) * 100%); background: #2f5d2a; pointer-events: none; }
 html body .pl-steps[data-steps].live > li { transition: opacity 0.5s ease; }
-html body .pl-steps[data-steps].live > li:not(.on) { opacity: 0.32; }
+html body .pl-steps[data-steps].live > li:not(.on) { opacity: 1; }
 html body .pl-steps[data-steps].live > li .pl-n { transition: color 0.4s ease; }
 html body .pl-steps[data-steps].live > li.on .pl-n { color: #2f5d2a; }
 @media (max-width: 860px) {
@@ -9283,7 +9283,7 @@ html body .pstage.live .proof-panel .pp-nums .item.reveal.on > * { translate: 0 
 /* 341 — the four ways as a carousel on wide screens: about two and a half cards in view, the track sliding one card at a time with the scroll */
 @media (min-width: 861px) {
   html body .ww { overflow-x: clip; }
-  html body .ww .ww-stage .ww-cards { display: flex !important; gap: 32px !important; grid-template-columns: none !important; --cw: calc((100% - 64px) / 2.4); translate: calc(min(var(--a, 0), 1.6) * -1 * (var(--cw) + 32px)) 0 !important; transition: translate 0.95s cubic-bezier(0.65, 0, 0.35, 1) !important; }
+  html body .ww .ww-stage .ww-cards { display: flex !important; gap: 32px !important; grid-template-columns: none !important; --cw: calc((100% - 64px) / 2.4);  }
   html body .ww .ww-stage .ww-cards > .ww-card { flex: 0 0 var(--cw) !important; width: auto !important; max-width: none !important; min-width: 0 !important; }
 }
 @media (min-width: 861px) and (prefers-reduced-motion: reduce) { html body .ww .ww-stage .ww-cards { transition: none !important; } }
@@ -9474,3 +9474,70 @@ html body .pcar .pc-body .pp-d { font-family: Inter, system-ui, sans-serif !impo
 }
 html.pc-on .sec-index { opacity: 0 !important; pointer-events: none !important; }
 html body .pcar .pc-card[data-i="0"] .pp-top { display: none !important; }
+@media (min-width: 861px) { html body .ww .ww-stage { overflow-x: clip !important; } }
+/* 353: on a dark ground or a photograph the call to action turns white, with ink type */
+html body .btn.btn-primary.on-dark, html body header .btn.btn-primary.on-dark, html body .float-cta.on-dark, html body .rb-btn.on-dark { background: #fff !important; color: #131313 !important; border-color: #fff !important; }
+html body .btn.btn-primary.on-dark:is(:hover, :focus-visible), html body .float-cta.on-dark:is(:hover, :focus-visible), html body .rb-btn.on-dark:is(:hover, :focus-visible) { background: #f4f4f2 !important; color: #131313 !important; border-color: #f4f4f2 !important; }
+html body .float-cta { transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease, opacity 0.4s ease, translate 0.4s ease !important; }
+/* 354: About method, room between the node, the drawing and the words, and a gutter on each column */
+@media (min-width: 861px) {
+  html body .how-steps ol > li { padding-right: clamp(24px, 2.6vw, 44px) !important; }
+  html body .how-steps .how-art { margin-top: 30px !important; margin-bottom: 4px !important; }
+  html body .how-steps li h3 { margin-top: 22px !important; margin-bottom: 14px !important; font-size: clamp(26px, 2.1vw, 34px) !important; line-height: 1.12 !important; }
+  html body .how-steps li p { max-width: 30ch !important; }
+}
+/* 355: hover, one easing for everything, transform and colour only */
+:root { --hover-ease: cubic-bezier(0.22, 0.61, 0.36, 1); }
+html body :is(.btn, .float-cta, .rb-btn, .ww-cta, .clink, .rb-link, .fn-link) svg { transition: transform 0.45s var(--hover-ease) !important; }
+html body :is(.btn, .float-cta, .rb-btn) { transition: background-color 0.35s var(--hover-ease), color 0.35s var(--hover-ease), border-color 0.35s var(--hover-ease), opacity 0.4s ease, translate 0.4s ease !important; }
+@media (hover: hover) and (pointer: fine) {
+  html body :is(.btn, .float-cta, .rb-btn, .ww-cta, .clink, .rb-link, .fn-link):hover svg { transform: translateX(4px); }
+  html body :is(.how-steps ol > li, .pl-steps > li, #timeline li) :is(.how-num, .pl-n, .n, b:first-child) { transition: transform 0.45s var(--hover-ease), background-color 0.35s var(--hover-ease) !important; }
+  html body :is(.how-steps ol > li, .pl-steps > li):hover :is(.how-num, .pl-n) { background: #131313 !important; }
+  html body .how-steps .how-art, html body .ww-ico { display: inline-block; transition: transform 0.5s var(--hover-ease) !important; }
+  html body .how-steps ol > li:hover .how-art, html body .ww-card:hover .ww-ico { transform: translateY(-4px); }
+  html body :is(.how-steps li h3, .pl-steps li h3, .pl-steps li strong) { transition: color 0.35s var(--hover-ease); }
+  html body :is(.how-steps ol > li, .pl-steps > li):hover :is(h3, strong) { color: var(--accent) !important; }
+  html body .ww .ww-card { transition: border-color 0.4s var(--hover-ease), opacity 0.4s var(--hover-ease) !important; }
+  html body .ww .ww-card:hover { border-color: rgba(19, 19, 19, 0.32) !important; }
+  html body .pc-img img, html body .pf-media img { transition: transform 1.1s var(--hover-ease) !important; }
+  html body .pc-card:hover .pc-img img, html body .pf:hover .pf-media img { transform: scale(1.03); }
+  html body .pc-img, html body .pf-media { overflow: hidden; }
+}
+
+/* 356: steps not yet reached stay solid: a grey node, ink words */
+html body #main .pl-steps.pl-plain[data-steps].live > li:not(.on) .pl-n { background: #e4e3df !important; color: #6b6b6b !important; }
+html body #main .pl-steps.pl-plain > li :is(h3, .pl-note) { opacity: 1 !important; }
+html body #main .pl-steps.pl-plain[data-steps].live > li .pl-n { transition: background-color 0.5s var(--hover-ease, ease), color 0.5s var(--hover-ease, ease) !important; }
+/* 357: the partner picker held in the middle of the screen, for a shorter scroll, and no strip on the chosen row */
+@media (min-width: 861px) and (prefers-reduced-motion: no-preference) {
+  html body .pk-scroll { height: 200vh !important; }
+  html body .pk-scroll > .pk { top: calc(var(--header, 85px) + 24px) !important; min-height: calc(100vh - var(--header, 85px) - 48px); align-items: center !important; align-content: center !important; }
+}
+html body main .pk-list button[aria-selected="true"] { border-left: 0 !important; }
+html body main .pk-list button[aria-selected="true"]::before, html body main .pk-list button[aria-selected="true"]::after { display: none !important; }
+/* 358: arrow buttons square and quiet: a hairline, the fill fades in on hover, the arrow nudges; no circle growing out */
+html body :is(.next-up .go, .press-card .go, .fc-go, .rp-btn, .ww-arrow) { border-radius: 0 !important; background: transparent !important; color: #131313 !important; border: 1px solid rgba(19, 19, 19, 0.22) !important; box-shadow: none !important; transition: background-color 0.45s var(--hover-ease, ease), color 0.45s var(--hover-ease, ease), border-color 0.45s var(--hover-ease, ease) !important; }
+html body .next-up .go::before { display: none !important; }
+html body :is(.next-up .go, .press-card .go, .fc-go, .rp-btn, .ww-arrow) svg { transition: transform 0.45s var(--hover-ease, ease) !important; }
+@media (hover: hover) and (pointer: fine) {
+  html body :is(.next-up:hover .go, .press-card:hover .go, .fc-go:hover, a:hover .fc-go, .rp-btn:hover, .ww-arrow:hover) { background: #131313 !important; color: #fff !important; border-color: #131313 !important; }
+  html body :is(.next-up:hover .go, .press-card:hover .go, a:hover .fc-go, .ww-arrow:hover) svg { transform: translateX(3px); }
+}
+html body .sec-next { border-radius: 0 !important; }
+@media (min-width: 861px) and (prefers-reduced-motion: no-preference) { html body .pk-scroll > .pk { margin-top: 0 !important; } html body .pk-scroll { margin-top: clamp(24px, 3vw, 40px); } }
+html body main .pk-panel .btn.btn-primary { background: #fff !important; color: #131313 !important; border-color: #fff !important; } html body main .pk-panel .btn.btn-primary:is(:hover,:focus-visible) { background: #f4f4f2 !important; border-color: #f4f4f2 !important; color: #131313 !important; }
+/* 359: the lettuce table as a modern chart: inner padding, sans labels, hairlines, the photograph framed above */
+html body .jr-fresh { background: #f4f4f2 !important; padding: 0 0 clamp(24px, 2.6vw, 36px) !important; }
+html body .jr-fresh .jf2 { margin: 0 clamp(24px, 3vw, 44px) !important; margin-top: clamp(24px, 2.6vw, 36px) !important; border-top: 0 !important; border-bottom: 1px solid rgba(19, 19, 19, 0.14) !important; padding-bottom: 40px !important; }
+html body .jr-fresh .jf2-head { border-bottom: 1px solid rgba(19, 19, 19, 0.14) !important; padding: 0 0 12px !important; }
+html body .jr-fresh .jf2-head span, html body .jr-fresh .jf2-head > span:last-child { font: 600 10.5px/1.3 var(--font, Inter), system-ui, sans-serif !important; font-style: normal !important; letter-spacing: 0.14em !important; text-transform: uppercase !important; color: #6b6b6b !important; }
+html body .jr-fresh .jf2-row:not(.jf2-head) { padding: 16px 0 !important; border-bottom: 1px solid rgba(19, 19, 19, 0.06) !important; }
+html body .jr-fresh .jf2-row > b { font: 400 22px/1 var(--serif) !important; font-variant-numeric: lining-nums; }
+html body .jr-fresh .jf2-row > span:last-child { font: 500 14px/1.3 var(--font, Inter), system-ui, sans-serif !important; color: #131313; }
+html body .jr-fresh .jf2-bar { background: linear-gradient(90deg, rgba(19, 19, 19, 0.08) 0 1px, transparent 1px) 0 0 / 33.333% 100% repeat-x !important; }
+html body .jr-fresh .jf2-bar i { height: 10px !important; top: 6px !important; }
+html body .jr-fresh .jf2-bar em, html body .jr-fresh .jf2-axis u { font: 500 12px/16px var(--font, Inter), system-ui, sans-serif !important; font-variant-numeric: tabular-nums; color: #6b6b6b !important; }
+html body .jr-fresh .jf2-axis { bottom: 12px !important; }
+html body .jr-fresh .jr-src { padding: 18px clamp(24px, 3vw, 44px) 0 !important; margin: 0 !important; font-size: 14px !important; line-height: 1.55 !important; }
+html body .jr-fresh .jf2 .jf2-row.jf2-head > span[role="columnheader"] { font: 600 10.5px/1.3 var(--font, Inter), system-ui, sans-serif !important; letter-spacing: 0.14em !important; text-transform: uppercase !important; color: #6b6b6b !important; font-style: normal !important; }

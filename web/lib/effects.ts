@@ -274,8 +274,16 @@ export function initEffects(): Cleanup {
         return r.top < vh && r.bottom > 0;
       });
     }
+    /* the floating button turns white wherever it passes over a photograph or a dark ground */
+    let floatDark = false;
+    if (floatCta) {
+      const fr = floatCta.getBoundingClientRect();
+      const under = document.elementsFromPoint(fr.left + fr.width / 2, fr.top + fr.height / 2).find((e) => !floatCta.contains(e));
+      floatDark = !!under && darkGround(under);
+    }
     writes.push(() => {
       bar.style.setProperty('--p', progress);
+      floatCta?.classList.toggle('on-dark', floatDark);
       header?.classList.toggle('is-solid', solid);
       floatCta?.classList.toggle('show', !hasEnquiry && y > vh * 0.9 && !clash);
     });
@@ -835,6 +843,9 @@ export function initEffects(): Cleanup {
     if (r * 0.299 + g * 0.587 + b * 0.114 < 128) s.classList.add('on-dark');
   });
 
+  /* call-to-action buttons on a dark ground or a photograph are white */
+  all('.btn-primary, .rb-btn').forEach((b) => b.classList.toggle('on-dark', b.parentElement ? darkGround(b.parentElement) : false));
+
   const revealEls = all(REVEAL);
   if (reduce || !('IntersectionObserver' in window)) {
     revealEls.forEach((el) => el.classList.add('in'));
@@ -947,4 +958,19 @@ export function initEffects(): Cleanup {
   if (year) year.textContent = String(new Date().getFullYear());
 
   return () => disposers.splice(0).reverse().forEach((d) => d());
+}
+
+/* whether an element sits on a dark ground: the nearest opaque background, or a photograph, decides */
+function darkGround(start: Element): boolean {
+  for (let el: Element | null = start; el && el !== document.documentElement; el = el.parentElement) {
+    if (el.matches('img, video, picture, canvas')) return true;
+    const cs = getComputedStyle(el);
+    if (cs.backgroundImage.includes('url(')) return true;
+    const m = cs.backgroundColor.match(/[\d.]+/g);
+    if (!m) continue;
+    const [r, g, b, a = 1] = m.map(Number);
+    if (a < 0.5) continue;
+    return r * 0.299 + g * 0.587 + b * 0.114 < 128;
+  }
+  return false;
 }

@@ -38,22 +38,23 @@ export function WorkWithUs() {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const wide = window.matchMedia('(min-width: 861px) and (min-height: 560px)');
     let raf = 0, gliding = 0, target = 0, cur = 0;
-    const MAX = 1.6;
     const glide = () => {
       gliding = 0;
       cur += (target - cur) * 0.12;
       if (Math.abs(target - cur) < 0.0005) cur = target;
       const card = track.firstElementChild as HTMLElement | null;
       const step = (card?.offsetWidth ?? 0) + (parseFloat(getComputedStyle(track).columnGap) || 0);
-      track.style.translate = 'none';
-      track.style.transform = `translate3d(${(-Math.min(cur, MAX) * step).toFixed(2)}px, 0, 0)`;
-      const i = Math.round(cur);
-      if (i !== shownRef.current) { shownRef.current = i; setA(i); }
+      /* never past the point where the last card meets the right edge */
+      const room = Math.max(0, track.scrollWidth - track.clientWidth);
+      track.style.setProperty('translate', 'none', 'important');
+      track.style.transform = `translate3d(${(-Math.min(cur * step, room)).toFixed(2)}px, 0, 0)`;
       if (cur !== target) gliding = requestAnimationFrame(glide);
     };
     glideTo.current = (x: number) => {
       if (reduce || !wide.matches) { track.style.transform = ''; track.style.translate = ''; return; }
-      target = x; if (!gliding) gliding = requestAnimationFrame(glide);
+      const i = Math.round(Math.min(n - 1, Math.max(0, x)));
+      if (i !== shownRef.current) { shownRef.current = i; setA(i); }
+      target = i; if (!gliding) gliding = requestAnimationFrame(glide);
     };
     const paint = () => {
       raf = 0;
