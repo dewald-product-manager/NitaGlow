@@ -963,9 +963,15 @@ export function initEffects(): Cleanup {
 /* whether an element sits on a dark ground: the nearest opaque background, or a photograph, decides */
 function darkGround(start: Element): boolean {
   for (let el: Element | null = start; el && el !== document.documentElement; el = el.parentElement) {
-    if (el.matches('img, video, picture, canvas')) return true;
+    if (el.matches('img, video, picture, canvas, .hero, .page-hero.has-img, .cta-end, .navy')) return true;
     const cs = getComputedStyle(el);
     if (cs.backgroundImage.includes('url(')) return true;
+    /* a gradient ground: judged by its first colour */
+    const gm = cs.backgroundImage.match(/rgba?\(([^)]+)\)/);
+    if (gm) {
+      const [gr, gg, gb, ga = 1] = gm[1].split(',').map((v) => parseFloat(v));
+      if (ga >= 0.5) return gr * 0.299 + gg * 0.587 + gb * 0.114 < 128;
+    }
     const m = cs.backgroundColor.match(/[\d.]+/g);
     if (!m) continue;
     const [r, g, b, a = 1] = m.map(Number);

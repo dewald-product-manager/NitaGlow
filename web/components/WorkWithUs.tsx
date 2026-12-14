@@ -43,7 +43,7 @@ export function WorkWithUs() {
     let raf = 0, gliding = 0, target = 0, cur = 0;
     const glide = () => {
       gliding = 0;
-      cur += (target - cur) * 0.085;
+      cur += (target - cur) * 0.075;
       if (Math.abs(target - cur) < 0.0002) cur = target;
       /* never past the point where the last card meets the right edge */
       const room = Math.max(0, track.scrollWidth - track.clientWidth);

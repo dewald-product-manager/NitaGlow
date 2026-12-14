@@ -18,6 +18,22 @@ export function PartnerPicker() {
   const [on, setOn] = useState(0);
   const w = WAYS[on];
   const wrap = useRef<HTMLDivElement>(null);
+  const list = useRef<HTMLDivElement>(null);
+  /* one dark block slides from row to row, rather than each row switching on and off */
+  useEffect(() => {
+    const el = list.current; if (!el) return;
+    const place = () => {
+      const b = el.querySelectorAll<HTMLElement>('button')[on];
+      if (!b) return;
+      el.style.setProperty('--ind-y', `${b.offsetTop}px`);
+      el.style.setProperty('--ind-h', `${b.offsetHeight}px`);
+      el.style.setProperty('--ind-x', `${b.offsetLeft}px`);
+      el.style.setProperty('--ind-w', `${b.offsetWidth}px`);
+    };
+    place();
+    window.addEventListener('resize', place);
+    return () => window.removeEventListener('resize', place);
+  }, [on]);
   /* on wide screens the section holds while the reader scrolls through the four ways, one after another */
   useEffect(() => {
     const el = wrap.current; if (!el) return;
@@ -37,7 +53,8 @@ export function PartnerPicker() {
   return (
     <div className="pk-scroll" ref={wrap}>
     <div className="pk reveal" style={{ '--tone': w.tone } as CSSProperties}>
-      <div className="pk-list" role="tablist" aria-label="Who you are">
+      <div className="pk-list" role="tablist" aria-label="Who you are" ref={list}>
+        <span className="pk-ind" aria-hidden="true" />
         {WAYS.map((x, i) => (
           <button key={x.as} type="button" role="tab" id={`pk-${x.as}`} aria-selected={on === i} aria-controls="pk-panel" tabIndex={on === i ? 0 : -1} style={{ '--t': x.tone } as CSSProperties}
             onClick={() => setOn(i)}

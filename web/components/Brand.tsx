@@ -10,9 +10,9 @@
  */
 export function OribiMark({ className = '' }: { className?: string }) {
   return (
-    <svg className={`oribi-mark ${className}`.trim()} viewBox="3 3 114 114" aria-hidden="true" focusable="false">
-      <path fill="currentColor" d="M116.82 64.5A57 57 0 1 1 55.5 3.18L55.52 30.34A30 30 0 1 0 89.66 64.48Z" />
-      <path className="om-q" d="M64.5 3.18A57 57 0 0 1 116.82 55.5L89.66 55.52A30 30 0 0 0 64.48 30.34Z" />
+    <svg className={`oribi-mark ${className}`.trim()} viewBox="3 0.2 117 117" aria-hidden="true" focusable="false">
+      <path fill="currentColor" d="M116.89 63.5A57 57 0 1 1 56.5 3.11L56.51 25.17A35 35 0 1 0 94.83 63.49Z" />
+      <path className="om-q" d="M66.33 0.28A57 57 0 0 1 119.72 53.67L97.65 53.68A35 35 0 0 0 66.32 22.35Z" />
     </svg>
   );
 }

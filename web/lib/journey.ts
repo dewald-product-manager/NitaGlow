@@ -513,11 +513,19 @@ export function initProofCarousel(reduce: boolean): Cleanup {
   let target = 0, cur = 0, gliding = 0;
   const glide = () => {
     gliding = 0;
-    cur += (target - cur) * 0.12;
-    if (Math.abs(target - cur) < 0.0005) cur = target;
+    cur += (target - cur) * 0.075;
+    if (Math.abs(target - cur) < 0.0002) cur = target;
     const card = cards[0];
     const step = card.offsetWidth + (parseFloat(getComputedStyle(track).columnGap) || 0);
     track.style.transform = `translate3d(${(-cur * step).toFixed(2)}px, 0, 0)`;
+    /* each card brightens as it nears the middle and its photograph drifts a little against the card */
+    cards.forEach((el, i) => {
+      const d = i - cur;
+      el.style.setProperty('opacity', (1 - Math.min(1, Math.abs(d)) * 0.5).toFixed(3), 'important');
+      const img = el.querySelector<HTMLElement>('.pc-img img');
+      if (img) img.style.transform = `translate3d(${(Math.max(-1, Math.min(1, d)) * -4).toFixed(2)}%, 0, 0) scale(1.1)`;
+    });
+    bar?.style.setProperty('--rp', (cur / (total - 1)).toFixed(4));
     const c = Math.round(cur);
     if (c !== shown) show(c);
     if (cur !== target) gliding = requestAnimationFrame(glide);
@@ -526,6 +534,7 @@ export function initProofCarousel(reduce: boolean): Cleanup {
     raf = 0;
     if (reduce || !wide.matches) {
       root.classList.remove('live'); track.style.transform = '';
+      cards.forEach((c) => { c.style.removeProperty('opacity'); const img = c.querySelector<HTMLElement>('.pc-img img'); if (img) img.style.transform = ''; });
       cards.forEach((c) => { c.classList.add('on'); c.querySelector('.item')?.classList.add('on'); });
       return;
     }
@@ -534,7 +543,6 @@ export function initProofCarousel(reduce: boolean): Cleanup {
     const top = parseFloat(getComputedStyle(pin).top) || 0;
     const span = Math.max(1, r.height - pin.offsetHeight);
     const t = Math.min(1, Math.max(0, (top - r.top) / span));
-    bar?.style.setProperty('--rp', t.toFixed(4));
     document.documentElement.classList.toggle('pc-on', r.top < window.innerHeight * 0.5 && r.bottom > window.innerHeight * 0.5);
     /* a short hold on the first and last card, a smooth run between them */
     target = Math.min(1, Math.max(0, (t - 0.06) / 0.82)) * (total - 1);
@@ -550,6 +558,7 @@ export function initProofCarousel(reduce: boolean): Cleanup {
     cancelAnimationFrame(raf);
     cancelAnimationFrame(gliding);
     root.classList.remove('live');
+    cards.forEach((el) => { el.style.removeProperty('opacity'); const img = el.querySelector<HTMLElement>('.pc-img img'); if (img) img.style.transform = ''; });
     document.documentElement.classList.remove('pc-on');
     track.style.transform = '';
   };

@@ -9294,7 +9294,7 @@ html body .wordmark .wm-mark { width: 0.86em !important; height: 0.86em !importa
 /* 343 — the four ways hold while the cards run past: in from the right, one card at a time, out to the left; no hover shadow */
 html body .ww .ww-card, html body .ww .ww-card:hover, html body .ww .ww-card.on { box-shadow: none !important; }
 @media (min-width: 861px) and (min-height: 560px) and (prefers-reduced-motion: no-preference) {
-  html body .ww .ww-pin::after { content: ""; display: block; height: 150vh; }
+  html body .ww .ww-pin::after { content: ""; display: block; height: 220vh; }
   html body .ww .ww-sticky { position: sticky; top: max(calc(var(--header, 85px) + 24px), calc(50vh - 260px)); }
   html body .ww .ww-stage .ww-cards { will-change: translate; }
 }
@@ -9500,8 +9500,8 @@ html body :is(.btn, .float-cta, .rb-btn) { transition: background-color 0.35s va
   html body :is(.how-steps ol > li, .pl-steps > li):hover :is(h3, strong) { color: var(--accent) !important; }
   html body .ww .ww-card { transition: border-color 0.4s var(--hover-ease), opacity 0.4s var(--hover-ease) !important; }
   html body .ww .ww-card:hover { border-color: rgba(19, 19, 19, 0.32) !important; }
-  html body .pc-img img, html body .pf-media img { transition: transform 1.1s var(--hover-ease) !important; }
-  html body .pc-card:hover .pc-img img, html body .pf:hover .pf-media img { transform: scale(1.03); }
+  html body .pf-media img { transition: transform 1.1s var(--hover-ease) !important; }
+  html body .pf:hover .pf-media img { transform: scale(1.03); }
   html body .pc-img, html body .pf-media { overflow: hidden; }
 }
 
@@ -9587,3 +9587,51 @@ html body .ind-line .il-axis span { font: 400 12px/1 var(--font, Inter), system-
 html body .ind-line .il-base { stroke: rgba(19, 19, 19, 0.14) !important; }
 html body .viz.stepline .s-pt.last b { translate: calc(-100% + 6px) 0 !important; left: 0 !important; } html body .viz.stepline .s-plot { margin-top: 36px !important; } html body .viz.stepline .s-pt.first b { translate: -6px 0 !important; left: 0 !important; }
 html body .viz.stepline .s-pt b { right: auto !important; width: auto !important; }
+
+@media (min-width: 861px) { html body .pcar.live .pc-card { transition: none !important; } html body .pcar.live .pc-img img { transition: none !important; will-change: transform; } html body .pcar.live .pc-track { will-change: transform; } html body .pcar .pc-bar i { transition: none !important; } }
+/* 363: call to action hover: a fill sweeps in from the left, the arrow slides on; green sweeps to ink, white to green */
+html body :is(header, main, footer, .dm-foot) .btn.btn-primary, html body main form.form .btn-primary, html body .float-cta, html body .rb-btn {
+  background-image: linear-gradient(#131313, #131313) !important; background-repeat: no-repeat !important; background-position: left center !important; background-size: 0% 100% !important;
+  transition: background-size 0.55s cubic-bezier(0.65, 0, 0.35, 1), background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease, opacity 0.4s ease, translate 0.4s ease !important;
+}
+html body :is(header, main, footer, .dm-foot) .btn.btn-primary:is(:hover, :focus-visible), html body main form.form .btn-primary:is(:hover, :focus-visible), html body .float-cta:is(:hover, :focus-visible), html body .rb-btn:is(:hover, :focus-visible) { background-color: var(--accent) !important; background-size: 100% 100% !important; border-color: #131313 !important; color: #fff !important; }
+html body :is(.btn.btn-primary, .float-cta, .rb-btn, main .pk-panel .btn.btn-primary).on-dark, html body main .pk-panel .btn.btn-primary { background-image: linear-gradient(var(--accent), var(--accent)) !important; }
+html body :is(.btn.btn-primary, .float-cta, .rb-btn).on-dark:is(:hover, :focus-visible), html body main .pk-panel .btn.btn-primary:is(:hover, :focus-visible) { background-color: #fff !important; background-size: 100% 100% !important; border-color: var(--accent) !important; color: #fff !important; }
+html body .float-cta.on-dark:is(:hover, :focus-visible) .fc-text, html body .float-cta.on-dark:is(:hover, :focus-visible) .fc-go { color: #fff !important; }
+html body :is(header, main, footer, .dm-foot) :is(a, button).btn.btn-ghost { background-image: linear-gradient(#131313, #131313) !important; background-repeat: no-repeat !important; background-position: left center !important; background-size: 0% 100% !important; transition: background-size 0.55s cubic-bezier(0.65, 0, 0.35, 1), color 0.4s ease, border-color 0.4s ease !important; }
+html body :is(header, main, footer, .dm-foot) :is(a, button).btn.btn-ghost:is(:hover, :focus-visible) { background-size: 100% 100% !important; background-color: transparent !important; color: #fff !important; }
+html body :is(.cta-end, .navy, .ft, footer, .hero, .dm-foot, [class*="dark"], .page-hero.has-img) :is(a, button).btn.btn-ghost { background-image: linear-gradient(#fff, #fff) !important; }
+html body :is(.cta-end, .navy, .ft, footer, .hero, .dm-foot, [class*="dark"], .page-hero.has-img) :is(a, button).btn.btn-ghost:is(:hover, :focus-visible) { color: #131313 !important; border-color: #fff !important; }
+html body :is(.btn, .float-cta, .rb-btn):active { transform: translateY(1px); }
+@media (prefers-reduced-motion: reduce) { html body :is(.btn, .float-cta, .rb-btn) { transition: none !important; } }
+/* 364: the arrow slides on, it never leaves and comes back */
+html body :is(.btn, .float-cta, .rb-btn, .next-up a, .ww-cta, .clink, .rb-link, .fn-link) svg { animation: none !important; }
+/* the sweep holds against the older hover rules */
+html body :is(header, main, footer, .dm-foot) :is(a, button).btn.btn-primary:is(:hover, :focus-visible) { background-image: linear-gradient(#131313, #131313) !important; background-size: 100% 100% !important; background-repeat: no-repeat !important; background-color: var(--accent) !important; color: #fff !important; }
+html body :is(header, main, footer, .dm-foot) :is(a, button).btn.btn-primary.on-dark:is(:hover, :focus-visible), html body main .pk-panel :is(a, button).btn.btn-primary:is(:hover, :focus-visible) { background-image: linear-gradient(var(--accent), var(--accent)) !important; background-color: #fff !important; border-color: var(--accent) !important; color: #fff !important; }
+html body .float-cta:is(:hover, :focus-visible) { background-image: linear-gradient(#131313, #131313) !important; background-size: 100% 100% !important; }
+html body .float-cta.on-dark:is(:hover, :focus-visible) { background-image: linear-gradient(var(--accent), var(--accent)) !important; background-color: #fff !important; }
+/* outlined buttons on the dark editorial heroes */
+html body .hero-ed :is(a, button).btn.btn-ghost { color: #fff !important; border-color: rgba(255, 255, 255, 0.7) !important; background-image: linear-gradient(#fff, #fff) !important; }
+html body .hero-ed :is(a, button).btn.btn-ghost:is(:hover, :focus-visible) { color: #131313 !important; border-color: #fff !important; }
+/* square arrow buttons: the ink sweeps in from the left and the arrow slides on */
+html body :is(.next-up .go, .press-card .go, .rp-btn, .ww-arrow) { background-image: linear-gradient(#131313, #131313) !important; background-repeat: no-repeat !important; background-position: left center !important; background-size: 0% 100% !important; transition: background-size 0.55s cubic-bezier(0.65, 0, 0.35, 1), color 0.4s ease 0.08s, border-color 0.4s ease !important; }
+@media (hover: hover) and (pointer: fine) {
+  html body :is(.next-up:hover .go, .next-up a:hover .go, .press-card:hover .go, .rp-btn:hover, .ww-arrow:hover) { background-color: transparent !important; background-size: 100% 100% !important; color: #fff !important; border-color: #131313 !important; }
+}
+html body :is(header, main, footer, .dm-foot) :is(a, button).btn, html body .float-cta, html body .rb-btn, html body .float-cta :is(.fc-text, .fc-go) { transition: background-size 0.55s cubic-bezier(0.65, 0, 0.35, 1), background-color 0.4s ease, color 0.25s ease 0.2s, border-color 0.4s ease, opacity 0.4s ease, translate 0.4s ease !important; }
+/* 365: the partner picker, one dark block slides between the rows */
+html body main .pk-list { position: relative; }
+html body main .pk-list .pk-ind { position: absolute; left: 0; right: 0; top: 0; height: var(--ind-h, 0); transform: translate3d(0, var(--ind-y, 0), 0); background: #171717; z-index: 0; pointer-events: none; transition: transform 0.7s cubic-bezier(0.65, 0, 0.35, 1), height 0.7s cubic-bezier(0.65, 0, 0.35, 1); }
+html body main .pk-list button { position: relative; z-index: 1; }
+html body main .pk-list button[aria-selected="true"] { background: transparent !important; translate: 0 0 !important; box-shadow: none !important; }
+html body main .pk-list button { transition: color 0.4s ease 0.15s, translate 0.6s ease !important; }
+html body main .pk-list button :is(.pk-name, .pk-go, .pk-ico) { transition: color 0.4s ease 0.15s, border-color 0.4s ease 0.15s, background-color 0.4s ease 0.15s !important; }
+@media (prefers-reduced-motion: reduce) { html body main .pk-list .pk-ind { transition: none; } }
+html body main .pk-list .pk-ind { right: auto; width: var(--ind-w, 100%); transform: translate3d(var(--ind-x, 0), var(--ind-y, 0), 0); transition: transform 0.7s cubic-bezier(0.65, 0, 0.35, 1), height 0.7s cubic-bezier(0.65, 0, 0.35, 1), width 0.7s cubic-bezier(0.65, 0, 0.35, 1); }
+html body main .pk-panel a.btn.btn-primary { background-color: #fff !important; background-image: linear-gradient(var(--accent), var(--accent)) !important; background-repeat: no-repeat !important; background-position: left center !important; background-size: 0% 100% !important; color: #131313 !important; border-color: #fff !important; }
+html body main .pk-panel a.btn.btn-primary:is(:hover, :focus-visible) { background-size: 100% 100% !important; color: #fff !important; border-color: var(--accent) !important; }
+@media (hover: hover) and (pointer: fine) {
+  html body main :is(.next-up:hover .go, .next-up a:hover .go, .press-card:hover .go, .rp-btn:hover, .ww-arrow:hover).go, html body main :is(.rp-btn, .ww-arrow):hover { background-image: linear-gradient(#131313, #131313) !important; background-repeat: no-repeat !important; background-position: left center !important; background-size: 100% 100% !important; background-color: transparent !important; color: #fff !important; }
+}
+html body .wordmark .wm-mark { width: 0.9em !important; height: 0.9em !important; margin-right: 0.15em !important; vertical-align: -0.09em !important; overflow: visible; } html body .wordmark .wm-word { letter-spacing: 0.015em; }
