@@ -642,7 +642,9 @@ export function initFillText(reduce: boolean): Cleanup {
     const vh = window.innerHeight;
     sets.forEach(({ el, words }) => {
       const r = el.getBoundingClientRect();
-      const p = Math.min(1, Math.max(0, (vh * 0.86 - r.top) / Math.max(1, vh * 0.86 - vh * 0.38 + r.height * 0.4)));
+      /* on a phone the paragraph is fully read by the time it sits in the upper half of the screen */
+      const narrow = window.innerWidth <= 860;
+      const p = Math.min(1, Math.max(0, (vh * 0.9 - r.top) / Math.max(1, narrow ? vh * 0.34 + r.height * 0.2 : vh * 0.86 - vh * 0.38 + r.height * 0.4)));
       const at = p * (words.length + 2);
       words.forEach((w, i) => { w.style.opacity = String(0.18 + 0.82 * Math.min(1, Math.max(0, at - i))); });
     });

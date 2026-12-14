@@ -10096,3 +10096,64 @@ html body .to-top .tt-prog { stroke: #2f5d2a; stroke-width: 2; stroke-linecap: r
 }
 @media (max-width: 860px) { html body .to-top { width: 44px !important; height: 44px !important; } }
 html body button.to-top.to-top.to-top.to-top { border-radius: 50% !important; }
+
+/* 394 — phones: a fuller pass on layout, legibility, contrast and touch */
+/* the fish section opens on a pale photograph: a quiet shade behind its heading and lead */
+html body .fs-lead { position: relative; isolation: isolate; }
+html body .fs-lead::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(180deg, rgba(10, 14, 10, 0.18) 0%, rgba(10, 14, 10, 0.55) 45%, rgba(10, 14, 10, 0.78) 100%); }
+html body .fs-lead .fs-lead-in { position: relative; z-index: 1; }
+html body .fs-lead-in :is(h2, .lead) { text-shadow: 0 1px 18px rgba(0, 0, 0, 0.25); }
+
+@media (max-width: 860px) {
+  /* the foot of the screen: the call to action stops short and the back-to-top circle sits beside it, on one line */
+  html body .float-cta { right: 70px !important; }
+  html body button.to-top.to-top { right: 12px !important; bottom: 16px !important; width: 46px !important; height: 46px !important; }
+
+  /* nothing smaller than legible on a phone */
+  html body :is(.tl-cap, .opr-rail small, .pp-sub, .ne-status, .ne small, .jr-no, .prl-meta, .prl-meta i, .pp2-role) { font-size: 12px !important; }
+  html body :is(.pl-tstat, .hero-stats dt, .cb-k, .gx-k, .fs-k, .opr-live) { font-size: 11.5px !important; letter-spacing: 0.12em !important; }
+  html body .tl small { font-size: 11px !important; }
+
+  /* quieter labels that read too faint */
+  html body .pl-tabs-pic button:not(.on) .pl-tstat { color: #5c5c5c !important; }
+  html body .jr-meta { color: #5c5c5c !important; }
+  html body .note { color: #5c5c5c !important; }
+
+  /* buttons inside cards never run past the card */
+  html body :is(.pk-foot, .pc-card, .ww-card, .card, .proj-card) .btn { max-width: 100%; white-space: normal !important; text-align: left; line-height: 1.25; height: auto !important; min-height: 46px; }
+  html body .pk-foot .btn { width: 100%; justify-content: space-between; }
+
+  /* footer links and small text links get a full finger's height */
+  html body .ft-l { display: inline-flex !important; align-items: center; min-height: 40px; }
+  html body :is(.clink, .ww-cta, a.lg-name) { display: inline-flex; align-items: center; min-height: 44px; }
+
+  /* the home project tabs: a tidy scroller that shows there is more, starting flush with the column */
+  html body main#main .ne-tabs { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-right: calc(-1 * var(--gutter, 20px)); padding-right: var(--gutter, 20px); -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
+  html body main#main .ne-tabs::-webkit-scrollbar { display: none; }
+  html body main#main .ne-tabs button { scroll-snap-align: start; flex: none; padding: 6px 14px 6px 6px !important; font-size: 15px !important; }
+
+  /* the portfolio timeline: a narrower name column, so more of the years fit */
+  html body .tl { --t-name: 112px; }
+  html body .tl .tl-name b, html body .tl .tl-name { font-size: 15px; }
+
+  /* photo tiles with long captions: smaller, calmer captions */
+  html body :is(.photo, figure).sq figcaption, html body .gal figcaption { letter-spacing: 0.08em !important; line-height: 1.25 !important; }
+
+  /* long words never push a column wider than the screen */
+  html body main :is(h1, h2, h3, p, li, figcaption) { overflow-wrap: anywhere; hyphens: auto; }
+  html body main :is(h1, h2) { hyphens: manual; overflow-wrap: break-word; }
+}
+@media (max-width: 380px) {
+  html body .float-cta { font-size: 13px !important; }
+}
+@media (max-width: 860px) {
+  html body :is(.cta-end, .cb-glass) :is(.cb-k, .cb-k.sub) { font-size: 11.5px !important; }
+  html body :is(.sec-label, .ww-label, .ppl-label, .how-label) > span { font-size: 11.5px !important; }
+  html body .site-footer :is(h2, h3, h4, .ft-h) b, html body footer b { font-size: 11px !important; }
+  html body .tabbar span { font-size: 11px !important; }
+  html body .jf2-head span { font-size: 11.5px !important; }
+  html body main a[href^="http"]:not(.btn):not(.prl-a) { padding-block: 6px; display: inline-block; }
+}
+html body .supply-contact .k { color: #2f5d2a !important; }
+html body .pp-viz.split em { color: #3a3a3a !important; }
+html body :is(.chart, .ms-chart, svg) text { fill-opacity: 1; }
