@@ -1,19 +1,18 @@
 /**
  * The Oribi logo: the mark and the wordmark. ORIBI is set in Gloock capitals (layout.tsx loads the five letters), a
- * high-contrast display serif. The mark is the O of that wordmark drawn as a chart, its tallest bar in green. Live text and inline SVG in currentColor, so the lockup turns black or white with its ground and stays crisp
+ * high-contrast display serif. The mark is the O of that wordmark drawn as a donut chart, one share in green. Live text and inline SVG in currentColor, so the lockup turns black or white with its ground and stays crisp
  * at any size.
  */
 
 /**
- * The mark: the O of the wordmark as a chart: a ring open at its foot, with three rising bars cut by the circle, the
- * tallest in green (sage on dark). In the lockup it sits a little larger than the capitals, centred on them.
+ * The mark: the O of the wordmark drawn as a donut chart, three quarters in ink and one share, the upper right quarter, in
+ * green (sage on dark). In the lockup it is set a little taller than the capitals, close against them.
  */
 export function OribiMark({ className = '' }: { className?: string }) {
   return (
-    <svg className={`oribi-mark ${className}`.trim()} viewBox="0 0 120 120" aria-hidden="true" focusable="false">
-      <path fill="currentColor" d="M93 107.7A58 58 0 1 0 27 107.7L27 97.56A50 50 0 1 1 93 97.56Z" />
-      <path fill="currentColor" d="M34 64L48 64L48 116.74A58 58 0 0 1 34 111.85Z M53 47L67 47L67 117.58A58 58 0 0 1 53 117.58Z" />
-      <path className="om-q" d="M72 29L86 29L86 111.85A58 58 0 0 1 72 116.74Z" />
+    <svg className={`oribi-mark ${className}`.trim()} viewBox="3 3 114 114" aria-hidden="true" focusable="false">
+      <path fill="currentColor" d="M116.82 64.5A57 57 0 1 1 55.5 3.18L55.52 30.34A30 30 0 1 0 89.66 64.48Z" />
+      <path className="om-q" d="M64.5 3.18A57 57 0 0 1 116.82 55.5L89.66 55.52A30 30 0 0 0 64.48 30.34Z" />
     </svg>
   );
 }
