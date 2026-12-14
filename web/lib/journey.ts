@@ -517,7 +517,7 @@ function initOneCarousel(root: HTMLElement | null, reduce: boolean): Cleanup {
   let target = 0, cur = 0, gliding = 0;
   const glide = () => {
     gliding = 0;
-    cur += (target - cur) * 0.075;
+    cur += (target - cur) * 0.12;
     if (Math.abs(target - cur) < 0.0002) cur = target;
     const card = cards[0];
     const step = card.offsetWidth + (parseFloat(getComputedStyle(track).columnGap) || 0);

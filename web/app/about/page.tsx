@@ -114,7 +114,7 @@ export default function Page() {
             </article>
           </div>
           <figure className="led-fig reveal">
-            <img src={asset("/assets/img/farm-illustration.webp")} alt="Illustration of the Okahandja farm from the air: rows of solar panels beside the greenhouse bays, water storage under net and packhouse, with bushveld around them" width={1672} height={941} loading="lazy" decoding="async" />
+            <img src={asset("/assets/img/farm-illustration.webp")} alt="Illustration of the Okahandja farm from the air: rows of solar panels beside the greenhouse bays, water storage under net and packhouse, with bushveld around them" width={1912} height={823} loading="lazy" decoding="async" />
             <figcaption>Illustration: the solar field beside the greenhouses at Okahandja</figcaption>
           </figure>
         </div>

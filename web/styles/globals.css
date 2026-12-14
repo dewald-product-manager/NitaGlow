@@ -9725,3 +9725,23 @@ html body .pk-car .pk-nda { font: 400 13px/1.5 var(--font, Inter), sans-serif !i
 @media (max-width: 860px) { html body .pk-car .pk-cols { grid-template-columns: 1fr; } }
 @media (min-width: 861px) { html body .pcar.pk-car.live .pc-body { justify-content: space-between !important; gap: 28px !important; } }
 html body .pk-car .pk-cols { margin-top: 8px !important; }
+/* 370: one soft easing for everything that moves: a long, gentle settle (expo out), reveals a little slower and shorter */
+:root { --ease: cubic-bezier(0.16, 1, 0.3, 1); --hover-ease: cubic-bezier(0.22, 1, 0.36, 1); }
+.js .reveal { translate: 0 22px; transition-duration: 1.2s, 1.2s, 0.7s, 0.7s, 0.5s, 0.5s; }
+html.smooth-wheel { scroll-behavior: auto; }
+html body .ww { overflow-x: clip; }
+
+/* 371 — phones: hero calls to action stacked full width; carousel cards held to the column; the four ways with their photograph; no skip button over the photographs */
+@media (max-width: 560px) {
+  html body .hero .hero-actions { grid-template-columns: minmax(0, 1fr) !important; }
+  html body .hero .hero-actions .btn { width: 100%; }
+}
+@media (max-width: 860px) {
+  html body .pcar .pc-track { grid-template-columns: minmax(0, 1fr) !important; }
+  html body .pcar .pc-card, html body .pcar .pc-body { min-width: 0 !important; max-width: 100%; }
+  html body .sec-next { display: none !important; }
+  html body .ww .ww-card { padding: 0 !important; overflow: hidden; }
+  html body .ww .ww-card .ww-img { display: block; aspect-ratio: 16 / 10; }
+  html body .ww .ww-card .ww-body { padding: 22px 20px 22px; }
+  html body .ww .ww-card .ww-body h3 { margin-top: 4px !important; }
+}

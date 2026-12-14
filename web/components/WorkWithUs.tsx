@@ -11,7 +11,7 @@ const cards = [
   { key: 'investor', img: 'greenhouse-rows', alt: 'Rows of red and green lettuce under cover at the Okahandja farm', short: 'Investors', title: 'Investors', icon: 'funds', tone: '#7c7c7c', href: '/contact?as=investor#enquiry', bring: 'an operating farm you can inspect and a pipeline built on import gaps that have been sized.', look: 'strategic and financial investors for the projects in development.' },
   { key: 'dfi', img: 'team-fish', alt: 'Members of the farm team holding a tilapia from the tanks', short: 'Development finance', title: 'Development finance institutions', icon: 'partners', tone: '#2c2c2c', href: '/contact?as=development-finance#enquiry', bring: 'projects that replace imports, create local jobs and buy from local growers.', look: 'development finance partners for projects in development.' },
   { key: 'grower', img: 'hands-red', alt: 'Hands setting red lettuce seedlings into the growing rafts', short: 'Operators and growers', title: 'Operators and growers', icon: 'grow', tone: '#2f5d2a', href: '/contact?as=grower#enquiry', bring: 'a structured project and a route to market around your crop or your skills.', look: 'growers who can supply the next projects, and operators who can run them.' },
-  { key: 'offtaker', img: 'store-fridge', alt: 'A retail chiller stocked with packed leaves and herbs', short: 'Off-takers', title: 'Off-takers', icon: 'truck', tone: '#a9c79f', href: '/contact?as=off-taker#enquiry', bring: 'local supply on a shorter road, with fresher product and steadier availability.', look: 'retailers, wholesalers and processors who will buy what our projects make.' },
+  { key: 'offtaker', img: 'spinach-shelf', alt: 'A retail shelf stocked with packs of spinach', short: 'Off-takers', title: 'Off-takers', icon: 'truck', tone: '#a9c79f', href: '/contact?as=off-taker#enquiry', bring: 'local supply on a shorter road, with fresher product and steadier availability.', look: 'retailers, wholesalers and processors who will buy what our projects make.' },
 ] as const;
 
 /**
@@ -44,7 +44,7 @@ export function WorkWithUs() {
     let raf = 0, gliding = 0, target = 0, cur = 0;
     const glide = () => {
       gliding = 0;
-      cur += (target - cur) * 0.075;
+      cur += (target - cur) * 0.12;
       if (Math.abs(target - cur) < 0.0002) cur = target;
       const first = track.firstElementChild as HTMLElement | null;
       const step = (first?.offsetWidth ?? 0) + (parseFloat(getComputedStyle(track).columnGap) || 0);
@@ -56,7 +56,9 @@ export function WorkWithUs() {
       /* like the proof: each card brightens as it nears the front, its photograph drifting a little */
       Array.from(track.children).forEach((li, i) => {
         const d = i - cur * (n - 1);
-        (li as HTMLElement).style.setProperty('opacity', (1 - Math.min(1, Math.abs(d)) * 0.5).toFixed(3), 'important');
+        /* at either end of the row the neighbour fades almost away, so the section lets go clean */
+        const at = cur * (n - 1), edge = Math.min(1, Math.min(at, n - 1 - at) + 0.15);
+        (li as HTMLElement).style.setProperty('opacity', (1 - Math.min(1, Math.abs(d)) * (0.5 + 0.45 * (1 - edge))).toFixed(3), 'important');
         const img = li.querySelector<HTMLElement>('.ww-img img');
         if (img) img.style.transform = `translate3d(${(Math.max(-1, Math.min(1, d)) * -4).toFixed(2)}%, 0, 0) scale(1.1)`;
       });
@@ -76,13 +78,14 @@ export function WorkWithUs() {
       const top = parseFloat(getComputedStyle(sticky).top) || 0;
       const span = Math.max(1, r.height - sticky.offsetHeight);
       const t = Math.min(1, Math.max(0, (top - r.top) / span));
+      document.documentElement.classList.toggle('pc-on', r.top < window.innerHeight * 0.5 && r.bottom > window.innerHeight * 0.5);
       glideTo.current(Math.min(1, Math.max(0, (t - 0.06) / 0.8)) * (n - 1));
     };
     const ask = () => { if (!raf) raf = requestAnimationFrame(paint); };
     window.addEventListener('scroll', ask, { passive: true });
     window.addEventListener('resize', ask);
     ask();
-    return () => { window.removeEventListener('scroll', ask); window.removeEventListener('resize', ask); cancelAnimationFrame(raf); cancelAnimationFrame(gliding); };
+    return () => { document.documentElement.classList.remove('pc-on'); window.removeEventListener('scroll', ask); window.removeEventListener('resize', ask); cancelAnimationFrame(raf); cancelAnimationFrame(gliding); };
   }, [n]);
   /* a step chosen by hand glides there too */
   useEffect(() => { if (a !== shownRef.current) { shownRef.current = a; glideTo.current(a); } }, [a]);
