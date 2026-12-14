@@ -9517,12 +9517,12 @@ html body #main .pl-steps.pl-plain[data-steps].live > li .pl-n { transition: bac
 html body main .pk-list button[aria-selected="true"] { border-left: 0 !important; }
 html body main .pk-list button[aria-selected="true"]::before, html body main .pk-list button[aria-selected="true"]::after { display: none !important; }
 /* 358: arrow buttons square and quiet: a hairline, the fill fades in on hover, the arrow nudges; no circle growing out */
-html body :is(.next-up .go, .press-card .go, .fc-go, .rp-btn, .ww-arrow) { border-radius: 0 !important; background: transparent !important; color: #131313 !important; border: 1px solid rgba(19, 19, 19, 0.22) !important; box-shadow: none !important; transition: background-color 0.45s var(--hover-ease, ease), color 0.45s var(--hover-ease, ease), border-color 0.45s var(--hover-ease, ease) !important; }
+html body :is(.next-up .go, .press-card .go, .rp-btn, .ww-arrow) { border-radius: 0 !important; background: transparent !important; color: #131313 !important; border: 1px solid rgba(19, 19, 19, 0.22) !important; box-shadow: none !important; transition: background-color 0.45s var(--hover-ease, ease), color 0.45s var(--hover-ease, ease), border-color 0.45s var(--hover-ease, ease) !important; }
 html body .next-up .go::before { display: none !important; }
-html body :is(.next-up .go, .press-card .go, .fc-go, .rp-btn, .ww-arrow) svg { transition: transform 0.45s var(--hover-ease, ease) !important; }
+html body :is(.next-up .go, .press-card .go, .rp-btn, .ww-arrow) svg { transition: transform 0.45s var(--hover-ease, ease) !important; }
 @media (hover: hover) and (pointer: fine) {
-  html body :is(.next-up:hover .go, .press-card:hover .go, .fc-go:hover, a:hover .fc-go, .rp-btn:hover, .ww-arrow:hover) { background: #131313 !important; color: #fff !important; border-color: #131313 !important; }
-  html body :is(.next-up:hover .go, .press-card:hover .go, a:hover .fc-go, .ww-arrow:hover) svg { transform: translateX(3px); }
+  html body :is(.next-up:hover .go, .press-card:hover .go, .rp-btn:hover, .ww-arrow:hover) { background: #131313 !important; color: #fff !important; border-color: #131313 !important; }
+  html body :is(.next-up:hover .go, .press-card:hover .go, .ww-arrow:hover) svg { transform: translateX(3px); }
 }
 html body .sec-next { border-radius: 0 !important; }
 @media (min-width: 861px) and (prefers-reduced-motion: no-preference) { html body .pk-scroll > .pk { margin-top: 0 !important; } html body .pk-scroll { margin-top: clamp(24px, 3vw, 40px); } }
@@ -9541,3 +9541,49 @@ html body .jr-fresh .jf2-bar em, html body .jr-fresh .jf2-axis u { font: 500 12p
 html body .jr-fresh .jf2-axis { bottom: 12px !important; }
 html body .jr-fresh .jr-src { padding: 18px clamp(24px, 3vw, 44px) 0 !important; margin: 0 !important; font-size: 14px !important; line-height: 1.55 !important; }
 html body .jr-fresh .jf2 .jf2-row.jf2-head > span[role="columnheader"] { font: 600 10.5px/1.3 var(--font, Inter), system-ui, sans-serif !important; letter-spacing: 0.14em !important; text-transform: uppercase !important; color: #6b6b6b !important; font-style: normal !important; }
+
+html body .float-cta .fc-go { background: transparent !important; border: 0 !important; color: inherit !important; width: auto !important; height: auto !important; border-radius: 0 !important; }
+html body .float-cta .fc-text { color: inherit !important; } html body .float-cta.on-dark, html body .float-cta.on-dark .fc-text, html body .float-cta.on-dark .fc-go { color: #131313 !important; }
+/* 360: the four ways, the line under the steps travels with the row; the chosen card lifts softly */
+@media (min-width: 861px) {
+  html body .ww .ww-steps[style*="--wp"] { position: relative; }
+  html body .ww .ww-steps[style*="--wp"] button::before { opacity: 0 !important; }
+  html body .ww .ww-steps[style*="--wp"]::after { content: ""; position: absolute; left: 0; top: -1px; width: 25%; height: 2px; background: var(--accent); transform: translate3d(calc(var(--wp, 0) * 300%), 0, 0); will-change: transform; pointer-events: none; }
+  html body .ww .ww-steps button b { transition: background-color 0.45s var(--hover-ease, ease), color 0.45s var(--hover-ease, ease) !important; }
+  html body .ww .ww-steps button { transition: color 0.45s var(--hover-ease, ease) !important; }
+}
+html body .ww .ww-card { transition: transform 0.7s var(--hover-ease, ease), box-shadow 0.7s var(--hover-ease, ease), border-color 0.5s var(--hover-ease, ease), opacity 0.5s var(--hover-ease, ease) !important; }
+html body .ww .ww-card.on { transform: translateY(-8px); box-shadow: 0 24px 44px -30px rgba(19, 19, 19, 0.28) !important; border-color: rgba(19, 19, 19, 0.2) !important; }
+html body .ww .ww-card .ww-ico { transition: transform 0.7s var(--hover-ease, ease), opacity 0.5s ease !important; }
+html body .ww .ww-card:not(.on) .ww-ico { opacity: 0.55; }
+html body .ww .ww-stage { padding-top: 12px; }
+/* 361: the partner picker moves smoothly: the chosen row fades across, the panel's words rise in, the bars fill with the scroll */
+html body main .pk-list button { transition: background-color 0.55s var(--hover-ease, ease), color 0.55s var(--hover-ease, ease), border-color 0.55s var(--hover-ease, ease) !important; }
+html body main .pk-list button :is(.pk-ico, .pk-ico svg, .pk-name, .pk-go) { transition: background-color 0.55s var(--hover-ease, ease), color 0.55s var(--hover-ease, ease), border-color 0.55s var(--hover-ease, ease), transform 0.55s var(--hover-ease, ease) !important; }
+html body main .pk-list button svg * { transition: stroke 0.55s var(--hover-ease, ease) !important; }
+@keyframes pk-in { from { opacity: 0; transform: translate3d(0, 10px, 0); } to { opacity: 1; transform: none; } }
+html body main .pk-panel > :not(.pk-steps) { animation: pk-in 0.6s var(--hover-ease, ease) both; }
+html body main .pk-panel > .pk-cols { animation-delay: 0.05s; }
+html body main .pk-panel > .pk-nda { animation-delay: 0.1s; }
+html body main .pk-panel > .btn { animation-delay: 0.14s; }
+@media (prefers-reduced-motion: reduce) { html body main .pk-panel > * { animation: none !important; } }
+@media (min-width: 861px) and (prefers-reduced-motion: no-preference) {
+  html body .pk-scroll .pk-steps i { position: relative; overflow: hidden; background: rgba(255, 255, 255, 0.14) !important; }
+  html body .pk-scroll .pk-steps i::after { content: ""; position: absolute; inset: 0; background: var(--accent-on-dark, #a9c79f); transform-origin: left; transform: scaleX(clamp(0, calc(var(--pkp, 0) * 4 - var(--i, 0)), 1)); }
+}
+/* 362: one chart style: a 2px accent line on hairlines, small solid points, the latest point an open ring, small sans labels */
+html body .viz.stepline { color: var(--accent) !important; padding-top: 34px !important; }
+html body .viz.stepline .s-area { display: none !important; }
+html body .viz.stepline .s-line { stroke: var(--accent) !important; stroke-width: 2px !important; stroke-linejoin: round; fill: none !important; }
+html body .viz.stepline .s-tick { border-top: 1px solid rgba(19, 19, 19, 0.08) !important; border-top-style: solid !important; }
+html body .viz.stepline .s-tick em { font: 400 12px/1 var(--font, Inter), system-ui, sans-serif !important; font-style: normal !important; color: #8a8a8a !important; }
+html body .viz.stepline .s-pt { width: 7px !important; height: 7px !important; margin: -3.5px 0 0 -3.5px !important; border-radius: 50% !important; background: var(--accent) !important; border: 0 !important; box-shadow: none !important; }
+html body .viz.stepline .s-pt.last { width: 12px !important; height: 12px !important; margin: -6px 0 0 -6px !important; background: #fff !important; box-shadow: inset 0 0 0 2.5px var(--accent) !important; }
+html body .viz.stepline .s-pt::before, html body .viz.stepline .s-pt::after { display: none !important; }
+html body .viz.stepline .s-pt b { position: absolute; left: 50%; bottom: calc(100% + 10px); translate: -50% 0; white-space: nowrap; font: 500 12.5px/1 var(--font, Inter), system-ui, sans-serif !important; font-variant-numeric: tabular-nums; color: #6b6b6b !important; letter-spacing: 0 !important; }
+html body .viz.stepline .s-pt.last b { font-weight: 600 !important; font-size: 14px !important; color: #131313 !important; }
+html body .viz.stepline .s-axis span { font: 400 12px/1 var(--font, Inter), system-ui, sans-serif !important; color: #8a8a8a !important; }
+html body .ind-line .il-axis span { font: 400 12px/1 var(--font, Inter), system-ui, sans-serif !important; color: #8a8a8a !important; }
+html body .ind-line .il-base { stroke: rgba(19, 19, 19, 0.14) !important; }
+html body .viz.stepline .s-pt.last b { translate: calc(-100% + 6px) 0 !important; left: 0 !important; } html body .viz.stepline .s-plot { margin-top: 36px !important; } html body .viz.stepline .s-pt.first b { translate: -6px 0 !important; left: 0 !important; }
+html body .viz.stepline .s-pt b { right: auto !important; width: auto !important; }

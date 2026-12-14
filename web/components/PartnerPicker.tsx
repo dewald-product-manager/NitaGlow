@@ -56,7 +56,7 @@ export function PartnerPicker() {
         </div>
         <p className="pk-nda">Detail on projects in development is shared under a non-disclosure agreement.</p>
         <a className="btn btn-primary" href="#enquiry" onClick={start}>{w.cta} <Arrow /></a>
-        <span className="pk-steps" aria-hidden="true">{WAYS.map((x, i) => <i key={x.as} data-on={i <= on ? '' : undefined} />)}</span>
+        <span className="pk-steps" aria-hidden="true">{WAYS.map((x, i) => <i key={x.as} data-on={i <= on ? '' : undefined} style={{ '--i': i } as CSSProperties} />)}</span>
       </div>
     </div>
     </div>

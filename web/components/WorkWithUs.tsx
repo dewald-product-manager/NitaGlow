@@ -37,24 +37,28 @@ export function WorkWithUs() {
     if (!el || !pin || !sticky || !track) return;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const wide = window.matchMedia('(min-width: 861px) and (min-height: 560px)');
+    /* cur and target are how far along the row is, 0 to 1: the row slides the whole way with the scroll, easing
+       after it, and the highlight passes from card to card as it goes */
+    const steps = el.querySelector<HTMLElement>('.ww-steps');
     let raf = 0, gliding = 0, target = 0, cur = 0;
     const glide = () => {
       gliding = 0;
-      cur += (target - cur) * 0.12;
-      if (Math.abs(target - cur) < 0.0005) cur = target;
-      const card = track.firstElementChild as HTMLElement | null;
-      const step = (card?.offsetWidth ?? 0) + (parseFloat(getComputedStyle(track).columnGap) || 0);
+      cur += (target - cur) * 0.085;
+      if (Math.abs(target - cur) < 0.0002) cur = target;
       /* never past the point where the last card meets the right edge */
       const room = Math.max(0, track.scrollWidth - track.clientWidth);
       track.style.setProperty('translate', 'none', 'important');
-      track.style.transform = `translate3d(${(-Math.min(cur * step, room)).toFixed(2)}px, 0, 0)`;
+      track.style.transform = `translate3d(${(-cur * room).toFixed(2)}px, 0, 0)`;
+      /* the line under the steps travels with the row, so the two always agree */
+      steps?.style.setProperty('--wp', cur.toFixed(4));
       if (cur !== target) gliding = requestAnimationFrame(glide);
     };
     glideTo.current = (x: number) => {
       if (reduce || !wide.matches) { track.style.transform = ''; track.style.translate = ''; return; }
-      const i = Math.round(Math.min(n - 1, Math.max(0, x)));
+      const p = Math.min(1, Math.max(0, x / Math.max(1, n - 1)));
+      const i = Math.round(p * (n - 1));
       if (i !== shownRef.current) { shownRef.current = i; setA(i); }
-      target = i; if (!gliding) gliding = requestAnimationFrame(glide);
+      target = p; if (!gliding) gliding = requestAnimationFrame(glide);
     };
     const paint = () => {
       raf = 0;
