@@ -36,10 +36,8 @@ export function initMotion(reduce: boolean): Cleanup {
     tracks.forEach((t) => {
       if (!t.near) return;
       const want = t.get(t.el.getBoundingClientRect(), vh);
-      if (Number.isNaN(t.cur)) t.cur = want;
-      const d = want - t.cur;
-      if (Math.abs(d) > 0.0005) { t.cur += d * (1 - Math.exp(-dt * 7.5)); busy = true; } else t.cur = want;
-      t.apply(t.cur);
+      /* locked to the scroll: the page already scrolls smoothly, so nothing trails behind it */
+      if (t.cur !== want) { t.cur = want; t.apply(want); }
     });
     if (busy) raf = requestAnimationFrame(frame); else last = 0;
   };
@@ -220,23 +218,15 @@ export function initMotion(reduce: boolean): Cleanup {
   all('[data-tl]').forEach((t) => {
     /* the timeline draws once, in time rather than with the scroll, when it is well into view: 2.4s from the first year
        to the last, each milestone lighting as the line reaches it; it never stops half drawn */
-    const marks = all('.tl-mark, .tl-span', t);
-    t.classList.add('live');
-    t.style.setProperty('--tp', '0');
-    let raf = 0, done = false;
-    const run = () => {
-      const t0 = performance.now(), D = 2400;
-      const step = (now: number) => {
-        const k = Math.min(1, (now - t0) / D), p = 1 - Math.pow(1 - k, 2.2);
-        t.style.setProperty('--tp', p.toFixed(4));
-        marks.forEach((m) => m.classList.toggle('on', parseFloat(m.dataset.at ?? '0') / 100 <= p + 0.004));
-        if (k < 1) raf = requestAnimationFrame(step);
-      };
-      raf = requestAnimationFrame(step);
-    };
-    const io = new IntersectionObserver((es) => { if (!done && es.some((e) => e.isIntersecting)) { done = true; io.disconnect(); run(); } }, { rootMargin: '0px 0px -22% 0px', threshold: 0.2 });
+    /* each bar and milestone is given its moment once (--td, from its place on the axis); one class then sets every
+       transition going. Transform, opacity and clip only: nothing is laid out again while it plays */
+    const marks = all<HTMLElement>('.tl-mark, .tl-span', t);
+    marks.forEach((m) => m.style.setProperty('--td', `${Math.round(250 + (parseFloat(m.dataset.at ?? '0') / 100) * 1700)}ms`));
+    t.classList.add('tl-anim');
+    let done = false;
+    const io = new IntersectionObserver((es) => { if (!done && es.some((e) => e.isIntersecting)) { done = true; io.disconnect(); t.classList.add('go'); } }, { rootMargin: '0px 0px -20% 0px', threshold: 0.2 });
     io.observe(t);
-    off.push(() => { io.disconnect(); cancelAnimationFrame(raf); t.classList.remove('live'); t.style.removeProperty('--tp'); marks.forEach((m) => m.classList.remove('on')); });
+    off.push(() => { io.disconnect(); t.classList.remove('tl-anim', 'go'); marks.forEach((m) => m.style.removeProperty('--td')); });
   });
   /* steps in a row: a line runs along the top rule with the scroll and each step lights as the line reaches it */
   all('[data-steps]').forEach((l) => {
@@ -330,7 +320,13 @@ export function initMotion(reduce: boolean): Cleanup {
     add(h, (r, vh) => clamp(1 - r.top / vh, 0, 1), (p) => h.style.setProperty('--hs', p.toFixed(4)));
   });
 
-  /* The opportunity, 01: the proof panel arrives once, in CSS (.opr.in), not tied to the scroll */
+  /* The opportunity, 01: the proof panel arrives once, in CSS, when it is well into view (.opr.go), not tied to the scroll */
+  all('.opr').forEach((o) => {
+    o.classList.add('opr-anim');
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { o.classList.add('go'); io.disconnect(); } }, { threshold: 0.4 });
+    io.observe(o);
+    off.push(() => { io.disconnect(); o.classList.remove('opr-anim', 'go'); });
+  });
 
   /* photographs that open from a seam as they are reached, the second a beat behind the first */
   calm('[data-imgs]').forEach((g) => {

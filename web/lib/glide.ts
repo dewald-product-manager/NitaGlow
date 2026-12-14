@@ -85,6 +85,7 @@ export function initBackTop(): Cleanup {
     const max = Math.max(1, document.documentElement.scrollHeight - vh);
     btn.classList.toggle('show', y > vh * 1.2);
     bar?.style.setProperty('transform', `scaleX(${Math.min(1, y / max).toFixed(4)})`);
+    btn.style.setProperty('--tp', Math.min(1, y / max).toFixed(4));
     /* lift clear of whatever else is pinned to the foot of the screen */
     const base = btn.getBoundingClientRect().bottom + (parseFloat(btn.style.getPropertyValue('--lift')) || 0);
     let top = vh;

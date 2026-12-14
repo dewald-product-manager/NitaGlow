@@ -6,6 +6,7 @@ export function BackTop() {
         <path d="M12 19V5M6 11l6-6 6 6" />
       </svg>
       <i className="tt-bar" aria-hidden="true" />
+      <svg className="tt-ring" viewBox="0 0 48 48" aria-hidden="true"><circle className="tt-track" cx="24" cy="24" r="22.5" pathLength={1} /><circle className="tt-prog" cx="24" cy="24" r="22.5" pathLength={1} /></svg>
     </button>
   );
 }

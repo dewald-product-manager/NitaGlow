@@ -82,6 +82,7 @@ export function PortfolioTimeline({ tone = 'light', caption = 'The portfolio ove
           <div className="tl-rows">
             <div className="tl-lines" aria-hidden="true">
               <i className="tl-past" style={{ width: `${TODAY}%` }} />
+              <s className="tl-sweep" style={{ width: `${TODAY}%` }} />
               {years.map((y) => <i key={y} style={{ left: `${x(y)}%` }} />)}
               <b className="tl-today tl-mark" data-at={TODAY} style={{ left: `${TODAY}%` }}><em>Today</em></b>
             </div>

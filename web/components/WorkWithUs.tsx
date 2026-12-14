@@ -28,7 +28,7 @@ export function WorkWithUs() {
 
   /* On wide screens the section holds while the track glides with the scroll: it follows the scroll continuously and
      eases toward it every frame, and lets go after the last card. The controls still move it by hand. */
-  const glideTo = useRef<(x: number) => void>(() => {});
+  const glideTo = useRef<(x: number, hand?: boolean) => void>(() => {});
   const shownRef = useRef(0);
   useEffect(() => {
     const el = stage.current;
@@ -41,13 +41,20 @@ export function WorkWithUs() {
     /* cur and target are how far along the row is, 0 to 1: the row slides the whole way with the scroll, easing
        after it, and the highlight passes from card to card as it goes */
     const steps = el.querySelector<HTMLElement>('.ww-steps');
-    let raf = 0, gliding = 0, target = 0, cur = 0;
-    const glide = () => {
-      gliding = 0;
-      cur += (target - cur) * 0.12;
-      if (Math.abs(target - cur) < 0.0002) cur = target;
+    let raf = 0, gliding = 0, target = 0, cur = 0, last = 0, step = 0, byHand = false;
+    /* the card pitch is measured once and on resize, never inside the frame */
+    const measure = () => {
       const first = track.firstElementChild as HTMLElement | null;
-      const step = (first?.offsetWidth ?? 0) + (parseFloat(getComputedStyle(track).columnGap) || 0);
+      step = (first?.offsetWidth ?? 0) + (parseFloat(getComputedStyle(track).columnGap) || 0);
+    };
+    measure();
+    /* time-based easing: the row follows the scroll closely and evenly at any refresh rate */
+    const glide = (now: number) => {
+      gliding = 0;
+      const dt = last ? Math.min(now - last, 50) : 16.7;
+      last = now;
+      cur = byHand ? cur + (target - cur) * (1 - Math.exp(-dt / 110)) : target;
+      if (Math.abs(target - cur) < 0.0002) cur = target;
       track.style.setProperty('translate', 'none', 'important');
       track.style.transform = `translate3d(${(-cur * (n - 1) * step).toFixed(2)}px, 0, 0)`;
       /* the line under the steps travels with the row, so the two always agree */
@@ -63,8 +70,10 @@ export function WorkWithUs() {
         if (img) img.style.transform = `translate3d(${(Math.max(-1, Math.min(1, d)) * -4).toFixed(2)}%, 0, 0) scale(1.1)`;
       });
       if (cur !== target) gliding = requestAnimationFrame(glide);
+      else last = 0;
     };
-    glideTo.current = (x: number) => {
+    glideTo.current = (x: number, hand = false) => {
+      byHand = hand;
       if (reduce || !wide.matches) { track.style.transform = ''; track.style.translate = ''; return; }
       const p = Math.min(1, Math.max(0, x / Math.max(1, n - 1)));
       const i = Math.round(p * (n - 1));
@@ -76,19 +85,23 @@ export function WorkWithUs() {
       if (reduce || !wide.matches) { track.style.transform = ''; track.style.translate = ''; return; }
       const r = pin.getBoundingClientRect();
       const top = parseFloat(getComputedStyle(sticky).top) || 0;
-      const span = Math.max(1, r.height - sticky.offsetHeight);
-      const t = Math.min(1, Math.max(0, (top - r.top) / span));
+      /* the row starts moving while the section is still arriving, a third of a screen before it holds, and reaches the
+         last card just before it lets go: no dead stop on the way in */
+      const lead = window.innerHeight * 0.34;
+      const span = Math.max(1, r.height - sticky.offsetHeight + lead);
+      const t = Math.min(1, Math.max(0, (top + lead - r.top) / span));
       document.documentElement.classList.toggle('pc-on', r.top < window.innerHeight * 0.5 && r.bottom > window.innerHeight * 0.5);
-      glideTo.current(Math.min(1, Math.max(0, (t - 0.06) / 0.8)) * (n - 1));
+      glideTo.current(Math.min(1, t / 0.9) * (n - 1));
     };
     const ask = () => { if (!raf) raf = requestAnimationFrame(paint); };
     window.addEventListener('scroll', ask, { passive: true });
-    window.addEventListener('resize', ask);
+    const onResize = () => { measure(); ask(); };
+    window.addEventListener('resize', onResize);
     ask();
-    return () => { document.documentElement.classList.remove('pc-on'); window.removeEventListener('scroll', ask); window.removeEventListener('resize', ask); cancelAnimationFrame(raf); cancelAnimationFrame(gliding); };
+    return () => { document.documentElement.classList.remove('pc-on'); window.removeEventListener('scroll', ask); window.removeEventListener('resize', onResize); cancelAnimationFrame(raf); cancelAnimationFrame(gliding); };
   }, [n]);
   /* a step chosen by hand glides there too */
-  useEffect(() => { if (a !== shownRef.current) { shownRef.current = a; glideTo.current(a); } }, [a]);
+  useEffect(() => { if (a !== shownRef.current) { shownRef.current = a; glideTo.current(a, true); } }, [a]);
 
   const onKey = (e: KeyboardEvent) => {
     if (e.key === 'ArrowRight') { e.preventDefault(); go(a + 1); }

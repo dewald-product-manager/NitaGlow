@@ -77,7 +77,7 @@ export function initEffects(): Cleanup {
       raf = 0;
       const r = steps.getBoundingClientRect(), vh = window.innerHeight;
       const target = reduce ? 1 : Math.min(1, Math.max(0, (vh * 0.86 - r.top) / (vh * 0.62)));
-      cur = cur < 0 || reduce ? target : cur + (target - cur) * 0.14;
+      cur = target;
       if (Math.abs(target - cur) < 0.0005) cur = target;
       const w = r.width;
       steps.style.setProperty('--hp', cur.toFixed(4));
@@ -508,7 +508,7 @@ export function initEffects(): Cleanup {
            then the proof slides up over it; elsewhere it plays as the hero scrolls away */
         const pinned = getComputedStyle(heroEl).position === 'sticky';
         const target = Math.min(1, Math.max(0, pinned ? window.scrollY / (window.innerHeight * 0.5) : -r.top / (r.height * 0.45)));
-        hs = hs < 0 ? target : hs + (target - hs) * 0.16;
+        hs = target;
         if (Math.abs(target - hs) < 0.001) hs = target;
         heroEl.style.setProperty('--hs', hs.toFixed(4));
         heroEl.classList.toggle('hs-on', hs > 0.5);

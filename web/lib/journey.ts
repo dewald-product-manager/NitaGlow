@@ -514,13 +514,16 @@ function initOneCarousel(root: HTMLElement | null, reduce: boolean): Cleanup {
     if (nEl) nEl.textContent = String(c + 1).padStart(2, '0');
   };
   /* the track follows the scroll continuously and eases toward it every frame, so it glides rather than jumps */
-  let target = 0, cur = 0, gliding = 0;
-  const glide = () => {
+  let target = 0, cur = 0, gliding = 0, last = 0, step = 0;
+  /* the card pitch is measured once and on resize, never inside the frame */
+  const measure = () => { step = cards[0].offsetWidth + (parseFloat(getComputedStyle(track).columnGap) || 0); };
+  measure();
+  /* time-based easing: close behind the scroll and even at any refresh rate */
+  const glide = (now: number) => {
     gliding = 0;
-    cur += (target - cur) * 0.12;
-    if (Math.abs(target - cur) < 0.0002) cur = target;
-    const card = cards[0];
-    const step = card.offsetWidth + (parseFloat(getComputedStyle(track).columnGap) || 0);
+    const dt = last ? Math.min(now - last, 50) : 16.7;
+    last = now;
+    cur = target; void dt;
     track.style.transform = `translate3d(${(-cur * step).toFixed(2)}px, 0, 0)`;
     /* each card brightens as it nears the middle and its photograph drifts a little against the card */
     cards.forEach((el, i) => {
@@ -535,6 +538,7 @@ function initOneCarousel(root: HTMLElement | null, reduce: boolean): Cleanup {
     const c = Math.round(cur);
     if (c !== shown) show(c);
     if (cur !== target) gliding = requestAnimationFrame(glide);
+    else last = 0;
   };
   const paint = () => {
     raf = 0;
@@ -547,20 +551,23 @@ function initOneCarousel(root: HTMLElement | null, reduce: boolean): Cleanup {
     root.classList.add('live');
     const r = root.getBoundingClientRect();
     const top = parseFloat(getComputedStyle(pin).top) || 0;
-    const span = Math.max(1, r.height - pin.offsetHeight);
-    const t = Math.min(1, Math.max(0, (top - r.top) / span));
+    /* the row starts moving while the section is still arriving, a third of a screen before it holds, and reaches the
+       last card just before it lets go: no dead stop on the way in */
+    const lead = window.innerHeight * 0.34;
+    const span = Math.max(1, r.height - pin.offsetHeight + lead);
+    const t = Math.min(1, Math.max(0, (top + lead - r.top) / span));
     document.documentElement.classList.toggle('pc-on', r.top < window.innerHeight * 0.5 && r.bottom > window.innerHeight * 0.5);
-    /* a short hold on the first and last card, a smooth run between them */
-    target = Math.min(1, Math.max(0, (t - 0.06) / 0.82)) * (total - 1);
+    target = Math.min(1, t / 0.9) * (total - 1);
     if (!gliding) gliding = requestAnimationFrame(glide);
   };
   const ask = () => { if (!raf) raf = requestAnimationFrame(paint); };
   window.addEventListener('scroll', ask, { passive: true });
-  window.addEventListener('resize', ask);
+  const onResize = () => { measure(); ask(); };
+  window.addEventListener('resize', onResize);
   ask();
   return () => {
     window.removeEventListener('scroll', ask);
-    window.removeEventListener('resize', ask);
+    window.removeEventListener('resize', onResize);
     cancelAnimationFrame(raf);
     cancelAnimationFrame(gliding);
     root.classList.remove('live');
