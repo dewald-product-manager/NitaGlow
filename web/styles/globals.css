@@ -10233,3 +10233,42 @@ html body .gx-read span { transition: opacity .7s cubic-bezier(.22, 1, .36, 1) .
   html body main section.sx :is(.how-head, .p-head, .ppl-head) > p { opacity: 0; translate: 0 20px; transition: opacity 1s cubic-bezier(.22, 1, .36, 1) .42s, translate 1.2s cubic-bezier(.22, 1, .36, 1) .42s !important; }
   html body main section.sx.sx-in :is(.sec-label, .how-label, .ppl-label), html body main section.sx.sx-in :is(.sec-label, .how-label, .ppl-label) + :is(h2, .p-head, div) h2, html body main section.sx.sx-in .wrap > h2, html body main section.sx.sx-in :is(.how-head, .p-head, .ppl-head) h2, html body main section.sx.sx-in :is(.how-head, .p-head, .ppl-head) > p { opacity: 1; translate: none; }
 }
+
+/* 400 — one mobile navigation system. The dock (tab bar) is the base: up while reading back or at either end of the
+   page. While scrolling down it steps aside and, in the same place and the same dark glass, a compact pair takes over:
+   the call to action as a pill and back-to-top as a circle. Never both at once; same height, radius, easing. */
+@media (max-width: 860px) {
+  html body { --mnav-h: 58px; --mnav-b: calc(12px + env(safe-area-inset-bottom)); --mnav-ease: cubic-bezier(.22, 1, .36, 1); --mnav-glass: rgba(20, 20, 20, 0.9); }
+  html body .sec-index { display: none !important; }
+
+  /* the dock */
+  html body .tabbar { left: 12px !important; right: 12px !important; width: auto !important; translate: none !important; bottom: var(--mnav-b) !important; height: var(--mnav-h) !important; padding: 5px !important; gap: 2px !important; border-radius: 20px !important; background: var(--mnav-glass) !important; -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); border: 1px solid rgba(255, 255, 255, 0.08) !important; box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.55) !important; transition: transform .5s var(--mnav-ease), opacity .35s ease !important; }
+  html body .tabbar.tb-hide, html body .menu-lock .tabbar { transform: translateY(calc(100% + 24px)) !important; opacity: 0 !important; translate: none !important; pointer-events: none; }
+  html body .tabbar :is(a, button) { border-radius: 15px !important; color: rgba(255, 255, 255, 0.72) !important; transition: background-color .3s ease, color .3s ease; }
+  html body .tabbar :is(a, button) span:last-child { font-size: 11px !important; letter-spacing: .01em; }
+  html body .tabbar a[aria-current="page"]:not(.tab-cta) { background: rgba(169, 199, 159, 0.16) !important; color: #fff !important; }
+  html body .tabbar a[aria-current="page"]:not(.tab-cta) svg { color: #a9c79f; }
+
+  /* the compact pair, in the dock's place */
+  html body a.float-cta.float-cta { left: 12px !important; right: calc(12px + var(--mnav-h) + 8px) !important; bottom: var(--mnav-b) !important; height: var(--mnav-h) !important; padding: 0 8px 0 18px !important; border-radius: 20px !important; border: 1px solid rgba(255, 255, 255, 0.08) !important; background: var(--mnav-glass) !important; -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); color: #fff !important; box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.55) !important; font-size: 14px !important; justify-content: space-between !important; }
+  html body a.float-cta.float-cta::before { display: none !important; }
+  html body a.float-cta .fc-text { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  html body a.float-cta .fc-text::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: #a9c79f; box-shadow: 0 0 0 4px rgba(169, 199, 159, 0.18); }
+  html body a.float-cta .fc-go { display: grid; place-items: center; flex: none; width: 42px; height: 42px; border-radius: 14px; background: #2f5d2a; color: #fff; }
+  html body button.to-top.to-top.to-top { right: 12px !important; bottom: var(--mnav-b) !important; width: var(--mnav-h) !important; height: var(--mnav-h) !important; border-radius: 20px !important; background: var(--mnav-glass) !important; color: #fff !important; -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.55) !important; border: 1px solid rgba(255, 255, 255, 0.08) !important; }
+  html body button.to-top.to-top.to-top.to-top { border-radius: 20px !important; }
+  html body button.to-top.show { transform: none !important; }
+  html body .to-top .tt-ring { inset: 6px; width: calc(100% - 12px); height: calc(100% - 12px); }
+  html body .to-top .tt-track { stroke: rgba(255, 255, 255, 0.14); }
+  html body .to-top .tt-prog { stroke: #a9c79f; }
+
+  /* hand-over: the pair rises as the dock sets, and sets as the dock rises */
+  html body :is(a.float-cta.float-cta, button.to-top.to-top) { transition: opacity .35s ease, translate .5s var(--mnav-ease), visibility 0s linear 0s !important; }
+  html.tb-on body :is(a.float-cta.float-cta, button.to-top.to-top) { opacity: 0 !important; translate: 0 calc(100% + 24px) !important; visibility: hidden !important; pointer-events: none !important; transition: opacity .25s ease, translate .45s var(--mnav-ease), visibility 0s linear .45s !important; }
+
+  /* the menu sheet and its header button in the same language */
+  html body .site-header .menu-btn { border-radius: 14px !important; }
+  html body .nav { border-radius: 24px 24px 0 0 !important; }
+}
+@media (max-width: 860px) { html body a.float-cta.float-cta .fc-go { width: 42px !important; height: 42px !important; border-radius: 14px !important; background: #2f5d2a !important; color: #fff !important; display: grid !important; place-items: center; } }
+html body .tabbar .tab-cta-dot svg { width: 19px !important; height: 19px !important; color: #fff; }

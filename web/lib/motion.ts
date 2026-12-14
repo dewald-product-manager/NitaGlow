@@ -320,11 +320,11 @@ export function initMotion(reduce: boolean): Cleanup {
     add(h, (r, vh) => clamp(1 - r.top / vh, 0, 1), (p) => h.style.setProperty('--hs', p.toFixed(4)));
   });
 
-  /* section arrivals (About): each section after the hero arrives once as it enters, in CSS (.sx-in): dark sections and
+  /* section arrivals, on every page: each section after the hero arrives once as it enters, in CSS (.sx-in): dark sections and
      bands open from an inset rounded panel to full width; light sections draw a rule along their top and their label,
      heading and text rise in turn. Triggered once, never tied to the scroll. */
-  if (document.querySelector('main .hero-ed + .how-ed')) {
-    const secs = all('main > section:not(.page-hero), main > div > section:not(.page-hero), main section.people, main section.ppl');
+  {
+    const secs = all('main > section, main > div > section, main section.people, main section.ppl').filter((s) => !s.matches('.page-hero, .hero, [class*="hero"], :first-child') && !s.closest('.page-hero, .hero'));
     const sio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { (e.target as HTMLElement).classList.add('sx-in'); sio.unobserve(e.target); } }), { rootMargin: '0px 0px -14% 0px', threshold: 0 });
     secs.forEach((s) => { s.classList.add('sx'); sio.observe(s); });
     off.push(() => { sio.disconnect(); secs.forEach((s) => s.classList.remove('sx', 'sx-in')); });

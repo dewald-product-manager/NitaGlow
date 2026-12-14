@@ -47,10 +47,10 @@ export function WorkWithUs() {
       const first = track.firstElementChild as HTMLElement | null;
       step = (first?.offsetWidth ?? 0) + (parseFloat(getComputedStyle(track).columnGap) || 0);
     };
-    measure();
     /* time-based easing: the row follows the scroll closely and evenly at any refresh rate */
     const glide = (now: number) => {
       gliding = 0;
+      if (!step) measure();
       const dt = last ? Math.min(now - last, 50) : 16.7;
       last = now;
       cur = byHand ? cur + (target - cur) * (1 - Math.exp(-dt / 110)) : target;
@@ -95,7 +95,7 @@ export function WorkWithUs() {
     };
     const ask = () => { if (!raf) raf = requestAnimationFrame(paint); };
     window.addEventListener('scroll', ask, { passive: true });
-    const onResize = () => { measure(); ask(); };
+    const onResize = () => { step = 0; ask(); };
     window.addEventListener('resize', onResize);
     ask();
     return () => { document.documentElement.classList.remove('pc-on'); window.removeEventListener('scroll', ask); window.removeEventListener('resize', onResize); cancelAnimationFrame(raf); cancelAnimationFrame(gliding); };

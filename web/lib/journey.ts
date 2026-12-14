@@ -517,7 +517,6 @@ function initOneCarousel(root: HTMLElement | null, reduce: boolean): Cleanup {
   let target = 0, cur = 0, gliding = 0, last = 0, step = 0;
   /* the card pitch is measured once and on resize, never inside the frame */
   const measure = () => { step = cards[0].offsetWidth + (parseFloat(getComputedStyle(track).columnGap) || 0); };
-  measure();
   /* time-based easing: close behind the scroll and even at any refresh rate */
   const glide = (now: number) => {
     gliding = 0;
@@ -548,7 +547,9 @@ function initOneCarousel(root: HTMLElement | null, reduce: boolean): Cleanup {
       cards.forEach((c) => { c.classList.add('on'); c.querySelector('.item')?.classList.add('on'); });
       return;
     }
-    root.classList.add('live');
+    /* the pitch is taken from the live layout, the first time it applies and after any resize */
+    if (!root.classList.contains('live')) { root.classList.add('live'); step = 0; }
+    if (!step) measure();
     const r = root.getBoundingClientRect();
     const top = parseFloat(getComputedStyle(pin).top) || 0;
     /* the row starts moving while the section is still arriving, a third of a screen before it holds, and reaches the
@@ -562,7 +563,7 @@ function initOneCarousel(root: HTMLElement | null, reduce: boolean): Cleanup {
   };
   const ask = () => { if (!raf) raf = requestAnimationFrame(paint); };
   window.addEventListener('scroll', ask, { passive: true });
-  const onResize = () => { measure(); ask(); };
+  const onResize = () => { step = 0; ask(); };
   window.addEventListener('resize', onResize);
   ask();
   return () => {

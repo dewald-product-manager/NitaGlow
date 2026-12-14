@@ -654,10 +654,13 @@ export function initEffects(): Cleanup {
         if (y < 160 || nearEnd || dy < -6) bar.classList.remove('tb-hide');
         else if (dy > 10) bar.classList.add('tb-hide');
         if (Math.abs(dy) > 6) lastY = y;
+        /* one bottom system on a phone: while the dock is up, the compact call to action and back-to-top stand down */
+        document.documentElement.classList.toggle('tb-on', !bar.classList.contains('tb-hide') && getComputedStyle(bar).display !== 'none');
       };
       const onScroll = () => { if (!raf) raf = requestAnimationFrame(check); };
       window.addEventListener('scroll', onScroll, { passive: true });
-      disposers.push(() => { window.removeEventListener('scroll', onScroll); cancelAnimationFrame(raf); bar.classList.remove('tb-hide'); });
+      check();
+      disposers.push(() => { window.removeEventListener('scroll', onScroll); cancelAnimationFrame(raf); bar.classList.remove('tb-hide'); document.documentElement.classList.remove('tb-on'); });
     }
   }
 
