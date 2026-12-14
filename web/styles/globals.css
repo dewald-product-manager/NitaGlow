@@ -9670,3 +9670,58 @@ html body .wordmark .wm-mark { transition: none !important; }
 html body a:hover .wordmark .wm-mark, html body .wordmark:hover .wm-mark { animation: om-turn 1.5s cubic-bezier(0.22, 0.8, 0.3, 1) 0.2s both !important; }
 html body header a:hover .wordmark .wm-mark path, html body footer a:hover .wordmark .wm-mark path, html body .wordmark:hover .wm-mark path { transform-box: view-box; transform-origin: 60px 60px; animation: om-spin 1.1s cubic-bezier(0.22, 0.8, 0.3, 1) both !important; }
 @media (prefers-reduced-motion: reduce) { html body .wordmark .wm-mark, html body .wordmark .wm-mark path { animation: none !important; } }
+/* 368: the four ways set like the proof: wide cards, a photograph beside the words, a counter and a line that fills */
+html body .ww .ww-card .ww-img { margin: 0; position: relative; overflow: hidden; background: #e9e9e6; }
+html body .ww .ww-card .ww-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+html body .ww .ww-card .ww-body { display: flex; flex-direction: column; min-width: 0; }
+html body .ww .ww-k { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
+html body .ww .ww-k i { display: inline-grid; place-items: center; width: 34px; height: 34px; background: var(--accent); color: #fff; font: 500 12px/1 var(--font, Inter), sans-serif; font-style: normal; letter-spacing: 0.04em; }
+html body .ww .ww-k .ww-ico { margin: 0 !important; color: #131313; }
+html body .ww .ww-rail { display: none; }
+@media (min-width: 861px) and (min-height: 560px) {
+  html body .ww .ww-stage .ww-cards { gap: 28px !important; padding: 0 !important; }
+  html body .ww .ww-stage .ww-cards > .ww-card { flex: 0 0 84% !important; display: grid !important; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1fr); padding: 0 !important; height: min(560px, calc(100vh - var(--header, 85px) - 150px)); background: #f4f4f2 !important; border: 0 !important; box-shadow: none !important; transform: none !important; overflow: hidden; }
+  html body .ww .ww-stage .ww-cards > .ww-card.on { transform: none !important; box-shadow: none !important; }
+  html body .ww .ww-card .ww-img { height: 100%; }
+  html body .ww .ww-card .ww-img img { will-change: transform; }
+  html body .ww .ww-card .ww-body { justify-content: center; padding: clamp(28px, 3.4vw, 56px) clamp(28px, 3.6vw, 60px); }
+  html body .ww .ww-card .ww-body h3 { font-size: clamp(26px, 2.3vw, 36px) !important; line-height: 1.1 !important; margin: 0 0 22px !important; }
+  html body .ww .ww-card .ww-body p { font-size: 15px !important; line-height: 1.55 !important; max-width: 46ch; }
+  html body .ww .ww-card .ww-body p b { display: block; margin-bottom: 4px; }
+  html body .ww .ww-card .ww-body .ww-cta { margin-top: auto; }
+  html body .ww .ww-card:not(.on) .ww-ico { opacity: 1 !important; }
+  html body .ww .ww-ctl { display: none !important; }
+  html body .ww .ww-rail { display: flex; align-items: center; gap: 22px; width: 84%; margin-top: 26px; }
+  html body .ww .ww-n { font: 600 13px/1 var(--font, Inter), sans-serif; letter-spacing: 0.12em; color: #8a8a8a; white-space: nowrap; }
+  html body .ww .ww-n b { color: #131313; font-weight: 600; }
+  html body .ww .ww-bar { position: relative; flex: 1; height: 1px; background: rgba(19, 19, 19, 0.14); }
+  html body .ww .ww-bar i { position: absolute; left: 0; right: 0; top: -0.5px; height: 2px; background: var(--accent); transform-origin: left; transform: scaleX(var(--wp, 0)); }
+  html body .ww .ww-stage { overflow-x: visible !important; padding-top: 0 !important; margin-inline: 0 !important; }
+  html body .ww { overflow-x: clip !important; }
+}
+/* the soft green fill under both share charts */
+html body .viz.stepline .s-area { display: block !important; }
+html body .viz.stepline svg { color: var(--accent); }
+html body .ind-line .il-area { stroke: none; }
+html.js body .ind-card.reveal:not(.in) .il-area { opacity: 0; }
+html.js body .ind-card.reveal.in .il-area { transition: opacity 1s ease 1.2s; }
+/* About 04 set exactly like 01: the node on the line, the drawing below it */
+html body #timeline .how-steps li .how-num { display: grid !important; }
+html body #timeline .how-steps li .how-art { display: inline-block; }
+/* 369: Investors 02, the four ways set like the proof */
+html body #looking-for { overflow-x: clip; }
+html body .pk-car .pc-body { justify-content: space-between; gap: 24px; }
+html body .pk-car .pk-k { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+html body .pk-car .pk-k i { display: inline-grid; place-items: center; width: 34px; height: 34px; background: var(--accent); color: #fff; font: 500 12px/1 var(--font, Inter), sans-serif; font-style: normal; letter-spacing: 0.04em; }
+html body .pk-car .pk-ico { display: inline-grid; place-items: center; width: 40px; height: 40px; color: #131313; border: 0 !important; background: none !important; }
+html body .pk-car .pk-ico svg { width: 30px; height: 30px; }
+html body .pk-car .pk-name { font: 400 clamp(26px, 2.3vw, 36px)/1.1 var(--serif) !important; color: #131313 !important; margin: 0 !important; }
+html body .pk-car .pk-cols { display: grid !important; grid-template-columns: 1fr 1fr; gap: clamp(18px, 2vw, 32px); margin: 0 !important; }
+html body .pk-car .pk-cols > div { border: 0 !important; border-top: 1px solid rgba(19, 19, 19, 0.14) !important; padding: 14px 0 0 !important; background: none !important; }
+html body .pk-car .pk-cols b { display: block; font: 600 10.5px/1.3 var(--font, Inter), sans-serif; letter-spacing: 0.16em; text-transform: uppercase; color: #6b6b6b !important; margin-bottom: 8px; }
+html body .pk-car .pk-cols p { font: 400 15px/1.55 var(--font, Inter), sans-serif !important; color: #131313 !important; margin: 0 !important; }
+html body .pk-car .pk-foot { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+html body .pk-car .pk-nda { font: 400 13px/1.5 var(--font, Inter), sans-serif !important; color: #6b6b6b !important; margin: 0 !important; max-width: 46ch; }
+@media (max-width: 860px) { html body .pk-car .pk-cols { grid-template-columns: 1fr; } }
+@media (min-width: 861px) { html body .pcar.pk-car.live .pc-body { justify-content: space-between !important; gap: 28px !important; } }
+html body .pk-car .pk-cols { margin-top: 8px !important; }

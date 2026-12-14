@@ -4,13 +4,14 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties, KeyboardEvent, PointerEvent } from 'react';
 import { Arrow } from './Arrow';
+import { asset } from '@/lib/site';
 import { MilestoneIcon } from './MilestoneIcon';
 
 const cards = [
-  { key: 'investor', short: 'Investors', title: 'Investors', icon: 'funds', tone: '#7c7c7c', href: '/contact?as=investor#enquiry', bring: 'an operating farm you can inspect and a pipeline built on import gaps that have been sized.', look: 'strategic and financial investors for the projects in development.' },
-  { key: 'dfi', short: 'Development finance', title: 'Development finance institutions', icon: 'partners', tone: '#2c2c2c', href: '/contact?as=development-finance#enquiry', bring: 'projects that replace imports, create local jobs and buy from local growers.', look: 'development finance partners for projects in development.' },
-  { key: 'grower', short: 'Operators and growers', title: 'Operators and growers', icon: 'grow', tone: '#2f5d2a', href: '/contact?as=grower#enquiry', bring: 'a structured project and a route to market around your crop or your skills.', look: 'growers who can supply the next projects, and operators who can run them.' },
-  { key: 'offtaker', short: 'Off-takers', title: 'Off-takers', icon: 'truck', tone: '#a9c79f', href: '/contact?as=off-taker#enquiry', bring: 'local supply on a shorter road, with fresher product and steadier availability.', look: 'retailers, wholesalers and processors who will buy what our projects make.' },
+  { key: 'investor', img: 'greenhouse-rows', alt: 'Rows of red and green lettuce under cover at the Okahandja farm', short: 'Investors', title: 'Investors', icon: 'funds', tone: '#7c7c7c', href: '/contact?as=investor#enquiry', bring: 'an operating farm you can inspect and a pipeline built on import gaps that have been sized.', look: 'strategic and financial investors for the projects in development.' },
+  { key: 'dfi', img: 'team-fish', alt: 'Members of the farm team holding a tilapia from the tanks', short: 'Development finance', title: 'Development finance institutions', icon: 'partners', tone: '#2c2c2c', href: '/contact?as=development-finance#enquiry', bring: 'projects that replace imports, create local jobs and buy from local growers.', look: 'development finance partners for projects in development.' },
+  { key: 'grower', img: 'hands-red', alt: 'Hands setting red lettuce seedlings into the growing rafts', short: 'Operators and growers', title: 'Operators and growers', icon: 'grow', tone: '#2f5d2a', href: '/contact?as=grower#enquiry', bring: 'a structured project and a route to market around your crop or your skills.', look: 'growers who can supply the next projects, and operators who can run them.' },
+  { key: 'offtaker', img: 'store-fridge', alt: 'A retail chiller stocked with packed leaves and herbs', short: 'Off-takers', title: 'Off-takers', icon: 'truck', tone: '#a9c79f', href: '/contact?as=off-taker#enquiry', bring: 'local supply on a shorter road, with fresher product and steadier availability.', look: 'retailers, wholesalers and processors who will buy what our projects make.' },
 ] as const;
 
 /**
@@ -45,12 +46,20 @@ export function WorkWithUs() {
       gliding = 0;
       cur += (target - cur) * 0.075;
       if (Math.abs(target - cur) < 0.0002) cur = target;
-      /* never past the point where the last card meets the right edge */
-      const room = Math.max(0, track.scrollWidth - track.clientWidth);
+      const first = track.firstElementChild as HTMLElement | null;
+      const step = (first?.offsetWidth ?? 0) + (parseFloat(getComputedStyle(track).columnGap) || 0);
       track.style.setProperty('translate', 'none', 'important');
-      track.style.transform = `translate3d(${(-cur * room).toFixed(2)}px, 0, 0)`;
+      track.style.transform = `translate3d(${(-cur * (n - 1) * step).toFixed(2)}px, 0, 0)`;
       /* the line under the steps travels with the row, so the two always agree */
       steps?.style.setProperty('--wp', cur.toFixed(4));
+      el.style.setProperty('--wp', cur.toFixed(4));
+      /* like the proof: each card brightens as it nears the front, its photograph drifting a little */
+      Array.from(track.children).forEach((li, i) => {
+        const d = i - cur * (n - 1);
+        (li as HTMLElement).style.setProperty('opacity', (1 - Math.min(1, Math.abs(d)) * 0.5).toFixed(3), 'important');
+        const img = li.querySelector<HTMLElement>('.ww-img img');
+        if (img) img.style.transform = `translate3d(${(Math.max(-1, Math.min(1, d)) * -4).toFixed(2)}%, 0, 0) scale(1.1)`;
+      });
       if (cur !== target) gliding = requestAnimationFrame(glide);
     };
     glideTo.current = (x: number) => {
@@ -115,11 +124,14 @@ export function WorkWithUs() {
                   aria-label={`${i + 1} of ${n}: ${c.title}`}
                   onClick={() => { if (!on) go(i); }}
                 >
-                  <span className="ww-ico" aria-hidden="true"><MilestoneIcon name={c.icon} size={48} /></span>
-                  <h3>{c.title}</h3>
-                  <p><b>We bring</b>{c.bring}</p>
-                  <p><b>We look for</b>{c.look}</p>
-                  <Link className="ww-cta" href={c.href} tabIndex={on ? 0 : -1} aria-hidden={on ? undefined : true}><span>Start a conversation</span><Arrow /></Link>
+                  <figure className="ww-img"><img src={asset(`/assets/img/${c.img}-900.webp`)} srcSet={`${asset(`/assets/img/${c.img}-900.webp`)} 900w, ${asset(`/assets/img/${c.img}.webp`)} 1920w`} sizes="(min-width: 861px) 40vw, 100vw" alt={c.alt} loading="lazy" decoding="async" /></figure>
+                  <div className="ww-body">
+                    <span className="ww-k"><i>{String(i + 1).padStart(2, '0')}</i><span className="ww-ico" aria-hidden="true"><MilestoneIcon name={c.icon} size={40} /></span></span>
+                    <h3>{c.title}</h3>
+                    <p><b>We bring</b>{c.bring}</p>
+                    <p><b>We look for</b>{c.look}</p>
+                    <Link className="ww-cta" href={c.href} tabIndex={on ? 0 : -1} aria-hidden={on ? undefined : true}><span>Start a conversation</span><Arrow /></Link>
+                  </div>
                 </li>
               );
             })}
@@ -138,6 +150,7 @@ export function WorkWithUs() {
             </ol>
             <button type="button" className="ww-arrow" onClick={() => go(a + 1)} aria-label="Next: show the next way to work with us"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10.5M9 3.5 13.5 8 9 12.5" /></svg></button>
           </div>
+          <div className="ww-rail" aria-hidden="true"><span className="ww-n"><b>{String(a + 1).padStart(2, '0')}</b> / {String(n).padStart(2, '0')}</span><span className="ww-bar"><i /></span></div>
           <p className="ww-sr" aria-live="polite">{cards[a].title}, {a + 1} of {n}</p>
         </div>
         </div></div>

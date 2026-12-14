@@ -489,7 +489,11 @@ export function initRoadmap(reduce: boolean): Cleanup {
  * time (the next card always in view at the right), then lets go after the last; scrolling back steps it back.
  */
 export function initProofCarousel(reduce: boolean): Cleanup {
-  const root = document.querySelector<HTMLElement>('[data-pcar]');
+  const offs = Array.from(document.querySelectorAll<HTMLElement>('[data-pcar]')).map((root) => initOneCarousel(root, reduce));
+  return () => offs.forEach((off) => off());
+}
+
+function initOneCarousel(root: HTMLElement | null, reduce: boolean): Cleanup {
   const pin = root?.querySelector<HTMLElement>('.pc-pin');
   const track = root?.querySelector<HTMLElement>('.pc-track');
   const cards = root ? Array.from(root.querySelectorAll<HTMLElement>('.pc-card')) : [];

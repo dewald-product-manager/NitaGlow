@@ -37,6 +37,13 @@ function MinimumLine() {
     <div className="ind-line" role="img" aria-label="The minimum local share rose from 5% in 2005 to 47% from 2019">
       <div className="il-plot">
         <svg viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
+          <defs>
+            <linearGradient id="il-fill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor="#2f5d2a" stopOpacity="0.2" />
+              <stop offset="1" stopColor="#2f5d2a" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          <path className="il-area" d={`${d} L${W},${H} L0,${H} Z`} fill="url(#il-fill)" />
           <path className="il-base" d={`M0,${H} L${W},${H}`} />
           <path className="il-path" d={d} pathLength={1} />
         </svg>

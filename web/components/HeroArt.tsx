@@ -20,7 +20,7 @@ export function HeroArt({ animal, bird }: { animal: Animal; bird?: boolean }) {
   return (
     <div className={`he-bg he-oribi he-${animal}`} aria-hidden="true" data-turn>
       <span className="he-glow" />
-      <img className="he-animal" src={src(animal)} srcSet={`${src(animal, '-900')} 1000w, ${src(animal)} 2000w`} sizes="(max-width: 860px) 90vw, 50vw" alt="" width={2000} height={a.h} decoding="async" />
+      <img className="he-animal" src={src(animal)} srcSet={`${src(animal, '-900')} 900w, ${src(animal)} 2000w`} sizes="(max-width: 860px) 90vw, 50vw" alt="" width={2000} height={a.h} decoding="async" />
       {bird && <img className="he-bird" src={src('eagle', '-900')} alt="" width={1000} height={573} decoding="async" />}
       <p className="he-cap"><b>{a.name}</b><em>{a.latin}</em></p>
     </div>

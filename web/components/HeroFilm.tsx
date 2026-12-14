@@ -16,7 +16,7 @@ export function HeroFilm() {
         <img
           className="hm-engr"
           src={img('oribi-engraving.webp')}
-          srcSet={`${img('oribi-engraving-900.webp')} 1000w, ${img('oribi-engraving.webp')} 2000w`}
+          srcSet={`${img('oribi-engraving-900.webp')} 900w, ${img('oribi-engraving.webp')} 2000w`}
           sizes="(max-width: 860px) 90vw, 52vw"
           alt="An engraved illustration of an oribi, the small antelope Oribi is named after"
           width={2000}

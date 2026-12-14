@@ -194,7 +194,7 @@ export default function Page() {
         <div className="wrap">
           <div className="grid g3" style={{ marginTop: "clamp(40px,5vw,64px)" }}>
             <figure className="photo std px reveal-img">
-              <img src={asset("/assets/img/oribi-pillow-packs.webp")} srcSet={`${asset("/assets/img/oribi-pillow-packs-900.webp")} 1200w, ${asset("/assets/img/oribi-pillow-packs.webp")} 1000w`} sizes="100vw" alt="Oribi pillow packs of mixed leaf salad, cos lettuce, spinach and butter lettuce" width={1000} height={750} loading="lazy" decoding="async" />
+              <img src={asset("/assets/img/oribi-pillow-packs.webp")} srcSet={`${asset("/assets/img/oribi-pillow-packs-900.webp")} 1000w`} sizes="100vw" alt="Oribi pillow packs of mixed leaf salad, cos lettuce, spinach and butter lettuce" width={1000} height={750} loading="lazy" decoding="async" />
               <figcaption>The pillow pack: washed, sealed, ready to eat</figcaption>
             </figure>
             <figure className="photo std px reveal-img" style={{ transitionDelay: ".12s" }}>
