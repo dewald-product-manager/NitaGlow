@@ -83,7 +83,10 @@ export function initBackTop(): Cleanup {
     const vh = window.innerHeight;
     const y = window.scrollY;
     const max = Math.max(1, document.documentElement.scrollHeight - vh);
-    btn.classList.toggle('show', y > vh * 1.2);
+    const on = y > vh * 1.2;
+    btn.classList.toggle('show', on);
+    /* one control in the corner at a time: the next-section arrow steps aside once back-to-top is offered */
+    document.documentElement.classList.toggle('tt-on', on);
     bar?.style.setProperty('transform', `scaleX(${Math.min(1, y / max).toFixed(4)})`);
     btn.style.setProperty('--tp', Math.min(1, y / max).toFixed(4));
     /* lift clear of whatever else is pinned to the foot of the screen */
@@ -112,6 +115,7 @@ export function initBackTop(): Cleanup {
     window.removeEventListener('scroll', ask);
     window.removeEventListener('resize', ask);
     window.clearInterval(tick);
+    document.documentElement.classList.remove('tt-on');
     cancelAnimationFrame(raf);
   };
 }

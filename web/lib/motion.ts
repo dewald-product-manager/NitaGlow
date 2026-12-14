@@ -320,6 +320,16 @@ export function initMotion(reduce: boolean): Cleanup {
     add(h, (r, vh) => clamp(1 - r.top / vh, 0, 1), (p) => h.style.setProperty('--hs', p.toFixed(4)));
   });
 
+  /* section arrivals (About): each section after the hero arrives once as it enters, in CSS (.sx-in): dark sections and
+     bands open from an inset rounded panel to full width; light sections draw a rule along their top and their label,
+     heading and text rise in turn. Triggered once, never tied to the scroll. */
+  if (document.querySelector('main .hero-ed + .how-ed')) {
+    const secs = all('main > section:not(.page-hero), main > div > section:not(.page-hero), main section.people, main section.ppl');
+    const sio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { (e.target as HTMLElement).classList.add('sx-in'); sio.unobserve(e.target); } }), { rootMargin: '0px 0px -14% 0px', threshold: 0 });
+    secs.forEach((s) => { s.classList.add('sx'); sio.observe(s); });
+    off.push(() => { sio.disconnect(); secs.forEach((s) => s.classList.remove('sx', 'sx-in')); });
+  }
+
   /* The opportunity, 01: the proof panel arrives once, in CSS, when it is well into view (.opr.go), not tied to the scroll */
   all('.opr').forEach((o) => {
     o.classList.add('opr-anim');

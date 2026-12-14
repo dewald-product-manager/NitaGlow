@@ -49,7 +49,7 @@ export default function Page() {
           <div className="sec-label reveal"><b>02</b> The projects</div>
           <h2 className="reveal" style={{ maxWidth: "20ch" }}>One operating, <HChip src="/assets/img/beds-wide-900.webp" cap="Rows of lettuce growing in recirculating water at the Okahandja farm" /> <em>two in development.</em></h2>
           <PortfolioTimeline />
-          <div className="proj-cards" data-stack>
+          <div className="proj-cards pj-rows">
             <article className="proj-card reveal" id="okahandja">
               <figure className="pj-img pj-tri">
                 <img src={asset("/assets/img/hero-still-960.webp")} srcSet={`${asset("/assets/img/hero-still-960.webp")} 960w, ${asset("/assets/img/hero-still.webp")} 1920w`} sizes="(max-width: 860px) 66vw, 34vw" alt="The Okahandja farm from the air: greenhouse bays, the herb net house and the bushveld around them" loading="lazy" decoding="async" />
