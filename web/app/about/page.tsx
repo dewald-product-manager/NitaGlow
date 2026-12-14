@@ -145,7 +145,8 @@ export default function Page() {
                 ['grow', 'Next', 'The next project', <>Potato processing and fish feed production are in development. <Link href="/projects">See the projects.</Link></>],
               ] as const).map(([ico, when, title, text], i) => (
                 <li key={title} className="reveal" style={{ "--d": `${i * 0.08}s` }}>
-                  <span className="how-ico" aria-hidden="true"><MilestoneIcon name={ico} size={30} /></span>
+                  <span className="how-ico how-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="how-art" aria-hidden="true"><MilestoneIcon name={ico} size={44} /></span>
                   <span className="how-step">{when}</span>
                   <h3>{title}</h3>
                   <p>{text}</p>

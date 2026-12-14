@@ -4,13 +4,13 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties, KeyboardEvent, PointerEvent } from 'react';
 import { Arrow } from './Arrow';
-import { Icon } from './Icon';
+import { MilestoneIcon } from './MilestoneIcon';
 
 const cards = [
-  { key: 'investor', short: 'Investors', title: 'Investors', icon: 'chart', tone: '#7c7c7c', href: '/contact?as=investor#enquiry', bring: 'an operating farm you can inspect and a pipeline built on import gaps that have been sized.', look: 'strategic and financial investors for the projects in development.' },
-  { key: 'dfi', short: 'Development finance', title: 'Development finance institutions', icon: 'globe', tone: '#2c2c2c', href: '/contact?as=development-finance#enquiry', bring: 'projects that replace imports, create local jobs and buy from local growers.', look: 'development finance partners for projects in development.' },
-  { key: 'grower', short: 'Operators and growers', title: 'Operators and growers', icon: 'sprout', tone: '#5aa52a', href: '/contact?as=grower#enquiry', bring: 'a structured project and a route to market around your crop or your skills.', look: 'growers who can supply the next projects, and operators who can run them.' },
-  { key: 'offtaker', short: 'Off-takers', title: 'Off-takers', icon: 'store', tone: '#e08a2c', href: '/contact?as=off-taker#enquiry', bring: 'local supply on a shorter road, with fresher product and steadier availability.', look: 'retailers, wholesalers and processors who will buy what our projects make.' },
+  { key: 'investor', short: 'Investors', title: 'Investors', icon: 'funds', tone: '#7c7c7c', href: '/contact?as=investor#enquiry', bring: 'an operating farm you can inspect and a pipeline built on import gaps that have been sized.', look: 'strategic and financial investors for the projects in development.' },
+  { key: 'dfi', short: 'Development finance', title: 'Development finance institutions', icon: 'partners', tone: '#2c2c2c', href: '/contact?as=development-finance#enquiry', bring: 'projects that replace imports, create local jobs and buy from local growers.', look: 'development finance partners for projects in development.' },
+  { key: 'grower', short: 'Operators and growers', title: 'Operators and growers', icon: 'grow', tone: '#2f5d2a', href: '/contact?as=grower#enquiry', bring: 'a structured project and a route to market around your crop or your skills.', look: 'growers who can supply the next projects, and operators who can run them.' },
+  { key: 'offtaker', short: 'Off-takers', title: 'Off-takers', icon: 'truck', tone: '#a9c79f', href: '/contact?as=off-taker#enquiry', bring: 'local supply on a shorter road, with fresher product and steadier availability.', look: 'retailers, wholesalers and processors who will buy what our projects make.' },
 ] as const;
 
 /**
@@ -25,25 +25,33 @@ export function WorkWithUs() {
   const go = (i: number) => setA(((i % n) + n) % n);
   const stage = useRef<HTMLDivElement>(null);
 
-  /* On wide screens the cards run as a track that the scroll moves: as the section rises through the window the
-     track slides left one card at a time, and back again on the way up. The controls still move it by hand. */
+  /* On wide screens the section holds while the cards run past: as it rises into view the track slides in from the
+     right, the scroll then moves it one card at a time, and past the last card the whole track leaves to the left.
+     Scrolling back plays it in reverse, so past the first card it leaves to the right. The controls still move it. */
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const wide = window.matchMedia('(min-width: 861px) and (min-height: 560px)');
     let raf = 0, last = -1;
+    const ease = (x: number) => x * x * (3 - 2 * x);
     const paint = () => {
       raf = 0;
       const el = stage.current;
-      if (!el || !wide.matches) return;
+      const pin = el?.closest<HTMLElement>('.ww-pin');
+      const sticky = el?.closest<HTMLElement>('.ww-sticky');
+      const track = el?.querySelector<HTMLElement>('.ww-cards');
+      if (!el || !pin || !sticky || !track) return;
+      if (!wide.matches) { track.style.removeProperty('--ex'); return; }
       const vh = window.innerHeight;
-      /* the section holds at its foot while the next one slides over it, so the scroll is read from the next section:
-         where the stage would be if the section had kept moving */
-      const sec = el.closest('section');
-      const nx = sec?.nextElementSibling as HTMLElement | null;
-      let top = el.getBoundingClientRect().top;
-      if (sec && nx) top = nx.getBoundingClientRect().top - parseFloat(getComputedStyle(nx).marginTop || '0') - (sec.getBoundingClientRect().bottom - top);
-      const p = Math.min(1, Math.max(0, (vh * 0.6 - top) / (vh * 0.5)));
-      const i = Math.round(p * (n - 1));
+      const r = pin.getBoundingClientRect();
+      const top = parseFloat(getComputedStyle(sticky).top) || 0;
+      const span = Math.max(1, r.height - sticky.offsetHeight);
+      const moved = top - r.top;
+      const t = moved / span;
+      let ex = 0;
+      if (moved < 0) ex = ease(Math.min(1, -moved / Math.max(1, vh - top)));
+      else if (t > 0.86) ex = -ease(Math.min(1, (t - 0.86) / 0.14));
+      track.style.setProperty('--ex', ex.toFixed(4));
+      const i = Math.max(0, Math.min(n - 1, Math.floor(((t - 0.1) / 0.72) * n)));
       if (i !== last) { last = i; setA(i); }
     };
     const ask = () => { if (!raf) raf = requestAnimationFrame(paint); };
@@ -76,6 +84,7 @@ export function WorkWithUs() {
           <p className="reveal" style={{ '--d': '.08s' } as CSSProperties}>Every project needs capital, people who can run it, growers who can supply it and buyers who will take what it makes.</p>
         </div>
 
+        <div className="ww-pin"><div className="ww-sticky">
         <div ref={stage} className="ww-stage reveal" role="group" aria-roledescription="carousel" aria-label="Four ways to work with us" onKeyDown={onKey} onPointerDown={down} onPointerUp={up} onPointerCancel={() => { start.current = null; }}>
           <ul className="ww-cards" style={{ '--a': a } as CSSProperties}>
             {cards.map((c, i) => {
@@ -89,7 +98,7 @@ export function WorkWithUs() {
                   aria-label={`${i + 1} of ${n}: ${c.title}`}
                   onClick={() => { if (!on) go(i); }}
                 >
-                  <span className="ww-ico" aria-hidden="true"><Icon name={c.icon} /></span>
+                  <span className="ww-ico" aria-hidden="true"><MilestoneIcon name={c.icon} size={48} /></span>
                   <h3>{c.title}</h3>
                   <p><b>We bring</b>{c.bring}</p>
                   <p><b>We look for</b>{c.look}</p>
@@ -114,6 +123,7 @@ export function WorkWithUs() {
           </div>
           <p className="ww-sr" aria-live="polite">{cards[a].title}, {a + 1} of {n}</p>
         </div>
+        </div></div>
       </div>
     </section>
   );

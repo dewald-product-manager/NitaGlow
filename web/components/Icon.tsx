@@ -4,9 +4,9 @@ import type { ReactNode } from 'react';
  * Line icons for the story: a single ink line in the text colour, with no colour wash or hand-drawn wobble.
  */
 const B = '#e3e3e3'; // water and sky
-const G = '#b7c9a8'; // leaf
-const D = '#3d6b1f'; // deep leaf
-const S = '#f6d77a'; // sun
+const G = '#a9c79f'; // leaf
+const D = '#2f5d2a'; // deep leaf
+const S = '#a9c79f'; // sun
 
 const art: Record<string, ReactNode> = {
   cost: (
