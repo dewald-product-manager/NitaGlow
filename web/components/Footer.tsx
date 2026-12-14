@@ -18,10 +18,10 @@ export function Footer() {
       <div className="wrap">
         <div className="ft-hero">
           <div className="ft-brand">
-            <Link className="flogo" href="/" aria-label="Oribi home">
+            <a className="flogo" href={asset('/')} aria-label="Oribi home">
               <Wordmark id="oribi-logo-ft" mark />
               <i aria-hidden="true" />
-            </Link>
+            </a>
             <p>
               A collective of investors and operators. Local production and processing that replaces imports.
             </p>

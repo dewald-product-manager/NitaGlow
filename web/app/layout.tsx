@@ -4,6 +4,7 @@ import '@/styles/globals.css';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { FloatCta } from '@/components/FloatCta';
+import { BackTop } from '@/components/BackTop';
 import { TabBar } from '@/components/TabBar';
 import { InkFilter } from '@/components/Icon';
 import { Effects } from '@/components/Effects';
@@ -59,6 +60,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <main id="main">{children}</main>
         <Footer />
         <FloatCta />
+        <BackTop />
         <TabBar />
         <InkFilter />
         <Effects />

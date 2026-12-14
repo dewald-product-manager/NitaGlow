@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Arrow } from './Arrow';
 import { Wordmark } from './Brand';
+import { asset } from '@/lib/site';
 import { nav } from '@/lib/site';
 import { NavIcon, iconFor } from './NavIcon';
 
@@ -8,10 +9,10 @@ export function Header() {
   return (
     <header className="site-header on-light tone-light" id="top">
       <div className="wrap">
-        <Link className="brand" href="/" aria-label="Oribi home">
+        <a className="brand" href={asset('/')} aria-label="Oribi home">
           <Wordmark mark />
           <i className="brand-rule" aria-hidden="true" />
-        </Link>
+        </a>
         <button className="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
           <span />
         </button>
