@@ -483,3 +483,74 @@ export function initRoadmap(reduce: boolean): Cleanup {
     geo.forEach((g) => { g.path.style.strokeDasharray = ''; g.path.style.strokeDashoffset = ''; g.stops.forEach((li) => li.classList.remove('seen', 'cur')); g.shown = -1; });
   };
 }
+
+/**
+ * "The proof" as a carousel of cards: on wide screens the stage holds while the scroll moves the track one card at a
+ * time (the next card always in view at the right), then lets go after the last; scrolling back steps it back.
+ */
+export function initProofCarousel(reduce: boolean): Cleanup {
+  const root = document.querySelector<HTMLElement>('[data-pcar]');
+  const pin = root?.querySelector<HTMLElement>('.pc-pin');
+  const track = root?.querySelector<HTMLElement>('.pc-track');
+  const cards = root ? Array.from(root.querySelectorAll<HTMLElement>('.pc-card')) : [];
+  const nEl = root?.querySelector<HTMLElement>('.pc-n b');
+  const bar = root?.querySelector<HTMLElement>('.pc-bar');
+  if (!root || !pin || !track || cards.length < 2) return () => {};
+  const wide = window.matchMedia('(min-width: 861px) and (min-height: 560px)');
+  const total = cards.length;
+  let raf = 0, shown = -1;
+  const show = (c: number) => {
+    shown = c;
+    track.style.setProperty('--a', String(c));
+    cards.forEach((card, i) => {
+      card.classList.toggle('on', i === c);
+      card.classList.toggle('past', i < c);
+      card.querySelector('.item')?.classList.toggle('on', i === c);
+    });
+    if (nEl) nEl.textContent = String(c + 1).padStart(2, '0');
+  };
+  /* the track follows the scroll continuously and eases toward it every frame, so it glides rather than jumps */
+  let target = 0, cur = 0, gliding = 0;
+  const glide = () => {
+    gliding = 0;
+    cur += (target - cur) * 0.12;
+    if (Math.abs(target - cur) < 0.0005) cur = target;
+    const card = cards[0];
+    const step = card.offsetWidth + (parseFloat(getComputedStyle(track).columnGap) || 0);
+    track.style.transform = `translate3d(${(-cur * step).toFixed(2)}px, 0, 0)`;
+    const c = Math.round(cur);
+    if (c !== shown) show(c);
+    if (cur !== target) gliding = requestAnimationFrame(glide);
+  };
+  const paint = () => {
+    raf = 0;
+    if (reduce || !wide.matches) {
+      root.classList.remove('live'); track.style.transform = '';
+      cards.forEach((c) => { c.classList.add('on'); c.querySelector('.item')?.classList.add('on'); });
+      return;
+    }
+    root.classList.add('live');
+    const r = root.getBoundingClientRect();
+    const top = parseFloat(getComputedStyle(pin).top) || 0;
+    const span = Math.max(1, r.height - pin.offsetHeight);
+    const t = Math.min(1, Math.max(0, (top - r.top) / span));
+    bar?.style.setProperty('--rp', t.toFixed(4));
+    document.documentElement.classList.toggle('pc-on', r.top < window.innerHeight * 0.5 && r.bottom > window.innerHeight * 0.5);
+    /* a short hold on the first and last card, a smooth run between them */
+    target = Math.min(1, Math.max(0, (t - 0.06) / 0.82)) * (total - 1);
+    if (!gliding) gliding = requestAnimationFrame(glide);
+  };
+  const ask = () => { if (!raf) raf = requestAnimationFrame(paint); };
+  window.addEventListener('scroll', ask, { passive: true });
+  window.addEventListener('resize', ask);
+  ask();
+  return () => {
+    window.removeEventListener('scroll', ask);
+    window.removeEventListener('resize', ask);
+    cancelAnimationFrame(raf);
+    cancelAnimationFrame(gliding);
+    root.classList.remove('live');
+    document.documentElement.classList.remove('pc-on');
+    track.style.transform = '';
+  };
+}

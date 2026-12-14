@@ -9294,9 +9294,9 @@ html body .wordmark .wm-mark { width: 0.86em !important; height: 0.86em !importa
 /* 343 — the four ways hold while the cards run past: in from the right, one card at a time, out to the left; no hover shadow */
 html body .ww .ww-card, html body .ww .ww-card:hover, html body .ww .ww-card.on { box-shadow: none !important; }
 @media (min-width: 861px) and (min-height: 560px) and (prefers-reduced-motion: no-preference) {
-  html body .ww .ww-pin::after { content: ""; display: block; height: 240vh; }
+  html body .ww .ww-pin::after { content: ""; display: block; height: 150vh; }
   html body .ww .ww-sticky { position: sticky; top: max(calc(var(--header, 85px) + 24px), calc(50vh - 260px)); }
-  html body .ww .ww-stage .ww-cards { transform: translateX(calc(var(--ex, 0) * 112%)); will-change: transform, translate; }
+  html body .ww .ww-stage .ww-cards { will-change: translate; }
 }
 
 /* 344 — one accent, deep leaf green #2f5d2a (#a9c79f on dark), for every call to action and every step marker */
@@ -9357,3 +9357,120 @@ html body main :is(figure, .pp-img, .fs-ph, .proj-card, .pf-media, .ppl-pic, .ri
 html body main :is(.band, .cta-end, .hero, .led-who, .led-logo) img { outline: 0 !important; }
 html body .pstage.live .ps-bar i { background: var(--accent) !important; }
 html body .ww .ww-card.on { border-top-color: var(--accent) !important; }
+
+/* 348 — "What is next" with the same top padding as the sections around it */
+html body #main > .page > section#next { padding-top: clamp(72px, 7.2vw, 104px) !important; }
+
+/* 349 — the partner picker held in the middle of the window, not at its top, so no empty band opens beneath it */
+@media (min-width: 861px) { html body .pk-scroll > .pk { top: max(calc(var(--header, 85px) + 24px), calc(50vh + var(--header, 85px) / 2 - 330px)) !important; } }
+
+/* 350 — every section with room above and below; the fish story no longer starts flush */
+html body #main section#fish.fs-sec { padding-top: clamp(72px, 7.2vw, 104px) !important; }
+
+/* 351 — one button: square, 46px, the same padding, type and arrow; filled in the accent, or outlined as the second choice */
+html body :is(header, main, footer, .dm-foot) :is(a, button).btn, html body .float-cta, html body .rb-btn, html body main form.form .btn-primary {
+  display: inline-flex !important; align-items: center !important; justify-content: center; gap: 12px !important;
+  min-height: 46px !important; height: auto !important; padding: 0 24px !important; border-radius: 0 !important;
+  font: 600 15px/1 var(--font, Inter), system-ui, sans-serif !important; letter-spacing: 0.005em !important; text-transform: none !important;
+  box-shadow: none !important; transform: none !important; translate: none !important; scale: 1 !important;
+}
+html body :is(header, main, footer, .dm-foot) :is(a, button).btn::before, html body :is(header, main, footer, .dm-foot) :is(a, button).btn::after, html body .float-cta::before, html body .float-cta::after { display: none !important; }
+html body :is(header, main, footer, .dm-foot) :is(a, button).btn svg, html body .float-cta svg, html body .rb-btn svg { width: 15px !important; height: 15px !important; flex: 0 0 auto; }
+html body :is(header, main, footer, .dm-foot) :is(a, button).btn:is(.btn-ghost, .btn-line) { background: transparent !important; color: #131313 !important; border: 1px solid #131313 !important; }
+html body :is(header, main, footer, .dm-foot) :is(a, button).btn:is(.btn-ghost, .btn-line):is(:hover, :focus-visible) { background: #131313 !important; color: #fff !important; }
+html body :is(.cta-end, .navy, .ft, footer, .hero, .dm-foot, [class*="dark"]) :is(a, button).btn:is(.btn-ghost, .btn-line) { color: #fff !important; border-color: rgba(255, 255, 255, 0.7) !important; }
+html body :is(.cta-end, .navy, .ft, footer, .hero, .dm-foot, [class*="dark"]) :is(a, button).btn:is(.btn-ghost, .btn-line):is(:hover, :focus-visible) { background: #fff !important; color: #131313 !important; }
+html body .page-hero.has-img :is(a, button).btn:is(.btn-ghost, .btn-line) { color: #fff !important; border-color: rgba(255, 255, 255, 0.7) !important; }
+html body .page-hero.has-img :is(a, button).btn:is(.btn-ghost, .btn-line):is(:hover, :focus-visible) { background: #fff !important; color: #131313 !important; }
+
+/* 352 — the proof as a carousel of cards: photograph and figure together on one card, the next card in view at the right;
+   on wide screens the stage holds and the track glides with the scroll */
+html body .pcar { position: relative; margin-top: clamp(28px, 4vw, 48px); }
+html body .pcar .pc-track { display: grid; gap: 24px; }
+html body .pcar .pc-card { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1fr); background: #f4f4f2; border: 0; min-height: 560px; }
+html body .pcar .pc-img { position: relative; margin: 0; overflow: hidden; background: #e9e9e6; }
+html body .pcar .pc-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 0 !important; outline: 0 !important; }
+html body .pcar .pc-img figcaption { position: absolute; left: 20px; bottom: 20px; padding: 7px 10px; background: rgba(19, 19, 19, 0.62); color: #fff; font: 500 10.5px/1.2 var(--font, Inter), sans-serif; letter-spacing: 0.12em; text-transform: uppercase; }
+html body .pcar .pc-body { display: flex !important; flex-direction: column; justify-content: space-between; gap: 28px; padding: clamp(32px, 4vw, 64px) clamp(28px, 4vw, 60px) !important; opacity: 1 !important; visibility: visible !important; translate: none !important; transform: none !important; }
+html body .pcar .pc-body > * { opacity: 1 !important; translate: none !important; }
+html body .pcar .pp-k { display: flex; align-items: center; gap: 14px; font: 500 12px/1 var(--font, Inter), sans-serif; letter-spacing: 0.2em; text-transform: uppercase; color: #6b6b6b; }
+html body .pcar .pp-k i { display: inline-grid; place-items: center; width: 34px; height: 34px; background: var(--accent); color: #fff; font: 500 12px/1 var(--font, Inter), sans-serif; font-style: normal; letter-spacing: 0.04em; }
+html body .pcar .pp-h { font: 400 clamp(1.9rem, 3vw, 2.9rem)/1.08 var(--serif) !important; letter-spacing: -0.01em; color: #131313; margin: 18px 0 14px; }
+html body .pcar .pp-d { font: 400 1.02rem/1.6 var(--serif) !important; color: #555; max-width: 40ch; margin: 0; }
+html body .pcar .pp-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; }
+html body .pcar .pp-art { width: 84px; height: auto; opacity: 0.9; }
+html body .pcar .num { font: 400 clamp(2.6rem, 4.4vw, 4.2rem)/1 var(--serif); color: #131313; font-variant-numeric: lining-nums; }
+html body .pcar .num small { font-size: 0.32em; margin-left: 6px; color: #6b6b6b; }
+html body .pcar .cap { font: 400 14px/1.5 var(--font, Inter), sans-serif; color: #555; margin-top: 10px; max-width: 46ch; }
+html body .pcar .pp-sub { display: block; font: 500 11px/1 var(--font, Inter), sans-serif; letter-spacing: 0.2em; text-transform: uppercase; color: #6b6b6b; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid #dedcd6; }
+html body .pcar .pc-rail { display: none; }
+@media (min-width: 861px) and (min-height: 560px) {
+  html body .pcar.live::after { content: ""; display: block; height: 260vh; }
+  html body .pcar.live .pc-pin { position: sticky; top: max(calc(var(--header, 85px) + 20px), calc(50vh + var(--header, 85px) / 2 - 340px)); overflow: visible; }
+  html body .pcar.live .pc-track { display: flex; gap: 28px; width: 100%; will-change: transform; }
+  html body .pcar.live .pc-card { flex: 0 0 84%; height: min(620px, calc(100vh - var(--header, 85px) - 120px)); min-height: 0; transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+  html body .pcar.live .pc-card:not(.on) { opacity: 0.42; }
+  html body .pcar.live .pc-rail { display: flex; align-items: center; gap: 22px; margin-top: 22px; width: 84%; }
+  html body .pcar.live .pc-n { font: 600 12px/1 var(--font, Inter), sans-serif; letter-spacing: 0.14em; color: #8a8a8a; white-space: nowrap; }
+  html body .pcar.live .pc-n b { color: #131313; }
+  html body .pcar.live .pc-bar { position: relative; flex: 1; height: 1px; background: #dedcd6; }
+  html body .pcar.live .pc-bar i { position: absolute; inset: -0.5px 0; background: var(--accent); transform-origin: 0 50%; transform: scaleX(var(--rp, 0)); }
+  html body #proof { overflow-x: clip; }
+}
+@media (max-width: 860px) { html body .pcar .pc-card { grid-template-columns: 1fr; } html body .pcar .pc-img { aspect-ratio: 4 / 3; } }
+html body .pcar .pp-viz { display: none !important; }
+html body .pcar .pp-viz { display: block !important; position: relative; max-width: 440px !important; margin-top: clamp(16px, 2.4vh, 26px); }
+html body .pcar .pp-viz em { font: 400 12.5px/1.3 var(--font) !important; font-style: normal !important; letter-spacing: 0.01em; color: #6b6b6b !important; }
+html body .pcar .pp-viz i { transform: none !important; }
+html body .pcar .pp-viz.split { display: flex !important; gap: 3px; padding-bottom: 24px; border: 0 !important; }
+html body .pcar .pp-viz.split i { position: relative; display: block; flex: 0 0 calc(var(--w) - 1.5px); height: 10px !important; border-radius: 0 !important; background: #131313 !important; transform-origin: 0 50% !important; scale: 0 1; transition: scale 0s linear 0.4s !important; }
+html body .pcar .pp-viz.split i + i { background: #2f5d2a !important; }
+html body .pcar .pp-viz.split em { position: absolute; top: 18px; left: 0; white-space: nowrap; }
+html body .pcar .item.on .pp-viz.split i { scale: 1 1; transition: scale 1s cubic-bezier(0.22, 1, 0.36, 1) 0.45s !important; }
+html body .pcar .item.on .pp-viz.split i + i { transition-delay: 0.7s !important; }
+html body .pcar .pp-viz.dots { display: grid !important; grid-template-columns: repeat(16, 10px); gap: 7px; max-width: none !important; }
+html body .pcar .pp-viz.dots i { width: 10px !important; height: 10px !important; border-radius: 0 !important; background: #2f5d2a !important; box-shadow: none !important; opacity: 0 !important; scale: 0.4 !important; transition: opacity 0s linear 0.4s, scale 0s linear 0.4s !important; }
+html body .pcar .item.on .pp-viz.dots i { opacity: 1 !important; scale: 1 !important; transition: opacity 0.3s ease calc(0.45s + var(--k) * 16ms), scale 0.5s cubic-bezier(0.22, 1, 0.36, 1) calc(0.45s + var(--k) * 16ms) !important; }
+html body .pcar .pp-viz.dots em { grid-column: 1 / -1; margin-top: 8px; }
+html body .pcar .pp-viz.bars { display: grid !important; gap: 14px; }
+html body .pcar .pp-viz.bars span { display: grid; grid-template-columns: minmax(0, 1fr) 34px; grid-template-areas: 'l l' 'b v'; align-items: center; column-gap: 12px; row-gap: 6px; }
+html body .pcar .pp-viz.bars em { grid-area: l; }
+html body .pcar .pp-viz.bars i { grid-area: b; display: block; width: var(--w) !important; height: 10px !important; border-radius: 0 !important; background: #cfcec8 !important; transform-origin: 0 50% !important; scale: 0 1; transition: scale 0s linear 0.4s !important; }
+html body .pcar .pp-viz.bars .us i { background: #2f5d2a !important; }
+html body .pcar .pp-viz.bars b { grid-area: v; font: 400 17px/1 var(--serif); font-variant-numeric: lining-nums tabular-nums; color: #131313; opacity: 0; transition: opacity 0s linear 0.4s; }
+html body .pcar .item.on .pp-viz.bars i { scale: 1 1; transition: scale 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.45s !important; }
+html body .pcar .item.on .pp-viz.bars .us i { transition-delay: 0.75s !important; }
+html body .pcar .item.on .pp-viz.bars b { opacity: 1; transition: opacity 0.5s ease 1.1s; }
+html body .pcar .pp-viz.range { height: 40px !important; width: 100% !important; }
+html body .pcar .pp-viz.range::before { top: 4px !important; height: 2px !important; border-radius: 0 !important; background: #d9d8d3 !important; }
+html body .pcar .pp-viz.range i { top: 0 !important; height: 10px !important; border-radius: 0 !important; background: #2f5d2a !important; transform-origin: 50% 50% !important; scale: 0 1; transition: scale 0s linear 0.4s !important; }
+html body .pcar .item.on .pp-viz.range i { scale: 1 1; transition: scale 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.5s !important; }
+html body .pcar .pp-viz.range em { top: 18px !important; font-variant-numeric: tabular-nums; }
+html body .pcar .pp-viz.bars span { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+html body .pcar .pp-viz.bars em { flex: 0 0 100%; }
+html body .pcar .pp-viz.bars i { width: calc(var(--w) * 0.86) !important; min-width: 6px; }
+html body .pcar .pp-viz.range { height: 46px !important; }
+html body .pcar .pp-viz.range::before { top: 6px !important; height: 1px !important; background: #cfcec8 !important; }
+html body .pcar .pp-viz.range i { height: 13px !important; }
+html body .pcar .pp-viz.range em { top: 24px !important; font-size: 12px !important; color: #6b6b6b; }
+html body .pcar .pc-body .pp-top { display: block !important; opacity: 1 !important; visibility: visible !important; height: auto !important; position: static !important; translate: none !important; }
+html body .pcar .pc-body .pp-h { display: block !important; font-size: clamp(24px, 2.1vw, 32px) !important; line-height: 1.15 !important; margin: 18px 0 10px !important; max-width: 22ch; }
+html body .pcar .pc-body .pp-h .pp-big { font-size: inherit !important; display: inline !important; }
+html body .pcar .pc-body .pp-d { display: block !important; font-size: 15px !important; line-height: 1.55 !important; max-width: 46ch; margin: 0 !important; color: #555 !important; }
+html body .pcar.live .pc-card:not(.on) { opacity: 0.5; }
+@media (min-width: 861px) {
+  html body .pcar.live .pc-card { overflow: hidden !important; grid-template-rows: 100% !important; }
+  html body .pcar.live .pc-card .pc-img { height: 100% !important; min-height: 0 !important; overflow: hidden !important; }
+  html body .pcar.live .pc-card .pc-body { min-height: 0 !important; overflow: hidden !important; }
+}
+html body .pcar .pc-body .pp-d { font-family: Inter, system-ui, sans-serif !important; }
+@media (min-width: 861px) {
+  html body .pcar.live .pc-body { justify-content: flex-start !important; gap: 0 !important; padding: clamp(28px, 3vw, 48px) clamp(28px, 3.4vw, 52px) !important; }
+  html body .pcar.live .pc-body .pp-h { font-size: clamp(22px, 1.8vw, 28px) !important; margin: 16px 0 8px !important; }
+  html body .pcar.live .pc-body .pp-d { font-size: 14px !important; line-height: 1.5 !important; }
+  html body .pcar.live .pc-body .pp-body { display: block !important; margin-top: auto !important; padding-top: 18px; }
+  html body .pcar.live .num { font-size: clamp(2.4rem, 3.4vw, 3.4rem) !important; }
+  html body .pcar.live .pp-sub { margin-bottom: 10px !important; }
+}
+html.pc-on .sec-index { opacity: 0 !important; pointer-events: none !important; }
+html body .pcar .pc-card[data-i="0"] .pp-top { display: none !important; }

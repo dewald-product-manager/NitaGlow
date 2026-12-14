@@ -53,7 +53,7 @@ export default function Page() {
               <figure className="pj-img pj-tri">
                 <img src={asset("/assets/img/hero-still-960.webp")} srcSet={`${asset("/assets/img/hero-still-960.webp")} 960w, ${asset("/assets/img/hero-still.webp")} 1920w`} sizes="(max-width: 860px) 66vw, 34vw" alt="The Okahandja farm from the air: greenhouse bays, the herb net house and the bushveld around them" loading="lazy" decoding="async" />
                 <img src={asset("/assets/img/greenhouse-rows-900.webp")} sizes="(max-width: 860px) 34vw, 17vw" alt="Rows of lettuce inside the aquaponic greenhouse" loading="lazy" decoding="async" />
-                <img src={asset("/assets/img/herbs-shelf-900.webp")} sizes="(max-width: 860px) 34vw, 17vw" alt="Oribi herbs in clamshell packs on a store chiller shelf" loading="lazy" decoding="async" />
+                <img src={asset("/assets/img/oribi-pillow-packs-900.webp")} sizes="(max-width: 860px) 34vw, 17vw" alt="Oribi mixed leaf, cos, spinach and butter lettuce in branded pillow packs" loading="lazy" decoding="async" />
               </figure>
               <div className="pj-body">
                 <span className="pj-stage on"><i aria-hidden="true" />Operating since 2023</span>

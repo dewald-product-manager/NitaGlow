@@ -55,12 +55,12 @@ export default function Page() {
             <h2 className="reveal">An import gap, <em>closed on the ground.</em></h2>
             <p className="reveal" style={{ "--d": ".08s" }}>Most of Namibia's lettuce and herbs came by road from South Africa. Since late 2023, the Okahandja farm has supplied Namibian retailers from 70 km outside Windhoek, at shelf prices the imports have had to follow.</p>
           </div>
-          <div className="pstage" data-pstage>
-          <svg width="0" height="0" aria-hidden="true" focusable="false" style={{ position: "absolute" }}><defs><clipPath id="pp-wave" clipPathUnits="objectBoundingBox"><path d="M0 0H0.97C0.95 0.22 0.88 0.38 0.83 0.5C0.77 0.64 0.7 0.78 0.74 0.88C0.77 0.95 0.82 0.99 0.84 1H0Z" /></clipPath></defs></svg>
-          <div className="proof-panel">
-            <figure className="pp-img reveal-img"><img data-i="0" src={asset("/assets/img/beds-wide-900.webp")} srcSet={`${asset("/assets/img/beds-wide-900.webp")} 1200w, ${asset("/assets/img/beds-wide.webp")} 1920w`} sizes="(max-width: 860px) 100vw, 60vw" alt="Rows of lettuce growing in recirculating water at the Okahandja farm" fetchPriority="high" decoding="async" /><img className="pp-alt" data-i="1" src={asset("/assets/img/tilapia-school-900.webp")} srcSet={`${asset("/assets/img/tilapia-school-900.webp")} 1200w, ${asset("/assets/img/tilapia-school.webp")} 1920w`} sizes="60vw" alt="Red tilapia, the nutrient base of the aquaponic system" loading="lazy" decoding="async" /><img className="pp-alt" data-i="2" src={asset("/assets/img/harvest-crates-900.webp")} srcSet={`${asset("/assets/img/harvest-crates-900.webp")} 1200w, ${asset("/assets/img/harvest-crates.webp")} 1920w`} sizes="60vw" alt="Crates of freshly cut lettuce at the farm packhouse" loading="lazy" decoding="async" /><img className="pp-alt" data-i="3" src={asset("/assets/img/herbs-shelf-900.webp")} srcSet={`${asset("/assets/img/herbs-shelf-900.webp")} 1200w, ${asset("/assets/img/herbs-shelf.webp")} 1620w`} sizes="60vw" alt="Packed herbs kept chilled for the journey to store shelves" loading="lazy" decoding="async" /><svg className="pp-edge" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M97 0 C95 22 88 38 83 50 C77 64 70 78 74 88 C77 95 82 99 84 100" vectorEffect="non-scaling-stroke" /></svg><figcaption className="pp-cap" aria-hidden="true"><span data-i="0">Grown in recirculating water</span><span data-i="1">Fish provide nutrients for the plants</span><span data-i="2">Harvested and packed at the farm</span><span data-i="3">Kept cold to the shelf</span></figcaption></figure>
-            <div className="pp-nums">
-              <div className="item reveal">
+          <div className="pcar" data-pcar>
+            <div className="pc-pin">
+              <div className="pc-track">
+              <article className="pc-card on" data-i="0">
+                <figure className="pc-img"><img src={asset("/assets/img/beds-wide-900.webp")} srcSet={`${asset("/assets/img/beds-wide-900.webp")} 1200w, ${asset("/assets/img/beds-wide.webp")} 1920w`} sizes="(max-width: 860px) 100vw, 40vw" alt="Rows of lettuce growing in recirculating water at the Okahandja farm" loading="eager" decoding="async" /><figcaption>Grown in recirculating water</figcaption></figure>
+                <div className="pc-body item on">
                 <span className="pp-k"><i>01</i> The proof</span>
                 <div className="pp-top">
                   <h3 className="pp-h">An import gap, <em>closed on the ground.</em></h3>
@@ -72,8 +72,11 @@ export default function Page() {
                   <div className="cap">under cover: a 5,000 m² aquaponic greenhouse and a 4,800 m² herb net house</div>
                   <div className="pp-viz split" aria-hidden="true"><i style={{ "--w": "51%" }}><em>Greenhouse</em></i><i style={{ "--w": "49%" }}><em>Net house</em></i></div>
                 </div>
-              </div>
-              <div className="item reveal" style={{ "--d": ".06s" }}>
+                </div>
+              </article>
+              <article className="pc-card" data-i="1">
+                <figure className="pc-img"><img src={asset("/assets/img/tilapia-school-900.webp")} srcSet={`${asset("/assets/img/tilapia-school-900.webp")} 1200w, ${asset("/assets/img/tilapia-school.webp")} 1920w`} sizes="(max-width: 860px) 100vw, 40vw" alt="Red tilapia, the nutrient base of the aquaponic system" loading="lazy" decoding="async" /><figcaption>Fish provide nutrients for the plants</figcaption></figure>
+                <div className="pc-body item">
                 <span className="pp-k"><i>02</i> Weekly output</span>
                 <div className="pp-top">
                   <h3 className="pp-h">A productive cycle <em>at full capacity.</em></h3>
@@ -84,8 +87,11 @@ export default function Page() {
                   <div className="cap">lettuce plants a week at full capacity</div>
                   <div className="pp-viz dots" aria-hidden="true">{Array.from({ length: 48 }, (_, i) => <i key={i} style={{ "--k": i }} />)}<em>Each dot is 250 plants</em></div>
                 </div>
-              </div>
-              <div className="item reveal" style={{ "--d": ".12s" }}>
+                </div>
+              </article>
+              <article className="pc-card" data-i="2">
+                <figure className="pc-img"><img src={asset("/assets/img/harvest-crates-900.webp")} srcSet={`${asset("/assets/img/harvest-crates-900.webp")} 1200w, ${asset("/assets/img/harvest-crates.webp")} 1920w`} sizes="(max-width: 860px) 100vw, 40vw" alt="Crates of freshly cut lettuce at the farm packhouse" loading="lazy" decoding="async" /><figcaption>Harvested and packed at the farm</figcaption></figure>
+                <div className="pc-body item">
                 <span className="pp-k"><i>03</i> Water</span>
                 <div className="pp-top">
                   <h3 className="pp-h">Up to <span className="pp-big"><span data-count="90">90</span>%</span><br /><em>less water</em> than field farming.</h3>
@@ -95,8 +101,11 @@ export default function Page() {
                   <span className="pp-sub">Water use</span>
                   <div className="pp-row"><div className="pp-viz bars" aria-hidden="true"><span><em>Field farming</em><i style={{ "--w": "100%" }} /><b>100</b></span><span className="us"><em>Oribi, at the full saving</em><i style={{ "--w": "10%" }} /><b>10</b></span></div><img className="pp-art" src={asset("/assets/img/art-lettuce-leaf.webp")} alt="" loading="lazy" decoding="async" /></div>
                 </div>
-              </div>
-              <div className="item reveal" style={{ "--d": ".18s" }}>
+                </div>
+              </article>
+              <article className="pc-card" data-i="3">
+                <figure className="pc-img"><img src={asset("/assets/img/herbs-shelf-900.webp")} srcSet={`${asset("/assets/img/herbs-shelf-900.webp")} 1200w, ${asset("/assets/img/herbs-shelf.webp")} 1620w`} sizes="(max-width: 860px) 100vw, 40vw" alt="Packed herbs kept chilled for the journey to store shelves" loading="lazy" decoding="async" /><figcaption>Kept cold to the shelf</figcaption></figure>
+                <div className="pc-body item">
                 <span className="pp-k"><i>04</i> Shelf price</span>
                 <div className="pp-top">
                   <h3 className="pp-h">Fancy lettuce prices <em>fall <span data-count="30">30</span>–<span data-count="50">50</span>%.</em></h3>
@@ -107,9 +116,11 @@ export default function Page() {
                   <div className="pp-row"><div className="num"><span data-count="30">30</span>–<span data-count="50">50</span><small>%</small></div><img className="pp-art" src={asset("/assets/img/art-parsley.webp")} alt="" loading="lazy" decoding="async" /></div>
                   <div className="pp-viz range" aria-hidden="true"><i /><em style={{ "--x": "0%" }}>0%</em><em style={{ "--x": "30%" }}>30%</em><em style={{ "--x": "50%" }}>50%</em><em style={{ "--x": "100%" }}>100%</em></div>
                 </div>
+                </div>
+              </article>
               </div>
+              <div className="pc-rail" aria-hidden="true"><span className="pc-n"><b>01</b> / 04</span><span className="pc-bar"><i /></span></div>
             </div>
-          </div>
           </div>
           <div className="sec-next-wrap"><a className="sec-next" href="#farm" aria-label="Skip to the next section"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 5v13.5M6.5 13 12 18.5 17.5 13" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg></a></div>
           <div className="dist-ed" id="farm">

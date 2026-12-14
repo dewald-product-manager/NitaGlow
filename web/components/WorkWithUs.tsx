@@ -25,41 +25,53 @@ export function WorkWithUs() {
   const go = (i: number) => setA(((i % n) + n) % n);
   const stage = useRef<HTMLDivElement>(null);
 
-  /* On wide screens the section holds while the cards run past: as it rises into view the track slides in from the
-     right, the scroll then moves it one card at a time, and past the last card the whole track leaves to the left.
-     Scrolling back plays it in reverse, so past the first card it leaves to the right. The controls still move it. */
+  /* On wide screens the section holds while the track glides with the scroll: it follows the scroll continuously and
+     eases toward it every frame, and lets go after the last card. The controls still move it by hand. */
+  const glideTo = useRef<(x: number) => void>(() => {});
+  const shownRef = useRef(0);
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const el = stage.current;
+    const pin = el?.closest<HTMLElement>('.ww-pin');
+    const sticky = el?.closest<HTMLElement>('.ww-sticky');
+    const track = el?.querySelector<HTMLElement>('.ww-cards');
+    if (!el || !pin || !sticky || !track) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const wide = window.matchMedia('(min-width: 861px) and (min-height: 560px)');
-    let raf = 0, last = -1;
-    const ease = (x: number) => x * x * (3 - 2 * x);
+    let raf = 0, gliding = 0, target = 0, cur = 0;
+    const MAX = 1.6;
+    const glide = () => {
+      gliding = 0;
+      cur += (target - cur) * 0.12;
+      if (Math.abs(target - cur) < 0.0005) cur = target;
+      const card = track.firstElementChild as HTMLElement | null;
+      const step = (card?.offsetWidth ?? 0) + (parseFloat(getComputedStyle(track).columnGap) || 0);
+      track.style.translate = 'none';
+      track.style.transform = `translate3d(${(-Math.min(cur, MAX) * step).toFixed(2)}px, 0, 0)`;
+      const i = Math.round(cur);
+      if (i !== shownRef.current) { shownRef.current = i; setA(i); }
+      if (cur !== target) gliding = requestAnimationFrame(glide);
+    };
+    glideTo.current = (x: number) => {
+      if (reduce || !wide.matches) { track.style.transform = ''; track.style.translate = ''; return; }
+      target = x; if (!gliding) gliding = requestAnimationFrame(glide);
+    };
     const paint = () => {
       raf = 0;
-      const el = stage.current;
-      const pin = el?.closest<HTMLElement>('.ww-pin');
-      const sticky = el?.closest<HTMLElement>('.ww-sticky');
-      const track = el?.querySelector<HTMLElement>('.ww-cards');
-      if (!el || !pin || !sticky || !track) return;
-      if (!wide.matches) { track.style.removeProperty('--ex'); return; }
-      const vh = window.innerHeight;
+      if (reduce || !wide.matches) { track.style.transform = ''; track.style.translate = ''; return; }
       const r = pin.getBoundingClientRect();
       const top = parseFloat(getComputedStyle(sticky).top) || 0;
       const span = Math.max(1, r.height - sticky.offsetHeight);
-      const moved = top - r.top;
-      const t = moved / span;
-      let ex = 0;
-      if (moved < 0) ex = ease(Math.min(1, -moved / Math.max(1, vh - top)));
-      else if (t > 0.86) ex = -ease(Math.min(1, (t - 0.86) / 0.14));
-      track.style.setProperty('--ex', ex.toFixed(4));
-      const i = Math.max(0, Math.min(n - 1, Math.floor(((t - 0.1) / 0.72) * n)));
-      if (i !== last) { last = i; setA(i); }
+      const t = Math.min(1, Math.max(0, (top - r.top) / span));
+      glideTo.current(Math.min(1, Math.max(0, (t - 0.06) / 0.8)) * (n - 1));
     };
     const ask = () => { if (!raf) raf = requestAnimationFrame(paint); };
     window.addEventListener('scroll', ask, { passive: true });
     window.addEventListener('resize', ask);
     ask();
-    return () => { window.removeEventListener('scroll', ask); window.removeEventListener('resize', ask); cancelAnimationFrame(raf); };
+    return () => { window.removeEventListener('scroll', ask); window.removeEventListener('resize', ask); cancelAnimationFrame(raf); cancelAnimationFrame(gliding); };
   }, [n]);
+  /* a step chosen by hand glides there too */
+  useEffect(() => { if (a !== shownRef.current) { shownRef.current = a; glideTo.current(a); } }, [a]);
 
   const onKey = (e: KeyboardEvent) => {
     if (e.key === 'ArrowRight') { e.preventDefault(); go(a + 1); }
