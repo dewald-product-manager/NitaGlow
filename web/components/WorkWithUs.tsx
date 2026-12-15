@@ -1,5 +1,6 @@
 'use client';
 
+import { offFrame, onFrame, write } from '@/lib/frame';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties, KeyboardEvent, PointerEvent } from 'react';
@@ -50,7 +51,7 @@ export function WorkWithUs() {
     /* cur and target are how far along the row is, 0 to 1: the row slides the whole way with the scroll, easing
        after it, and the highlight passes from card to card as it goes */
     const steps = el.querySelector<HTMLElement>('.ww-steps');
-    let raf = 0, gliding = 0, target = 0, cur = 0, last = 0, step = 0, byHand = false;
+    let gliding = 0, target = 0, cur = 0, last = 0, step = 0, byHand = false;
     /* the card pitch is measured once and on resize, never inside the frame */
     const measure = () => {
       const first = track.firstElementChild as HTMLElement | null;
@@ -87,10 +88,13 @@ export function WorkWithUs() {
       const p = Math.min(1, Math.max(0, x / Math.max(1, n - 1)));
       const i = Math.round(p * (n - 1));
       if (i !== shownRef.current) { shownRef.current = i; setA(i); }
-      target = p; if (!gliding) gliding = requestAnimationFrame(glide);
+      if (target === p && cur === p && step) return;
+      target = p;
+      if (gliding) return;
+      /* with the scroll the row moves in the same frame, so it never trails the page; a press glides */
+      if (hand) gliding = requestAnimationFrame(glide); else glide(performance.now());
     };
     const paint = () => {
-      raf = 0;
       if (reduce || !wide.matches) { track.style.transform = ''; track.style.translate = ''; return; }
       const r = pin.getBoundingClientRect();
       const top = parseFloat(getComputedStyle(sticky).top) || 0;
@@ -99,15 +103,18 @@ export function WorkWithUs() {
       const lead = window.innerHeight * 0.34;
       const span = Math.max(1, r.height - sticky.offsetHeight + lead);
       const t = Math.min(1, Math.max(0, (top + lead - r.top) / span));
-      document.documentElement.classList.toggle('pc-on', r.top < window.innerHeight * 0.5 && r.bottom > window.innerHeight * 0.5);
-      glideTo.current(Math.min(1, t / 0.9) * (n - 1));
+      const on = r.top < window.innerHeight * 0.5 && r.bottom > window.innerHeight * 0.5;
+      write(() => {
+        document.documentElement.classList.toggle('pc-on', on);
+        glideTo.current(Math.min(1, t / 0.9) * (n - 1));
+      });
     };
-    const ask = () => { if (!raf) raf = requestAnimationFrame(paint); };
+    const ask = () => onFrame(paint);
     window.addEventListener('scroll', ask, { passive: true });
     const onResize = () => { step = 0; ask(); };
     window.addEventListener('resize', onResize);
     ask();
-    return () => { document.documentElement.classList.remove('pc-on'); window.removeEventListener('scroll', ask); window.removeEventListener('resize', onResize); cancelAnimationFrame(raf); cancelAnimationFrame(gliding); };
+    return () => { document.documentElement.classList.remove('pc-on'); window.removeEventListener('scroll', ask); window.removeEventListener('resize', onResize); offFrame(paint); cancelAnimationFrame(gliding); };
   }, [n]);
   /* a step chosen by hand glides there too */
   useEffect(() => { if (a !== shownRef.current) { shownRef.current = a; glideTo.current(a, true); } }, [a]);

@@ -3832,8 +3832,8 @@ button.clink { font-weight: 500; }
 .sound-dock.show { opacity: 1; visibility: visible; translate: 0 0; transition: opacity 0.5s var(--ease), translate 0.6s var(--ease), visibility 0s, background-color 0.4s var(--ease); }
 .sound-dock:hover { background: var(--navy); }
 .sound-dock .st-icon { display: inline-flex; }
-.sound-dock .w1 { animation: wave 1.6s var(--ease-io) infinite; }
-.sound-dock .w2 { animation: wave 1.6s var(--ease-io) 0.25s infinite; }
+.sound-dock.show .w1 { animation: wave 1.6s var(--ease-io) infinite; }
+.sound-dock.show .w2 { animation: wave 1.6s var(--ease-io) 0.25s infinite; }
 @media (max-width: 860px) { .sound-dock { bottom: calc(76px + env(safe-area-inset-bottom)); min-height: 44px; } }
 @media (prefers-reduced-motion: reduce) { .sound-dock .w1, .sound-dock .w2 { animation: none; } }
 

@@ -1,6 +1,7 @@
 /**
  * Smooth wheel scrolling: a notched mouse wheel moves the page in steps of about 100 px, which reads as a jolt in the
- * held sections and carousels. Here each notch sets a target and the page eases toward it every frame, so it glides.
+ * held sections and carousels. Here each notch sets a target and the page follows it through two easings in a row: it
+ * gathers speed softly, runs on evenly between notches and settles without a stop you can feel.
  * Only for a mouse wheel: a trackpad, touch, the keyboard and the scrollbar already scroll smoothly and stay native.
  * Off for reduced motion, inside anything that scrolls on its own, and with ctrl held (zoom). The page still scrolls
  * natively underneath (window.scrollTo), so sticky sections, scroll listeners and anchors all work as before.
@@ -13,7 +14,7 @@ export function initSmoothWheel(): Cleanup {
   if (!window.matchMedia('(pointer: fine)').matches) return () => {};
 
   const root = document.documentElement;
-  let target = window.scrollY, cur = window.scrollY, raf = 0, gliding = false;
+  let target = window.scrollY, lead = window.scrollY, cur = window.scrollY, raf = 0, gliding = false;
 
   const max = () => root.scrollHeight - window.innerHeight;
 
@@ -39,8 +40,10 @@ export function initSmoothWheel(): Cleanup {
     raf = 0;
     const dt = last ? Math.min(now - last, 50) : 16.7;
     last = now;
-    cur += (target - cur) * (1 - Math.exp(-dt / 125));
-    if (Math.abs(target - cur) < 0.5) cur = target;
+    /* in small sub-steps, so the curve is the same at 60 and 144 Hz */
+    const n = Math.max(1, Math.round(dt / 4)), k = 1 - Math.exp(-dt / n / 105);
+    for (let i = 0; i < n; i++) { lead += (target - lead) * k; cur += (lead - cur) * k; }
+    if (Math.abs(target - cur) < 0.3 && Math.abs(target - lead) < 0.3) cur = lead = target;
     window.scrollTo({ top: cur, behavior: 'instant' as ScrollBehavior });
     if (cur !== target) raf = requestAnimationFrame(step);
     else { gliding = false; last = 0; }
@@ -51,7 +54,7 @@ export function initSmoothWheel(): Cleanup {
     if (!isNotched(e) || scrollsItself(e.target as Element)) return;
     if (root.classList.contains('nav-open') || document.body.style.overflow === 'hidden') return;
     e.preventDefault();
-    if (!gliding) { cur = window.scrollY; target = cur; }
+    if (!gliding) { cur = window.scrollY; lead = target = cur; }
     const px = e.deltaMode === 1 ? e.deltaY * 40 : e.deltaMode === 2 ? e.deltaY * window.innerHeight : e.deltaY;
     target = Math.max(0, Math.min(max(), target + px));
     gliding = true;
@@ -59,8 +62,8 @@ export function initSmoothWheel(): Cleanup {
   };
 
   /* any other scroll (keys, scrollbar, anchors, a script) takes over from the glide */
-  const onScroll = () => { if (!gliding) { cur = target = window.scrollY; } };
-  const stop = () => { if (gliding) { cancelAnimationFrame(raf); raf = 0; gliding = false; last = 0; cur = target = window.scrollY; } };
+  const onScroll = () => { if (!gliding) { cur = lead = target = window.scrollY; } };
+  const stop = () => { if (gliding) { cancelAnimationFrame(raf); raf = 0; gliding = false; last = 0; cur = lead = target = window.scrollY; } };
 
   window.addEventListener('wheel', onWheel, { passive: false });
   window.addEventListener('scroll', onScroll, { passive: true });

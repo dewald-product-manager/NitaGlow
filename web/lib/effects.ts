@@ -2,6 +2,7 @@
  * Scroll, reveal and hover behaviour for the whole site.
  * Plain DOM code with no dependencies; returns a cleanup function so it can re-run on navigation.
  */
+import { offFrame, onFrame, write } from './frame';
 import { basePath } from './site';
 import { initEnquiryForm } from './enquiry';
 import { mailHref, type Inbox } from './mail';
@@ -72,30 +73,32 @@ export function initEffects(): Cleanup {
      comes into full focus as the line reaches its medallion */
   document.querySelectorAll<HTMLElement>('.how-steps').forEach((steps) => {
     const lis = Array.from(steps.querySelectorAll<HTMLElement>('ol > li'));
-    let raf = 0, cur = -1;
+    let cur = -1;
     /* the line eases towards where the scroll says it should be, so a coarse wheel step glides instead of jumping;
        the fill is scaled and the drop translated (no layout per frame) */
     const tick = () => {
-      raf = 0;
       const r = steps.getBoundingClientRect(), vh = window.innerHeight;
       const target = reduce ? 1 : Math.min(1, Math.max(0, (vh * 0.86 - r.top) / (vh * 0.62)));
+      /* nothing to do while the line is empty above or full below */
+      if (target === cur) return;
       cur = target;
-      if (Math.abs(target - cur) < 0.0005) cur = target;
       const w = r.width;
-      steps.style.setProperty('--hp', cur.toFixed(4));
-      steps.style.setProperty('--hx', `${(cur * w).toFixed(1)}px`);
-      lis.forEach((li) => {
+      const xs = lis.map((li) => {
         const ico = li.querySelector<HTMLElement>('.how-ico');
-        const x = ico ? ico.getBoundingClientRect().left + ico.offsetWidth / 2 - r.left : 0;
-        li.classList.toggle('on', cur * w >= x - 2);
+        return ico ? ico.getBoundingClientRect().left + ico.offsetWidth / 2 - r.left : 0;
       });
-      if (cur !== target) raf = requestAnimationFrame(tick);
+      write(() => {
+        steps.style.setProperty('--hp', target.toFixed(4));
+        steps.style.setProperty('--hx', `${(target * w).toFixed(1)}px`);
+        lis.forEach((li, i) => li.classList.toggle('on', target * w >= xs[i] - 2));
+      });
     };
-    const onScroll = () => { if (!raf) raf = requestAnimationFrame(tick); };
+    const onScroll = () => onFrame(tick);
+    const onResize = () => { cur = -1; onFrame(tick); };
     window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
+    window.addEventListener('resize', onResize);
     tick();
-    disposers.push(() => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); cancelAnimationFrame(raf); });
+    disposers.push(() => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onResize); offFrame(tick); });
   });
 
   /* Home: every section slides up over the one before it, as the proof does over the hero. Each section scrolls through
@@ -261,6 +264,11 @@ export function initEffects(): Cleanup {
     bigRows.forEach((rows) => rows.forEach((r) => (r.over = Math.max(0, r.row.scrollWidth - vw))));
   };
 
+  /* what lies under the floating button is looked up a few times a second, not every frame (the lookup is costly), and
+     not at all on phones, which do not show the button */
+  const barWide = window.matchMedia('(min-width: 1041px)');
+  let floatDark = false, lookedAt = 0;
+
   const frame = () => {
     const y = window.scrollY;
     const vh = window.innerHeight;
@@ -277,8 +285,8 @@ export function initEffects(): Cleanup {
       });
     }
     /* the floating button turns white wherever it passes over a photograph or a dark ground */
-    let floatDark = false;
-    if (floatCta) {
+    if (floatCta && barWide.matches && y > vh * 0.9 && performance.now() - lookedAt > 180) {
+      lookedAt = performance.now();
       const fr = floatCta.getBoundingClientRect();
       const under = document.elementsFromPoint(fr.left + fr.width / 2, fr.top + fr.height / 2).find((e) => !floatCta.contains(e));
       floatDark = !!under && darkGround(under);
@@ -366,18 +374,17 @@ export function initEffects(): Cleanup {
       });
     }
 
-    writes.forEach((w) => w());
+    write(() => writes.forEach((w) => w()));
   };
 
-  let ticking = false;
+  let restTimer = 0;
   const onScroll = () => {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(() => {
-      ticking = false;
-      frame();
-    });
+    onFrame(frame);
+    /* one last look once the page has come to rest */
+    window.clearTimeout(restTimer);
+    restTimer = window.setTimeout(() => { lookedAt = 0; onFrame(frame); }, 200);
   };
+  disposers.push(() => { window.clearTimeout(restTimer); offFrame(frame); });
   listen(window, 'scroll', onScroll, { passive: true });
   let resizeTimer = 0;
   listen(window, 'resize', () => {
@@ -501,28 +508,28 @@ export function initEffects(): Cleanup {
          dims out while the oribi and "Inside the project" come in over the same ground (--hs, 0 to 1,
          eased towards the scroll so a wheel step glides) */
       const heroEl = film.closest<HTMLElement>('.hero');
-      let hsRaf = 0, hs = -1;
+      let hs = -1;
       const hsTick = () => {
-        hsRaf = 0;
         if (!heroEl) return;
         const r = heroEl.getBoundingClientRect();
         /* on wide screens the hero holds in place (sticky) while the change plays over the first half screen of scroll,
            then the proof slides up over it; elsewhere it plays as the hero scrolls away */
         const pinned = getComputedStyle(heroEl).position === 'sticky';
         const target = Math.min(1, Math.max(0, pinned ? window.scrollY / (window.innerHeight * 0.5) : -r.top / (r.height * 0.45)));
+        if (target === hs) return;
         hs = target;
-        if (Math.abs(target - hs) < 0.001) hs = target;
-        heroEl.style.setProperty('--hs', hs.toFixed(4));
-        heroEl.classList.toggle('hs-on', hs > 0.5);
+        write(() => {
+          heroEl.style.setProperty('--hs', target.toFixed(4));
+          heroEl.classList.toggle('hs-on', target > 0.5);
+        });
         /* the film rests once it has given way entirely, and picks up again on the way back up */
         if (hs > 0.98) { if (!film.paused) film.pause(); } else if (film.paused && !userOff && film.classList.contains('playing')) play();
-        if (hs !== target) hsRaf = requestAnimationFrame(hsTick);
       };
-      const hsAsk = () => { if (!hsRaf) hsRaf = requestAnimationFrame(hsTick); };
+      const hsAsk = () => onFrame(hsTick);
       if (!reduce) { window.addEventListener('scroll', hsAsk, { passive: true }); hsTick(); }
       disposers.push(() => {
         window.removeEventListener('scroll', hsAsk);
-        cancelAnimationFrame(hsRaf);
+        offFrame(hsTick);
         heroEl?.style.removeProperty('--hs');
         filmWatch.disconnect();
         film.removeEventListener('playing', onPlaying);
@@ -711,13 +718,15 @@ export function initEffects(): Cleanup {
       });
       if (cur === last) return;
       last = cur;
-      links.forEach((a) => a.classList.toggle('on', a === cur));
-      if (cur && strip && strip.scrollWidth > strip.clientWidth) {
-        const el = cur as HTMLElement;
-        strip.scrollTo({ left: el.offsetLeft - (strip.clientWidth - el.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' });
-      }
+      const el = cur as HTMLElement | null;
+      const left = el && strip && strip.scrollWidth > strip.clientWidth ? el.offsetLeft - (strip.clientWidth - el.offsetWidth) / 2 : null;
+      write(() => {
+        links.forEach((a) => a.classList.toggle('on', a === el));
+        if (left !== null) strip?.scrollTo({ left, behavior: reduce ? 'auto' : 'smooth' });
+      });
     };
-    listen(window, 'scroll', spy, { passive: true });
+    listen(window, 'scroll', () => onFrame(spy), { passive: true });
+    disposers.push(() => offFrame(spy));
     spy();
   });
 
@@ -867,7 +876,8 @@ export function initEffects(): Cleanup {
         }
         batch.forEach((el) => el.classList.add('in'));
       },
-      { threshold: 0, rootMargin: '0px 0px -10% 0px' },
+      /* a finger moves the page faster than a wheel: on phones the fade starts as the block enters, not after a gap */
+      { threshold: 0, rootMargin: window.matchMedia('(max-width: 860px)').matches ? '0px 0px -2% 0px' : '0px 0px -10% 0px' },
     );
     groups.forEach((_, target) => io.observe(target));
     disposers.push(() => io.disconnect());

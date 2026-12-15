@@ -2,6 +2,8 @@
  * Scroll-led motion that glides. One frame loop eases every scene towards where the scroll says it should be, so a
  * mouse wheel's steps never show. Only what is near the screen is worked on, and nothing runs once it has settled.
  */
+import { offFrame, onFrame, write } from './frame';
+
 type Cleanup = () => void;
 export const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
 export const smooth = (a: number, b: number, x: number) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
@@ -26,22 +28,16 @@ export function initMotion(reduce: boolean): Cleanup {
   if (reduce) return () => {};
   const off: Cleanup[] = [];
   const tracks: Track[] = [];
-  let raf = 0, last = 0;
-  const frame = (now: number) => {
-    raf = 0;
-    const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60;
-    last = now;
+  const frame = () => {
     const vh = window.innerHeight;
-    let busy = false;
     tracks.forEach((t) => {
       if (!t.near) return;
       const want = t.get(t.el.getBoundingClientRect(), vh);
       /* locked to the scroll: the page already scrolls smoothly, so nothing trails behind it */
-      if (t.cur !== want) { t.cur = want; t.apply(want); }
+      if (t.cur !== want) { t.cur = want; write(() => t.apply(want)); }
     });
-    if (busy) raf = requestAnimationFrame(frame); else last = 0;
   };
-  const ask = () => { if (!raf) raf = requestAnimationFrame(frame); };
+  const ask = () => onFrame(frame);
   const io = new IntersectionObserver((es) => {
     es.forEach((e) => tracks.forEach((t) => { if (t.el === e.target) t.near = e.isIntersecting; }));
     ask();
@@ -430,7 +426,7 @@ export function initMotion(reduce: boolean): Cleanup {
   return () => {
     window.removeEventListener('scroll', ask);
     window.removeEventListener('resize', ask);
-    cancelAnimationFrame(raf);
+    offFrame(frame);
     io.disconnect();
     off.forEach((f) => f());
   };

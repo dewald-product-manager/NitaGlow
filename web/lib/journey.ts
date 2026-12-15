@@ -2,6 +2,7 @@
  * Moving through content: numbered lists that follow the reader,
  * and a story rail that fills as the steps go by. Plain DOM, no dependencies; skipped for reduced motion.
  */
+import { offFrame, onFrame, write } from './frame';
 import { damper } from './motion';
 import { initScene } from './scene';
 import { initPan } from './pan3d';
@@ -23,15 +24,12 @@ export function initJourney(reduce: boolean): Cleanup {
   }
 
   lists.forEach(({ list }) => list.classList.add('follow'));
-  let raf = 0;
   const paint = () => {
-    raf = 0;
     const vh = window.innerHeight;
     const mid = vh * 0.55;
     lists.forEach(({ list, rows }) => {
       const r = list.getBoundingClientRect();
       if (r.bottom < -80 || r.top > vh + 80) return;
-      list.style.setProperty('--rp', clamp((mid - r.top) / Math.max(1, r.height), 0, 1).toFixed(3));
       let best = -1, dist = Infinity;
       rows.forEach((row, i) => {
         const b = row.getBoundingClientRect();
@@ -39,28 +37,35 @@ export function initJourney(reduce: boolean): Cleanup {
         if (d < dist) { dist = d; best = i; }
       });
       const inside = r.top < mid && r.bottom > mid - 40;
-      rows.forEach((row, i) => {
-        row.classList.toggle('cur', inside && i === best);
-        row.classList.toggle('seen', rows[i].getBoundingClientRect().top < mid);
+      const seen = rows.map((row) => row.getBoundingClientRect().top < mid);
+      write(() => {
+        list.style.setProperty('--rp', clamp((mid - r.top) / Math.max(1, r.height), 0, 1).toFixed(3));
+        rows.forEach((row, i) => {
+          row.classList.toggle('cur', inside && i === best);
+          row.classList.toggle('seen', seen[i]);
+        });
       });
     });
     stories.forEach(({ el, steps, media }) => {
       const r = el.getBoundingClientRect();
       if (r.bottom < 0 || r.top > vh) return;
       const p = clamp((mid - r.top) / Math.max(1, r.height), 0, 1);
-      el.style.setProperty('--sp', p.toFixed(3));
-      media?.style.setProperty('--sp', p.toFixed(3));
-      steps.forEach((s, i) => s.classList.toggle('past', s.getBoundingClientRect().top + s.offsetHeight / 2 < mid && !s.classList.contains('on') && i >= 0));
+      const past = steps.map((s) => s.getBoundingClientRect().top + s.offsetHeight / 2 < mid && !s.classList.contains('on'));
+      write(() => {
+        el.style.setProperty('--sp', p.toFixed(3));
+        media?.style.setProperty('--sp', p.toFixed(3));
+        steps.forEach((s, i) => s.classList.toggle('past', past[i]));
+      });
     });
   };
-  const ask = () => { if (!raf) raf = requestAnimationFrame(paint); };
+  const ask = () => onFrame(paint);
   window.addEventListener('scroll', ask, { passive: true });
   window.addEventListener('resize', ask);
   ask();
   return () => {
     window.removeEventListener('scroll', ask);
     window.removeEventListener('resize', ask);
-    cancelAnimationFrame(raf);
+    offFrame(paint);
     lists.forEach(({ list, rows }) => { list.classList.remove('follow'); list.style.removeProperty('--rp'); rows.forEach((r) => r.classList.remove('cur', 'seen')); });
     stories.forEach(({ el, steps, media }) => { el.style.removeProperty('--sp'); media?.style.removeProperty('--sp'); steps.forEach((s) => s.classList.remove('past')); });
   };
@@ -126,7 +131,7 @@ export function initProofStage(reduce: boolean): Cleanup {
   /* The stage holds while the reader scrolls through the four figures. The scroll only chooses which figure is shown;
      each change then plays as one short, timed transition (the photograph dissolves into the next and settles, the
      words leave and the next arrive line by line), so the card is never caught half-way between two figures. */
-  let raf = 0, shown = -1, settle = 0;
+  let shown = -1, settle = 0;
   const show = (c: number) => {
     const prev = shown;
     shown = c;
@@ -153,23 +158,24 @@ export function initProofStage(reduce: boolean): Cleanup {
     rail.querySelectorAll('u').forEach((u, i) => u.classList.toggle('on', i <= c));
   };
   const paint = () => {
-    raf = 0;
     const r = stage.getBoundingClientRect();
     const span = Math.max(1, r.height - panel.offsetHeight);
     const p = clamp(-(r.top - parseFloat(getComputedStyle(panel).top || '0')) / span, 0, 1);
-    document.body.classList.toggle('stage-proof', p > 0 && p < 1);
-    rail.style.setProperty('--rp', p.toFixed(4));
     const c = clamp(Math.floor(p * total), 0, total - 1);
-    if (c !== shown) show(c);
+    write(() => {
+      document.body.classList.toggle('stage-proof', p > 0 && p < 1);
+      rail.style.setProperty('--rp', p.toFixed(4));
+      if (c !== shown) show(c);
+    });
   };
-  const ask = () => { if (!raf) raf = requestAnimationFrame(paint); };
+  const ask = () => onFrame(paint);
   window.addEventListener('scroll', ask, { passive: true });
   window.addEventListener('resize', ask);
   ask();
   return () => {
     window.removeEventListener('scroll', ask);
     window.removeEventListener('resize', ask);
-    cancelAnimationFrame(raf);
+    offFrame(paint);
     clearTimeout(settle);
     preload.disconnect();
     rail.remove();
@@ -227,7 +233,6 @@ export function initRoadmap(reduce: boolean): Cleanup {
   };
 
   let current = panes.find((p) => p.classList.contains('on')) ?? panes[0];
-  let raf = 0;
   let lastPP = -1;
   /* autoplay position (0..1) while the journey plays by itself; -1 while the scroll drives it */
   let auto = -1;
@@ -256,23 +261,22 @@ export function initRoadmap(reduce: boolean): Cleanup {
     const vh = window.innerHeight;
     const r = list.getBoundingClientRect();
     const s = ease2(auto >= 0 ? auto : clamp((vh * 0.6 - r.top) / Math.max(1, r.height), 0, 1), now);
-    if (s.moving) raf = requestAnimationFrame(paint);
-    setPP(s.value);
+    if (s.moving) onFrame(paint);
+    write(() => setPP(s.value));
     const stops = Array.from(list.querySelectorAll<HTMLElement>(':scope > li'));
     let last = -1;
     if (auto >= 0) last = Math.round(s.value * (stops.length - 1));
     else stops.forEach((li, i) => { if (li.getBoundingClientRect().top < vh * 0.62) last = i; });
-    stops.forEach((li, i) => li.classList.toggle('cur', i === last));
+    write(() => stops.forEach((li, i) => li.classList.toggle('cur', i === last)));
   };
   const paint = (now: number) => {
-    raf = 0;
     if (!isLive) { if (!reduce) lite(now); return; }
     const g = prep(current);
     if (!g) return;
     const r = scroll.getBoundingClientRect();
     const top = parseFloat(getComputedStyle(pin).top || '0');
     const s = ease2(auto >= 0 ? auto : clamp(-(r.top - top) / Math.max(1, r.height - pin.offsetHeight), 0, 1), now);
-    if (s.moving) raf = requestAnimationFrame(paint);
+    if (s.moving) onFrame(paint);
     const p = s.value;
     document.body.classList.toggle('stage-next', root.getBoundingClientRect().top < window.innerHeight * 1.2 && root.getBoundingClientRect().bottom > window.innerHeight * 0.6);
     const n = g.stops.length;
@@ -298,7 +302,7 @@ export function initRoadmap(reduce: boolean): Cleanup {
     }
     setPP(p);
   };
-  const ask = () => { if (!raf) raf = requestAnimationFrame(paint); };
+  const ask = () => onFrame(paint);
 
   /* one indicator slides under the tab bar to the chosen project */
   const tablist = root.querySelector<HTMLElement>('.rm-tabs');
@@ -468,7 +472,7 @@ export function initRoadmap(reduce: boolean): Cleanup {
     offPlay.forEach((f) => f());
     window.removeEventListener('scroll', ask);
     window.removeEventListener('resize', ask);
-    cancelAnimationFrame(raf);
+    offFrame(paint);
     tabs.forEach((t, i) => t.removeEventListener('click', handlers[i]));
     arrows.forEach((a) => a.removeEventListener('click', step));
     tabBar?.removeEventListener('keydown', keys);
@@ -502,7 +506,7 @@ function initOneCarousel(root: HTMLElement | null, reduce: boolean): Cleanup {
   if (!root || !pin || !track || cards.length < 2) return () => {};
   const wide = window.matchMedia('(min-width: 861px) and (min-height: 560px)');
   const total = cards.length;
-  let raf = 0, shown = -1;
+  let shown = -1;
   const show = (c: number) => {
     shown = c;
     track.style.setProperty('--a', String(c));
@@ -513,16 +517,12 @@ function initOneCarousel(root: HTMLElement | null, reduce: boolean): Cleanup {
     });
     if (nEl) nEl.textContent = String(c + 1).padStart(2, '0');
   };
-  /* the track follows the scroll continuously and eases toward it every frame, so it glides rather than jumps */
-  let target = 0, cur = 0, gliding = 0, last = 0, step = 0;
+  /* the track is locked to the scroll, which is itself smooth */
+  let target = 0, cur = 0, step = 0, fresh = true, cleared = false;
   /* the card pitch is measured once and on resize, never inside the frame */
   const measure = () => { step = cards[0].offsetWidth + (parseFloat(getComputedStyle(track).columnGap) || 0); };
-  /* time-based easing: close behind the scroll and even at any refresh rate */
-  const glide = (now: number) => {
-    gliding = 0;
-    const dt = last ? Math.min(now - last, 50) : 16.7;
-    last = now;
-    cur = target; void dt;
+  const glide = () => {
+    cur = target;
     track.style.transform = `translate3d(${(-cur * step).toFixed(2)}px, 0, 0)`;
     /* each card brightens as it nears the middle and its photograph drifts a little against the card */
     cards.forEach((el, i) => {
@@ -536,19 +536,19 @@ function initOneCarousel(root: HTMLElement | null, reduce: boolean): Cleanup {
     bar?.style.setProperty('--rp', (cur / (total - 1)).toFixed(4));
     const c = Math.round(cur);
     if (c !== shown) show(c);
-    if (cur !== target) gliding = requestAnimationFrame(glide);
-    else last = 0;
   };
   const paint = () => {
-    raf = 0;
     if (reduce || !wide.matches) {
+      if (cleared) return;
+      cleared = true;
       root.classList.remove('live'); track.style.transform = '';
       cards.forEach((c) => { c.style.removeProperty('opacity'); const img = c.querySelector<HTMLElement>('.pc-img img'); if (img) img.style.transform = ''; });
       cards.forEach((c) => { c.classList.add('on'); c.querySelector('.item')?.classList.add('on'); });
       return;
     }
+    cleared = false;
     /* the pitch is taken from the live layout, the first time it applies and after any resize */
-    if (!root.classList.contains('live')) { root.classList.add('live'); step = 0; }
+    if (!root.classList.contains('live')) { root.classList.add('live'); step = 0; fresh = true; }
     if (!step) measure();
     const r = root.getBoundingClientRect();
     const top = parseFloat(getComputedStyle(pin).top) || 0;
@@ -557,20 +557,22 @@ function initOneCarousel(root: HTMLElement | null, reduce: boolean): Cleanup {
     const lead = window.innerHeight * 0.34;
     const span = Math.max(1, r.height - pin.offsetHeight + lead);
     const t = Math.min(1, Math.max(0, (top + lead - r.top) / span));
-    document.documentElement.classList.toggle('pc-on', r.top < window.innerHeight * 0.5 && r.bottom > window.innerHeight * 0.5);
+    const on = r.top < window.innerHeight * 0.5 && r.bottom > window.innerHeight * 0.5;
     target = Math.min(1, t / 0.9) * (total - 1);
-    if (!gliding) gliding = requestAnimationFrame(glide);
+    /* moved in the same frame as the scroll itself, so the row never trails the page */
+    const still = target === cur && !fresh;
+    fresh = false;
+    write(() => { document.documentElement.classList.toggle('pc-on', on); if (!still) glide(); });
   };
-  const ask = () => { if (!raf) raf = requestAnimationFrame(paint); };
+  const ask = () => onFrame(paint);
   window.addEventListener('scroll', ask, { passive: true });
-  const onResize = () => { step = 0; ask(); };
+  const onResize = () => { step = 0; fresh = true; ask(); };
   window.addEventListener('resize', onResize);
   ask();
   return () => {
     window.removeEventListener('scroll', ask);
     window.removeEventListener('resize', onResize);
-    cancelAnimationFrame(raf);
-    cancelAnimationFrame(gliding);
+    offFrame(paint);
     root.classList.remove('live');
     cards.forEach((el) => { el.style.removeProperty('opacity'); const img = el.querySelector<HTMLElement>('.pc-img img'); if (img) img.style.transform = ''; });
     document.documentElement.classList.remove('pc-on');
@@ -586,27 +588,31 @@ export function initStackCards(reduce: boolean): Cleanup {
   const roots = Array.from(document.querySelectorAll<HTMLElement>('[data-stack]'));
   if (!roots.length) return () => {};
   const cards = roots.map((r) => Array.from(r.children).filter((c): c is HTMLElement => c instanceof HTMLElement));
-  let raf = 0;
+  let bare = false;
   const clear = () => cards.flat().forEach((c) => { c.style.removeProperty('transform'); c.style.removeProperty('--cover'); });
   const paint = () => {
-    raf = 0;
     const live = !reduce && window.matchMedia('(min-width: 861px) and (min-height: 620px)').matches;
-    if (!live) { clear(); return; }
+    if (!live) { if (!bare) { bare = true; clear(); } return; }
+    bare = false;
+    const vh = window.innerHeight;
     cards.forEach((list) => list.forEach((c, i) => {
       const next = list[i + 1];
-      if (!next) { c.style.removeProperty('transform'); c.style.setProperty('--cover', '0'); return; }
+      if (!next) { if (c.style.getPropertyValue('--cover') !== '0') write(() => { c.style.removeProperty('transform'); c.style.setProperty('--cover', '0'); }); return; }
       const a = c.getBoundingClientRect(), b = next.getBoundingClientRect();
+      if (a.bottom < -vh || a.top > vh * 2) return;
       const p = Math.min(1, Math.max(0, 1 - (b.top - a.top) / Math.max(1, a.height)));
       const e = p * p * (3 - 2 * p);
-      c.style.transform = `scale(${(1 - 0.06 * e).toFixed(4)})`;
-      c.style.setProperty('--cover', e.toFixed(3));
+      write(() => {
+        c.style.transform = `scale(${(1 - 0.06 * e).toFixed(4)})`;
+        c.style.setProperty('--cover', e.toFixed(3));
+      });
     }));
   };
-  const ask = () => { if (!raf) raf = requestAnimationFrame(paint); };
+  const ask = () => onFrame(paint);
   window.addEventListener('scroll', ask, { passive: true });
   window.addEventListener('resize', ask);
   ask();
-  return () => { window.removeEventListener('scroll', ask); window.removeEventListener('resize', ask); cancelAnimationFrame(raf); clear(); };
+  return () => { window.removeEventListener('scroll', ask); window.removeEventListener('resize', ask); offFrame(paint); clear(); };
 }
 
 /**
@@ -637,22 +643,23 @@ export function initFillText(reduce: boolean): Cleanup {
     el.classList.add('fill-on');
     return { el, words };
   });
-  let raf = 0;
+  const filled = new Map<HTMLElement, number>();
   const paint = () => {
-    raf = 0;
     const vh = window.innerHeight;
     sets.forEach(({ el, words }) => {
       const r = el.getBoundingClientRect();
       /* on a phone the paragraph is fully read by the time it sits in the upper half of the screen */
       const narrow = window.innerWidth <= 860;
       const p = Math.min(1, Math.max(0, (vh * 0.9 - r.top) / Math.max(1, narrow ? vh * 0.34 + r.height * 0.2 : vh * 0.86 - vh * 0.38 + r.height * 0.4)));
+      if (filled.get(el) === p) return;
+      filled.set(el, p);
       const at = p * (words.length + 2);
-      words.forEach((w, i) => { w.style.opacity = String(0.18 + 0.82 * Math.min(1, Math.max(0, at - i))); });
+      write(() => words.forEach((w, i) => { w.style.opacity = String(0.18 + 0.82 * Math.min(1, Math.max(0, at - i))); }));
     });
   };
-  const ask = () => { if (!raf) raf = requestAnimationFrame(paint); };
+  const ask = () => onFrame(paint);
   window.addEventListener('scroll', ask, { passive: true });
   window.addEventListener('resize', ask);
   ask();
-  return () => { window.removeEventListener('scroll', ask); window.removeEventListener('resize', ask); cancelAnimationFrame(raf); };
+  return () => { window.removeEventListener('scroll', ask); window.removeEventListener('resize', ask); offFrame(paint); };
 }

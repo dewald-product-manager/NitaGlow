@@ -2,6 +2,8 @@
  * The closing "Next" chapter strip, and magnetic buttons.
  * Progressive enhancement: without script, or with reduced motion, the strip is simply visible and static.
  */
+import { offFrame, onFrame, write } from './frame';
+
 type Cleanup = () => void;
 
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
@@ -65,22 +67,24 @@ export function initNextUp(reduce: boolean, finePointer: boolean): Cleanup {
   off.push(() => seen.disconnect());
 
   /* scroll drives the ring around the arrow and the drift of the big chapter number */
-  let visible = false, ticking = false;
+  let visible = false;
   const update = () => {
-    ticking = false;
     const r = section.getBoundingClientRect();
     const vh = window.innerHeight;
     const p = clamp((vh - r.top) / (r.height + vh * 0.35), 0, 1);
-    section.style.setProperty('--p', p.toFixed(3));
-    section.style.setProperty('--drift', `${((0.5 - p) * 60).toFixed(1)}px`);
+    write(() => {
+      section.style.setProperty('--p', p.toFixed(3));
+      section.style.setProperty('--drift', `${((0.5 - p) * 60).toFixed(1)}px`);
+    });
   };
-  const onScroll = () => { if (visible && !ticking) { ticking = true; requestAnimationFrame(update); } };
+  const onScroll = () => { if (visible) onFrame(update); };
   const vis = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) update(); }, { rootMargin: '120px 0px' });
   vis.observe(section);
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll);
   off.push(() => {
     vis.disconnect();
+    offFrame(update);
     window.removeEventListener('scroll', onScroll);
     window.removeEventListener('resize', onScroll);
   });

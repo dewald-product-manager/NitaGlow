@@ -3,6 +3,8 @@
  * A long, soft ease-in-out whose length grows a little with the distance, so a short hop and a trip to the top of a
  * long page both feel unhurried. Any wheel, touch, key or pointer press hands the page straight back to the reader.
  */
+import { offFrame, onFrame, write } from './frame';
+
 type Cleanup = () => void;
 
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -79,18 +81,13 @@ export function initBackTop(): Cleanup {
   const btn = document.querySelector<HTMLButtonElement>('.to-top');
   if (!btn) return () => {};
   const bar = btn.querySelector<HTMLElement>('.tt-bar');
-  let raf = 0;
+  const wideQ = window.matchMedia('(min-width: 1041px)');
   const paint = () => {
-    raf = 0;
+    if (!wideQ.matches) return; /* phones have no back-to-top button */
     const vh = window.innerHeight;
     const y = window.scrollY;
     const max = Math.max(1, document.documentElement.scrollHeight - vh);
     const on = y > vh * 1.2;
-    btn.classList.toggle('show', on);
-    /* one control in the corner at a time: the next-section arrow steps aside once back-to-top is offered */
-    document.documentElement.classList.toggle('tt-on', on);
-    bar?.style.setProperty('transform', `scaleX(${Math.min(1, y / max).toFixed(4)})`);
-    btn.style.setProperty('--tp', Math.min(1, y / max).toFixed(4));
     /* lift clear of whatever else is pinned to the foot of the screen */
     const base = btn.getBoundingClientRect().bottom + (parseFloat(btn.style.getPropertyValue('--lift')) || 0);
     let top = vh;
@@ -100,9 +97,16 @@ export function initBackTop(): Cleanup {
       if (r.height && r.top < vh && r.right > btn.getBoundingClientRect().left) top = Math.min(top, r.top);
     });
     const lift = top < vh ? Math.max(0, base - top + 10) : 0;
-    btn.style.setProperty('--lift', `${lift.toFixed(1)}px`);
+    write(() => {
+      btn.classList.toggle('show', on);
+      /* one control in the corner at a time: the next-section arrow steps aside once back-to-top is offered */
+      document.documentElement.classList.toggle('tt-on', on);
+      bar?.style.setProperty('transform', `scaleX(${Math.min(1, y / max).toFixed(4)})`);
+      btn.style.setProperty('--tp', Math.min(1, y / max).toFixed(4));
+      btn.style.setProperty('--lift', `${lift.toFixed(1)}px`);
+    });
   };
-  const ask = () => { if (!raf) raf = requestAnimationFrame(paint); };
+  const ask = () => onFrame(paint);
   const onClick = () => {
     glideTo(0, () => document.querySelector<HTMLElement>('.site-header a, a.skip')?.focus({ preventScroll: true }));
   };
@@ -118,6 +122,6 @@ export function initBackTop(): Cleanup {
     window.removeEventListener('resize', ask);
     window.clearInterval(tick);
     document.documentElement.classList.remove('tt-on');
-    cancelAnimationFrame(raf);
+    offFrame(paint);
   };
 }

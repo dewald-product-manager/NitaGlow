@@ -66,7 +66,7 @@ export function Footer() {
             <p className="ft-assure">
               Local GAP certified under Primary Farm Assurance.
               <br />
-              Registered producer, Namibian Agronomic Board.
+              <span className="ft-nb">Registered producer,</span> Namibian Agronomic Board.
             </p>
           </div>
         </div>

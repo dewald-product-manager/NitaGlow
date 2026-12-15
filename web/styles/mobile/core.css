@@ -182,3 +182,19 @@
 @media (max-width: 1040px) {
   html body .hchip-w .hc-tip { display: none !important; }
 }
+
+/* Scrolling on a phone stays with the finger: the photographs no longer open and zoom in step with the scroll (that
+   redraws each one on every frame). They fade in with their block and stand at their full size. */
+@media (max-width: 860px) {
+  html body main#main#main :is(figure.photo, .prl-pic, .shl-photo, .ne-photo, .proj-card figure) { animation: none !important; clip-path: none; }
+  html body main#main#main :is(figure.photo, .prl-pic, .shl-photo, .ne-photo, .proj-card figure, .band) > img { animation: none !important; scale: 1; }
+  html body main#main#main :is(.ne-photo, .prl-pic, .proj-card figure) img { animation: none !important; }
+}
+
+/* Sections arrive at their full width on a phone: none of them grows or slides into place with the scroll */
+@media (max-width: 860px) {
+  html body main#main#main :is(.section.navy, .hscroll, .cta-band, .band) { animation: none !important; }
+  html body main#main section.sx.sx:is(.navy, .band, .on-dark) { clip-path: none !important; transition: none !important; }
+  html body [data-land] { --ly: 0 !important; --ls: 0 !important; }
+  html body .site-footer .ft-nb { white-space: nowrap; }
+}
