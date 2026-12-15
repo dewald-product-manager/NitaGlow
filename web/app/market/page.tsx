@@ -100,7 +100,7 @@ export default function Page() {
               </li>
               <li className="gx-step">
                 <span className="gx-k"><Icon name="sprout" />Potatoes</span>
-                  <span className="gx-fig" aria-hidden="true"><span className="gx-fig-t"><b>Well below</b>local demand</span><img src={asset("/assets/img/potatoes-washed-900.webp")} alt="" width={900} height={600} loading="lazy" decoding="async" /></span>
+                  <span className="gx-fig" aria-hidden="true"><span className="gx-fig-t"><b>Well below</b>local demand</span><img src={asset("/assets/img/potato-hydroponic-900.webp")} alt="" width={900} height={600} loading="lazy" decoding="async" /></span>
                 <h3>Local supply <span className="gx-v">well below</span> local demand</h3>
                 <p>Namibia produces only a small part of the potatoes it eats, and imports the rest.</p>
                 <span className="src">Namibian Agronomic Board, reported by FreshPlaza, 21 Jan 2026</span>
