@@ -34,7 +34,7 @@ export default function Page() {
         <div className="wrap">
           <div className="sec-label reveal"><b>01</b> The problem</div>
           <p className="words wide">Fresh food that travels more than a thousand kilometres arrives <em>dearer and older.</em></p>
-          <div className="grid g3 rail problem-cards" style={{ marginTop: "clamp(48px,7vw,88px)" }}>
+          <div className="grid g3 rail problem-cards" data-deck="" data-deck-label="Why distance costs" style={{ marginTop: "clamp(48px,7vw,88px)" }}>
             <div className="card pcard reveal">
               <div className="pc-head"><span className="ico-chip"><Icon name="cost" /></span><span className="k">Cost</span></div>
               <div className="pc-metric">1,000+ km<small>by road</small></div>
@@ -84,7 +84,7 @@ export default function Page() {
             <div className="hot" style={{ left: "38.3%", top: "71.5%" }}><b></b><span>Seedling house</span></div>
             <div className="hot" style={{ left: "16.7%", top: "53%" }}><b></b><span>Solar field</span></div>
           </div>
-          <div className="facilities rail" style={{ marginTop: "56px" }}>
+          <div className="facilities rail" data-deck="" data-deck-label="The site, building by building" style={{ marginTop: "56px" }}>
             <div className="card fac reveal">
               <div className="fac-top"><span className="ico-chip"><Icon name="fish" /></span><span className="fac-no">01</span></div>
               <h3>Hatchery</h3>
@@ -129,7 +129,7 @@ export default function Page() {
           <div className="sec-label reveal"><b>04</b> Evidence the gap is closing</div>
           <h2 className="reveal" style={{ maxWidth: "22ch" }}>Results the market can <em>verify.</em></h2>
           <p className="lead muted narrow reveal" style={{ "--d": ".08s", marginTop: "18px" }}>We would rather show you four numbers than ten adjectives. Each one is either a public policy fact, a company figure, or an estimate we label as ours.</p>
-          <div className="grid g4" style={{ marginTop: "56px" }}>
+          <div className="grid g4 proof-figs" data-deck="" data-deck-label="Four results" style={{ marginTop: "56px" }}>
             <div className="reveal">
               <div className="stat-viz"><Range from={30} to={50} /></div>
               <div className="stat-big"><span data-count="30">30</span>–<span data-count="50">50</span>%</div>
@@ -158,7 +158,7 @@ export default function Page() {
           <div className="sec-label reveal"><b>05</b> What it makes possible</div>
           <h2 className="reveal" style={{ maxWidth: "20ch" }}>A closed gap creates <em>room to build.</em></h2>
           <p className="lead statement reveal" data-fill style={{ "--d": ".08s" }}>One farm does not close a national import gap. What it does is <b>prove the gap can be closed</b>, and show four groups of people exactly what that is worth to them.</p>
-          <ol className="unlock tiles">
+          <ol className="unlock tiles" data-deck="" data-deck-label="What it makes possible, for four groups">
             <li className="reveal">
               <span className="n">01</span>
               <div>
@@ -232,7 +232,7 @@ export default function Page() {
                 <figcaption><small>On the shelf</small>Kept cold all the way to the store</figcaption>
               </figure>
             </div>
-            <div className="story-steps">
+            <div className="story-steps" data-deck="" data-deck-label="How we grow, in five steps">
               <div className="story-step">
                 <figure className="st-inline"><img src={asset("/assets/img/tilapia-school.webp")} srcSet={`${asset("/assets/img/tilapia-school-900.webp")} 1200w, ${asset("/assets/img/tilapia-school.webp")} 1920w`} sizes="100vw" alt="" aria-hidden="true" loading="lazy" decoding="async" style={{ objectPosition: "50% 50%" }} /><figcaption><small>Fish</small>Red tilapia, the nutrient base</figcaption></figure>
                 <div className="no">01</div>
@@ -278,7 +278,7 @@ export default function Page() {
           </figure>
           <div className="dt-body">
           <h2 className="reveal" style={{ maxWidth: "20ch" }}>Every batch tracked from <em>seed to pack.</em></h2>
-          <div className="grid g3 rail" style={{ marginTop: "48px" }}>
+          <div className="grid g3 rail data-figs" data-deck="" data-deck-label="Data the farm keeps" style={{ marginTop: "48px" }}>
             <div className="card reveal">
               <div className="stat-big"><span data-count="1100" data-format="group">1,100</span>+</div>
               <p className="muted">batch records since April 2025, across 74 weekly batches.</p>
@@ -304,7 +304,7 @@ export default function Page() {
             <h2 className="reveal">Built, fixed <em>and measured.</em></h2>
             <p className="reveal" style={{ "--d": ".08s" }}>The farm that supplies retailers today is the result of three years of building, fixing and measuring. This is how it got here.</p>
           </div>
-          <ol className="stepper">
+          <ol className="stepper" data-deck="" data-deck-label="What it took, in four steps">
               <li className="reveal" style={{ "--d": ".00s" }}>
                 <span className="tl-when">Late 2023</span>
                 <h3>First retail supply</h3>
@@ -341,11 +341,12 @@ export default function Page() {
       </section>
       <section className="section">
         <div className="wrap">
+          <div className="farm-photos" data-deck="" data-deck-label="Photographs from the greenhouse">
           <figure className="photo pano px reveal-img" style={{ marginBottom: "clamp(18px,2.2vw,30px)" }}>
             <img src={asset("/assets/img/greenhouse-rows.webp")} srcSet={`${asset("/assets/img/greenhouse-rows-900.webp")} 1200w, ${asset("/assets/img/greenhouse-rows.webp")} 1920w`} sizes="100vw" alt="Inside a greenhouse bay: raft beds of green and red lettuce under the shade roof" width={2560} height={1440} loading="lazy" decoding="async" />
             <figcaption>Raft beds of green and red lettuce, under the shade roof</figcaption>
           </figure>
-          <div className="grid g2">
+          <div className="grid g2" data-deck-flat="">
             <figure className="photo std px reveal-img">
               <img src={asset("/assets/img/leeks.webp")} srcSet={`${asset("/assets/img/leeks-900.webp")} 1200w, ${asset("/assets/img/leeks.webp")} 1920w`} sizes="100vw" alt="Leeks growing in the aquaponic greenhouse" loading="lazy" />
               <figcaption>Leeks in the aquaponic greenhouse</figcaption>
@@ -354,6 +355,7 @@ export default function Page() {
               <img src={asset("/assets/img/spring-onions.webp")} srcSet={`${asset("/assets/img/spring-onions-900.webp")} 1200w, ${asset("/assets/img/spring-onions.webp")} 1920w`} sizes="100vw" alt="Bunching spring onions growing beside the raft beds" loading="lazy" />
               <figcaption>Bunching spring onions beside the raft beds</figcaption>
             </figure>
+          </div>
           </div>
         </div>
       </section>

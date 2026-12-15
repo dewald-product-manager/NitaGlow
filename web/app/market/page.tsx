@@ -61,7 +61,7 @@ export default function Page() {
               <span className="opr-sub">Okahandja farm, supplying Namibian retailers since late 2023</span>
             </div>
             <div className="opr-rail" aria-hidden="true"><i /><span>Late 2023<br /><small>First supply</small></span><span>Today<br /><small>Weekly programme</small></span></div>
-            <ul className="opr-grid">
+            <ul className="opr-grid" data-deck="" data-deck-label="Operating proof figures">
               <li><div className="pv"><Range from={30} to={50} /></div><b><span data-count="30">30</span>–<span data-count="50">50</span>%</b><p>estimated fall in the price of fancy lettuce, with quality rising as price fell. Oribi's estimate.</p></li>
               <li><div className="pv"><Dots n={48} cols={16} unit="Each square is 250 plants" /></div><b><span data-count="12000" data-format="group">12,000</span>+</b><p>lettuce plants a week at full capacity, grown to a fixed specification.</p></li>
               <li><div className="pv stat-viz" style={{ "--ww": "98px" }}><Waffle size="sm" on={35} total={35} cols={7} onLabel="Jobs" /></div><b><span data-count="35">35</span></b><p>jobs, most of them permanent.</p></li>
@@ -89,21 +89,24 @@ export default function Page() {
                 <span data-g="2"><b>97%</b>of fruit imported</span>
               </div>
             </div>
-            <ol className="gx-steps">
+            <ol className="gx-steps" data-deck="" data-deck-label="The open gaps">
               <li className="gx-step">
                 <span className="gx-k"><Icon name="pack" />Processed products</span>
+                  <span className="gx-fig" aria-hidden="true"><span className="gx-fig-t"><b>100%</b>of frozen fries imported</span><i className="gx-dots" style={{ "--a": 100, "--b": 100, "--ca": "#a9c79f", "--cb": "#a9c79f" }} /></span>
                 <h3><span className="gx-v">4,800</span> tonnes of frozen fries a year, all imported</h3>
                 <p>Namibia imports all of its frozen French fries. Oribi is developing a processing plant to make them locally. <Link className="gx-link" href="/projects#potato">See the project</Link></p>
                 <span className="src">Oribi estimate based on Namibian Agronomic Board data, 2023/24</span>
               </li>
               <li className="gx-step">
                 <span className="gx-k"><Icon name="sprout" />Potatoes</span>
+                  <span className="gx-fig" aria-hidden="true"><span className="gx-fig-t"><b>Well below</b>local demand</span><img src={asset("/assets/img/potatoes-washed-900.webp")} alt="" width={900} height={600} loading="lazy" decoding="async" /></span>
                 <h3>Local supply <span className="gx-v">well below</span> local demand</h3>
                 <p>Namibia produces only a small part of the potatoes it eats, and imports the rest.</p>
                 <span className="src">Namibian Agronomic Board, reported by FreshPlaza, 21 Jan 2026</span>
               </li>
               <li className="gx-step">
                 <span className="gx-k"><Icon name="leaf" />Fruit</span>
+                  <span className="gx-fig" aria-hidden="true"><span className="gx-fig-t"><b>97%</b>of fruit imported</span><i className="gx-dots" style={{ "--a": 97, "--b": 97, "--ca": "#a9c79f", "--cb": "#a9c79f" }} /></span>
                 <h3><span className="gx-v">97%</span> of fruit comes from outside</h3>
                 <p>Of every 100 pieces of fruit eaten in Namibia, 97 are imported. Establishing a commercial orchard costs N$300,000 to N$600,000 a hectare, which is why local supply stays thin.</p>
                 <span className="src">Namibian Agronomic Board, reported by The Brief, 17 Jul 2026</span>
@@ -148,21 +151,24 @@ export default function Page() {
                   <span data-g="2"><b>US$2.1bn</b>regional investment cases</span>
                 </div>
               </div>
-              <ol className="gx-steps">
+              <ol className="gx-steps" data-deck="" data-deck-label="Policy and region figures">
                 <li className="gx-step">
                   <span className="gx-k"><Icon name="store" />Market Share Promotion</span>
+                  <span className="gx-fig" aria-hidden="true"><span className="gx-fig-t"><b>47%</b>minimum bought locally</span><i className="gx-dots" style={{ "--a": 5, "--b": 47, "--ca": "#fff", "--cb": "#a9c79f" }} /></span>
                   <h3>From <span className="gx-v">5%</span> at the start to <span className="gx-v">47%</span> today</h3>
                   <p>Importers, wholesalers and retailers must buy at least this share of their fresh fruit and vegetables from Namibian growers each quarter to keep unrestricted import permits. Each dot is one percent.</p>
                   <span className="src">Namibian Agronomic Board, Market Share Promotion page</span>
                 </li>
                 <li className="gx-step">
                   <span className="gx-k"><Icon name="chart" />Local share</span>
+                  <span className="gx-fig" aria-hidden="true"><span className="gx-fig-t"><b>37%</b>local share, up from 34%</span><i className="gx-dots" style={{ "--a": 34, "--b": 37, "--ca": "#6f8769", "--cb": "#fff" }} /></span>
                   <h3><span className="gx-v">37%</span> of formally marketed horticulture, projected for 2025</h3>
                   <p>Up from 34%: the three brighter dots are the gain in a single year. The Agronomic Board also puts the untapped value in grain irrigation, fruit exports and agro-processing at N$6 billion.</p>
                   <span className="src">Namibian Agronomic Board, reported by The Brief, Dec 2025</span>
                 </li>
                 <li className="gx-step">
                   <span className="gx-k"><Icon name="globe" />The region</span>
+                  <span className="gx-fig" aria-hidden="true"><span className="gx-fig-t"><b>US$2.1bn</b>regional investment cases</span><i className="gx-dots" style={{ "--a": 21, "--b": 21, "--ca": "#a9c79f", "--cb": "#a9c79f" }} /></span>
                   <h3>About <span className="gx-v">US$2.1 billion</span> of regional agri-food investment cases</h3>
                   <p>Presented by the SADC Secretariat and the FAO in October 2025, across irrigation, mechanisation, agro-processing and trade. Each gold dot is US$100 million. They are investment cases, not committed funds.</p>
                   <span className="src">SADC Secretariat and FAO, October 2025</span>

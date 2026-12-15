@@ -44,7 +44,7 @@ export default function Page() {
           </div>
           <div className="how-steps">
             <span className="how-line" aria-hidden="true"><i className="how-drop" /></span>
-            <ol>
+            <ol data-deck="" data-deck-label="The four steps of the method">
               {[
                 ['study', 'Identify an import gap', 'Find food that Namibia imports at a cost it should not have to carry, and size the gap.'],
                 ['sign', 'Structure', 'Build the technical and financial case, and put supply, offtake and funding in place.'],
@@ -67,7 +67,7 @@ export default function Page() {
       <PeopleSpread num="02" id="people" more={false} foot={<p>The farm is run day to day by its General Manager.<Link className="fn-link" href="/contact"><span>Contact details</span><span className="fn-arrow"><Arrow /></span></Link></p>} />
       <section className="section">
         <div className="wrap">
-          <div className="edp">
+          <div className="edp" data-deck="" data-deck-label="Jobs at the farm, in photographs">
             <figure className="edp-a reveal">
               <img src={asset("/assets/img/hands-red.webp")} srcSet={`${asset("/assets/img/hands-red-900.webp")} 1200w, ${asset("/assets/img/hands-red.webp")} 1920w`} sizes="(max-width: 860px) 100vw, 60vw" alt="Two hands setting red lettuce seedlings into the holes of a raft board" width={1920} height={1280} loading="lazy" decoding="async" />
               <figcaption>Seedlings, set by hand</figcaption>
@@ -87,7 +87,7 @@ export default function Page() {
             <h2 className="reveal">Two partners, at the table <em>from the start.</em></h2>
             <p className="reveal">Bravura brings structuring, governance and investor relationships. SolarSaver brings the energy. Both are part of the management collective through their principals.</p>
           </div>
-          <div className="led">
+          <div className="led" data-deck="" data-deck-label="Partners in the collective">
             <article className="led-row reveal">
               <div className="led-logo"><img src={asset("/assets/img/logo-bravura@2x.png")} alt="Bravura logo" width={520} height={170} loading="lazy" decoding="async" /></div>
               <div className="led-words">
@@ -112,6 +112,11 @@ export default function Page() {
                 <div className="led-who"><img src={asset("/assets/img/cut-stuart-batchelor.webp")} alt="" width={72} height={90} loading="lazy" decoding="async" /><span>Led by Stuart Batchelor<small>Director of SolarSaver</small></span></div>
               </div>
             </article>
+            {/* the illustration as the deck's third card on phones; the figure below is for wider screens */}
+            <figure className="led-card">
+              <img src={asset("/assets/img/farm-illustration.webp")} alt="Illustration of the Okahandja farm from the air: rows of solar panels beside the greenhouse bays, water storage under net and packhouse, with bushveld around them" width={1912} height={823} loading="lazy" decoding="async" />
+              <figcaption>Illustration: the solar field beside the greenhouses at Okahandja</figcaption>
+            </figure>
           </div>
           <figure className="led-fig reveal">
             <img src={asset("/assets/img/farm-illustration.webp")} alt="Illustration of the Okahandja farm from the air: rows of solar panels beside the greenhouse bays, water storage under net and packhouse, with bushveld around them" width={1912} height={823} loading="lazy" decoding="async" />
@@ -137,7 +142,7 @@ export default function Page() {
           </div>
           <div className="how-steps">
             <span className="how-line" aria-hidden="true"><i className="how-drop" /></span>
-            <ol>
+            <ol data-deck="" data-deck-label="Timeline">
               {([
                 ['truck', 'Late 2023', 'Market entry', <>Oribi begins supplying Namibian retailers.</>],
                 ['market', '2025', 'Run on data', <>Production tracking begins in April 2025 across all six systems.</>],

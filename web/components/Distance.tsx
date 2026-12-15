@@ -10,6 +10,8 @@ const JHB = { x: 1162.7, y: 619.7 };
 const ROAD = `M${JHB.x} ${JHB.y}C1110 596 1060 590 1012 562S940 506 905 482 820 440 766 410 660 350 610 322 520 306 478 310 390 322 ${WHK.x} ${WHK.y}`;
 const at = (p: { x: number; y: number }) => ({ left: `${((p.x - 150) / 1120) * 100}%`, top: `${((p.y - 130) / 640) * 100}%` });
 
+const MAP_LABEL = 'Relief map of southern Africa: the road from Johannesburg to Windhoek, about 1,600 km, beside the 70 km from Okahandja';
+
 export function Distance({ children }: { children?: React.ReactNode }) {
   return (
     <div className="distance reveal">
@@ -37,7 +39,16 @@ export function Distance({ children }: { children?: React.ReactNode }) {
         </div>
       </div>
       <aside className="dm-side">
-        <figure className="dm-map" role="img" aria-label="Relief map of southern Africa: the road from Johannesburg to Windhoek, about 1,600 km, beside the 70 km from Okahandja">
+        {/* on phones the photograph and the map are one row of two cards (a deck); on wide screens this wrapper has no box of its own */}
+        <div className="dm-deck" data-deck="" data-deck-label="The farm and the route">
+        <div className="dm-cd dm-cd-pic">
+          <figure className="dm-pic-m">
+            <img src={asset('/assets/img/greenhouse-rows-900.webp')} alt="Rows of green and red lettuce under the net house at the Okahandja farm" width={900} height={506} loading="lazy" decoding="async" />
+            <figcaption><b>Grown and packed in Okahandja</b><span>A short drive up the road from the Windhoek shelf.</span></figcaption>
+          </figure>
+        </div>
+        <div className="dm-cd">
+        <figure className="dm-map" role="img" aria-label={MAP_LABEL}>
           <img src={asset('/assets/img/map-windhoek.webp')} alt="" width={1200} height={686} loading="lazy" decoding="async" />
           <svg viewBox="150 130 1120 640" preserveAspectRatio="none" aria-hidden="true">
             <path className="dm-border" d={BORDERS} />
@@ -52,6 +63,9 @@ export function Distance({ children }: { children?: React.ReactNode }) {
           <span className="dm-pin near" style={at(OKA)}><i />Okahandja</span>
           <span className="dm-pin shelf" style={at(WHK)}><i />Windhoek</span>
         </figure>
+        <p className="dm-cap-m" aria-hidden="true">{MAP_LABEL}</p>
+        </div>
+        </div>
         {children && <div className="dm-foot">{children}</div>}
       </aside>
     </div>

@@ -20,7 +20,8 @@ export function FishStory() {
         </div>
       </div>
       <div className="wrap">
-        <ol className="fs-steps">
+        <div className="fs-deck" data-deck="" data-deck-label="The fish, from the tanks to local tables">
+        <ol className="fs-steps" data-deck-flat="">
           {STEPS.map((s, i) => (
             <li className="fs-step reveal" key={s.img} style={{ '--d': `${i * 0.08}s` } as React.CSSProperties}>
               <figure className="fs-ph"><img src={asset(`/assets/img/${s.img}-900.webp`)} srcSet={`${asset(`/assets/img/${s.img}-900.webp`)} ${s.w?.[0] ?? 1200}w, ${asset(`/assets/img/${s.img}.webp`)} ${s.w?.[1] ?? 2400}w`} sizes="(max-width: 860px) 100vw, 34vw" alt="" loading="lazy" decoding="async" style={s.pos ? { objectPosition: s.pos } : undefined} /></figure>
@@ -37,6 +38,7 @@ export function FishStory() {
             <h3>Building <em>community life.</em></h3>
             <p>A farm that feeds the people around it does more than supply a shelf. Fresh fish from the farm puts food on local tables, and with it come work, skills and a reason to gather, the everyday life of a community built around a farm.</p>
           </div>
+        </div>
         </div>
       </div>
     </section>

@@ -1,1 +1,223 @@
 /* Phones: farm-produce. Everything here sits inside @media (max-width: 860px). */
+
+/* the fold's summary exists for phones only; on a wide screen the passage is simply open */
+.rg-fold > summary { display: none; }
+
+@media (max-width: 860px) {
+  /* ---- one card shape for every deck on the farm page: flat, a hairline, 16px radius, 16px padding */
+  html body main#main#main :is(.problem-cards > .pcard, .facilities > .fac, .proof-figs > div, .unlock > li, .story-steps > .story-step, .data-figs > .card, .stepper > li, .fs-deck .fs-steps > li, .fs-deck > .fs-community) {
+    display: flex !important; flex-direction: column; align-items: stretch; gap: 0 !important; height: auto; min-height: 0 !important; padding: 16px !important; border: 1px solid rgba(19, 19, 19, 0.1) !important; border-radius: 16px !important; background: #fff !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; overflow: hidden; text-align: left;
+  }
+  html body main#main#main .section.navy :is(.proof-figs > div, .data-figs > .card) { border-color: rgba(255, 255, 255, 0.14) !important; background: rgba(255, 255, 255, 0.04) !important; }
+  /* the pale-until-reached treatment never applies: every card is at full strength */
+  html body main#main#main :is(.unlock > li, .stepper > li, .story-steps > .story-step) { opacity: 1 !important; filter: none !important; translate: none !important; }
+  html body main#main#main :is(.unlock > li, .stepper > li, .story-steps > .story-step) :is(h3, p, span, .n, .no, .tl-when) { opacity: 1 !important; }
+  html body main#main#main :is(.problem-cards, .facilities, .proof-figs, .unlock, .story-steps, .data-figs, .stepper, .fs-deck, .farm-photos) { margin-top: 24px !important; margin-bottom: 0 !important; padding-block: 0 !important; list-style: none; border: 0 !important; background: none !important; }
+  html body main#main#main :is(.problem-cards, .facilities, .proof-figs, .unlock, .story-steps, .data-figs, .stepper, .fs-deck, .farm-photos) ~ .rail-bar { display: none !important; }
+
+  /* ---- 01 the problem */
+  html body main#main#main #problem .words.wide { font-size: 22px !important; line-height: 32px !important; max-width: none; margin: 0 !important; }
+  html body main#main#main .problem-cards > .pcard .pc-head { display: flex; align-items: center; gap: 12px; margin: 0 !important; }
+  html body main#main#main .problem-cards > .pcard .pc-head .ico-chip { width: 40px !important; height: 40px !important; margin: 0 !important; }
+  html body main#main#main .problem-cards > .pcard .pc-head .ico-chip .ico { width: 32px !important; height: 32px !important; }
+  html body main#main#main .problem-cards > .pcard .pc-metric { margin: 16px 0 12px !important; font: 400 36px/40px var(--serif) !important; letter-spacing: -0.02em !important; }
+  html body main#main#main .problem-cards > .pcard .pc-metric small { margin-top: 4px !important; font: 500 12px/16px var(--font) !important; letter-spacing: 0.04em !important; }
+  html body main#main#main .problem-cards > .pcard h3 { margin: 0 0 8px !important; font: 400 20px/26px var(--serif) !important; }
+  html body main#main#main .problem-cards > .pcard p { margin: 0 !important; font: 400 15px/24px var(--font) !important; }
+
+  /* ---- 02 the gap: the photograph a calm 16:10 under the words */
+  html body main#main#main #gap .split { gap: 24px !important; }
+  html body main#main#main #gap .photo { aspect-ratio: 16 / 10 !important; height: auto !important; max-height: none !important; margin: 0 !important; border-radius: 16px !important; transform: none !important; clip-path: none !important; }
+  html body main#main#main #gap .photo img { position: absolute; inset: 0; width: 100%; height: 100% !important; top: 0; transform: none !important; }
+
+  /* ---- 03 the solution: the site picture is compact, its pins are only markers (the six buildings follow as cards) */
+  html body main#main#main #solution .map { margin-top: 24px !important; border-radius: 16px !important; pointer-events: none; }
+  html body main#main#main #solution .hot span { display: none !important; }
+  html body main#main#main #solution .hot b { width: 16px; height: 16px; border-width: 2px; animation: none !important; }
+  html body main#main#main .facilities > .fac .fac-top { display: flex; align-items: center; justify-content: space-between; margin: 0 0 16px !important; }
+  html body main#main#main .facilities > .fac .ico-chip { width: 40px !important; height: 40px !important; margin: 0 !important; }
+  html body main#main#main .facilities > .fac .ico-chip .ico { width: 32px !important; height: 32px !important; }
+  html body main#main#main .facilities > .fac .fac-no { width: 32px !important; min-width: 32px !important; height: 32px !important; font: 500 13px/1 var(--font) !important; }
+  html body main#main#main .facilities > .fac h3 { margin: 0 0 8px !important; font: 400 20px/26px var(--serif) !important; }
+  html body main#main#main .facilities > .fac p { margin: 0 !important; font: 400 15px/24px var(--font) !important; }
+  html body main#main#main .facilities > .fac .fac-spec { margin-top: auto !important; padding: 12px 0 0 !important; font: italic 400 16px/22px var(--serif) !important; }
+  html body main#main#main .facilities > .fac p + .fac-spec { margin-top: auto !important; }
+  html body main#main#main .facilities > .fac p { margin-bottom: 16px !important; }
+
+  /* ---- 04 evidence: number and words first, the small chart sits at the foot of every card on one line */
+  html body main#main#main .proof-figs > div > .stat-big { order: 1; margin: 0 !important; font: 400 44px/48px var(--serif) !important; letter-spacing: -0.02em !important; color: #fff; }
+  html body main#main#main .proof-figs > div > p { order: 2; margin: 8px 0 0 !important; font: 400 15px/24px var(--font) !important; color: rgba(255, 255, 255, 0.84) !important; }
+  html body main#main#main .proof-figs > div > .stat-viz { order: 3; height: auto !important; min-height: 72px; margin: auto 0 0 !important; padding-top: 16px; align-items: flex-end; }
+  html body main#main#main .proof-figs > div > .stat-viz > * { width: 100%; max-width: 100%; }
+  html body main#main#main .proof-figs .stat-viz :is(span, i, em, small, text, b) { font-size: 12px !important; line-height: 16px !important; }
+  html body main#main#main .proof-figs .stat-big .pre { font-size: 14px !important; }
+
+  /* ---- 05 what it makes possible: the statement reads at full strength, the four groups are cards */
+  html body main#main#main #opportunity .statement { font-size: 18px !important; line-height: 28px !important; margin: 16px 0 0 !important; }
+  html body main#main#main #opportunity .statement :is(span, .w, b) { opacity: 1 !important; color: inherit; }
+  html body main#main#main .unlock.unlock > li { position: relative; display: grid !important; grid-template-columns: 32px minmax(0, 1fr) !important; grid-template-rows: auto 1fr; gap: 12px 12px !important; align-content: start; }
+  html body main#main#main .unlock.unlock > li::before, html body main#main#main .unlock.unlock > li::after { display: none !important; }
+  html body main#main#main .unlock.unlock > li .n { grid-column: 1; align-self: start; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: #2f5d2a !important; -webkit-text-fill-color: #fff; color: #fff !important; font: 500 13px/1 var(--font) !important; }
+  html body main#main#main .unlock.unlock > li > div { grid-column: 2; min-width: 0; }
+  html body main#main#main .unlock.unlock > li h3 { margin: 0 !important; font: 400 20px/26px var(--serif) !important; color: #131313 !important; }
+  html body main#main#main .unlock.unlock > li .kv { margin-top: 4px !important; font: 600 12px/16px var(--font) !important; letter-spacing: 0.06em !important; color: #2f5d2a !important; }
+  html body main#main#main .unlock.unlock > li > p { grid-column: 1 / -1; margin: 0 !important; max-width: none !important; font: 400 15px/24px var(--font) !important; color: #4a4a4a !important; }
+
+  /* ---- 06 how we grow: five steps, a photograph, the number beside its heading; no sticky stage on a phone */
+  html body main#main#main #method .story-media { display: none !important; }
+  html body main#main#main #method .story-wrap { display: block !important; }
+  html body main#main#main .story-steps.story-steps > .story-step { display: grid !important; grid-template-columns: auto minmax(0, 1fr); gap: 0 12px !important; align-content: start; min-height: 0 !important; }
+  html body main#main#main .story-step .st-inline { grid-column: 1 / -1; position: relative; display: block !important; margin: 0 0 16px !important; aspect-ratio: 16 / 10 !important; border-radius: 10px !important; box-shadow: none !important; }
+  html body main#main#main .story-step .st-inline figcaption { position: absolute; left: 12px; right: 12px; bottom: 10px; font: 500 14px/20px var(--font) !important; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6); }
+  html body main#main#main .story-step .st-inline figcaption small { margin: 0 !important; font: 600 12px/16px var(--font) !important; letter-spacing: 0.06em !important; }
+  html body main#main#main .story-step .st-inline::after { height: 72%; background: linear-gradient(to top, rgba(14, 14, 14, 0.92) 0, rgba(14, 14, 14, 0.86) 64px, rgba(14, 14, 14, 0) 100%) !important; }
+  html body main#main#main .story-step .no { grid-column: 1; align-self: center; display: grid !important; place-items: center; width: 32px; height: 32px; margin: 0 !important; border-radius: 8px !important; background: #2f5d2a !important; font: 500 13px/1 var(--font) !important; color: #fff !important; }
+  html body main#main#main .story-step .no::after { display: none !important; }
+  html body main#main#main .story-step h3 { grid-column: 2; align-self: center; margin: 0 !important; font: 400 22px/28px var(--serif) !important; }
+  html body main#main#main .story-step p { grid-column: 1 / -1; margin: 12px 0 0 !important; max-width: none !important; font: 400 15px/24px var(--font) !important; color: #4a4a4a !important; }
+
+  /* ---- 07 the fish: a short banner with a darker shade behind the words, then three steps and the community card as one deck */
+  html body main#main#main #fish.fs-sec { padding-top: 0 !important; padding-bottom: 44px !important; }
+  html body main#main#main #fish .fs-lead { min-height: 0 !important; display: block; padding: 44px 0 32px !important; }
+  html body main#main#main #fish .fs-lead::after { background: rgba(10, 14, 10, 0.76) !important; }
+  html body main#main#main #fish .fs-lead-in h2 { max-width: none; font-size: clamp(30px, 9vw, 40px) !important; line-height: 1.08 !important; }
+  html body main#main#main #fish .fs-lead-in .lead { margin-top: 16px !important; font: 400 16px/26px var(--serif) !important; color: #fff !important; }
+  html body main#main#main #fish .fs-deck { margin-top: 28px !important; }
+  html body main#main#main .fs-deck .fs-steps { display: contents !important; margin: 0 !important; padding: 0 !important; }
+  html body main#main#main .fs-deck .fs-steps > li .fs-ph { aspect-ratio: 16 / 10 !important; margin: 0 0 16px !important; border-radius: 10px !important; box-shadow: none !important; }
+  html body main#main#main .fs-deck .fs-k { display: flex !important; align-items: center; gap: 10px; font: 600 12px/16px var(--font) !important; letter-spacing: 0.06em !important; color: #2f5d2a; }
+  html body main#main#main .fs-deck .fs-k b { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px !important; background: #2f5d2a !important; color: #fff !important; font: 500 13px/1 var(--font) !important; }
+  html body main#main#main .fs-deck .fs-steps > li h3 { margin: 12px 0 8px !important; font: 400 20px/26px var(--serif) !important; }
+  html body main#main#main .fs-deck .fs-steps > li p { margin: 0 !important; font: 400 15px/24px var(--font) !important; color: #4a4a4a; }
+  html body main#main#main .fs-deck.fs-deck.fs-deck > .fs-community { display: flex !important; background: #131313 !important; border-color: rgba(255, 255, 255, 0.14) !important; color: #fff; }
+  html body main#main#main .fs-deck.fs-deck.fs-deck > .fs-community > figure { aspect-ratio: 16 / 10 !important; margin: 0 0 16px !important; border-radius: 10px !important; }
+  html body main#main#main .fs-deck.fs-deck.fs-deck > .fs-community > div { padding: 0 !important; }
+  html body main#main#main .fs-deck.fs-deck.fs-deck > .fs-community .fs-k { color: #a9c79f; }
+  html body main#main#main .fs-deck.fs-deck.fs-deck > .fs-community h3 { margin: 12px 0 8px !important; font: 400 22px/28px var(--serif) !important; }
+  html body main#main#main .fs-deck.fs-deck.fs-deck > .fs-community p { margin: 0 !important; font: 400 15px/24px var(--font) !important; color: rgba(255, 255, 255, 0.86) !important; }
+
+  /* ---- 08 run on data: a short photograph, then the three figures */
+  html body main#main#main #data .dt-grid { display: block !important; }
+  html body main#main#main #data .dt-photo { position: relative; overflow: hidden; aspect-ratio: 16 / 10 !important; height: auto !important; margin: 0 0 24px !important; border-radius: 16px !important; }
+  html body main#main#main #data .dt-photo img { position: absolute; inset: 0; width: 100%; height: 100% !important; object-fit: cover; object-position: 50% 30%; transform: none !important; }
+  html body main#main#main #data .dt-photo figcaption { position: absolute; inset: auto 0 0 0; padding: 32px 16px 12px !important; font: 500 14px/20px var(--font) !important; letter-spacing: 0 !important; text-transform: none !important; color: #fff !important; background: linear-gradient(rgba(19, 19, 19, 0), rgba(19, 19, 19, 0.84) 28px) !important; }
+  html body main#main#main #data h2 { max-width: none !important; }
+  html body main#main#main .data-figs { margin-top: 24px !important; }
+  html body main#main#main .data-figs > .card .stat-big { margin: 0 !important; font: 400 44px/48px var(--serif) !important; color: #fff; }
+  html body main#main#main .data-figs > .card p { margin: 8px 0 0 !important; font: 400 15px/24px var(--font) !important; color: rgba(255, 255, 255, 0.84) !important; }
+  html body main#main#main #data .dt-body > p.lead { margin-top: 24px !important; font: 400 20px/28px var(--serif) !important; }
+
+  /* ---- 09 what it took: four steps as cards at full strength, no winding line */
+  html body main#main#main .stepper > .sp-flow, html body main#main#main .stepper > li::before, html body main#main#main .stepper > li::after { display: none !important; }
+  html body main#main#main .stepper > li { position: relative; opacity: 1 !important; }
+  html body main#main#main .stepper > li .tl-when { display: block; margin: 0 0 12px !important; font: 600 12px/16px var(--font) !important; letter-spacing: 0.06em !important; text-transform: none !important; color: #2f5d2a !important; }
+  html body main#main#main .stepper > li h3 { margin: 0 0 8px !important; font: 400 20px/26px var(--serif) !important; color: #131313 !important; }
+  html body main#main#main .stepper > li p { margin: 0 !important; font: 400 15px/24px var(--font) !important; color: #4a4a4a !important; }
+  html body main#main#main #record .p-head { margin-bottom: 0 !important; }
+
+  /* ---- 10 certified: two compact cards, stacked (two cards do not need a row to swipe) */
+  html body main#main#main #record .certs.rail { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: 12px !important; width: auto !important; margin: 16px 0 0 !important; padding: 0 !important; overflow: visible !important; -webkit-mask: none !important; mask: none !important; }
+  html body main#main#main #record .certs.rail ~ .rail-bar { display: none !important; }
+  html body main#main#main #record .certs > .cert { flex: none !important; width: auto !important; display: flex !important; align-items: flex-start; gap: 12px !important; padding: 16px !important; border: 1px solid rgba(19, 19, 19, 0.1) !important; border-radius: 16px !important; background: #fff !important; box-shadow: none !important; }
+  html body main#main#main #record .certs .ico-chip { width: 40px !important; height: 40px !important; margin: 0 !important; }
+  html body main#main#main #record .certs .ico-chip .ico { width: 32px !important; height: 32px !important; }
+  html body main#main#main #record .certs h3 { margin: 0 0 4px !important; font: 400 20px/26px var(--serif) !important; }
+  html body main#main#main #record .certs p { margin: 0 !important; font: 400 15px/24px var(--font) !important; color: #4a4a4a; }
+
+  /* ---- photographs: one deck, a caption under a soft shade */
+  html body main#main#main :is(.farm-photos, .prod-grid, .pack-photos) { margin-top: 24px !important; }
+  html body main#main#main :is(.farm-photos, .prod-grid, .pack-photos) figure.photo { aspect-ratio: 4 / 3 !important; height: auto !important; margin: 0 !important; border-radius: 16px !important; box-shadow: none !important; }
+  html body main#main#main :is(.farm-photos, .prod-grid, .pack-photos) figure.photo img { position: absolute; inset: 0; top: 0; width: 100%; height: 100% !important; object-fit: cover; transform: none !important; }
+  html body main#main#main :is(.farm-photos, .prod-grid, .pack-photos) figure.photo figcaption { position: absolute; inset: auto 0 0 0; padding: 40px 16px 14px !important; font: 500 14px/20px var(--font) !important; letter-spacing: 0 !important; text-transform: none !important; color: #fff !important; background: linear-gradient(rgba(19, 19, 19, 0), rgba(19, 19, 19, 0.84) 36px) !important; text-shadow: none !important; }
+  html body main#main#main :is(.farm-photos, .prod-grid, .pack-photos) figure.photo::after { display: none !important; }
+
+  /* ---- 11 what it grows: the words, the catalogue button, then four short rows */
+  html body main#main#main #grows .split { gap: 24px !important; }
+  html body main#main#main #grows .dl-row { margin-top: 20px !important; }
+  html body main#main#main #grows .dl-btn { width: 100%; justify-content: center; white-space: nowrap; padding-inline: 12px !important; }
+  html body main#main#main #grows .dl-meta { display: block; margin-top: 8px; font-size: 13px !important; }
+  html body main#main#main .grows-list { margin: 0 !important; }
+  html body main#main#main .grows-list > div { display: block !important; padding: 12px 0 !important; }
+  html body main#main#main .grows-list .k { display: block; margin: 0 0 4px; font: 600 12px/16px var(--font) !important; letter-spacing: 0.08em !important; }
+  html body main#main#main .grows-list p { font: 400 15px/24px var(--font) !important; }
+
+  /* ---- 12 for buyers */
+  html body main#main#main #buyers .split { gap: 24px !important; }
+  html body main#main#main #buyers .buyer-card { padding: 16px !important; border: 1px solid rgba(19, 19, 19, 0.1) !important; border-radius: 16px !important; background: #fff !important; box-shadow: none !important; }
+  html body main#main#main #buyers .buyer-card h3 { margin: 4px 0 0 !important; font: 400 22px/28px var(--serif) !important; }
+  html body main#main#main #buyers .buyer-card p { margin: 0 !important; }
+  html body main#main#main #buyers .buyer-card :is(a, button).clink { display: inline-flex; align-items: center; min-height: 44px; }
+
+
+  /* ================= Our produce ================= */
+  /* the range: five photographs as one deck, a caption on a shade at the foot of each */
+  html body main#main#main .prod-grid > figure.photo { grid-column: auto !important; }
+
+  /* by the head: nine varieties, two to a view, the name under each picture */
+  html body main#main#main .varieties { --deck-w: calc(46% - 4px); --deck-gap: 12px; margin-top: 24px !important; padding-block: 0 !important; }
+  html body main#main#main .varieties > figure.photo { aspect-ratio: auto !important; height: auto !important; overflow: visible !important; background: none !important; box-shadow: none !important; border-radius: 0 !important; }
+  html body main#main#main .varieties > figure.photo:has(figcaption)::after, html body main#main#main .varieties > figure.photo::before, html body main#main#main .varieties figcaption::before { display: none !important; content: none !important; background: none !important; }
+  html body main#main#main .varieties > figure.photo img { position: static !important; width: 100% !important; height: auto !important; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 12px !important; transform: none !important; }
+  html body main#main#main .varieties > figure.photo figcaption { position: static !important; padding: 8px 0 0 !important; font: 500 14px/20px var(--font) !important; letter-spacing: 0 !important; text-transform: none !important; color: #131313 !important; background: none !important; text-shadow: none !important; }
+
+  /* what we grow: five lines, one card each; the pack pictures are a short wrapping grid inside the card */
+  html body main#main#main .lines-garden { padding-block: 44px !important; }
+  html body main#main#main .lines-garden h2 { margin-bottom: 0 !important; }
+  html body main#main#main .lines-garden .rg-range { margin-top: 24px !important; }
+  html body main#main#main .lines-garden .rg-range > .rg-row { display: grid !important; grid-template-columns: 40px minmax(0, 1fr) !important; grid-template-rows: auto auto auto auto 1fr auto; gap: 0 12px !important; align-content: stretch; padding: 16px !important; border: 1px solid rgba(255, 255, 255, 0.14) !important; border-radius: 16px !important; background: #131313 !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; overflow: hidden; color: #fff; }
+  html body main#main#main .lines-garden .rg-row > .rg-head { display: contents !important; }
+  html body main#main#main .lines-garden .rg-row .rg-head :is(h3, p, .rg-ico, .rg-fold) { text-shadow: none !important; }
+  html body main#main#main .lines-garden .rg-row .rg-ico { order: 1; grid-column: 1; align-self: center; display: grid; place-items: center; width: 40px; height: 40px; margin: 0 !important; border-radius: 10px; background: #fff; color: #131313 !important; }
+  html body main#main#main .lines-garden .rg-row .rg-ico svg { width: 32px !important; height: 32px !important; filter: none !important; opacity: 1 !important; color: #131313; }
+  html body main#main#main .lines-garden .rg-row .rg-head h3 { order: 2; grid-column: 2; align-self: center; margin: 0 !important; font: 400 22px/28px var(--serif) !important; letter-spacing: -0.01em !important; color: #fff !important; }
+  html body main#main#main .lines-garden .rg-row .rg-pack { order: 3; grid-column: 1 / -1; margin: 6px 0 0 !important; font: 600 13px/18px var(--font) !important; letter-spacing: 0 !important; color: #a9c79f !important; }
+  html body main#main#main .lines-garden .rg-row .rg-note { order: 4; grid-column: 1 / -1; margin: 2px 0 0 !important; font: 400 15px/22px var(--font) !important; color: rgba(255, 255, 255, 0.86) !important; }
+  html body main#main#main .lines-garden .rg-row .rg-body { order: 5; grid-column: 1 / -1; min-width: 0; margin-top: 12px; }
+  html body main#main#main .lines-garden .rg-row .rg-fold { order: 6; grid-column: 1 / -1; align-self: end; margin-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.14); }
+  html body main#main#main .lines-garden .rg-row .rg-src { order: 7; grid-column: 1 / -1; margin: 4px 0 0 !important; font: 400 12px/18px var(--font) !important; color: rgba(255, 255, 255, 0.72) !important; }
+  html body main#main#main .lines-garden .rg-row .rg-src span { display: inline; margin-right: 6px; font: 600 12px/18px var(--font) !important; letter-spacing: 0 !important; text-transform: none !important; color: #a9c79f !important; }
+  html body main#main#main .lines-garden .rg-row .rg-src a { color: #fff; text-decoration: underline; text-underline-offset: 2px; text-decoration-color: rgba(255, 255, 255, 0.4); overflow-wrap: anywhere; }
+
+  /* the folded passage: a full-height row to open it, the words in the serif once open */
+  html body main#main#main .rg-fold > summary { display: flex; align-items: center; justify-content: space-between; min-height: 44px; cursor: pointer; list-style: none; font: 500 14px/20px var(--font); color: #fff; -webkit-tap-highlight-color: transparent; }
+  html body main#main#main .rg-fold > summary::-webkit-details-marker { display: none; }
+  html body main#main#main .rg-fold > summary::after { content: ""; width: 8px; height: 8px; margin-right: 4px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; rotate: 45deg; translate: 0 -2px; transition: rotate .25s ease, translate .25s ease; }
+  html body main#main#main .rg-fold[open] > summary::after { rotate: -135deg; translate: 0 2px; }
+  html body main#main#main .rg-fold > summary:focus-visible { outline: 2px solid #a9c79f; outline-offset: -2px; border-radius: 8px; }
+  html body main#main#main .lines-garden .rg-row .rg-fold .rg-why { margin: 0 0 12px !important; padding: 0 !important; border: 0 !important; font: 400 15px/22px var(--font) !important; color: rgba(255, 255, 255, 0.86) !important; }
+
+  html body main#main#main .lines-garden .rg-tiles { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 8px 8px !important; margin: 0 !important; padding: 0 !important; overflow: visible !important; -webkit-mask: none !important; mask: none !important; scroll-snap-type: none !important; }
+  /* a card with few packs shows them larger, so it is not mostly empty */
+  html body main#main#main .lines-garden .rg-tiles:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  html body main#main#main .lines-garden .rg-tiles:has(> :nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px 12px !important; }
+  html body main#main#main .lines-garden .rg-tiles:has(> :only-child) { grid-template-columns: minmax(0, 1fr) !important; }
+  html body main#main#main .lines-garden .rg-tiles:has(> :nth-child(-n+3):last-child) .rg-tile .rg-ph { aspect-ratio: 1 / 1 !important; }
+  html body main#main#main .lines-garden .rg-tiles:has(> :nth-child(2):last-child) .rg-tile .rg-ph { aspect-ratio: 5 / 4 !important; }
+  html body main#main#main .lines-garden .rg-tiles:has(> :only-child) .rg-tile .rg-ph { aspect-ratio: 16 / 10 !important; }
+  html body main#main#main .lines-garden .rg-tiles ~ .rail-bar { display: none !important; }
+  html body main#main#main .lines-garden .rg-tile { flex: none !important; width: auto !important; min-width: 0; margin: 0 !important; overflow: visible !important; border-radius: 0 !important; }
+  html body main#main#main .lines-garden .rg-tile .rg-ph { display: block; aspect-ratio: 4 / 3 !important; border-radius: 10px !important; background: #ecebe8; box-shadow: none !important; translate: none !important; }
+  html body main#main#main .lines-garden .rg-tile .rg-ph img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 0 !important; transform: none !important; }
+  html body main#main#main .lines-garden .rg-tile figcaption { margin: 6px 0 0 !important; font: 500 12px/16px var(--font) !important; letter-spacing: 0 !important; color: rgba(255, 255, 255, 0.92) !important; text-shadow: none !important; overflow-wrap: normal; hyphens: none; }
+  html body main#main#main .lines-garden .rg-more { margin: 8px 0 0 !important; padding: 8px 0 0 !important; border-top: 1px solid rgba(255, 255, 255, 0.14) !important; }
+  html body main#main#main .lines-garden .rg-more span { font: 600 12px/16px var(--font) !important; letter-spacing: 0.06em !important; text-transform: none !important; color: #a9c79f !important; text-shadow: none !important; }
+  html body main#main#main .lines-garden .rg-list { display: flex !important; flex-wrap: wrap; gap: 0 14px !important; margin: 4px 0 0 !important; padding: 0 !important; list-style: none; }
+  html body main#main#main .lines-garden .rg-list li { display: block !important; width: auto !important; padding: 0 !important; white-space: nowrap; font: 400 13px/22px var(--font) !important; color: rgba(255, 255, 255, 0.92) !important; text-shadow: none !important; transform: none !important; }
+  html body main#main#main .lines-garden .rg-list li::before { display: none !important; }
+
+  /* the pack on the shelf: three photographs, one deck */
+  html body main#main#main .pack-photos { margin-top: 24px !important; }
+
+}
+
+/* a narrow phone: one line for the catalogue button, shorter photographs so every card still fits between the bars */
+@media (max-width: 359px) {
+  html body main#main#main #grows .dl-btn { font-size: 13.5px !important; letter-spacing: -0.01em !important; gap: 0 !important; }
+  html body main#main#main #grows .dl-btn .dl-ico { display: none !important; }
+}
+@media (max-width: 860px) and (max-height: 640px) {
+  html body main#main#main :is(.story-steps.story-steps > .story-step .st-inline, .fs-deck.fs-deck .fs-steps > li .fs-ph) { aspect-ratio: 2 / 1 !important; }
+  html body main#main#main .fs-deck.fs-deck.fs-deck > .fs-community > figure { aspect-ratio: 3 / 1 !important; margin-bottom: 12px !important; }
+  html body main#main#main .fs-deck.fs-deck.fs-deck > .fs-community p { line-height: 22px !important; }
+  html body main#main#main .fs-deck.fs-deck { --deck-w: calc(100% - 20px); }
+}

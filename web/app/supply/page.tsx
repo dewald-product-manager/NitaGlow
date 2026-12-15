@@ -30,7 +30,7 @@ export default function Page() {
             <h2 className="reveal">Fresher on arrival, <em>steady all year.</em></h2>
             <p className="reveal">Imported leaf spends days on the road before it reaches a shelf. Ours is cut, packed and delivered from 70 kilometres away, to the same specification every week.</p>
           </div>
-          <div className="grid g4 rail" style={{ marginTop: "clamp(36px,5vw,56px)" }}>
+          <div className="grid g4 rail" data-deck="" data-deck-label="Why buyers switch" style={{ marginTop: "clamp(36px,5vw,56px)" }}>
             <div className="card reveal">
               <span className="k">Consistency</span>
               <h3>A programme you can plan on</h3>
@@ -62,7 +62,7 @@ export default function Page() {
           <p className="by reveal">Spring onions · Okahandja</p>
         </div>
       </section>
-      <section className="section tint">
+      <section className="section tint sup-who">
         <div className="wrap">
           <div className="sec-label reveal"><b>02</b> Who we supply</div>
           <div className="p-head">
@@ -72,7 +72,7 @@ export default function Page() {
           <PartnerMarquee />
         </div>
       </section>
-      <section className="section navy">
+      <section className="section navy sup-next">
         <div className="wrap">
           <div className="sec-label reveal"><b>03</b> Where we are heading</div>
           <div className="p-head">
@@ -81,7 +81,7 @@ export default function Page() {
           </div>
           <div className="m-group">
             <div className="m-head reveal"><span className="m-dot now" />Supplying today</div>
-            <div className="markets m4 rail">
+            <div className="markets m4 rail" data-deck="" data-deck-label="Markets we supply today">
               <div className="market has-photo reveal" style={{ "--d": ".00s" }}><span className="m-photo"><img src={asset("/assets/img/store-fridge-900.webp")} alt="A retail chiller stocked with packed salad greens" width={1200} height={540} loading="lazy" decoding="async" /></span><div className="m-body"><span className="m-n">01</span><h3>Retail chains</h3><p>National grocery groups, supplied every week of the year, including Freshmark Namibia.</p></div></div>
               <div className="market has-photo reveal" style={{ "--d": ".06s" }}><span className="m-photo"><img src={asset("/assets/img/harvest-crates-900.webp")} alt="Crates of freshly cut lettuce at the packhouse" width={1200} height={800} loading="lazy" decoding="async" /></span><div className="m-body"><span className="m-n">02</span><h3>Wholesale and markets</h3><p>Wholesale buyers including Metro Namibia, and the Namibian Fresh Produce Market.</p></div></div>
               <div className="market has-photo reveal" style={{ "--d": ".12s" }}><span className="m-photo"><img src={asset("/assets/img/wash-line-900.webp")} alt="Leaf being washed and dried on the packhouse line" width={1200} height={800} loading="lazy" decoding="async" /></span><div className="m-body"><span className="m-n">03</span><h3>Food service</h3><p>Restaurants, caterers and distributors who need consistent leaf and herbs to a fixed specification.</p></div></div>
@@ -90,7 +90,7 @@ export default function Page() {
           </div>
           <div className="m-group">
             <div className="m-head reveal"><span className="m-dot" />Where we are building next</div>
-            <div className="markets rail">
+            <div className="markets rail" data-deck="" data-deck-label="Markets we are building toward">
               <div className="market reveal" style={{ "--d": ".00s" }}><div className="m-body"><span className="m-n">05</span><h3>Hospitality and tourism</h3><p>Lodges, hotels and safari operators, where fresh produce matters to the guest and is hard to source far from town.</p></div></div>
               <div className="market reveal" style={{ "--d": ".06s" }}><div className="m-body"><span className="m-n">06</span><h3>Institutional catering</h3><p>Mining camps, hospitals, schools and other large kitchens that buy on contract and value reliable weekly supply.</p></div></div>
               <div className="market reveal" style={{ "--d": ".12s" }}><div className="m-body"><span className="m-n">07</span><h3>Processing</h3><p>Ready-to-eat salads and other value-added lines.</p></div></div>

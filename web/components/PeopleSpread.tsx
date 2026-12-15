@@ -29,7 +29,7 @@ export function PeopleSpread({ num = '04', id, foot, more = true }: { num?: stri
         <ul className="pp2-team" aria-label="Choose a person to read about">
           {row.map((m, i) => (
             <li className="reveal" key={m.slug} style={{ '--d': `${i * 0.08}s` } as CSSProperties}>
-              <button type="button" className={`pp2-pick${i === sel ? ' on' : ''}`} aria-pressed={i === sel} aria-controls="ppl-feat" onClick={() => setSel(i)}>
+              <button type="button" className={`pp2-pick${i === sel ? ' on' : ''}`} aria-pressed={i === sel} aria-controls="ppl-feat" onClick={(e) => { setSel(i); /* the row scrolls on a phone: bring the chosen portrait fully into view */ if (window.matchMedia('(max-width: 860px)').matches) e.currentTarget.scrollIntoView({ inline: 'nearest', block: 'nearest', behavior: 'smooth' }); }}>
                 <span className="pp2-pic"><img src={asset(`/assets/img/cut-${m.slug}.webp`)} alt="" width={820} height={983} loading="lazy" decoding="async" /></span>
                 <span className="pp2-name">{m.name}</span>
                 <span className="pp2-role">{m.role}</span>

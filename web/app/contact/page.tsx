@@ -30,7 +30,7 @@ export default function Page() {
         <div className="wrap split top">
           <div className="sticky-col">
             <div className="sec-label reveal"><b>01</b> Direct details</div>
-            <div className="locs contact-direct">
+            <div className="locs contact-direct" data-deck="" data-deck-label="Direct contact details">
               <div className="loc reveal">
                 <h3>General enquiries</h3>
                 <p><button type="button" className="clink" data-mail="general"><span>Email the team</span></button></p>

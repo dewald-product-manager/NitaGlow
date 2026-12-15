@@ -896,7 +896,9 @@ export function initEffects(): Cleanup {
     };
     requestAnimationFrame(tick);
   };
-  const counters = all('[data-count]');
+  /* in a swipe row on a phone the figures are simply there: the next card must not read 0 at the edge */
+  const swiped = window.matchMedia('(max-width: 860px)').matches;
+  const counters = all('[data-count]').filter((el) => !(swiped && el.closest('[data-deck]')));
   if (!reduce && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver(
       (entries) =>

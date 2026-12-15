@@ -5,6 +5,8 @@ import Link from 'next/link';
 import { NextUp } from '@/components/NextUp';
 import { Icon } from '@/components/Icon';
 import { asset } from '@/lib/site';
+import { Fold } from '@/components/Fold';
+import { EagerOnPhone } from '@/components/EagerOnPhone';
 
 export const metadata: Metadata = pageMeta({
   path: '/produce',
@@ -30,7 +32,7 @@ export default function Page() {
             <h2 className="reveal">Twenty lines, <em>one standard.</em></h2>
             <p className="reveal">Lettuce, spinach, herbs and greens, each grown to the same specification, cut and packed on the farm, and kept cold all the way to the shelf.</p>
           </div>
-          <div className="prod-grid">
+          <div className="prod-grid" data-deck="" data-deck-label="The range in photographs">
             <figure className="photo a px reveal-img">
               <img src={asset("/assets/img/beds-wide.webp")} srcSet={`${asset("/assets/img/beds-wide-900.webp")} 1200w, ${asset("/assets/img/beds-wide.webp")} 1920w`} sizes="100vw" alt="Rows of green and red lettuce under the greenhouse roof" loading="lazy" />
               <figcaption>Lettuce, by the bed</figcaption>
@@ -61,7 +63,7 @@ export default function Page() {
             <h2 className="reveal">Picked at its best, <em>roots and all.</em></h2>
             <p className="reveal">Our lettuce grows in water on floating rafts, so each head lifts out whole and clean. These are the varieties as they leave the greenhouse, before washing and packing.</p>
           </div>
-          <div className="varieties rail small">
+          <div className="varieties rail small" data-deck="" data-deck-label="Lettuce varieties, as they leave the greenhouse">
             <figure className="photo sq reveal-img" style={{ transitionDelay: "0.00s" }}>
               <img src={asset("/assets/img/variety-butter.webp")} alt="A head of butter lettuce held up in the greenhouse, soft cupped leaves" width={900} height={900} loading="lazy" decoding="async" />
               <figcaption>Green Butter</figcaption>
@@ -111,17 +113,18 @@ export default function Page() {
       </section>
       <section className="section lines-garden">
         <div className="lg-bg" aria-hidden="true"><img src={asset("/assets/img/produce-greens-1200.webp")} srcSet={`${asset("/assets/img/produce-greens-1200.webp")} 1200w, ${asset("/assets/img/produce-greens.webp")} 2400w`} sizes="100vw" alt="" loading="lazy" decoding="async" /></div>
+        <EagerOnPhone selector=".rg-tile img, .varieties img" />
         <div className="wrap">
           <div className="sec-label reveal"><b>03</b> The lines</div>
           <h2 className="reveal" style={{ marginBottom: "clamp(32px,4vw,52px)" }}>What we grow, <em>week in, week out.</em></h2>
         </div>
         <div className="wrap">
-          <div className="rg-range">
+          <div className="rg-range" data-deck="" data-deck-label="What we grow, line by line">
             <section className="rg-row reveal" style={{ "--d": "0.00s" }}>
               <header className="rg-head">
                 <span className="rg-ico"><Icon name="sprout" size={40} /></span>
                 <h3>Lettuce and salad mixes</h3><p className="rg-pack">Washed pillow packs · 130 g and 200 g</p><p className="rg-note">Ready to eat. Little Gem comes four heads to a pack; Green Butter and Cos are also sold as whole heads.</p>
-                <p className="rg-why">Leaf lettuce runs on a short clock. Held near 0 °C, romaine keeps for around three weeks; at room temperature, dark leafy types start to yellow within one to two days. Packing on the farm and going straight into the cold chain keeps more of that clock for the shopper.</p>
+                <Fold className="rg-fold" summary="Read more"><p className="rg-why">Leaf lettuce runs on a short clock. Held near 0 °C, romaine keeps for around three weeks; at room temperature, dark leafy types start to yellow within one to two days. Packing on the farm and going straight into the cold chain keeps more of that clock for the shopper.</p></Fold>
                 <p className="rg-src"><span>Source</span><a href="https://postharvest.ucdavis.edu/node/8101" target="_blank" rel="noopener noreferrer">UC Davis Postharvest Technology Center, Lettuce, Romaine and Leaf</a></p>
               </header>
               <div className="rg-body">
@@ -133,7 +136,7 @@ export default function Page() {
               <header className="rg-head">
                 <span className="rg-ico"><Icon name="leaf" size={40} /></span>
                 <h3>Spinach</h3><p className="rg-pack">Washed pillow packs · 125 g and 200 g</p><p className="rg-note">Ready to eat, from the greenhouse beds.</p>
-                <p className="rg-why">Even at 0 °C, spinach rarely keeps good quality for more than two weeks, and it declines faster at the 5 to 10 °C common in distribution. It is a crop that rewards a short road.</p>
+                <Fold className="rg-fold" summary="Read more"><p className="rg-why">Even at 0 °C, spinach rarely keeps good quality for more than two weeks, and it declines faster at the 5 to 10 °C common in distribution. It is a crop that rewards a short road.</p></Fold>
                 <p className="rg-src"><span>Source</span><a href="https://postharvest.ucdavis.edu/node/8161" target="_blank" rel="noopener noreferrer">UC Davis Postharvest Technology Center, Spinach</a></p>
               </header>
               <div className="rg-body">
@@ -144,7 +147,7 @@ export default function Page() {
               <header className="rg-head">
                 <span className="rg-ico"><Icon name="herb" size={40} /></span>
                 <h3>Herbs</h3><p className="rg-pack">Clamshell packs · 30 g</p><p className="rg-note">Coriander is also packed at 20 g and 40 g.</p>
-                <p className="rg-why">Fresh herbs are among the most perishable lines in the chiller: coriander and dill hold for about two weeks, and basil cannot even be chilled like other leaves, because it browns below 12 °C. Grown in the country, they spend their short life on the shelf rather than on the road.</p>
+                <Fold className="rg-fold" summary="Read more"><p className="rg-why">Fresh herbs are among the most perishable lines in the chiller: coriander and dill hold for about two weeks, and basil cannot even be chilled like other leaves, because it browns below 12 °C. Grown in the country, they spend their short life on the shelf rather than on the road.</p></Fold>
                 <p className="rg-src"><span>Source</span><a href="https://webarchive.library.unt.edu/eot2008/20090305020046/http:/www.ba.ars.usda.gov/hb66/026annualculinaryherbs.pdf" target="_blank" rel="noopener noreferrer">USDA Agricultural Research Service, Annual Culinary Herbs (Agriculture Handbook 66)</a></p>
               </header>
               <div className="rg-body">
@@ -156,7 +159,7 @@ export default function Page() {
               <header className="rg-head">
                 <span className="rg-ico"><Icon name="net" size={40} /></span>
                 <h3>Greens</h3><p className="rg-pack">Sleeved bunches</p><p className="rg-note">Celery table bunch 300 g, leek bunch 400 g, spring onion 80 g.</p>
-                <p className="rg-why">Green onions kept at 0 °C stay fresh for up to four weeks; at 10 °C that falls to seven to ten days, as warmth speeds yellowing and decay of the leaves. Bunched greens are grown and sleeved on the farm for exactly that reason.</p>
+                <Fold className="rg-fold" summary="Read more"><p className="rg-why">Green onions kept at 0 °C stay fresh for up to four weeks; at 10 °C that falls to seven to ten days, as warmth speeds yellowing and decay of the leaves. Bunched greens are grown and sleeved on the farm for exactly that reason.</p></Fold>
                 <p className="rg-src"><span>Source</span><a href="https://postharvest.ucdavis.edu/node/8126" target="_blank" rel="noopener noreferrer">UC Davis Postharvest Technology Center, Green Onions</a></p>
               </header>
               <div className="rg-body">
@@ -168,7 +171,7 @@ export default function Page() {
               <header className="rg-head">
                 <span className="rg-ico"><Icon name="bowl" size={40} /></span>
                 <h3>Salad bowls</h3><p className="rg-pack">Heat-sealed, prepared in our high-care facility</p><p className="rg-note">Single serve 170 g, for two 340 g, for four 680 g.</p>
-                <p className="rg-why">Cut leaves are the most delicate form of lettuce: browning on cut surfaces sets in faster and further than on whole heads, and storage at 0 to 2 °C is one of the main ways to slow it. Our bowls are prepared on the farm and sealed straight into the cold chain.</p>
+                <Fold className="rg-fold" summary="Read more"><p className="rg-why">Cut leaves are the most delicate form of lettuce: browning on cut surfaces sets in faster and further than on whole heads, and storage at 0 to 2 °C is one of the main ways to slow it. Our bowls are prepared on the farm and sealed straight into the cold chain.</p></Fold>
                 <p className="rg-src"><span>Source</span><a href="https://postharvest.ucdavis.edu/node/8096" target="_blank" rel="noopener noreferrer">UC Davis Postharvest Technology Center, Lettuce, Crisphead</a></p>
               </header>
               <div className="rg-body">
@@ -192,7 +195,7 @@ export default function Page() {
           </div>
         </div>
         <div className="wrap">
-          <div className="grid g3" style={{ marginTop: "clamp(40px,5vw,64px)" }}>
+          <div className="grid g3 pack-photos" data-deck="" data-deck-label="The pack on the shelf" style={{ marginTop: "clamp(40px,5vw,64px)" }}>
             <figure className="photo std px reveal-img">
               <img src={asset("/assets/img/oribi-pillow-packs.webp")} srcSet={`${asset("/assets/img/oribi-pillow-packs-900.webp")} 1000w`} sizes="100vw" alt="Oribi pillow packs of mixed leaf salad, cos lettuce, spinach and butter lettuce" width={1000} height={750} loading="lazy" decoding="async" />
               <figcaption>The pillow pack: washed, sealed, ready to eat</figcaption>

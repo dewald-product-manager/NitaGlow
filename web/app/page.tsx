@@ -58,11 +58,11 @@ export default function Page() {
           </div>
           <div className="pcar" data-pcar>
             <div className="pc-pin">
-              <div className="pc-track">
+              <div className="pc-track" data-deck="" data-deck-label="Proof points">
               <article className="pc-card on" data-i="0">
                 <figure className="pc-img"><img src={asset("/assets/img/beds-wide-900.webp")} srcSet={`${asset("/assets/img/beds-wide-900.webp")} 1200w, ${asset("/assets/img/beds-wide.webp")} 1920w`} sizes="(max-width: 860px) 100vw, 40vw" alt="Rows of lettuce growing in recirculating water at the Okahandja farm" loading="eager" decoding="async" /><figcaption>Grown in recirculating water</figcaption></figure>
                 <div className="pc-body item on">
-                <span className="pp-k"><i>01</i> The proof</span>
+                <span className="pp-k"><i>01</i> <span className="pp-kw">The proof</span><span className="pp-kp" aria-hidden="true">Growing area</span></span>
                 <div className="pp-top">
                   <h3 className="pp-h">An import gap, <em>closed on the ground.</em></h3>
                   <p className="pp-d">Most of Namibia&apos;s lettuce and herbs came by road from South Africa. Since late 2023, the Okahandja farm has supplied Namibian retailers from 70 km outside Windhoek, at shelf prices the imports have had to follow.</p>

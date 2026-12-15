@@ -1,1 +1,205 @@
-/* Phones: market-supply. Everything here sits inside @media (max-width: 860px). */
+/* Phones: market-supply. Everything here sits inside @media (max-width: 860px) unless it is hidden by default. */
+
+/* the still figure on each card of a gap deck: phones only */
+.gx-fig { display: none; }
+
+@media (max-width: 860px) {
+  /* ---- a tapped link in the bar of sections lands with the section's top just under both bars (lib/glide.ts reads the margin as the whole offset) */
+  html body main:has(.subnav) section[id] { scroll-margin-top: calc(var(--header) + env(safe-area-inset-top) + 45px); }
+
+  /* both pages: one size of section heading, the text close under it, the row close under the text */
+  html body main#main#main :is(#closed, #open, #policy, #region, #sources, .sup-who, .sup-next) .wrap h2 { max-width: none !important; font-size: 32px !important; line-height: 36px !important; letter-spacing: -0.02em !important; }
+  html body main#main#main :is(#open, .sup-who, .sup-next, section:has(+ .band + .sup-who)) .p-head { gap: 0 !important; margin-bottom: 20px !important; }
+  html body main#main#main :is(#open, .sup-who, .sup-next, section:has(+ .band + .sup-who)) .p-head p { margin: 12px 0 0 !important; }
+  html body main#main#main .grid.g4.rail[data-deck] { margin-top: 0 !important; }
+
+  /* the photograph bands: the words are read over a pale or busy picture, so the ground behind them is darker here */
+  html body main#main#main :is(#open + .band, .band:has(+ .sup-who))::after { background: rgba(12, 12, 12, 0.68) !important; }
+  html body main#main#main :is(#open + .band, .band:has(+ .sup-who)) .q { color: #fff !important; text-wrap: balance; }
+  html body main#main#main :is(#open + .band, .band:has(+ .sup-who)) .by { font: 500 14px/20px var(--font) !important; letter-spacing: 0 !important; text-transform: none !important; color: rgba(255, 255, 255, 0.86) !important; }
+  html body main#main#main .page-hero.has-img:has(~ .sup-who) .eyebrow { color: rgba(255, 255, 255, 0.9) !important; }
+
+  /* ================================================================= The opportunity */
+
+  /* the engraving stays behind the words; the source's date is not left alone on a line */
+  html body main#main#main .page-hero.hero-ed .he-gemsbok .he-animal { opacity: 0.3 !important; }
+  html body main#main#main .page-hero.hero-ed:has(.he-gemsbok) .src { text-wrap: balance; }
+
+  /* 01: the story, then its photograph in a frame that does not run to four fifths of the screen */
+  html body main#main #closed .split.ri-pair { gap: 24px !important; }
+  html body main#main #closed figure.photo.tall.ri { aspect-ratio: 16 / 10 !important; height: auto !important; border-radius: 16px !important; }
+  html body main#main #closed figure.photo.tall.ri img { height: 100% !important; object-fit: cover; }
+  html body main#main#main #closed figure.photo.tall.ri figcaption { padding: 40px 16px 14px !important; font: 500 14px/20px var(--font) !important; letter-spacing: 0 !important; text-transform: none !important; }
+  html body main#main #closed .lead { font-size: 17px !important; line-height: 26px !important; }
+
+  /* the proof: head and time line once, then the four figures as a deck of their own */
+  html body main#main #closed .opr.opr { margin-top: 32px !important; padding: 16px !important; border-radius: 16px !important; }
+  html body main#main #closed .opr-head { display: grid; gap: 6px; }
+  html body main#main#main #closed .opr-live { font-size: 12px !important; line-height: 16px !important; color: #a9c79f !important; }
+  html body main#main#main #closed .opr-live i { background: #a9c79f; }
+  html body main#main #closed .opr-sub { font: 400 17px/24px var(--serif) !important; }
+  html body main#main #closed .opr-rail { margin: 16px 0 0 !important; padding-top: 14px !important; font-size: 12px !important; letter-spacing: 0.08em !important; }
+  html body main#main #closed .opr-rail small { font-size: 12px !important; }
+  html body main#main #closed .opr-grid[data-deck] { --deck-pad: 0px; --deck-gap: 10px; --deck-w: calc(100% - 22px); margin-top: 16px !important; border-top: 0 !important; }
+  html body main#main #closed .opr-grid[data-deck] > li { display: flex !important; flex-direction: column; padding: 16px !important; border: 1px solid rgba(255, 255, 255, 0.14) !important; border-radius: 12px !important; background: rgba(255, 255, 255, 0.03); }
+  html body main#main #closed .opr-grid[data-deck] > li + li { margin-top: 0 !important; }
+  html body main#main #closed .opr .pv { min-height: 84px !important; margin-bottom: 14px !important; }
+  html body main#main #closed .opr-grid > li > b { font-size: 40px !important; line-height: 44px !important; }
+  html body main#main #closed .opr-grid p { max-width: none !important; margin-top: 10px !important; font: 400 15px/22px var(--font) !important; }
+  /* the panel's ground is a gradient, which the pager cannot read, so it is told it is dark */
+  html body main#main #closed .opr .deck-ui { margin-top: 14px; color: #fff; }
+  html body main#main #closed .opr .deck-go button { border-color: rgba(255, 255, 255, 0.24); }
+  /* the axis figures stay on one line even at the end of the track */
+  html body .viz.range .rg-ticks em { white-space: nowrap; }
+
+  /* 02: the gaps. The shared plate cannot follow a sideways swipe, so each card carries its own figure and the stage is not drawn */
+  html body main#main .gx { display: block !important; margin-top: 8px !important; }
+  html body main#main .gx-stage { display: none !important; }
+  html body main#main .gx-steps[data-deck] { --deck-gap: 12px; }
+  html body main#main .gx-steps[data-deck] > .gx-step { display: flex !important; flex-direction: column; justify-content: flex-start !important; gap: 12px !important; min-height: 0 !important; padding: 16px !important; border: 1px solid rgba(255, 255, 255, 0.14) !important; border-radius: 16px !important; background: rgba(255, 255, 255, 0.03); opacity: 1 !important; }
+  html body main#main .gx-step .gx-k { margin: 0 !important; }
+  html body main#main .gx-step h3 { margin: 0 !important; max-width: none !important; font: 400 21px/28px var(--serif) !important; letter-spacing: -0.005em !important; }
+  html body main#main .gx-step p { max-width: none !important; font: 400 15px/22px var(--font) !important; }
+  html body main#main .gx-step .src { margin-top: auto !important; padding-top: 10px !important; border-top: 1px solid rgba(255, 255, 255, 0.14) !important; color: rgba(255, 255, 255, 0.66) !important; font-size: 12px !important; line-height: 18px !important; }
+  html body main#main .gx-step a.gx-link { display: flex; width: fit-content; align-items: center; min-height: 44px; margin: 0 !important; }
+  html body main#main .gx-fig { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 88px; padding: 12px 0; border-block: 1px solid rgba(255, 255, 255, 0.14); color: #fff; }
+  html body main#main .gx-fig-t { display: block; min-width: 0; font: 400 13px/18px var(--font); color: rgba(255, 255, 255, 0.72); }
+  html body main#main .gx-fig-t b { display: block; margin-bottom: 2px; font: 400 36px/40px var(--serif); letter-spacing: -0.02em; color: #fff; white-space: nowrap; }
+  /* a ten-by-ten plate drawn with one element: --b dots in the tint, the first --a of them in their own colour, the rest faint */
+  html body main#main .gx-dots { position: relative; flex: none; width: 80px; aspect-ratio: 1; background: radial-gradient(circle, rgba(255, 255, 255, 0.16) 0 32%, transparent 36%) 0 0 / 10% 10%; }
+  html body main#main .gx-dots::before, html body main#main .gx-dots::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle, var(--c) 0 32%, transparent 36%) 0 0 / 10% 10%; }
+  html body main#main .gx-dots::before { --c: var(--cb); clip-path: polygon(0 0, 100% 0, 100% calc(round(down, var(--b) / 10, 1) * 10%), calc(mod(var(--b), 10) * 10%) calc(round(down, var(--b) / 10, 1) * 10%), calc(mod(var(--b), 10) * 10%) calc(round(down, var(--b) / 10, 1) * 10% + 10%), 0 calc(round(down, var(--b) / 10, 1) * 10% + 10%)); }
+  html body main#main .gx-dots::after { --c: var(--ca); clip-path: polygon(0 0, 100% 0, 100% calc(round(down, var(--a) / 10, 1) * 10%), calc(mod(var(--a), 10) * 10%) calc(round(down, var(--a) / 10, 1) * 10%), calc(mod(var(--a), 10) * 10%) calc(round(down, var(--a) / 10, 1) * 10% + 10%), 0 calc(round(down, var(--a) / 10, 1) * 10% + 10%)); }
+  /* potatoes have no count to plot, so the picture takes the plate's place */
+  html body main#main .gx-fig img { flex: none; width: 80px; height: 80px; border-radius: 10px; object-fit: cover; }
+  html body main#main .gx-end { margin-top: 24px !important; font-size: 17px !important; line-height: 26px !important; }
+  html body main#main #open .p-head h2 { max-width: none !important; }
+  html body main#main #open .p-head p { font-size: 16px !important; line-height: 24px !important; }
+
+  /* 03: the policy. The chart is drawn whole (no scroll-driven reveal), with an axis that never collides */
+  /* the dark band closes the section, with no strip of white before the next one */
+  html body main#main#main section#policy.section { padding-bottom: 0 !important; }
+  html body main#main #policy .split.top { gap: 24px !important; }
+  html body main#main #policy .lead { font-size: 17px !important; line-height: 26px !important; }
+  html body main#main #policy .scrub.live .stepline svg { clip-path: none !important; }
+  html body main#main #policy .scrub.live .s-pt { scale: 1 !important; }
+  html body main#main #policy .scrub.live .s-plot::after { display: none !important; }
+  html body main#main #policy .scrub { padding: 16px 16px 12px 8px; border: 1px solid rgba(19, 19, 19, 0.1); border-radius: 16px; }
+  html body main#main #policy .viz.stepline { padding-left: 36px !important; padding-top: 28px !important; }
+  html body main#main #policy .s-plot { height: 200px !important; margin-top: 8px !important; }
+  html body main#main #policy .viz.stepline .s-tick em { font-size: 12px !important; }
+  html body main#main #policy .viz.stepline .s-pt:not(.first):not(.last) b { display: block !important; font-size: 12px !important; }
+  html body main#main #policy .viz.stepline .s-pt.last b { font-size: 15px !important; }
+  /* five years on one axis: every other label drops to a second line on a short tick, so none touches its neighbour */
+  html body main#main #policy .viz.stepline .s-axis { height: 44px !important; margin-top: 10px !important; }
+  html body main#main #policy .viz.stepline .s-axis span { display: block !important; max-width: none !important; white-space: nowrap !important; font-size: 12px !important; line-height: 16px !important; text-align: center; }
+  html body main#main #policy .viz.stepline .s-axis span::before { content: ""; position: absolute; left: 50%; bottom: 100%; width: 1px; height: 5px; background: rgba(19, 19, 19, 0.24); }
+  html body main#main #policy .viz.stepline .s-axis span:nth-child(even) { top: 22px; }
+  html body main#main #policy .viz.stepline .s-axis span:nth-child(even)::before { height: 27px; }
+  html body main#main #policy .viz.stepline .s-axis span:first-child::before { left: 0; }
+  html body main#main #policy .viz.stepline .s-axis span:last-child::before { left: auto; right: 0; }
+
+  /* the same figure cards in the policy band */
+  html body main#main #policy .gx-band { margin-top: 32px !important; padding: 32px 0 28px !important; }
+  html body main#main #policy .gx-band .gx-steps[data-deck] > .gx-step { background: rgba(255, 255, 255, 0.04); }
+  /* the dark ground here is a panel behind the row, which the pager cannot read, so it is told */
+  html body main#main #policy .gx-band .deck-ui { color: #fff; }
+  html body main#main #policy .gx-band .deck-go button { border-color: rgba(255, 255, 255, 0.24); }
+
+  /* 04: the region */
+  html body main#main #region .split { gap: 16px !important; }
+
+  /* 05: the sources, one line of words and one link under it, all at the left */
+  html body main#main #sources .facts { margin-top: 24px !important; }
+  html body main#main #sources .facts li { display: grid !important; gap: 0 !important; padding: 14px 0 6px !important; font: 400 15px/22px var(--font); }
+  html body main#main #sources .facts li > span { text-align: left !important; }
+  html body main#main #sources .facts li > span:last-child { margin: 0 !important; font: 500 14px/20px var(--font) !important; }
+  html body main#main #sources .facts li a { display: inline-flex; align-items: center; min-height: 44px; margin: 0 !important; padding: 0 !important; background: none !important; color: #2f5d2a; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  html body main#main #sources .facts li:hover { padding-inline: 0 !important; background: none !important; }
+
+  /* ================================================================= For buyers */
+
+  /* the old rail has its own bar and edge fade; the deck pager replaces both */
+  html body main [data-deck] ~ .rail-bar { display: none !important; }
+  html body main .rail[data-deck] { -webkit-mask: none !important; mask: none !important; padding-block: 2px !important; }
+
+  html body main#main .rail[data-deck] > .card { display: flex; flex-direction: column; gap: 8px; padding: 16px !important; border: 1px solid rgba(19, 19, 19, 0.1) !important; border-radius: 16px !important; background: #fff !important; box-shadow: none !important; }
+  html body main#main .rail[data-deck] > .card h3 { margin: 0; font: 400 21px/28px var(--serif); letter-spacing: -0.005em; }
+  html body main#main .rail[data-deck] > .card p { margin: 0; font: 400 15px/22px var(--font); }
+  html body main#main .rail[data-deck] > .card .k { margin: 0 0 4px; }
+
+  html body main#main .m-group { margin-top: 28px !important; }
+  html body main#main .m-head { padding-bottom: 12px !important; font-size: 12px !important; letter-spacing: 0.14em !important; }
+  html body main#main .m-group .markets { margin-top: 16px !important; gap: 12px !important; }
+  html body main#main .m-group .markets[data-deck] > .market { display: flex !important; flex-direction: column; gap: 0 !important; min-height: 0 !important; padding: 0 !important; border-radius: 16px !important; box-shadow: none !important; }
+  html body main#main .m-group .markets[data-deck] > .market:not(.has-photo) { padding: 16px !important; border: 1px solid rgba(255, 255, 255, 0.14) !important; background: rgba(255, 255, 255, 0.04) !important; }
+  html body main#main .m-group .markets[data-deck] > .market.has-photo { padding: 8px 8px 16px !important; border: 1px solid rgba(19, 19, 19, 0.1) !important; background: #fff !important; }
+  html body main#main .m-group .market .m-photo { display: block; aspect-ratio: 16 / 10; width: 100% !important; height: auto !important; margin: 0 !important; border-radius: 10px !important; overflow: hidden; }
+  html body main#main .m-group .market .m-photo img { display: block; width: 100% !important; height: 100% !important; object-fit: cover; }
+  html body main#main .m-group .market .m-body { display: flex; flex-direction: column; gap: 6px; flex: 1; padding: 12px 8px 0 !important; }
+  html body main#main .m-group .market:not(.has-photo) .m-body { padding: 0 !important; }
+  html body main#main#main .m-group .market .m-n { margin: 0 !important; font: 400 17px/22px var(--serif) !important; letter-spacing: 0 !important; }
+  html body main#main .m-group .market h3 { margin: 0 !important; font: 400 21px/28px var(--serif) !important; letter-spacing: -0.005em !important; }
+  html body main#main .m-group .market p { font: 400 15px/22px var(--font) !important; }
+  /* white cards carry ink; the dark ones carry white */
+  html body main#main .sup-next .m-group .market.has-photo :is(h3, .m-n) { color: #131313 !important; }
+  html body main#main .sup-next .m-group .market.has-photo .m-n { color: #2f5d2a !important; }
+  html body main#main .sup-next .m-group .market.has-photo p { color: #4a4a4a !important; }
+  html body main#main .sup-next .m-group .market:not(.has-photo) h3 { color: #fff !important; }
+  html body main#main .sup-next .m-group .market:not(.has-photo) .m-n { color: #a9c79f !important; }
+  html body main#main .sup-next .m-group .market:not(.has-photo) p { color: rgba(255, 255, 255, 0.78) !important; }
+
+  /* the shelf picture, whole and at the width of the column instead of a wide cabinet to scroll */
+  html body main#main .sup-who .coldshelf { margin-top: 24px !important; }
+  html body main#main .sup-who .sh-scroll { overflow: hidden !important; border-radius: 16px !important; box-shadow: none !important; }
+  html body main#main .sup-who .sh-cab { min-width: 0 !important; width: 100% !important; }
+  /* every bay is lit from the start: the fourth partner's name is not left dark until the page has scrolled on */
+  html body main#main .sup-who .coldshelf :is(.sh-off, .sh-bays) { scale: none !important; translate: none !important; }
+  html body main#main .sup-who .coldshelf .sh-lit { opacity: 0 !important; }
+  html body main#main .sup-who .coldshelf .sh-sign img { opacity: 1 !important; translate: none !important; filter: none !important; }
+  html body main#main .sup-who .sh-note { margin-top: 12px; font-size: 12px; line-height: 18px; }
+
+  /* the contact card: the two buttons are both seen, side by side */
+  html body main#main .supply-contact { margin-top: 32px !important; border-radius: 16px !important; box-shadow: none !important; border: 1px solid rgba(19, 19, 19, 0.1) !important; }
+  html body main#main .supply-contact { gap: 0 !important; }
+  html body main#main .supply-contact .sc-text { padding: 20px 16px 0 !important; }
+  html body main#main .supply-contact .sc-who { font: 400 18px/24px var(--serif) !important; letter-spacing: 0 !important; }
+  html body main#main .supply-contact .sc-who small { margin: 0 !important; font: 400 13px/20px var(--font) !important; }
+  html body main#main .supply-contact .k { margin-bottom: 8px !important; font-size: 12px !important; line-height: 16px !important; letter-spacing: 0.08em !important; white-space: nowrap; }
+  html body main#main .supply-contact h3 { font: 400 24px/30px var(--serif) !important; letter-spacing: -0.01em !important; }
+  html body main#main .supply-contact p { font: 400 15px/22px var(--font) !important; }
+  html body main#main .supply-contact .sc-person { padding: 16px !important; gap: 14px !important; background: none !important; }
+  html body main#main .supply-contact .sc-lines a { display: inline-flex; align-items: center; min-height: 44px; }
+  html body main#main .supply-contact .sc-actions { display: flex; flex-wrap: nowrap; gap: 8px; }
+  html body main#main .supply-contact .sc-actions .btn { flex: 1 1 0; justify-content: center; min-width: 0; padding-inline: 12px; white-space: nowrap; }
+  /* the second button was white on white */
+  html body main#main .supply-contact .btn.btn-line { border: 1px solid rgba(19, 19, 19, 0.28) !important; background: #fff !important; color: #131313 !important; }
+  html body main#main .supply-contact .btn.btn-line:active { background: #f4f4f2 !important; }
+}
+
+/* a 320px phone: the two buttons stack, the figures shrink a little so a card still fits between the bars */
+@media (max-width: 359px) {
+  html body main#main .supply-contact .sc-actions { flex-direction: column; }
+  /* the closing band's long button label fits its row */
+  html body main#main .cta-end.cta-full .cb-glass .actions .btn { padding-inline: 14px !important; font-size: 14px !important; }
+  html body main#main .gx-fig { min-height: 64px; padding-block: 6px; }
+  html body main#main .gx-fig-t b { font-size: 30px; line-height: 34px; }
+  html body main#main .gx-dots { width: 60px; }
+  html body main#main .gx-fig img { width: 60px; height: 60px; }
+  html body main#main .gx-steps[data-deck] { --deck-w: calc(100% - 18px); }
+  html body main#main .gx-step p { line-height: 20px !important; }
+  html body main#main .gx-fig-t { font-size: 12px; line-height: 16px; }
+  html body main#main .gx-step .src { padding-top: 8px !important; line-height: 16px !important; }
+  /* the longer bar leaves room for its figure beside it */
+  html body main#main#main #closed .opr .viz.cbars i { width: calc(var(--w) * 0.7) !important; }
+  /* the ticks stop at the axis, so none runs into a year */
+  html body main#main #policy .viz.stepline .s-axis span:nth-child(even)::before { bottom: calc(100% + 22px); height: 5px; }
+  html body main#main .gx-steps[data-deck] > .gx-step { gap: 8px !important; padding: 12px 14px !important; }
+  html body main#main .gx-step h3 { font-size: 19px !important; line-height: 25px !important; }
+  html body main#main #closed .opr-grid > li > b { font-size: 34px !important; line-height: 38px !important; }
+}
+
+/* a tablet: the photograph runs wide and low, so the proof is still in sight under it */
+@media (min-width: 600px) and (max-width: 860px) {
+  html body main#main#main #closed figure.photo.tall.ri { aspect-ratio: 21 / 9 !important; }
+}

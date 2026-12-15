@@ -1,1 +1,354 @@
 /* Phones: investors-resources. Everything here sits inside @media (max-width: 860px). */
+
+@media (max-width: 860px) {
+  /* ---- Investors hero: the opening screen holds the headline, the words, both buttons and the four figures above the bar */
+  html body main#main#main .page-hero.hero-ed:has(.hero-stats) { min-height: calc(100svh - var(--header) - var(--tab-b)) !important; padding-top: calc(var(--header) + 20px) !important; padding-bottom: 20px !important; align-items: flex-end; }
+  html body main#main#main .page-hero.hero-ed:has(.hero-stats) .eyebrow { margin: 0 !important; }
+  html body main#main#main .page-hero.hero-ed:has(.hero-stats) h1 { margin: 14px 0 0 !important; font-size: clamp(32px, 9.4vw, 38px) !important; line-height: 1.06 !important; letter-spacing: -0.02em !important; max-width: none !important; }
+  /* the paragraph sits on a dark pane so the engraving never runs through the words */
+  html body main#main#main .page-hero.hero-ed:has(.hero-stats) .lede { margin: 16px 0 0 !important; padding: 12px 14px !important; border: 0 !important; border-left: 2px solid rgba(169, 199, 159, 0.6) !important; border-radius: 0 10px 10px 0; background: rgba(10, 10, 10, 0.72); font: 400 15px/22px var(--font) !important; color: #ececec !important; }
+  html body main#main#main .page-hero.hero-ed:has(.hero-stats) .hero-actions { display: grid !important; grid-template-columns: minmax(0, 1fr); gap: 8px !important; margin: 16px 0 0 !important; }
+  html body main#main#main .page-hero.hero-ed:has(.hero-stats) .hero-actions .btn { width: 100% !important; min-height: 48px; margin: 0 !important; justify-content: center; }
+  html body main#main#main .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; margin: 16px 0 0 !important; max-width: none !important; border-radius: 12px; translate: none !important; background: rgba(255, 255, 255, 0.06) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; border: 1px solid rgba(255, 255, 255, 0.14); }
+  html body main#main#main .hero-stats > div { margin: 0 !important; padding: 10px 14px !important; }
+  html body main#main#main .hero-stats dt { font: 500 12px/16px var(--font) !important; letter-spacing: 0.04em !important; text-transform: none !important; color: #a9c79f !important; white-space: nowrap; }
+  html body main#main#main .hero-stats dd { margin: 2px 0 0 !important; font: 300 20px/24px var(--serif) !important; letter-spacing: 0 !important; white-space: nowrap; }
+}
+
+@media (max-width: 860px) {
+  /* ---- section labels on these pages: the longest ("Operating proof and pipeline") stays on one line at 320 */
+  html body main#main#main :is(#track-record, #looking-for, #investment-context, #process, #enquiry-section, #press, #articles, #reading, #contact) .sec-label { gap: 10px !important; font-size: 12px !important; letter-spacing: 0.1em !important; }
+  html body main#main#main :is(#track-record, #looking-for, #investment-context, #process, #enquiry-section, #press, #articles, #reading, #contact) .sec-label::before { width: 20px !important; }
+  html body main#main#main :is(#track-record, #looking-for, #investment-context, #process, #enquiry-section, #press, #articles, #reading, #contact) .sec-label b { min-width: 0 !important; }
+
+  /* ---- a shared card for every deck on these pages: flat, hairline border, 16px radius */
+  html body main#main#main :is(.ledger tbody > tr, .pcar .pc-card, .ind-card, .pl-steps.pl-plain > li, .jr-ed .jr-text, .jr-ed .jr-plate, .ref-list > li) { position: relative; display: flex !important; flex-direction: column; box-sizing: border-box; height: auto; min-height: 0 !important; padding: 16px !important; border: 1px solid rgba(19, 19, 19, 0.1) !important; border-radius: 16px !important; background: #fff !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; box-shadow: none !important; overflow: hidden; }
+  html body main#main#main .ledger tbody[data-deck] > tr.tr, html body main#main#main .ledger tbody[data-deck] > tr { border-color: rgba(255, 255, 255, 0.14) !important; background: rgba(255, 255, 255, 0.05) !important; }
+
+  /* ---- 01 The portfolio at a glance: three holdings, one card each */
+  html body main#main#main .ledger { margin: 28px 0 0 !important; }
+  html body main#main#main .ledger caption { padding: 0 0 12px !important; border: 0 !important; font: 500 12px/16px var(--font) !important; letter-spacing: 0.1em !important; }
+  html body main#main#main .ledger tbody[data-deck] { --deck-pad: 20px; align-items: stretch; }
+  html body main#main#main .ledger tbody > tr { width: auto !important; gap: 0; }
+  html body main#main#main .ledger tbody th { display: block !important; margin: 0 0 8px !important; padding: 0 !important; border: 0 !important; }
+  html body main#main#main .ledger a.lg-name { min-height: 44px; font-size: 20px !important; line-height: 26px; }
+  html body main#main#main .ledger tbody td { grid-template-columns: 104px minmax(0, 1fr) !important; padding: 8px 0 !important; border: 0 !important; border-top: 1px solid rgba(255, 255, 255, 0.12) !important; font: 400 15px/22px var(--font) !important; }
+  html body main#main#main .ledger tbody td::before { padding-top: 3px !important; font: 500 12px/18px var(--font) !important; letter-spacing: 0.04em !important; text-transform: none !important; color: rgba(255, 255, 255, 0.62) !important; }
+  html body main#main#main .ledger tbody td small { font-size: 13px !important; line-height: 18px; color: rgba(255, 255, 255, 0.64) !important; }
+  html body main#main#main .ledger .lg-status { white-space: nowrap; }
+
+  /* ---- 02 Partners: four ways in, each a card with its photograph, what each side brings, and its button */
+  html body main#main#main .pcar { margin-top: 24px !important; }
+  html body main#main#main .pcar .pc-pin { position: static !important; }
+  html body main#main#main .pcar .pc-track { --deck-pad: 20px; --deck-w: calc(100% - 20px); gap: 12px !important; transform: none !important; }
+  html body main#main#main .pcar .pc-rail { display: none !important; }
+  html body main#main#main .pcar .pc-card { padding: 16px !important; gap: 14px; background: #fff !important; opacity: 1 !important; }
+  html body main#main#main .pcar .pc-card .pc-img { flex: none; width: 100%; height: auto !important; aspect-ratio: 16 / 9 !important; border-radius: 10px !important; }
+  html body main#main#main .pcar .pc-card .pc-body { flex: 1; display: flex !important; flex-direction: column; justify-content: flex-start !important; gap: 12px !important; padding: 0 !important; min-height: 0; }
+  html body main#main#main .pcar .pc-body > div:first-child { display: flex; align-items: center; gap: 12px; }
+  html body main#main#main .pcar .pk-k { display: flex; align-items: center; gap: 10px; margin: 0; }
+  html body main#main#main .pcar .pk-name { margin: 0 !important; font: 400 24px/28px var(--serif) !important; letter-spacing: -0.01em; color: #131313; }
+  html body main#main#main .pcar .pk-cols { display: grid; grid-template-columns: minmax(0, 1fr) !important; gap: 10px !important; }
+  html body main#main#main .pcar .pk-cols > div { padding: 0 !important; border: 0 !important; border-top: 1px solid rgba(19, 19, 19, 0.1) !important; background: none !important; }
+  html body main#main#main .pcar .pk-cols b { display: block; margin: 10px 0 2px !important; font: 600 12px/16px var(--font) !important; letter-spacing: 0.08em !important; color: #2f5d2a !important; }
+  html body main#main#main .pcar .pk-cols p { margin: 0 !important; font: 400 15px/22px var(--font) !important; color: #3a3a3a !important; }
+  html body main#main#main .pcar .pk-foot { margin-top: auto; display: grid; gap: 10px; }
+  html body main#main#main .pcar .pk-nda { margin: 0 !important; font: 400 12px/18px var(--font) !important; color: #5c5c5c !important; }
+  html body main#main#main .pcar .pk-foot .btn { width: 100% !important; min-height: 48px; margin: 0 !important; padding: 0 12px !important; gap: 8px !important; justify-content: center; font-size: clamp(12px, 3.4vw, 13px) !important; letter-spacing: 0 !important; white-space: nowrap !important; }
+}
+@media (max-width: 860px) and (max-height: 720px) {
+  html body main#main#main .pcar .pc-card .pc-img { aspect-ratio: 21 / 9 !important; }
+}
+@media (max-width: 340px) {
+  html body main#main#main .pcar .pc-track { --deck-w: calc(100% - 12px); }
+  html body main#main#main .pcar .pk-foot .btn { padding-inline: 4px !important; letter-spacing: -0.01em !important; }
+  html body main#main#main .pcar .pk-foot .btn svg { display: none; }
+  html body main#main#main .page-hero.hero-ed:has(a[href="#press"]) .hero-actions { grid-template-columns: minmax(0, 1fr) !important; }
+}
+
+@media (max-width: 860px) {
+  /* the statement is simply readable, not filled in word by word */
+  html body main#main#main #looking-for [data-fill] .fw { opacity: 1 !important; color: inherit !important; }
+  html body main#main#main #looking-for .p-head p[data-fill] { font: 400 16px/24px var(--font) !important; color: #555 !important; }
+  html body main#main#main .ledger tbody th { margin: 0 0 4px !important; }
+
+  /* ---- 03 Namibia investment context: six cards of equal height, the small charts kept and made compact */
+  html body main#main#main .ind[data-deck] { --deck-pad: 20px; margin-top: 24px !important; }
+  html body main#main#main .ind-card { gap: 0; }
+  html body main#main#main .ind-k { margin: 0 0 8px !important; font: 600 12px/16px var(--font) !important; letter-spacing: 0.08em !important; }
+  html body main#main#main .ind-fig { margin: 0 0 8px !important; }
+  html body main#main#main .ind-fig b { font-size: 44px !important; line-height: 44px !important; }
+  html body main#main#main .ind-fig small { max-width: none !important; margin-top: 4px !important; font: 400 13px/18px var(--font) !important; color: #5c5c5c !important; }
+  html body main#main#main .ind-viz { margin: 0 0 10px !important; }
+  html body main#main#main .ind-hun { grid-template-columns: repeat(10, 9px) !important; gap: 2px !important; }
+  html body main#main#main .ind-hun i { width: 9px !important; height: 9px !important; }
+  html body main#main#main .ind-key { margin-top: 6px !important; font-size: 12px !important; color: #5c5c5c !important; }
+  html body main#main#main .ind-line { max-width: 220px !important; }
+  html body main#main#main .il-axis { margin-top: 6px !important; }
+  html body main#main#main .ind-t { margin: 0 0 12px !important; font: 400 15px/22px var(--font) !important; color: #3a3a3a !important; }
+  html body main#main#main .ind-src { margin-top: auto !important; padding-top: 10px !important; font: 400 13px/20px var(--font) !important; }
+  html body main#main#main .ind-src a { display: inline-block; padding: 2px 0 !important; }
+
+  /* ---- 04 How a conversation works: four steps, a card each */
+  html body main#main#main .pl-steps.pl-plain[data-deck] { --deck-pad: 20px; margin-top: 24px !important; border: 0 !important; }
+  html body main#main#main .pl-steps.pl-plain::before, html body main#main#main .pl-steps[data-steps]::after { display: none !important; }
+  html body main#main#main .pl-steps.pl-plain > li { gap: 0 !important; }
+  html body main#main#main .pl-steps.pl-plain .pl-n { margin: 0 0 14px !important; align-self: flex-start; }
+  html body main#main#main .pl-steps.pl-plain h3 { margin: 0 0 6px !important; font: 400 24px/28px var(--serif) !important; color: #131313 !important; }
+  html body main#main#main .pl-steps.pl-plain .pl-note { display: block; max-width: none !important; margin: 0 !important; font: 400 15px/22px var(--font) !important; color: #3a3a3a !important; }
+}
+
+@media (max-width: 860px) {
+  /* a share drawn as a hundred squares sits beside its figure, so the card stays short */
+  html body main#main#main .ind-card.ind-card:has(.ind-hun) { display: grid !important; grid-template-columns: minmax(0, 1fr) 106px; grid-template-areas: "k k" "fig viz" "t t" "src src"; column-gap: 14px; align-content: start; }
+  html body main#main#main .ind-card.ind-card:has(.ind-hun) > .ind-k { grid-area: k; }
+  html body main#main#main .ind-card.ind-card:has(.ind-hun) > .ind-fig { grid-area: fig; align-self: start; }
+  html body main#main#main .ind-card.ind-card:has(.ind-hun) > .ind-viz { grid-area: viz; margin: 0 0 10px !important; }
+  html body main#main#main .ind-card.ind-card:has(.ind-hun) > .ind-t { grid-area: t; }
+  html body main#main#main .ind-card.ind-card:has(.ind-hun) > .ind-src { grid-area: src; align-self: end; }
+}
+
+@media (max-width: 860px) {
+  /* ---- Resources 02 Greenhouse journal: each article is two cards, the piece and then its figure, swiped in turn */
+  html body main#main#main .jr-ed[data-deck] { --deck-pad: 20px; margin-top: 24px !important; }
+  html body main#main#main .jr-ed[data-deck] > .jr-row { display: contents !important; padding: 0 !important; border: 0 !important; }
+  html body main#main#main .jr-ed .jr-text { align-items: flex-start; gap: 0 !important; max-width: none !important; }
+  html body main#main#main .jr-ed .jr-text .jr-no { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; font: 600 12px/16px var(--font); letter-spacing: 0.1em; text-transform: uppercase; color: #5c5c5c; }
+  html body main#main#main .jr-ed .jr-text .jr-no b { font: italic 400 24px/24px var(--serif); letter-spacing: 0; color: #2f5d2a; }
+  html body main#main#main .jr-ed .jr-text h3 { margin: 0 0 12px !important; font: 400 26px/30px var(--serif) !important; letter-spacing: -0.01em !important; }
+  html body main#main#main .jr-ed .jr-text > p { margin: 0 0 14px !important; font: 400 16px/24px var(--font) !important; color: #3a3a3a !important; }
+  html body main#main#main .jr-ed .jr-text .jr-meta { margin: 0 !important; font: 400 13px/20px var(--font) !important; font-style: normal !important; color: #5c5c5c !important; }
+  html body main#main#main .jr-ed .jr-text .clink { margin-top: auto !important; padding-top: 8px; }
+  html body main#main#main .jr-ed .jr-plate { justify-content: flex-start !important; align-self: auto !important; }
+  html body main#main#main .jr-ed .jr-plate:has(.jr-flowfig), html body main#main#main .jr-ed .jr-plate:has(.jr-fresh) { padding: 16px !important; background: #fff !important; border: 1px solid rgba(19, 19, 19, 0.1) !important; }
+  html body main#main#main .jr-ed .jr-flowfig, html body main#main#main .jr-ed .jr-fresh { background: none !important; padding: 0 !important; margin: 0 !important; display: flex; flex-direction: column; flex: 1; }
+  html body main#main#main .jr-ed .jr-src { margin: auto 0 0 !important; padding: 12px 0 0 !important; border-top: 1px solid rgba(19, 19, 19, 0.1); font: 400 12px/18px var(--font) !important; color: #5c5c5c !important; }
+  html body main#main#main .jr-ed .jr-src b { font-weight: 600; color: #131313; }
+
+  /* the water cycle: three stages, tight */
+  html body main#main#main .jf-stages { gap: 30px 0 !important; border: 0 !important; }
+  html body main#main#main .jf-stages li { margin: 0 !important; padding: 12px 14px !important; gap: 2px; border-radius: 10px; }
+  html body main#main#main .jf-stages li p { font: 400 14px/20px var(--font) !important; }
+  html body main#main#main .jf-stages li b { font: 400 20px/24px var(--serif) !important; }
+  html body main#main#main .jf-n { font-size: 12px !important; }
+  html body main#main#main .jf-stages .jf-arrow { height: 30px !important; }
+  html body main#main#main .jf-return { display: none !important; }
+
+  /* the lettuce table: the long column heading spans the row above the bars instead of wrapping in a narrow column */
+  html body main#main#main .jr-fresh .jr-photo { aspect-ratio: 16 / 9 !important; border-radius: 10px !important; }
+  html body main#main#main .jf2 { margin: 14px 0 0 !important; padding-bottom: 22px !important; }
+  html body main#main#main .jf2-row { grid-template-columns: 44px minmax(0, 1fr) 100px !important; gap: 10px !important; padding: 10px 0 !important; }
+  html body main#main#main .jf2-head { display: grid !important; grid-template-columns: minmax(0, 1fr) auto !important; grid-template-areas: "co co" "st kp"; gap: 2px 8px !important; padding: 0 0 8px !important; }
+  html body main#main#main .jf2-head span { font: 500 12px/16px var(--font) !important; letter-spacing: 0 !important; text-transform: none !important; white-space: normal !important; color: #5c5c5c !important; }
+  html body main#main#main .jf2-head span:nth-child(1) { grid-area: st; }
+  html body main#main#main .jf2-head span:nth-child(2) { grid-area: co; color: #131313 !important; text-wrap: balance; }
+  html body main#main#main .jf2-head span:nth-child(3) { grid-area: kp; text-align: right; }
+  html body main#main#main .jf2-row > b { font-size: 18px !important; }
+  html body main#main#main .jf2-row > span:last-child { font-size: 13px !important; line-height: 18px !important; }
+  html body main#main#main .jf2-axis { left: 54px !important; right: 110px !important; }
+  html body main#main#main .jf2-axis u { font-size: 12px !important; }
+  html body main#main#main .jf2-row.warm .jf2-bar em { right: calc(16.67% + 8px); }
+}
+
+@media (max-width: 860px) {
+  /* ---- Resources 03 Further reading: four sources, a card each; the whole card opens the source */
+  html body main#main#main .ref-list[data-deck] { --deck-pad: 20px; margin-block: 24px 0 !important; padding-block: 0 !important; border: 0 !important; list-style: none; }
+  html body main#main#main .ref-list.ref-list[data-deck] > li { padding: 0 !important; border: 1px solid rgba(19, 19, 19, 0.1) !important; }
+  html body main#main#main .ref-list a.ref-row { display: flex !important; flex-direction: column; flex: 1; gap: 8px; width: 100%; padding: 16px !important; border: 0 !important; background: none !important; text-decoration: none; color: #131313; }
+  html body main#main#main .ref-list .ref-n { font: 500 13px/18px var(--font) !important; color: #5c5c5c !important; }
+  html body main#main#main .ref-list .ref-body { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  html body main#main#main .ref-list .ref-pub { font: 600 12px/16px var(--font) !important; letter-spacing: 0.04em !important; text-transform: none !important; color: #2f5d2a !important; }
+  html body main#main#main .ref-list .ref-pub i { font-style: normal; font-weight: 400; color: #5c5c5c; }
+  html body main#main#main .ref-list .ref-ttl { font: 400 19px/25px var(--serif) !important; color: #131313 !important; }
+  html body main#main#main .ref-list .ref-go { display: inline-flex !important; align-items: center; gap: 8px; min-height: 44px; margin-top: auto !important; padding-top: 8px; font: 500 14px/20px var(--font) !important; color: #131313 !important; opacity: 1 !important; translate: none !important; }
+}
+
+@media (max-width: 860px) {
+  /* ---- Contact: the four routes as cards to swipe, so the form is reachable on the first screen after the heading */
+  html body main#main#main #contact .sticky-col { position: static !important; }
+  html body main#main#main #contact .wrap.split { gap: 32px !important; }
+  html body main#main#main .contact-direct[data-deck] { --deck-pad: 20px; margin-top: 16px !important; }
+  html body main#main#main .contact-direct[data-deck] > .loc { display: flex !important; flex-direction: column; box-sizing: border-box; padding: 16px !important; border: 1px solid rgba(19, 19, 19, 0.1) !important; border-radius: 16px !important; background: #fff !important; }
+  html body main#main#main .contact-direct .loc h3 { margin: 0 0 8px !important; font: 400 22px/28px var(--serif) !important; letter-spacing: -0.01em; }
+  html body main#main#main .contact-direct .loc p { margin: 0 0 8px !important; font: 400 15px/22px var(--font) !important; color: #3a3a3a !important; }
+  html body main#main#main .contact-direct .loc p:has(.clink) { margin: 0 0 10px !important; }
+  html body main#main#main .contact-direct .loc .clink { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; margin: 0 !important; padding: 0 16px !important; border: 1px solid #2f5d2a !important; border-radius: 10px; background: #fff; font: 500 15px/20px var(--font) !important; color: #2f5d2a !important; white-space: nowrap; }
+  html body main#main#main .contact-direct .loc .clink:active { background: #f2f6f1; }
+  html body main#main#main .contact-direct .loc .meta { display: block; margin-top: auto; padding-top: 4px; font: 400 13px/18px var(--font) !important; letter-spacing: 0 !important; text-transform: none !important; color: #2f5d2a !important; }
+}
+
+@media (max-width: 860px) {
+  /* Resources and Contact heroes: the same dark pane behind the paragraph, so the engraving never runs through the words */
+  html body main#main#main .page-hero.hero-ed:is(:has(a[href="#press"]), :has(a[href="#contact"])) .lede { margin: 16px 0 0 !important; padding: 12px 14px !important; border: 0 !important; border-left: 2px solid rgba(169, 199, 159, 0.6) !important; border-radius: 0 10px 10px 0; background: rgba(10, 10, 10, 0.72); font: 400 15px/22px var(--font) !important; color: #ececec !important; }
+  html body main#main#main .page-hero.hero-ed:has(a[href="#press"]) .hero-actions { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px !important; margin: 16px 0 0 !important; }
+  html body main#main#main .page-hero.hero-ed:has(a[href="#press"]) .hero-actions .btn { width: 100% !important; min-height: 48px; margin: 0 !important; padding-inline: 12px !important; justify-content: center; }
+}
+
+@media (max-width: 860px) {
+  /* ---- Articles: a comfortable column to read, tight headings, a quiet list of sources */
+  html body main#main#main .article-hero { min-height: 0 !important; padding: calc(var(--header) + 32px) 0 28px !important; }
+  html body main#main#main .article-hero .eyebrow { margin: 0 !important; }
+  html body main#main#main .article-hero h1 { margin: 12px 0 0 !important; font-size: clamp(30px, 8.6vw, 36px) !important; line-height: 1.1 !important; letter-spacing: -0.015em !important; }
+  html body main#main#main .article-hero .lede { margin: 14px 0 0 !important; font: 400 16px/24px var(--font) !important; }
+  html body main#main#main .article-hero .article-meta { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 18px 0 0 !important; font: 500 12px/16px var(--font) !important; letter-spacing: 0.06em !important; }
+  html body main#main#main .article-hero .article-meta span + span::before { display: none !important; }
+  html body main#main#main .article-hero .article-meta span { margin: 0 !important; white-space: nowrap; }
+
+  html body main#main#main .prose { max-width: 38rem; font: 400 17px/28px var(--serif) !important; }
+  html body main#main#main .prose p { margin: 0 0 16px !important; font: inherit !important; }
+  html body main#main#main .prose p.first { font: 400 19px/29px var(--serif) !important; }
+  html body main#main#main .prose p.first::first-letter { float: none !important; margin: 0 !important; font: inherit !important; letter-spacing: inherit !important; color: inherit !important; }
+  html body main#main#main .prose h2 { margin: 32px 0 10px !important; font: 400 24px/30px var(--serif) !important; letter-spacing: -0.01em !important; }
+  html body main#main#main .prose blockquote { margin: 28px 0 !important; padding: 2px 0 2px 18px !important; font: italic 400 22px/30px var(--serif) !important; }
+  html body main#main#main .article-sources { margin-top: 36px !important; padding-top: 20px !important; }
+  html body main#main#main .article-sources h2 { margin: 0 0 8px !important; font: 600 12px/16px var(--font) !important; letter-spacing: 0.1em !important; text-transform: uppercase; }
+  html body main#main#main .article-sources ol { margin: 0 0 12px !important; padding-left: 22px !important; font: 400 15px/22px var(--font) !important; }
+  html body main#main#main .article-sources li { margin: 0 !important; padding: 0 !important; }
+  html body main#main#main .article-sources a { display: block !important; margin: 0 !important; padding: 10px 0 !important; border-radius: 0 !important; background: none !important; color: #131313; text-decoration: underline; text-decoration-color: rgba(19, 19, 19, 0.3); text-underline-offset: 3px; }
+  html body main#main#main .article-sources a svg { display: inline; width: 12px; height: 12px; margin-left: 6px; }
+  html body main#main#main .article-sources .note { font: 400 13px/20px var(--font) !important; color: #5c5c5c !important; }
+  html body main#main#main .article-back { margin: 8px 0 0 !important; }
+}
+
+@media (max-width: 860px) {
+  /* the enquiry heading block: the form follows without a wide gap; the link keeps its arrow beside the words */
+  html body main#main#main #enquiry-section .wrap.split { gap: 24px !important; }
+  html body main#main#main #enquiry-section .sticky-col { position: static !important; }
+  html body main#main#main #enquiry-section .sticky-col p { margin-bottom: 0 !important; }
+  html body main#main#main #enquiry-section .sticky-col p.muted { margin-top: 12px !important; font: 400 15px/22px var(--font) !important; }
+  html body main#main#main #enquiry-section .sticky-col p:has(.clink) { margin-top: 12px !important; }
+  html body main#main#main #enquiry-section .clink { justify-content: flex-start !important; gap: 10px; text-align: left; }
+}
+
+@media (max-width: 860px) {
+  /* the article title is the link: a block, so the whole title is a tap target */
+  html body main#main#main .jr-ed .jr-text h3 a { display: block; padding: 4px 0; }
+}
+
+@media (max-width: 860px) {
+  /* ---- Investors hero: the four figures in two even rows; the page under it is dark too, so its first panel opens without a white seam */
+  html body main#main#main#main .hero-stats.hero-stats { gap: 0 !important; overflow: hidden; }
+  html body main#main#main#main #track-record.section { clip-path: none !important; animation: none !important; }
+
+  /* ---- the portfolio chart in its dark setting keeps dark ground behind its white names and dates */
+  html body main#main#main#main #track-record .tl-dark .tl-scroll { border-color: rgba(255, 255, 255, 0.14); background: #1b1b1b; }
+  html body main#main#main#main #track-record .tl-dark :is(.tl-name, .tl-corner) { background: #1b1b1b !important; }
+  html body main#main#main#main #track-record .tl-dark { --t-halo: #1b1b1b !important; }
+  html body main#main#main#main #track-record .tl-dark .tl-lines > i.tl-past { background: rgba(255, 255, 255, 0.025) !important; }
+
+  /* ---- the ledger is cards up to 860px (globals only unstacks the table below 700px) */
+  html body main#main#main .ledger { overflow: visible !important; }
+  html body main#main#main .ledger :is(table, caption) { display: block !important; width: 100% !important; min-width: 0 !important; }
+  html body main#main#main .ledger thead { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  html body main#main#main .ledger tbody td { display: grid !important; gap: 0 14px !important; }
+  html body main#main#main .ledger tbody td::before { content: attr(data-label); grid-row: 1 / span 2; }
+  html body main#main#main .ledger tbody td small { grid-column: 2; }
+
+  /* ---- partner cards: the pager counts them, so the name has the row to itself and stays on one line */
+  html body main#main#main#main .pcar .pk-k { gap: 0 !important; }
+  html body main#main#main#main .pcar .pk-k > i { display: none !important; }
+  html body main#main#main#main .pcar .pk-ico { width: 28px !important; height: 28px !important; }
+  html body main#main#main#main .pcar .pk-ico svg { width: 28px !important; height: 28px !important; }
+  html body main#main#main#main .pcar .pk-nda { max-width: none !important; text-wrap: wrap; }
+
+  /* ---- indicators: figure on the left, its chart on the right, so the six cards end up close in height */
+  html body main#main#main#main .ind-fig b sup { line-height: 0; }
+  html body main#main#main#main .ind-fig b span { line-height: 1; }
+  html body main#main#main#main .ind-card.ind-card:is(:has(.ind-hun), :has(.ind-line)) { display: grid !important; align-content: stretch; column-gap: 14px; }
+  html body main#main#main#main .ind-card.ind-card:has(.ind-hun) { grid-template: "k k" auto "fig hun" auto "key hun" auto "t t" 1fr "src src" auto / minmax(0, 1fr) 98px; }
+  html body main#main#main#main .ind-card.ind-card:has(.ind-hun) > .ind-viz { display: contents !important; }
+  html body main#main#main#main .ind-hun { grid-area: hun; grid-template-columns: repeat(10, 8px) !important; align-self: start; margin: 4px 0 12px; }
+  html body main#main#main#main .ind-hun i { width: 8px !important; height: 8px !important; }
+  html body main#main#main#main .ind-key { grid-area: key; margin: 0 0 12px !important; font: 400 12px/16px var(--font) !important; }
+  html body main#main#main#main .ind-card.ind-card:has(.ind-line) { grid-template: "k k" auto "fig viz" auto "t t" 1fr "src src" auto / minmax(0, 1fr) 140px; }
+  html body main#main#main#main .ind-card.ind-card:has(.ind-line) > .ind-k { grid-area: k; }
+  html body main#main#main#main .ind-card.ind-card:has(.ind-line) > .ind-fig { grid-area: fig; margin-bottom: 12px !important; }
+  html body main#main#main#main .ind-card.ind-card:has(.ind-line) > .ind-viz { grid-area: viz; margin: 12px 4px 12px 0 !important; }
+  html body main#main#main#main .ind-card.ind-card:has(.ind-line) > .ind-t { grid-area: t; }
+  html body main#main#main#main .ind-card.ind-card:has(.ind-line) > .ind-src { grid-area: src; }
+  html body main#main#main#main .ind-line .il-axis span { color: #5c5c5c !important; }
+  html body main#main#main#main .ind-src a { position: relative; }
+  html body main#main#main#main .ind-src a:only-child::after { content: ""; position: absolute; inset: -10px 0; }
+
+  /* ---- journal: the intro in the same grey as every other section */
+  html body main#main#main#main #articles .p-head p { color: #555 !important; }
+  html body main#main#main#main .jr-ed[data-deck] { border: 0 !important; }
+  html body main#main#main#main .jr-ed .jr-no { white-space: nowrap; }
+  html body main#main#main#main .jr-ed .jr-no b::after { width: 20px; margin-left: 10px; }
+
+  /* the water cycle as a list read downwards: number, name and note, the arrow and what it carries between them */
+  html body main#main#main#main .jf-stages.jf-stages { grid-template-columns: minmax(0, 1fr) !important; gap: 34px 0 !important; }
+  html body main#main#main#main .jf-stages.jf-stages li { display: grid !important; grid-template-columns: 28px minmax(0, 1fr); gap: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; }
+  html body main#main#main#main .jf-stages .jf-n { grid-row: 1 / span 2; font: italic 400 16px/24px var(--serif) !important; color: #2f5d2a !important; }
+  html body main#main#main#main .jf-stages li :is(b, p) { grid-column: 2; }
+  html body main#main#main#main .jf-stages li p { color: #3a3a3a !important; }
+  html body main#main#main#main .jf-stages.jf-stages .jf-arrow { left: 4px !important; top: calc(100% + 5px) !important; width: 10px !important; height: 24px !important; margin: 0 !important; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 44' fill='none' stroke='%23131313' stroke-width='1'%3E%3Cpath d='M5 0v43M1 38l4 5 4-5'/%3E%3C/svg%3E") center / 100% 100% no-repeat !important; background-size: 10px 24px !important; }
+  html body main#main#main#main .jf-stages.jf-stages .jf-arrow i { left: 24px !important; top: 50% !important; bottom: auto !important; translate: 0 -50% !important; color: #2f5d2a; font-size: 14px !important; }
+  html body main#main#main#main .jr-ed .jr-src { padding-top: 12px !important; text-wrap: wrap; }
+  html body main#main#main#main .jr-ed .jr-flowfig .jr-src { margin-top: 16px !important; }
+
+  /* the lettuce table: nothing clips its corners, the scale sits under the last row */
+  html body main#main#main#main .jr-ed :is(.jr-plate, .jr-fresh, .jr-flowfig) { border-radius: 16px !important; }
+  html body main#main#main#main .jr-ed :is(.jr-fresh, .jr-flowfig) { border-radius: 0 !important; overflow: visible !important; }
+  html body main#main#main#main .jr-fresh .jr-photo { aspect-ratio: 5 / 2 !important; }
+  html body main#main#main#main .jr-fresh .jf2 { margin: 12px 0 0 !important; padding: 0 0 22px !important; border: 0 !important; }
+  html body main#main#main#main .jr-fresh .jf2-row:not(.jf2-head) { padding: 7px 0 !important; }
+  html body main#main#main#main .jr-fresh .jf2-row.warm { border-bottom: 0 !important; }
+  html body main#main#main#main .jr-fresh .jf2-axis { bottom: 2px !important; height: 16px; }
+  html body main#main#main#main .jr-fresh .jf2 .jf2-row.jf2-head > span[role="columnheader"] { font: 500 12px/16px var(--font) !important; letter-spacing: 0 !important; text-transform: none !important; color: #5c5c5c !important; }
+  html body main#main#main#main .jr-fresh .jf2 .jf2-row.jf2-head > span:nth-child(2) { color: #131313 !important; }
+  html body main#main#main#main .jr-fresh .jr-src { margin-top: 12px !important; font: 400 12px/18px var(--font) !important; }
+
+  /* ---- press: the first card's headline sits at the same height as the others */
+  html body main#main#main#main .prl[data-deck] .prl-body { gap: 0 !important; }
+
+  /* ---- process: every step number reads at once, none waits for the scroll */
+  html body main#main#main#main #process .pl-n { background: #2f5d2a !important; color: #fff !important; border-color: #2f5d2a !important; }
+
+  /* ---- Contact: who it is for, then the button at the foot of the card */
+  html body main#main#main#main .contact-direct .loc:has(.clink) .meta { order: 1; margin: 0 0 12px; padding: 0; font: 400 15px/22px var(--font) !important; color: #3a3a3a !important; }
+  html body main#main#main#main .contact-direct .loc:has(.clink) p { order: 2; margin: auto 0 0 !important; }
+  html body main#main#main#main .contact-direct .loc .clink { width: 100%; }
+
+  /* links inside the text: underlined, without the grey patch that reads as a smudge on a phone */
+  html body main#main#main#main :is(#reading .p-head p, .article-back) a { margin: 0 !important; padding: 0 !important; border-radius: 0; background: none !important; }
+  html body main#main#main#main #reading .p-head p a { text-decoration: underline; text-decoration-color: rgba(19, 19, 19, 0.3); text-underline-offset: 3px; }
+  html body main#main#main#main .article-back a { font: 500 15px/22px var(--font) !important; }
+
+  /* the arrow follows the last word instead of floating at the edge */
+  html body main#main#main#main #enquiry-section .sticky-col .clink { display: inline !important; margin: 0 !important; padding: 0 !important; font: 500 15px/24px var(--font) !important; }
+  html body main#main#main#main #enquiry-section .sticky-col .clink span { display: inline !important; }
+  html body main#main#main#main #enquiry-section .sticky-col .clink svg { display: inline-block; margin-left: 8px; vertical-align: -2px; }
+}
+
+/* a 320px phone: smaller type and tighter columns, so labels and figures keep to one line */
+@media (max-width: 359px) {
+  html body main#main#main#main#main :is(#track-record, #looking-for, #investment-context, #process) .sec-label { gap: 8px !important; font-size: 11.5px !important; letter-spacing: 0.02em !important; white-space: nowrap; }
+  html body main#main#main#main#main :is(#track-record, #looking-for, #investment-context, #process) .sec-label::before { width: 12px !important; }
+  html body main#main#main#main .ledger tbody[data-deck] { --deck-w: calc(100% - 16px); }
+  html body main#main#main#main .ledger tbody td { grid-template-columns: 98px minmax(0, 1fr) !important; gap: 0 6px !important; }
+  html body main#main#main#main .ledger tbody td small { letter-spacing: -0.01em; }
+  html body main#main#main#main .pcar .pc-card { gap: 10px; }
+  html body main#main#main#main .pcar .pc-card .pc-img { aspect-ratio: 3 / 1 !important; }
+  html body main#main#main#main .pcar .pk-name { font-size: 20px !important; white-space: nowrap; }
+  html body main#main#main#main .pcar .pc-body > div:first-child { gap: 8px; }
+  html body main#main#main#main .pcar .pc-card .pc-body, html body main#main#main#main .pcar .pk-cols, html body main#main#main#main .pcar .pk-foot { gap: 8px !important; }
+  html body main#main#main#main .ind-t { font: 400 14px/20px var(--font) !important; }
+  html body main#main#main#main .ind-card.ind-card:has(.ind-line) { grid-template-columns: minmax(0, 1fr) 104px; }
+  html body main#main#main#main .ind-card.ind-card:has(.ind-hun) { grid-template: "k k" auto "fig hun" auto "key key" auto "t t" 1fr "src src" auto / minmax(0, 1fr) 98px; }
+  html body main#main#main#main .ind-hun { margin-bottom: 4px; }
+  html body main#main#main#main .ind-src { font-size: 12px !important; letter-spacing: -0.01em; }
+  html body main#main#main#main .jr-ed .jr-no b::after { display: none; }
+  html body main#main#main#main .jr-ed .jr-text > p { font: 400 15px/22px var(--font) !important; }
+  html body main#main#main#main .jr-fresh .jf2-row:not(.jf2-head) { grid-template-columns: 36px minmax(0, 1fr) 84px !important; gap: 8px !important; }
+  html body main#main#main#main .jr-fresh .jf2-row:not(.jf2-head) > span:last-child { font-size: 12px !important; white-space: nowrap; }
+  html body main#main#main#main .jr-fresh .jf2-axis { left: 44px !important; right: 92px !important; }
+}
+
+/* a tablet: two cards across (core.css), buttons and figures side by side */
+@media (min-width: 600px) and (max-width: 860px) {
+  html body main#main#main#main .pcar .pc-track { --deck-w: calc(50% - 22px); }
+  html body main#main#main#main .page-hero.hero-ed:has(.hero-stats) .hero-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html body main#main#main#main :is(#looking-for, #investment-context, #process, #track-record, #press, #articles, #reading) .p-head p { max-width: 66ch !important; }
+  html body main#main#main#main .hero-stats.hero-stats { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+}

@@ -223,6 +223,12 @@ export function initMotion(reduce: boolean): Cleanup {
     const marks = all<HTMLElement>('.tl-mark, .tl-span', t);
     marks.forEach((m) => m.style.setProperty('--td', `${Math.round(250 + (parseFloat(m.dataset.at ?? '0') / 100) * 1700)}ms`));
     t.classList.add('tl-anim');
+    /* on a phone the chart is wider than its frame: open it on the present, with some of the past behind it */
+    const frame = t.querySelector<HTMLElement>('.tl-scroll'), today = t.querySelector<HTMLElement>('.tl-today');
+    if (frame && today && window.matchMedia('(max-width: 860px)').matches) {
+      const names = t.querySelector<HTMLElement>('.tl-name')?.offsetWidth ?? 0;
+      frame.scrollLeft += today.getBoundingClientRect().left - frame.getBoundingClientRect().left - (names + (frame.clientWidth - names) * 0.55);
+    }
     let done = false;
     const io = new IntersectionObserver((es) => { if (!done && es.some((e) => e.isIntersecting)) { done = true; io.disconnect(); t.classList.add('go'); } }, { rootMargin: '0px 0px -20% 0px', threshold: 0.2 });
     io.observe(t);

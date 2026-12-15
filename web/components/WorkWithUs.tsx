@@ -25,6 +25,15 @@ export function WorkWithUs() {
   const n = cards.length;
   const go = (i: number) => setA(((i % n) + n) % n);
   const stage = useRef<HTMLDivElement>(null);
+  /* on phones the cards are a swipe row (a deck) with every card on show, so every link is live */
+  const [phone, setPhone] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 860px)');
+    const sync = () => setPhone(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
 
   /* On wide screens the section holds while the track glides with the scroll: it follows the scroll continuously and
      eases toward it every frame, and lets go after the last card. The controls still move it by hand. */
@@ -128,7 +137,7 @@ export function WorkWithUs() {
 
         <div className="ww-pin"><div className="ww-sticky">
         <div ref={stage} className="ww-stage reveal" role="group" aria-roledescription="carousel" aria-label="Four ways to work with us" onKeyDown={onKey} onPointerDown={down} onPointerUp={up} onPointerCancel={() => { start.current = null; }}>
-          <ul className="ww-cards" style={{ '--a': a } as CSSProperties}>
+          <ul className="ww-cards" data-deck="" data-deck-label="Ways to work with us" style={{ '--a': a } as CSSProperties}>
             {cards.map((c, i) => {
               const on = i === a;
               return (
@@ -146,7 +155,7 @@ export function WorkWithUs() {
                     <h3>{c.title}</h3>
                     <p><b>We bring</b>{c.bring}</p>
                     <p><b>We look for</b>{c.look}</p>
-                    <Link className="ww-cta" href={c.href} tabIndex={on ? 0 : -1} aria-hidden={on ? undefined : true}><span>Start a conversation</span><Arrow /></Link>
+                    <Link className="ww-cta" href={c.href} tabIndex={on || phone ? 0 : -1} aria-hidden={on || phone ? undefined : true}><span>Start a conversation</span><Arrow /></Link>
                   </div>
                 </li>
               );

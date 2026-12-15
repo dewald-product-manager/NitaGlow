@@ -75,7 +75,7 @@ export function Journal({ entries }: { entries: Entry[] }) {
   return (
     <div className="jr-ed" data-journal data-deck="" data-deck-label="Greenhouse journal articles">
       {entries.map((a, i) => (
-        <article key={a.slug} className="jr-row">
+        <article key={a.slug} className="jr-row" data-deck-flat="">
           <div className="jr-text">
             <span className="jr-no"><b>{String(i + 1).padStart(2, '0')}</b>{a.kicker}</span>
             <h3><Link href={`/resources/${a.slug}`}>{a.title} <em>{a.titleEm}</em></Link></h3>
