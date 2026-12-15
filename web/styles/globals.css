@@ -10278,8 +10278,6 @@ html body main#main .wrap .ne-photo.ne-photo { overflow: visible !important; bor
 .gx-num b { font: 400 16.5cqw/1 var(--serif); letter-spacing: -0.02em; white-space: nowrap; color: #fff; }
 .gx[data-g="0"] .gx-num[data-n="0"], .gx[data-g="1"] .gx-num[data-n="1"], .gx[data-g="2"] .gx-num[data-n="2"], .gx:not([data-g]) .gx-num[data-n="0"] { opacity: 1; transition: opacity 0.6s ease 0.3s; }
 @media (prefers-reduced-motion: reduce) { .gx-arc, .gx-num { transition: none !important; } }
-/* the dots are drawn on phones only, so the words about them are too */
-@media (min-width: 861px) { .gx-small { display: none; } }
 
 /* 403 — the floating button: white with dark text, or green with white text. The button is stacked faces that carry
    their own text, and each is wiped in from the left, so text and background always change together. */

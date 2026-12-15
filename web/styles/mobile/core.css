@@ -8,6 +8,7 @@
      --deck-gap    space between cards
      --deck-pad    inset of the row; the page gutter by default, 0px for a row inside a card                       */
 
+@keyframes pen { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
 .hd-title, .hd-cta, .hd-back, .nav-farm { display: none; }
 .deck-ui { display: none; }
 
@@ -39,27 +40,25 @@
   html body .tabbar.tabbar :is(a, button) { position: relative; display: flex !important; flex-direction: column; align-items: center; justify-content: center; gap: 3px !important; height: var(--tabbar) !important; min-width: 0; padding: 0 !important; border-radius: 0 !important; background: none !important; color: #5c5c5c !important; text-decoration: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
   html body .tabbar.tabbar :is(a, button)::before, html body .tabbar.tabbar :is(a, button)::after { content: none !important; display: none !important; }
   html body .tabbar.tabbar.tabbar a[aria-current="page"][aria-current] { background: none !important; box-shadow: none !important; }
+  html body .tabbar.tabbar:has([aria-expanded="true"]) a[aria-current="page"][aria-current], html body .tabbar.tabbar:has([aria-expanded="true"]) a[aria-current="page"][aria-current] svg { color: #5c5c5c !important; }
   html body .nav.nav a[aria-current="page"] .nav-ico svg path { fill-opacity: 0 !important; }
   html body .tabbar.tabbar .tab-t { font: 500 11px/14px var(--font) !important; letter-spacing: 0 !important; color: inherit !important; white-space: nowrap; transition: color .2s ease; }
-  /* the icon sits in a soft highlight that opens from its middle; the outline gives way to the filled version */
+  /* a pen drawing; the place you are in has a wash of green behind the line, and the line is drawn again as you arrive */
   html body .tabbar.tabbar .tab-ico { position: relative; display: grid; place-items: center; width: 52px; height: 30px; color: inherit; transition: scale .2s cubic-bezier(.22, 1, .36, 1); }
-  html body .tabbar.tabbar .tab-ico::before { content: ""; position: absolute; inset: 0; border-radius: 10px; background: #e6eee3; opacity: 0; scale: .5 1; transition: opacity .2s ease, scale .35s cubic-bezier(.22, 1, .36, 1); }
-  html body .tabbar.tabbar .tab-ico svg { grid-area: 1 / 1; position: relative; display: block; width: 24px !important; height: 24px !important; color: inherit !important; stroke-width: 1.6 !important; translate: none !important; transform: none !important; transition: opacity .2s ease; }
+  html body .tabbar.tabbar .tab-ico svg { grid-area: 1 / 1; display: block; width: 27px !important; height: 27px !important; color: inherit !important; stroke-width: 2.7 !important; overflow: visible; translate: none !important; transform: none !important; transition: opacity .2s ease; }
   html body .tabbar.tabbar .tab-ico svg path { fill: none !important; fill-opacity: 1 !important; }
-  html body .tabbar.tabbar .tab-ico .ts-fill { fill: currentColor !important; }
-  html body .tabbar.tabbar .tab-ico .ts-cut { stroke: #e6eee3; stroke-linecap: butt; }
-  html body .tabbar.tabbar .tab-solid, html body .tabbar.tabbar .tab-x { opacity: 0; }
-  html body .tabbar.tabbar .tab-x { grid-area: 1 / 1; position: relative; transition: opacity .2s ease, rotate .35s cubic-bezier(.22, 1, .36, 1); rotate: -45deg; }
+  html body .tabbar.tabbar .tab-ico svg .ti-wash { fill: #a9c79f !important; opacity: 0; scale: .7; transform-origin: 50% 60%; transform-box: view-box; transition: opacity .25s ease, scale .45s cubic-bezier(.22, 1, .36, 1); }
+  html body .tabbar.tabbar .tab-x { grid-area: 1 / 1; display: grid; opacity: 0; transition: opacity .2s ease, rotate .35s cubic-bezier(.22, 1, .36, 1); rotate: -45deg; }
   html body .tabbar.tabbar :is(a, button):active .tab-ico { scale: .92; }
   html body .tabbar.tabbar :is(a, button):focus-visible { outline: 2px solid #2f5d2a; outline-offset: -4px; border-radius: 10px !important; }
   /* the place you are in; while the menu is open only Menu is lit, and its icon becomes the way to close it */
   html body .tabbar.tabbar:not(:has([aria-expanded="true"])) :is(a[aria-current="page"], button.on), html body .tabbar.tabbar button[aria-expanded="true"] { color: #2f5d2a !important; }
   html body .tabbar.tabbar:not(:has([aria-expanded="true"])) :is(a[aria-current="page"], button.on) .tab-t, html body .tabbar.tabbar button[aria-expanded="true"] .tab-t { font-weight: 600 !important; }
-  html body .tabbar.tabbar:not(:has([aria-expanded="true"])) :is(a[aria-current="page"], button.on) .tab-ico::before, html body .tabbar.tabbar button[aria-expanded="true"] .tab-ico::before { opacity: 1; scale: 1; }
-  html body .tabbar.tabbar:not(:has([aria-expanded="true"])) :is(a[aria-current="page"], button.on) .tab-solid { opacity: 1; }
-  html body .tabbar.tabbar:not(:has([aria-expanded="true"])) :is(a[aria-current="page"], button.on) .tab-ico > svg:first-child, html body .tabbar.tabbar button[aria-expanded="true"] .tab-ico > svg { opacity: 0; }
+  html body .tabbar.tabbar:not(:has([aria-expanded="true"])) :is(a[aria-current="page"], button.on) .tab-ico svg .ti-wash { opacity: .8; scale: 1; }
+  html body .tabbar.tabbar:not(:has([aria-expanded="true"])) :is(a[aria-current="page"], button.on) .ti-line { animation: pen .7s cubic-bezier(.5, 0, .2, 1); }
+  html body .tabbar.tabbar button[aria-expanded="true"] .tab-ico > svg { opacity: 0; }
   html body .tabbar.tabbar button[aria-expanded="true"] .tab-x { opacity: 1; rotate: 0deg; }
-  @media (prefers-reduced-motion: reduce) { html body .tabbar.tabbar .tab-ico, html body .tabbar.tabbar .tab-ico * , html body .tabbar.tabbar .tab-ico::before { transition: none !important; } }
+  @media (prefers-reduced-motion: reduce) { html body .tabbar.tabbar .tab-ico, html body .tabbar.tabbar .tab-ico * { transition: none !important; animation: none !important; } }
   /* out of the way of the keyboard while a field is being filled in */
   html:has(main :is(input:not([type="checkbox"], [type="radio"]), textarea):focus) .tabbar.tabbar.tabbar { visibility: hidden; }
 
@@ -94,7 +93,7 @@
   html body [data-deck]::-webkit-scrollbar { display: none; }
   html body [data-deck][data-deck][data-deck][data-deck] > [data-deck-flat] { display: contents !important; }
   html body [data-deck][data-deck][data-deck][data-deck] > :not([data-deck-flat]),
-  html body [data-deck][data-deck][data-deck][data-deck] > [data-deck-flat] > * { flex: 0 0 var(--deck-w, calc(100% - 28px)) !important; width: auto !important; min-width: 0 !important; max-width: none !important; margin: 0 !important; scroll-snap-align: start; scroll-snap-stop: always; position: relative; opacity: 1 !important; translate: none !important; transform: none !important; scale: none !important; clip-path: none !important; }
+  html body [data-deck][data-deck][data-deck][data-deck] > [data-deck-flat] > * { flex: 0 0 var(--deck-w, calc(100% - 28px)) !important; width: auto !important; min-width: 0 !important; max-width: none !important; margin: 0 !important; scroll-snap-align: start; scroll-snap-stop: always; position: relative; opacity: 1 !important; translate: none !important; transform: none !important; clip-path: none !important; }
   /* cards off to the side never meet the page's reveal, so inside a deck everything is simply there */
   html body [data-deck][data-deck][data-deck] .reveal { opacity: 1 !important; translate: none !important; transform: none !important; clip-path: none !important; }
   html body [data-deck]:focus-visible { outline: 2px solid #2f5d2a; outline-offset: 4px; border-radius: 12px; }

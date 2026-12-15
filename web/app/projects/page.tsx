@@ -49,7 +49,7 @@ export default function Page() {
           <div className="sec-label reveal"><b>02</b> The projects</div>
           <h2 className="reveal" style={{ maxWidth: "20ch" }}>One operating, <HChip src="/assets/img/beds-wide-900.webp" cap="Rows of lettuce growing in recirculating water at the Okahandja farm" /> <em>two in development.</em></h2>
           <PortfolioTimeline />
-          <div className="proj-cards pj-rows" data-deck="" data-deck-label="The projects">
+          <div className="proj-cards pj-rows mx-stack">
             <article className="proj-card reveal" id="okahandja">
               <figure className="pj-img pj-tri">
                 <img src={asset("/assets/img/hero-still-960.webp")} srcSet={`${asset("/assets/img/hero-still-960.webp")} 960w, ${asset("/assets/img/hero-still.webp")} 1920w`} sizes="(max-width: 860px) 66vw, 34vw" alt="The Okahandja farm from the air: greenhouse bays, the herb net house and the bushveld around them" loading="lazy" decoding="async" />
@@ -72,7 +72,7 @@ export default function Page() {
               <div className="pj-body">
                 <span className="pj-stage"><i aria-hidden="true" />In development</span>
                 <h3>Potato processing, Namibia</h3>
-                <p>Namibia imports all of its frozen French fries, about 4,800 tonnes a year. Oribi is developing a processing plant to make them locally, supplied increasingly by Namibian growers. The feasibility work and financial model are complete, and we are working with the regulator, growers, equipment suppliers and funders. We are now speaking to strategic and financial investors. Detail is shared under a non-disclosure agreement.</p>
+                <p>Namibia imports all of its frozen French fries, about 4,800 tonnes a year. Oribi is developing a processing plant to make them locally, supplied increasingly by Namibian growers. <span className="ph-hide">The feasibility work and financial model are complete, and we are working with the regulator, growers, equipment suppliers and funders. </span>We are now speaking to strategic and financial investors. Detail is shared under a non-disclosure agreement.</p>
                 <p className="pj-src">Import figure: Oribi estimate based on Namibian Agronomic Board data, 2023/24.</p>
                 <div className="pj-links">
                   <Link className="btn btn-primary" href="/contact?as=investor#enquiry">Talk to us about this project <Arrow /></Link>

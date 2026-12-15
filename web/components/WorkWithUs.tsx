@@ -7,6 +7,7 @@ import type { CSSProperties, KeyboardEvent, PointerEvent } from 'react';
 import { Arrow } from './Arrow';
 import { asset } from '@/lib/site';
 import { MilestoneIcon } from './MilestoneIcon';
+import { Rows } from './mobile/Rows';
 
 const cards = [
   { key: 'investor', img: 'greenhouse-rows', alt: 'Rows of red and green lettuce under cover at the Okahandja farm', short: 'Investors', title: 'Investors', icon: 'funds', tone: '#7c7c7c', href: '/contact?as=investor#enquiry', bring: 'an operating farm you can inspect and a pipeline built on import gaps that have been sized.', look: 'strategic and financial investors for the projects in development.' },
@@ -142,6 +143,10 @@ export function WorkWithUs() {
           <p className="reveal" style={{ '--d': '.08s' } as CSSProperties}>Every project needs capital, people who can run it, growers who can supply it and buyers who will take what it makes.</p>
         </div>
 
+        <Rows name="ways" items={cards.map((c) => ({
+          t: c.short, icon: <MilestoneIcon name={c.icon} size={34} />,
+          body: <><p><b>We bring</b> {c.bring}</p><p><b>We look for</b> {c.look}</p><Link className="btn btn-primary" href={c.href}>Start a conversation <Arrow /></Link></>,
+        }))} />
         <div className="ww-pin"><div className="ww-sticky">
         <div ref={stage} className="ww-stage reveal" role="group" aria-roledescription="carousel" aria-label="Four ways to work with us" onKeyDown={onKey} onPointerDown={down} onPointerUp={up} onPointerCancel={() => { start.current = null; }}>
           <ul className="ww-cards" data-deck="" data-deck-label="Ways to work with us" style={{ '--a': a } as CSSProperties}>

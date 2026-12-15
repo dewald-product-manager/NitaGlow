@@ -14,6 +14,7 @@ import { initHeadings, initSectionIndex, initAmbient } from './lux';
 import { initJourney, initProofCarousel, initProofStage, initRoadmap, initStackCards, initFillText } from './journey';
 import { initMotion } from './motion';
 import { initDecks } from './deck';
+import { initMobile } from './mobile';
 import { initGlobe } from './globe';
 import { initMascot } from './mascot';
 /** the hero film is cut on a 97.5 bpm bar grid; the song runs at 98 bpm, so the film plays about 0.5% faster while the music is on */
@@ -670,6 +671,7 @@ export function initEffects(): Cleanup {
 
   /* rows of cards to swipe on phones */
   disposers.push(initDecks(reduce));
+  disposers.push(initMobile(reduce));
 
   /* chapter navigation follows the reader */
   /* Swipe rails on phones: a slim progress bar under each row, soft edge fades while there is more

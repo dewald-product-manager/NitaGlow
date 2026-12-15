@@ -8,6 +8,11 @@ import { Icon } from '@/components/Icon';
 import { asset } from '@/lib/site';
 import { FishStory } from '@/components/FishStory';
 import { Bars, Dots, Range, Waffle } from '@/components/Viz';
+import { Haul } from '@/components/mobile/Haul';
+import { Rows } from '@/components/mobile/Rows';
+import { SiteMap } from '@/components/mobile/SiteMap';
+import { Strip } from '@/components/mobile/Strip';
+import { WaterLoop } from '@/components/mobile/WaterLoop';
 
 export const metadata: Metadata = pageMeta({
   path: '/flagship',
@@ -34,6 +39,7 @@ export default function Page() {
         <div className="wrap">
           <div className="sec-label reveal"><b>01</b> The problem</div>
           <p className="words wide">Fresh food that travels more than a thousand kilometres arrives <em>dearer and older.</em></p>
+          <Haul />
           <div className="grid g3 rail problem-cards" data-deck="" data-deck-label="Why distance costs" style={{ marginTop: "clamp(48px,7vw,88px)" }}>
             <div className="card pcard reveal">
               <div className="pc-head"><span className="ico-chip"><Icon name="cost" /></span><span className="k">Cost</span></div>
@@ -75,6 +81,7 @@ export default function Page() {
           <div className="sec-label reveal"><b>03</b> The solution</div>
           <h2 className="reveal" style={{ maxWidth: "22ch" }}>One site. <em>Seed to shelf.</em></h2>
           <p className="muted reveal narrow">Everything the product needs is on one farm, so nothing waits on a supplier or a truck.</p>
+          <SiteMap />
           <div className="map reveal-img" style={{ marginTop: "48px" }}>
             <img src={asset("/assets/img/farm-illustration.webp")} alt="Illustration of the Okahandja farm from the air, with its greenhouse, net house, water storage, packhouse, seedling house and solar field marked" width={1912} height={823} loading="lazy" />
             <div className="hot hot-reverse" style={{ left: "64.6%", top: "50%" }}><b></b><span>Aquaponic greenhouse, 5,000&nbsp;m²</span></div>
@@ -128,7 +135,7 @@ export default function Page() {
         <div className="wrap">
           <div className="sec-label reveal"><b>04</b> Evidence the gap is closing</div>
           <h2 className="reveal" style={{ maxWidth: "22ch" }}>Results the market can <em>verify.</em></h2>
-          <p className="lead muted narrow reveal" style={{ "--d": ".08s", marginTop: "18px" }}>We would rather show you four numbers than ten adjectives. Each one is either a public policy fact, a company figure, or an estimate we label as ours.</p>
+          <p className="lead muted narrow reveal" style={{ "--d": ".08s", marginTop: "18px" }}>We would rather show you four numbers than ten adjectives.<span className="ph-hide"> Each one is either a public policy fact, a company figure, or an estimate we label as ours.</span></p>
           <div className="grid g4 proof-figs" data-deck="" data-deck-label="Four results" style={{ marginTop: "56px" }}>
             <div className="reveal">
               <div className="stat-viz"><Range from={30} to={50} /></div>
@@ -158,6 +165,12 @@ export default function Page() {
           <div className="sec-label reveal"><b>05</b> What it makes possible</div>
           <h2 className="reveal" style={{ maxWidth: "20ch" }}>A closed gap creates <em>room to build.</em></h2>
           <p className="lead statement reveal" data-fill style={{ "--d": ".08s" }}>One farm does not close a national import gap. What it does is <b>prove the gap can be closed</b>, and show four groups of people exactly what that is worth to them.</p>
+          <Rows name="unlock" items={[
+            { t: 'For investors', s: 'An operating asset', body: <p>An operating asset with a record that can be verified on site, and a playbook that can be repeated rather than reinvented. Project detail is shared under a non-disclosure agreement, and participation is by conversation and subject to documentation.</p> },
+            { t: 'For the local economy', s: 'Value that stays', body: <p>Skilled jobs, local procurement and import substitution: 35 jobs, most of them permanent, and value kept in Namibia instead of leaving the country with every truckload.</p> },
+            { t: 'For retailers and food service', s: 'A supplier you can plan around', body: <p>A local grower that can hold a weekly programme to a fixed specification, shorten the chain from days to hours, and put fresher product on the shelf at a lower landed cost.</p> },
+            { t: 'For the next project', s: 'The method travels', body: <p>The same reasoning applies beyond salad and beyond primary farming, into processing. What was learned here about water, nutrients, data and food safety is what the next project starts with. Potato processing is in development.</p> },
+          ]} />
           <ol className="unlock tiles" data-deck="" data-deck-label="What it makes possible, for four groups">
             <li className="reveal">
               <span className="n">01</span>
@@ -206,7 +219,8 @@ export default function Page() {
         <div className="wrap">
           <div className="sec-label reveal"><b>06</b> How we grow</div>
           <h2 className="reveal" style={{ maxWidth: "22ch" }}>Aquaponics is the method, <em>not the headline.</em></h2>
-          <p className="muted reveal narrow">Fish provide the nutrient base. We measure the water, add precisely what each crop stage needs, and recirculate it. Fish do not supply everything a crop needs, which is where many commercial systems struggle. We test every system, make small regular water changes, and harvest lettuce up to 11 times a year to the same specification each time.</p>
+          <p className="muted reveal narrow">Fish provide the nutrient base. We measure the water, add precisely what each crop stage needs, and recirculate it.<span className="ph-hide"> Fish do not supply everything a crop needs, which is where many commercial systems struggle.</span> We test every system, make small regular water changes, and harvest lettuce up to 11 times a year to the same specification each time.</p>
+          <WaterLoop />
           <div className="story-wrap">
             <div className="story-media" aria-hidden="true">
               <div className="st-bars"><i /><i /><i /><i /><i /></div>
@@ -341,6 +355,10 @@ export default function Page() {
       </section>
       <section className="section">
         <div className="wrap">
+          <Strip rows={[
+            [['greenhouse-rows-900', 'Raft beds of green and red lettuce, under the shade roof'], ['leeks-900', 'Leeks in the aquaponic greenhouse'], ['hands-red-900', 'Hands setting red lettuce seedlings into the growing rafts'], ['variety-oak', 'A green oak leaf lettuce lifted from its raft, roots still on']],
+            [['spring-onions-900', 'Bunching spring onions beside the raft beds'], ['raft-red-900', 'A grower carrying a board of red-leaf seedlings'], ['variety-butter-top', 'Green butter lettuce heads from above'], ['harvest-crates-900', 'Crates of freshly cut lettuce at the farm packhouse']],
+          ]} />
           <div className="farm-photos" data-deck="" data-deck-label="Photographs from the greenhouse">
           <figure className="photo pano px reveal-img" style={{ marginBottom: "clamp(18px,2.2vw,30px)" }}>
             <img src={asset("/assets/img/greenhouse-rows.webp")} srcSet={`${asset("/assets/img/greenhouse-rows-900.webp")} 1200w, ${asset("/assets/img/greenhouse-rows.webp")} 1920w`} sizes="100vw" alt="Inside a greenhouse bay: raft beds of green and red lettuce under the shade roof" width={2560} height={1440} loading="lazy" decoding="async" />

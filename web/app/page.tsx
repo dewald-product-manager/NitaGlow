@@ -13,6 +13,8 @@ import { PeopleSpread } from '@/components/PeopleSpread';
 import { PressList } from '@/components/PressList';
 import { HeroInside, ORIBI_FIG } from '@/components/HeroInside';
 import { HChip } from '@/components/HChip';
+import { ProjectPosters } from '@/components/mobile/ProjectPosters';
+import { StoryPanels } from '@/components/mobile/StoryPanels';
 import { asset } from '@/lib/site';
 
 export const metadata: Metadata = pageMeta({
@@ -35,7 +37,7 @@ export default function Page() {
             <div className="eyebrow reveal">Namibia · Okahandja · Southern Africa</div>
             <h1 className="reveal" style={{ "--d": ".08s" }}><span>Replacing Namibia&apos;s</span> <span>food imports with</span> <span>locally built, locally</span> <span>run businesses.</span></h1>
             <i className="hero-rule reveal" style={{ "--d": ".12s" }} aria-hidden="true" />
-            <p className="lede reveal" style={{ "--d": ".16s" }}>Oribi Namibia is an import-substitution and agribusiness investment platform: we identify food Namibia imports, then structure, build and run local production or processing to replace it. The Okahandja farm is our operating proof point; potato processing and fish-feed production are in development.</p>
+            <p className="lede reveal" style={{ "--d": ".16s" }}>Oribi Namibia is an import-substitution and agribusiness investment platform: we identify food Namibia imports, then structure, build and run local production or processing to replace it.<span className="ph-hide"> The Okahandja farm is our operating proof point; potato processing and fish-feed production are in development.</span></p>
             <div className="hero-actions reveal" style={{ "--d": ".24s" }}><Link className="btn btn-primary" href="/contact?as=investor#enquiry">Talk to us about a project <Arrow /></Link> <a className="btn btn-ghost" href="#proof">See the proof</a></div>
           </div>
           <figure className="hero-oribi" aria-hidden="true">
@@ -56,6 +58,11 @@ export default function Page() {
             <h2 className="reveal">An import gap, <em>closed on the ground.</em></h2>
             <p className="reveal" style={{ "--d": ".08s" }}>Most of Namibia's lettuce and herbs came by road from South Africa. Since late 2023, the Okahandja farm has supplied Namibian retailers from 70 km outside Windhoek, at shelf prices the imports have had to follow.</p>
           </div>
+          <StoryPanels label="The proof, in three figures" items={[
+            { img: '/assets/img/tilapia-school.webp', alt: 'Red tilapia, the nutrient base of the aquaponic system', k: 'Lettuce plants a week', fig: <>12,000+</>, text: 'At full capacity, fed by the nutrient-rich water from our fish.' },
+            { img: '/assets/img/cos-roots.webp', alt: 'Cos lettuce lifted from the raft, white roots grown in water', k: 'Less water than field farming', fig: <><small>Up to</small> 90%</>, text: 'Our controlled growing systems recirculate water and keep it in use.' },
+            { img: '/assets/img/herbs-shelf.webp', alt: 'Packed herbs kept chilled for the journey to store shelves', k: 'Lower prices', fig: <>30–50%</>, text: 'Estimated fall in fancy lettuce prices since late 2023.', note: 'Oribi estimate' },
+          ]} />
           <div className="pcar" data-pcar>
             <div className="pc-pin">
               <div className="pc-track" data-deck="" data-deck-label="Proof points">
@@ -139,6 +146,7 @@ export default function Page() {
             <h2 className="reveal">The same <HChip src="/assets/img/greenhouse-rows-900.webp" cap="Raft beds of green and red lettuce, under the shade roof" /> method, <em>applied to the next <HChip src="/assets/img/potato-hydroponic-900.webp" cap="Potatoes grown hydroponically, tubers forming on the roots" /> gap.</em></h2>
             <p className="reveal" style={{ "--d": ".08s" }}>The Okahandja farm closed one import gap. The next one is in processing: a product Namibia buys entirely from outside the country.</p>
           </div>
+          <ProjectPosters />
           <NextEditorial />
           <p className="reveal" style={{ marginTop: "clamp(28px,4vw,44px)" }}><Link className="clink" href="/projects"><span>All projects, and where each one stands</span><Arrow /></Link></p>
         </div>

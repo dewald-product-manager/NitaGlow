@@ -7,6 +7,7 @@ import '@/styles/mobile/about-projects.css';
 import '@/styles/mobile/investors-resources.css';
 import '@/styles/mobile/market-supply.css';
 import '@/styles/mobile/farm-produce.css';
+import '@/styles/mobile/show.css';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { FloatCta } from '@/components/FloatCta';

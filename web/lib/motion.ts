@@ -199,7 +199,8 @@ export function initMotion(reduce: boolean): Cleanup {
   all('[data-gaps]').forEach((g) => {
     const steps = all('.gx-step', g);
     g.classList.add('live');
-    add(g, (r, vh) => clamp((vh * 0.6 - r.top) / Math.max(1, r.height - vh * 0.4), 0, 1), (p) => {
+    add(g, (r, vh) => clamp((vh * 0.6 - r.top) / Math.max(1, r.height - vh * 0.4), 0, 1), () => {
+      if (!wide()) return; /* on a phone the swipe row sets it (lib/mobile.ts) */
       const mid = window.innerHeight * (wide() ? 0.52 : 0.72);
       let best = 0, dist = Infinity;
       steps.forEach((s, i) => { const b = s.getBoundingClientRect(); const d = Math.abs(b.top + b.height / 2 - mid); if (d < dist) { dist = d; best = i; } });
