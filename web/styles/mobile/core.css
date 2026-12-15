@@ -176,3 +176,9 @@
 @media (prefers-reduced-motion: reduce) {
   html body .tabbar.tabbar.tabbar *, html body .deck-ui * { transition: none !important; }
 }
+
+/* The photo chip in a headline has a larger card that opens on hover. A phone cannot hover, and the hidden card still
+   made the page a few pixels wider than the screen. */
+@media (max-width: 1040px) {
+  html body .hchip-w .hc-tip { display: none !important; }
+}
