@@ -102,6 +102,10 @@
   html body main :is(.sec-label, .how-label, .ppl-label, .ww-label) { display: flex !important; flex-flow: row nowrap !important; align-items: center !important; gap: 12px !important; margin-bottom: 12px !important; white-space: nowrap; }
   html body main :is(.sec-label, .how-label, .ppl-label, .ww-label) > * { flex: none; white-space: nowrap !important; }
   html body main :is(.sec-label, .how-label, .ppl-label, .ww-label)::before, html body main :is(.sec-label, .how-label, .ppl-label, .ww-label)::after { flex: none; }
+  /* the longest label still sits on one line beside its number */
+  html body main#main :is(.sec-label, .how-label, .ppl-label, .ww-label):is(.sec-label, .how-label, .ppl-label, .ww-label) { letter-spacing: .06em !important; font-size: 12px !important; line-height: 20px !important; }
+  html body main#main :is(.sec-label, .how-label, .ppl-label, .ww-label):is(.sec-label, .how-label, .ppl-label, .ww-label) > *:not(b) { letter-spacing: inherit !important; }
+  html body main#main :is(.sec-label, .how-label, .ppl-label, .ww-label):is(.sec-label, .how-label, .ppl-label, .ww-label)::before, html body main#main :is(.sec-label, .how-label, .ppl-label, .ww-label):is(.sec-label, .how-label, .ppl-label, .ww-label)::after { max-width: 24px !important; }
   html body main .p-head { margin-bottom: 20px !important; }
   html body main :is(h1, h2, h3) { text-wrap: balance; overflow-wrap: break-word; hyphens: none; }
   html body main :is(p, li) { text-wrap: pretty; overflow-wrap: break-word; }
@@ -139,7 +143,8 @@
   html body main#main .cta-end.cta-full.cta-full .cb-routes { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; }
   html body main#main .cta-end.cta-full.cta-full .cb-routes li { border: 0 !important; margin: 0 !important; }
   html body main#main .cta-end.cta-full.cta-full .cb-routes a { display: flex !important; align-items: center; justify-content: space-between; gap: 8px; min-height: 48px !important; height: 100%; padding: 8px 12px !important; border: 1px solid rgba(255, 255, 255, 0.18) !important; border-radius: 12px !important; font: 500 14px/18px var(--font) !important; }
-  html body main#main .cta-end.cta-full.cta-full .cb-routes a svg { flex: none; }
+  html body main#main .cta-end.cta-full.cta-full .cb-routes a { white-space: normal !important; }
+  html body main#main .cta-end.cta-full.cta-full .cb-routes a svg { display: none !important; }
 
   html body main .next-up.next-up a.wrap { padding-block: 24px !important; min-height: 0 !important; }
 
@@ -159,6 +164,8 @@
   html body .site-footer .legal { padding: 16px 0 0 !important; margin: 0 !important; }
 }
 @media (max-width: 359px) {
+  html body main#main :is(.sec-label, .how-label, .ppl-label, .ww-label):is(.sec-label, .how-label, .ppl-label, .ww-label), html body main#main :is(.sec-label, .how-label, .ppl-label, .ww-label):is(.sec-label, .how-label, .ppl-label, .ww-label) > * { white-space: normal !important; flex-shrink: 1; }
+  html body main#main :is(.sec-label, .how-label, .ppl-label, .ww-label):is(.sec-label, .how-label, .ppl-label, .ww-label) > b { white-space: nowrap !important; flex-shrink: 0; }
   html body .hd-title { display: none; }
   html body .site-footer .ft-grid { gap: 20px 12px !important; }
 }
