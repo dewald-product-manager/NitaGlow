@@ -195,12 +195,11 @@ export function initMotion(reduce: boolean): Cleanup {
     off.push(() => j.classList.remove('live'));
   });
 
-  /* the opportunity: one plate of a hundred, changing as each gap is read */
+  /* the opportunity: one ring, changing as each gap is read */
   all('[data-gaps]').forEach((g) => {
     const steps = all('.gx-step', g);
     g.classList.add('live');
     add(g, (r, vh) => clamp((vh * 0.6 - r.top) / Math.max(1, r.height - vh * 0.4), 0, 1), (p) => {
-      g.style.setProperty('--gp', p.toFixed(4));
       const mid = window.innerHeight * (wide() ? 0.52 : 0.72);
       let best = 0, dist = Infinity;
       steps.forEach((s, i) => { const b = s.getBoundingClientRect(); const d = Math.abs(b.top + b.height / 2 - mid); if (d < dist) { dist = d; best = i; } });

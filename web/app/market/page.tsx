@@ -81,13 +81,11 @@ export default function Page() {
           </div>
           <div className="gx" data-gaps>
             <div className="gx-stage" aria-hidden="true">
-              <div className="gx-plate">
-                {Array.from({ length: 100 }, (_, k) => <i key={k} style={{ "--k": k, "--a": `${((k * 137.508) % 360).toFixed(2)}deg`, "--r": Math.sqrt(k + 0.6).toFixed(3) }} />)}
-              </div>
-              <div className="gx-read">
-                <span data-g="0"><b>100%</b>of frozen fries imported</span>
-                <span data-g="1"><b>Well below</b>local demand</span>
-                <span data-g="2"><b>97%</b>of fruit imported</span>
+              <div className="gx-ring" style={{ "--v0": 100, "--v1": -2, "--v2": 97 }}>
+                <svg viewBox="0 0 200 200"><circle className="gx-track" cx="100" cy="100" r="98" /><circle className="gx-arc" cx="100" cy="100" r="98" pathLength={100} /></svg>
+                <span className="gx-num" data-n="0"><b>100%</b>of frozen fries imported</span>
+                <span className="gx-num" data-n="1"><b>Well below</b>local demand</span>
+                <span className="gx-num" data-n="2"><b>97%</b>of fruit imported</span>
               </div>
             </div>
             <ol className="gx-steps" data-deck="" data-deck-label="The open gaps">
@@ -139,17 +137,15 @@ export default function Page() {
             </div>
             <div className="scrub" data-scrub><StepLine points={[{ x: "2005", v: 5, at: 0 }, { x: "2012", v: 37.5, at: 50 }, { x: "2014", v: 41.5, at: 64.3 }, { x: "2016–18", v: 44, at: 78.6 }, { x: "2019 on", v: 47, at: 100 }]} /></div>
           </div>
-          {/* the same hundred-dot plate as 02, read through the policy and the region: each figure is one the page cites */}
+          {/* the same ring as 02, read through the policy and the region: each figure is one the page cites */}
           <div className="gx-band">
             <div className="gx gx-b" data-gaps>
               <div className="gx-stage" aria-hidden="true">
-                <div className="gx-plate">
-                  {Array.from({ length: 100 }, (_, k) => <i key={k} style={{ "--k": k, "--a": `${((k * 137.508) % 360).toFixed(2)}deg`, "--r": Math.sqrt(k + 0.6).toFixed(3) }} />)}
-                </div>
-                <div className="gx-read">
-                  <span data-g="0"><b>47%</b>minimum bought locally</span>
-                  <span data-g="1"><b>37%</b>local share, up from 34%</span>
-                  <span data-g="2"><b>US$2.1bn</b>regional investment cases</span>
+                <div className="gx-ring" style={{ "--v0": 47, "--v1": 37, "--v2": -2 }}>
+                  <svg viewBox="0 0 200 200"><circle className="gx-track" cx="100" cy="100" r="98" /><circle className="gx-arc" cx="100" cy="100" r="98" pathLength={100} /></svg>
+                  <span className="gx-num" data-n="0"><b>47%</b>minimum bought locally</span>
+                  <span className="gx-num" data-n="1"><b>37%</b>local share, up from 34%</span>
+                  <span className="gx-num" data-n="2"><b>US$2.1bn</b>regional investment cases</span>
                 </div>
               </div>
               <ol className="gx-steps" data-deck="" data-deck-label="Policy and region figures">
@@ -157,21 +153,21 @@ export default function Page() {
                   <span className="gx-k"><Icon name="store" />Market Share Promotion</span>
                   <span className="gx-fig" aria-hidden="true"><span className="gx-fig-t"><b>47%</b>minimum bought locally</span><i className="gx-dots" style={{ "--a": 5, "--b": 47, "--ca": "#fff", "--cb": "#a9c79f" }} /></span>
                   <h3>From <span className="gx-v">5%</span> at the start to <span className="gx-v">47%</span> today</h3>
-                  <p>Importers, wholesalers and retailers must buy at least this share of their fresh fruit and vegetables from Namibian growers each quarter to keep unrestricted import permits. Each dot is one percent.</p>
+                  <p>Importers, wholesalers and retailers must buy at least this share of their fresh fruit and vegetables from Namibian growers each quarter to keep unrestricted import permits.<span className="gx-small"> Each dot is one percent.</span></p>
                   <span className="src">Namibian Agronomic Board, Market Share Promotion page</span>
                 </li>
                 <li className="gx-step">
                   <span className="gx-k"><Icon name="chart" />Local share</span>
                   <span className="gx-fig" aria-hidden="true"><span className="gx-fig-t"><b>37%</b>local share, up from 34%</span><i className="gx-dots" style={{ "--a": 34, "--b": 37, "--ca": "#6f8769", "--cb": "#fff" }} /></span>
                   <h3><span className="gx-v">37%</span> of formally marketed horticulture, projected for 2025</h3>
-                  <p>Up from 34%: the three brighter dots are the gain in a single year. The Agronomic Board also puts the untapped value in grain irrigation, fruit exports and agro-processing at N$6 billion.</p>
+                  <p>Up from 34%<span className="gx-small">: the three brighter dots are the gain</span> in a single year. The Agronomic Board also puts the untapped value in grain irrigation, fruit exports and agro-processing at N$6 billion.</p>
                   <span className="src">Namibian Agronomic Board, reported by The Brief, Dec 2025</span>
                 </li>
                 <li className="gx-step">
                   <span className="gx-k"><Icon name="globe" />The region</span>
                   <span className="gx-fig" aria-hidden="true"><span className="gx-fig-t"><b>US$2.1bn</b>regional investment cases</span><i className="gx-dots" style={{ "--a": 21, "--b": 21, "--ca": "#a9c79f", "--cb": "#a9c79f" }} /></span>
                   <h3>About <span className="gx-v">US$2.1 billion</span> of regional agri-food investment cases</h3>
-                  <p>Presented by the SADC Secretariat and the FAO in October 2025, across irrigation, mechanisation, agro-processing and trade. Each gold dot is US$100 million. They are investment cases, not committed funds.</p>
+                  <p>Presented by the SADC Secretariat and the FAO in October 2025, across irrigation, mechanisation, agro-processing and trade.<span className="gx-small"> Each gold dot is US$100 million.</span> They are investment cases, not committed funds.</p>
                   <span className="src">SADC Secretariat and FAO, October 2025</span>
                 </li>
               </ol>

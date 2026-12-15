@@ -4514,17 +4514,6 @@ body:is(.stage-proof, .stage-next, .stage-press) .float-cta { opacity: 0; visibi
 /* 76 The opportunity: one plate of a hundred, read gap by gap ------------------------------------------ */
 .gx { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 90px); margin-top: clamp(30px, 4vw, 60px); }
 .gx-stage { position: sticky; top: calc(var(--header) + 4vh); height: min(74vh, 620px); display: grid; place-items: center; align-self: start; }
-.gx-plate { position: relative; container-type: inline-size; width: min(100%, 62vh, 520px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 42% 34%, rgba(255, 255, 255, 0.17), rgba(255, 255, 255, 0.05) 55%, rgba(0, 0, 0, 0.16)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16), inset 0 24px 60px rgba(255, 255, 255, 0.07), 0 60px 90px -50px #000; rotate: calc(var(--gp, 0) * 70deg); }
-.gx-plate i { position: absolute; left: 50%; top: 50%; width: 4.6%; aspect-ratio: 1; margin: -2.3%; border-radius: 34%; background: #a9c79f; --gx: 1; --gy: 1; transform: rotate(var(--a)) translateX(calc(var(--r) * 4.5cqw)) rotate(calc(var(--a) * 2.3)) scale(var(--gx), var(--gy)); box-shadow: inset -2px -3px 5px rgba(19, 19, 19, 0.34), inset 2px 2px 4px rgba(255, 255, 255, 0.4), 0 6px 10px -4px rgba(0, 0, 0, 0.6); transition: transform 0.9s cubic-bezier(0.3, 1.4, 0.5, 1) calc(var(--k) * 6ms), background-color 0.7s var(--ease) calc(var(--k) * 5ms), border-radius 0.9s var(--ease) calc(var(--k) * 6ms), opacity 0.8s var(--ease); }
-.gx[data-g="0"] .gx-plate i { border-radius: 18%; --gx: 0.5; --gy: 1.75; }
-.gx[data-g="1"] .gx-plate i { background: #a9c79f; border-radius: 48% 52% 46% 54%; --gx: 1.3; --gy: 1; animation: gxDoubt 3.4s ease-in-out calc(var(--k) * -90ms) infinite; }
-@keyframes gxDoubt { 50% { opacity: 0.35; } }
-.gx[data-g="2"] .gx-plate i { background: #a9c79f; border-radius: 50%; --gx: 1.12; --gy: 1.12; }
-.gx[data-g="2"] .gx-plate i:nth-child(-n + 3) { background: var(--green-light); --gx: 1.5; --gy: 1.5; box-shadow: inset -2px -3px 5px rgba(19, 19, 19, 0.3), 0 0 22px rgba(169, 199, 159, 0.9); }
-.gx-read { position: absolute; left: 0; bottom: 0; }
-.gx-read span { position: absolute; left: 0; bottom: 0; width: max-content; padding: 14px 20px; border-radius: 14px; background: rgba(12, 12, 12, 0.86); color: #e9e9e9; font-size: 1rem; opacity: 0; translate: 0 12px; transition: opacity 0.5s var(--ease), translate 0.6s var(--ease); }
-.gx-read b { display: block; font: 300 2.1rem/1 var(--display); letter-spacing: -0.03em; color: #fff; }
-.gx[data-g="0"] [data-g="0"], .gx[data-g="1"] [data-g="1"], .gx[data-g="2"] [data-g="2"], .gx:not([data-g]) .gx-read [data-g="0"] { opacity: 1; translate: none; }
 .gx-steps { list-style: none; margin: 0; padding: 0; }
 .gx-step { display: flex; flex-direction: column; justify-content: center; gap: 16px; min-height: 62vh; transition: opacity 0.6s var(--ease); }
 .gx.live .gx-step:not(.on) { opacity: 0.34; }
@@ -4539,10 +4528,6 @@ body:is(.stage-proof, .stage-next, .stage-press) .float-cta { opacity: 0; visibi
 @media (max-width: 860px) {
   .gx { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .gx-stage { z-index: 2; top: calc(var(--header) + 54px); height: 270px; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); background: linear-gradient(180deg, #151515 88%, transparent); }
-  .gx-plate { width: 220px; }
-  .gx-read { left: var(--gutter); bottom: 14px; }
-  .gx-read b { font-size: 1.4rem; }
-  .gx-read span { padding: 10px 14px; font-size: 0.86rem; }
   .gx-step { min-height: 52vh; }
 }
 .scrub.live .stepline svg { clip-path: inset(-20px calc(100% - var(--sx, 1) * 100%) -20px -20px) !important; transition: none !important; }
@@ -5247,13 +5232,6 @@ section.cta-end.cta-full { padding-block: clamp(80px, 10vw, 150px) !important; }
 .gx-band .gx { margin-top: 0; }
 .gx-band .gx-step h3, .gx-band .gx-step p { color: inherit; }
 .gx-band .gx-step p { color: #d5d5d5; } .gx-band .src { color: #a5a5a5; }
-.gx.gx-b[data-g] .gx-plate i { animation: none !important; border-radius: 50% !important; --gx: 1; --gy: 1; background: rgba(199, 199, 199, 0.16) !important; box-shadow: none !important; transition: background-color 0.7s cubic-bezier(0.22, 1, 0.36, 1), scale 0.7s cubic-bezier(0.22, 1, 0.36, 1); transition-delay: calc(var(--k) * 6ms); }
-.gx.gx-b[data-g="0"] .gx-plate i:nth-child(-n + 47) { background: var(--green-light) !important; }
-.gx.gx-b[data-g="0"] .gx-plate i:nth-child(-n + 5) { background: #fff !important; box-shadow: 0 0 14px rgba(255, 255, 255, 0.8) !important; }
-.gx.gx-b[data-g="1"] .gx-plate i:nth-child(-n + 37) { background: #ababab !important; }
-.gx.gx-b[data-g="1"] .gx-plate i:nth-child(n + 35):nth-child(-n + 37) { background: var(--green-light) !important; box-shadow: 0 0 18px rgba(169, 199, 159, 0.9) !important; scale: 1.35; }
-.gx.gx-b[data-g="2"] .gx-plate i:nth-child(-n + 21) { background: #a9c79f !important; box-shadow: 0 0 12px rgba(169, 199, 159, 0.55) !important; border-radius: 22% !important; }
-.gx.gx-b[data-g="0"] .gx-read [data-g="0"], .gx.gx-b[data-g="1"] .gx-read [data-g="1"], .gx.gx-b[data-g="2"] .gx-read [data-g="2"] { opacity: 1; translate: none; }
 
 /* 123 A cinematic grade for photographs: deeper blacks, a gentle filmic curve, a soft vignette and fine grain ---- */
 :is(.photo, .pp-img, .fx-p, .ri, .jr-photo, .proj-card figure, .hs-card figure) img { filter: contrast(1.06) saturate(1.06) brightness(0.98); }
@@ -8564,7 +8542,7 @@ html body .cta-full .cb-bg { transform: none !important; inset: 0 !important; }
    edges and a 1px rule where they need an edge; no glows, sheens or washes. Photographs carry only the one bottom scrim,
    and only where words sit on them. The newspaper and the press cuttings keep their paper. */
 html body main :is(.proj-card, .card, .market, .buyer-card, .supply-contact, .story-media, .fs-ph, .fs-community, .unlock li, .form, .press-card):not(.press li *) { box-shadow: inset 0 0 0 1px rgba(19, 19, 19, 0.1) !important; }
-html body main :is(.opr, .pk-panel, .cb-glass, .sh-scroll, .rg-row, .gx-plate) { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14) !important; }
+html body main :is(.opr, .pk-panel, .cb-glass, .sh-scroll, .rg-row) { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14) !important; }
 html body :is(main, footer) :is(.btn-primary, .sec-next, .how-ico, .jr-therm, .rg-ph, .map span, .pk-list button, .ppl-pic) { box-shadow: none !important; }
 html body main .pk-list button[aria-selected="true"] { box-shadow: none !important; }
 html body main .page > section:not(.same-bg) { box-shadow: none !important; }
@@ -9118,18 +9096,14 @@ html body .how-ed .how-steps li.on .how-num { color: #fff !important; }
    the reading under it a square label; the label above each gap in small sage capitals without an icon; headings in
    the serif with the figure in sage, no yellow and no underline; the project link a plain underlined link. On a phone
    the plate sits in a solid band so the text scrolling under it never shows through. */
-html body .gx-plate { background: #1c1c1c !important; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12) !important; }
-html body .gx-read span { border-radius: 0 !important; padding: 10px 14px !important; background: #0d0d0d !important; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12); font: 400 13px/1.3 var(--font) !important; color: rgba(255, 255, 255, 0.72) !important; }
-html body .gx-read span b { display: block; margin-bottom: 2px; font: 400 22px/1.1 var(--serif) !important; color: #fff; }
 html body .gx-k { gap: 0 !important; font: 600 11px/1.2 var(--font) !important; letter-spacing: 0.14em; text-transform: uppercase; color: #a9c79f !important; }
 html body .gx-k .ico, html body .gx-k svg { display: none !important; }
-html body .section.navy .gx-step h3 { font: 400 clamp(1.7rem, 2.7vw, 2.5rem)/1.14 var(--serif) !important; letter-spacing: -0.01em !important; }
+html body :is(.section.navy, .gx-band.gx-band) .gx-step h3 { max-width: 18ch; font: 400 clamp(1.7rem, 2.7vw, 2.5rem)/1.14 var(--serif) !important; letter-spacing: -0.01em !important; }
 html body .gx-v, html body .gx-step.on .gx-v { color: #a9c79f !important; background: none !important; animation: none !important; font-style: italic; }
 html body .gx-step a.gx-link { display: inline; margin: 0 0 0 4px; padding: 0; background: none !important; color: #fff; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 html body .gx-step a.gx-link:hover { color: #a9c79f; }
 @media (max-width: 860px) {
   html body .gx-stage { background: #131313 !important; height: 300px !important; padding-bottom: 16px; box-shadow: 0 1px 0 rgba(255, 255, 255, 0.1); }
-  html body .gx-read span { bottom: 8px !important; }
 }
 
 /* 328 The lockup, rebalanced: the mark a little taller than the capitals (0.96em against their 0.72em) and centred on
@@ -9936,7 +9910,7 @@ html body main :is(section.section, section.ww, section.shelves, section.next-up
 html body :is(.btn, .site-header .btn, .cta-end .cb-glass .actions .btn, .float-cta, .to-top) { border-radius: var(--r-ctl) !important; }
 html body .next-up .go { border-radius: 16px !important; }
 html body .hchip { border-radius: 9px; }
-html body main .wrap :is(figure, .photo, .pp-img, .fs-ph, .story-media, .m-photo, .jr-photo, .rm-view, .dm-map, .map, .ppl-pic, .ppl-fpic, .prl-pic, .pp2-pic, .pl-pic, .shl-photo, .ne-photo, .gx-plate, .pk-panel, .pf-media, .ri):not(.hchip) { border-radius: var(--r-img) !important; overflow: hidden; }
+html body main .wrap :is(figure, .photo, .pp-img, .fs-ph, .story-media, .m-photo, .jr-photo, .rm-view, .dm-map, .map, .ppl-pic, .ppl-fpic, .prl-pic, .pp2-pic, .pl-pic, .shl-photo, .ne-photo, .pk-panel, .pf-media, .ri):not(.hchip) { border-radius: var(--r-img) !important; overflow: hidden; }
 html body main .wrap :is(figure, .photo, .pp-img, .fs-ph, .story-media, .m-photo, .jr-photo, .shl-photo, .ne-photo, .prl-pic, .pp2-pic, .pl-pic) img { border-radius: 0 !important; }
 html body main .wrap :is(.press-card, .card, .market, .buyer-card, .supply-contact, .member, .pf-card, .opr, .proof-panel, .ind-card, .pcard) { border-radius: var(--gl-r) !important; }
 html body :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) { border-radius: 10px !important; }
@@ -9965,7 +9939,7 @@ html body main#main .wrap :is(.edp-a, .edp-b) { overflow: visible !important; bo
 /* 383 — every remaining square panel, card and picture takes the same corners (found by a sweep of every page) */
 html body main#main#main :is(.proj-card.dev, .proj-card, .cta-end .cb-glass, .card, .buyer-card, .cert, .fac, .pcard, .fs-community, .jr-plate, .jr-fig, .market, .supply-contact, .opr) { border-radius: var(--gl-r) !important; }
 html body main#main#main :is(.proj-card, .card, .market, .supply-contact, .opr, .fs-community, .jr-plate, .fac, .pcard, .buyer-card, .cert) { overflow: hidden; }
-html body main#main#main :is(.sc-person, .pl-steps, .gx-read, .jf-stages li) { border-radius: 10px !important; }
+html body main#main#main :is(.sc-person, .pl-steps, .jf-stages li) { border-radius: 10px !important; }
 html body main#main#main :is(.prl-thumb, .prl-thumb img, .led-who img) { border-radius: 10px !important; }
 html body main#main#main .market.has-photo img { border-radius: 0 !important; }
 html body .sec-next { border-radius: 12px !important; }
@@ -10079,9 +10053,6 @@ html body .jf-return::before { left: -5.5px !important; top: -3px !important; wi
 html body .jf-return::after { content: ""; position: absolute; right: -4px; top: -4px; width: 7px; height: 7px; border-radius: 50%; background: rgba(47, 93, 42, .7); }
 html body .jf-return span { bottom: -10px !important; padding: 0 16px !important; color: #2f5d2a !important; }
 html body :is(.jr-src, .jr-ed, .jf-return, figcaption) { font-variant-ligatures: no-common-ligatures; font-feature-settings: "liga" 0; }
-/* the Market gaps label: rounded, and always above the plate */
-html body .gx-read { z-index: 6; }
-html body .gx-read span { border-radius: 12px !important; }
 
 /* 393 — back to top: a clean solid circle with a thin reading ring, no blur picking up what is behind it */
 html body .to-top { width: 48px !important; height: 48px !important; border-radius: 50% !important; border: 0 !important; background: #fff !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; overflow: visible !important; box-shadow: 0 1px 2px rgba(19, 19, 19, 0.08), 0 12px 28px -12px rgba(19, 40, 19, 0.35) !important; }
@@ -10212,13 +10183,6 @@ html body .proj-cards.pj-rows { display: grid !important; grid-template-columns:
   html body .pj-rows > .proj-card > .pj-img.pj-tri img { min-width: 0; width: 100% !important; height: 100% !important; }
 }
 
-/* 398 — the gaps plate: each change ripples out from the centre on one long, even ease (no bounce), and the middle
-   state breathes softly instead of flickering */
-html body .gx .gx-plate i { transition: transform 1.4s cubic-bezier(.65, 0, .25, 1) calc(var(--r) * 70ms), background-color 1.1s cubic-bezier(.22, 1, .36, 1) calc(var(--r) * 70ms), border-radius 1.3s cubic-bezier(.65, 0, .25, 1) calc(var(--r) * 70ms), box-shadow 1.1s ease calc(var(--r) * 70ms), opacity 1.1s ease calc(var(--r) * 70ms) !important; will-change: transform; }
-html body .gx[data-g="1"] .gx-plate i { animation: gxBreathe 5.5s ease-in-out calc(var(--k) * -110ms) infinite !important; }
-@keyframes gxBreathe { 0%, 100% { opacity: 1; } 50% { opacity: 0.62; } }
-html body .gx-read span { transition: opacity .7s cubic-bezier(.22, 1, .36, 1) .25s, translate .9s cubic-bezier(.22, 1, .36, 1) .25s !important; }
-@media (prefers-reduced-motion: reduce) { html body .gx .gx-plate i { transition: none !important; animation: none !important; } }
 
 /* 399 — About: section arrivals. Dark sections and bands open from an inset rounded panel to full width; light
    sections draw a fine rule across their top, then the label, heading and lead rise in turn */
@@ -10300,3 +10264,32 @@ html body main#main#main .pp2-pick:is(:hover, :focus-visible) .pp2-pic img { sca
   }
 }
 html body main#main .wrap .ne-photo.ne-photo { overflow: visible !important; border-radius: 0 !important; }
+
+/* 402 — the gaps on The opportunity: one thin ring with the figure inside it. It changes once for each step, in time
+   rather than with the scroll, and nothing turns. A step without a percentage shows the plain ring. */
+.gx-ring { position: relative; container-type: inline-size; width: min(100%, 56vh, 440px); aspect-ratio: 1; }
+.gx-ring svg { display: block; width: 100%; height: 100%; rotate: -90deg; overflow: visible; }
+.gx-ring circle { fill: none; stroke-width: 0.7; }
+.gx-track { stroke: rgba(255, 255, 255, 0.16); }
+.gx-arc { --v: var(--v0); stroke: #a9c79f; stroke-width: 1.4 !important; stroke-linecap: round; stroke-dasharray: 100 200; stroke-dashoffset: calc(100 - var(--v)); transition: stroke-dashoffset 1.1s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.4s ease; }
+.gx[data-g="1"] .gx-arc { --v: var(--v1); }
+.gx[data-g="2"] .gx-arc { --v: var(--v2); }
+.gx-num { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; font: 400 15px/1.4 var(--font); color: rgba(255, 255, 255, 0.72); opacity: 0; transition: opacity 0.3s ease; }
+.gx-num b { font: 400 16.5cqw/1 var(--serif); letter-spacing: -0.02em; white-space: nowrap; color: #fff; }
+.gx[data-g="0"] .gx-num[data-n="0"], .gx[data-g="1"] .gx-num[data-n="1"], .gx[data-g="2"] .gx-num[data-n="2"], .gx:not([data-g]) .gx-num[data-n="0"] { opacity: 1; transition: opacity 0.6s ease 0.3s; }
+@media (prefers-reduced-motion: reduce) { .gx-arc, .gx-num { transition: none !important; } }
+/* the dots are drawn on phones only, so the words about them are too */
+@media (min-width: 861px) { .gx-small { display: none; } }
+
+/* 403 — the floating button: white with dark text, or green with white text. The button is stacked faces that carry
+   their own text, and each is wiped in from the left, so text and background always change together. */
+html body .float-cta.float-cta, html body .float-cta.float-cta.on-dark, html body .float-cta.float-cta:is(:hover, :focus-visible), html body .float-cta.float-cta.on-dark:is(:hover, :focus-visible) { position: fixed; background: var(--accent) !important; border: 0 !important; color: #fff !important; }
+html body .float-cta .fc-face { position: absolute; inset: 0; display: flex; align-items: center; justify-content: inherit; gap: inherit; padding: inherit; clip-path: inset(0 100% 0 0); transition: clip-path 0.55s cubic-bezier(0.65, 0, 0.35, 1), background-color 0.4s ease; }
+/* once the white face has covered it the green beneath turns white too, so no green shows at the corners */
+html body .float-cta.float-cta.on-dark, html body .float-cta.float-cta.on-dark:is(:hover, :focus-visible) { background-color: #fff !important; transition: background-color 0s 0.55s, opacity 0.4s ease, translate 0.4s ease !important; }
+html body .float-cta .fc-white { background: #fff; color: #131313; }
+html body .float-cta .fc-hover { background: #131313; color: #fff; }
+html body .float-cta.on-dark .fc-hover { background: var(--accent); }
+html body .float-cta.on-dark .fc-white, html body .float-cta:is(:hover, :focus-visible) .fc-hover { clip-path: inset(0); }
+html body .float-cta.float-cta.float-cta :is(.fc-text, .fc-go) { color: inherit !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) { html body .float-cta .fc-face { transition: none; } }

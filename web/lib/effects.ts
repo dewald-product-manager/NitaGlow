@@ -980,7 +980,7 @@ export function initEffects(): Cleanup {
 /* whether an element sits on a dark ground: the nearest opaque background, or a photograph, decides */
 function darkGround(start: Element): boolean {
   for (let el: Element | null = start; el && el !== document.documentElement; el = el.parentElement) {
-    if (el.matches('img, video, picture, canvas, .hero, .page-hero.has-img, .cta-end, .navy')) return true;
+    if (el.matches('img, video, picture, canvas, .hero, .page-hero.has-img, .cta-end, .navy, .gx-band')) return true;
     const cs = getComputedStyle(el);
     if (cs.backgroundImage.includes('url(')) return true;
     /* a gradient ground: judged by its first colour */
