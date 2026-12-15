@@ -10272,3 +10272,8 @@ html body .gx-read span { transition: opacity .7s cubic-bezier(.22, 1, .36, 1) .
 }
 @media (max-width: 860px) { html body a.float-cta.float-cta .fc-go { width: 42px !important; height: 42px !important; border-radius: 14px !important; background: #2f5d2a !important; color: #fff !important; display: grid !important; place-items: center; } }
 html body .tabbar .tab-cta-dot svg { width: 19px !important; height: 19px !important; color: #fff; }
+
+/* 401 — phones: no floating call to action or back-to-top; the dock is the only control at the foot of the screen */
+@media (max-width: 860px) {
+  html body :is(a.float-cta.float-cta, button.to-top.to-top.to-top) { display: none !important; }
+}
