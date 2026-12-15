@@ -11,6 +11,7 @@ import { initSheets, initTilt, initReel, initFooterLight } from './polish';
 import { initHeadings, initSectionIndex, initAmbient } from './lux';
 import { initJourney, initProofCarousel, initProofStage, initRoadmap, initStackCards, initFillText } from './journey';
 import { initMotion } from './motion';
+import { initDecks } from './deck';
 import { initGlobe } from './globe';
 import { initMascot } from './mascot';
 /** the hero film is cut on a 97.5 bpm bar grid; the song runs at 98 bpm, so the film plays about 0.5% faster while the music is on */
@@ -47,7 +48,6 @@ export function initEffects(): Cleanup {
 
   const header = document.querySelector<HTMLElement>('.site-header');
   const nav = document.getElementById('nav');
-  const menuBtn = document.querySelector<HTMLButtonElement>('.menu-btn');
   const floatCta = document.querySelector<HTMLElement>('.float-cta');
   const page = document.querySelector('main .page') ?? document.querySelector('main');
   /* the header is white on every page, over every section (its classes are set in Header.tsx) */
@@ -58,7 +58,9 @@ export function initEffects(): Cleanup {
   const here = currentPath();
   all<HTMLAnchorElement>('[data-nav]').forEach((a) => {
     const target = a.dataset.nav ?? '';
-    const active = 'exact' in a.dataset ? here === target : here === target || here.startsWith(target + '/');
+    const also = (a.dataset.navAlso ?? '').split(' ').filter(Boolean);
+    const within = (t: string) => here === t || here.startsWith(t + '/');
+    const active = 'exact' in a.dataset ? here === target : within(target) || also.some(within);
     if (active) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
   });
@@ -640,29 +642,19 @@ export function initEffects(): Cleanup {
     if (b) window.location.href = mailHref(b.dataset.mail as Inbox);
   });
 
-  /* Phone tab bar steps aside while the reader scrolls down, and comes back on any scroll up or near
-     the end of the page. */
+  /* The phone tab bar is always there: it never steps aside, so it never moves under a thumb. A page that has no tab of
+     its own is reached through the menu, so there the menu tab is the one lit. */
   {
     const bar = document.querySelector<HTMLElement>('.tabbar');
     if (bar) {
-      let lastY = window.scrollY, raf = 0;
-      const check = () => {
-        raf = 0;
-        const y = window.scrollY;
-        const dy = y - lastY;
-        const nearEnd = y + window.innerHeight > document.documentElement.scrollHeight - 140;
-        if (y < 160 || nearEnd || dy < -6) bar.classList.remove('tb-hide');
-        else if (dy > 10) bar.classList.add('tb-hide');
-        if (Math.abs(dy) > 6) lastY = y;
-        /* one bottom system on a phone: while the dock is up, the compact call to action and back-to-top stand down */
-        document.documentElement.classList.toggle('tb-on', !bar.classList.contains('tb-hide') && getComputedStyle(bar).display !== 'none');
-      };
-      const onScroll = () => { if (!raf) raf = requestAnimationFrame(check); };
-      window.addEventListener('scroll', onScroll, { passive: true });
-      check();
-      disposers.push(() => { window.removeEventListener('scroll', onScroll); cancelAnimationFrame(raf); bar.classList.remove('tb-hide'); document.documentElement.classList.remove('tb-on'); });
+      bar.querySelector('.tab-menu')?.classList.toggle('on', !bar.querySelector('a[aria-current="page"]'));
+      document.documentElement.classList.add('tb-on');
+      disposers.push(() => document.documentElement.classList.remove('tb-on'));
     }
   }
+
+  /* rows of cards to swipe on phones */
+  disposers.push(initDecks(reduce));
 
   /* chapter navigation follows the reader */
   /* Swipe rails on phones: a slim progress bar under each row, soft edge fades while there is more
@@ -730,7 +722,7 @@ export function initEffects(): Cleanup {
   });
 
   /* The compact navigation uses the same sheet on phones and tablets. */
-  const menuBtns = all<HTMLButtonElement>('.menu-btn, .tab-menu');
+  const menuBtns = all<HTMLButtonElement>('.tab-menu');
   if (menuBtns.length && nav && header) {
     const closeBtn = nav.querySelector<HTMLButtonElement>('.nav-close');
     let opener: HTMLButtonElement | null = null;
@@ -765,7 +757,7 @@ export function initEffects(): Cleanup {
     });
     listen(document, 'click', (e) => {
       const t = e.target as Element;
-      if (nav.classList.contains('open') && !t.closest('.nav, .menu-btn, .tab-menu')) setOpen(false);
+      if (nav.classList.contains('open') && !t.closest('.nav, .tab-menu')) setOpen(false);
     });
     listen(document, 'keydown', (e) => {
       if (!nav.classList.contains('open')) return;

@@ -1,6 +1,12 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import '@/styles/globals.css';
+import '@/styles/mobile/core.css';
+import '@/styles/mobile/home.css';
+import '@/styles/mobile/about-projects.css';
+import '@/styles/mobile/investors-resources.css';
+import '@/styles/mobile/market-supply.css';
+import '@/styles/mobile/farm-produce.css';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { FloatCta } from '@/components/FloatCta';

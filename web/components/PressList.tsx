@@ -8,7 +8,7 @@ import { asset } from '@/lib/site';
 export function PressList() {
   const [lead, ...rest] = coverage;
   return (
-    <div className="prl">
+    <div className="prl" data-deck data-deck-label="Press coverage">
       <a className="prl-lead reveal" href={lead.url} target="_blank" rel="noopener">
         <span className="prl-pic"><img src={asset(lead.img)} alt={lead.alt} width={1200} height={750} loading="lazy" decoding="async" /></span>
         <span className="prl-body">
@@ -18,7 +18,7 @@ export function PressList() {
           <span className="vh"> (opens in a new tab)</span>
         </span>
       </a>
-      <ol className="prl-list">
+      <ol className="prl-list" data-deck-flat="">
         {rest.map((c, i) => (
           <li key={c.url} className="reveal" style={{ '--d': `${0.08 * (i + 1)}s` } as CSSProperties}>
             <a className="prl-row" href={c.url} target="_blank" rel="noopener">

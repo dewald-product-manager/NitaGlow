@@ -26,7 +26,7 @@ export function PartnerPicker() {
   return (
     <div className="pcar pk-car" data-pcar>
       <div className="pc-pin">
-        <div className="pc-track">
+        <div className="pc-track" data-deck="" data-deck-label="Ways to partner with Oribi">
           {WAYS.map((w, i) => (
             <article key={w.as} className={`pc-card${i === 0 ? ' on' : ''}`} data-i={i} aria-label={`${i + 1} of ${WAYS.length}: ${w.name}`}>
               <figure className="pc-img">

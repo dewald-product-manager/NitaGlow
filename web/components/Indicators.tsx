@@ -70,7 +70,7 @@ function Card({ k, fig, note, viz, children, src, d = 0 }: { k: string; fig?: Re
 
 export function Indicators() {
   return (
-    <div className="ind">
+    <div className="ind" data-deck="" data-deck-label="Namibia investment indicators">
       <Card k="Greenfield FDI performance" fig={<b>2<sup>nd</sup></b>} note="globally in 2026, relative to economy size" src={<a href="https://thebrief.com.na/2026/07/namibia-ranks-second-globally-for-greenfield-foreign-investment/" {...ext}>The Brief, reporting the index</a>}>
         Namibia ranked second globally in the 2026 fDi Intelligence index for greenfield FDI relative to economy size; this is a country-wide ranking, not an agribusiness ranking.
       </Card>

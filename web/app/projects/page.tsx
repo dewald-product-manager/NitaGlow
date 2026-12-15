@@ -80,7 +80,7 @@ export default function Page() {
               </div>
             </article>
             <article className="proj-card dev wide reveal" id="fish" style={{ "--d": ".16s" }}>
-              <figure className="pj-img"><img src={asset("/assets/img/fish-feed-900.webp")} srcSet={`${asset("/assets/img/fish-feed-900.webp")} 900w, ${asset("/assets/img/fish-feed.webp")} 1800w`} sizes="(max-width: 860px) 100vw, 40vw" alt="A handful of fish feed pellets held out beside a tank" style={{ objectPosition: "18% 60%" }} loading="lazy" decoding="async" /></figure>
+              <figure className="pj-img"><img src={asset("/assets/img/fish-feed-pellets-900.webp")} srcSet={`${asset("/assets/img/fish-feed-pellets-900.webp")} 900w, ${asset("/assets/img/fish-feed-pellets.webp")} 1800w`} sizes="(max-width: 860px) 100vw, 40vw" alt="Brown cylindrical pellets filling an open woven sack" style={{ objectPosition: "50% 50%" }} loading="lazy" decoding="async" /></figure>
               <div className="pj-body">
                 <span className="pj-stage"><i aria-hidden="true" />In development</span>
                 <h3>Fish feed production</h3>

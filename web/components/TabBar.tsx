@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import { NavIcon } from './NavIcon';
 
-/** App-style bottom bar on phones: the four places most visitors want, with the Oribi mark in the middle as the way to partner with us. */
+/** The bottom bar on phones and tablets: always there, always the same five places, named as they are in the menu.
+    The farm and produce pages belong to Projects; every other page is reached through, and lights up, Menu. */
 export function TabBar() {
   return (
     <nav className="tabbar" aria-label="Quick links">
@@ -9,15 +10,13 @@ export function TabBar() {
         <NavIcon name="home" />
         <span>Home</span>
       </Link>
-      <Link href="/projects" data-nav="/projects">
+      <Link href="/projects" data-nav="/projects" data-nav-also="/flagship /produce /supply">
         <NavIcon name="projects" />
         <span>Projects</span>
       </Link>
-      <Link className="tab-cta" href="/investors" data-nav="/investors" aria-label="Partner with us">
-        <span className="tab-cta-dot" aria-hidden="true">
-          <NavIcon name="partners" />
-        </span>
-        <span>Partner</span>
+      <Link href="/investors" data-nav="/investors">
+        <NavIcon name="funds" />
+        <span>Investors</span>
       </Link>
       <Link href="/about" data-nav="/about">
         <NavIcon name="about" />

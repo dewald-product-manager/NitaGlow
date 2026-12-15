@@ -73,7 +73,7 @@ function Breath() {
 
 export function Journal({ entries }: { entries: Entry[] }) {
   return (
-    <div className="jr-ed" data-journal>
+    <div className="jr-ed" data-journal data-deck="" data-deck-label="Greenhouse journal articles">
       {entries.map((a, i) => (
         <article key={a.slug} className="jr-row">
           <div className="jr-text">

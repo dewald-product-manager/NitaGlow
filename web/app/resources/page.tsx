@@ -86,7 +86,7 @@ export default function Page() {
             <h2 className="reveal">The sources <em>behind the numbers.</em></h2>
             <p className="reveal">Public research and policy documents we draw on. The full list of market figures and their sources is on the <Link href="/market">Market page</Link>.</p>
           </div>
-          <ol className="ref-list">
+          <ol className="ref-list" data-deck="" data-deck-label="Further reading">
             {reading.map((r, i) => {
               const [pub, when] = r.src.split(' · ');
               return (

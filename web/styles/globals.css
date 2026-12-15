@@ -9946,7 +9946,7 @@ html body .sec-label b { border-radius: 0; }
 html body main :is(.pc-bar, .ww-bar, .pc-bar i, .ww-bar i) { border-radius: 2px; }
 html body main :is(.pp-k i, .fac-no, .story-step .no, .fs-k b, .ne-tabs button > span, .ww-steps button > b, .ww-steps button > span, button > b, .how-num, .pl-n) { border-radius: var(--r-sm) !important; }
 html body main :is(.ne-tabs button, .ww-steps button) { border-radius: 10px; }
-html body main#main :is(.ne-tabs button > span, .ne-tabs button > b, button.on > b, button.on > span, button > b) { border-radius: var(--r-sm) !important; }
+html body main#main :is(.ne-tabs button > span, .ne-tabs button > b, button.on > b, .ww-steps button.on > span, button > b) { border-radius: var(--r-sm) !important; }
 html body main#main#main :is(.pl-panel .pl-steps .pl-n, .ne-tabs button > span, .fac-no, .hero-inside .n, #timeline .how-steps li .how-num, .pl-plain .pl-n, .story-step .no, .fs-k b, .ww-steps button b, .pp-k i) { border-radius: var(--r-sm) !important; }
 
 /* 382 — consistent rounding on photographs: the picture itself carries the corners, so an image with a caption under it, or one that runs to the edge of the column, is rounded on all four corners like the rest */
@@ -10277,3 +10277,26 @@ html body .tabbar .tab-cta-dot svg { width: 19px !important; height: 19px !impor
 @media (max-width: 860px) {
   html body :is(a.float-cta.float-cta, button.to-top.to-top.to-top) { display: none !important; }
 }
+
+/* 402 — the people: every portrait keeps the photograph's corners, selected or not (the number-box rule no longer reaches
+   it), and the hover grows a portrait up to its natural size instead of past it, so no head meets the top of the frame */
+html body main#main#main .pp2-pick > .pp2-pic { border-radius: var(--r-img) !important; overflow: hidden; isolation: isolate; }
+html body main#main#main .pp2-pick .pp2-pic img { width: 104% !important; max-width: none !important; margin-left: -2%; border-radius: 0 !important; transform-origin: 50% 100%; scale: 0.965; }
+html body main#main#main .pp2-pick:is(:hover, :focus-visible) .pp2-pic img { scale: 1; }
+/* on a phone the row scrolls sideways: room above it, so the focus ring is not cut off */
+@media (max-width: 860px) { html body main#main .pp2-team { padding-block: 8px; margin-top: 0; } }
+
+/* 403 — photographs that open with the scroll: the opening is tied to the photograph's own entry, so it always finishes
+   (inside a sticky section the old range ran on for thousands of pixels and the picture stayed cropped), the frame keeps
+   its rounded corners all the way, and a photograph with a caption is clipped itself, never its caption */
+@keyframes sd-open { from { clip-path: inset(7% 5% 7% 5% round var(--r-img)); } to { clip-path: inset(0 0 0 0 round var(--r-img)); } }
+@keyframes sd-open-cap { from { clip-path: inset(7% 5% 7% 5% round var(--r-img)); } to { clip-path: inset(0 0 0 0 round var(--r-img)); } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html body :is(figure.photo, .prl-pic, .shl-photo, .ne-photo, .proj-card figure) { animation-range: entry 0% entry 100%; }
+    html body :is(figure.photo, .prl-pic, .shl-photo, .ne-photo, .proj-card figure) img { animation-range: entry 0% entry 100%; }
+    html body main#main .wrap .ne-photo.ne-photo { animation: none; overflow: visible !important; border-radius: 0 !important; }
+    html body main#main .wrap .ne-photo.ne-photo img { animation: sd-open-cap linear both; animation-timeline: --sdf; animation-range: entry 0% entry 100%; }
+  }
+}
+html body main#main .wrap .ne-photo.ne-photo { overflow: visible !important; border-radius: 0 !important; }

@@ -86,7 +86,7 @@ export default function Page() {
             <h2 className="reveal">From first message to <em>farm gate.</em></h2>
             <p className="reveal" style={{ "--d": ".08s" }}>A conversation, a visit and the information you need to decide, at your own pace.</p>
           </div>
-          <ol className="pl-steps pl-plain reveal" data-steps style={{ "--n": 4 } as React.CSSProperties}>
+          <ol className="pl-steps pl-plain reveal" data-steps data-deck="" data-deck-label="How a conversation works" style={{ "--n": 4 } as React.CSSProperties}>
             <li>
               <span className="pl-n">01</span>
               <small>Step 1</small>

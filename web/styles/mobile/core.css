@@ -1,0 +1,171 @@
+/* The phone app: one top bar, one bottom bar, one menu, one kind of swipe row.
+   ------------------------------------------------------------------------------------------------
+   Loaded after globals.css. The bars apply up to 1040px (phones and tablets, where the compact navigation is);
+   the swipe rows ("decks", see lib/deck.ts) and the tighter rhythm apply up to 860px.
+
+   Deck settings, set on the row:
+     --deck-w      width of a card (default: the column less a peek of the next card)
+     --deck-gap    space between cards
+     --deck-pad    inset of the row; the page gutter by default, 0px for a row inside a card                       */
+
+.hd-title, .hd-cta, .nav-farm { display: none; }
+.deck-ui { display: none; }
+
+@media (max-width: 1040px) {
+  :root { --header: 56px; --tabbar: 58px; --bar-line: rgba(19, 19, 19, 0.1); --tab-b: calc(var(--tabbar) + env(safe-area-inset-bottom)); }
+  html { scroll-padding-top: calc(var(--header) + env(safe-area-inset-top) + 12px) !important; scroll-padding-bottom: var(--tab-b); }
+  html body .progress { display: none !important; }
+  html body :is(.float-cta, .to-top, .sec-index, a.sec-next, .sec-next-wrap) { display: none !important; }
+
+  /* ---- top bar: the logo, where you are, and the one action */
+  html body .site-header.site-header { height: calc(var(--header) + env(safe-area-inset-top)) !important; padding-top: env(safe-area-inset-top) !important; background: #fff !important; box-shadow: 0 1px 0 var(--bar-line) !important; transform: none !important; translate: none !important; }
+  html body .site-header.site-header > .wrap { display: flex !important; align-items: center !important; gap: 12px !important; height: var(--header) !important; padding-block: 0 !important; }
+  html body .site-header .brand { flex: none; margin: 0 !important; min-height: 44px; display: inline-flex; align-items: center; }
+  html body .site-header .brand-rule { display: none !important; }
+  html body .hd-title { display: block; min-width: 0; padding-left: 12px; border-left: 1px solid rgba(19, 19, 19, 0.16); font: 400 14px/20px var(--font); color: #5c5c5c; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  html body .hd-cta { display: inline-flex; align-items: center; flex: none; margin-left: auto; height: 36px; padding: 0 14px; border-radius: 10px; background: #2f5d2a; color: #fff; font: 500 14px/1 var(--font); text-decoration: none; white-space: nowrap; position: relative; -webkit-tap-highlight-color: transparent; transition: background-color .2s ease, scale .2s ease; }
+  html body .hd-cta::after { content: ""; position: absolute; inset: -6px -4px; }
+  html body .hd-cta:active { scale: .97; background: #264c22; }
+  html body .hd-cta:focus-visible { outline: 2px solid #2f5d2a; outline-offset: 3px; }
+
+  /* ---- bottom bar: part of the frame, edge to edge, never over the content's last line */
+  html body { padding-bottom: 0 !important; }
+  html body .tabbar.tabbar.tabbar { position: fixed !important; inset: auto 0 0 0 !important; width: 100% !important; max-width: none !important; height: var(--tab-b) !important; margin: 0 !important; padding: 0 max(6px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(6px, env(safe-area-inset-left)) !important; display: grid !important; grid-template-columns: repeat(5, minmax(0, 1fr)) !important; gap: 0 !important; border: 0 !important; border-radius: 0 !important; background: #fff !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; box-shadow: 0 -1px 0 var(--bar-line) !important; transform: none !important; translate: none !important; opacity: 1 !important; pointer-events: auto; z-index: 55; transition: none !important; filter: none !important; }
+  html body .tabbar.tabbar :is(a, button) { position: relative; display: flex !important; flex-direction: column; align-items: center; justify-content: center; gap: 4px !important; height: var(--tabbar) !important; min-width: 0; padding: 0 !important; border-radius: 0 !important; background: none !important; color: #666 !important; text-decoration: none; -webkit-tap-highlight-color: transparent; transition: color .2s ease; }
+  html body .tabbar.tabbar :is(a, button) span { font: 500 11px/14px var(--font) !important; letter-spacing: 0 !important; color: inherit !important; white-space: nowrap; }
+  html body .tabbar.tabbar svg { width: 22px !important; height: 22px !important; color: inherit !important; translate: none !important; transition: scale .2s ease; }
+  html body .tabbar.tabbar :is(a[aria-current="page"], button.on, button[aria-expanded="true"]) { color: #2f5d2a !important; }
+  html body .tabbar.tabbar.tabbar a[aria-current="page"][aria-current] { background: none !important; }
+  html body .tabbar.tabbar :is(a[aria-current="page"], button.on) span { font-weight: 600 !important; }
+  /* the marker sits on the bar's top edge, over the tab you are in */
+  html body .tabbar.tabbar :is(a, button)::before { content: "" !important; display: block !important; position: absolute !important; inset: 0 auto auto 50% !important; width: 28px !important; height: 2px !important; margin: 0 0 0 -14px !important; border-radius: 0 0 2px 2px !important; background: #2f5d2a !important; opacity: 0 !important; scale: .4 1 !important; transition: opacity .25s ease, scale .35s cubic-bezier(.22, 1, .36, 1) !important; }
+  html body .tabbar.tabbar :is(a[aria-current="page"], button.on)::before { opacity: 1 !important; scale: 1 !important; }
+  html body .tabbar.tabbar :is(a, button)::after { display: none !important; }
+  html body .tabbar.tabbar :is(a, button):active svg { scale: .9; }
+  html body .tabbar.tabbar :is(a, button):focus-visible { outline: 2px solid #2f5d2a; outline-offset: -4px; border-radius: 10px !important; }
+  /* out of the way of the keyboard while a field is being filled in */
+  html:has(main :is(input:not([type="checkbox"], [type="radio"]), textarea):focus) .tabbar.tabbar.tabbar { visibility: hidden; }
+
+  /* the page ends above the bar */
+  html body .site-footer.ft.ft { padding-bottom: calc(var(--tab-b) + 24px) !important; }
+
+  /* ---- the menu: a sheet that rests on the bottom bar, every page on it; Menu in the bar closes it again */
+  html body .site-header .nav.nav { padding: 22px var(--gutter) calc(var(--tab-b) + 16px) !important; border-radius: 20px 20px 0 0 !important; max-height: calc(100dvh - 24px - env(safe-area-inset-top)) !important; display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px !important; align-content: start; overflow-y: auto; }
+  html body .nav.nav > :is(.nav-sheet-head, .btn, .nav-foot) { grid-column: 1 / -1; }
+  html body .nav.nav .nav-sheet-head { margin: 0 0 2px !important; }
+  html body .nav.nav > a:not(.btn) { display: flex !important; align-items: center; gap: 10px !important; min-height: 56px !important; margin: 0 !important; padding: 8px 10px !important; border: 1px solid rgba(19, 19, 19, 0.1) !important; border-radius: 12px !important; background: #fff !important; font: 500 15px/20px var(--font) !important; color: #131313 !important; }
+  html body .nav.nav > a:not(.btn)[aria-current="page"] { border-color: #2f5d2a !important; background: #f2f6f1 !important; color: #2f5d2a !important; }
+  html body .nav.nav > a:not(.btn):active { background: #f4f4f2 !important; }
+  html body .nav.nav .nav-ico { display: grid !important; place-items: center; flex: none; width: 28px !important; height: 28px !important; background: none !important; box-shadow: none !important; color: #2f5d2a !important; }
+  html body .nav.nav .nav-go { display: none !important; }
+  html body .nav.nav .nav-label { min-width: 0; text-wrap: balance; }
+  html body .nav.nav .nav-farm:last-of-type { grid-column: auto; }
+  html body .nav.nav > .btn { margin-top: 4px !important; }
+  html body .nav.nav .nav-foot { margin: 2px 0 0 !important; }
+}
+
+/* a short phone: the menu still fits without scrolling far */
+@media (max-width: 1040px) and (max-height: 640px) {
+  html body .nav.nav > a:not(.btn) { min-height: 48px !important; padding-block: 4px !important; }
+}
+
+@media (max-width: 860px) {
+  :root { --gutter: 20px; --deck-gap: 12px; }
+
+  /* ---- decks: one row, one card at a time, the next one showing at the edge */
+  html body [data-deck][data-deck][data-deck][data-deck] { display: flex !important; flex-flow: row nowrap !important; align-items: stretch; gap: var(--deck-gap) !important; width: auto !important; max-width: none !important; margin-inline: calc(-1 * var(--deck-pad, var(--gutter))) !important; padding-inline: var(--deck-pad, var(--gutter)) !important; overflow-x: auto !important; overflow-y: hidden !important; scroll-snap-type: x mandatory; scroll-padding-inline: var(--deck-pad, var(--gutter)); overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; -webkit-mask: none !important; mask: none !important; transform: none !important; }
+  html body [data-deck]::-webkit-scrollbar { display: none; }
+  html body [data-deck][data-deck][data-deck][data-deck] > [data-deck-flat] { display: contents !important; }
+  html body [data-deck][data-deck][data-deck][data-deck] > :not([data-deck-flat]),
+  html body [data-deck][data-deck][data-deck][data-deck] > [data-deck-flat] > * { flex: 0 0 var(--deck-w, calc(100% - 28px)) !important; width: auto !important; min-width: 0 !important; max-width: none !important; margin: 0 !important; scroll-snap-align: start; scroll-snap-stop: always; position: relative; opacity: 1 !important; translate: none !important; transform: none !important; scale: none !important; clip-path: none !important; }
+  /* cards off to the side never meet the page's reveal, so inside a deck everything is simply there */
+  html body [data-deck][data-deck][data-deck] .reveal { opacity: 1 !important; translate: none !important; transform: none !important; clip-path: none !important; }
+  html body [data-deck]:focus-visible { outline: 2px solid #2f5d2a; outline-offset: 4px; border-radius: 12px; }
+
+  html body .deck-ui { display: flex; align-items: center; gap: 12px; margin-top: 12px; color: #131313; }
+  html body .deck-ui[hidden] { display: none; }
+  html body .deck-ui.dark { color: #fff; }
+  html body .deck-seg { flex: 1 1 auto; display: flex; gap: 4px; max-width: 168px; }
+  html body .deck-seg i { flex: 1 1 0; height: 3px; border-radius: 2px; background: currentColor; opacity: .18; transition: opacity .3s ease; }
+  html body .deck-seg i.on { opacity: 1; }
+  html body .deck-n { font: 400 13px/20px var(--font); font-variant-numeric: tabular-nums; opacity: .7; white-space: nowrap; }
+  html body .deck-go { display: flex; gap: 8px; margin-left: auto; }
+  html body .deck-go button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid rgba(19, 19, 19, 0.16); border-radius: 12px; background: transparent; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color .2s ease, opacity .2s ease; }
+  html body .deck-ui.dark .deck-go button { border-color: rgba(255, 255, 255, 0.24); }
+  html body .deck-go button:active { background: rgba(127, 127, 127, 0.16); }
+  html body .deck-go button:disabled { opacity: .32; }
+  html body .deck-go button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+  /* ---- rhythm: sections close together, as screens in an app, not pages in a book */
+  html body main#main .section.section { padding-block: 44px !important; }
+  html body main#main section.section + section.same-bg { padding-top: 40px !important; }
+  html body main :is(.sec-label, .how-label, .ppl-label, .ww-label) { display: flex !important; flex-flow: row nowrap !important; align-items: center !important; gap: 12px !important; margin-bottom: 12px !important; white-space: nowrap; }
+  html body main :is(.sec-label, .how-label, .ppl-label, .ww-label) > * { flex: none; white-space: nowrap !important; }
+  html body main :is(.sec-label, .how-label, .ppl-label, .ww-label)::before, html body main :is(.sec-label, .how-label, .ppl-label, .ww-label)::after { flex: none; }
+  html body main .p-head { margin-bottom: 20px !important; }
+  html body main :is(h1, h2, h3) { text-wrap: balance; overflow-wrap: break-word; hyphens: none; }
+  html body main :is(p, li) { text-wrap: pretty; overflow-wrap: break-word; }
+  html body main .btn { white-space: nowrap; }
+
+  /* the bar of sections on the long pages: solid, flush under the top bar */
+  html body main .subnav.subnav { top: calc(var(--header) + env(safe-area-inset-top)) !important; background: #fff !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; box-shadow: 0 1px 0 var(--bar-line) !important; }
+  html body main .subnav.subnav .wrap { padding-inline: 12px !important; gap: 2px !important; scroll-padding-inline: 12px; }
+  html body main .subnav.subnav a { min-height: 44px !important; margin: 0 !important; padding: 0 12px !important; border-radius: 0 !important; background: none !important; font: 500 14px/20px var(--font) !important; color: #5c5c5c !important; }
+  html body main .subnav.subnav a.on { color: #2f5d2a !important; box-shadow: inset 0 -2px 0 #2f5d2a; }
+
+  /* ---- press: one row */
+  html body main#main .prl[data-deck] { border: 0 !important; }
+  html body main#main .prl[data-deck] :is(.prl-lead, .prl-row) { display: flex !important; flex-direction: column; gap: 0 !important; height: 100%; padding: 8px 8px 16px !important; border: 1px solid rgba(19, 19, 19, 0.1) !important; border-radius: 16px !important; background: #fff !important; text-decoration: none; }
+  html body main#main .prl[data-deck] li { border: 0 !important; padding: 0 !important; }
+  html body main#main .prl[data-deck] .prl-body { display: flex !important; flex-direction: column; flex: 1; padding: 0 !important; margin: 0 !important; }
+  html body main#main .prl[data-deck] :is(.prl-pic, .prl-thumb) { display: block !important; width: 100% !important; height: auto !important; aspect-ratio: 16 / 10; margin: 0 !important; border-radius: 10px !important; overflow: hidden; animation: none !important; clip-path: none !important; }
+  html body main#main .prl[data-deck] :is(.prl-pic, .prl-thumb) img { width: 100% !important; height: 100% !important; object-fit: cover; animation: none !important; scale: none !important; }
+  html body main#main .prl[data-deck] .prl-meta { display: block !important; margin: 14px 8px 0 !important; font: 600 12px/16px var(--font) !important; letter-spacing: 0 !important; text-transform: none !important; color: #2f5d2a !important; }
+  html body main#main .prl[data-deck] .prl-meta i { display: block; margin: 2px 0 0 !important; font: 400 12px/16px var(--font) !important; letter-spacing: 0 !important; text-transform: none !important; color: #666 !important; }
+  html body main#main .prl[data-deck] .prl-meta i::before { display: none !important; }
+  html body main#main .prl[data-deck] .prl-title { display: block; margin: 8px 8px 0 !important; font: 400 19px/25px var(--serif) !important; letter-spacing: -0.01em !important; }
+  html body main#main .prl[data-deck] .prl-go { margin: auto 8px 0 !important; padding-top: 14px !important; }
+  html body main#main .prl[data-deck] .prl-arrow { display: block !important; position: static !important; margin: auto 8px 0 auto !important; padding-top: 14px; opacity: 1 !important; translate: none !important; transform: none !important; color: #2f5d2a; }
+
+  /* ---- the closing question: the words, two buttons, then the four routes as a grid */
+  html body main .cta-end.cta-full.cta-full { padding-block: 44px !important; }
+  html body main#main .cta-end.cta-full.cta-full .cb-in { gap: 24px !important; }
+  html body main#main .cta-end.cta-full.cta-full .cb-glass { padding: 16px !important; border-radius: 16px !important; }
+  html body main#main .cta-end.cta-full.cta-full .cb-glass > .cb-k:not(.sub) { display: none !important; }
+  html body main#main .cta-end.cta-full.cta-full .cb-glass .cb-k.sub { margin: 18px 0 10px !important; white-space: normal; letter-spacing: 0 !important; text-transform: none !important; font: 400 14px/20px var(--font) !important; color: rgba(255, 255, 255, 0.78) !important; }
+  html body main#main .cta-end.cta-full.cta-full .cb-glass .cb-k.sub::after { display: none !important; }
+  html body main#main .cta-end.cta-full.cta-full .cb-glass .actions { display: grid !important; grid-template-columns: minmax(0, 1fr); gap: 8px !important; margin: 0 !important; }
+  html body main#main .cta-end.cta-full.cta-full .cb-glass .actions .btn { width: 100% !important; margin: 0 !important; }
+  html body main#main .cta-end.cta-full.cta-full .cb-routes { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; }
+  html body main#main .cta-end.cta-full.cta-full .cb-routes li { border: 0 !important; margin: 0 !important; }
+  html body main#main .cta-end.cta-full.cta-full .cb-routes a { display: flex !important; align-items: center; justify-content: space-between; gap: 8px; min-height: 48px !important; height: 100%; padding: 8px 12px !important; border: 1px solid rgba(255, 255, 255, 0.18) !important; border-radius: 12px !important; font: 500 14px/18px var(--font) !important; }
+  html body main#main .cta-end.cta-full.cta-full .cb-routes a svg { flex: none; }
+
+  html body main .next-up.next-up a.wrap { padding-block: 24px !important; min-height: 0 !important; }
+
+  /* ---- footer: the links are in the menu, so here they are a compact two-column list */
+  html body .site-footer.ft.ft { padding-top: 36px !important; }
+  html body .site-footer .ft-hero { padding: 0 0 24px !important; margin: 0 !important; gap: 16px !important; }
+  html body .site-footer.ft.ft .ft-hero .btn.ft-cta.ft-cta { display: none !important; }
+  html body .site-footer .ft-brand p { font-size: 16px !important; line-height: 24px !important; }
+  html body .site-footer .ft-grid { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 24px 20px !important; padding: 24px 0 !important; margin: 0 !important; }
+  html body .site-footer .ft-grid > .ft-col { grid-column: auto !important; margin: 0 !important; padding: 0 !important; }
+  html body .site-footer .ft-l.ft-l { min-height: 40px !important; overflow: visible !important; }
+  html body .site-footer .ft-l span::after { display: none !important; }
+  html body .site-footer .ft-l:is(:hover, :focus-visible) span { translate: none !important; }
+  html body .site-footer :is(address, .ft-assure) { font-size: 13px !important; line-height: 20px !important; }
+  html body .site-footer .ft-notice { padding: 20px 0 !important; margin: 0 !important; }
+  html body .site-footer .disclaimer { font-size: 12px !important; line-height: 18px !important; }
+  html body .site-footer .legal { padding: 16px 0 0 !important; margin: 0 !important; }
+}
+@media (max-width: 359px) {
+  html body .hd-title { display: none; }
+  html body .site-footer .ft-grid { gap: 20px 12px !important; }
+}
+/* a tablet shows two cards and a little of the third */
+@media (min-width: 600px) and (max-width: 860px) {
+  html body [data-deck] { --deck-w: calc(50% - 22px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body .tabbar.tabbar.tabbar *, html body .deck-ui * { transition: none !important; }
+}

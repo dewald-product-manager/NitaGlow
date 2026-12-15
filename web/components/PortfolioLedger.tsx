@@ -25,7 +25,7 @@ export function PortfolioLedger() {
             <th scope="col">Funding</th>
           </tr>
         </thead>
-        <tbody>
+        <tbody data-deck="" data-deck-label="The portfolio at a glance">
           {ROWS.map((r) => (
             <tr key={r.name}>
               <th scope="row"><Link className="lg-name" href={r.href}><span>{r.name}</span><Arrow /></Link></th>
