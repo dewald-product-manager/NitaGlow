@@ -3,6 +3,7 @@
  * Plain DOM code with no dependencies; returns a cleanup function so it can re-run on navigation.
  */
 import { offFrame, onFrame, write } from './frame';
+import { glideTo } from './glide';
 import { basePath } from './site';
 import { initEnquiryForm } from './enquiry';
 import { mailHref, type Inbox } from './mail';
@@ -655,6 +656,13 @@ export function initEffects(): Cleanup {
     const bar = document.querySelector<HTMLElement>('.tabbar');
     if (bar) {
       bar.querySelector('.tab-menu')?.classList.toggle('on', !bar.querySelector('a[aria-current="page"]'));
+      /* the tab you are already in takes you back to the top, as it does in an app */
+      bar.querySelectorAll<HTMLAnchorElement>('a[data-nav]').forEach((a) => listen(a, 'click', (e) => {
+        const ev = e as MouseEvent;
+        if (a.dataset.nav !== here || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button !== 0) return;
+        ev.preventDefault();
+        glideTo(0);
+      }));
       document.documentElement.classList.add('tb-on');
       disposers.push(() => document.documentElement.classList.remove('tb-on'));
     }

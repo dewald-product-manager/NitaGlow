@@ -1,6 +1,8 @@
 'use client';
 
+import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { NavIcon } from './NavIcon';
 
 /** On phones and tablets the top bar names the page you are on, beside the logo, as an app's title bar does. */
 const titles: [string, string][] = [
@@ -12,4 +14,26 @@ export function PageTitle() {
   const path = usePathname() ?? '/';
   const hit = titles.find(([p]) => path === p || path.startsWith(`${p}/`));
   return hit ? <span className="hd-title" aria-hidden="true">{hit[1]}</span> : null;
+}
+
+/* pages that sit under another one: the farm's three pages under Projects, an article under Resources */
+const parents: [RegExp, string, string][] = [
+  [/^\/(flagship|produce|supply)(\/|$)/, '/projects', 'Projects'],
+  [/^\/resources\/.+/, '/resources', 'Resources'],
+];
+
+/** The way back up, at the left of the phone's top bar, on pages that sit under another. */
+export function BackLink() {
+  const path = (usePathname() ?? '/').replace(/(.)\/$/, '$1');
+  const hit = parents.find(([re]) => re.test(path));
+  return hit ? <Link className="hd-back" href={hit[1]} aria-label={`Back to ${hit[2]}`}><NavIcon name="back" size={24} /></Link> : null;
+}
+
+/** The one action in the phone's top bar leads to the right form: the one on this page if there is one, otherwise the
+    contact form with "I am" already filled in where the page makes it clear. */
+export function HeaderCta() {
+  const path = usePathname() ?? '/';
+  const href = path.startsWith('/investors') ? '/investors#enquiry-section'
+    : /^\/(produce|supply)/.test(path) ? '/contact?as=off-taker#enquiry' : '/contact#enquiry';
+  return <Link className="hd-cta" href={href}>Talk to us</Link>;
 }

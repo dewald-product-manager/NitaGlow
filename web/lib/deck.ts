@@ -44,28 +44,31 @@ function initDeck(row: HTMLElement, phone: MediaQueryList, reduce: boolean): Cle
   const label = row.dataset.deckLabel;
   if (label) { prev.setAttribute('aria-label', `Previous: ${label}`); next.setAttribute('aria-label', `Next: ${label}`); }
 
-  let cards: HTMLElement[] = [], xs: number[] = [], cur = -1, raf = 0, max = 0;
+  /* xs: the places the row can rest. On a phone that is one per card; on a tablet, where two or three cards show at
+     once, the last cards share the final place, so the count never jumps from 2 to 4 */
+  let cards: HTMLElement[] = [], xs: number[] = [], cur = -1, raf = 0, max = 0, live0 = false;
   const paint = () => {
     raf = 0;
     if (!cards.length) return;
     const x = row.scrollLeft;
     /* the card nearest the resting line; the last one once the row can go no further */
     let at = 0;
-    if (x >= max - 2) at = cards.length - 1;
+    if (x >= max - 2) at = xs.length - 1;
     else xs.forEach((v, i) => { if (Math.abs(v - x) < Math.abs(xs[at] - x)) at = i; });
     if (at === cur) return;
     cur = at;
     Array.from(seg.children).forEach((s, i) => s.classList.toggle('on', i === at));
     cards.forEach((c, i) => c.classList.toggle('deck-cur', i === at));
-    num.textContent = `${at + 1} / ${cards.length}`;
+    num.textContent = `${at + 1} / ${xs.length}`;
     prev.disabled = at === 0;
-    next.disabled = at === cards.length - 1;
+    next.disabled = at === xs.length - 1;
   };
   const measure = () => {
-    const was = cards.length;
+    const was = live0 ? xs.length : 0;
     cards = phone.matches ? cardsOf() : [];
     max = row.scrollWidth - row.clientWidth;
     const live = cards.length > 1 && max > 4;
+    live0 = live;
     ui.hidden = !live;
     row.classList.toggle('deck-live', live);
     if (!live) { cards = []; cur = -1; row.removeAttribute('tabindex'); row.removeAttribute('role'); return; }
@@ -75,13 +78,17 @@ function initDeck(row: HTMLElement, phone: MediaQueryList, reduce: boolean): Cle
     ui.classList.toggle('dark', onDark(row));
     const pad = parseFloat(getComputedStyle(row).scrollPaddingLeft) || 0;
     const left = row.getBoundingClientRect().left;
-    xs = cards.map((c) => Math.max(0, c.getBoundingClientRect().left - left + row.scrollLeft - pad));
-    if (was !== cards.length) seg.innerHTML = '<i></i>'.repeat(cards.length);
+    const near = cards[0].offsetWidth * 0.2;
+    xs = cards.map((c) => Math.min(max, Math.max(0, c.getBoundingClientRect().left - left + row.scrollLeft - pad)))
+      .filter((v, i, all) => i === 0 || v - all[i - 1] > near);
+    /* a short last step is folded into the one before it, which then rests at the very end */
+    if (max - xs[xs.length - 1] > 2) xs[xs.length - 1] = max;
+    if (was !== xs.length) seg.innerHTML = '<i></i>'.repeat(xs.length);
     cur = -1;
     paint();
   };
   const go = (i: number) => {
-    const to = Math.min(cards.length - 1, Math.max(0, i));
+    const to = Math.min(xs.length - 1, Math.max(0, i));
     row.scrollTo({ left: xs[to], behavior: reduce ? 'auto' : 'smooth' });
   };
   const onScroll = () => { if (!raf) raf = requestAnimationFrame(paint); };

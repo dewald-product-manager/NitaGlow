@@ -4,7 +4,7 @@ import { Wordmark } from './Brand';
 import { asset } from '@/lib/site';
 import { nav } from '@/lib/site';
 import { NavIcon, iconFor } from './NavIcon';
-import { PageTitle } from './PageTitle';
+import { BackLink, HeaderCta, PageTitle } from './PageTitle';
 
 /* home and the farm's own pages: in the phone menu only, the desktop bar stays with the six main places */
 const farm = [
@@ -17,12 +17,13 @@ export function Header() {
   return (
     <header className="site-header on-light tone-light" id="top">
       <div className="wrap">
+        <BackLink />
         <a className="brand" href={asset('/')} aria-label="Oribi home">
           <Wordmark mark />
           <i className="brand-rule" aria-hidden="true" />
         </a>
         <PageTitle />
-        <Link className="hd-cta" href="/contact#enquiry">Talk to us</Link>
+        <HeaderCta />
         <nav className="nav" id="nav" aria-label="Main">
           <div className="nav-sheet-head">
             <span>Explore Oribi</span>

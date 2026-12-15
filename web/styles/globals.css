@@ -9140,7 +9140,7 @@ html body .wordmark .wm-mark { width: 0.99em; height: 0.96em; margin-right: 0.32
    settle back a little, while the oribi and "Inside the project" come in over the same dark ground (--hs from
    effects.ts, 0 at the top of the page, 1 once 45% of the hero has passed). The film switch still works as before. */
 html body .hero.hero-ed:not(:has(.film-off)) .hero-media { opacity: calc(1 - var(--hs, 0)); }
-html body .hero.hero-ed:not(:has(.film-off)) :is(.hero-oribi, .hero-inside) { opacity: var(--hs, 0) !important; visibility: visible !important; translate: calc((1 - var(--hs, 0)) * 28px) 0 !important; filter: blur(calc((1 - var(--hs, 0)) * 6px)) !important; transition: none !important; pointer-events: none; }
+html body .hero.hero-ed:not(:has(.film-off)) :is(.hero-oribi, .hero-inside) { opacity: var(--hs, 0) !important; visibility: visible !important; translate: calc((1 - var(--hs, 0)) * 28px) 0 !important; filter: none !important; transition: none !important; pointer-events: none; }
 html body .hero.hero-ed.hs-on:not(:has(.film-off)) .hero-inside { pointer-events: auto; }
 html body .hero.hero-ed:not(:has(.film-off)) .scroll-cue { opacity: calc(1 - var(--hs, 0) * 2); }
 @media (prefers-reduced-motion: reduce) { html body .hero.hero-ed:not(:has(.film-off)) :is(.hero-oribi, .hero-inside) { opacity: 0 !important; visibility: hidden !important; } }

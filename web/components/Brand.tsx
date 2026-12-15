@@ -21,7 +21,7 @@ export function Wordmark({ className = '', mark = false }: { className?: string;
   return (
     <span className={`wordmark wm-text ${className}`.trim()} role="img" aria-label="Oribi">
       <span className="wm-word" aria-hidden="true">
-        {mark ? <OribiMark className="wm-mark" /> : null}ORIBI
+        {mark ? <OribiMark className="wm-mark" /> : null}<span className="wm-letters">ORIBI</span>
       </span>
     </span>
   );
