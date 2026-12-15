@@ -14,11 +14,12 @@
   html body main#main#main#main [data-deck]:not(:has(+ .deck-ui)) { margin-bottom: 56px !important; }
 
   /* ---------- section heads on these two pages: serif, two lines at most */
-  html body main#main#main#main :is(.how-top h2, .p-head h2, #projects > .wrap > h2) { font-size: 32px !important; line-height: 36px !important; letter-spacing: -0.02em !important; max-width: none !important; margin: 0 !important; }
+  html body main#main#main#main :is(.how-top h2, .p-head h2, #projects > .wrap > h2) { font-weight: 400 !important; font-size: 32px !important; line-height: 36px !important; letter-spacing: -0.02em !important; max-width: none !important; margin: 0 !important; }
   html body main#main#main#main .how-top { display: block !important; }
   html body main#main#main#main .p-head:has(> h2 + p) { gap: 0 !important; }
   /* section links land just under the top bar: html already allows for it (core.css) */
-  html body main#main#main#main :is(section, article)[id] { scroll-margin-top: -12px; }
+  html body main#main#main#main:not(:has(.subnav)) section[id] { scroll-margin-top: -12px; }
+  html body main#main#main#main:not(:has(.subnav)) article[id] { scroll-margin-top: 0; }
   html body main#main#main#main .p-head > p, html body main#main#main#main .how-lede { margin: 12px 0 0 !important; font-size: 16px !important; line-height: 24px !important; }
   html body main#main#main#main .how-lede { padding: 0 0 0 14px !important; max-width: none !important; font: italic 400 17px/25px var(--serif) !important; }
   html body main#main#main#main .how-note { margin: 24px 0 0 !important; padding: 0 0 0 16px !important; border: 0 !important; font-size: 15px !important; line-height: 23px !important; }
@@ -64,7 +65,7 @@
   html body main#main#main#main #partners .led-logo img { width: auto !important; height: 40px !important; max-width: 160px !important; max-height: 40px !important; object-fit: contain; object-position: left center; }
   html body main#main#main#main #partners .led-logo img[alt^="Solar"] { height: 48px !important; max-height: 48px !important; }
   html body main#main#main#main #partners .led-words { display: contents; }
-  html body main#main#main#main #partners .led-tag { margin: 0 0 6px !important; font: 600 13px/18px var(--font) !important; letter-spacing: 0 !important; text-transform: none !important; color: #a9c79f !important; }
+  html body main#main#main#main #partners .led-tag { text-wrap: balance; margin: 0 0 6px !important; font: 600 13px/18px var(--font) !important; letter-spacing: 0 !important; text-transform: none !important; color: #a9c79f !important; }
   html body main#main#main#main #partners .led[data-deck] h3 { margin: 0 0 8px !important; font: 400 30px/34px var(--serif) !important; letter-spacing: -0.02em !important; }
   html body main#main#main#main #partners .led-words p { max-width: none !important; font: 400 15px/22px var(--font) !important; color: rgba(255, 255, 255, 0.86) !important; }
   html body main#main#main#main #partners .led-side { margin-top: auto; padding-top: 16px; }
@@ -80,8 +81,8 @@
   html body main#main#main#main #partners + .band .q { color: #fff !important; }
 
   /* ---------- The people (About 02 and Home): portraits to choose from, one steady card for the person chosen */
-  html body main#main#main#main .pp2-team { grid-auto-columns: 120px !important; gap: 12px !important; margin: 20px calc(var(--gutter) * -1) 0 !important; padding: 6px var(--gutter) 6px !important; scroll-padding-inline: var(--gutter); }
-  html body main#main#main#main .pp2-team li { scroll-snap-align: start; }
+  html body main#main#main#main .pp2-team { grid-auto-columns: 120px !important; gap: 12px !important; margin: 20px calc(var(--gutter) * -1) 0 !important; padding: 6px var(--gutter) 6px !important; scroll-padding-inline: var(--gutter); overflow-y: hidden !important; scroll-snap-type: x proximity !important; }
+  html body main#main#main#main .pp2-team li { scroll-snap-align: center; }
   html body main#main#main#main .pp2-pick { display: grid !important; grid-template-rows: auto auto 1fr; align-content: start; width: 100%; padding: 0 !important; border: 0 !important; -webkit-tap-highlight-color: transparent; }
   html body main#main#main#main .pp2-pick .pp2-pic { margin: 0 0 10px !important; border-radius: 10px !important; outline: 2px solid transparent; outline-offset: 2px; opacity: 0.7; transition: opacity .25s ease, outline-color .25s ease; }
   html body main#main#main#main .pp2-pick.on .pp2-pic { outline-color: #2f5d2a; opacity: 1; }
@@ -93,7 +94,11 @@
   html body main#main#main#main .pp2-feat .pp2-who .pp2-role { margin: 0 0 4px !important; font: 600 12px/16px var(--font) !important; letter-spacing: 0.06em !important; text-transform: uppercase !important; color: #2f5d2a; }
   html body main#main#main#main .pp2-feat h3 { margin: 0 0 10px !important; font: 400 28px/32px var(--serif) !important; letter-spacing: -0.01em !important; }
   html body main#main#main#main .pp2-bio p { margin: 0 !important; max-width: none !important; font: 400 16px/24px var(--font) !important; color: #2b2b2b !important; }
-  html body main#main#main#main .pp2-bio .clink { margin-top: 12px; }
+  /* Home adds a link under the biography: its line is kept too, always at the foot of the card */
+  html body main#main#main#main .pp2-feat:has(.pp2-bio .clink) { display: flex !important; flex-direction: column; min-height: calc(var(--pp2-h, 0px) + 55px); }
+  html body main#main#main#main .pp2-feat .pp2-bio:has(.clink) { display: flex !important; flex-direction: column; align-items: flex-start; flex: 1; }
+  html body main#main#main#main .pp2-bio .clink { margin-top: auto !important; gap: 8px !important; font-size: 15px !important; white-space: nowrap; }
+  html body main#main#main#main .pp2-bio:has(.clink) > p { margin-bottom: 4px !important; }
   html body main#main#main#main .pp2-foot { margin-top: 16px !important; }
   html body main#main#main#main .pp2-foot p { font-size: 15px !important; line-height: 22px !important; }
   html body main#main#main#main .pp2-foot .fn-link { margin: 0 !important; min-height: 44px; width: fit-content; display: flex; align-items: center; border: 0 !important; }
@@ -182,10 +187,14 @@
 @media (max-width: 560px) { html body main#main#main#main .pp2-feat { --pp2-h: 216px; } }
 @media (max-width: 420px) { html body main#main#main#main .pp2-feat { --pp2-h: 240px; } }
 @media (max-width: 380px) { html body main#main#main#main .pp2-feat { --pp2-h: 264px; } }
+@media (max-width: 340px) { html body main#main#main#main .pp2-feat { --pp2-h: 288px; } }
 
 /* a 320px phone: a little more of the card, a tighter button, so the longest label stays on one line */
 @media (max-width: 359px) {
   html body main#main#main#main .pj-rows[data-deck] { --deck-w: calc(100% - 12px); }
+  /* the photograph stops where the project's name can still be read on the same screen */
+  html body main#main#main#main .pj-rows[data-deck] .pj-img { max-height: 264px; }
+  html body main#main#main#main .pj-rows[data-deck] .pj-body { flex: 1 0 auto; }
   html body main#main#main#main .pj-rows[data-deck] .pj-img:not(.pj-tri) { aspect-ratio: 3 / 1 !important; }
   html body main#main#main#main .pj-rows[data-deck] .pj-img.pj-tri { aspect-ratio: 2 / 1 !important; }
   html body main#main#main#main .pj-rows[data-deck] .pj-links .btn { font-size: 13px !important; padding-inline: 8px !important; gap: 6px !important; }
@@ -202,4 +211,5 @@
 /* from here the whole chart fits its frame, so it no longer scrolls */
 @media (min-width: 700px) and (max-width: 860px) {
   html body main#main#main#main .tl-grid { min-width: 0; padding-right: 28px; }
+  html body main#main#main#main .tl .tl-lab { padding: 0 2px !important; font-size: 12px !important; }
 }

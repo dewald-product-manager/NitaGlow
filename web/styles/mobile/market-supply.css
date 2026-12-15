@@ -5,7 +5,9 @@
 
 @media (max-width: 860px) {
   /* ---- a tapped link in the bar of sections lands with the section's top just under both bars (lib/glide.ts reads the margin as the whole offset) */
-  html body main:has(.subnav) section[id] { scroll-margin-top: calc(var(--header) + env(safe-area-inset-top) + 45px); }
+  html body main#main#main#main#main#main:has(.subnav) section[id] { scroll-margin-top: calc(var(--header) + env(safe-area-inset-top) + 45px); }
+  /* that margin is the whole offset for a link arriving from another page too */
+  html:has(main .subnav.subnav) { scroll-padding-top: 0 !important; }
 
   /* both pages: one size of section heading, the text close under it, the row close under the text */
   html body main#main#main :is(#closed, #open, #policy, #region, #sources, .sup-who, .sup-next) .wrap h2 { max-width: none !important; font-size: 32px !important; line-height: 36px !important; letter-spacing: -0.02em !important; }
@@ -121,6 +123,8 @@
 
   /* the old rail has its own bar and edge fade; the deck pager replaces both */
   html body main [data-deck] ~ .rail-bar { display: none !important; }
+  /* that hidden bar sits between the row and its pager, so the space kept for a pager still to come is dropped here */
+  html body main#main#main#main#main .rail[data-deck]:has(~ .deck-ui) { margin-bottom: 0 !important; }
   html body main .rail[data-deck] { -webkit-mask: none !important; mask: none !important; padding-block: 2px !important; }
 
   html body main#main .rail[data-deck] > .card { display: flex; flex-direction: column; gap: 8px; padding: 16px !important; border: 1px solid rgba(19, 19, 19, 0.1) !important; border-radius: 16px !important; background: #fff !important; box-shadow: none !important; }
@@ -136,6 +140,8 @@
   html body main#main .m-group .markets[data-deck] > .market.has-photo { padding: 8px 8px 16px !important; border: 1px solid rgba(19, 19, 19, 0.1) !important; background: #fff !important; }
   html body main#main .m-group .market .m-photo { display: block; aspect-ratio: 16 / 10; width: 100% !important; height: auto !important; margin: 0 !important; border-radius: 10px !important; overflow: hidden; }
   html body main#main .m-group .market .m-photo img { display: block; width: 100% !important; height: 100% !important; object-fit: cover; }
+  /* nothing is written on these photographs, so they need no shade at the foot */
+  html body main#main .m-group .markets[data-deck] .m-photo::after { display: none !important; }
   html body main#main .m-group .market .m-body { display: flex; flex-direction: column; gap: 6px; flex: 1; padding: 12px 8px 0 !important; }
   html body main#main .m-group .market:not(.has-photo) .m-body { padding: 0 !important; }
   html body main#main#main .m-group .market .m-n { margin: 0 !important; font: 400 17px/22px var(--serif) !important; letter-spacing: 0 !important; }
@@ -202,4 +208,5 @@
 /* a tablet: the photograph runs wide and low, so the proof is still in sight under it */
 @media (min-width: 600px) and (max-width: 860px) {
   html body main#main#main #closed figure.photo.tall.ri { aspect-ratio: 21 / 9 !important; }
+  html body main#main #closed .opr-grid[data-deck] { --deck-w: calc(50% - 12px); }
 }

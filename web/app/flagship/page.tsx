@@ -23,7 +23,7 @@ export default function Page() {
         <div className="wrap">
           <div className="eyebrow reveal">The Okahandja farm · Operating since late 2023</div>
           <h1 className="reveal" style={{ "--d": ".08s" }}>A market gap, <em>filled.</em></h1>
-          <p className="lede reveal" style={{ "--d": ".16s" }}>A farm 70 km north of Windhoek that grows, at home, the lettuce and herbs Namibia used to import: one of the largest aquaponics facilities in Africa, with 9,800 m² under cover and six independent growing systems.</p>
+          <p className="lede reveal" style={{ "--d": ".16s" }}>A farm 70&nbsp;km north of Windhoek that grows, at home, the lettuce and herbs Namibia used to import: one of the largest aquaponics facilities in Africa, with 9,800&nbsp;m² under cover and six independent growing systems.</p>
           <div className="hero-actions reveal" style={{ "--d": ".24s" }}><Link className="btn btn-primary" href="/contact?as=investor#enquiry">Arrange a visit <Arrow /></Link> <a className="btn btn-ghost" href="#buyers">For buyers</a></div>
         </div>
       </section>
@@ -37,13 +37,13 @@ export default function Page() {
           <div className="grid g3 rail problem-cards" data-deck="" data-deck-label="Why distance costs" style={{ marginTop: "clamp(48px,7vw,88px)" }}>
             <div className="card pcard reveal">
               <div className="pc-head"><span className="ico-chip"><Icon name="cost" /></span><span className="k">Cost</span></div>
-              <div className="pc-metric">1,000+ km<small>by road</small></div>
+              <div className="pc-metric">1,000+&nbsp;km<small>by road</small></div>
               <h3>Distance is priced in</h3>
               <p>Fresh produce crosses the border by road, often from more than a thousand kilometres away. Every kilometre shows up in the price on the shelf.</p>
             </div>
             <div className="card pcard reveal" style={{ "--d": ".08s" }}>
               <div className="pc-head"><span className="ico-chip"><Icon name="clock" /></span><span className="k">Quality</span></div>
-              <div className="pc-metric">1,600 km<small>Johannesburg to Windhoek</small></div>
+              <div className="pc-metric">1,600&nbsp;km<small>Johannesburg to Windhoek</small></div>
               <h3>Days lost on the way</h3>
               <p>A lettuce pillow pack used to travel about 1,600 km to a Windhoek shelf, giving up days of shelf life in transit.</p>
             </div>
@@ -77,8 +77,8 @@ export default function Page() {
           <p className="muted reveal narrow">Everything the product needs is on one farm, so nothing waits on a supplier or a truck.</p>
           <div className="map reveal-img" style={{ marginTop: "48px" }}>
             <img src={asset("/assets/img/farm-illustration.webp")} alt="Illustration of the Okahandja farm from the air, with its greenhouse, net house, water storage, packhouse, seedling house and solar field marked" width={1912} height={823} loading="lazy" />
-            <div className="hot hot-reverse" style={{ left: "64.6%", top: "50%" }}><b></b><span>Aquaponic greenhouse, 5,000 m²</span></div>
-            <div className="hot" style={{ left: "43.7%", top: "30.5%" }}><b></b><span>Net house, 4,800 m²</span></div>
+            <div className="hot hot-reverse" style={{ left: "64.6%", top: "50%" }}><b></b><span>Aquaponic greenhouse, 5,000&nbsp;m²</span></div>
+            <div className="hot" style={{ left: "43.7%", top: "30.5%" }}><b></b><span>Net house, 4,800&nbsp;m²</span></div>
             <div className="hot" style={{ left: "54.6%", top: "36.8%" }}><b></b><span>Water storage under net</span></div>
             <div className="hot" style={{ left: "41.8%", top: "43%" }}><b></b><span>Packhouse</span></div>
             <div className="hot" style={{ left: "38.3%", top: "71.5%" }}><b></b><span>Seedling house</span></div>
@@ -101,13 +101,13 @@ export default function Page() {
               <div className="fac-top"><span className="ico-chip"><Icon name="greenhouse" /></span><span className="fac-no">03</span></div>
               <h3>Aquaponic greenhouse</h3>
               <p>Floating-raft beds for lettuce, celery, leeks, spring onions and soft herbs.</p>
-              <span className="fac-spec">5,000 m²</span>
+              <span className="fac-spec">5,000&nbsp;m²</span>
             </div>
             <div className="card fac reveal">
               <div className="fac-top"><span className="ico-chip"><Icon name="net" /></span><span className="fac-no">04</span></div>
               <h3>Net house</h3>
               <p>Soil beds for herbs and leaf crops that prefer soil, such as rocket and baby spinach.</p>
-              <span className="fac-spec">4,800 m²</span>
+              <span className="fac-spec">4,800&nbsp;m²</span>
             </div>
             <div className="card fac reveal" style={{ "--d": ".08s" }}>
               <div className="fac-top"><span className="ico-chip"><Icon name="pack" /></span><span className="fac-no">05</span></div>

@@ -301,9 +301,13 @@
 
   /* ---- press: the first card's headline sits at the same height as the others */
   html body main#main#main#main .prl[data-deck] .prl-body { gap: 0 !important; }
+  html body main#main#main#main .prl[data-deck] > .prl-lead { height: auto !important; }
 
   /* ---- process: every step number reads at once, none waits for the scroll */
   html body main#main#main#main #process .pl-n { background: #2f5d2a !important; color: #fff !important; border-color: #2f5d2a !important; }
+
+  /* a link to the form lands on the form, right under the top bar */
+  html body main#main#main#main :is(#enquiry, #enquiry-wrap) { scroll-margin-top: 0 !important; }
 
   /* ---- Contact: who it is for, then the button at the foot of the card */
   html body main#main#main#main .contact-direct .loc:has(.clink) .meta { order: 1; margin: 0 0 12px; padding: 0; font: 400 15px/22px var(--font) !important; color: #3a3a3a !important; }

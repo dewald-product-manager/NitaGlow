@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { pageMeta } from '@/lib/seo';
 import { Arrow } from '@/components/Arrow';
 import { CtaBand } from '@/components/CtaBand';
+import { EagerOnPhone } from '@/components/EagerOnPhone';
 import { PartnerMarquee } from '@/components/Partners';
 import { NextUp } from '@/components/NextUp';
 import { asset } from '@/lib/site';
@@ -121,6 +122,7 @@ export default function Page() {
         Weekly programmes, custom packs and short lead times, from a farm 70 kilometres from Windhoek.
       </CtaBand>
       <NextUp href="/contact" title="Contact the team" />
+      <EagerOnPhone selector=".markets[data-deck] img" />
     </>
   );
 }

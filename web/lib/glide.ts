@@ -38,6 +38,8 @@ function landing(el: HTMLElement) {
   const cs = getComputedStyle(el);
   const margin = parseFloat(cs.scrollMarginTop) || 0;
   let off = margin;
+  /* a negative margin (phones) trims html's scroll-padding, which the browser adds for a native jump: add it here too */
+  if (margin < 0) off += parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
   if (!margin) {
     const header = document.querySelector<HTMLElement>('.site-header');
     off = (header?.offsetHeight ?? 80) + 16;

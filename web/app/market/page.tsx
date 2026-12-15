@@ -3,6 +3,7 @@ import { pageMeta } from '@/lib/seo';
 import { HeroArt, heroFig } from '@/components/HeroArt';
 import { HeroInside } from '@/components/HeroInside';
 import { CtaBand } from '@/components/CtaBand';
+import { EagerOnPhone } from '@/components/EagerOnPhone';
 import Link from 'next/link';
 import { Arrow } from '@/components/Arrow';
 import { Icon } from '@/components/Icon';
@@ -212,6 +213,7 @@ export default function Page() {
         Investors, development finance institutions, operators, growers and off-takers are welcome to start a conversation. Participation is by conversation and subject to documentation.
       </CtaBand>
       <NextUp href="/investors" title="Partner with us" />
+      <EagerOnPhone selector=".gx-fig img" />
     </>
   );
 }

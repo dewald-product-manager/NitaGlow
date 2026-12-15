@@ -251,6 +251,11 @@
   html body main#main#main#main .hero.hero-ed { height: auto !important; min-height: calc(100svh - var(--tab-b)) !important; }
   html body main#main#main#main .hero.hero-ed .hero-inner { height: auto; align-self: stretch; }
 
+  /* the sound switch in the top bar: quiet, the height of the button beside it, and out of the way of the open menu */
+  html body .sound-dock.sound-dock.sound-dock { top: calc(env(safe-area-inset-top) + 10px); width: 40px; height: 36px; min-height: 36px; border: 1px solid rgba(19, 19, 19, .16) !important; border-radius: 10px !important; background: #fff !important; color: #131313 !important; box-shadow: none !important; }
+  html body .sound-dock.sound-dock::after { content: ""; position: absolute; inset: -5px -3px; }
+  html:has(.nav.open) body .sound-dock.sound-dock { visibility: hidden; }
+
   html body main#main#main#main #proof .pcar .pc-track { --deck-w: calc(100% - 28px); }
   html body main#main#main#main #proof .pp-kw { display: none; }
   html body main#main#main#main #proof .pp-kp { display: inline; }
@@ -262,9 +267,13 @@
   html body main#main#main#main #proof .pcar .pc-card .pc-body { flex: 0 0 auto !important; }
   html body main#main#main#main #proof .pcar .num small { font-size: 18px !important; }
   html body main#main#main#main #proof .pcar .pc-card[data-i="1"] .num small { font-size: 26px !important; }
+  /* all 48 dots show at any width: sixteen to a row */
+  html body main#main#main#main #proof .pcar .pp-viz.dots { grid-template-columns: repeat(16, minmax(0, 1fr)) !important; gap: 6px !important; }
+  html body main#main#main#main #proof .pcar .pp-viz.dots i { width: 100% !important; height: auto !important; }
   html body main#main#main#main #proof .pcar .pp-viz.bars span { padding: 0; margin: 0; }
   html body main#main#main#main #proof .pcar .pp-viz.bars { flex: 1 1 auto; width: 100%; margin-top: 0 !important; }
 
+  html body main#main#main#main #farm { scroll-margin-top: -28px; }
   html body main#main#main#main #farm .dm-cd .dm-map { margin: 0 !important; background: none; }
   html body main#main#main#main #farm .dm-map > img { border-radius: 0 !important; }
   /* the map's names, set apart from each other at this size */
@@ -284,6 +293,9 @@
   html body main#main#main#main #next .ne-actions .btn { width: 100%; justify-content: center; }
   html body main#main#main#main #next .ne-actions .clink { justify-self: center; margin: 0 !important; }
 
+  /* one size of section heading and of opening line down the whole page */
+  html body main#main#main#main :is(#farm .dm-head h3, .shl-ed h2, .ww .ww-head h2) { font-size: 32px !important; line-height: 36px !important; }
+  html body main#main#main#main :is(#next .p-head p, .shl-ed .shl-lede, .ww .ww-head p) { font-size: 16px !important; line-height: 24px !important; }
   html body main#main#main#main .ww .ww-ico { flex: none; opacity: 1 !important; }
   html body main#main#main#main .ww .ww-ico svg { display: block; width: 100% !important; height: 100% !important; }
 }
@@ -295,6 +307,7 @@
   html body main#main#main#main #proof .pcar .pc-track { --deck-w: calc(100% - 20px); }
   html body main#main#main#main #proof .pcar .cap { font-size: 13px !important; line-height: 18px !important; text-wrap: balance; }
   html body main#main#main#main #proof .pcar .pc-card .pc-img { aspect-ratio: 16 / 5 !important; }
+  html body main#main#main#main #farm .dm-bars :is(dt, dd) { font-size: 14px !important; letter-spacing: -.01em; white-space: nowrap; }
   html body main#main#main#main .shl-ed .shl-eyebrow::after { display: none; }
   html body main#main#main#main .ww .ww-label.ww-label.ww-label { gap: 10px !important; letter-spacing: .02em !important; }
   html body main#main#main#main .ww .ww-label.ww-label.ww-label > * { white-space: nowrap !important; }

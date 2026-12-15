@@ -22,7 +22,7 @@ export default function Page() {
         <div className="wrap">
           <div className="eyebrow reveal">Produce</div>
           <h1 className="reveal" style={{ "--d": ".08s" }}>Washed. Ready to eat. <em>Grown here.</em></h1>
-          <p className="lede reveal" style={{ "--d": ".16s" }}>More than 20 lines of lettuce, herbs and greens, harvested, washed and packed on the farm, and on a shelf 70 km away instead of 1,600. Fresher when it arrives, and fresher for longer at home.</p>
+          <p className="lede reveal" style={{ "--d": ".16s" }}>More than 20 lines of lettuce, herbs and greens, harvested, washed and packed on the farm, and on a shelf 70&nbsp;km away instead of 1,600. Fresher when it arrives, and fresher for longer at home.</p>
         </div>
       </section>
       <section className="section">
@@ -123,8 +123,8 @@ export default function Page() {
             <section className="rg-row reveal" style={{ "--d": "0.00s" }}>
               <header className="rg-head">
                 <span className="rg-ico"><Icon name="sprout" size={40} /></span>
-                <h3>Lettuce and salad mixes</h3><p className="rg-pack">Washed pillow packs · 130 g and 200 g</p><p className="rg-note">Ready to eat. Little Gem comes four heads to a pack; Green Butter and Cos are also sold as whole heads.</p>
-                <Fold className="rg-fold" summary="Read more"><p className="rg-why">Leaf lettuce runs on a short clock. Held near 0 °C, romaine keeps for around three weeks; at room temperature, dark leafy types start to yellow within one to two days. Packing on the farm and going straight into the cold chain keeps more of that clock for the shopper.</p></Fold>
+                <h3>Lettuce and salad mixes</h3><p className="rg-pack">Washed pillow packs · 130&nbsp;g and 200&nbsp;g</p><p className="rg-note">Ready to eat. Little Gem comes four heads to a pack; Green Butter and Cos are also sold as whole heads.</p>
+                <Fold className="rg-fold" summary="Read more"><p className="rg-why">Leaf lettuce runs on a short clock. Held near 0&nbsp;°C, romaine keeps for around three weeks; at room temperature, dark leafy types start to yellow within one to two days. Packing on the farm and going straight into the cold chain keeps more of that clock for the shopper.</p></Fold>
                 <p className="rg-src"><span>Source</span><a href="https://postharvest.ucdavis.edu/node/8101" target="_blank" rel="noopener noreferrer">UC Davis Postharvest Technology Center, Lettuce, Romaine and Leaf</a></p>
               </header>
               <div className="rg-body">
@@ -135,8 +135,8 @@ export default function Page() {
             <section className="rg-row reveal" style={{ "--d": "0.04s" }}>
               <header className="rg-head">
                 <span className="rg-ico"><Icon name="leaf" size={40} /></span>
-                <h3>Spinach</h3><p className="rg-pack">Washed pillow packs · 125 g and 200 g</p><p className="rg-note">Ready to eat, from the greenhouse beds.</p>
-                <Fold className="rg-fold" summary="Read more"><p className="rg-why">Even at 0 °C, spinach rarely keeps good quality for more than two weeks, and it declines faster at the 5 to 10 °C common in distribution. It is a crop that rewards a short road.</p></Fold>
+                <h3>Spinach</h3><p className="rg-pack">Washed pillow packs · 125&nbsp;g and 200&nbsp;g</p><p className="rg-note">Ready to eat, from the greenhouse beds.</p>
+                <Fold className="rg-fold" summary="Read more"><p className="rg-why">Even at 0&nbsp;°C, spinach rarely keeps good quality for more than two weeks, and it declines faster at the 5 to 10&nbsp;°C common in distribution. It is a crop that rewards a short road.</p></Fold>
                 <p className="rg-src"><span>Source</span><a href="https://postharvest.ucdavis.edu/node/8161" target="_blank" rel="noopener noreferrer">UC Davis Postharvest Technology Center, Spinach</a></p>
               </header>
               <div className="rg-body">
@@ -146,8 +146,8 @@ export default function Page() {
             <section className="rg-row reveal" style={{ "--d": "0.08s" }}>
               <header className="rg-head">
                 <span className="rg-ico"><Icon name="herb" size={40} /></span>
-                <h3>Herbs</h3><p className="rg-pack">Clamshell packs · 30 g</p><p className="rg-note">Coriander is also packed at 20 g and 40 g.</p>
-                <Fold className="rg-fold" summary="Read more"><p className="rg-why">Fresh herbs are among the most perishable lines in the chiller: coriander and dill hold for about two weeks, and basil cannot even be chilled like other leaves, because it browns below 12 °C. Grown in the country, they spend their short life on the shelf rather than on the road.</p></Fold>
+                <h3>Herbs</h3><p className="rg-pack">Clamshell packs · 30&nbsp;g</p><p className="rg-note">Coriander is also packed at 20&nbsp;g and 40&nbsp;g.</p>
+                <Fold className="rg-fold" summary="Read more"><p className="rg-why">Fresh herbs are among the most perishable lines in the chiller: coriander and dill hold for about two weeks, and basil cannot even be chilled like other leaves, because it browns below 12&nbsp;°C. Grown in the country, they spend their short life on the shelf rather than on the road.</p></Fold>
                 <p className="rg-src"><span>Source</span><a href="https://webarchive.library.unt.edu/eot2008/20090305020046/http:/www.ba.ars.usda.gov/hb66/026annualculinaryherbs.pdf" target="_blank" rel="noopener noreferrer">USDA Agricultural Research Service, Annual Culinary Herbs (Agriculture Handbook 66)</a></p>
               </header>
               <div className="rg-body">
@@ -158,8 +158,8 @@ export default function Page() {
             <section className="rg-row reveal" style={{ "--d": "0.12s" }}>
               <header className="rg-head">
                 <span className="rg-ico"><Icon name="net" size={40} /></span>
-                <h3>Greens</h3><p className="rg-pack">Sleeved bunches</p><p className="rg-note">Celery table bunch 300 g, leek bunch 400 g, spring onion 80 g.</p>
-                <Fold className="rg-fold" summary="Read more"><p className="rg-why">Green onions kept at 0 °C stay fresh for up to four weeks; at 10 °C that falls to seven to ten days, as warmth speeds yellowing and decay of the leaves. Bunched greens are grown and sleeved on the farm for exactly that reason.</p></Fold>
+                <h3>Greens</h3><p className="rg-pack">Sleeved bunches</p><p className="rg-note">Celery table bunch 300&nbsp;g, leek bunch 400&nbsp;g, spring onion 80&nbsp;g.</p>
+                <Fold className="rg-fold" summary="Read more"><p className="rg-why">Green onions kept at 0&nbsp;°C stay fresh for up to four weeks; at 10&nbsp;°C that falls to seven to ten days, as warmth speeds yellowing and decay of the leaves. Bunched greens are grown and sleeved on the farm for exactly that reason.</p></Fold>
                 <p className="rg-src"><span>Source</span><a href="https://postharvest.ucdavis.edu/node/8126" target="_blank" rel="noopener noreferrer">UC Davis Postharvest Technology Center, Green Onions</a></p>
               </header>
               <div className="rg-body">
@@ -170,8 +170,8 @@ export default function Page() {
             <section className="rg-row reveal" style={{ "--d": "0.16s" }}>
               <header className="rg-head">
                 <span className="rg-ico"><Icon name="bowl" size={40} /></span>
-                <h3>Salad bowls</h3><p className="rg-pack">Heat-sealed, prepared in our high-care facility</p><p className="rg-note">Single serve 170 g, for two 340 g, for four 680 g.</p>
-                <Fold className="rg-fold" summary="Read more"><p className="rg-why">Cut leaves are the most delicate form of lettuce: browning on cut surfaces sets in faster and further than on whole heads, and storage at 0 to 2 °C is one of the main ways to slow it. Our bowls are prepared on the farm and sealed straight into the cold chain.</p></Fold>
+                <h3>Salad bowls</h3><p className="rg-pack">Heat-sealed, prepared in our high-care facility</p><p className="rg-note">Single serve 170&nbsp;g, for two 340&nbsp;g, for four 680&nbsp;g.</p>
+                <Fold className="rg-fold" summary="Read more"><p className="rg-why">Cut leaves are the most delicate form of lettuce: browning on cut surfaces sets in faster and further than on whole heads, and storage at 0 to 2&nbsp;°C is one of the main ways to slow it. Our bowls are prepared on the farm and sealed straight into the cold chain.</p></Fold>
                 <p className="rg-src"><span>Source</span><a href="https://postharvest.ucdavis.edu/node/8096" target="_blank" rel="noopener noreferrer">UC Davis Postharvest Technology Center, Lettuce, Crisphead</a></p>
               </header>
               <div className="rg-body">
