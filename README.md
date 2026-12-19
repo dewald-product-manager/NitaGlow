@@ -144,3 +144,14 @@ Every enquiry is written to the file before it is emailed or sent to the webhook
 ## Images
 
 Images are WebP, lightly denoised and capped at 1920 px (1200 px for the `-900` card versions, 1600 px for textures), which keeps every page at roughly 2 to 3.5 MB of images instead of 6 to 8 MB. Only the social-sharing image (`aerial-oblique-900.jpg`) stays JPEG. The Produce "lines" backdrop (`produce-greens`) is a colour-matched blend of eight leaf and herb photographs; the header texture (`styles/texture/liquid.webp`) is a strip of the supplied blue liquid pattern, blended softly into the brand blue.
+
+## IndexNow (Bing and other search engines)
+
+The IndexNow key file (`web/public/8fc76d0b1ca043c8bd2806846aa232e8.txt`) is served from the site root. The key is public by design.
+After new or changed pages are live, submit every page in the live sitemap:
+
+```
+node web/scripts/indexnow.mjs
+```
+
+Check that they were received in Bing Webmaster Tools, under IndexNow.
