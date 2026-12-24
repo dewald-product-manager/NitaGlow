@@ -24,7 +24,7 @@
   html body main#main .mxp-t { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 40px var(--gutter) 0; }
   html body main#main .mxp-n { position: absolute; top: 14px; left: var(--gutter); right: var(--gutter); display: flex; gap: 5px; }
   html body main#main .mxp-n i { flex: 1; height: 3px; border-radius: 2px; background: rgba(255, 255, 255, .36); }
-  html body main#main .mxp-n i.on { background: #fff; }
+  html body main#main .mxp-n i.on { background: #0e0e0e; }
   html body main#main .mxp-k { font: 600 14px/20px var(--font); color: #cfe3c7; }
   html body main#main .mxp-fig { margin: 2px 0 0; font: 400 clamp(60px, 21vw, 104px)/1 var(--serif); letter-spacing: -0.045em; white-space: nowrap; color: #fff; }
   html body main#main .mxp-fig small { font: 400 24px/1 var(--serif); letter-spacing: 0; }
@@ -41,7 +41,7 @@
   html body main#main .mxo { position: relative; display: block; height: min(64svh, 540px); min-height: 400px; border-radius: 20px; overflow: hidden; background: #131313; color: #fff; text-decoration: none; -webkit-tap-highlight-color: transparent; }
   html body main#main .mxo > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   html body main#main .mxo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10, 12, 10, .2), transparent 30%, rgba(10, 12, 10, .62) 58%, rgba(10, 12, 10, .93)); }
-  html body main#main .mxo-s { position: absolute; z-index: 1; top: 16px; left: 16px; padding: 6px 12px; border-radius: 99px; background: #fff; color: #131313; font: 600 12px/16px var(--font); }
+  html body main#main .mxo-s { position: absolute; z-index: 1; top: 16px; left: 16px; padding: 6px 12px; border-radius: 99px; background: #0e0e0e; color: #e0e0e0; font: 600 12px/16px var(--font); }
   html body main#main .mxo-s.on { background: #2f5d2a; color: #fff; }
   html body main#main .mxo-b { position: absolute; z-index: 1; inset: auto 18px 18px; display: flex; flex-direction: column; }
   html body main#main .mxo-b strong { font: 400 34px/37px var(--serif); letter-spacing: -0.02em; text-wrap: balance; }
@@ -51,30 +51,30 @@
   html body main#main .mxo-bar { display: flex; gap: 4px; margin-top: 18px; }
   html body main#main .mxo-bar i { flex: 1; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, .28); }
   html body main#main .mxo-bar i.d { background: #a9c79f; }
-  html body main#main .mxo-bar i.n { background: #fff; }
+  html body main#main .mxo-bar i.n { background: #0e0e0e; }
   html body main#main .mxo-now { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; font: 600 15px/20px var(--font); }
   html body main#main .mxo-now small { display: block; font: 400 13px/18px var(--font); color: rgba(255, 255, 255, .78); }
-  html body main#main .mxo-go { display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 50%; background: #fff; color: #131313; transition: scale .2s ease; }
+  html body main#main .mxo-go { display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 50%; background: #0e0e0e; color: #e0e0e0; transition: scale .2s ease; }
   html body main#main .mxo-go svg { width: 18px; height: 18px; }
   html body main#main .mxo:active .mxo-go { scale: .9; }
 
   /* ================= 3. lists that open in place ================= */
   html body main#main#main :is(.ww .ww-pin, #opportunity .unlock, #opportunity .deck-ui) { display: none !important; }
-  html body main#main .mx-rows { margin-top: 20px; border-top: 1px solid rgba(19, 19, 19, .14); }
-  html body main#main .mx-rows details { border-bottom: 1px solid rgba(19, 19, 19, .14); }
+  html body main#main .mx-rows { margin-top: 20px; border-top: 1px solid rgba(224, 224, 224, 0.14); }
+  html body main#main .mx-rows details { border-bottom: 1px solid rgba(224, 224, 224, 0.14); }
   html body main#main .mx-rows summary { display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 10px 0; list-style: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
   html body main#main .mx-rows summary::-webkit-details-marker { display: none; }
-  html body main#main .mx-rows summary:focus-visible { outline: 2px solid #2f5d2a; outline-offset: 2px; }
-  html body main#main .mxr-i { display: grid; flex: none; width: 34px; color: #2f5d2a; }
-  html body main#main .mxr-t { flex: 1; min-width: 0; font: 400 21px/26px var(--serif); color: #131313; }
-  html body main#main .mxr-t small { display: block; font: 400 14px/20px var(--font); color: #5c5c5c; }
+  html body main#main .mx-rows summary:focus-visible { outline: 2px solid #a9c79f; outline-offset: 2px; }
+  html body main#main .mxr-i { display: grid; flex: none; width: 34px; color: #a9c79f; }
+  html body main#main .mxr-t { flex: 1; min-width: 0; font: 400 21px/26px var(--serif); color: #e0e0e0; }
+  html body main#main .mxr-t small { display: block; font: 400 14px/20px var(--font); color: #a9a9a9; }
   html body main#main .mx-rows summary > i { position: relative; flex: none; width: 16px; height: 16px; }
   html body main#main .mx-rows summary > i::before, html body main#main .mx-rows summary > i::after { content: ""; position: absolute; left: 0; right: 0; top: 7px; height: 1.6px; border-radius: 1px; background: #2f5d2a; transition: rotate .35s cubic-bezier(.22, 1, .36, 1); }
   html body main#main .mx-rows summary > i::after { rotate: 90deg; }
   html body main#main .mx-rows details[open] summary > i::after { rotate: 0deg; }
   html body main#main .mxr-b { padding: 0 0 20px; }
-  html body main#main .mxr-b p { margin: 0 0 8px; max-width: none; font: 400 16px/24px var(--font); color: #3a3a3a; }
-  html body main#main .mxr-b p b { font-weight: 600; color: #131313; }
+  html body main#main .mxr-b p { margin: 0 0 8px; max-width: none; font: 400 16px/24px var(--font); color: #c3c3c3; }
+  html body main#main .mxr-b p b { font-weight: 600; color: #e0e0e0; }
   html body main#main .mxr-b .btn { width: 100%; min-height: 48px; margin-top: 8px; justify-content: center; }
   @supports (interpolate-size: allow-keywords) {
     html body main#main .mx-rows details { interpolate-size: allow-keywords; }
@@ -86,30 +86,30 @@
   html body main#main#main #problem :is(.problem-cards, .deck-ui) { display: none !important; }
   html body main#main .mx-haul { margin-top: 28px; }
   html body main#main .mxh-from { margin: 0 0 10px; padding-left: 92px; }
-  html body main#main :is(.mxh-from, .mxh-oka, .mxh-end) b { font: 600 15px/20px var(--font); color: #131313; }
+  html body main#main :is(.mxh-from, .mxh-oka, .mxh-end) b { font: 600 15px/20px var(--font); color: #e0e0e0; }
   html body main#main .mxh-road { position: relative; height: 900px; }
-  html body main#main :is(.mxh-line, .mxh-done) { position: absolute; left: 74px; top: 0; bottom: 0; width: 4px; border-radius: 2px; background: #dfe2dc; }
+  html body main#main :is(.mxh-line, .mxh-done) { position: absolute; left: 74px; top: 0; bottom: 0; width: 4px; border-radius: 2px; background: #191919; }
   html body main#main .mxh-done { background: #131313; transform: scaleY(0); transform-origin: 0 0; }
   /* the marker rides the road at the middle of the screen; its number sits to the left of the line */
-  html body main#main .mxh-here { position: sticky; z-index: 2; top: 46svh; width: 0; height: 18px; margin-left: 76px; color: #2f5d2a; font-variant-numeric: tabular-nums; }
+  html body main#main .mxh-here { position: sticky; z-index: 2; top: 46svh; width: 0; height: 18px; margin-left: 76px; color: #a9c79f; font-variant-numeric: tabular-nums; }
   html body main#main .mxh-here i { position: absolute; left: -9px; top: 0; width: 18px; height: 18px; border: 4px solid #fff; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 1.5px currentColor; }
   html body main#main .mxh-here b { position: absolute; right: 18px; top: -4px; font: 400 25px/26px var(--serif); letter-spacing: -0.03em; }
-  html body main#main .mxh-here small { position: absolute; right: 18px; top: 20px; font: 400 13px/16px var(--font); color: #5c5c5c; }
-  html body main#main .mxh-here.far { color: #131313; }
-  html body main#main .mxh-oka { position: absolute; top: 4.375%; left: 92px; right: 0; translate: 0 -50%; padding: 10px 14px; border-radius: 12px; background: #e6eee3; color: #2f5d2a; font: 400 15px/21px var(--font); }
+  html body main#main .mxh-here small { position: absolute; right: 18px; top: 20px; font: 400 13px/16px var(--font); color: #a9a9a9; }
+  html body main#main .mxh-here.far { color: #e0e0e0; }
+  html body main#main .mxh-oka { position: absolute; top: 4.375%; left: 92px; right: 0; translate: 0 -50%; padding: 10px 14px; border-radius: 12px; background: #212221; color: #a9c79f; font: 400 15px/21px var(--font); }
   html body main#main .mxh-oka::before { content: ""; position: absolute; left: -22px; top: 50%; width: 14px; height: 4px; margin-top: -2px; border-radius: 2px; background: #2f5d2a; }
-  html body main#main .mxh-oka b { color: #2f5d2a; }
+  html body main#main .mxh-oka b { color: #a9c79f; }
   html body main#main .mxh-stop { position: absolute; left: 92px; right: 0; }
-  html body main#main .mxh-stop span { font: 600 14px/20px var(--font); color: #2f5d2a; }
-  html body main#main .mxh-stop h3 { margin: 4px 0 6px; max-width: none; font: 400 24px/29px var(--serif); letter-spacing: -0.01em; color: #131313; }
-  html body main#main .mxh-stop p { margin: 0; max-width: none; font: 400 16px/24px var(--font); color: #444; }
+  html body main#main .mxh-stop span { font: 600 14px/20px var(--font); color: #a9c79f; }
+  html body main#main .mxh-stop h3 { margin: 4px 0 6px; max-width: none; font: 400 24px/29px var(--serif); letter-spacing: -0.01em; color: #e0e0e0; }
+  html body main#main .mxh-stop p { margin: 0; max-width: none; font: 400 16px/24px var(--font); color: #bbbbbb; }
   html body main#main .mxh-end { position: absolute; bottom: -8px; left: 92px; right: 0; }
   html body main#main .mxh-end::before { content: ""; position: absolute; left: -22px; bottom: 8px; width: 14px; height: 4px; border-radius: 2px; background: #131313; }
   html body main#main#main #gap figure { display: none !important; }
 
   /* ================= 5. the farm, flown by swiping ================= */
   html body main#main#main #solution .map:not(.mx-map) { display: none !important; }
-  html body main#main .mx-map { position: relative; height: 270px; margin: 20px calc(-1 * var(--gutter)) 16px; overflow: hidden; background: #e8e8e6; }
+  html body main#main .mx-map { position: relative; height: 270px; margin: 20px calc(-1 * var(--gutter)) 16px; overflow: hidden; background: #161616; }
   html body main#main .mxm-in { position: absolute; left: 0; top: 0; height: 100%; aspect-ratio: 1912 / 823; transform-origin: 0 0; will-change: transform; }
   html body main#main .mxm-in img { display: block; width: 100%; height: 100%; max-width: none; }
   html body main#main .mxm-in i { position: absolute; width: 22px; height: 22px; margin: -11px; border: 4px solid #fff; border-radius: 50%; background: #2f5d2a; box-shadow: 0 2px 10px rgba(0, 0, 0, .4); scale: calc(.6 / var(--z, 1)); transition: scale .35s cubic-bezier(.22, 1, .36, 1); }
@@ -119,12 +119,12 @@
   html body main#main#main #method .story-wrap { display: none !important; }
   html body main#main ol.mx-loop { margin-top: 28px; }
   html body main#main .mx-loop > li { position: relative; display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 20px; align-items: center; min-height: 144px; }
-  html body main#main .mx-loop > li:not(:last-child)::before, html body main#main .mx-loop > li:not(:last-child)::after { content: ""; position: absolute; z-index: 0; left: 54px; top: 50%; height: 100%; width: 4px; background: #dfe8dc; }
+  html body main#main .mx-loop > li:not(:last-child)::before, html body main#main .mx-loop > li:not(:last-child)::after { content: ""; position: absolute; z-index: 0; left: 54px; top: 50%; height: 100%; width: 4px; background: #212221; }
   html body main#main .mx-loop > li:not(:last-child)::after { background: #2f5d2a; transform-origin: 0 0; }
-  html body main#main .mxl-ph { position: relative; z-index: 1; width: 112px; height: 112px; border: 5px solid #fff; border-radius: 50%; overflow: hidden; background: #f4f4f2; }
+  html body main#main .mxl-ph { position: relative; z-index: 1; width: 112px; height: 112px; border: 5px solid #fff; border-radius: 50%; overflow: hidden; background: #121212; }
   html body main#main .mxl-ph img { width: 100%; height: 100%; object-fit: cover; }
-  html body main#main .mx-loop h3 { margin: 0 0 4px; font: 400 24px/28px var(--serif); color: #131313; }
-  html body main#main .mx-loop p { margin: 0; font: 400 16px/23px var(--font); color: #444; }
+  html body main#main .mx-loop h3 { margin: 0 0 4px; font: 400 24px/28px var(--serif); color: #e0e0e0; }
+  html body main#main .mx-loop p { margin: 0; font: 400 16px/23px var(--font); color: #bbbbbb; }
 
   /* ================= 7. photographs sliding past each other ================= */
   html body main#main#main :is(.farm-photos, .farm-photos + .deck-ui) { display: none !important; }
@@ -162,7 +162,7 @@
   html body main#main#main #next { padding-top: 44px !important; }
   html body main#main#main #fish { padding-bottom: 0 !important; }
   html body main#main#main #grows .split { gap: 0 !important; }
-  html body main#main .src-fold summary { display: flex; align-items: center; min-height: 48px; margin-top: 12px; font: 600 16px/22px var(--font); color: #2f5d2a; cursor: pointer; }
+  html body main#main .src-fold summary { display: flex; align-items: center; min-height: 48px; margin-top: 12px; font: 600 16px/22px var(--font); color: #a9c79f; cursor: pointer; }
   html body main#main .src-fold .facts { margin-top: 4px !important; }
   html body .site-footer.ft { padding-top: 28px !important; }
   html body main :is(.btn, .mxo):active { scale: .975; }

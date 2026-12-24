@@ -8,10 +8,10 @@ import '@/styles/mobile/investors-resources.css';
 import '@/styles/mobile/market-supply.css';
 import '@/styles/mobile/farm-produce.css';
 import '@/styles/mobile/show.css';
+import '@/styles/minimal.css';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { FloatCta } from '@/components/FloatCta';
-import { BackTop } from '@/components/BackTop';
 import { TabBar } from '@/components/TabBar';
 import { InkFilter } from '@/components/Icon';
 import { Effects } from '@/components/Effects';
@@ -20,10 +20,6 @@ import { organisationGraph } from '@/lib/seo';
 
 const fonts =
   'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Newsreader:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap';
-/* the wordmark's face: Gloock, cut to the letters of ORIBI (3 KB) and served from the site itself, preloaded and declared
-   inline so the logo draws with the first paint instead of waiting on two requests to Google */
-const logoFont = asset('/assets/fonts/gloock-oribi.woff2');
-const logoFace = `@font-face{font-family:'Gloock';font-style:normal;font-weight:400;font-display:block;src:url(${logoFont}) format('woff2');unicode-range:U+42,U+49,U+4F,U+52}`;
 const turnstileSiteKey = enquiryApi ? process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY : undefined;
 
 export const metadata: Metadata = {
@@ -38,7 +34,7 @@ export const metadata: Metadata = {
   appleWebApp: { capable: true, title: 'Oribi', statusBarStyle: 'default' },
 };
 
-export const viewport: Viewport = { themeColor: '#131313', viewportFit: 'cover' };
+export const viewport: Viewport = { themeColor: '#0e0e0e', viewportFit: 'cover' };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
@@ -48,8 +44,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link rel="stylesheet" href={fonts} />
-        <link rel="preload" href={logoFont} as="font" type="font/woff2" crossOrigin="" />
-        <style dangerouslySetInnerHTML={{ __html: logoFace }} />
         {turnstileSiteKey ? (
           <script
             src="https://challenges.cloudflare.com/turnstile/v0/api.js"
@@ -67,7 +61,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <main id="main">{children}</main>
         <Footer />
         <FloatCta />
-        <BackTop />
         <TabBar />
         <InkFilter />
         <Effects />

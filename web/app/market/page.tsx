@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { pageMeta } from '@/lib/seo';
-import { HeroArt, heroFig } from '@/components/HeroArt';
+import { HeroPhoto } from '@/components/HeroArt';
 import { HeroInside } from '@/components/HeroInside';
 import { CtaBand } from '@/components/CtaBand';
 import { EagerOnPhone } from '@/components/EagerOnPhone';
@@ -22,7 +22,7 @@ export default function Page() {
   return (
     <>
       <section className="page-hero hero-ed">
-        <HeroArt animal="gemsbok" />
+        <HeroPhoto name="shelf" />
         <div className="wrap">
           <div className="eyebrow reveal">The opportunity</div>
           <h1 className="reveal" style={{ "--d": ".08s" }}>Namibia imports food <em>it could grow and process.</em></h1>
@@ -30,7 +30,7 @@ export default function Page() {
           <p className="src reveal" style={{ "--d": ".2s" }}>FAO Food Outlook, reported by Food Business MEA, 20 Nov 2025</p>
           <div className="hero-actions reveal" style={{ "--d": ".24s" }}><a className="btn btn-primary" href="#open">See the open gaps <Arrow /></a> <Link className="btn btn-ghost" href="/projects">See the projects</Link></div>
         </div>
-        <HeroInside className="page-inside" title="On this page" fig={heroFig("gemsbok")} items={[
+        <HeroInside className="page-inside" title="On this page" items={[
           { href: '#closed', title: 'The gap already closed', note: 'Fresh leaf: grown at home' },
           { href: '#open', title: 'The gaps still open', note: 'Processed products, potatoes and fruit' },
           { href: '#policy', title: 'The policy', note: 'Local share of the market, raised step by step' },
@@ -46,7 +46,7 @@ export default function Page() {
         <div className="wrap">
         <div className="split ri-pair" data-imgs>
           <div>
-            <div className="sec-label reveal"><b>01</b> The gap already closed</div>
+            <div className="sec-label reveal">The gap already closed</div>
             <h2 className="reveal">Fresh leaf: <em>grown at home.</em></h2>
             <p className="lead reveal">Most of Namibia's lettuce and herbs came by road from South Africa. Since late 2023 the Okahandja farm has supplied Namibian retailers from 70 km outside Windhoek.</p>
             <p className="muted reveal">We estimate fancy lettuce in Namibia now costs 30 to 50% less than it did before we entered the market, and quality rose as the price fell. That is what closing one gap looks like.</p>
@@ -75,7 +75,7 @@ export default function Page() {
 
       <section className="section navy" id="open">
         <div className="wrap">
-          <div className="sec-label reveal"><b>02</b> The gaps still open</div>
+          <div className="sec-label reveal">The gaps still open</div>
           <div className="p-head">
             <h2 className="reveal" style={{ maxWidth: "20ch" }}>Processed products, potatoes <em>and fruit.</em></h2>
             <p className="reveal" style={{ "--d": ".08s" }}>Each of these is bought from outside the country today. Each is a candidate for the same method: size the gap, build the case, then build and run the local supply.</p>
@@ -128,7 +128,7 @@ export default function Page() {
 
       <section className="section" id="policy">
         <div className="wrap">
-          <div className="sec-label reveal"><b>03</b> The policy</div>
+          <div className="sec-label reveal">The policy</div>
           <div className="split top">
             <div>
               <h2 className="reveal" style={{ maxWidth: "16ch" }}>Local share of the market, <em>raised step by step.</em></h2>
@@ -180,7 +180,7 @@ export default function Page() {
       <section className="section tint" id="region">
         <div className="wrap split">
           <div>
-            <div className="sec-label reveal"><b>04</b> The region</div>
+            <div className="sec-label reveal">The region</div>
             <h2 className="reveal">The same gaps, <em>across Southern Africa.</em></h2>
           </div>
           <div>
@@ -192,7 +192,7 @@ export default function Page() {
 
       <section className="section" id="sources">
         <div className="wrap">
-          <div className="sec-label reveal"><b>05</b> Sources</div>
+          <div className="sec-label reveal">Sources</div>
           <h2 className="reveal" style={{ maxWidth: "20ch" }}>Every figure, <em>attributed.</em></h2>
           <p className="muted narrow reveal" style={{ "--d": ".08s", marginTop: "16px" }}>Third-party figures are listed with their publisher and date so they can be checked.</p>
           <Fold className="src-fold" summary="See the six sources"><ul className="facts reveal" style={{ marginTop: "36px" }}>

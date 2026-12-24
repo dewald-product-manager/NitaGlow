@@ -4,7 +4,7 @@ export type InsideItem = { href: string; title: string; note: string };
 
 /**
  * The panel on the right of a hero that lists the page's sections: a title, numbered links to each section with a
- * one-line note, and a figure caption for the engraving. The same markup on every page, so it looks and behaves alike.
+ * one-line note. The same markup on every page, so it looks and behaves alike.
  */
 export function HeroInside({ title, items, fig, className = '' }: { title: string; items: InsideItem[]; fig?: ReactNode; className?: string }) {
   return (
@@ -22,5 +22,3 @@ export function HeroInside({ title, items, fig, className = '' }: { title: strin
   );
 }
 
-/* the caption under the oribi engraving, shared by every page that shows it */
-export const ORIBI_FIG = <>Fig. 1&nbsp;&nbsp;The oribi (<i>Ourebia ourebi</i>), a symbol of agility and resilience across southern Africa.</>;

@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { Arrow } from './Arrow';
-import { Wordmark } from './Brand';
+import { Logo } from './Brand';
 import { asset } from '@/lib/site';
 import { nav } from '@/lib/site';
 import { NavIcon, iconFor } from './NavIcon';
@@ -19,7 +19,7 @@ export function Header() {
       <div className="wrap">
         <BackLink />
         <a className="brand" href={asset('/')} aria-label="Oribi home">
-          <Wordmark mark />
+          <Logo id="lg-hd" />
           <i className="brand-rule" aria-hidden="true" />
         </a>
         <PageTitle />

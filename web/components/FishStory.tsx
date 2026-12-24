@@ -14,7 +14,7 @@ export function FishStory() {
       <div className="fs-lead">
         <img src={asset('/assets/img/tilapia-surface.webp')} srcSet={`${asset('/assets/img/tilapia-surface-900.webp')} 1200w, ${asset('/assets/img/tilapia-surface.webp')} 2400w`} sizes="100vw" alt="Tilapia rising to the surface of a tank" loading="lazy" decoding="async" />
         <div className="wrap fs-lead-in">
-          <div className="sec-label reveal"><b>07</b> The fish</div>
+          <div className="sec-label reveal">The fish</div>
           <h2 className="reveal">The fish feed the farm, <em>then the community.</em></h2>
           <p className="lead reveal" style={{ '--d': '.08s' } as React.CSSProperties}>Tilapia are at the heart of the Okahandja system. Their water carries the nutrients the greens grow on, and when they reach maturity they become a source of fresh, local food for the people around the farm.</p>
         </div>

@@ -2,8 +2,8 @@ import { asset } from '@/lib/site';
 
 /**
  * The home page film: a short cut of the farm from the air, inside the greenhouse and at the packhouse.
- * The hero opens on plain navy and the film fades in. The oribi mascot is only the fallback: lib/effects.ts reveals it (class `film-off` on
- * .hero-media) when the film cannot play (reduced motion, data saving, a load error or a start that takes too long). Until then it is not shown and, being lazy, not downloaded.
+ * The film's opening frame shows at once and the film fades in over it. When the film cannot play (reduced motion, data saving, a load error or a
+ * start that takes too long) lib/effects.ts adds `film-off` to .hero-media and the still photograph stays.
  * lib/effects.ts also picks the size (720p or 1080p) and format (WebM or MP4) and plays the film only while the hero is on screen. Written as raw HTML so that `muted` reaches the
  * markup, which mobile browsers require before they autoplay.
  */
@@ -12,20 +12,6 @@ export function HeroFilm() {
   const video = `<video class="hero-film" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture data-src="${asset('/assets/video/oribi-hero')}"></video>`;
   return (
     <div className="hero-media" data-parallax="0.12">
-      <div className="hero-poster hero-mascot" data-turn>
-        <img
-          className="hm-engr"
-          src={img('oribi-engraving.webp')}
-          srcSet={`${img('oribi-engraving-900.webp')} 900w, ${img('oribi-engraving.webp')} 2000w`}
-          sizes="(max-width: 860px) 90vw, 52vw"
-          alt="An engraved illustration of an oribi, the small antelope Oribi is named after"
-          width={2000}
-          height={2763}
-          loading="lazy"
-          decoding="async"
-        />
-        <p className="hm-cap" aria-hidden="true"><b>Oribi</b><em>Ourebia ourebi</em></p>
-      </div>
       {/* the film's opening frame, shown at once so the hero is never empty while the film loads; the film fades in over it on the same frame */}
       <img
         className="hero-still"
@@ -43,7 +29,7 @@ export function HeroFilm() {
   );
 }
 
-/** Turns the film off (and back on). With the film off, the oribi mascot stands in the hero. Wired in lib/effects.ts. */
+/** Turns the film off (and back on). With the film off, the still photograph stays. Wired in lib/effects.ts. */
 export function FilmToggle() {
   return (
     <button className="film-toggle" type="button" aria-pressed="true" hidden>

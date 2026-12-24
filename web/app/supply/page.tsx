@@ -26,7 +26,7 @@ export default function Page() {
       </section>
       <section className="section">
         <div className="wrap">
-          <div className="sec-label reveal"><b>01</b> Why buyers switch</div>
+          <div className="sec-label reveal">Why buyers switch</div>
           <div className="p-head">
             <h2 className="reveal">Fresher on arrival, <em>steady all year.</em></h2>
             <p className="reveal">Imported leaf spends days on the road before it reaches a shelf. Ours is cut, packed and delivered from 70 kilometres away, to the same specification every week.</p>
@@ -65,7 +65,7 @@ export default function Page() {
       </section>
       <section className="section tint sup-who">
         <div className="wrap">
-          <div className="sec-label reveal"><b>02</b> Who we supply</div>
+          <div className="sec-label reveal">Who we supply</div>
           <div className="p-head">
             <h2 className="reveal">Already on the shelves of <em>the biggest names.</em></h2>
             <p className="reveal">Freshmark Namibia, SPAR stores, Food Lover's Market, Metro Namibia and the Namibian Fresh Produce Market, as well as wholesalers and food-service customers.</p>
@@ -75,7 +75,7 @@ export default function Page() {
       </section>
       <section className="section navy sup-next">
         <div className="wrap">
-          <div className="sec-label reveal"><b>03</b> Where we are heading</div>
+          <div className="sec-label reveal">Where we are heading</div>
           <div className="p-head">
             <h2 className="reveal">The markets we serve, and <em>the ones we are building toward.</em></h2>
             <p className="reveal">Retail proved the model. The same weekly reliability is what hotels, lodges and large kitchens struggle to find, especially far from the main towns.</p>

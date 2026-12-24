@@ -27,7 +27,7 @@ export default function Page() {
       </section>
       <section className="section">
         <div className="wrap">
-          <div className="sec-label reveal"><b>01</b> The range</div>
+          <div className="sec-label reveal">The range</div>
           <div className="p-head" style={{ marginBottom: "clamp(36px,5vw,56px)" }}>
             <h2 className="reveal">Twenty lines, <em>one standard.</em></h2>
             <p className="reveal">Lettuce, spinach, herbs and greens, each grown to the same specification, cut and packed on the farm, and kept cold all the way to the shelf.</p>
@@ -58,7 +58,7 @@ export default function Page() {
       </section>
       <section className="section tint" id="heads">
         <div className="wrap">
-          <div className="sec-label reveal"><b>02</b> By the head</div>
+          <div className="sec-label reveal">By the head</div>
           <div className="p-head">
             <h2 className="reveal">Picked at its best, <em>roots and all.</em></h2>
             <p className="reveal">Our lettuce grows in water on floating rafts, so each head lifts out whole and clean. These are the varieties as they leave the greenhouse, before washing and packing.</p>
@@ -115,7 +115,7 @@ export default function Page() {
         <div className="lg-bg" aria-hidden="true"><img src={asset("/assets/img/produce-greens-1200.webp")} srcSet={`${asset("/assets/img/produce-greens-1200.webp")} 1200w, ${asset("/assets/img/produce-greens.webp")} 2400w`} sizes="100vw" alt="" loading="lazy" decoding="async" /></div>
         <EagerOnPhone selector=".rg-tile img, .varieties img" />
         <div className="wrap">
-          <div className="sec-label reveal"><b>03</b> The lines</div>
+          <div className="sec-label reveal">The lines</div>
           <h2 className="reveal" style={{ marginBottom: "clamp(32px,4vw,52px)" }}>What we grow, <em>week in, week out.</em></h2>
         </div>
         <div className="wrap">
@@ -184,12 +184,12 @@ export default function Page() {
       <section className="section navy">
         <div className="wrap split">
           <div>
-            <div className="sec-label reveal"><b>04</b> Why a pillow pack</div>
+            <div className="sec-label reveal">Why a pillow pack</div>
             <h2 className="reveal">The pack protects <em>the leaves.</em></h2>
             <p className="muted reveal">The leaves last longer in your fridge. They are already washed and ready to open. And because the lettuce was cut a short drive from the store, it starts fresher than anything that crossed a border to get there.</p>
           </div>
           <div>
-            <div className="sec-label reveal"><b>05</b> Where to buy</div>
+            <div className="sec-label reveal">Where to buy</div>
             <p className="lead reveal">Look for the ORIBI label at Freshmark Namibia, SPAR stores, Food Lover's Market and Metro across Namibia.</p>
             <p className="muted reveal">Buying for a store or a kitchen? <Link href="/supply">Talk to our sales team.</Link></p>
           </div>

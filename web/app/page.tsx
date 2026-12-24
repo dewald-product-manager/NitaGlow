@@ -11,8 +11,7 @@ import { ShelvesSpread } from "@/components/Partners";
 import { WorkWithUs } from '@/components/WorkWithUs';
 import { PeopleSpread } from '@/components/PeopleSpread';
 import { PressList } from '@/components/PressList';
-import { HeroInside, ORIBI_FIG } from '@/components/HeroInside';
-import { HChip } from '@/components/HChip';
+import { HeroInside } from '@/components/HeroInside';
 import { ProjectPosters } from '@/components/mobile/ProjectPosters';
 import { StoryPanels } from '@/components/mobile/StoryPanels';
 import { asset } from '@/lib/site';
@@ -31,7 +30,6 @@ export default function Page() {
         <div className="hero-ctl"><FilmToggle /><SoundToggle /></div>
         <div className="wrap hero-inner">
           <aside className="hero-side" aria-hidden="true">
-            <div className="hsd-cue"><span className="hsd-line" /><span className="hsd-txt">Scroll to explore</span><span className="hsd-bar" /></div>
           </aside>
           <div className="hero-copy">
             <div className="eyebrow reveal">Namibia · Okahandja · Southern Africa</div>
@@ -40,20 +38,16 @@ export default function Page() {
             <p className="lede reveal" style={{ "--d": ".16s" }}>Oribi Namibia is an import-substitution and agribusiness investment platform: we identify food Namibia imports, then structure, build and run local production or processing to replace it.<span className="ph-hide"> The Okahandja farm is our operating proof point; potato processing and fish-feed production are in development.</span></p>
             <div className="hero-actions reveal" style={{ "--d": ".24s" }}><Link className="btn btn-primary" href="/contact?as=investor#enquiry">Talk to us about a project <Arrow /></Link> <a className="btn btn-ghost" href="#proof">See the proof</a></div>
           </div>
-          <figure className="hero-oribi" aria-hidden="true">
-            <img src={asset('/assets/img/oribi-engraving.webp')} srcSet={`${asset('/assets/img/oribi-engraving-900.webp')} 900w, ${asset('/assets/img/oribi-engraving.webp')} 2000w`} sizes="34vw" alt="" width={2000} height={2763} loading="lazy" decoding="async" />
-          </figure>
-          <HeroInside title="Inside the project" fig={ORIBI_FIG} items={[
+          <HeroInside title="Inside the project" items={[
             { href: '#proof', title: 'Import substitution', note: 'Turning import dependence into local production' },
             { href: '#farm', title: 'The Okahandja farm', note: 'Our operating proof point' },
             { href: '#next', title: "What's next", note: 'Potato processing and fish-feed production' },
           ]} />
         </div>
-        <div className="scroll-cue" aria-hidden="true">Scroll to explore</div>
       </section>
       <section className="section sky-fade has-wash" id="proof">
         <div className="wrap">
-          <div className="sec-label reveal"><b>01</b> The proof</div>
+          <div className="sec-label reveal">The proof</div>
           <div className="p-head">
             <h2 className="reveal">An import gap, <em>closed on the ground.</em></h2>
             <p className="reveal" style={{ "--d": ".08s" }}>Most of Namibia's lettuce and herbs came by road from South Africa. Since late 2023, the Okahandja farm has supplied Namibian retailers from 70 km outside Windhoek, at shelf prices the imports have had to follow.</p>
@@ -141,9 +135,9 @@ export default function Page() {
       </section>
       <section className="section next-light" id="next">
         <div className="wrap">
-          <div className="sec-label reveal"><b>02</b> What is next</div>
+          <div className="sec-label reveal">What is next</div>
           <div className="p-head">
-            <h2 className="reveal">The same <HChip src="/assets/img/greenhouse-rows-900.webp" cap="Raft beds of green and red lettuce, under the shade roof" /> method, <em>applied to the next <HChip src="/assets/img/potato-hydroponic-900.webp" cap="Potatoes grown hydroponically, tubers forming on the roots" /> gap.</em></h2>
+            <h2 className="reveal">The same method, <em>applied to the next gap.</em></h2>
             <p className="reveal" style={{ "--d": ".08s" }}>The Okahandja farm closed one import gap. The next one is in processing: a product Namibia buys entirely from outside the country.</p>
           </div>
           <ProjectPosters />
@@ -153,10 +147,10 @@ export default function Page() {
       </section>
       <ShelvesSpread />
       <WorkWithUs />
-      <PeopleSpread num="04" id="people" foot={<p>The farm is run day to day by its General Manager.<Link className="fn-link" href="/contact"><span>Contact details</span><span className="fn-arrow"><Arrow /></span></Link></p>} />
+      <PeopleSpread id="people" foot={<p>The farm is run day to day by its General Manager.<Link className="fn-link" href="/contact"><span>Contact details</span><span className="fn-arrow"><Arrow /></span></Link></p>} />
       <section className="section tint press-sec" id="press">
         <div className="wrap">
-          <div className="sec-label reveal"><b>05</b> In the press</div>
+          <div className="sec-label reveal">In the press</div>
           <div className="p-head">
             <h2 className="reveal">What the trade has <em>written about us.</em></h2>
             <p className="reveal" style={{ "--d": ".08s" }}>Independent coverage of the farm and of the plans for the next projects, from the horticulture and farming press.</p>

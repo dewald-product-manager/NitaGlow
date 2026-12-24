@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { pageMeta } from '@/lib/seo';
-import { HeroArt, heroFig } from '@/components/HeroArt';
+import { HeroPhoto } from '@/components/HeroArt';
 import { HeroInside } from '@/components/HeroInside';
 import Link from 'next/link';
 import { EnquiryForm } from '@/components/EnquiryForm';
@@ -10,7 +10,6 @@ import { PortfolioTimeline } from '@/components/PortfolioTimeline';
 import { Indicators } from '@/components/Indicators';
 import { PortfolioLedger } from '@/components/PortfolioLedger';
 import { NextUp } from '@/components/NextUp';
-import { HChip } from '@/components/HChip';
 import { asset } from '@/lib/site';
 
 export const metadata: Metadata = pageMeta({
@@ -23,7 +22,7 @@ export default function Page() {
   return (
     <>
       <section className="page-hero hero-ed">
-        <HeroArt animal="springbok" bird />
+        <HeroPhoto name="fish" />
         <div className="wrap">
           <div className="eyebrow reveal">Partner with us</div>
           <h1 className="reveal" style={{ "--d": ".08s" }}>Agribusiness investment in Namibia, built on operating proof.</h1>
@@ -36,7 +35,7 @@ export default function Page() {
             <div><dt>In development</dt><dd>2 projects</dd></div>
           </dl>
         </div>
-        <HeroInside className="page-inside" title="On this page" fig={heroFig("springbok")} items={[
+        <HeroInside className="page-inside" title="On this page" items={[
           { href: '#track-record', title: 'Operating proof and pipeline', note: 'One operating asset, two projects in development' },
           { href: '#looking-for', title: 'What Oribi looks for', note: 'Partners for the next gap' },
           { href: '#investment-context', title: 'Namibia investment context', note: 'Market demand, policy direction and project realities' },
@@ -47,7 +46,7 @@ export default function Page() {
 
       <section className="section navy pf-sec" id="track-record">
         <div className="wrap">
-          <div className="sec-label reveal"><b>01</b> Operating proof and pipeline</div>
+          <div className="sec-label reveal">Operating proof and pipeline</div>
           <div className="p-head">
             <h2 className="reveal">One operating asset. <em>Two projects in development.</em></h2>
             <p className="reveal" style={{ "--d": ".08s" }}>The farm demonstrates Oribi’s ability to build and operate local food production. The projects below are at different stages; dates are targets, not commitments.</p>
@@ -59,9 +58,9 @@ export default function Page() {
 
       <section className="section" id="looking-for">
         <div className="wrap">
-          <div className="sec-label reveal"><b>02</b> What Oribi looks for</div>
+          <div className="sec-label reveal">What Oribi looks for</div>
           <div className="p-head">
-            <h2 className="reveal">Partners <HChip src="/assets/img/team-hairnets-900.webp" cap="The team at work on the raft beds at Okahandja" /> for the <em>next gap.</em></h2>
+            <h2 className="reveal">Partners for the <em>next gap.</em></h2>
             <p className="reveal" data-fill style={{ "--d": ".08s" }}>Every project needs capital, people who can run it, growers who can supply it and buyers who will take what it makes. Choose who you are.</p>
           </div>
           <PartnerPicker />
@@ -70,7 +69,7 @@ export default function Page() {
 
       <section className="section tint" id="investment-context">
         <div className="wrap">
-          <div className="sec-label reveal"><b>03</b> Namibia investment context</div>
+          <div className="sec-label reveal">Namibia investment context</div>
           <div className="p-head">
             <h2 className="reveal">Market demand, <em>policy direction and project realities.</em></h2>
             <p className="reveal" style={{ "--d": ".08s" }}>These indicators help explain the opportunity. They are context, not a forecast of returns or a guarantee of demand for any individual project.</p>
@@ -81,7 +80,7 @@ export default function Page() {
 
       <section className="section tint" id="process">
         <div className="wrap">
-          <div className="sec-label reveal"><b>04</b> How a conversation works</div>
+          <div className="sec-label reveal">How a conversation works</div>
           <div className="p-head">
             <h2 className="reveal">From first message to <em>farm gate.</em></h2>
             <p className="reveal" style={{ "--d": ".08s" }}>A conversation, a visit and the information you need to decide, at your own pace.</p>
@@ -118,7 +117,7 @@ export default function Page() {
       <section className="section" id="enquiry-section">
         <div className="wrap split top">
           <div className="sticky-col">
-            <div className="sec-label reveal"><b>05</b> Start a conversation</div>
+            <div className="sec-label reveal">Start a conversation</div>
             <h2 className="reveal">Tell us what you <em>are looking at.</em></h2>
             <p className="muted reveal">Your enquiry starts a conversation. A member of the Oribi team replies personally, usually with a short introductory call and, where it fits, a farm visit.</p>
             <p className="reveal" style={{ marginTop: "28px" }}><Link className="clink" href="/contact"><span>Prefer to call or write? See our direct details</span><Arrow /></Link></p>

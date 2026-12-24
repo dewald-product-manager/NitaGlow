@@ -137,7 +137,7 @@ export function WorkWithUs() {
   return (
     <section className="ww" id="partners-wanted" aria-labelledby="ww-h">
       <div className="wrap ww-wrap">
-        <div className="ww-label reveal"><b>03</b><i aria-hidden="true" /><span>Who we want to hear from</span></div>
+        <div className="ww-label reveal"><span>Who we want to hear from</span></div>
         <div className="ww-head">
           <h2 className="reveal" id="ww-h">Four ways <em>to work with us.</em></h2>
           <p className="reveal" style={{ '--d': '.08s' } as CSSProperties}>Every project needs capital, people who can run it, growers who can supply it and buyers who will take what it makes.</p>

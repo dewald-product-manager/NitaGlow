@@ -24,7 +24,7 @@ export default function Page() {
   return (
     <>
       <section className="page-hero has-img">
-        <div className="bg" data-parallax="0.1"><img src={asset("/assets/img/farm-illustration.webp")} srcSet={`${asset("/assets/img/farm-illustration-900.webp")} 900w, ${asset("/assets/img/farm-illustration.webp")} 1912w`} sizes="100vw" alt="Illustration of the Okahandja farm from the air, with the greenhouse bays and water storage under net in farmland" fetchPriority="high" decoding="async" /></div>
+        <div className="bg" data-parallax="0.1"><img src={asset("/assets/img/hero-still.webp")} srcSet={`${asset("/assets/img/hero-still-960.webp")} 960w, ${asset("/assets/img/hero-still.webp")} 1920w`} sizes="100vw" alt="The Okahandja farm from the air: greenhouse bays, the herb net house and the bushveld around them" fetchPriority="high" decoding="async" /></div>
         <div className="wrap">
           <div className="eyebrow reveal">The Okahandja farm · Operating since late 2023</div>
           <h1 className="reveal" style={{ "--d": ".08s" }}>A market gap, <em>filled.</em></h1>
@@ -37,7 +37,7 @@ export default function Page() {
       </nav>
       <section className="section" id="problem">
         <div className="wrap">
-          <div className="sec-label reveal"><b>01</b> The problem</div>
+          <div className="sec-label reveal">The problem</div>
           <p className="words wide">Fresh food that travels more than a thousand kilometres arrives <em>dearer and older.</em></p>
           <Haul />
           <div className="grid g3 rail problem-cards" data-deck="" data-deck-label="Why distance costs" style={{ marginTop: "clamp(48px,7vw,88px)" }}>
@@ -65,7 +65,7 @@ export default function Page() {
       <section className="section navy" id="gap">
         <div className="wrap split">
           <div>
-            <div className="sec-label reveal"><b>02</b> The gap</div>
+            <div className="sec-label reveal">The gap</div>
             <h2 className="reveal">Demand for local supply was there. <em>Supply at scale was the gap.</em></h2>
             <p className="muted reveal">National policy already pulls toward local production: the Namibian Agronomic Board's Market Share Promotion scheme requires traders to buy a minimum share of fresh produce from Namibian growers. The minimum is currently 47%, up from 5% when the scheme began in 2005 (Namibian Agronomic Board). <Link href="/market#policy">See the market data.</Link></p>
             <p className="muted reveal">Retailers want consistency, shelf life and food safety, all three, every week. That is the gap we built into.</p>
@@ -78,7 +78,7 @@ export default function Page() {
       </section>
       <section className="section" id="solution">
         <div className="wrap">
-          <div className="sec-label reveal"><b>03</b> The solution</div>
+          <div className="sec-label reveal">The solution</div>
           <h2 className="reveal" style={{ maxWidth: "22ch" }}>One site. <em>Seed to shelf.</em></h2>
           <p className="muted reveal narrow">Everything the product needs is on one farm, so nothing waits on a supplier or a truck.</p>
           <SiteMap />
@@ -133,7 +133,7 @@ export default function Page() {
       </section>
       <section className="section navy" id="proof">
         <div className="wrap">
-          <div className="sec-label reveal"><b>04</b> Evidence the gap is closing</div>
+          <div className="sec-label reveal">Evidence the gap is closing</div>
           <h2 className="reveal" style={{ maxWidth: "22ch" }}>Results the market can <em>verify.</em></h2>
           <p className="lead muted narrow reveal" style={{ "--d": ".08s", marginTop: "18px" }}>We would rather show you four numbers than ten adjectives.<span className="ph-hide"> Each one is either a public policy fact, a company figure, or an estimate we label as ours.</span></p>
           <div className="grid g4 proof-figs" data-deck="" data-deck-label="Four results" style={{ marginTop: "56px" }}>
@@ -162,7 +162,7 @@ export default function Page() {
       </section>
       <section className="section" id="opportunity">
         <div className="wrap">
-          <div className="sec-label reveal"><b>05</b> What it makes possible</div>
+          <div className="sec-label reveal">What it makes possible</div>
           <h2 className="reveal" style={{ maxWidth: "20ch" }}>A closed gap creates <em>room to build.</em></h2>
           <p className="lead statement reveal" data-fill style={{ "--d": ".08s" }}>One farm does not close a national import gap. What it does is <b>prove the gap can be closed</b>, and show four groups of people exactly what that is worth to them.</p>
           <Rows name="unlock" items={[
@@ -217,7 +217,7 @@ export default function Page() {
       </section>
       <section className="section story" id="method">
         <div className="wrap">
-          <div className="sec-label reveal"><b>06</b> How we grow</div>
+          <div className="sec-label reveal">How we grow</div>
           <h2 className="reveal" style={{ maxWidth: "22ch" }}>Aquaponics is the method, <em>not the headline.</em></h2>
           <p className="muted reveal narrow">Fish provide the nutrient base. We measure the water, add precisely what each crop stage needs, and recirculate it.<span className="ph-hide"> Fish do not supply everything a crop needs, which is where many commercial systems struggle.</span> We test every system, make small regular water changes, and harvest lettuce up to 11 times a year to the same specification each time.</p>
           <WaterLoop />
@@ -284,7 +284,7 @@ export default function Page() {
       <FishStory />
       <section className="section navy" id="data">
         <div className="wrap">
-          <div className="sec-label reveal"><b>08</b> Run on data</div>
+          <div className="sec-label reveal">Run on data</div>
           <div className="dt-grid">
           <figure className="dt-photo reveal-img">
             <img src={asset("/assets/img/batch-portrait-900.webp")} srcSet={`${asset("/assets/img/batch-portrait-900.webp")} 800w, ${asset("/assets/img/batch-portrait.webp")} 1400w`} sizes="(max-width: 860px) 100vw, 40vw" alt="A grower kneeling at a seedling bed beside a batch label" width={1400} height={2100} loading="lazy" decoding="async" />
@@ -313,7 +313,7 @@ export default function Page() {
       </section>
       <section className="section tint" id="record">
         <div className="wrap">
-          <div className="sec-label reveal"><b>09</b> What it took</div>
+          <div className="sec-label reveal">What it took</div>
           <div className="p-head">
             <h2 className="reveal">Built, fixed <em>and measured.</em></h2>
             <p className="reveal" style={{ "--d": ".08s" }}>The farm that supplies retailers today is the result of three years of building, fixing and measuring. This is how it got here.</p>
@@ -340,7 +340,7 @@ export default function Page() {
                 <p>The aquaponic growing area doubled, the net house and seedling house were added, and the packhouse was expanded.</p>
               </li>
           </ol>
-          <div className="sec-label reveal" style={{ marginTop: "clamp(56px,7vw,88px)" }}><b>10</b> Certified</div>
+          <div className="sec-label reveal" style={{ marginTop: "clamp(56px,7vw,88px)" }}>Certified</div>
           <div className="grid g2 rail certs">
             <div className="card cert reveal">
               <span className="ico-chip"><Icon name="shield" /></span>
@@ -380,7 +380,7 @@ export default function Page() {
       <section className="section tint" id="grows">
         <div className="wrap split">
           <div>
-            <div className="sec-label reveal"><b>11</b> What it grows</div>
+            <div className="sec-label reveal">What it grows</div>
             <h2 className="reveal">Lettuce, herbs <em>and leafy greens.</em></h2>
             <p className="muted reveal">The greenhouse grows lettuce on floating rafts, with celery, leeks, spring onions and soft herbs. The net house grows the crops that prefer soil, such as rocket and baby spinach. Thyme, rosemary, oregano and lemongrass are grown to order.</p>
             <div className="dl-row reveal">
@@ -400,7 +400,7 @@ export default function Page() {
       <section className="section" id="buyers">
         <div className="wrap split">
           <div>
-            <div className="sec-label reveal"><b>12</b> For buyers</div>
+            <div className="sec-label reveal">For buyers</div>
             <h2 className="reveal">A local supplier <em>you can plan around.</em></h2>
             <p className="muted reveal">Weekly programmes, pack specifications, price lists and lead times for retailers, wholesalers and food service.</p>
             <p className="reveal" style={{ marginTop: "24px" }}><Link className="clink" href="/supply"><span>What we supply today</span><Arrow /></Link></p>

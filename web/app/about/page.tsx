@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { pageMeta } from '@/lib/seo';
-import { HeroArt } from '@/components/HeroArt';
+import { HeroPhoto } from '@/components/HeroArt';
 import { CtaBand } from '@/components/CtaBand';
 import { PeopleSpread } from '@/components/PeopleSpread';
 import Link from 'next/link';
@@ -8,7 +8,7 @@ import { Arrow } from '@/components/Arrow';
 import { NextUp } from '@/components/NextUp';
 import { MilestoneIcon } from '@/components/MilestoneIcon';
 import { asset } from '@/lib/site';
-import { HeroInside, ORIBI_FIG } from '@/components/HeroInside';
+import { HeroInside } from '@/components/HeroInside';
 
 export const metadata: Metadata = pageMeta({
   path: '/about',
@@ -20,13 +20,13 @@ export default function Page() {
   return (
     <>
       <section className="page-hero hero-ed">
-        <HeroArt animal="oribi" />
+        <HeroPhoto name="team" />
         <div className="wrap">
           <div className="eyebrow reveal">About</div>
           <h1 className="reveal" style={{ "--d": ".08s" }}>A collective of investors <em>and operators.</em></h1>
           <p className="lede reveal" style={{ "--d": ".16s" }}>Oribi brings together people from finance, farming, energy and business structuring. We find food Namibia imports that it could produce or process at home, and we build and run the operations that replace it.</p>
         </div>
-        <HeroInside className="page-inside" title="On this page" fig={ORIBI_FIG} items={[
+        <HeroInside className="page-inside" title="On this page" items={[
           { href: '#how', title: 'How the collective works', note: 'One method, four steps' },
           { href: '#people', title: 'The people behind Oribi', note: 'Finance, structuring, farming and energy, at one table' },
           { href: '#partners', title: 'Partners in the collective', note: 'Two partners, at the table from the start' },
@@ -37,7 +37,7 @@ export default function Page() {
         <div className="wrap">
           <div className="how-top">
             <div>
-              <p className="how-label reveal"><b>01</b><i aria-hidden="true" /><span>How the collective works</span></p>
+              <p className="how-label reveal"><span>How the collective works</span></p>
               <h2 className="reveal">One method, <em>four steps.</em></h2>
             </div>
             <p className="how-lede reveal" style={{ "--d": ".08s" }}>The collective is managed through the Agtech Management Trust. Each project follows the same path, and the same people stay with it from the first numbers to the first delivery.</p>
@@ -64,7 +64,7 @@ export default function Page() {
           <p className="how-note reveal">The first project is the Okahandja farm, one of the largest aquaponics facilities in Africa, with 9,800 m² under cover. It began supplying Namibian retailers in late 2023. Potato processing and fish feed production are in development. <Link href="/projects">See the projects</Link>.</p>
         </div>
       </section>
-      <PeopleSpread num="02" id="people" more={false} foot={<p>The farm is run day to day by its General Manager.<Link className="fn-link" href="/contact"><span>Contact details</span><span className="fn-arrow"><Arrow /></span></Link></p>} />
+      <PeopleSpread id="people" more={false} foot={<p>The farm is run day to day by its General Manager.<Link className="fn-link" href="/contact"><span>Contact details</span><span className="fn-arrow"><Arrow /></span></Link></p>} />
       <section className="section">
         <div className="wrap">
           <div className="edp" data-deck="" data-deck-label="Jobs at the farm, in photographs">
@@ -82,7 +82,7 @@ export default function Page() {
       </section>
       <section className="section navy" id="partners">
         <div className="wrap">
-          <p className="how-label reveal"><b>03</b><i aria-hidden="true" /><span>Partners in the collective</span></p>
+          <p className="how-label reveal"><span>Partners in the collective</span></p>
           <div className="p-head">
             <h2 className="reveal">Two partners, at the table <em>from the start.</em></h2>
             <p className="reveal">Bravura brings structuring, governance and investor relationships. SolarSaver brings the energy. Both are part of the management collective through their principals.</p>
@@ -136,7 +136,7 @@ export default function Page() {
         <div className="wrap">
           <div className="how-top">
             <div>
-              <p className="how-label reveal"><b>04</b><i aria-hidden="true" /><span>Timeline</span></p>
+              <p className="how-label reveal"><span>Timeline</span></p>
               <h2 className="reveal">Three years in, <em>and just getting started.</em></h2>
             </div>
           </div>

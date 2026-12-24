@@ -1,6 +1,6 @@
 import { asset } from '@/lib/site';
 import Link from 'next/link';
-import { Wordmark } from './Brand';
+import { Logo } from './Brand';
 import { Arrow } from './Arrow';
 
 /** A footer link whose label rolls up and is replaced by a copy on hover. */
@@ -19,7 +19,7 @@ export function Footer() {
         <div className="ft-hero">
           <div className="ft-brand">
             <a className="flogo" href={asset('/')} aria-label="Oribi home">
-              <Wordmark id="oribi-logo-ft" mark />
+              <Logo id="lg-ft" />
               <i aria-hidden="true" />
             </a>
             <p>
@@ -33,7 +33,7 @@ export function Footer() {
 
         <div className="ft-grid">
           <nav aria-label="Oribi" className="ft-col">
-            <h4><b>01</b>Oribi</h4>
+            <h4>Oribi</h4>
             <ul>
               <li><FLink href="/about">About</FLink></li>
               <li><FLink href="/projects">Projects</FLink></li>
@@ -43,7 +43,7 @@ export function Footer() {
             </ul>
           </nav>
           <nav aria-label="Work with us" className="ft-col">
-            <h4><b>02</b>Work with us</h4>
+            <h4>Work with us</h4>
             <ul>
               <li><FLink href="/investors">Investors</FLink></li>
               <li><FLink href="/produce">Our produce</FLink></li>
@@ -52,7 +52,7 @@ export function Footer() {
             </ul>
           </nav>
           <div className="ft-col">
-            <h4><b>03</b>Head office</h4>
+            <h4>Head office</h4>
             <address>
               Unit 4, Mandela Offices
               <br />
@@ -62,7 +62,7 @@ export function Footer() {
             </address>
           </div>
           <div className="ft-col">
-            <h4><b>04</b>Assurance</h4>
+            <h4>Assurance</h4>
             <p className="ft-assure">
               Local GAP certified under Primary Farm Assurance.
               <br />
@@ -72,7 +72,7 @@ export function Footer() {
         </div>
 
         <div className="ft-notice">
-          <h4><b>05</b>Notice</h4>
+          <h4>Notice</h4>
           <div className="f-bottom">
             <p className="disclaimer">
               This website is for information only. Nothing on it is an offer or an invitation to the public to subscribe for or
