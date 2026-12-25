@@ -7,6 +7,8 @@ import { money } from "@/lib/money";
 import { displayName } from "@/lib/catalog-lite";
 import { QuantityStepper } from "@/components/add-to-cart";
 import { RangeSwatch } from "@/components/range-swatch";
+import { RoutinePlan } from "@/components/routine-plan";
+import { SHIPPING } from "@/data/site";
 
 export function CartView() {
   const { items, subtotal, ready, setQty, remove } = useCart();
@@ -28,7 +30,8 @@ export function CartView() {
 
   return (
     <div className="mt-8 grid gap-10 lg:grid-cols-12 lg:gap-16">
-      <ul className="divide-y divide-line border-y border-line lg:col-span-8">
+      <div className="lg:col-span-8">
+      <ul className="divide-y divide-line border-y border-line">
         {items.map((i) => (
           <li key={i.slug} className="grid grid-cols-[5.5rem_1fr] gap-x-4 py-6 sm:grid-cols-[8rem_1fr] sm:gap-x-6">
             <Link href={`/product/${i.slug}`} className="relative row-span-2 aspect-square overflow-hidden rounded-tile bg-paper">
@@ -55,13 +58,21 @@ export function CartView() {
           </li>
         ))}
       </ul>
+      <div className="mt-8">
+        <RoutinePlan slugs={items.map((i) => i.slug)} />
+      </div>
+      </div>
       <aside className="lg:col-span-4">
         <div className="rounded-tile bg-paper p-6 lg:sticky lg:top-24">
           <div className="flex items-baseline justify-between">
             <span className="font-semibold">Subtotal</span>
             <span className="display whitespace-nowrap text-2xl tabular-nums">{money(subtotal)}</span>
           </div>
-          <p className="mt-1 text-sm text-muted">Delivery and payment are confirmed at checkout.</p>
+          <div className="mt-2 flex items-baseline justify-between text-sm">
+            <span className="text-ink-soft">Delivery</span>
+            <span className="font-semibold">{SHIPPING.methods[0].price === 0 ? "Free" : money(SHIPPING.methods[0].price)}</span>
+          </div>
+          <p className="mt-1 text-xs text-muted">Courier, door to door anywhere in South Africa.</p>
           <Link href="/checkout" className="btn btn-primary mt-5 w-full">Check out</Link>
           <Link href="/shop" className="mt-2 block py-2 text-center text-sm font-medium underline-offset-4 hover:underline">Continue shopping</Link>
         </div>

@@ -8,7 +8,9 @@ import { money } from "@/lib/money";
 import { displayName, shortName } from "@/lib/catalog-lite";
 import { RangeSwatch } from "./range-swatch";
 import { QuantityStepper } from "./add-to-cart";
-import { CheckIcon, CloseIcon } from "./icons";
+import { CheckIcon, ChevronIcon, CloseIcon } from "./icons";
+import { RoutinePlan } from "./routine-plan";
+import { SHIPPING } from "@/data/site";
 
 export function CartDrawer() {
   const { items, subtotal, count, drawerOpen, closeDrawer, setQty, remove, lastAdded } = useCart();
@@ -77,7 +79,8 @@ export function CartDrawer() {
           </div>
         ) : (
           <>
-            <ul className="flex-1 divide-y divide-line overflow-y-auto overscroll-contain px-6">
+            <div className="flex-1 overflow-y-auto overscroll-contain px-6">
+            <ul className="divide-y divide-line">
               {items.map((i) => (
                 <li key={i.slug} className="flex gap-4 py-5">
                   <Link href={`/product/${i.slug}`} onClick={closeDrawer} className="relative size-20 shrink-0 overflow-hidden rounded-tile bg-paper">
@@ -99,12 +102,27 @@ export function CartDrawer() {
                 </li>
               ))}
             </ul>
+            {items.length > 1 && (
+              <details className="group mb-6 rounded-tile border border-line bg-paper px-4">
+                <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between text-sm font-semibold [&::-webkit-details-marker]:hidden">
+                  How to use these together
+                  <ChevronIcon width={16} height={16} className="transition-transform duration-200 group-open:rotate-180" />
+                </summary>
+                <div className="pb-4">
+                  <RoutinePlan slugs={items.map((i) => i.slug)} compact onNavigate={closeDrawer} />
+                </div>
+              </details>
+            )}
+            </div>
             <div className="shrink-0 border-t border-line bg-paper px-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-5">
               <div className="flex items-baseline justify-between">
                 <span className="font-semibold">Subtotal</span>
                 <span className="display text-xl tabular-nums">{money(subtotal)}</span>
               </div>
-              <p className="mt-1 text-xs text-muted">Delivery is confirmed at checkout.</p>
+              <p className="mt-1 flex justify-between text-xs text-muted">
+                <span>Courier delivery, anywhere in South Africa</span>
+                <span className="font-semibold text-ink">{SHIPPING.methods[0].price === 0 ? "Free" : money(SHIPPING.methods[0].price)}</span>
+              </p>
               <Link href="/checkout" onClick={closeDrawer} className="btn btn-primary mt-4 w-full">
                 Check out
               </Link>

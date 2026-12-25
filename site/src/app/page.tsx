@@ -26,7 +26,7 @@ const DAILY_THREE = [
   {
     when: "Morning",
     title: "Vitamin C",
-    body: "Three drops after cleansing. Helps protect against the look of daily stress and evens out tone.",
+    body: "After cleansing, on its own. Helps protect against the look of daily stress and evens out tone.",
     product: getProduct("precision-vitamin-c-20-serum")!,
   },
   {
@@ -39,7 +39,7 @@ const DAILY_THREE = [
   {
     when: "Evening",
     title: "Vitamin A",
-    body: "Renews while you sleep. Start at 3%, a few nights a week, and build up.",
+    body: "Renews while you sleep. Start at 3%, every third evening, and build up slowly.",
     product: getProduct("precision-vitamin-a-3-serum")!,
   },
 ];
@@ -55,8 +55,8 @@ const SHADES = [
 ] as const;
 
 const VITAMIN_A_PATH = [
-  { slug: "precision-vitamin-a-3-serum", step: "Vitamin A 3%", note: "Weeks 1 to 8. Two or three nights a week, building to nightly." },
-  { slug: "precision-vitamin-a-5-serum", step: "Vitamin A 5%", note: "When 3% feels easy. Most people step up after two to three months." },
+  { slug: "precision-vitamin-a-3-serum", step: "Vitamin A 3%", note: "A pea-sized amount every third evening, then every second. Finish one bottle first." },
+  { slug: "precision-vitamin-a-5-serum", step: "Vitamin A 5%", note: "Once you have finished a bottle of 3% and your skin is comfortable." },
   { slug: "transform-restoring-cream-stage-1", step: "Transform Stage 1", note: "For mature skin ready for more. Guided by our team." },
   { slug: "transform-restoring-cream-stage-2", step: "Stage 2", note: "Step up only when Stage 1 is comfortable." },
   { slug: "transform-restoring-cream-stage-3", step: "Stage 3", note: "The strongest step. Ask us before you start." },

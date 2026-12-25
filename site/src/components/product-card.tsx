@@ -7,8 +7,20 @@ import { ProductImage } from "./product-image";
 import { RangeSwatch } from "./range-swatch";
 import { AddToCartButton } from "./add-to-cart";
 
-export function ProductCard({ product, preload = false }: { product: Product; preload?: boolean }) {
-  const shade = SPF_SHADES[product.slug];
+export function ProductCard({
+  product,
+  preload = false,
+  title,
+  shades,
+}: {
+  product: Product;
+  preload?: boolean;
+  /** Overrides the display name, e.g. "Tinted SPF" for a collapsed shade family. */
+  title?: string;
+  /** When set, the card stands for a whole shade family. */
+  shades?: { slug: string; color: string }[];
+}) {
+  const shade = shades ? undefined : SPF_SHADES[product.slug];
   return (
     <article className="group relative flex flex-col">
       <Link href={`/product/${product.slug}`} className="block overflow-hidden rounded-tile outline-offset-4">
@@ -26,7 +38,7 @@ export function ProductCard({ product, preload = false }: { product: Product; pr
           <RangeSwatch range={product.range} />
           <h3 className="mt-1 text-[0.98rem] font-semibold leading-snug text-balance">
             <Link href={`/product/${product.slug}`} className="hover:text-cobalt">
-              {displayName(product)}
+              {title ?? displayName(product)}
             </Link>
           </h3>
           <p className="mt-1 flex flex-wrap items-center gap-x-2 text-sm text-muted">
@@ -34,8 +46,18 @@ export function ProductCard({ product, preload = false }: { product: Product; pr
             <span className="whitespace-nowrap font-semibold text-ink tabular-nums">{money(product.price)}</span>
             {product.size && <span className="whitespace-nowrap">{product.size}</span>}
           </p>
+          {shades && (
+            <p className="mt-1.5 flex items-center gap-1.5 text-xs text-muted">
+              <span className="flex -space-x-1">
+                {shades.map((s) => (
+                  <span key={s.slug} aria-hidden className="size-3.5 rounded-full ring-2 ring-porcelain" style={{ background: s.color }} />
+                ))}
+              </span>
+              {shades.length} shades
+            </p>
+          )}
         </div>
-        <AddToCartButton slug={product.slug} inStock={product.inStock} compact label={`Add ${displayName(product)} to cart`} className="mt-1 shrink-0" />
+        {!shades && <AddToCartButton slug={product.slug} inStock={product.inStock} compact label={`Add ${displayName(product)} to cart`} className="mt-1 shrink-0" />}
       </div>
     </article>
   );

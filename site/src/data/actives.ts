@@ -34,10 +34,10 @@ export const ACTIVES: Active[] = [
       "Supports skin's natural renewal while you sleep",
     ],
     start:
-      "Start with the 3% serum or gel cream two or three evenings a week. Build up to every evening over a month, then move to 5% when your skin is comfortable.",
+      "Start with a pea-sized amount of the 3% serum or gel cream every third evening. After one to two weeks, use it every second evening, and more often once any dryness settles. Finish a bottle of 3% before moving to 5%.",
     careful:
       "Not for use during pregnancy or breastfeeding. Some dryness or flaking in the first weeks is common; redness or stinging that doesn't settle is not. Message us.",
-    pairs: "Pairs well with hyaluronic acid and a rich moisturiser. Use SPF every morning. Keep exfoliating acids for a different night.",
+    pairs: "Pairs well with a rich moisturiser. Use SPF every morning. Use exfoliating acids on a different night, and other serums on other days.",
     timeline: "Most people notice a difference in 8 to 12 weeks.",
     products: [
       "precision-vitamin-a-3-serum",
@@ -59,9 +59,9 @@ export const ACTIVES: Active[] = [
       "Helps skin tone look more even and brighter",
       "Works alongside your SPF in the morning",
     ],
-    start: "Use 3 to 4 drops every morning after cleansing, before moisturiser and SPF. Begin with 20% and step up to 30% if you want more.",
+    start: "Use after cleansing, morning or evening, and wait 10 minutes before moisturiser. Introduce it over a week. Finish a bottle of 20% before moving to 30%.",
     careful: "Patch test first if your skin is reactive. Store away from heat and direct sun.",
-    pairs: "Pairs with SPF in the morning and vitamin A at night.",
+    pairs: "Vitamin C by day and vitamin A by night is a classic pairing. Use one serum per application, never layered.",
     timeline: "Tone looks more even in 6 to 12 weeks of daily use.",
     products: ["precision-vitamin-c-20-serum", "precision-vitamin-c-30-serum", "precision-vitamin-c-20-gel-cream"],
     image: "/images/editorial/golden-hour.jpg",
@@ -73,9 +73,9 @@ export const ACTIVES: Active[] = [
     definition:
       "Hyaluronic acid is a humectant: it draws water into the surface of the skin and holds it there. Skin looks plumper and feels more comfortable straight away, which makes it the easy companion to every stronger active.",
     does: ["Hydrates and plumps the look of fine, dry lines", "Helps skin feel comfortable while using vitamin A", "Suits every skin type, including oily and sensitive"],
-    start: "Apply to damp skin morning and evening, then seal in with moisturiser.",
+    start: "Use on its own after cleansing, once or twice a day, and wait 10 minutes before moisturiser. Vivanté serums are used one at a time, never layered.",
     careful: "Very few people react to it. In very dry air, always follow with a cream.",
-    pairs: "Pairs with everything, especially vitamin A and vitamin C.",
+    pairs: "Alternate it with your other serums rather than layering them.",
     timeline: "You feel it at once. Skin looks better hydrated within days.",
     products: ["precision-hyaluronic-acid-serum", "sublime-intensive-hydrating-cream", "resilience-rejuvenating-gel-cream"],
     image: "/images/editorial/texture-gel.jpg",

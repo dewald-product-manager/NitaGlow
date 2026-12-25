@@ -11,7 +11,7 @@ import { familyOf, getProduct, PRODUCTS, rangeOf, relatedProducts, summary } fro
 import { displayName } from "@/lib/catalog-lite";
 import { money } from "@/lib/money";
 import { SPF_SHADES } from "@/data/ranges";
-import { regimeChip, regimesUsing } from "@/data/regimes";
+import { goodFor, pricePer10ml, rampFor, stepUpNote } from "@/lib/product-guidance";
 import { SITE, VITALITY_DISCLAIMER } from "@/data/site";
 
 export function generateStaticParams() {
@@ -67,7 +67,10 @@ async function ProductView({ params }: { params: PageProps<"/product/[slug]">["p
 
   const range = rangeOf(p);
   const family = familyOf(p.slug);
-  const regimes = regimesUsing(p.slug);
+  const concerns = goodFor(p.slug);
+  const ramp = rampFor(p.slug);
+  const stepUp = stepUpNote(p);
+  const per10 = pricePer10ml(p);
   const related = relatedProducts(p);
   const isSupplement = p.range === "supplements";
 
@@ -138,7 +141,10 @@ async function ProductView({ params }: { params: PageProps<"/product/[slug]">["p
             {p.highlight && <span>{p.highlight}</span>}
             <span className="text-muted">SKU {p.sku}</span>
           </p>
-          <p className="display mt-6 text-3xl tabular-nums">{money(p.price)}</p>
+          <p className="mt-6 flex flex-wrap items-baseline gap-x-3">
+            <span className="display text-3xl tabular-nums">{money(p.price)}</span>
+            {per10 && <span className="text-sm tabular-nums text-muted">{money(per10)} per 10 ml</span>}
+          </p>
 
           {family && (
             <fieldset className="mt-8">
@@ -165,7 +171,30 @@ async function ProductView({ params }: { params: PageProps<"/product/[slug]">["p
                   );
                 })}
               </ul>
+              {family.kind === "Shade" && (
+                <p className="mt-3 text-sm text-ink-soft">
+                  Not sure which is yours?{" "}
+                  <a
+                    href={`${SITE.whatsapp}?text=${encodeURIComponent("Hi NitaGlow, please help me choose my Tinted SPF shade. I'll send a photo in daylight.")}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="link text-ink"
+                  >
+                    Send us a daylight photo on WhatsApp
+                  </a>{" "}
+                  and we&apos;ll match you.
+                </p>
+              )}
             </fieldset>
+          )}
+
+          {stepUp && (
+            <p className="mt-4 rounded-tile bg-paper px-4 py-3 text-sm text-ink-soft">
+              {stepUp.text}{" "}
+              <Link href={stepUp.href} className="link text-ink">
+                {stepUp.cta}
+              </Link>
+            </p>
           )}
 
           <div className="mt-8">
@@ -180,6 +209,7 @@ async function ProductView({ params }: { params: PageProps<"/product/[slug]">["p
               </Link>
             </li>
             <li>Pay by card, Instant EFT (PayFast) or direct bank transfer.</li>
+            <li>If your skin reacts, stop using it and WhatsApp us a photo. We&apos;ll help you adjust your routine.</li>
             <li>
               Not sure it&apos;s right for you?{" "}
               <a href={`${SITE.whatsapp}?text=${encodeURIComponent(`Hi NitaGlow, is ${p.name} right for my skin?`)}`} target="_blank" rel="noopener noreferrer" className="font-semibold text-ink underline underline-offset-4 hover:text-cobalt">
@@ -207,6 +237,25 @@ async function ProductView({ params }: { params: PageProps<"/product/[slug]">["p
 
           {p.overview && <div className="prose-copy mt-8" dangerouslySetInnerHTML={{ __html: p.overview }} />}
 
+          {ramp && (
+            <section aria-labelledby="ramp-heading" className="mt-8 rounded-tile border border-line bg-paper p-5">
+              <h2 id="ramp-heading" className="font-semibold">
+                {ramp.title}
+              </h2>
+              <ol className="relative mt-4 grid gap-4 pl-6">
+                <span aria-hidden className="absolute bottom-2 left-[0.3125rem] top-2 w-px bg-line" />
+                {ramp.steps.map((st) => (
+                  <li key={st.when} className="relative text-sm">
+                    <span aria-hidden className="absolute -left-6 top-1 size-[0.6875rem] rounded-full border-2 border-paper" style={{ background: range.color }} />
+                    <span className="block font-semibold">{st.when}</span>
+                    <span className="text-ink-soft">{st.what}</span>
+                  </li>
+                ))}
+              </ol>
+              <p className="mt-4 border-t border-line pt-3 text-sm text-ink-soft">{ramp.pause}</p>
+            </section>
+          )}
+
           <div className="mt-8 border-t border-line">
             {SECTIONS.filter(([k]) => p[k]).map(([k, label], i) => (
               <details key={k} className="group border-b border-line" open={i === 0 && !p.overview}>
@@ -222,19 +271,25 @@ async function ProductView({ params }: { params: PageProps<"/product/[slug]">["p
             ))}
           </div>
 
-          {regimes.length > 0 && (
-            <div className="mt-10">
-              <h2 className="font-semibold">Part of these routines</h2>
-              <ul className="mt-3 flex flex-wrap gap-2">
-                {regimes.map((r) => (
-                  <li key={r.id}>
-                    <Link href={`/skin-concerns?routine=${r.id}`} className="inline-flex h-10 items-center rounded-full border border-line bg-paper px-4 text-sm hover:border-ink">
-                      {r.concern}, {regimeChip(r).toLowerCase()}
+          {concerns.length > 0 && (
+            <section aria-labelledby="goodfor-heading" className="mt-10">
+              <h2 id="goodfor-heading" className="font-semibold">
+                Recommended in Vivanté routines for
+              </h2>
+              <ul className="mt-3 divide-y divide-line border-y border-line">
+                {concerns.map((c) => (
+                  <li key={c.concern}>
+                    <Link href={`/skin-concerns?routine=${c.routineId}`} className="group flex items-center justify-between gap-4 py-3">
+                      <span>
+                        <span className="block text-sm font-semibold group-hover:text-cobalt">{c.label}</span>
+                        <span className="block text-xs text-muted first-letter:uppercase">{c.skinTypes.join(", ")} skin</span>
+                      </span>
+                      <span className="text-sm text-ink-soft group-hover:text-ink">See routine</span>
                     </Link>
                   </li>
                 ))}
               </ul>
-            </div>
+            </section>
           )}
         </div>
       </div>
