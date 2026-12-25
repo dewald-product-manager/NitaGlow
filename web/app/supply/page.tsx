@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { pageMeta } from '@/lib/seo';
 import { Masthead } from '@/components/Masthead';
 import { Arrow } from '@/components/Arrow';
+import { QuoteBand } from '@/components/Band';
 import { CtaBand } from '@/components/CtaBand';
 import { EagerOnPhone } from '@/components/EagerOnPhone';
 import { PartnerMarquee } from '@/components/Partners';
@@ -54,14 +55,7 @@ export default function Page() {
           </div>
         </div>
       </section>
-      <section className="band" aria-label="Harvest">
-        <img src={asset("/assets/img/spring-onions.webp")} srcSet={`${asset("/assets/img/spring-onions-900.webp")} 1200w, ${asset("/assets/img/spring-onions.webp")} 1920w`} sizes="100vw" alt="" loading="lazy" aria-hidden="true" />
-        <div className="wrap">
-          <div className="sec-label reveal">From the net house</div>
-          <p className="q reveal">Harvested in the morning, bunched by hand, and on its way to the shelf the same day it is packed.</p>
-          <p className="by reveal">Spring onions · Okahandja</p>
-        </div>
-      </section>
+      <QuoteBand image="spring-onions.webp" aria-label="Harvest" label="From the net house" quote="Harvested in the morning, bunched by hand, and on its way to the shelf the same day it is packed." by="Spring onions · Okahandja" />
       <section className="section tint sup-who">
         <div className="wrap">
           <div className="sec-label reveal">Who we supply</div>

@@ -6,9 +6,9 @@
 @media (max-width: 860px) {
   /* ---- one card shape for every deck on the farm page: flat, a hairline, 16px radius, 16px padding */
   html body main#main#main :is(.problem-cards > .pcard, .facilities > .fac, .proof-figs > div, .unlock > li, .story-steps > .story-step, .data-figs > .card, .stepper > li, .fs-deck .fs-steps > li, .fs-deck > .fs-community) {
-    display: flex !important; flex-direction: column; align-items: stretch; gap: 0 !important; height: auto; min-height: 0 !important; padding: 16px !important; border: 1px solid rgba(224, 224, 224, 0.1) !important; border-radius: 16px !important; background: #0e0e0e !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; overflow: hidden; text-align: left;
+    display: flex !important; flex-direction: column; align-items: stretch; gap: 0 !important; height: auto; min-height: 0 !important; padding: 16px !important; border: 1px solid rgba(19, 19, 19, 0.1) !important; border-radius: 16px !important; background: #fff !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; overflow: hidden; text-align: left;
   }
-  html body main#main#main .section.navy :is(.proof-figs > div, .data-figs > .card) { border-color: rgba(255, 255, 255, 0.14) !important; background: rgba(255, 255, 255, 0.04) !important; }
+  html body main#main#main .section.navy :is(.proof-figs > div, .data-figs > .card) { border-color: rgba(14, 14, 14, 0.14) !important; background: rgba(14, 14, 14, 0.036) !important; }
   /* the pale-until-reached treatment never applies: every card is at full strength */
   html body main#main#main :is(.unlock > li, .stepper > li, .story-steps > .story-step) { opacity: 1 !important; filter: none !important; translate: none !important; }
   html body main#main#main :is(.unlock > li, .stepper > li, .story-steps > .story-step) :is(h3, p, span, .n, .no, .tl-when) { opacity: 1 !important; }
@@ -16,10 +16,6 @@
   html body main#main#main :is(.problem-cards, .facilities, .proof-figs, .unlock, .story-steps, .data-figs, .stepper, .fs-deck, .farm-photos) ~ .rail-bar { display: none !important; }
 
   /* ---- both pages: the small line over the title on a proper line height, and full contrast on the photograph bands */
-  html body main#main#main :is(#opportunity, #heads) + .band { min-height: 0 !important; padding-block: 56px !important; }
-  html body main#main#main :is(#opportunity, #heads) + .band::after { background: rgba(12, 12, 12, 0.66) !important; }
-  html body main#main#main :is(#opportunity, #heads) + .band .q { color: #fff !important; text-wrap: balance; }
-  html body main#main#main :is(#opportunity, #heads) + .band .by { margin-top: 16px !important; font: 500 14px/20px var(--font) !important; letter-spacing: 0 !important; text-transform: none !important; color: rgba(255, 255, 255, 0.86) !important; }
 
   /* ---- 01 the problem */
   html body main#main#main #problem .words.wide { font-size: 22px !important; line-height: 32px !important; max-width: none; margin: 0 !important; }
@@ -76,44 +72,40 @@
   html body main#main#main #opportunity .statement :is(span, .w, b) { opacity: 1 !important; color: inherit; }
   html body main#main#main .unlock.unlock > li { position: relative; display: grid !important; grid-template-columns: 32px minmax(0, 1fr) !important; grid-template-rows: auto 1fr; gap: 12px 12px !important; align-content: start; }
   html body main#main#main .unlock.unlock > li::before, html body main#main#main .unlock.unlock > li::after { display: none !important; }
-  html body main#main#main .unlock.unlock > li .n { grid-column: 1; align-self: start; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: #2f5d2a !important; -webkit-text-fill-color: #fff; color: #fff !important; font: 500 13px/1 var(--font) !important; }
+  html body main#main#main .unlock.unlock > li .n { grid-column: 1; align-self: start; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: #0e0e0e !important; -webkit-text-fill-color: #fff; color: #fff !important; font: 500 13px/1 var(--font) !important; }
   html body main#main#main .unlock.unlock > li > div { grid-column: 2; min-width: 0; margin: 0 !important; padding: 3px 0 0 !important; }
-  html body main#main#main .unlock.unlock > li h3 { margin: 0 !important; font: 400 20px/26px var(--serif) !important; color: #e0e0e0 !important; }
-  html body main#main#main .unlock.unlock > li .kv { margin-top: 4px !important; font: 600 12px/16px var(--font) !important; letter-spacing: 0.06em !important; color: #a9c79f !important; }
-  html body main#main#main .unlock.unlock > li > p { grid-column: 1 / -1; margin: 0 !important; max-width: none !important; font: 400 15px/24px var(--font) !important; color: #b7b7b7 !important; }
+  html body main#main#main .unlock.unlock > li h3 { margin: 0 !important; font: 400 20px/26px var(--serif) !important; color: #131313 !important; }
+  html body main#main#main .unlock.unlock > li .kv { margin-top: 4px !important; font: 600 12px/16px var(--font) !important; letter-spacing: 0.06em !important; color: #0e0e0e !important; }
+  html body main#main#main .unlock.unlock > li > p { grid-column: 1 / -1; margin: 0 !important; max-width: none !important; font: 400 15px/24px var(--font) !important; color: #4a4a4a !important; }
 
   /* ---- 06 how we grow: five steps, a photograph, the number beside its heading; no sticky stage on a phone */
   html body main#main#main #method .story-media { display: none !important; }
   html body main#main#main #method .story-wrap { display: block !important; }
   html body main#main#main .story-steps.story-steps > .story-step { display: grid !important; grid-template-columns: auto minmax(0, 1fr); gap: 0 12px !important; align-content: start; min-height: 0 !important; }
   html body main#main#main .story-step .st-inline { grid-column: 1 / -1; position: relative; display: block !important; margin: 0 0 16px !important; aspect-ratio: 16 / 10 !important; border-radius: 10px !important; box-shadow: none !important; }
-  html body main#main#main .story-step .st-inline figcaption { position: absolute; left: 12px; right: 12px; bottom: 10px; font: 500 14px/20px var(--font) !important; text-shadow: 0 1px 8px rgba(238, 238, 238, 0.6); }
+  html body main#main#main .story-step .st-inline figcaption { position: absolute; left: 12px; right: 12px; bottom: 10px; font: 500 14px/20px var(--font) !important; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6); }
   html body main#main#main .story-step .st-inline figcaption small { margin: 0 !important; font: 600 12px/16px var(--font) !important; letter-spacing: 0.06em !important; }
   html body main#main#main .story-step .st-inline::after { height: 72%; background: linear-gradient(to top, rgba(14, 14, 14, 0.92) 0, rgba(14, 14, 14, 0.86) 64px, rgba(14, 14, 14, 0) 100%) !important; }
-  html body main#main#main .story-step .no { grid-column: 1; align-self: center; display: grid !important; place-items: center; width: 32px; height: 32px; margin: 0 !important; border-radius: 8px !important; background: #2f5d2a !important; font: 500 13px/1 var(--font) !important; color: #fff !important; }
+  html body main#main#main .story-step .no { grid-column: 1; align-self: center; display: grid !important; place-items: center; width: 32px; height: 32px; margin: 0 !important; border-radius: 8px !important; background: #0e0e0e !important; font: 500 13px/1 var(--font) !important; color: #fff !important; }
   html body main#main#main .story-step .no::after { display: none !important; }
   html body main#main#main .story-step h3 { grid-column: 2; align-self: center; margin: 0 !important; font: 400 22px/28px var(--serif) !important; }
-  html body main#main#main .story-step p { grid-column: 1 / -1; margin: 12px 0 0 !important; max-width: none !important; font: 400 15px/24px var(--font) !important; color: #b7b7b7 !important; }
+  html body main#main#main .story-step p { grid-column: 1 / -1; margin: 12px 0 0 !important; max-width: none !important; font: 400 15px/24px var(--font) !important; color: #4a4a4a !important; }
 
   /* ---- 07 the fish: a short banner with a darker shade behind the words, then three steps and the community card as one deck */
   html body main#main#main #fish.fs-sec { padding-top: 0 !important; padding-bottom: 44px !important; }
-  html body main#main#main #fish .fs-lead { min-height: 0 !important; display: block; padding: 44px 0 32px !important; }
-  html body main#main#main #fish .fs-lead::after { background: rgba(10, 14, 10, 0.76) !important; }
-  html body main#main#main #fish .fs-lead-in h2 { max-width: none; font-size: clamp(30px, 9vw, 40px) !important; line-height: 1.08 !important; }
-  html body main#main#main #fish .fs-lead-in .lead { margin-top: 16px !important; font: 400 16px/26px var(--serif) !important; color: #fff !important; }
   html body main#main#main #fish .fs-deck { margin-top: 28px !important; }
   html body main#main#main .fs-deck .fs-steps { display: contents !important; margin: 0 !important; padding: 0 !important; }
   html body main#main#main .fs-deck .fs-steps > li .fs-ph { aspect-ratio: 16 / 10 !important; margin: 0 0 16px !important; border-radius: 10px !important; box-shadow: none !important; }
-  html body main#main#main .fs-deck .fs-k { display: flex !important; align-items: center; min-height: 32px; gap: 10px; font: 600 12px/16px var(--font) !important; letter-spacing: 0.06em !important; color: #a9c79f; }
-  html body main#main#main .fs-deck .fs-k b { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px !important; background: #2f5d2a !important; color: #fff !important; font: 500 13px/1 var(--font) !important; }
+  html body main#main#main .fs-deck .fs-k { display: flex !important; align-items: center; min-height: 32px; gap: 10px; font: 600 12px/16px var(--font) !important; letter-spacing: 0.06em !important; color: #0e0e0e; }
+  html body main#main#main .fs-deck .fs-k b { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px !important; background: #0e0e0e !important; color: #0e0e0e !important; font: 500 13px/1 var(--font) !important; }
   html body main#main#main .fs-deck .fs-steps > li h3 { margin: 12px 0 8px !important; font: 400 20px/26px var(--serif) !important; }
-  html body main#main#main .fs-deck .fs-steps > li p { margin: 0 !important; font: 400 15px/24px var(--font) !important; color: #b7b7b7; }
-  html body main#main#main .fs-deck.fs-deck.fs-deck > .fs-community { display: flex !important; background: #131313 !important; border-color: rgba(255, 255, 255, 0.14) !important; color: #fff; }
+  html body main#main#main .fs-deck .fs-steps > li p { margin: 0 !important; font: 400 15px/24px var(--font) !important; color: #4a4a4a; }
+  html body main#main#main .fs-deck.fs-deck.fs-deck > .fs-community { display: flex !important; background: #131313 !important; border-color: rgba(14, 14, 14, 0.126) !important; color: #0e0e0e; }
   html body main#main#main .fs-deck.fs-deck.fs-deck > .fs-community > figure { aspect-ratio: 16 / 10 !important; margin: 0 0 16px !important; border-radius: 10px !important; }
   html body main#main#main .fs-deck.fs-deck.fs-deck > .fs-community > div { padding: 0 !important; }
-  html body main#main#main .fs-deck.fs-deck.fs-deck > .fs-community .fs-k { color: #a9c79f; }
+  html body main#main#main .fs-deck.fs-deck.fs-deck > .fs-community .fs-k { color: #0e0e0e; }
   html body main#main#main .fs-deck.fs-deck.fs-deck > .fs-community h3 { margin: 12px 0 8px !important; font: 400 22px/28px var(--serif) !important; }
-  html body main#main#main .fs-deck.fs-deck.fs-deck > .fs-community p { margin: 0 !important; font: 400 15px/24px var(--font) !important; color: rgba(255, 255, 255, 0.86) !important; }
+  html body main#main#main .fs-deck.fs-deck.fs-deck > .fs-community p { margin: 0 !important; font: 400 15px/24px var(--font) !important; color: rgba(14, 14, 14, 0.86) !important; }
 
   /* ---- 08 run on data: the heading, a photograph cropped to keep the batch label and the grower, then the three figures */
   html body main#main#main #data .dt-grid { display: flex !important; flex-direction: column; align-items: stretch !important; gap: 0 !important; }
@@ -133,19 +125,19 @@
   /* ---- 09 what it took: four steps as cards at full strength, no winding line */
   html body main#main#main .stepper > li::before, html body main#main#main .stepper > li::after { display: none !important; }
   html body main#main#main .stepper > li { position: relative; opacity: 1 !important; }
-  html body main#main#main .stepper > li .tl-when { display: block; margin: 0 0 12px !important; font: 600 12px/16px var(--font) !important; letter-spacing: 0.06em !important; text-transform: none !important; color: #a9c79f !important; }
-  html body main#main#main .stepper > li h3 { margin: 0 0 8px !important; font: 400 20px/26px var(--serif) !important; color: #e0e0e0 !important; }
-  html body main#main#main .stepper > li p { margin: 0 !important; font: 400 15px/24px var(--font) !important; color: #b7b7b7 !important; }
+  html body main#main#main .stepper > li .tl-when { display: block; margin: 0 0 12px !important; font: 600 12px/16px var(--font) !important; letter-spacing: 0.06em !important; text-transform: none !important; color: #0e0e0e !important; }
+  html body main#main#main .stepper > li h3 { margin: 0 0 8px !important; font: 400 20px/26px var(--serif) !important; color: #131313 !important; }
+  html body main#main#main .stepper > li p { margin: 0 !important; font: 400 15px/24px var(--font) !important; color: #4a4a4a !important; }
   html body main#main#main #record .p-head { margin-bottom: 0 !important; }
 
   /* ---- 10 certified: two compact cards, stacked (two cards do not need a row to swipe) */
   html body main#main#main #record .certs.rail { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: 12px !important; width: auto !important; margin: 16px 0 0 !important; padding: 0 !important; overflow: visible !important; -webkit-mask: none !important; mask: none !important; }
   html body main#main#main #record .certs.rail ~ .rail-bar { display: none !important; }
-  html body main#main#main #record .certs > .cert { flex: none !important; width: auto !important; display: flex !important; align-items: flex-start; gap: 12px !important; padding: 16px !important; border: 1px solid rgba(224, 224, 224, 0.1) !important; border-radius: 16px !important; background: #0e0e0e !important; box-shadow: none !important; }
+  html body main#main#main #record .certs > .cert { flex: none !important; width: auto !important; display: flex !important; align-items: flex-start; gap: 12px !important; padding: 16px !important; border: 1px solid rgba(19, 19, 19, 0.1) !important; border-radius: 16px !important; background: #fff !important; box-shadow: none !important; }
   html body main#main#main #record .certs .ico-chip { width: 40px !important; height: 40px !important; margin: 0 !important; }
   html body main#main#main #record .certs .ico-chip .ico { width: 32px !important; height: 32px !important; }
   html body main#main#main #record .certs h3 { margin: 0 0 4px !important; font: 400 20px/26px var(--serif) !important; }
-  html body main#main#main #record .certs p { margin: 0 !important; font: 400 15px/24px var(--font) !important; color: #b7b7b7; }
+  html body main#main#main #record .certs p { margin: 0 !important; font: 400 15px/24px var(--font) !important; color: #4a4a4a; }
 
   /* ---- photographs: one deck, a caption under a soft shade */
   html body main#main#main :is(.farm-photos, .prod-grid, .pack-photos) { margin-top: 24px !important; }
@@ -184,33 +176,33 @@
   html body main#main#main .varieties > figure.photo { aspect-ratio: auto !important; height: auto !important; overflow: visible !important; background: none !important; box-shadow: none !important; border-radius: 0 !important; }
   html body main#main#main .varieties > figure.photo:has(figcaption)::after, html body main#main#main .varieties > figure.photo::before, html body main#main#main .varieties figcaption::before { display: none !important; content: none !important; background: none !important; }
   html body main#main#main .varieties > figure.photo img { position: static !important; width: 100% !important; height: auto !important; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 12px !important; transform: none !important; }
-  html body main#main#main .varieties > figure.photo figcaption { position: static !important; padding: 8px 0 0 !important; font: 500 14px/20px var(--font) !important; letter-spacing: 0 !important; text-transform: none !important; color: #e0e0e0 !important; background: none !important; text-shadow: none !important; }
+  html body main#main#main .varieties > figure.photo figcaption { position: static !important; padding: 8px 0 0 !important; font: 500 14px/20px var(--font) !important; letter-spacing: 0 !important; text-transform: none !important; color: #131313 !important; background: none !important; text-shadow: none !important; }
 
   /* what we grow: five lines, one card each; the pack pictures are a short wrapping grid inside the card */
   html body main#main#main .lines-garden { padding-block: 44px !important; }
   html body main#main#main .lines-garden h2 { margin-bottom: 0 !important; }
   html body main#main#main .lines-garden .rg-range { margin-top: 24px !important; }
-  html body main#main#main .lines-garden .rg-range > .rg-row { display: grid !important; grid-template-columns: 40px minmax(0, 1fr) !important; grid-template-rows: auto auto auto 1fr auto auto; gap: 0 12px !important; align-content: stretch; padding: 16px !important; border: 1px solid rgba(255, 255, 255, 0.14) !important; border-radius: 16px !important; background: #131313 !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; overflow: hidden; color: #fff; }
+  html body main#main#main .lines-garden .rg-range > .rg-row { display: grid !important; grid-template-columns: 40px minmax(0, 1fr) !important; grid-template-rows: auto auto auto 1fr auto auto; gap: 0 12px !important; align-content: stretch; padding: 16px !important; border: 1px solid rgba(14, 14, 14, 0.14) !important; border-radius: 16px !important; background: #f4ede1 !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; overflow: hidden; color: #0e0e0e; }
   html body main#main#main .lines-garden .rg-row > .rg-head { display: contents !important; }
   html body main#main#main .lines-garden .rg-row .rg-head :is(h3, p, .rg-ico, .rg-fold) { text-shadow: none !important; }
-  html body main#main#main .lines-garden .rg-row .rg-ico { order: 1; grid-column: 1; align-self: center; display: grid; place-items: center; width: 40px; height: 40px; margin: 0 !important; border-radius: 10px; background: #0e0e0e; color: #e0e0e0 !important; }
-  html body main#main#main .lines-garden .rg-row .rg-ico svg { width: 32px !important; height: 32px !important; filter: none !important; opacity: 1 !important; color: #e0e0e0; }
-  html body main#main#main .lines-garden .rg-row .rg-head h3 { order: 2; grid-column: 2; align-self: center; margin: 0 !important; font: 400 22px/28px var(--serif) !important; letter-spacing: -0.01em !important; color: #fff !important; }
-  html body main#main#main .lines-garden .rg-row .rg-pack { order: 3; grid-column: 1 / -1; margin: 6px 0 0 !important; font: 600 13px/18px var(--font) !important; letter-spacing: 0 !important; color: #a9c79f !important; }
-  html body main#main#main .lines-garden .rg-row .rg-note { order: 4; grid-column: 1 / -1; margin: 4px 0 0 !important; font: 400 15px/22px var(--font) !important; color: rgba(255, 255, 255, 0.86) !important; }
+  html body main#main#main .lines-garden .rg-row .rg-ico { order: 1; grid-column: 1; align-self: center; display: grid; place-items: center; width: 40px; height: 40px; margin: 0 !important; background: none; color: #0e0e0e !important; }
+  html body main#main#main .lines-garden .rg-row .rg-ico svg { width: 32px !important; height: 32px !important; filter: none !important; opacity: 1 !important; color: #0e0e0e; }
+  html body main#main#main .lines-garden .rg-row .rg-head h3 { order: 2; grid-column: 2; align-self: center; margin: 0 !important; font: 400 22px/28px var(--serif) !important; letter-spacing: -0.01em !important; color: #0e0e0e !important; }
+  html body main#main#main .lines-garden .rg-row .rg-pack { order: 3; grid-column: 1 / -1; margin: 6px 0 0 !important; font: 600 13px/18px var(--font) !important; letter-spacing: 0 !important; color: #0e0e0e !important; }
+  html body main#main#main .lines-garden .rg-row .rg-note { order: 4; grid-column: 1 / -1; margin: 4px 0 0 !important; font: 400 15px/22px var(--font) !important; color: rgba(14, 14, 14, 0.86) !important; }
   html body main#main#main .lines-garden .rg-row .rg-body { order: 5; grid-column: 1 / -1; align-self: stretch; display: flex !important; flex-direction: column; min-width: 0; margin-top: 12px; }
-  html body main#main#main .lines-garden .rg-row .rg-fold { order: 6; grid-column: 1 / -1; align-self: end; margin-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.14); }
-  html body main#main#main .lines-garden .rg-row .rg-src { order: 7; display: block !important; grid-column: 1 / -1; margin: 4px 0 0 !important; font: 400 12px/18px var(--font) !important; color: rgba(255, 255, 255, 0.72) !important; }
-  html body main#main#main .lines-garden .rg-row .rg-src span { display: inline; margin-right: 6px; font: 600 12px/18px var(--font) !important; letter-spacing: 0 !important; text-transform: none !important; color: #a9c79f !important; }
-  html body main#main#main .lines-garden .rg-row .rg-src a { display: inline !important; margin: 0 !important; padding: 0 !important; background: none !important; color: #fff; text-decoration: underline; text-underline-offset: 2px; text-decoration-color: rgba(255, 255, 255, 0.4); overflow-wrap: anywhere; }
+  html body main#main#main .lines-garden .rg-row .rg-fold { order: 6; grid-column: 1 / -1; align-self: end; margin-top: 8px; border-top: 1px solid rgba(14, 14, 14, 0.14); }
+  html body main#main#main .lines-garden .rg-row .rg-src { order: 7; display: block !important; grid-column: 1 / -1; margin: 4px 0 0 !important; font: 400 12px/18px var(--font) !important; color: rgba(14, 14, 14, 0.72) !important; }
+  html body main#main#main .lines-garden .rg-row .rg-src span { display: inline; margin-right: 6px; font: 600 12px/18px var(--font) !important; letter-spacing: 0 !important; text-transform: none !important; color: #0e0e0e !important; }
+  html body main#main#main .lines-garden .rg-row .rg-src a { display: inline !important; margin: 0 !important; padding: 0 !important; background: none !important; color: #0e0e0e; text-decoration: underline; text-underline-offset: 2px; text-decoration-color: rgba(14, 14, 14, 0.4); overflow-wrap: anywhere; }
 
   /* the folded passage: a full-height row to open it, the words in the serif once open */
-  html body main#main#main .rg-fold > summary { display: flex; align-items: center; justify-content: space-between; min-height: 44px; cursor: pointer; list-style: none; font: 500 14px/20px var(--font); color: #fff; -webkit-tap-highlight-color: transparent; }
+  html body main#main#main .rg-fold > summary { display: flex; align-items: center; justify-content: space-between; min-height: 44px; cursor: pointer; list-style: none; font: 500 14px/20px var(--font); color: #0e0e0e; -webkit-tap-highlight-color: transparent; }
   html body main#main#main .rg-fold > summary::-webkit-details-marker { display: none; }
   html body main#main#main .rg-fold > summary::after { content: ""; width: 8px; height: 8px; margin-right: 4px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; rotate: 45deg; translate: 0 -2px; transition: rotate .25s ease, translate .25s ease; }
   html body main#main#main .rg-fold[open] > summary::after { rotate: -135deg; translate: 0 2px; }
-  html body main#main#main .rg-fold > summary:focus-visible { outline: 2px solid #a9c79f; outline-offset: -2px; border-radius: 8px; }
-  html body main#main#main .lines-garden .rg-row .rg-fold .rg-why { margin: 0 0 12px !important; padding: 0 !important; border: 0 !important; font: 400 15px/22px var(--font) !important; color: rgba(255, 255, 255, 0.86) !important; }
+  html body main#main#main .rg-fold > summary:focus-visible { outline: 2px solid #0e0e0e; outline-offset: -2px; border-radius: 8px; }
+  html body main#main#main .lines-garden .rg-row .rg-fold .rg-why { margin: 0 0 12px !important; padding: 0 !important; border: 0 !important; font: 400 15px/22px var(--font) !important; color: rgba(14, 14, 14, 0.86) !important; }
 
   /* the pictures take whatever height the card has left, so a line with two packs fills its card as well as one with eight */
   html body main#main#main .lines-garden .rg-tiles { flex: 1 1 auto; display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; grid-auto-rows: minmax(52px, 1fr) auto; gap: 6px 8px !important; margin: 0 !important; padding: 0 !important; overflow: visible !important; -webkit-mask: none !important; mask: none !important; scroll-snap-type: none !important; }
@@ -218,13 +210,13 @@
   html body main#main#main .lines-garden .rg-tiles > :first-child:nth-last-child(3), html body main#main#main .lines-garden .rg-tiles > :only-child { grid-column: 1 / -1; }
   html body main#main#main .lines-garden .rg-tiles ~ .rail-bar { display: none !important; }
   html body main#main#main .lines-garden .rg-tile { display: grid !important; grid-template-rows: subgrid; grid-row: span 2; flex: none !important; width: auto !important; min-width: 0; margin: 0 !important; overflow: visible !important; border-radius: 0 !important; }
-  html body main#main#main .lines-garden .rg-tile .rg-ph { position: relative; display: block; aspect-ratio: auto !important; height: auto !important; min-height: 52px; overflow: hidden; border-radius: 10px !important; background: #151515; box-shadow: none !important; translate: none !important; }
+  html body main#main#main .lines-garden .rg-tile .rg-ph { position: relative; display: block; aspect-ratio: auto !important; height: auto !important; min-height: 52px; overflow: hidden; border-radius: 10px !important; background: #f4ede1; box-shadow: none !important; translate: none !important; }
   html body main#main#main .lines-garden .rg-tile .rg-ph img { position: absolute; inset: 0; display: block; width: 100%; height: 100% !important; object-fit: cover; border-radius: 0 !important; transform: none !important; }
-  html body main#main#main .lines-garden .rg-tile figcaption { margin: 0 0 4px !important; font: 500 12px/16px var(--font) !important; letter-spacing: 0 !important; color: rgba(255, 255, 255, 0.92) !important; text-shadow: none !important; overflow-wrap: normal; hyphens: none; text-wrap: wrap; }
-  html body main#main#main .lines-garden .rg-more { margin: 8px 0 0 !important; padding: 8px 0 0 !important; border-top: 1px solid rgba(255, 255, 255, 0.14) !important; }
-  html body main#main#main .lines-garden .rg-more span { font: 600 12px/16px var(--font) !important; letter-spacing: 0.06em !important; text-transform: none !important; color: #a9c79f !important; text-shadow: none !important; }
+  html body main#main#main .lines-garden .rg-tile figcaption { margin: 0 0 4px !important; font: 500 12px/16px var(--font) !important; letter-spacing: 0 !important; color: rgba(14, 14, 14, 0.78) !important; text-shadow: none !important; overflow-wrap: normal; hyphens: none; text-wrap: wrap; }
+  html body main#main#main .lines-garden .rg-more { margin: 8px 0 0 !important; padding: 8px 0 0 !important; border-top: 1px solid rgba(14, 14, 14, 0.14) !important; }
+  html body main#main#main .lines-garden .rg-more span { font: 600 12px/16px var(--font) !important; letter-spacing: 0.06em !important; text-transform: none !important; color: #0e0e0e !important; text-shadow: none !important; }
   html body main#main#main .lines-garden .rg-list { display: flex !important; flex-wrap: wrap; gap: 0 14px !important; margin: 4px 0 0 !important; padding: 0 !important; list-style: none; }
-  html body main#main#main .lines-garden .rg-list li { display: block !important; width: auto !important; padding: 0 !important; white-space: nowrap; font: 400 13px/22px var(--font) !important; color: rgba(255, 255, 255, 0.92) !important; text-shadow: none !important; transform: none !important; }
+  html body main#main#main .lines-garden .rg-list li { display: block !important; width: auto !important; padding: 0 !important; white-space: nowrap; font: 400 13px/22px var(--font) !important; color: rgba(14, 14, 14, 0.92) !important; text-shadow: none !important; transform: none !important; }
   html body main#main#main .lines-garden .rg-list li::before { display: none !important; }
 
   /* the pack on the shelf: three photographs, one deck */

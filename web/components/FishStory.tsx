@@ -1,9 +1,10 @@
 import { asset } from '@/lib/site';
+import { Band } from './Band';
 
-/* The fish, as part of the project: the tilapia carry the nutrients the greens grow on, and once they reach maturity they
+/* The fish, as part of the project: the tilapia provide the nutrient base the greens grow on, and once they reach maturity they
    become fresh food for the people around the farm. Wording kept to what the farm does; no figures are claimed here. */
 const STEPS = [
-  { img: 'tilapia-underwater', k: 'In the tanks', h: 'The engine of the system', p: 'Tilapia grow in recirculating water. What they give off is turned by bacteria into the nitrate the lettuce and herbs feed on, so the fish feed the farm.' },
+  { img: 'tilapia-underwater', k: 'In the tanks', h: 'The engine of the system', p: 'Tilapia grow in recirculating water and provide the nutrient base. We measure the water, add precisely what each crop stage needs, and recirculate it. The plants clean the water for the fish.' },
   { img: 'team-fish', w: [540, 900], pos: '50% 42%', k: 'At maturity', h: 'Grown, then harvested by hand', p: 'When the fish reach maturity they are taken from the tanks by the people who raised them.' },
   { img: 'tilapia-kitchen', k: 'On local tables', h: 'Fresh fish, close to home', p: 'Mature tilapia become a food source for the local community: fresh protein from a farm a short drive away.' },
 ];
@@ -11,14 +12,11 @@ const STEPS = [
 export function FishStory() {
   return (
     <section className="section fs-sec" id="fish">
-      <div className="fs-lead">
-        <img src={asset('/assets/img/tilapia-surface.webp')} srcSet={`${asset('/assets/img/tilapia-surface-900.webp')} 1200w, ${asset('/assets/img/tilapia-surface.webp')} 2400w`} sizes="100vw" alt="Tilapia rising to the surface of a tank" loading="lazy" decoding="async" />
-        <div className="wrap fs-lead-in">
-          <div className="sec-label reveal">The fish</div>
-          <h2 className="reveal">The fish feed the farm, <em>then the community.</em></h2>
-          <p className="lead reveal" style={{ '--d': '.08s' } as React.CSSProperties}>Tilapia are at the heart of the Okahandja system. Their water carries the nutrients the greens grow on, and when they reach maturity they become a source of fresh, local food for the people around the farm.</p>
-        </div>
-      </div>
+      <Band as="div" image="tilapia-surface.webp" alt="Tilapia rising to the surface of a tank">
+        <div className="sec-label reveal">The fish</div>
+        <h2 className="reveal">The nutrient base of the farm, <em>then food for the community.</em></h2>
+        <p className="lead reveal">Tilapia are at the heart of the Okahandja system. They provide the nutrient base the greens grow on, and when they reach maturity they become a source of fresh, local food for the people around the farm.</p>
+      </Band>
       <div className="wrap">
         <div className="fs-deck" data-deck="" data-deck-label="The fish, from the tanks to local tables">
         <ol className="fs-steps" data-deck-flat="">

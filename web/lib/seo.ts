@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
-import { asset, siteUrl } from './site';
+import { asset, icon, siteUrl } from './site';
 
-/** The share image: the Okahandja farm from the air, with the Oribi lockup. */
-const OG_IMAGE = '/assets/img/og-oribi.jpg';
+/** The share image: the Okahandja farm from the air, above the Oribi wordmark. The one before it (og-oribi.jpg) stays for links already shared. */
+const OG_IMAGE = '/assets/img/og-oribi-2026.jpg';
 
 /**
  * One way to describe a page to search engines and link previews: its canonical address, title and description, and
@@ -39,7 +39,7 @@ export function organisationGraph() {
         name: 'Oribi',
         alternateName: 'Oribi Namibia',
         url: root,
-        logo: { '@type': 'ImageObject', url: new URL(asset('/assets/img/app-icon-512.png'), siteUrl).toString(), width: 512, height: 512 },
+        logo: { '@type': 'ImageObject', url: new URL(icon('app-icon-512.png'), siteUrl).toString(), width: 512, height: 512 },
         image: new URL(asset(OG_IMAGE), siteUrl).toString(),
         description:
           'A collective of investors and operators that builds and operates food production and processing in Namibia that replaces imports, and is building the next projects across Southern Africa.',

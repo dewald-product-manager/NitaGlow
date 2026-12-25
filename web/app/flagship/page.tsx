@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { pageMeta } from '@/lib/seo';
 import { Masthead } from '@/components/Masthead';
+import { QuoteBand } from '@/components/Band';
 import { CtaBand } from '@/components/CtaBand';
 import Link from 'next/link';
 import { Arrow } from '@/components/Arrow';
@@ -18,7 +19,7 @@ import { WaterLoop } from '@/components/mobile/WaterLoop';
 export const metadata: Metadata = pageMeta({
   path: '/flagship',
   title: "The Okahandja farm: an import gap, closed | Oribi",
-  description: "Namibia imported most of its lettuce and herbs. The Okahandja farm grows them locally: 9,800 m\u00b2 under cover, with a hatchery, greenhouse, net house and high-care packhouse on one off-grid site.",
+  description: "Namibia imported most of its lettuce and herbs. The Okahandja farm grows them locally: 9,500 m\u00b2 under cover, with a hatchery, greenhouse, net house and high-care packhouse on one off-grid site.",
 });
 
 export default function Page() {
@@ -28,7 +29,7 @@ export default function Page() {
         photo="bays"
         label="The Okahandja farm · Operating since late 2023"
         title={<>A market gap, <em>filled.</em></>}
-        lede={<>A farm 70&nbsp;km north of Windhoek that grows, at home, the lettuce and herbs Namibia used to import: one of the largest aquaponics facilities in Africa, with 9,800&nbsp;m² under cover and six independent growing systems.</>}
+        lede={<>A farm 70&nbsp;km north of Windhoek that grows, at home, the lettuce and herbs Namibia used to import: one of the largest commercial aquaponics facilities in Africa, with 9,500&nbsp;m² under cover and six independent growing systems.</>}
         actions={<><Link className="btn btn-primary" href="/contact?as=investor#enquiry">Arrange a visit <Arrow /></Link> <Link className="btn btn-ghost" href="/supply">For buyers</Link></>}
       />
       <nav className="subnav" aria-label="On this page">
@@ -86,7 +87,7 @@ export default function Page() {
           <div className="map reveal-img" style={{ marginTop: "48px" }}>
             <img src={asset("/assets/img/farm-illustration.webp")} alt="Illustration of the Okahandja farm from the air, with its greenhouse, net house, water storage, packhouse, seedling house and solar field marked" width={1912} height={823} loading="lazy" />
             <div className="hot hot-reverse" style={{ left: "64.6%", top: "50%" }}><b></b><span>Aquaponic greenhouse, 5,000&nbsp;m²</span></div>
-            <div className="hot" style={{ left: "43.7%", top: "30.5%" }}><b></b><span>Net house, 4,800&nbsp;m²</span></div>
+            <div className="hot" style={{ left: "43.7%", top: "30.5%" }}><b></b><span>Net house, 4,500&nbsp;m²</span></div>
             <div className="hot" style={{ left: "54.6%", top: "36.8%" }}><b></b><span>Water storage under net</span></div>
             <div className="hot" style={{ left: "41.8%", top: "43%" }}><b></b><span>Packhouse</span></div>
             <div className="hot" style={{ left: "38.3%", top: "71.5%" }}><b></b><span>Seedling house</span></div>
@@ -115,7 +116,7 @@ export default function Page() {
               <div className="fac-top"><span className="ico-chip"><Icon name="net" /></span><span className="fac-no">04</span></div>
               <h3>Net house</h3>
               <p>Soil beds for herbs and leaf crops that prefer soil, such as rocket and baby spinach.</p>
-              <span className="fac-spec">4,800&nbsp;m²</span>
+              <span className="fac-spec">4,500&nbsp;m²</span>
             </div>
             <div className="card fac reveal" style={{ "--d": ".08s" }}>
               <div className="fac-top"><span className="ico-chip"><Icon name="pack" /></span><span className="fac-no">05</span></div>
@@ -158,7 +159,7 @@ export default function Page() {
             <div className="reveal" style={{ "--d": ".24s" }}>
               <div className="stat-viz" style={{ "--ww": "84px" }}><Waffle size="sm" on={35} total={35} cols={7} onLabel="Jobs" /></div>
               <div className="stat-big"><span data-count="35">35</span></div>
-              <p className="muted">jobs, most of them permanent.</p>
+              <p className="muted">jobs, 22 of them permanent.</p>
             </div>
           </div>
         </div>
@@ -172,7 +173,7 @@ export default function Page() {
           </div>
           <Rows name="unlock" items={[
             { t: 'For investors', s: 'An operating asset', body: <p>An operating asset with a record that can be verified on site, and a playbook that can be repeated rather than reinvented. Project detail is shared under a non-disclosure agreement, and participation is by conversation and subject to documentation.</p> },
-            { t: 'For the local economy', s: 'Value that stays', body: <p>Skilled jobs, local procurement and import substitution: 35 jobs, most of them permanent, and value kept in Namibia instead of leaving the country with every truckload.</p> },
+            { t: 'For the local economy', s: 'Value that stays', body: <p>Skilled jobs, local procurement and import substitution: 35 jobs, 22 of them permanent, and value kept in Namibia instead of leaving the country with every truckload.</p> },
             { t: 'For retailers and food service', s: 'A supplier you can plan around', body: <p>A local grower that can hold a weekly programme to a fixed specification, shorten the chain from days to hours, and put fresher product on the shelf at a lower landed cost.</p> },
             { t: 'For the next project', s: 'The method travels', body: <p>The same reasoning applies beyond salad and beyond primary farming, into processing. What was learned here about water, nutrients, data and food safety is what the next project starts with. Potato processing is in development.</p> },
           ]} />
@@ -191,7 +192,7 @@ export default function Page() {
                 <h3>For the local economy</h3>
                 <span className="kv">Value that stays</span>
               </div>
-              <p>Skilled jobs, local procurement and import substitution: 35 jobs, most of them permanent, and value kept in Namibia instead of leaving the country with every truckload.</p>
+              <p>Skilled jobs, local procurement and import substitution: 35 jobs, 22 of them permanent, and value kept in Namibia instead of leaving the country with every truckload.</p>
             </li>
             <li className="reveal" style={{ "--d": ".12s" }}>
               <span className="n">03</span>
@@ -212,14 +213,7 @@ export default function Page() {
           </ol>
         </div>
       </section>
-      <section className="band" aria-label="Produce detail">
-        <img src={asset("/assets/img/tex-lettuce-frill.webp")} alt="" loading="lazy" aria-hidden="true" />
-        <div className="wrap">
-          <div className="sec-label reveal">The product</div>
-          <p className="q reveal" style={{ "--d": ".06s" }}>Quality rose as the price came down. That is the part the market noticed.</p>
-          <p className="by reveal" style={{ "--d": ".12s" }}>Fancy lettuce, Namibia, since late 2023 · Oribi estimate</p>
-        </div>
-      </section>
+      <QuoteBand className="ph-hide" image="tex-lettuce-frill.webp" aria-label="Produce detail" label="The product" quote="Quality rose as the price came down. That is the part the market noticed." by="Fancy lettuce, Namibia, since late 2023 · Oribi estimate" />
       <section className="section story" id="method">
         <div className="wrap">
           <div className="sec-label reveal">How we grow</div>
@@ -293,7 +287,7 @@ export default function Page() {
         <div className="wrap">
           <div className="dt-grid">
           <figure className="dt-photo reveal-img">
-            <img src={asset("/assets/img/batch-portrait-900.webp")} srcSet={`${asset("/assets/img/batch-portrait-900.webp")} 800w, ${asset("/assets/img/batch-portrait.webp")} 1400w`} sizes="(max-width: 860px) 100vw, 40vw" alt="A grower kneeling at a seedling bed beside a batch label" width={1400} height={2100} loading="lazy" decoding="async" />
+            <span className="ph"><img src={asset("/assets/img/batch-portrait-900.webp")} srcSet={`${asset("/assets/img/batch-portrait-900.webp")} 800w, ${asset("/assets/img/batch-portrait.webp")} 1400w`} sizes="(max-width: 860px) 100vw, 40vw" alt="A grower kneeling at a seedling bed beside a batch label" width={1400} height={2100} loading="lazy" decoding="async" /></span>
             <figcaption>A batch label at the seedling bed</figcaption>
           </figure>
           <div className="dt-body">

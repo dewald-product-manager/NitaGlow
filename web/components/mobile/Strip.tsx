@@ -1,6 +1,7 @@
 import { asset } from '@/lib/site';
 
-/** Phones only. Two rows of photographs that slide past each other as the page moves. */
+/** Two rows of photographs that slide past each other as the page moves, in place of the still set after them (styles/mobile/show.css, styles/motion.css).
+    A wide window whose browser cannot tie movement to the scroll, or whose reader wants less motion, keeps the still set. */
 export function Strip({ rows }: { rows: [string, string][][] }) {
   return (
     <div className="mx mx-strip">

@@ -19,7 +19,7 @@ export function Distance({ children }: { children?: React.ReactNode }) {
         <header className="dm-head">
           <span className="dm-eyebrow">Global food supply</span>
           <h3>From a Namibian farm to <em>a city shelf.</em></h3>
-          <p>How a short drive from Okahandja is growing one of Africa’s largest aquaponics harvests.</p>
+          <p>Lettuce and herbs grown a short drive from the Windhoek shelf.</p>
         </header>
         <div className="dm-body">
           <span className="k">To a Windhoek shelf</span>

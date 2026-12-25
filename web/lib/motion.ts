@@ -230,16 +230,6 @@ export function initMotion(reduce: boolean): Cleanup {
     io.observe(t);
     off.push(() => { io.disconnect(); t.classList.remove('tl-anim', 'go'); marks.forEach((m) => m.style.removeProperty('--td')); });
   });
-  /* steps in a row: a line runs along the top rule with the scroll and each step lights as the line reaches it */
-  all('[data-steps]').forEach((l) => {
-    const steps = all(':scope > li', l), n = Math.max(1, steps.length);
-    l.classList.add('live');
-    add(l, (r, vh) => clamp((vh * 0.84 - r.top) / (vh * 0.46), 0, 1), (p) => {
-      l.style.setProperty('--sp', p.toFixed(4));
-      steps.forEach((st, i) => st.classList.toggle('on', p >= i / n + 0.02));
-    });
-    off.push(() => { l.classList.remove('live'); l.style.removeProperty('--sp'); steps.forEach((st) => st.classList.remove('on')); });
-  });
   all('[data-scrub]').forEach((s) => {
     const pts = all('.s-pt', s);
     s.classList.add('live');
@@ -297,13 +287,6 @@ export function initMotion(reduce: boolean): Cleanup {
     list.classList.add('drawer');
     items.forEach((li, i) => add(li, enter(0.7), (p) => li.style.setProperty('--rk', smooth(0.05 + (i % 3) * 0.12, 0.75 + (i % 3) * 0.12, p).toFixed(4))));
     off.push(() => { list.classList.remove('drawer'); items.forEach((li) => li.style.removeProperty('--rk')); });
-  });
-
-  /* the next-step band: the water behind drifts with the scroll, the copy and the glass rise into place */
-  calm('.cta-full').forEach((b) => {
-    b.classList.add('live');
-    add(b, enter(0.35), (p) => b.style.setProperty('--cv', smooth(0, 1, p).toFixed(4)));
-    off.push(() => { b.classList.remove('live'); b.style.removeProperty('--cv'); });
   });
 
   /* Partner with us: the portfolio cards tilt up out of the page one after another; the picker panel slides in */

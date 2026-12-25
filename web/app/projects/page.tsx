@@ -53,7 +53,7 @@ export default function Page() {
               <div className="pj-body">
                 <span className="pj-stage on"><i aria-hidden="true" />Operating since 2023</span>
                 <h3>The Okahandja farm</h3>
-                <p>An aquaponic greenhouse and a soil-based herb net house outside Okahandja, 9,800 m² under cover and one of the largest aquaponics facilities in Africa. It supplies lettuce and herbs to Namibian retailers all year, on off-grid solar.</p>
+                <p>An aquaponic greenhouse and a soil-based herb net house outside Okahandja, 9,500 m² under cover. It supplies lettuce and herbs to Namibian retailers all year, on off-grid solar.</p>
                 <div className="pj-links">
                   <Link className="clink" href="/flagship"><span>The farm</span><Arrow /></Link>
                   <Link className="clink" href="/produce"><span>What it grows</span><Arrow /></Link>

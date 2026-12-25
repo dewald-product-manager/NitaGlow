@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { pageMeta } from '@/lib/seo';
 import { Masthead } from '@/components/Masthead';
+import { QuoteBand } from '@/components/Band';
 import { CtaBand } from '@/components/CtaBand';
 import { EagerOnPhone } from '@/components/EagerOnPhone';
 import Link from 'next/link';
@@ -56,7 +57,7 @@ export default function Page() {
             <ul className="opr-grid" data-deck="" data-deck-label="Operating proof figures">
               <li><div className="pv"><Range from={30} to={50} /></div><b><span data-count="30">30</span>–<span data-count="50">50</span>%</b><p>estimated fall in the price of fancy lettuce, with quality rising as price fell. Oribi’s estimate.</p></li>
               <li><div className="pv"><Dots n={48} cols={16} unit="Each square is 250 plants" /></div><b><span data-count="12000" data-format="group">12,000</span>+</b><p>lettuce plants a week at full capacity, grown to a fixed specification.</p></li>
-              <li><div className="pv stat-viz" style={{ "--ww": "98px" }}><Waffle size="sm" on={35} total={35} cols={7} onLabel="Jobs" /></div><b><span data-count="35">35</span></b><p>jobs, most of them permanent.</p></li>
+              <li><div className="pv stat-viz" style={{ "--ww": "98px" }}><Waffle size="sm" on={35} total={35} cols={7} onLabel="Jobs" /></div><b><span data-count="35">35</span></b><p>jobs, 22 of them permanent.</p></li>
               <li><div className="pv"><Bars rows={[{ label: "From Johannesburg, by road", v: 1600, shown: "1,600" }, { label: "From the farm", v: 70, shown: "70", us: true }]} /></div><b><span data-count="70">70</span> km</b><p>from the farm to Windhoek, about 96% shorter than the 1,600 km by road from Johannesburg.</p></li>
             </ul>
           </div>
@@ -107,14 +108,7 @@ export default function Page() {
         </div>
       </section>
 
-      <section className="band" aria-label="Fresh produce">
-        <img src={asset("/assets/img/produce-greens-1200.webp")} srcSet={`${asset("/assets/img/produce-greens-1200.webp")} 1200w, ${asset("/assets/img/produce-greens.webp")} 2400w`} sizes="100vw" alt="" loading="lazy" decoding="async" aria-hidden="true" />
-        <div className="wrap">
-          <div className="sec-label reveal">The opportunity</div>
-          <p className="q reveal" style={{ "--d": ".06s" }}>Every box grown at home keeps its margin in Namibia.</p>
-          <p className="by reveal" style={{ "--d": ".12s" }}>Why import substitution is the thesis</p>
-        </div>
-      </section>
+      <QuoteBand className="ph-hide" image="produce-greens.webp" aria-label="Fresh produce" label="The opportunity" quote="Every box grown at home keeps its margin in Namibia." by="Why import substitution is the thesis" />
 
       <section className="section" id="policy">
         <div className="wrap">

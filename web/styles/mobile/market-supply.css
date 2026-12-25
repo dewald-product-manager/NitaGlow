@@ -11,14 +11,11 @@
 
   /* both pages: one size of section heading, the text close under it, the row close under the text */
   html body main#main#main :is(#closed, #open, #policy, #region, #sources, .sup-who, .sup-next) .wrap h2 { max-width: none !important; font-size: 32px !important; line-height: 36px !important; letter-spacing: -0.02em !important; }
-  html body main#main#main :is(#open, .sup-who, .sup-next, section:has(+ .band + .sup-who)) .p-head { gap: 0 !important; margin-bottom: 20px !important; }
-  html body main#main#main :is(#open, .sup-who, .sup-next, section:has(+ .band + .sup-who)) .p-head p { margin: 12px 0 0 !important; }
+  html body main#main#main :is(#open, .sup-who, .sup-next, section:has(+ .bd + .sup-who)) .p-head { gap: 0 !important; margin-bottom: 20px !important; }
+  html body main#main#main :is(#open, .sup-who, .sup-next, section:has(+ .bd + .sup-who)) .p-head p { margin: 12px 0 0 !important; }
   html body main#main#main .grid.g4.rail[data-deck] { margin-top: 0 !important; }
 
   /* the photograph bands: the words are read over a pale or busy picture, so the ground behind them is darker here */
-  html body main#main#main :is(#open + .band, .band:has(+ .sup-who))::after { background: rgba(12, 12, 12, 0.68) !important; }
-  html body main#main#main :is(#open + .band, .band:has(+ .sup-who)) .q { color: #fff !important; text-wrap: balance; }
-  html body main#main#main :is(#open + .band, .band:has(+ .sup-who)) .by { font: 500 14px/20px var(--font) !important; letter-spacing: 0 !important; text-transform: none !important; color: rgba(255, 255, 255, 0.86) !important; }
 
   /* ================================================================= The opportunity */
 
@@ -32,20 +29,20 @@
   /* the proof: head and time line once, then the four figures as a deck of their own */
   html body main#main #closed .opr.opr { margin-top: 32px !important; padding: 16px !important; border-radius: 16px !important; }
   html body main#main #closed .opr-head { display: grid; gap: 6px; }
-  html body main#main#main #closed .opr-live { font-size: 12px !important; line-height: 16px !important; color: #a9c79f !important; }
-  html body main#main#main #closed .opr-live i { background: #a9c79f; }
+  html body main#main#main #closed .opr-live { font-size: 12px !important; line-height: 16px !important; color: #0e0e0e !important; }
+  html body main#main#main #closed .opr-live i { background: #e2d3b8; }
   html body main#main #closed .opr-sub { font: 400 17px/24px var(--serif) !important; }
   html body main#main #closed .opr-rail { margin: 16px 0 0 !important; padding-top: 14px !important; font-size: 12px !important; letter-spacing: 0.08em !important; }
   html body main#main #closed .opr-rail small { font-size: 12px !important; }
   html body main#main #closed .opr-grid[data-deck] { --deck-pad: 0px; --deck-gap: 10px; --deck-w: calc(100% - 22px); margin-top: 16px !important; border-top: 0 !important; }
-  html body main#main #closed .opr-grid[data-deck] > li { display: flex !important; flex-direction: column; padding: 16px !important; border: 1px solid rgba(255, 255, 255, 0.14) !important; border-radius: 12px !important; background: rgba(255, 255, 255, 0.03); }
+  html body main#main #closed .opr-grid[data-deck] > li { display: flex !important; flex-direction: column; padding: 16px !important; border: 1px solid rgba(14, 14, 14, 0.14) !important; border-radius: 12px !important; background: rgba(14, 14, 14, 0.027); }
   html body main#main #closed .opr-grid[data-deck] > li + li { margin-top: 0 !important; }
   html body main#main #closed .opr .pv { min-height: 84px !important; margin-bottom: 14px !important; }
   html body main#main #closed .opr-grid > li > b { font-size: 40px !important; line-height: 44px !important; }
   html body main#main #closed .opr-grid p { max-width: none !important; margin-top: 10px !important; font: 400 15px/22px var(--font) !important; }
   /* the panel's ground is a gradient, which the pager cannot read, so it is told it is dark */
-  html body main#main #closed .opr .deck-ui { margin-top: 14px; color: #fff; }
-  html body main#main #closed .opr .deck-go button { border-color: rgba(255, 255, 255, 0.24); }
+  html body main#main #closed .opr .deck-ui { margin-top: 14px; color: #0e0e0e; }
+  html body main#main #closed .opr .deck-go button { border-color: rgba(14, 14, 14, 0.24); }
   /* the axis figures stay on one line even at the end of the track */
   html body .viz.range .rg-ticks em { white-space: nowrap; }
 
@@ -53,15 +50,15 @@
   html body main#main .gx { display: block !important; margin-top: 8px !important; }
   html body main#main .gx-stage { display: none !important; }
   html body main#main .gx-steps[data-deck] { --deck-gap: 12px; }
-  html body main#main .gx-steps[data-deck] > .gx-step { display: flex !important; flex-direction: column; justify-content: flex-start !important; gap: 12px !important; min-height: 0 !important; padding: 16px !important; border: 1px solid rgba(255, 255, 255, 0.14) !important; border-radius: 16px !important; background: rgba(255, 255, 255, 0.03); opacity: 1 !important; }
+  html body main#main .gx-steps[data-deck] > .gx-step { display: flex !important; flex-direction: column; justify-content: flex-start !important; gap: 12px !important; min-height: 0 !important; padding: 16px !important; border: 1px solid rgba(14, 14, 14, 0.14) !important; border-radius: 16px !important; background: rgba(14, 14, 14, 0.027); opacity: 1 !important; }
   html body main#main .gx-step .gx-k { margin: 0 !important; }
   html body main#main .gx-step h3 { margin: 0 !important; max-width: none !important; font: 400 21px/28px var(--serif) !important; letter-spacing: -0.005em !important; }
   html body main#main .gx-step p { max-width: none !important; font: 400 15px/22px var(--font) !important; }
-  html body main#main .gx-step .src { margin-top: auto !important; padding-top: 10px !important; border-top: 1px solid rgba(255, 255, 255, 0.14) !important; color: rgba(255, 255, 255, 0.66) !important; font-size: 12px !important; line-height: 18px !important; }
+  html body main#main .gx-step .src { margin-top: auto !important; padding-top: 10px !important; border-top: 1px solid rgba(14, 14, 14, 0.14) !important; color: rgba(14, 14, 14, 0.72) !important; font-size: 12px !important; line-height: 18px !important; }
   html body main#main .gx-step a.gx-link { display: flex; width: fit-content; align-items: center; min-height: 44px; margin: 0 !important; }
-  html body main#main .gx-fig { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 88px; padding: 12px 0; border-block: 1px solid rgba(255, 255, 255, 0.14); color: #fff; }
-  html body main#main .gx-fig-t { display: block; min-width: 0; font: 400 13px/18px var(--font); color: rgba(255, 255, 255, 0.72); }
-  html body main#main .gx-fig-t b { display: block; margin-bottom: 2px; font: 400 36px/40px var(--serif); letter-spacing: -0.02em; color: #fff; white-space: nowrap; }
+  html body main#main .gx-fig { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 88px; padding: 12px 0; border-block: 1px solid rgba(14, 14, 14, 0.14); color: #0e0e0e; }
+  html body main#main .gx-fig-t { display: block; min-width: 0; font: 400 13px/18px var(--font); color: rgba(14, 14, 14, 0.72); }
+  html body main#main .gx-fig-t b { display: block; margin-bottom: 2px; font: 400 36px/40px var(--serif); letter-spacing: -0.02em; color: #0e0e0e; white-space: nowrap; }
   /* potatoes have no count to plot, so the picture takes the plate's place */
   html body main#main .gx-fig img { flex: none; width: 80px; height: 80px; border-radius: 10px; object-fit: cover; }
   html body main#main .gx-end { margin-top: 24px !important; font-size: 17px !important; line-height: 26px !important; }
@@ -76,7 +73,7 @@
   html body main#main #policy .scrub.live .stepline svg { clip-path: none !important; }
   html body main#main #policy .scrub.live .s-pt { scale: 1 !important; }
   html body main#main #policy .scrub.live .s-plot::after { display: none !important; }
-  html body main#main #policy .scrub { padding: 16px 16px 12px 8px; border: 1px solid rgba(224, 224, 224, 0.1); border-radius: 16px; }
+  html body main#main #policy .scrub { padding: 16px 16px 12px 8px; border: 0; border-radius: 16px; background: #f4ede1; }
   html body main#main #policy .viz.stepline { padding-left: 36px !important; padding-top: 28px !important; }
   html body main#main #policy .s-plot { height: 200px !important; margin-top: 8px !important; }
   html body main#main #policy .viz.stepline .s-tick em { font-size: 12px !important; }
@@ -93,10 +90,10 @@
 
   /* the same figure cards in the policy band */
   html body main#main #policy .gx-band { margin-top: 32px !important; padding: 32px 0 28px !important; }
-  html body main#main #policy .gx-band .gx-steps[data-deck] > .gx-step { background: rgba(255, 255, 255, 0.04); }
+  html body main#main #policy .gx-band .gx-steps[data-deck] > .gx-step { background: rgba(14, 14, 14, 0.036); }
   /* the dark ground here is a panel behind the row, which the pager cannot read, so it is told */
-  html body main#main #policy .gx-band .deck-ui { color: #fff; }
-  html body main#main #policy .gx-band .deck-go button { border-color: rgba(255, 255, 255, 0.24); }
+  html body main#main #policy .gx-band .deck-ui { color: #0e0e0e; }
+  html body main#main #policy .gx-band .deck-go button { border-color: rgba(14, 14, 14, 0.24); }
 
   /* 04: the region */
   html body main#main #region .split { gap: 16px !important; }
@@ -106,7 +103,7 @@
   html body main#main #sources .facts li { display: grid !important; gap: 0 !important; padding: 14px 0 6px !important; font: 400 15px/22px var(--font); }
   html body main#main #sources .facts li > span { text-align: left !important; }
   html body main#main #sources .facts li > span:last-child { margin: 0 !important; font: 500 14px/20px var(--font) !important; }
-  html body main#main #sources .facts li a { display: inline-flex; align-items: center; min-height: 44px; margin: 0 !important; padding: 0 !important; background: none !important; color: #a9c79f; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  html body main#main #sources .facts li a { display: inline-flex; align-items: center; min-height: 44px; margin: 0 !important; padding: 0 !important; background: none !important; color: #0e0e0e; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
   html body main#main #sources .facts li:hover { padding-inline: 0 !important; background: none !important; }
 
   /* ================================================================= For buyers */
@@ -117,7 +114,7 @@
   html body main#main#main#main#main .rail[data-deck]:has(~ .deck-ui) { margin-bottom: 0 !important; }
   html body main .rail[data-deck] { -webkit-mask: none !important; mask: none !important; padding-block: 2px !important; }
 
-  html body main#main .rail[data-deck] > .card { display: flex; flex-direction: column; gap: 8px; padding: 16px !important; border: 1px solid rgba(224, 224, 224, 0.1) !important; border-radius: 16px !important; background: #0e0e0e !important; box-shadow: none !important; }
+  html body main#main .rail[data-deck] > .card { display: flex; flex-direction: column; gap: 8px; padding: 16px !important; border: 1px solid rgba(19, 19, 19, 0.1) !important; border-radius: 16px !important; background: #fff !important; box-shadow: none !important; }
   html body main#main .rail[data-deck] > .card h3 { margin: 0; font: 400 21px/28px var(--serif); letter-spacing: -0.005em; }
   html body main#main .rail[data-deck] > .card p { margin: 0; font: 400 15px/22px var(--font); }
   html body main#main .rail[data-deck] > .card .k { margin: 0 0 4px; }
@@ -126,8 +123,8 @@
   html body main#main .m-head { padding-bottom: 12px !important; font-size: 12px !important; letter-spacing: 0.14em !important; }
   html body main#main .m-group .markets { margin-top: 16px !important; gap: 12px !important; }
   html body main#main .m-group .markets[data-deck] > .market { display: flex !important; flex-direction: column; gap: 0 !important; min-height: 0 !important; padding: 0 !important; border-radius: 16px !important; box-shadow: none !important; }
-  html body main#main .m-group .markets[data-deck] > .market:not(.has-photo) { padding: 16px !important; border: 1px solid rgba(255, 255, 255, 0.14) !important; background: rgba(255, 255, 255, 0.04) !important; }
-  html body main#main .m-group .markets[data-deck] > .market.has-photo { padding: 8px 8px 16px !important; border: 1px solid rgba(224, 224, 224, 0.1) !important; background: #0e0e0e !important; }
+  html body main#main .m-group .markets[data-deck] > .market:not(.has-photo) { padding: 16px !important; border: 1px solid rgba(14, 14, 14, 0.126) !important; background: rgba(14, 14, 14, 0.036) !important; }
+  html body main#main .m-group .markets[data-deck] > .market.has-photo { padding: 8px 8px 16px !important; border: 1px solid rgba(19, 19, 19, 0.1) !important; background: #fff !important; }
   html body main#main .m-group .market .m-photo { display: block; aspect-ratio: 16 / 10; width: 100% !important; height: auto !important; margin: 0 !important; border-radius: 10px !important; overflow: hidden; }
   html body main#main .m-group .market .m-photo img { display: block; width: 100% !important; height: 100% !important; object-fit: cover; }
   /* nothing is written on these photographs, so they need no shade at the foot */
@@ -138,12 +135,12 @@
   html body main#main .m-group .market h3 { margin: 0 !important; font: 400 21px/28px var(--serif) !important; letter-spacing: -0.005em !important; }
   html body main#main .m-group .market p { font: 400 15px/22px var(--font) !important; }
   /* white cards carry ink; the dark ones carry white */
-  html body main#main .sup-next .m-group .market.has-photo :is(h3, .m-n) { color: #e0e0e0 !important; }
-  html body main#main .sup-next .m-group .market.has-photo .m-n { color: #a9c79f !important; }
-  html body main#main .sup-next .m-group .market.has-photo p { color: #b7b7b7 !important; }
-  html body main#main .sup-next .m-group .market:not(.has-photo) h3 { color: #fff !important; }
-  html body main#main .sup-next .m-group .market:not(.has-photo) .m-n { color: #a9c79f !important; }
-  html body main#main .sup-next .m-group .market:not(.has-photo) p { color: rgba(255, 255, 255, 0.78) !important; }
+  html body main#main .sup-next .m-group .market.has-photo :is(h3, .m-n) { color: #131313 !important; }
+  html body main#main .sup-next .m-group .market.has-photo .m-n { color: #0e0e0e !important; }
+  html body main#main .sup-next .m-group .market.has-photo p { color: #4a4a4a !important; }
+  html body main#main .sup-next .m-group .market:not(.has-photo) h3 { color: #0e0e0e !important; }
+  html body main#main .sup-next .m-group .market:not(.has-photo) .m-n { color: #0e0e0e !important; }
+  html body main#main .sup-next .m-group .market:not(.has-photo) p { color: rgba(14, 14, 14, 0.78) !important; }
 
   /* the shelf picture, whole and at the width of the column instead of a wide cabinet to scroll */
   html body main#main .sup-who .coldshelf { margin-top: 24px !important; }
@@ -156,7 +153,7 @@
   html body main#main .sup-who .sh-note { margin-top: 12px; font-size: 12px; line-height: 18px; }
 
   /* the contact card: the two buttons are both seen, side by side */
-  html body main#main .supply-contact { margin-top: 32px !important; border-radius: 16px !important; box-shadow: none !important; border: 1px solid rgba(224, 224, 224, 0.1) !important; }
+  html body main#main .supply-contact { margin-top: 32px !important; border-radius: 16px !important; box-shadow: none !important; border: 1px solid rgba(19, 19, 19, 0.1) !important; }
   html body main#main .supply-contact { gap: 0 !important; }
   html body main#main .supply-contact .sc-text { padding: 20px 16px 0 !important; }
   html body main#main .supply-contact .sc-who { font: 400 18px/24px var(--serif) !important; letter-spacing: 0 !important; }
@@ -169,15 +166,14 @@
   html body main#main .supply-contact .sc-actions { display: flex; flex-wrap: nowrap; gap: 8px; }
   html body main#main .supply-contact .sc-actions .btn { flex: 1 1 0; justify-content: center; min-width: 0; padding-inline: 12px; white-space: nowrap; }
   /* the second button was white on white */
-  html body main#main .supply-contact .btn.btn-line { border: 1px solid rgba(224, 224, 224, 0.28) !important; background: #0e0e0e !important; color: #e0e0e0 !important; }
-  html body main#main .supply-contact .btn.btn-line:active { background: #121212 !important; }
+  html body main#main .supply-contact .btn.btn-line { border: 1px solid rgba(19, 19, 19, 0.28) !important; background: #fff !important; color: #131313 !important; }
+  html body main#main .supply-contact .btn.btn-line:active { background: #f4ede1 !important; }
 }
 
 /* a 320px phone: the two buttons stack, the figures shrink a little so a card still fits between the bars */
 @media (max-width: 359px) {
   html body main#main .supply-contact .sc-actions { flex-direction: column; }
   /* the closing band's long button label fits its row */
-  html body main#main .cta-end.cta-full .cb-glass .actions .btn { padding-inline: 14px !important; font-size: 14px !important; }
   html body main#main .gx-fig { min-height: 64px; padding-block: 6px; }
   html body main#main .gx-fig-t b { font-size: 30px; line-height: 34px; }
   html body main#main .gx-fig img { width: 60px; height: 60px; }

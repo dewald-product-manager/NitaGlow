@@ -10,13 +10,15 @@ import '@/styles/mobile/farm-produce.css';
 import '@/styles/mobile/show.css';
 import '@/styles/system.css';
 import '@/styles/masthead.css';
+import '@/styles/band.css';
+import '@/styles/motion.css';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { FloatCta } from '@/components/FloatCta';
 import { TabBar } from '@/components/TabBar';
 import { InkFilter } from '@/components/Icon';
 import { Effects } from '@/components/Effects';
-import { asset, enquiryApi, siteUrl } from '@/lib/site';
+import { asset, enquiryApi, icon, siteUrl } from '@/lib/site';
 import { organisationGraph } from '@/lib/seo';
 
 const fonts =
@@ -28,14 +30,14 @@ export const metadata: Metadata = {
   title: 'Oribi',
   description:
     'Oribi builds and operates food production and processing in Namibia that replaces imports, and is building the next projects across Southern Africa.',
-  icons: { icon: [{ url: asset('/assets/img/favicon.svg'), type: 'image/svg+xml' }, { url: asset('/assets/img/favicon.png'), sizes: '64x64', type: 'image/png' }], apple: asset('/assets/img/apple-touch-icon.png') },
-  openGraph: { type: 'website', siteName: 'Oribi', locale: 'en_GB', images: [{ url: asset('/assets/img/og-oribi.jpg'), width: 1200, height: 630 }] },
+  icons: { icon: [{ url: icon('favicon.svg'), type: 'image/svg+xml' }, { url: icon('favicon.png'), sizes: '96x96', type: 'image/png' }], apple: icon('apple-touch-icon.png') },
+  openGraph: { type: 'website', siteName: 'Oribi', locale: 'en_GB', images: [{ url: asset('/assets/img/og-oribi-2026.jpg'), width: 1200, height: 630 }] },
   twitter: { card: 'summary_large_image' },
   manifest: asset('/manifest.webmanifest'),
   appleWebApp: { capable: true, title: 'Oribi', statusBarStyle: 'default' },
 };
 
-export const viewport: Viewport = { themeColor: '#0e0e0e', viewportFit: 'cover' };
+export const viewport: Viewport = { themeColor: '#ffffff', viewportFit: 'cover' };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (

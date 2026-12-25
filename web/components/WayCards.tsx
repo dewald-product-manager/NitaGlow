@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { asset } from '@/lib/site';
 import { MilestoneIcon } from './MilestoneIcon';
+import { SliderRail } from './SliderRail';
 import type { NavIconName } from './NavIcon';
 
 export type Way = {
@@ -17,8 +18,8 @@ export type Way = {
 
 /**
  * The ways to work with Oribi, set like "The proof" on the home page: a photograph beside the words. On wide screens the
- * heading (children), the cards and the counter are held together as one screen while the scroll slides the row;
- * initProofCarousel in lib/journey.ts runs every [data-pcar] on a page.
+ * cards are a row that can be dragged, thrown, scrolled sideways or moved with the buttons and arrow keys; lib/slider.ts
+ * runs every [data-pcar] on a page.
  */
 export function WayCards({ ways, label, children }: { ways: readonly Way[]; label: string; children: ReactNode }) {
   return (
@@ -47,7 +48,7 @@ export function WayCards({ ways, label, children }: { ways: readonly Way[]; labe
             </article>
           ))}
         </div>
-        <div className="pc-rail" aria-hidden="true"><span className="pc-n"><b>01</b> / {String(ways.length).padStart(2, '0')}</span><span className="pc-bar"><i /></span></div>
+        <SliderRail total={ways.length} />
       </div>
     </div>
   );

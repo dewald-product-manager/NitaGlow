@@ -26,7 +26,7 @@ export function NextEditorial() {
       {c && (
         <article className="ne-panel" id="ne-panel" role="tabpanel" aria-labelledby={`ne-t-${p.id}`} key={p.id}>
           <figure className="ne-photo">
-            <img src={asset(c.img)} srcSet={`${asset(c.imgSm)} ${c.wSm ?? 1200}w, ${asset(c.img)} ${c.w}w`} sizes="(max-width: 860px) 100vw, 58vw" alt={c.alt} width={c.w} height={c.h} loading="lazy" decoding="async" />
+            <span className="ph"><img src={asset(c.img)} srcSet={`${asset(c.imgSm)} ${c.wSm ?? 1200}w, ${asset(c.img)} ${c.w}w`} sizes="(max-width: 860px) 100vw, 58vw" alt={c.alt} width={c.w} height={c.h} loading="lazy" decoding="async" /></span>
             <figcaption>{c.caption}</figcaption>
           </figure>
           <div className="ne-body">

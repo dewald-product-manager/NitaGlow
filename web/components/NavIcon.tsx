@@ -20,7 +20,7 @@ export function NavIcon({ name, size = 22 }: { name: NavIconName; size?: number 
   );
 }
 
-/** A tab's icon: the pen line, and the green wash that comes up behind it when the tab is the current one. */
+/** A tab's icon: the pen line, and the beige wash that comes up behind it when the tab is the current one. */
 export function TabIcon({ name }: { name: 'home' | 'projects' | 'investors' | 'about' | 'menu' }) {
   const [line, wash] = pen[name];
   return (

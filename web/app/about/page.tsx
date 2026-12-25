@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { pageMeta } from '@/lib/seo';
 import { Masthead } from '@/components/Masthead';
+import { QuoteBand } from '@/components/Band';
 import { CtaBand } from '@/components/CtaBand';
 import { PeopleSpread } from '@/components/PeopleSpread';
 import Link from 'next/link';
@@ -34,7 +35,6 @@ export default function Page() {
             <p className="how-lede reveal" style={{ "--d": ".08s" }}>The collective is managed through the Agtech Management Trust. Each project follows the same path, and the same people stay with it from the first numbers to the first delivery.</p>
           </div>
           <div className="how-steps">
-            <span className="how-line" aria-hidden="true"><i className="how-drop" /></span>
             <ol data-deck="" data-deck-label="The four steps of the method">
               {[
                 ['study', 'Identify an import gap', 'Find food that Namibia imports at a cost it should not have to carry, and size the gap.'],
@@ -52,7 +52,7 @@ export default function Page() {
               ))}
             </ol>
           </div>
-          <p className="how-note reveal">The first project is the Okahandja farm, one of the largest aquaponics facilities in Africa, with 9,800 m² under cover. It began supplying Namibian retailers in late 2023. Potato processing and fish feed production are in development. <Link href="/projects">See the projects</Link>.</p>
+          <p className="how-note reveal">The first project is the Okahandja farm, with 9,500 m² under cover. It began supplying Namibian retailers in late 2023. Potato processing and fish feed production are in development. <Link href="/projects">See the projects</Link>.</p>
         </div>
       </section>
       <PeopleSpread id="people" more={false} head={false} foot={<p>The farm is run day to day by its General Manager.<Link className="fn-link" href="/contact"><span>Contact details</span><span className="fn-arrow"><Arrow /></span></Link></p>} />
@@ -60,12 +60,12 @@ export default function Page() {
         <div className="wrap">
           <div className="edp" data-deck="" data-deck-label="Jobs at the farm, in photographs">
             <figure className="edp-a reveal">
-              <img src={asset("/assets/img/hands-red.webp")} srcSet={`${asset("/assets/img/hands-red-900.webp")} 1200w, ${asset("/assets/img/hands-red.webp")} 1920w`} sizes="(max-width: 860px) 100vw, 60vw" alt="Two hands setting red lettuce seedlings into the holes of a raft board" width={1920} height={1280} loading="lazy" decoding="async" />
+              <span className="ph"><img src={asset("/assets/img/hands-red.webp")} srcSet={`${asset("/assets/img/hands-red-900.webp")} 1200w, ${asset("/assets/img/hands-red.webp")} 1920w`} sizes="(max-width: 860px) 100vw, 60vw" alt="Two hands setting red lettuce seedlings into the holes of a raft board" width={1920} height={1280} loading="lazy" decoding="async" /></span>
               <figcaption>Seedlings, set by hand</figcaption>
             </figure>
-            <p className="edp-fig reveal"><b>35</b> <span>jobs, <em>most of them permanent</em></span></p>
+            <p className="edp-fig reveal"><b>35</b> <span>jobs, <em>22 of them permanent</em></span></p>
             <figure className="edp-b reveal" style={{ "--d": ".1s" }}>
-              <img src={asset("/assets/img/raft-red.webp")} srcSet={`${asset("/assets/img/raft-red-900.webp")} 1200w, ${asset("/assets/img/raft-red.webp")} 1920w`} sizes="(max-width: 860px) 100vw, 40vw" alt="A grower in a green overall carrying a board of red lettuce seedlings" width={1920} height={1280} loading="lazy" decoding="async" />
+              <span className="ph"><img src={asset("/assets/img/raft-red.webp")} srcSet={`${asset("/assets/img/raft-red-900.webp")} 1200w, ${asset("/assets/img/raft-red.webp")} 1920w`} sizes="(max-width: 860px) 100vw, 40vw" alt="A grower in a green overall carrying a board of red lettuce seedlings" width={1920} height={1280} loading="lazy" decoding="async" /></span>
               <figcaption>A board of red-leaf seedlings</figcaption>
             </figure>
           </div>
@@ -110,19 +110,12 @@ export default function Page() {
             </figure>
           </div>
           <figure className="led-fig reveal">
-            <img src={asset("/assets/img/farm-illustration.webp")} alt="Illustration of the Okahandja farm from the air: rows of solar panels beside the greenhouse bays, water storage under net and packhouse, with bushveld around them" width={1912} height={823} loading="lazy" decoding="async" />
+            <span className="ph"><img src={asset("/assets/img/farm-illustration.webp")} alt="Illustration of the Okahandja farm from the air: rows of solar panels beside the greenhouse bays, water storage under net and packhouse, with bushveld around them" width={1912} height={823} loading="lazy" decoding="async" /></span>
             <figcaption>Illustration: the solar field beside the greenhouses at Okahandja</figcaption>
           </figure>
         </div>
       </section>
-      <section className="band" aria-label="What we grow">
-        <img src={asset("/assets/img/tex-herbs-dark.webp")} alt="" loading="lazy" aria-hidden="true" />
-        <div className="wrap">
-          <div className="sec-label reveal">What this is for</div>
-          <p className="q reveal" style={{ "--d": ".06s" }}>Operators first, investors second. Everyone here has run something before.</p>
-          <p className="by reveal" style={{ "--d": ".12s" }}>Oribi Collective</p>
-        </div>
-      </section>
+      <QuoteBand image="tex-herbs-dark.webp" aria-label="What we grow" label="What this is for" quote="Operators first, investors second. Everyone here has run something before." by="Oribi Collective" />
       <section className="section how-ed tl-ed" id="timeline">
         <div className="wrap">
           <div className="how-top">
@@ -132,7 +125,6 @@ export default function Page() {
             </div>
           </div>
           <div className="how-steps">
-            <span className="how-line" aria-hidden="true"><i className="how-drop" /></span>
             <ol data-deck="" data-deck-label="Timeline">
               {([
                 ['truck', 'Late 2023', 'Market entry', <>Oribi begins supplying Namibian retailers.</>],

@@ -28,7 +28,7 @@ export default function Page() {
         actions={<><a className="btn btn-primary" href="#enquiry">Start a conversation <Arrow /></a> <Link className="btn btn-ghost" href="/projects">See the projects</Link></>}
       >
         <MastheadStats items={[
-          { label: 'Under cover', value: <><span data-count="9800" data-format="group">9,800</span> m²</> },
+          { label: 'Under cover', value: <><span data-count="9500" data-format="group">9,500</span> m²</> },
           { label: 'Plants a week', value: <><span data-count="12000" data-format="group">12,000</span>+</> },
           { label: 'Supplying since', value: '2023' },
           { label: 'In development', value: '2 projects' },
@@ -77,7 +77,7 @@ export default function Page() {
             <h2 className="reveal">From first message to <em>farm gate.</em></h2>
             <p className="reveal" style={{ "--d": ".08s" }}>A conversation, a visit and the information you need to decide, at your own pace.</p>
           </div>
-          <ol className="pl-steps pl-plain reveal" data-steps data-deck="" data-deck-label="How a conversation works" style={{ "--n": 4 } as React.CSSProperties}>
+          <ol className="pl-steps pl-plain reveal" data-deck="" data-deck-label="How a conversation works" style={{ "--n": 4 } as React.CSSProperties}>
             <li>
               <span className="pl-n">01</span>
               <small>Step 1</small>

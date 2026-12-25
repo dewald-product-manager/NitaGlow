@@ -8,7 +8,8 @@ import { basePath } from './site';
 import { initEnquiryForm } from './enquiry';
 import { mailHref, type Inbox } from './mail';
 import { initNextUp } from './nextup';
-import { initJourney, initProofCarousel } from './journey';
+import { initJourney } from './journey';
+import { initSliders } from './slider';
 import { initMotion } from './motion';
 import { initDecks } from './deck';
 import { initMobile } from './mobile';
@@ -63,38 +64,6 @@ export function initEffects(): Cleanup {
 
   /* the logo stays in the header at all times: it no longer steps aside on scroll */
   header?.classList.remove('brand-off');
-
-  /* About 01: the step line fills as the section scrolls through the screen; the drop rides at the tip, and each step
-     comes into full focus as the line reaches its medallion */
-  document.querySelectorAll<HTMLElement>('.how-steps').forEach((steps) => {
-    const lis = Array.from(steps.querySelectorAll<HTMLElement>('ol > li'));
-    let cur = -1;
-    /* the line eases towards where the scroll says it should be, so a coarse wheel step glides instead of jumping;
-       the fill is scaled and the drop translated (no layout per frame) */
-    const tick = () => {
-      const r = steps.getBoundingClientRect(), vh = window.innerHeight;
-      const target = reduce ? 1 : Math.min(1, Math.max(0, (vh * 0.86 - r.top) / (vh * 0.62)));
-      /* nothing to do while the line is empty above or full below */
-      if (target === cur) return;
-      cur = target;
-      const w = r.width;
-      const xs = lis.map((li) => {
-        const ico = li.querySelector<HTMLElement>('.how-ico');
-        return ico ? ico.getBoundingClientRect().left + ico.offsetWidth / 2 - r.left : 0;
-      });
-      write(() => {
-        steps.style.setProperty('--hp', target.toFixed(4));
-        steps.style.setProperty('--hx', `${(target * w).toFixed(1)}px`);
-        lis.forEach((li, i) => li.classList.toggle('on', target * w >= xs[i] - 2));
-      });
-    };
-    const onScroll = () => onFrame(tick);
-    const onResize = () => { cur = -1; onFrame(tick); };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onResize);
-    tick();
-    disposers.push(() => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onResize); offFrame(tick); });
-  });
 
   /* Home: every section slides up over the one before it, the opening included. Each section scrolls through
      as usual until its foot meets the bottom of the screen; there it holds (sticky, its top set to screen height minus
@@ -283,7 +252,7 @@ export function initEffects(): Cleanup {
       });
     }
     /* the floating button turns white wherever it passes over a photograph or a dark ground */
-    if (floatCta && barWide.matches && y > vh * 0.9 && performance.now() - lookedAt > 180) {
+    if (floatCta && barWide.matches && y > vh * 0.9 && performance.now() - lookedAt > 320) {
       lookedAt = performance.now();
       const fr = floatCta.getBoundingClientRect();
       const under = document.elementsFromPoint(fr.left + fr.width / 2, fr.top + fr.height / 2).find((e) => !floatCta.contains(e));
@@ -639,10 +608,7 @@ export function initEffects(): Cleanup {
     if (r * 0.299 + g * 0.587 + b * 0.114 < 128) s.classList.add('on-dark');
   });
 
-  /* call-to-action buttons on a dark ground or a photograph are white */
-  all('.btn-primary, .rb-btn').forEach((b) => b.classList.toggle('on-dark', b.parentElement ? darkGround(b.parentElement) : false));
-
-  const revealEls = all(REVEAL);
+    const revealEls = all(REVEAL);
   if (reduce || !('IntersectionObserver' in window)) {
     revealEls.forEach((el) => el.classList.add('in'));
   } else {
@@ -653,7 +619,7 @@ export function initEffects(): Cleanup {
       while (target.parentElement && getComputedStyle(target).display === 'contents') target = target.parentElement;
       groups.set(target, [...(groups.get(target) ?? []), el]);
     });
-    /* everything that comes into view in the same moment reveals in reading order, 80ms apart (at most 0.4s),
+    /* everything that comes into view in the same moment reveals in reading order, 60ms apart (at most 0.24s),
        so the rhythm is the same everywhere instead of depending on hand-set delays */
     const io = new IntersectionObserver(
       (entries) => {
@@ -665,12 +631,12 @@ export function initEffects(): Cleanup {
         });
         if (batch.length > 1) {
           batch.sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
-          batch.forEach((el, i) => el.style.setProperty('--d', `${Math.min(i, 5) * 0.08}s`));
+          batch.forEach((el, i) => el.style.setProperty('--d', `${Math.min(i, 4) * 0.06}s`));
         }
         batch.forEach((el) => el.classList.add('in'));
       },
       /* a finger moves the page faster than a wheel: on phones the fade starts as the block enters, not after a gap */
-      { threshold: 0, rootMargin: window.matchMedia('(max-width: 860px)').matches ? '0px 0px -2% 0px' : '0px 0px -10% 0px' },
+      { threshold: 0, rootMargin: window.matchMedia('(max-width: 860px)').matches ? '0px 0px -2% 0px' : '0px 0px -4% 0px' },
     );
     groups.forEach((_, target) => io.observe(target));
     disposers.push(() => io.disconnect());
@@ -739,7 +705,7 @@ export function initEffects(): Cleanup {
 
   disposers.push(initNextUp(reduce, finePointer));
   disposers.push(initJourney(reduce));
-  disposers.push(initProofCarousel(reduce));
+  disposers.push(initSliders(reduce));
   disposers.push(initMotion(reduce));
   disposers.push(initEnquiryForm());
 
@@ -752,7 +718,7 @@ export function initEffects(): Cleanup {
 /* whether an element sits on a dark ground: the nearest opaque background, or a photograph, decides */
 function darkGround(start: Element): boolean {
   for (let el: Element | null = start; el && el !== document.documentElement; el = el.parentElement) {
-    if (el.matches('img, video, picture, canvas, .cta-end, .navy, .gx-band')) return true;
+    if (el.matches('img, video, picture, canvas')) return true;
     const cs = getComputedStyle(el);
     if (cs.backgroundImage.includes('url(')) return true;
     /* a gradient ground: judged by its first colour */

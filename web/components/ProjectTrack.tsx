@@ -95,10 +95,10 @@ const panels: Record<string, Panel> = {
     img: '/assets/img/greenhouse-rows.webp', imgSm: '/assets/img/greenhouse-rows-900.webp', w: 1920, h: 1080,
     alt: 'Rows of lettuce in the greenhouse at the Okahandja farm', caption: 'Inside the greenhouse, Okahandja',
     kicker: 'First project · Operating since 2023', title: 'The Okahandja farm',
-    figure: '9,800', unit: 'm²', figureLabel: 'under cover',
+    figure: '9,500', unit: 'm²', figureLabel: 'under cover',
     text: 'An aquaponic greenhouse and a soil-based herb net house outside Okahandja, supplying lettuce and herbs to Namibian retailers all year.',
     facts: [['Grows', 'Lettuce and herbs, all year'], ['Power', 'Off-grid solar'], ['Visits', 'By appointment']],
-    bar: { label: 'What is under cover', parts: [{ name: 'Aquaponic greenhouse', value: '5,000 m²', share: 51, cls: 'a' }, { name: 'Herb net house', value: '4,800 m²', share: 49, cls: 'b' }] },
+    bar: { label: 'What is under cover', parts: [{ name: 'Aquaponic greenhouse', value: '5,000 m²', share: 53, cls: 'a' }, { name: 'Herb net house', value: '4,500 m²', share: 47, cls: 'b' }] },
     primary: ['See the farm', '/flagship'], second: ['What it grows', '/produce'],
   },
   potato: {

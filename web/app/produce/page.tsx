@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { pageMeta } from '@/lib/seo';
 import { Masthead } from '@/components/Masthead';
+import { QuoteBand } from '@/components/Band';
 import { CtaBand } from '@/components/CtaBand';
 import Link from 'next/link';
 import { NextUp } from '@/components/NextUp';
@@ -102,14 +103,7 @@ export default function Page() {
           </div>
         </div>
       </section>
-      <section className="band" aria-label="Fresh herbs">
-        <img src={asset("/assets/img/tex-herbs-dark.webp")} alt="" loading="lazy" aria-hidden="true" />
-        <div className="wrap">
-          <div className="sec-label reveal">The range</div>
-          <p className="q reveal" style={{ "--d": ".06s" }}>More than twenty lines, cut and packed a short drive from the shelf.</p>
-          <p className="by reveal" style={{ "--d": ".12s" }}>Lettuce · spinach · herbs · greens · salad bowls</p>
-        </div>
-      </section>
+      <QuoteBand className="ph-hide" image="tex-herbs-dark.webp" aria-label="Fresh herbs" label="The range" quote="More than twenty lines, cut and packed a short drive from the shelf." by="Lettuce · spinach · herbs · greens · salad bowls" />
       <section className="section lines-garden">
         <EagerOnPhone selector=".rg-tile img, .varieties img" />
         <div className="wrap">

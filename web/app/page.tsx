@@ -5,9 +5,10 @@ import { Arrow } from '@/components/Arrow';
 import { CtaBand } from '@/components/CtaBand';
 import { Distance } from '@/components/Distance';
 import { NextEditorial } from '@/components/NextEditorial';
-import { Masthead } from '@/components/Masthead';
+import { HomeHero } from '@/components/HomeHero';
 import { NextUp } from '@/components/NextUp';
 import { ShelvesSpread } from "@/components/Partners";
+import { SliderRail } from "@/components/SliderRail";
 import { WorkWithUs } from '@/components/WorkWithUs';
 import { ProjectPosters } from '@/components/mobile/ProjectPosters';
 import { StoryPanels } from '@/components/mobile/StoryPanels';
@@ -22,12 +23,10 @@ export const metadata: Metadata = pageMeta({
 export default function Page() {
   return (
     <>
-      <Masthead
-        home
-        photo="aerial"
+      <HomeHero
         label="Namibia · Okahandja · Southern Africa"
         title={<>Replacing Namibia’s food imports with locally built, locally run businesses.</>}
-        lede={<>Oribi Namibia is an import-substitution and agribusiness investment platform: we identify food Namibia imports, then structure, build and run local production or processing to replace it.<span className="ph-hide"> The Okahandja farm is our operating proof point; potato processing and fish-feed production are in development.</span></>}
+        lede="Oribi Namibia is an import-substitution and agribusiness investment platform: we identify food Namibia imports, then structure, build and run local production or processing to replace it."
         actions={<><Link className="btn btn-primary" href="/contact?as=investor#enquiry">Talk to us about a project <Arrow /></Link> <a className="btn btn-ghost" href="#proof">See the proof</a></>}
       />
       <section className="section sky-fade has-wash" id="proof">
@@ -45,27 +44,27 @@ export default function Page() {
                 <div className="pc-body item on">
                 <span className="pp-k"><i>01</i> The farm</span>
                 <div className="pp-top">
-                  <h3 className="pp-h">One of the largest aquaponics facilities <em>in Africa.</em></h3>
-                  <p className="pp-d">A 5,000 m² aquaponic greenhouse and a 4,800 m² herb net house.</p>
+                  <h3 className="pp-h">One of the largest commercial aquaponics facilities <em>in Africa.</em></h3>
+                  <p className="pp-d">A 5,000 m² aquaponic greenhouse and a 4,500 m² herb net house.</p>
                 </div>
                 <div className="pp-body">
                   <span className="pp-sub">Growing area</span>
-                  <div className="pp-row"><div className="num"><span data-count="9800" data-format="group">9,800</span><small>m²</small></div><img className="pp-art" src={asset("/assets/img/art-cabbage.webp")} alt="" loading="lazy" decoding="async" /></div>
+                  <div className="pp-row"><div className="num"><span data-count="9500" data-format="group">9,500</span><small>m²</small></div></div>
                   <div className="cap">under cover</div>
-                  <div className="pp-viz split" aria-hidden="true"><i style={{ "--w": "51%" }}><em>Greenhouse</em></i><i style={{ "--w": "49%" }}><em>Net house</em></i></div>
+                  <div className="pp-viz split" aria-hidden="true"><i style={{ "--w": "53%" }}><em>Greenhouse</em></i><i style={{ "--w": "47%" }}><em>Net house</em></i></div>
                 </div>
                 </div>
               </article>
               <article className="pc-card" data-i="1">
-                <figure className="pc-img"><img src={asset("/assets/img/tilapia-school-900.webp")} srcSet={`${asset("/assets/img/tilapia-school-900.webp")} 1200w, ${asset("/assets/img/tilapia-school.webp")} 1920w`} sizes="(max-width: 860px) 100vw, 40vw" alt="Red tilapia, the nutrient base of the aquaponic system" loading="lazy" decoding="async" /><figcaption>Fish provide nutrients for the plants</figcaption></figure>
+                <figure className="pc-img"><img src={asset("/assets/img/tilapia-school-900.webp")} srcSet={`${asset("/assets/img/tilapia-school-900.webp")} 1200w, ${asset("/assets/img/tilapia-school.webp")} 1920w`} sizes="(max-width: 860px) 100vw, 40vw" alt="Red tilapia, the nutrient base of the aquaponic system" loading="lazy" decoding="async" /><figcaption>Fish provide the nutrient base</figcaption></figure>
                 <div className="pc-body item">
-                <span className="pp-k"><i>02</i> Weekly output</span>
+                <span className="pp-k"><i>02</i> Capacity</span>
                 <div className="pp-top">
                   <h3 className="pp-h">A productive cycle <em>at full capacity.</em></h3>
-                  <p className="pp-d">Our fish generate nutrient-rich water that feeds the lettuce plants, allowing us to grow 12,000+ plants per week at full capacity.</p>
+                  <p className="pp-d">Fish provide the nutrient base. We measure the water, add precisely what each crop stage needs, and recirculate it. The plants clean the water for the fish.</p>
                 </div>
                 <div className="pp-body">
-                  <div className="pp-row"><div className="num"><span data-count="12000" data-format="group">12,000</span>+</div><img className="pp-art" src={asset("/assets/img/art-fish.webp")} alt="" loading="lazy" decoding="async" /></div>
+                  <div className="pp-row"><div className="num"><span data-count="12000" data-format="group">12,000</span>+</div></div>
                   <div className="cap">lettuce plants a week at full capacity</div>
                   <div className="pp-viz dots" aria-hidden="true">{Array.from({ length: 48 }, (_, i) => <i key={i} style={{ "--k": i }} />)}<em>Each dot is 250 plants</em></div>
                 </div>
@@ -81,7 +80,7 @@ export default function Page() {
                 </div>
                 <div className="pp-body">
                   <span className="pp-sub">Water use</span>
-                  <div className="pp-row"><div className="pp-viz bars" aria-hidden="true"><span><em>Field farming</em><i style={{ "--w": "100%" }} /><b>100</b></span><span className="us"><em>Oribi, at the full saving</em><i style={{ "--w": "10%" }} /><b>10</b></span></div><img className="pp-art" src={asset("/assets/img/art-lettuce-leaf.webp")} alt="" loading="lazy" decoding="async" /></div>
+                  <div className="pp-row"><div className="pp-viz bars" aria-hidden="true"><span><em>Field farming</em><i style={{ "--w": "100%" }} /><b>100</b></span><span className="us"><em>Oribi, at the full saving</em><i style={{ "--w": "10%" }} /><b>10</b></span></div></div>
                 </div>
                 </div>
               </article>
@@ -90,28 +89,28 @@ export default function Page() {
                 <div className="pc-body item">
                 <span className="pp-k"><i>04</i> Shelf price</span>
                 <div className="pp-top">
-                  <h3 className="pp-h">Fancy lettuce prices <em>fall <span data-count="30">30</span>–<span data-count="50">50</span>%.</em></h3>
-                  <p className="pp-d">Estimated fall in fancy lettuce prices since late 2023 (Oribi estimate).</p>
+                  <h3 className="pp-h">Fancy lettuce an estimated <em><span data-count="30">30</span>–<span data-count="50">50</span>% cheaper</em> since late 2023.</h3>
+                  <p className="pp-d">Oribi’s estimate of the market price. Quality rose as the price fell.</p>
                 </div>
                 <div className="pp-body">
                   <span className="pp-sub">Estimated price change</span>
-                  <div className="pp-row"><div className="num"><span data-count="30">30</span>–<span data-count="50">50</span>%</div><img className="pp-art" src={asset("/assets/img/art-parsley.webp")} alt="" loading="lazy" decoding="async" /></div>
+                  <div className="pp-row"><div className="num"><span data-count="30">30</span>–<span data-count="50">50</span>%</div></div>
                   <div className="pp-viz range" aria-hidden="true"><i /><em style={{ "--x": "0%" }}>0%</em><em style={{ "--x": "30%" }}>30%</em><em style={{ "--x": "50%" }}>50%</em><em style={{ "--x": "100%" }}>100%</em></div>
                 </div>
                 </div>
               </article>
               </div>
-              <div className="pc-rail" aria-hidden="true"><span className="pc-n"><b>01</b> / 04</span><span className="pc-bar"><i /></span></div>
+              <SliderRail total={4} />
             </div>
           </div>
           <StoryPanels label="The proof, in three figures" items={[
-            { img: '/assets/img/tilapia-school.webp', alt: 'Red tilapia, the nutrient base of the aquaponic system', k: 'Lettuce plants a week', fig: <>12,000+</>, text: 'At full capacity, fed by the nutrient-rich water from our fish.' },
+            { img: '/assets/img/tilapia-school.webp', alt: 'Red tilapia, the nutrient base of the aquaponic system', k: 'Lettuce plants a week, at capacity', fig: <>12,000+</>, text: 'Fish provide the nutrient base. We measure the water and add precisely what each crop stage needs.' },
             { img: '/assets/img/cos-roots.webp', alt: 'Cos lettuce lifted from the raft, white roots grown in water', k: 'Less water than field farming', fig: <><small>Up to</small> 90%</>, text: 'Our controlled growing systems recirculate water and keep it in use.' },
-            { img: '/assets/img/herbs-shelf.webp', alt: 'Packed herbs kept chilled for the journey to store shelves', k: 'Lower prices', fig: <>30–50%</>, text: 'Estimated fall in fancy lettuce prices since late 2023.', note: 'Oribi estimate' },
+            { img: '/assets/img/herbs-shelf.webp', alt: 'Packed herbs kept chilled for the journey to store shelves', k: 'Lower prices', fig: <>30–50%</>, text: 'Fancy lettuce, an estimated 30–50% cheaper since late 2023.', note: 'Oribi estimate' },
           ]} />
           <div className="dist-ed" id="farm">
             <Distance>
-              <p className="lead">Every kilometre on the road adds cost, and every day in transit is a day of shelf life lost. One of the largest aquaponics facilities in Africa now grows lettuce and herbs a short drive from the shelf.</p>
+              <p className="lead">Every kilometre on the road adds cost, and every day in transit is a day of shelf life lost. The Okahandja farm now grows lettuce and herbs a short drive from the shelf.</p>
               <Link className="btn btn-primary" href="/flagship">See the Okahandja farm <Arrow /></Link>
             </Distance>
           </div>

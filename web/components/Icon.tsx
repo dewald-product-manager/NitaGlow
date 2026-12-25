@@ -1,12 +1,13 @@
 import type { ReactNode } from 'react';
 
 /**
- * Line icons for the story: a single ink line in the text colour, with no colour wash or hand-drawn wobble.
+ * Line icons for the story: a single line in the text colour. The shapes keep their fills in the drawing, in the site's two
+ * beiges, but the style sheet draws the line alone.
  */
-const B = '#e3e3e3'; // water and sky
-const G = '#a9c79f'; // leaf
-const D = '#2f5d2a'; // deep leaf
-const S = '#a9c79f'; // sun
+const B = '#f4ede1'; // water and sky
+const G = '#e6d9c2'; // leaf
+const D = 'currentColor'; // deep leaf
+const S = '#e6d9c2'; // sun
 
 const art: Record<string, ReactNode> = {
   cost: (
@@ -73,7 +74,7 @@ const art: Record<string, ReactNode> = {
       <path d="M8 16l16-8 16 8v18l-16 8-16-8z" fill={B} />
       <path d="M8 16l16-8 16 8v18l-16 8-16-8zM8 16l16 8 16-8M24 24v18" />
       <path d="M14 28c0-3 2-5 5-5 0 3-2 5-5 5z" fill={G} />
-      <path d="M36 4v8M32 8h8M33.2 5.2l5.6 5.6M38.8 5.2l-5.6 5.6" stroke="#a5a5a5" />
+      <path d="M36 4v8M32 8h8M33.2 5.2l5.6 5.6M38.8 5.2l-5.6 5.6" stroke="currentColor" />
     </>
   ),
   sun: (

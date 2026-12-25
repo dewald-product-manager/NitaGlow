@@ -15,6 +15,11 @@ export function asset(path: string): string {
   return `${basePath}${path}`;
 }
 
+/** The tab and home-screen icons. Browsers keep pictures from this site for a month, so raise the number when the drawing changes. */
+export function icon(file: string): string {
+  return `${asset('/assets/img/' + file)}?v=2`;
+}
+
 export const nav = [
   { href: '/about', label: 'About' },
   { href: '/projects', label: 'Projects' },

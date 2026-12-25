@@ -39,8 +39,8 @@ function MinimumLine() {
         <svg viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
           <defs>
             <linearGradient id="il-fill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#a9c79f" stopOpacity="0.16" />
-              <stop offset="1" stopColor="#a9c79f" stopOpacity="0" />
+              <stop offset="0" stopColor="#c4ab82" stopOpacity="0.34" />
+              <stop offset="1" stopColor="#c4ab82" stopOpacity="0" />
             </linearGradient>
           </defs>
           <path className="il-area" d={`${d} L${W},${H} L0,${H} Z`} fill="url(#il-fill)" />

@@ -2,11 +2,10 @@ import type { ReactNode } from 'react';
 import { asset } from '@/lib/site';
 
 /**
- * The opening of every page: the words on the left, one photograph in a square frame on the right, both held to the
- * same column as the header. All of its styles are in styles/masthead.css and nowhere else.
+ * The opening of every page but Home (HomeHero.tsx): the words on the left, one photograph in a square frame on the right,
+ * both held to the same column as the header. All of its styles are in styles/masthead.css and nowhere else.
  */
 const PHOTOS = {
-  aerial: { src: 'farm-aerial', w: 2000, h: 1125, small: 1200, pos: '58% 50%', alt: 'Aerial view of the Oribi greenhouse bays outside Okahandja' },
   bays: { src: 'hero-still', w: 1920, h: 1080, small: 960, suffix: '-960', pos: '54% 50%', alt: 'The Okahandja farm from the air: greenhouse bays, the herb net house and the bushveld around them' },
   team: { src: 'team-hairnets', w: 1920, h: 1280, small: 1200, pos: '64% 50%', alt: 'Two people at work among the lettuce beds in the greenhouse' },
   hands: { src: 'hands-red', w: 1920, h: 1280, small: 1200, pos: '52% 50%', alt: 'Hands setting red lettuce seedlings into the growing rafts' },
@@ -31,8 +30,6 @@ type Props = {
   /** a source, a date line or anything else small that belongs under the paragraph */
   note?: ReactNode;
   photo?: MastheadPhoto;
-  /** the home page sets its headline a size larger */
-  home?: boolean;
   /** a row of figures across the foot */
   children?: ReactNode;
 };
@@ -60,9 +57,9 @@ function Photo({ photo }: { photo: MastheadPhoto }) {
   );
 }
 
-export function Masthead({ label, title, lede, actions, note, photo, home = false, children }: Props) {
+export function Masthead({ label, title, lede, actions, note, photo, children }: Props) {
   return (
-    <section className={`masthead${home ? ' masthead-home' : ''}${photo ? '' : ' masthead-plain'}`}>
+    <section className={`masthead${photo ? '' : ' masthead-plain'}`}>
       <div className="mh-grid">
         <div className="mh-copy">
           <div className="mh-head">

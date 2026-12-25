@@ -1,0 +1,94 @@
+/* =========================================================================
+   Wide windows: movement tied to the scroll. The ideas are the phone pages' own (styles/mobile/show.css), set to this size:
+
+   1  steps in a row        a line runs from step to step, and each step comes up as the line reaches it
+   2  photographs           settle inside their frames as they arrive; the opening one drifts as the page leaves it
+   3  the farm, in photographs   two rows slide past each other, edge to edge
+   4  the project cards     pile up, and the one underneath eases back
+   5  the two distances     run at the same speed, so the short one is there at once and the long one keeps going
+
+   The browser runs all of it from the scroll position itself: no script, nothing laid out again, only movement and
+   opacity. Where a browser cannot do that, or the reader has asked for less motion, everything stands finished.
+
+   Distances are counted from the moment a block enters the window ("entry"), not as a share of its whole passage: on Home
+   each section holds still while the next one covers it, and that would stretch the passage many times over.
+   ========================================================================= */
+@layer system {
+  @media (min-width: 861px) {
+    /* the frame a photograph moves inside, where its figure also holds a caption */
+    main .ph { display: block !important; overflow: clip !important; border-radius: var(--r-img) !important; }
+    main .ph > img { border-radius: 0 !important; }
+    main .edp-b > .ph { height: 100% !important; min-height: 0 !important; }
+    /* a box that hides its overflow is a scroll area of its own, and would cut the photographs in it off from the page's scroll */
+    main :is(.proj-card, .market, .fs-community, .jr-fresh, .jr-plate, #shelves) { overflow: clip !important; }
+  }
+
+  @media (min-width: 861px) and (prefers-reduced-motion: no-preference) {
+    @supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
+      /* ---- 1 steps in a row: --n steps, one after another, while the row comes into the window. By the time the whole row
+         is in view (and 80px more) every step is up, so nobody has to read a faint one ------------------------------------ */
+      main :is(.how-steps > ol, ol.pl-steps, ol.stepper) { view-timeline: --row block !important; }
+      main :is(.how-steps > ol, ol.pl-steps, ol.stepper) > li { --from: calc(8% + var(--i, 0) * (92% + 80px) / var(--n, 4)); --to: calc(8% + (var(--i, 0) + 1) * (92% + 80px) / var(--n, 4)); position: relative !important; border-top-color: var(--c-line) !important; }
+      main :is(.how-steps > ol, ol.pl-steps, ol.stepper) > li:nth-child(2) { --i: 1; }
+      main :is(.how-steps > ol, ol.pl-steps, ol.stepper) > li:nth-child(3) { --i: 2; }
+      main :is(.how-steps > ol, ol.pl-steps, ol.stepper) > li:nth-child(4) { --i: 3; }
+      main :is(.how-steps > ol, ol.pl-steps, ol.stepper) > li:nth-child(5) { --i: 4; }
+      main :is(.how-steps > ol, ol.pl-steps, ol.stepper) > li:nth-child(6) { --i: 5; }
+      main :is(.how-steps > ol, ol.pl-steps, ol.stepper) > li:nth-child(7) { --i: 6; }
+      main :is(.how-steps > ol, ol.pl-steps, ol.stepper) > li:nth-child(8) { --i: 7; }
+      main :is(.how-steps > ol, ol.pl-steps, ol.stepper) > li:not(.next)::before { content: "" !important; display: block !important; position: absolute !important; inset: -1px 0 auto !important; width: auto !important; height: 1px !important; background: var(--c-ink) !important; transform-origin: 0 50%; animation: m-line linear both !important; animation-timeline: --row !important; animation-range: entry var(--from) entry var(--to) !important; }
+      main :is(.how-steps > ol, ol.pl-steps, ol.stepper) > li > * { animation: m-wake linear both !important; animation-timeline: --row !important; animation-range: entry var(--from) entry calc(var(--to) + 30px) !important; }
+      /* the steps come up with the scroll, so the row itself does not also fade in */
+      main :is(.how-steps > ol, ol.pl-steps, ol.stepper) > li.reveal, main ol.pl-steps.reveal { opacity: 1 !important; translate: none !important; transition: none !important; }
+
+      /* ---- 2 photographs ---------------------------------------------------------------------------------------------- */
+      main :is(.photo, .prl-pic, .shl-photo, .pj-img:not(.pj-tri), .pl-pic, .m-photo, .fs-ph, .jr-photo, .ph) { view-timeline: --photo block !important; }
+      main :is(.photo, .prl-pic, .shl-photo, .pj-img:not(.pj-tri), .pl-pic, .m-photo, .fs-ph, .jr-photo, .ph) img { animation: m-settle linear both !important; animation-timeline: --photo !important; animation-range: entry 0px entry 78vh !important; }
+      main .mh-photo img { animation: mh-settle 1.6s var(--m-out) both, m-leave linear both !important; animation-timeline: auto, scroll(root block) !important; animation-range: normal, 0 90vh !important; }
+
+      /* ---- 3 the farm in photographs: the rows in place of the still set --------------------------------------------------- */
+      main .section:has(.mx-strip) { overflow: clip !important; }
+      main .mx.mx-strip { display: block !important; width: 100vw; margin-inline: calc(50% - 50vw); view-timeline: --strip block; }
+      main .mx-strip ~ .farm-photos { display: none !important; }
+      main .mxs-row { display: flex; gap: 16px; width: max-content; will-change: transform; animation: m-left linear both; animation-timeline: --strip; }
+      main .mxs-row + .mxs-row { margin-top: 16px; animation-name: m-right; }
+      main .mxs-row img { flex: none; width: 30vw; height: 20vw; object-fit: cover; border-radius: var(--r-img) !important; background: var(--c-card); } /* beige until the photograph is there */
+
+      /* ---- 5 the two distances --------------------------------------------------------------------------------------------- */
+      main .dm-bars { view-timeline: --road block; }
+      main .dm-bars i::before { transform-origin: 0 50%; animation: m-run linear both !important; animation-timeline: --road !important; animation-range: entry 40px entry 380px !important; }
+      main .dm-bars .near i::before { animation-range: entry 40px entry 55px !important; } /* 70 of 1,600 km: 4.4% of the way */
+    }
+  }
+
+  /* ---- 4 the project cards: a pile, where the window is tall enough to hold a whole card ------------------------------------ */
+  @media (min-width: 1100px) and (min-height: 780px) and (prefers-reduced-motion: no-preference) {
+    main #projects { overflow: visible !important; }
+    main .mx-stack { grid-auto-rows: 1fr !important; gap: 40px !important; timeline-scope: --card-2, --card-3; }
+    main .mx-stack > .proj-card { position: sticky !important; top: calc(var(--header) + 24px + var(--i, 0) * 14px) !important; transform-origin: 50% 0 !important; }
+    main .mx-stack > .proj-card:nth-child(2) { --i: 1; view-timeline: --card-2 block; }
+    main .mx-stack > .proj-card:nth-child(3) { --i: 2; view-timeline: --card-3 block; }
+    main .mx-stack > .proj-card:not(:last-child)::after { content: "" !important; display: block !important; position: absolute !important; inset: 0 !important; z-index: 2; border-radius: inherit; background: #3b2d16; opacity: 0; pointer-events: none; }
+    /* a link in a covered card, reached with the keyboard: that card comes to the front, without its shade */
+    main .mx-stack > .proj-card:has(:focus-visible) { z-index: 3; }
+    main .mx-stack > .proj-card:has(:focus-visible)::after { content: none !important; }
+    @supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
+      main .mx-stack > .proj-card:nth-child(1), main .mx-stack > .proj-card:nth-child(1)::after { animation-timeline: --card-2 !important; }
+      main .mx-stack > .proj-card:nth-child(2), main .mx-stack > .proj-card:nth-child(2)::after { animation-timeline: --card-3 !important; }
+      main .mx-stack > .proj-card:not(:last-child) { animation: m-under linear both; animation-range: entry 26% entry calc(100vh - var(--header) - 38px); }
+      main .mx-stack > .proj-card:not(:last-child)::after { animation: m-shade linear both; animation-range: entry 26% entry calc(100vh - var(--header) - 38px); }
+    }
+  }
+}
+/* phones: the frame is not there, and the photograph lies in its figure as before */
+@media (max-width: 860px) { main .ph { display: contents; } }
+
+@keyframes m-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes m-wake { from { opacity: 0.28; } to { opacity: 1; } }
+@keyframes m-settle { from { scale: 1.16; } to { scale: 1; } }
+@keyframes m-leave { from { transform: none; } to { transform: scale(1.1) translateY(4%); } }
+@keyframes m-left { from { transform: none; } to { transform: translateX(calc(100vw - 100%)); } }
+@keyframes m-right { from { transform: translateX(calc(100vw - 100%)); } to { transform: none; } }
+@keyframes m-run { from { scale: 0 1; } to { scale: 1; } }
+@keyframes m-under { from { scale: 1; } to { scale: 0.95; } }
+@keyframes m-shade { from { opacity: 0; } to { opacity: 0.14; } }

@@ -6,7 +6,7 @@
    how the site looks, change this file; the older sheets only hold each section's layout.
 
    Typeface   Newsreader for headings, figures and quotes. Inter for everything else.
-   Colour     White for headings and actions, two greys for text, sage for emphasised words, labels and Oribi's own data.
+   Colour     White ground. Black for words, lines, buttons and Oribi's own data. Beige for cards, bands, portraits, hover and
    Corners    16px on pictures and cards, 8px on a picture set inside a card, round for portraits.
    Columns    One column (1120px, and 1280px on large windows) and one split: words on the left, 43% on the right. The page
               openings (styles/masthead.css) use the same two.
@@ -15,13 +15,15 @@
    ========================================================================= */
 
 :root {
-  --c-ground: #0e0e0e;
-  --c-card: #161616;
-  --c-line: rgba(255, 255, 255, 0.12);
-  --c-edge: rgba(255, 255, 255, 0.09);
-  --c-text: rgba(255, 255, 255, 0.76);
-  --c-quiet: rgba(255, 255, 255, 0.58);
-  --c-sage: #a9c79f;
+  --c-ground: #fff;
+  --c-card: #f4ede1;
+  --c-line: rgba(14, 14, 14, 0.14);
+  --c-rule: rgba(14, 14, 14, 0.3);
+  --c-text: rgba(14, 14, 14, 0.78);
+  --c-quiet: rgba(14, 14, 14, 0.64);
+  --c-ink: #0e0e0e;
+  --c-beige: #e6d9c2; /* the accent, as a ground */
+  --c-mark: #c4ab82;  /* the accent, deep enough for a line, a dot or a bar */
 
   --t-h2: clamp(2rem, 3.4vw, 3rem);
   --t-h3: clamp(1.5rem, 2vw, 1.75rem);
@@ -48,8 +50,8 @@
   --m-ui: cubic-bezier(0.23, 1, 0.32, 1);
   --hover-ease: var(--m-ui);
 
-  --accent: #fff;
-  --accent-deep: #e6e6e6;
+  --accent: #0e0e0e;
+  --accent-deep: #2b2b2b;
   --grain: none;
 }
 @media (max-width: 860px) { :root { --t-body: 1rem; --t-h4: 1.1875rem; } }
@@ -59,54 +61,53 @@
 @layer system {
 
   /* ---- 1 ground ------------------------------------------------------------------------------------------------ */
-  body, .section, .section.tint, .section.navy, .site-footer.ft, section.stack { background: var(--c-ground) !important; }
+  body, .section, .section.tint, .section.navy, section.stack { background: var(--c-ground) !important; }
 
   /* ---- 2 headings ---------------------------------------------------------------------------------------------- */
-  main :where(h2:not(.vh), .dm-head h3, .words.wide, .nu-title) { font: 400 var(--t-h2)/1.1 var(--serif) !important; letter-spacing: -0.02em !important; color: #fff !important; }
-  main .lead.statement { max-width: 34em !important; font: 400 var(--t-h3)/1.35 var(--serif) !important; letter-spacing: -0.012em !important; color: #fff !important; }
+  main :where(h2:not(.vh), .dm-head h3, .words.wide, .nu-title) { font: 400 var(--t-h2)/1.1 var(--serif) !important; letter-spacing: -0.02em !important; color: var(--c-ink) !important; }
+  main .lead.statement { max-width: 34em !important; font: 400 var(--t-h3)/1.35 var(--serif) !important; letter-spacing: -0.012em !important; color: var(--c-ink) !important; }
   main :where(.words.wide, .lead.statement) :is(span, em, strong, b) { font-family: inherit !important; font-size: inherit !important; font-weight: inherit !important; letter-spacing: inherit !important; line-height: inherit !important; }
   main .nu-title span { font: inherit !important; letter-spacing: inherit !important; }
 
   /* a feature inside a section */
-  main :where(.gx-step h3, .led-words h3, .pj-body h3, .jr-text h3, .ne-body h3, .pl-head h3, .pp2-who h3, .fs-community h3, .story-step h3, .pk-name, .rg-head h3, .sc-text h3, .prl-title, .pp-h, .prose h2) { font: 400 var(--t-h3)/1.2 var(--serif) !important; letter-spacing: -0.012em !important; color: #fff !important; }
+  main :where(.gx-step h3, .led-words h3, .pj-body h3, .jr-text h3, .ne-body h3, .pl-head h3, .pp2-who h3, .fs-community h3, .story-step h3, .pk-name, .rg-head h3, .sc-text h3, .prl-title, .pp-h, .prose h2) { font: 400 var(--t-h3)/1.2 var(--serif) !important; letter-spacing: -0.012em !important; color: var(--c-ink) !important; }
   main .prl-row .prl-title { font-size: var(--t-h4) !important; line-height: 1.35 !important; letter-spacing: -0.005em !important; }
   main .jr-text h3 a { color: inherit !important; }
   main .pp-h .pp-big, main .pp-h .pp-big span { font: inherit !important; letter-spacing: inherit !important; }
 
   /* a card, a step or a list entry */
-  main :where(.card h3, .how-steps h3, .loc h3, .m-body h3, .pl-steps h3, .unlock h3, .stepper h3, .fs-step h3, .article-sources h2, .jf-stages > li > b) { font: 400 var(--t-h4)/1.3 var(--serif) !important; letter-spacing: -0.005em !important; color: #fff !important; }
+  main :where(.card h3, .how-steps h3, .loc h3, .m-body h3, .pl-steps h3, .unlock h3, .stepper h3, .fs-step h3, .article-sources h2, .jf-stages > li > b) { font: 400 var(--t-h4)/1.3 var(--serif) !important; letter-spacing: -0.005em !important; color: var(--c-ink) !important; }
 
   main :where(h2, h3, .nu-title, .prl-title) { text-wrap: balance !important; }
 
   /* emphasis inside any heading */
-  main :is(h1, h2, h3) em, main .words.wide em { font-style: italic !important; font-weight: 400 !important; font-size: 1em !important; letter-spacing: inherit !important; color: var(--c-sage) !important; }
+  main :is(h1, h2, h3) em, main .words.wide em { font-style: italic !important; font-weight: 400 !important; font-size: 1em !important; letter-spacing: inherit !important; color: var(--c-ink) !important; }
 
   /* ---- 3 text -------------------------------------------------------------------------------------------------- */
-  main :where(.p-head > p, .muted, .how-lede, .how-note, .ne-text, .shl-lede, .dm-head > p, .dm-foot .lead, .pp2-bio p, .pp2-foot p, .pl-head p, .led-words > p, .jr-text > p, .story-step p, .pj-body > p, .cb-copy > p, .gx-step > p, .fs-community > p, .loc p, .rg-src p, .sc-text > p) { font: 400 var(--t-body)/1.65 var(--font) !important; font-style: normal !important; letter-spacing: 0 !important; color: var(--c-text) !important; }
-  main :where(.lead:not(.statement, .dm-foot .lead)) { font: 400 var(--t-lead)/1.5 var(--serif) !important; letter-spacing: 0 !important; color: rgba(255, 255, 255, 0.88) !important; }
+  main :where(.p-head > p, .muted, .how-lede, .how-note, .ne-text, .shl-lede, .dm-head > p, .dm-foot .lead, .pp2-bio p, .pp2-foot p, .pl-head p, .led-words > p, .jr-text > p, .story-step p, .pj-body > p, .gx-step > p, .fs-community > p, .loc p, .rg-src p, .sc-text > p) { font: 400 var(--t-body)/1.65 var(--font) !important; font-style: normal !important; letter-spacing: 0 !important; color: var(--c-text) !important; }
+  main :where(.lead:not(.statement, .dm-foot .lead)) { font: 400 var(--t-lead)/1.5 var(--serif) !important; letter-spacing: 0 !important; color: rgba(14, 14, 14, 0.88) !important; }
   main :where(.card > p, .how-steps li > p, .pl-steps li > p, .m-body > p, .ind-t, .pp-d, .pk-cols p, .unlock li > p, .stepper li > p, .rg-note, .opr-grid p, .jf-stages p, .led-side li, .shl-list li, .pp-body .cap, .fs-step > p, .rg-why, .proof-figs p, .data-figs p, .dm-bars dt, .dm-bars dd, .led-who > span) { font: 400 var(--t-small)/1.6 var(--font) !important; font-style: normal !important; letter-spacing: 0 !important; color: var(--c-text) !important; }
 
   main .pj-body > p.pj-src { font-size: var(--t-note) !important; line-height: 1.5 !important; }
-  main :where(.ne-steps li > b, .pl-steps li > b, .led-who > span, .dm-bars dt b, .dm-bars dd) { font: 500 var(--t-small)/1.4 var(--font) !important; letter-spacing: 0 !important; color: #fff !important; }
-  main :where(.viz, .pp-viz) b { font: 500 var(--t-note)/1.4 var(--font) !important; letter-spacing: 0 !important; color: #fff !important; }
+  main :where(.ne-steps li > b, .pl-steps li > b, .led-who > span, .dm-bars dt b, .dm-bars dd) { font: 500 var(--t-small)/1.4 var(--font) !important; letter-spacing: 0 !important; color: var(--c-ink) !important; }
+  main :where(.viz, .pp-viz) b { font: 500 var(--t-note)/1.4 var(--font) !important; letter-spacing: 0 !important; color: var(--c-ink) !important; }
 
   /* ---- 4 labels: the small line over a heading or a card ------------------------------------------------------- */
-  main :where(.sec-label, .how-label > span, .dm-eyebrow, .shl-eyebrow, .eyebrow-n, .k, .cb-k, .gx-k, .ind-k, .fs-k, .pp-k, .led-tag, .ne-status, .pl-status, .m-head, .jr-no, .opr-live), .ft h4 { font: 600 var(--t-label)/1.4 var(--font) !important; letter-spacing: 0.14em !important; text-transform: uppercase !important; color: var(--c-sage) !important; }
-  main :where(.sec-label, .how-label, .eyebrow-n, .cb-k)::before, main :where(.sec-label, .how-label, .eyebrow-n, .cb-k)::after { content: none !important; display: none !important; }
+  main :where(.sec-label, .how-label > span, .dm-eyebrow, .shl-eyebrow, .eyebrow-n, .k, .gx-k, .ind-k, .fs-k, .pp-k, .led-tag, .ne-status, .pl-status, .m-head, .jr-no, .opr-live), .ft h4 { font: 600 var(--t-label)/1.4 var(--font) !important; letter-spacing: 0.14em !important; text-transform: uppercase !important; color: var(--c-ink) !important; }
+  main :where(.sec-label, .how-label, .eyebrow-n)::before, main :where(.sec-label, .how-label, .eyebrow-n)::after { content: none !important; display: none !important; }
   main :where(.sec-label, .how-label) { gap: 0 !important; margin: 0 0 20px !important; }
   main .sec-label-2 { margin-top: clamp(48px, 5vw, 72px) !important; } /* a second label further down a section */
 
   /* ---- 5 notes: field names, dates, captions, sources. Sentence case, quiet ------------------------------------ */
-  main :where(.pp-sub, .pk-cols b, .tl-lab > small, .tl-name > small, .tl-cap, .tl-today em, .ledger caption, .ledger th, .pl-tstat, .pl-steps li > small, .ne-steps small, .shl-by > p, .jf2-head > span, .pc-metric > small, .rg-src > span, .rg-more > span, .sc-lines dt, .loc .meta, .prl-meta, .prl-meta i, .dm-land, .band .by, .pp2-role, .jf2-axis u, .rg-ticks em, .hot > span, .note, .src, .pk-nda, .pj-src, .ind-src, .ind-fig > small, .ind-key, .sh-note, .jr-src, .article-sources .note, .rg-pack, .tl-key > li, .gx-num > span, .kv, .fac-spec, .jr-meta, .jf-arrow > i, .jf-return > span, .ref-pub, .ref-pub > i, .opr-sub, .jr-src > i, .tl-when) { font: 400 var(--t-note)/1.5 var(--font) !important; font-style: normal !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--c-quiet) !important; }
+  main :where(.pp-sub, .pk-cols b, .tl-lab > small, .tl-name > small, .tl-cap, .tl-today em, .ledger caption, .ledger th, .pl-tstat, .pl-steps li > small, .ne-steps small, .shl-by > p, .jf2-head > span, .pc-metric > small, .rg-src > span, .rg-more > span, .sc-lines dt, .loc .meta, .prl-meta, .prl-meta i, .dm-land, .pp2-role, .jf2-axis u, .rg-ticks em, .hot > span, .note, .src, .pk-nda, .pj-src, .ind-src, .ind-fig > small, .ind-key, .sh-note, .jr-src, .article-sources .note, .rg-pack, .tl-key > li, .gx-num > span, .kv, .fac-spec, .jr-meta, .jf-arrow > i, .jf-return > span, .ref-pub, .ref-pub > i, .opr-sub, .jr-src > i, .tl-when) { font: 400 var(--t-note)/1.5 var(--font) !important; font-style: normal !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--c-quiet) !important; }
   main :where(.src, .pj-src, .ind-src, .rb-src) { text-wrap: balance !important; } /* so that a date is not left on two lines */
   main .pcar .pp-h em { white-space: nowrap; }
   main .pcar .pp-k { align-items: baseline !important; }
   main .pk-cols b { display: block !important; margin-bottom: 4px !important; }
   main .ind-fig > small { max-width: none !important; margin-top: 8px !important; }
   main .ind-key { display: block !important; margin-top: 12px !important; }
-  main :where(.pp2-role, .rg-pack, .fac-spec, .tl-when) { color: var(--c-sage) !important; }
-  main .band .by { color: rgba(255, 255, 255, 0.82) !important; }
-  main .hot > span { font-weight: 500 !important; color: #fff !important; }
+  main .tl-when { color: var(--c-ink) !important; }
+  main .hot > span { font-weight: 500 !important; color: var(--c-ink) !important; }
   main .hot > b { background: #0e0e0e !important; }
 
   main :where(figcaption:not(.tl-cap)) { font: 400 var(--t-note)/1.5 var(--font) !important; font-style: normal !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--c-quiet) !important; }
@@ -115,23 +116,23 @@
   main .story-media figcaption small { font: inherit !important; letter-spacing: 0 !important; text-transform: none !important; color: rgba(255, 255, 255, 0.78) !important; }
 
   /* ---- 6 numbers in a sequence: 01, 02, 03. Plain figures, no box ----------------------------------------------- */
-  main :where(.pp-k > i, .pk-k > i, .ne-tabs button > span, .fac-no, .story-step .no, .fs-k > b, .m-n, .jr-no > b, .jf-n, .unlock .n, .shl-list li > span, .ref-n, .how-num, .pl-n) { display: inline-flex !important; align-items: center !important; justify-content: flex-start !important; flex: none !important; width: auto !important; min-width: 0 !important; height: auto !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; font: 500 var(--t-note)/1.4 var(--font) !important; font-style: normal !important; font-variant-numeric: tabular-nums !important; letter-spacing: 0.02em !important; text-indent: 0 !important; color: var(--c-sage) !important; }
+  main :where(.pp-k > i, .pk-k > i, .ne-tabs button > span, .fac-no, .story-step .no, .fs-k > b, .m-n, .jr-no > b, .jf-n, .unlock .n, .shl-list li > span, .ref-n, .how-num, .pl-n) { display: inline-flex !important; align-items: center !important; justify-content: flex-start !important; flex: none !important; width: auto !important; min-width: 0 !important; height: auto !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; font: 500 var(--t-note)/1.4 var(--font) !important; font-style: normal !important; font-variant-numeric: tabular-nums !important; letter-spacing: 0.02em !important; text-indent: 0 !important; color: var(--c-ink) !important; }
   main :where(.pp-k > i, .pk-k > i, .fs-k > b, .fac-no, .story-step .no, .how-num, .pl-n)::before, main :where(.pp-k > i, .pk-k > i, .fs-k > b, .fac-no, .story-step .no, .how-num, .pl-n)::after { content: none !important; }
 
   /* ---- 7 figures ----------------------------------------------------------------------------------------------- */
-  main :where(.pp-row .num, .opr-grid b, .stat-big, .ne-fig b, .ind-fig b, .pc-metric) { font: 400 var(--t-fig)/1.05 var(--serif) !important; letter-spacing: -0.02em !important; color: #fff !important; }
+  main :where(.pp-row .num, .opr-grid b, .stat-big, .ne-fig b, .ind-fig b, .pc-metric) { font: 400 var(--t-fig)/1.05 var(--serif) !important; letter-spacing: -0.02em !important; color: var(--c-ink) !important; }
   main :where(.pp-row .num, .opr-grid b, .stat-big, .ne-fig b, .ind-fig b, .pc-metric) span { font: inherit !important; letter-spacing: inherit !important; color: inherit !important; }
   main :where(.num, .ne-fig, .stat-big) small { font-size: 0.45em !important; letter-spacing: 0 !important; color: var(--c-quiet) !important; }
   main .stat-big .pre { display: inline !important; margin: 0 0.28em 0 0 !important; font-size: 0.5em !important; vertical-align: baseline !important; opacity: 1 !important; color: var(--c-quiet) !important; }
-  main :where(.edp-fig > b, .dm-ratio .num) { font: 400 var(--t-fig-xl)/0.95 var(--serif) !important; letter-spacing: -0.035em !important; color: #fff !important; }
+  main :where(.edp-fig > b, .dm-ratio .num) { font: 400 var(--t-fig-xl)/0.95 var(--serif) !important; letter-spacing: -0.035em !important; color: var(--c-ink) !important; }
 
   /* ---- 8 cards ------------------------------------------------------------------------------------------------- */
-  main :where(.card, .pc-card, .proj-card, .ind-card, .market, .opr, .fs-community, .supply-contact, .rg-row, .unlock.tiles > li, .jf-stages > li, .jr-fresh, .form, .cb-glass) { border-radius: var(--card-r) !important; }
-  main :where(.card, .pc-card, .proj-card, .ind-card, .market, .opr, .fs-community, .supply-contact, .rg-row, .unlock.tiles > li, .jf-stages > li, .jr-fresh) { background: var(--c-card) !important; border: 1px solid var(--c-edge) !important; outline: 0 !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  main :where(.card, .pc-card, .proj-card, .ind-card, .market, .opr, .fs-community, .supply-contact, .rg-row, .unlock.tiles > li, .jf-stages > li, .jr-fresh, .form) { border-radius: var(--card-r) !important; }
+  main :where(.card, .pc-card, .proj-card, .ind-card, .market, .opr, .fs-community, .supply-contact, .rg-row, .unlock.tiles > li, .jf-stages > li, .jr-fresh) { background: var(--c-card) !important; border: 0 !important; outline: 0 !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
   main :where(.card, .pc-card, .proj-card, .ind-card, .market, .opr, .fs-community, .supply-contact, .rg-row, .unlock.tiles > li, .jf-stages > li)::before, main :where(.card, .pc-card, .proj-card, .ind-card, .market, .opr, .fs-community, .supply-contact, .rg-row, .unlock.tiles > li, .jf-stages > li)::after { content: none !important; }
 
   /* ---- 9 pictures ---------------------------------------------------------------------------------------------- */
-  main :where(.photo, .rg-ph, .fs-ph, .jr-photo, .m-photo, .map, .pj-img, .pl-pic, .prl-pic, .shl-photo, .dm-map, .sh-cab, .sh-scroll, .story-media, .ne-photo > img, .dt-photo > img, .led-fig > img, .edp figure > img) { border-radius: var(--r-img) !important; }
+  main :where(.photo, .rg-ph, .fs-ph, .jr-photo, .m-photo, .map, .pj-img, .pl-pic, .prl-pic, .shl-photo, .dm-map, .sh-cab, .sh-scroll, .story-media, .ne-photo img, .dt-photo img, .led-fig img, .edp figure img) { border-radius: var(--r-img) !important; }
   main :where(.photo, .rg-ph, .fs-ph, .jr-photo, .m-photo, .pj-img, .pl-pic, .prl-pic, .shl-photo, .dm-map, .sh-cab) img { border-radius: 0 !important; }
   /* a picture with its caption underneath: the picture is rounded and not the figure, or the corners cut into the caption */
   main :where(.dt-photo, .led-fig, .rg-tile, .tl, .ne-photo) { border-radius: 0 !important; overflow: visible !important; }
@@ -148,23 +149,21 @@
   main .pc-img > figcaption { z-index: 2 !important; }
   main .story-media::before { height: 104px !important; background: linear-gradient(180deg, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.54) 40px, transparent) !important; }
   main .story-media figure::after { background: linear-gradient(0deg, rgba(0, 0, 0, 0.76), rgba(0, 0, 0, 0.6) 56px, transparent 136px) !important; }
-  .fs-lead::after { background: linear-gradient(180deg, transparent 0%, rgba(10, 10, 10, 0.3) 50%, rgba(10, 10, 10, 0.66) 100%) !important; }
-  /* a photograph behind words is shaded on the side the words are on, and clear on the other */
-  main .band::after { background: linear-gradient(90deg, rgba(10, 10, 10, 0.84) 0%, rgba(10, 10, 10, 0.66) 36%, rgba(10, 10, 10, 0.2) 72%, rgba(10, 10, 10, 0.12) 100%) !important; }
   main .pcar { margin: 0 !important; }
-  main .band .q { font: italic 400 var(--t-h2)/1.18 var(--serif) !important; letter-spacing: -0.015em !important; color: #fff !important; text-shadow: none !important; }
-  /* the stockists' logos were set grey for white ground: turned light, so they read on black */
-  .shl-run img { filter: grayscale(1) invert(1) !important; opacity: 0.72 !important; }
+  /* the stockists' logos in one even grey */
+  .shl-run img { filter: grayscale(1) !important; opacity: 0.8 !important; }
 
-  /* ---- 10 data: sage is Oribi, white is a second value, grey is everything it is compared with ------------------ */
-  main :where(.pp-viz.dots > i, .pp-viz.range > i, .pp-viz.split > i:first-child, .pp-viz .us > i, .opr-live > i, .opr-rail > i, .ind-hun.green > i.on, .jf2-bar > i, .mxm-in > i, .mxo-s.on, .il-pt) { background: var(--c-sage) !important; border-color: var(--c-sage) !important; color: #0e0e0e !important; }
-  main .ind-hun > i { background: rgba(255, 255, 255, 0.09) !important; }
-  main .ind-hun.green > i.on { background: var(--c-sage) !important; }
-  main .ind-hun.ink > i.on { background: rgba(255, 255, 255, 0.5) !important; }
-  main .ind-hun > i.part { background: none !important; box-shadow: inset 0 0 0 1.5px var(--c-sage) !important; }
+  /* ---- 10 data: black is Oribi, beige is a second value, pale grey is everything it is compared with ------------------ */
+  main .viz { --cv-ink: var(--c-ink) !important; --cv-green: var(--c-ink) !important; --cv-mute: var(--c-mark) !important; --cv-label: var(--c-quiet) !important; --cv-ground: var(--c-ground) !important; --v-on: var(--c-ink) !important; --v-on-2: var(--c-ink) !important; --v-ac: var(--c-ink) !important; --v-off: rgba(14, 14, 14, 0.12) !important; --v-txt: var(--c-ink) !important; --v-mut: var(--c-quiet) !important; --v-grid: rgba(14, 14, 14, 0.1) !important; }
+  main .viz :is(.s-axis span, .s-tick em, .s-pt:not(.last) b) { color: var(--c-quiet) !important; }
+  main :where(.pp-viz.dots > i, .pp-viz.range > i, .pp-viz.split > i:first-child, .pp-viz .us > i, .opr-live > i, .opr-rail > i, .ind-hun.green > i.on, .jf2-bar > i, .mxm-in > i, .mxo-s.on, .il-pt) { background: var(--c-ink) !important; border-color: var(--c-ink) !important; color: #fff !important; }
+  main .ind-hun > i { background: rgba(14, 14, 14, 0.12) !important; }
+  main .ind-hun.green > i.on { background: var(--c-ink) !important; }
+  main .ind-hun.ink > i.on { background: var(--c-mark) !important; }
+  main .ind-hun > i.part { background: none !important; box-shadow: inset 0 0 0 1.5px var(--c-ink) !important; }
   main .il-pt.last { width: 9px !important; height: 9px !important; margin: -4.5px 0 0 -4.5px !important; box-shadow: none !important; }
-  main .pp-viz.split > i:nth-child(2), main .pp-viz.bars > span:not(.us) > i { background: rgba(255, 255, 255, 0.3) !important; }
-  main .pp-viz.range::before { background: rgba(255, 255, 255, 0.24) !important; }
+  main .pp-viz.split > i:nth-child(2), main .pp-viz.bars > span:not(.us) > i { background: var(--c-mark) !important; }
+  main .pp-viz.range::before { background: var(--c-mark) !important; }
   main .pcar .pp-viz { max-width: none !important; margin-top: 18px !important; }
   main .pcar .pp-viz em { font: 400 var(--t-note)/1.4 var(--font) !important; letter-spacing: 0 !important; color: var(--c-quiet) !important; }
   main .pcar .pp-viz i { border-radius: 2px !important; }
@@ -175,121 +174,126 @@
   main .pcar .pp-viz.bars i { grid-area: 2 / 1 !important; width: var(--w) !important; }
   main .pcar .pp-viz.bars b { grid-area: 2 / 2 !important; text-align: right !important; }
 
-  /* ---- 11 actions: white with black words; on hover, black with a white edge ------------------------------------ */
-  :is(header, main, footer, .dm-foot) :is(a, button).btn.btn-primary, .rb-btn, .hd-cta { background: #fff !important; border: 1px solid #fff !important; color: #0e0e0e !important; box-shadow: none !important; }
-  :is(header, main, footer, .dm-foot) :is(a, button).btn.btn-primary:is(:hover, :focus-visible), .rb-btn:is(:hover, :focus-visible) { background: #0e0e0e !important; border-color: #fff !important; color: #fff !important; }
+  /* ---- 11 actions: black with white words; on hover, beige with black words and a black edge ------------------------------------ */
+  :is(header, main, footer, .dm-foot) :is(a, button).btn.btn-primary, .rb-btn, .hd-cta { background: var(--c-ink) !important; border: 1px solid var(--c-ink) !important; color: #fff !important; box-shadow: none !important; }
+  :is(header, main, footer, .dm-foot) :is(a, button).btn.btn-primary:is(:hover, :focus-visible), .rb-btn:is(:hover, :focus-visible) { background: var(--c-beige) !important; border-color: var(--c-ink) !important; color: var(--c-ink) !important; }
   :is(header, main, footer) :is(a, button).btn :is(span, svg) { color: inherit !important; }
-  :is(header, main, footer) :is(a, button).btn.btn-ghost, :is(header, main, footer) :is(a, button).btn.btn-line { background: transparent !important; border: 1px solid rgba(255, 255, 255, 0.4) !important; color: #fff !important; box-shadow: none !important; }
-  :is(header, main, footer) :is(a, button).btn:is(.btn-ghost, .btn-line):is(:hover, :focus-visible) { background: #fff !important; border-color: #fff !important; color: #0e0e0e !important; }
-  .hd-cta:active { background: #e6e6e6 !important; }
-  .hd-cta:focus-visible { outline-color: #fff !important; }
+  :is(header, main, footer) :is(a, button).btn.btn-ghost, :is(header, main, footer) :is(a, button).btn.btn-line { background: transparent !important; border: 1px solid var(--c-ink) !important; color: var(--c-ink) !important; box-shadow: none !important; }
+  :is(header, main, footer) :is(a, button).btn:is(.btn-ghost, .btn-line):is(:hover, :focus-visible) { background: var(--c-ink) !important; border-color: var(--c-ink) !important; color: #fff !important; }
+  .hd-cta:active { background: var(--c-mark) !important; }
+  .hd-cta:focus-visible { outline-color: var(--c-ink) !important; }
   /* the words alone, no arrow */
   :is(a, button).btn > svg, .float-cta .fc-go, .hd-cta svg, .rb-btn > svg { display: none !important; }
   /* a link inside a sentence */
-  main :is(p, li) a:not([class]) { padding: 0 !important; margin: 0 !important; background: none !important; border-radius: 0 !important; font-weight: inherit !important; color: #fff !important; text-decoration: underline !important; text-decoration-thickness: 1px !important; text-decoration-color: rgba(255, 255, 255, 0.4) !important; text-underline-offset: 4px !important; }
-  main :is(p, li) a:not([class]):hover { text-decoration-color: #fff !important; }
+  main :is(p, li) a:not([class]) { padding: 0 !important; margin: 0 !important; background: none !important; border-radius: 0 !important; font-weight: inherit !important; color: var(--c-ink) !important; text-decoration: underline !important; text-decoration-thickness: 1px !important; text-decoration-color: rgba(14, 14, 14, 0.4) !important; text-underline-offset: 4px !important; }
+  main :is(p, li) a:not([class]):hover { text-decoration-color: var(--c-ink) !important; }
   main .clink svg { color: inherit !important; }
-  main .clink { font: 500 var(--t-small)/1.4 var(--font) !important; letter-spacing: 0 !important; color: #fff !important; }
+  main .clink { font: 500 var(--t-small)/1.4 var(--font) !important; letter-spacing: 0 !important; color: var(--c-ink) !important; }
 
-  /* the floating project button: on hover a black face with white words wipes across */
-  a.float-cta { height: 46px !important; padding: 0 22px !important; background: #fff !important; color: #0e0e0e !important; box-shadow: 0 14px 30px -14px rgba(0, 0, 0, 0.7) !important; }
-  a.float-cta .fc-white { display: none !important; }
-  a.float-cta .fc-hover { background: #0e0e0e !important; color: #fff !important; box-shadow: inset 0 0 0 1px #fff !important; border-radius: inherit !important; }
+  /* the floating project button: white where it passes over a photograph, so it never sinks into a dark one; on hover a beige
+     face with black words wipes across */
+  a.float-cta { height: 46px !important; padding: 0 22px !important; background: var(--c-ink) !important; color: #fff !important; box-shadow: 0 14px 30px -16px rgba(14, 14, 14, 0.45) !important; }
+  a.float-cta .fc-white { background: #fff !important; color: var(--c-ink) !important; border-radius: inherit !important; }
+  a.float-cta .fc-hover { background: var(--c-beige) !important; color: var(--c-ink) !important; box-shadow: inset 0 0 0 1px var(--c-ink) !important; border-radius: inherit !important; }
   a.float-cta .fc-text { font: 600 13.5px/1 var(--font) !important; letter-spacing: 0.005em !important; }
-  a.float-cta:focus-visible { outline: 2px solid #fff !important; outline-offset: 3px !important; }
+  a.float-cta:focus-visible { outline: 2px solid var(--c-ink) !important; outline-offset: 3px !important; }
 
-  /* selected text: light grey with black words, legible on black ground and on white buttons alike */
-  ::selection { background: #d6d6d6 !important; color: #0e0e0e !important; -webkit-text-fill-color: #0e0e0e !important; }
+  /* selected text: beige with black words, legible on the page, on a beige card and on a black button alike */
+  ::selection { background: #d8c29b !important; color: #0e0e0e !important; -webkit-text-fill-color: #0e0e0e !important; }
 
   /* ---- 12 header ----------------------------------------------------------------------------------------------- */
-  .logo .lg-a { fill: #fff !important; }
-  :is(.logo-on-light .logo, .logo.logo-on-light) .lg-a { fill: #000 !important; }
+  .logo .lg-a { fill: #000 !important; }
+
   .site-header .brand { animation: none !important; padding: 0 !important; }
   .site-header .brand .logo { display: block !important; height: 32px !important; width: auto !important; shape-rendering: geometricPrecision; }
   .brand-rule, .flogo > i { display: none !important; }
 
   /* ---- 13 footer ----------------------------------------------------------------------------------------------- */
+  .site-footer.ft { background: var(--c-ground) !important; color: var(--c-ink) !important; border-top: 1px solid var(--c-line) !important; box-shadow: none !important; }
   .ft .flogo { display: inline-block !important; margin: 0 0 28px !important; line-height: 0 !important; }
   .ft .flogo .logo { display: block !important; width: auto !important; height: clamp(32px, 2.8vw, 40px) !important; shape-rendering: geometricPrecision; }
-  .ft .flogo:focus-visible { outline: 2px solid #fff !important; outline-offset: 6px !important; }
+  .ft .flogo:focus-visible { outline: 2px solid var(--c-ink) !important; outline-offset: 6px !important; }
   /* the usual phone widths: a little more for the second column, so "Namibian Agronomic Board." stays on one line */
   @media (min-width: 386px) and (max-width: 430px) { .site-footer .ft-grid { grid-template-columns: minmax(0, 163fr) minmax(0, 174fr) !important; column-gap: 14px !important; } }
-  .ft .ft-brand > p { font: 400 1.5rem/1.35 var(--serif) !important; letter-spacing: -0.005em !important; color: rgba(255, 255, 255, 0.9) !important; text-wrap: balance; }
+  .ft .ft-brand > p { font: 400 1.5rem/1.35 var(--serif) !important; letter-spacing: -0.005em !important; color: var(--c-ink) !important; text-wrap: balance; }
 
   /* ---- 14 people ------------------------------------------------------------------------------------------------ */
   .pp2-pick { align-items: center !important; text-align: center !important; padding-bottom: 0 !important; border: 0 !important; }
-  .pp2-pick > .pp2-pic { width: min(95%, 190px) !important; aspect-ratio: 1 !important; margin: 0 auto 18px !important; border-radius: 50% !important; background: radial-gradient(circle at 50% 36%, #c3d8bb, #a9c79f 72%) !important; outline: 0 !important; transition: opacity 0.3s ease; }
+  .pp2-pick > .pp2-pic { width: min(95%, 190px) !important; aspect-ratio: 1 !important; margin: 0 auto 18px !important; border-radius: 50% !important; background: radial-gradient(circle at 50% 36%, #f1e8d8, #dfcfb0 72%) !important; outline: 0 !important; transition: opacity 0.3s ease; }
   .pp2-pick .pp2-pic img { width: 100% !important; height: 100% !important; margin: 0 !important; object-fit: cover !important; object-position: 50% 4% !important; border-radius: 0 !important; transform-origin: 50% 30%; scale: 1.08; }
   .pp2-pick:is(:hover, :focus-visible) .pp2-pic img { scale: 1.13; }
   .pp2-pick .pp2-name { margin-bottom: 4px !important; text-decoration: underline 1px transparent !important; text-underline-offset: 7px !important; transition: text-decoration-color 0.3s ease; }
   .pp2-pick.on .pp2-name { text-decoration-color: currentColor !important; }
   .pp2-pick:focus-visible { outline: 0 !important; }
-  .pp2-pick:focus-visible > .pp2-pic { outline: 2px solid #e0e0e0 !important; outline-offset: 4px !important; }
+  .pp2-pick:focus-visible > .pp2-pic { outline: 2px solid var(--c-ink) !important; outline-offset: 4px !important; }
   .pp2-pick .pp2-role { text-wrap: balance; }
-  #partners .led-who img { width: 64px !important; height: 64px !important; border-radius: 50% !important; object-position: 50% 6% !important; background: radial-gradient(circle at 50% 38%, #262626, #171717 70%) !important; }
+  #partners .led-who img { width: 64px !important; height: 64px !important; border-radius: 50% !important; object-position: 50% 6% !important; background: var(--c-beige) !important; }
 
-  /* ---- 15 the end-of-page band ----------------------------------------------------------------------------------- */
-  .cta-full .cb-copy .actions { display: flex !important; flex-wrap: wrap !important; gap: 12px !important; margin-top: clamp(24px, 2.4vw, 36px) !important; }
-  .cta-full .cb-copy .actions .btn { width: auto !important; }
 
   /* ---- 16 sections: one hairline between them, none beside a photograph ------------------------------------------ */
   main .page > section { box-shadow: none !important; }
-  main .page > section:not(.masthead, .band, .cta-end, .next-up, .fs-sec) { box-shadow: inset 0 1px 0 var(--c-line) !important; }
+  main .page > .bd { background: var(--c-card) !important; }
+  main .page > section:not(.masthead, .bd, .next-up, .fs-sec) { box-shadow: inset 0 1px 0 var(--c-line) !important; }
   main .page > .next-up { border-top: 1px solid var(--c-line) !important; }
-  main .page > :is(.band, .cta-end) + section { border-top: 0 !important; box-shadow: none !important; }
+  main .page > .bd + section { border-top: 0 !important; box-shadow: none !important; }
   main .gx-band::before { content: none !important; }
 
   /* the years chart: quiet grid, and each date masks the lines behind it */
-  main .tl-lines > i:not(.tl-past) { top: 0 !important; bottom: 0 !important; width: 1px !important; margin: 0 !important; border-radius: 0 !important; background: rgba(255, 255, 255, 0.08) !important; }
+  main .tl-lines > i:not(.tl-past) { top: 0 !important; bottom: 0 !important; width: 1px !important; margin: 0 !important; border-radius: 0 !important; background: rgba(14, 14, 14, 0.09) !important; }
   main :is(.tl-lines > .tl-past, .tl-sweep) { display: none !important; }
   main .tl-lab { padding: 1px 5px !important; background: var(--c-ground) !important; }
   main .tl .tl-row::after { bottom: 0 !important; height: 1px !important; border-radius: 0 !important; background: var(--c-line) !important; }
   main .tl-lines .tl-today em { top: 2px !important; }
-  /* what has happened is a filled dot, what is planned an open one, a funding target a sage ring (a long one for a range) */
-  main .tl-mark.done > i { background: #fff !important; box-shadow: 0 0 0 3px var(--c-ground) !important; }
-  main .tl-mark.tl-range > i { width: 100% !important; height: 13px !important; margin: -6.5px 0 0 !important; border: 2px solid var(--c-sage) !important; border-radius: 999px !important; background: var(--c-ground) !important; box-shadow: none !important; }
+  /* operating is black, a build is beige, what is planned is a dashed line */
+  main .tl { --t-ink: var(--c-ink) !important; --t-mute: var(--c-quiet) !important; --t-rule: var(--c-line) !important; --t-run: var(--c-ink) !important; --t-built: var(--c-mark) !important; --t-plan: rgba(14, 14, 14, 0.5) !important; --t-halo: var(--c-ground) !important; }
+  /* what has happened is a filled dot, what is planned an open one, a funding target a beige ring (a long one for a range) */
+  main .tl-mark.done > i { background: var(--c-ink) !important; box-shadow: 0 0 0 3px var(--c-ground) !important; }
+  main .tl-mark.tl-range > i { width: 100% !important; height: 13px !important; margin: -6.5px 0 0 !important; border: 2px solid var(--c-mark) !important; border-radius: 999px !important; background: var(--c-ground) !important; box-shadow: none !important; }
 
-  /* the map: labels with a soft dark edge so they read on the terrain, the farm in sage, the road in white */
+  /* the map: labels with a soft dark edge so they read on the terrain, the farm in beige, the road in white */
   main .dm-map::after { display: block !important; background: linear-gradient(180deg, rgba(10, 10, 10, 0.4), rgba(10, 10, 10, 0.26) 30%, rgba(10, 10, 10, 0.26) 70%, rgba(10, 10, 10, 0.42)) !important; }
   main .dm-in > svg { z-index: 1 !important; }
   main :is(.dm-land, .dm-pin) { text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75), 0 0 12px rgba(0, 0, 0, 0.45) !important; }
   main .dm-land { color: rgba(255, 255, 255, 0.92) !important; }
   main .dm-pin { font: 600 0.875rem/1 var(--font) !important; color: #fff !important; }
-  main .dm-pin.near { color: #cfe5c7 !important; }
-  main .dm-bars i { height: 4px !important; border-radius: 2px !important; background: rgba(255, 255, 255, 0.1) !important; }
-  main .dm-bars i::before { border-radius: 2px !important; background: rgba(255, 255, 255, 0.42) !important; }
-  main .dm-bars .near i::before { background: var(--c-sage) !important; }
+  main .dm-pin.near { color: #f3e4c6 !important; }
+  main .dm-bars i { height: 4px !important; border-radius: 2px !important; background: rgba(14, 14, 14, 0.1) !important; }
+  main .dm-bars i::before { border-radius: 2px !important; background: var(--c-mark) !important; }
+  main .dm-bars .near i::before { background: var(--c-ink) !important; }
 
   /* the lines we grow: plain ground, plain cards */
   main .lines-garden :is(h3, p, figcaption, li, a, span) { text-shadow: none !important; }
   main .rg-head { position: static !important; }
-  main .rg-list li::before { top: 0.62em !important; width: 5px !important; height: 5px !important; border-radius: 50% !important; background: var(--c-sage) !important; filter: none !important; }
+  main .rg-list li::before { top: 0.62em !important; width: 5px !important; height: 5px !important; border-radius: 50% !important; background: var(--c-mark) !important; filter: none !important; }
 
   /* articles */
-  main .prose blockquote::before { width: 1px !important; border-radius: 0 !important; background: var(--c-sage) !important; }
+  main .prose blockquote::before { width: 1px !important; border-radius: 0 !important; background: var(--c-ink) !important; }
   main .article-sources h2 { text-transform: none !important; }
 
-  /* the press list and the journal: hairlines, white links */
+  /* the press list and the journal: hairlines, black links */
   main .prl { margin-top: 0 !important; border-top-color: var(--c-line) !important; }
-  main :is(.prl-go, .prl-arrow) { color: #fff !important; }
+  main :is(.prl-go, .prl-arrow) { color: var(--c-ink) !important; }
   main .prl-go { font: 500 var(--t-small)/1.4 var(--font) !important; }
-  main .jf-return { border-color: rgba(169, 199, 159, 0.5) !important; border-width: 0 1px 1px !important; }
-  main .jf-return::before { border-color: var(--c-sage) !important; border-width: 1px 0 0 1px !important; }
-  main .jf-return::after { background: var(--c-sage) !important; }
+  main .jf-return { border-color: rgba(14, 14, 14, 0.4) !important; border-width: 0 1px 1px !important; }
+  main .jf-return::before { border-color: var(--c-ink) !important; border-width: 1px 0 0 1px !important; }
+  main .jf-return::after { background: var(--c-ink) !important; }
   main .jr-src { border-top-color: var(--c-line) !important; }
-  main .jr-src > b { font-weight: 500 !important; color: #fff !important; }
+  main .jr-src > b { font-weight: 500 !important; color: var(--c-ink) !important; }
   /* a figure on the page's own ground has no box, so nothing to round: rounding it cut into the caption */
   main .jr-plate:has(.jr-flowfig) { border-radius: 0 !important; overflow: visible !important; }
   main #sources .facts a { font-weight: 500 !important; }
 
   /* the state of a project: a dot and a word, no pill */
   main .pj-stage { padding: 0 !important; border-radius: 0 !important; background: none !important; }
-  main .m-dot { box-sizing: border-box; width: 7px !important; height: 7px !important; border: 1px solid var(--c-sage) !important; background: none !important; box-shadow: none !important; }
-  main .m-dot.now { background: var(--c-sage) !important; }
+  main .m-dot { box-sizing: border-box; width: 7px !important; height: 7px !important; border: 1px solid var(--c-ink) !important; background: none !important; box-shadow: none !important; }
+  main .m-dot.now { background: var(--c-ink) !important; }
+  main .pj-stage:not(.on) i { box-sizing: border-box; border: 1px solid var(--c-ink); background: none !important; }
+  main .ledger .lg-status::before { box-sizing: border-box; border: 1px solid var(--c-ink); background: none !important; }
+  main .ledger .lg-status.on::before { background: var(--c-ink) !important; }
 
   /* the way to order: one card, two halves */
   main .sc-person { border-radius: 0 !important; background: none !important; }
-  main .sc-who { font: 400 var(--t-h4)/1.3 var(--serif) !important; letter-spacing: -0.005em !important; color: #fff !important; }
+  main .sc-who { font: 400 var(--t-h4)/1.3 var(--serif) !important; letter-spacing: -0.005em !important; color: var(--c-ink) !important; }
   main .sc-who > small { margin-top: 2px !important; font: 400 var(--t-note)/1.5 var(--font) !important; color: var(--c-quiet) !important; }
 
   /* ---- 17 wide screens: one split, one rhythm ---------------------------------------------------------------------- */
@@ -305,7 +309,8 @@
     main :is(.p-head, .how-top, .dm-head) + :not(.mx), main :is(.p-head, .how-top, .dm-head) + .mx + * { margin-top: 0 !important; }
     /* the two photographs in a pair end on one line */
     main .edp-a { display: flex !important; flex-direction: column !important; }
-    main .edp-a > img { flex: 1 1 auto !important; height: auto !important; min-height: 0 !important; object-fit: cover !important; }
+    main .edp-a > .ph { display: grid !important; flex: 1 1 auto !important; min-height: 0 !important; }
+    main .edp-a > .ph > img { height: 100% !important; min-height: 0 !important; object-fit: cover !important; }
     main .p-head .src { margin-top: 20px !important; }
     main .how-top > div { display: contents !important; }
     main :is(.how-top .how-label, .dm-head .dm-eyebrow) { grid-column: 1 / -1 !important; margin: 0 0 20px !important; }
@@ -317,9 +322,9 @@
     main .how-steps { margin: 0 !important; }
     main :is(.how-steps > ol, ol.pl-steps, ol.stepper) { display: grid !important; grid-auto-flow: row !important; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)) !important; gap: 0 clamp(18px, 2vw, 32px) !important; margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; }
     main :is(.how-steps > ol, ol.pl-steps, ol.stepper)::before, main :is(.how-steps > ol, ol.pl-steps, ol.stepper)::after, main :is(.how-steps > ol, ol.pl-steps, ol.stepper) > li::before, main :is(.how-steps > ol, ol.pl-steps, ol.stepper) > li::after, main .how-steps > .how-line { content: none !important; display: none !important; }
-    main :is(.how-steps > ol, ol.pl-steps, ol.stepper) > li { display: grid !important; grid-template-columns: minmax(0, 1fr) auto !important; align-content: start !important; gap: 0 !important; min-width: 0 !important; margin: 0 !important; padding: 20px 0 0 !important; border: 0 !important; border-top: 1px solid rgba(255, 255, 255, 0.24) !important; border-radius: 0 !important; background: none !important; }
+    main :is(.how-steps > ol, ol.pl-steps, ol.stepper) > li { display: grid !important; grid-template-columns: minmax(0, 1fr) auto !important; align-content: start !important; gap: 0 !important; min-width: 0 !important; margin: 0 !important; padding: 20px 0 0 !important; border: 0 !important; border-top: 1px solid var(--c-rule) !important; border-radius: 0 !important; background: none !important; }
     main :is(.how-steps > ol, ol.pl-steps, ol.stepper) > li > * { grid-column: 1 / -1; translate: none !important; }
-    main ol.pl-steps > li:is(.done, .now) { border-top-color: var(--c-sage) !important; }
+    main ol.pl-steps > li:is(.done, .now) { border-top-color: var(--c-ink) !important; }
     main :is(.pl-n, .stepper .tl-when) { margin: 0 0 14px !important; }
     main :is(.how-steps, .pl-steps, .stepper) h3 { margin: 0 0 8px !important; min-height: 0 !important; max-width: none !important; }
     main :is(.how-steps li, .pl-steps li, .stepper li) > p { max-width: 32ch !important; margin: 0 !important; }
@@ -328,7 +333,7 @@
     main .how-steps > ol > li > .how-num { grid-area: 1 / 2 !important; align-self: start !important; position: static !important; margin: 0 !important; line-height: 40px !important; }
     /* on a timeline the date takes the number's place */
     main #timeline .how-steps > ol > li > .how-num { display: none !important; }
-    main #timeline .how-steps > ol > li > .how-step { display: block !important; grid-area: 1 / 2 !important; margin: 0 !important; font: 500 var(--t-note)/40px var(--font) !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--c-sage) !important; }
+    main #timeline .how-steps > ol > li > .how-step { display: block !important; grid-area: 1 / 2 !important; margin: 0 !important; font: 500 var(--t-note)/40px var(--font) !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--c-ink) !important; }
     main .how-note { max-width: 62ch !important; margin: 56px 0 0 !important; padding: 0 !important; border: 0 !important; }
     main .how-note::before { content: none !important; }
 
@@ -336,36 +341,43 @@
     main .subnav { background: var(--c-ground) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; border: 0 !important; box-shadow: inset 0 -1px 0 var(--c-line), inset 0 1px 0 var(--c-line) !important; }
     main .subnav .wrap { gap: 32px !important; }
     main .subnav a { margin: 0 !important; padding: 17px 0 !important; border-radius: 0 !important; background: none !important; font: 500 var(--t-note)/22px var(--font) !important; color: var(--c-quiet) !important; scale: none !important; transform: none !important; }
-    main .subnav a:is(.on, :hover, :focus-visible) { color: #fff !important; }
-    main .subnav a::after { content: "" !important; display: block !important; left: 0 !important; right: 0 !important; bottom: 0 !important; height: 1px !important; background: #fff !important; transition: transform 0.55s var(--m-out) !important; }
+    main .subnav a:is(.on, :hover, :focus-visible) { color: var(--c-ink) !important; }
+    main .subnav a::after { content: "" !important; display: block !important; left: 0 !important; right: 0 !important; bottom: 0 !important; height: 1px !important; background: var(--c-ink) !important; transition: transform 0.55s var(--m-out) !important; }
 
-    /* a row of cards that slides with the scroll (lib/journey.ts): heading, cards and counter are held together as one
-       screen. In a shorter window the heading passes under the header first (--hh is its height) and the cards and counter
-       are held alone. The script measures the tallest card and sets the cards' height (--deck) and .head-in or .tight. */
+    /* a row of cards (lib/slider.ts): an ordinary sideways scroller that snaps to each card. It runs the full width of the
+       window and starts at the column's left edge (cqw is the column's width), so the next card shows at the right as a
+       cue. While a hand or a button moves it the script drives it, and snapping waits until it is at rest. */
     main section:has(.pcar) { overflow-x: clip !important; }
-    main .pcar.live::after { height: 210vh !important; }
-    main .pcar.live .pc-pin { top: calc(var(--header) + 28px - var(--hh, 192px)) !important; }
-    main .pcar.live .pc-pin.head-in { top: calc(var(--header) + 32px) !important; }
-    main .pcar.live .pc-card { flex: 0 0 80% !important; height: var(--deck, 560px) !important; }
-    main .pcar.live .pc-rail { width: 100% !important; margin-top: 24px !important; }
-    main .pcar.live .pc-pin.tight { top: calc(var(--header) + 14px - var(--hh, 192px)) !important; }
-    main .pcar.live .tight .pc-rail { margin-top: 16px !important; }
-    main .pcar.live .tight .pc-body { padding-block: 22px !important; }
-    main .pcar:not(.live, .pk-car) .pc-body > .pp-body { display: block !important; margin-top: auto !important; padding-top: 28px !important; }
-    main .pcar.live .tight :is(.pp-h, .pk-name) { margin: 12px 0 8px !important; }
-    main .pcar.live .tight :is(.pp-body, .pk-cols) { padding-top: 16px !important; }
-    main .pcar.live .tight .pk-cols { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 0 24px !important; }
-    main .pcar.live .tight .pk-foot { margin-top: 18px !important; }
-    main .pcar.live .tight .pk-nda { margin-bottom: 14px !important; }
+    main .pcar { container-type: inline-size; }
+    main .pcar .pc-pin { position: static !important; }
+    main .pcar .pc-track { --edge: calc(50vw - 50cqw); display: flex !important; align-items: stretch !important; gap: 28px !important; width: 100vw !important; margin-inline: calc(var(--edge) * -1) !important; padding-inline: var(--edge) !important; box-sizing: border-box !important; overflow-x: auto !important; overflow-y: hidden !important; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--edge); scroll-behavior: auto !important; scrollbar-width: none; transform: none; will-change: auto !important; outline-offset: 6px; }
+    main .pcar .pc-track::-webkit-scrollbar { display: none; }
+    main .pcar.live .pc-track { cursor: grab; }
+    main .pcar.moving .pc-track { scroll-snap-type: none; }
+    main .pcar.held .pc-track { cursor: grabbing; user-select: none; -webkit-user-select: none; }
+    main .pcar.held .pc-card { pointer-events: none; }
+    main .pcar .pc-card { flex: 0 0 80% !important; height: auto !important; min-height: clamp(480px, 60vh, 600px) !important; scroll-snap-align: start; scroll-snap-stop: normal; opacity: 1 !important; transition: none !important; }
+    main .pcar .pc-card img { -webkit-user-drag: none; user-select: none; }
+    main .pcar .pc-rail { display: flex !important; align-items: center !important; gap: 24px !important; width: 100% !important; margin-top: 24px !important; }
+    main .pcar .pc-bar { position: relative !important; flex: 1 !important; height: 1px !important; }
+    main .pcar .pc-bar i { position: absolute !important; inset: -0.5px 0 !important; background: var(--c-ink) !important; transform-origin: 0 50% !important; transform: scaleX(var(--rp, 0.25)) !important; }
+    main .pcar .pc-go { display: flex; gap: 8px; margin-left: 8px; }
+    main .pcar .pc-go button { display: inline-grid; place-items: center; width: 46px; height: 46px; padding: 0; border: 1px solid var(--c-line); border-radius: 12px; background: var(--c-ground); color: var(--c-ink); cursor: pointer; transition: background-color 0.2s var(--m-ui), border-color 0.2s var(--m-ui), opacity 0.2s var(--m-ui), scale 0.16s var(--m-ui); }
+    main .pcar .pc-go button svg { width: 18px; height: 18px; }
+    main .pcar .pc-go button:active { scale: 0.96; }
+    main .pcar .pc-go button[aria-disabled="true"] { opacity: 0.35; cursor: default; scale: none; }
+    main .pcar .pc-go button:focus-visible { outline: 2px solid var(--c-ink); outline-offset: 2px; }
+    @media (hover: hover) and (pointer: fine) { main .pcar .pc-go button:not([aria-disabled="true"]):hover { background: var(--c-beige); border-color: transparent; } }
+    main .pcar:not(.pk-car) .pc-body > .pp-body { display: block !important; margin-top: auto !important; padding-top: 28px !important; }
     main .pcar .pc-n { font: 500 var(--t-note)/1 var(--font) !important; font-variant-numeric: tabular-nums !important; letter-spacing: 0.02em !important; color: var(--c-quiet) !important; }
-    main .pcar .pc-n b { font-weight: 500 !important; color: #fff !important; }
+    main .pcar .pc-n b { font-weight: 500 !important; color: var(--c-ink) !important; }
     main .pcar .pc-bar { background: var(--c-line) !important; }
     main .pcar .pc-body { justify-content: flex-start !important; gap: 0 !important; padding: clamp(24px, 2.5vw, 48px) clamp(24px, 2.7vw, 52px) !important; }
     main .pcar :is(.pp-h, .pk-name) { max-width: none !important; margin: 18px 0 12px !important; text-wrap: balance; }
     main .pcar .pp-d { max-width: 44ch !important; }
     main .pcar :is(.pp-body, .pk-cols) { margin-top: auto !important; padding-top: 24px !important; }
     main .pcar .pk-k { height: 40px; gap: 16px !important; margin: 0 !important; }
-    main .pcar .pk-ico, main .pcar .pk-ico svg { width: 36px !important; height: 36px !important; color: #fff !important; }
+    main .pcar .pk-ico, main .pcar .pk-ico svg { width: 36px !important; height: 36px !important; color: var(--c-ink) !important; }
     main .pcar .pk-cols { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: 16px !important; }
     main .pcar .pk-cols > div { padding: 16px 0 0 !important; border: 0 !important; border-top: 1px solid var(--c-line) !important; }
     main .pcar .pk-foot { display: block !important; margin-top: 24px !important; }
@@ -374,7 +386,7 @@
 
     /* four results: a rule, a small chart, the figure, what it means; charts and figures each share a line */
     main .proof-figs { gap: 0 clamp(18px, 2vw, 32px) !important; }
-    main .proof-figs > div { padding-top: 28px !important; border-top: 1px solid rgba(255, 255, 255, 0.24) !important; }
+    main .proof-figs > div { padding-top: 28px !important; border-top: 1px solid var(--c-rule) !important; }
     main .proof-figs .stat-viz { height: 88px !important; margin: 0 0 24px !important; }
     main .proof-figs .stat-big { margin: 0 0 12px !important; }
 
@@ -384,7 +396,7 @@
     main .st-bars i::after { background: #fff !important; }
     main .story-media .count { top: 18px !important; right: 24px !important; padding: 0 !important; font: 500 var(--t-note)/18px var(--font) !important; letter-spacing: 0.02em !important; }
     main .story-steps::before { width: 1px !important; background: var(--c-line) !important; }
-    main .story-steps::after { width: 1px !important; background: #fff !important; }
+    main .story-steps::after { width: 1px !important; background: var(--c-ink) !important; }
 
     /* the markets: picture set inside the card, words below */
     main .m-group .market { padding: 0 !important; }
@@ -400,16 +412,12 @@
     main .ne-steps { grid-template-columns: none !important; grid-auto-flow: column !important; grid-auto-columns: minmax(0, 1fr) !important; }
     main .ne-tabs { gap: 40px !important; padding: 0 !important; border-bottom: 1px solid var(--c-line) !important; }
     main .ne-tabs button { gap: 10px !important; padding: 0 0 18px !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; font: 500 1rem/1.4 var(--font) !important; color: var(--c-quiet) !important; }
-    main .ne-tabs button:is(.on, :hover) { color: #fff !important; }
+    main .ne-tabs button:is(.on, :hover) { color: var(--c-ink) !important; }
     main .ne-tabs button > span { margin: 0 !important; }
-    main .ne-tabs button::after { left: 0 !important; right: 0 !important; bottom: -1px !important; height: 1px !important; border-radius: 0 !important; background: #fff !important; }
+    main .ne-tabs button::after { left: 0 !important; right: 0 !important; bottom: -1px !important; height: 1px !important; border-radius: 0 !important; background: var(--c-ink) !important; }
 
     /* the farm page */
     main .fs-sec { padding-top: 0 !important; }
-    main .fs-lead { min-height: clamp(480px, 62vh, 660px) !important; padding-bottom: 72px !important; }
-    main .fs-lead-in { width: 100% !important; }
-    main .fs-lead-in h2 { max-width: 16ch !important; }
-    main .fs-lead::after { background: linear-gradient(90deg, rgba(10, 10, 10, 0.8) 0%, rgba(10, 10, 10, 0.6) 36%, rgba(10, 10, 10, 0.12) 72%, transparent 100%) !important; }
     main .unlock.tiles > li { justify-content: flex-start !important; }
     main .unlock.tiles > li > div { margin: 0 !important; padding: 22px 0 14px !important; }
     main .unlock.tiles h3 { margin: 0 0 4px !important; }
@@ -434,58 +442,64 @@
     main .gx-band { padding: 0 !important; }
 
     /* articles: the first letter stands two lines tall, its feet on the second line */
-    main .prose p.first::first-letter { margin: 0.196em 0.1em 0 0 !important; font: 400 3.2em/0.76 var(--serif) !important; letter-spacing: 0 !important; color: #fff !important; }
+    main .prose p.first::first-letter { margin: 0.196em 0.1em 0 0 !important; font: 400 3.2em/0.76 var(--serif) !important; letter-spacing: 0 !important; color: var(--c-ink) !important; }
 
     /* the journal: its first figure joins fish, bacteria and plants with thin arrows */
     main .jf-stages { gap: 0 72px !important; }
     main .jf-stages .jf-arrow { left: 100% !important; width: 72px !important; height: 9px !important; margin-top: -5px !important; background: none !important; }
-    main .jf-stages .jf-arrow::before { content: "" !important; display: block !important; position: absolute; left: 9px; right: 9px; top: 4px; height: 1px; background: rgba(169, 199, 159, 0.6); }
-    main .jf-stages .jf-arrow::after { content: "" !important; display: block !important; position: absolute; right: 9px; top: 1px; width: 7px; height: 7px; border: solid var(--c-sage) !important; border-width: 1px 1px 0 0 !important; transform: rotate(45deg) !important; rotate: none !important; translate: none !important; }
+    main .jf-stages .jf-arrow::before { content: "" !important; display: block !important; position: absolute; left: 9px; right: 9px; top: 4px; height: 1px; background: rgba(14, 14, 14, 0.5); }
+    main .jf-stages .jf-arrow::after { content: "" !important; display: block !important; position: absolute; right: 9px; top: 1px; width: 7px; height: 7px; border: solid var(--c-ink) !important; border-width: 1px 1px 0 0 !important; transform: rotate(45deg) !important; rotate: none !important; translate: none !important; }
     main .jf-stages .jf-arrow > i { bottom: 13px !important; font-size: 0.75rem !important; }
     main .jr-no { gap: 12px !important; }
     main .jr-no > b::after { content: none !important; }
 
-    /* main navigation: a hairline draws in under the word on hover and stays under the current page */
-    header#top #nav > a { transition: color 0.4s var(--m-ui) !important; }
-    header#top #nav > a .nav-label { display: inline-block; transition: translate 0.45s var(--m-out); }
-    header#top #nav > a:not(.btn)::after { content: "" !important; position: absolute !important; left: 11px !important; right: 11px !important; bottom: 3px !important; width: auto !important; height: 1px !important; background: currentColor !important; opacity: 1 !important; transform: scaleX(0) !important; transform-origin: 100% 50% !important; transition: transform 0.55s var(--m-out) !important; }
-    header#top #nav > a:not(.btn):is(:hover, :focus-visible) { color: #fff !important; background: transparent !important; }
-    header#top #nav > a:hover .nav-label { translate: 0 -1px; }
-    header#top #nav > a:not(.btn):is(:hover, :focus-visible)::after { transform: scaleX(1) !important; transform-origin: 0 50% !important; }
-    header#top #nav > a:not(.btn)[aria-current="page"] { color: #fff !important; }
-    header#top #nav > a:not(.btn)[aria-current="page"]::after { transform: scaleX(1) !important; opacity: 0.45 !important; }
-    /* four places and the call to action; Resources and Contact stay in the phone menu and the footer */
-    header#top #nav > a:is([data-nav="/resources"], [data-nav="/contact"]) { display: none !important; }
+    /* main navigation: a hairline draws in under the word on hover and stays under the current page. Up to 1040px the same
+       links are the tiles of the menu that opens from the bottom bar (styles/mobile/core.css) */
+    @media (min-width: 1041px) {
+      header#top #nav > a { transition: color 0.4s var(--m-ui) !important; }
+      header#top #nav > a .nav-label { display: inline-block; transition: translate 0.45s var(--m-out); }
+      header#top #nav > a:not(.btn)::after { content: "" !important; position: absolute !important; left: 11px !important; right: 11px !important; bottom: 3px !important; width: auto !important; height: 1px !important; background: currentColor !important; opacity: 1 !important; transform: scaleX(0) !important; transform-origin: 100% 50% !important; transition: transform 0.55s var(--m-out) !important; }
+      header#top #nav > a:not(.btn):is(:hover, :focus-visible) { color: var(--c-ink) !important; background: transparent !important; }
+      header#top #nav > a:hover .nav-label { translate: 0 -1px; }
+      header#top #nav > a:not(.btn):is(:hover, :focus-visible)::after { transform: scaleX(1) !important; transform-origin: 0 50% !important; }
+      header#top #nav > a:not(.btn)[aria-current="page"] { color: var(--c-ink) !important; background: none !important; box-shadow: none !important; }
+      header#top #nav > a:not(.btn)[aria-current="page"]::after { transform: scaleX(1) !important; opacity: 0.45 !important; }
+      /* four places and the call to action; Resources and Contact stay in the phone menu and the footer */
+      header#top #nav > a:is([data-nav="/resources"], [data-nav="/contact"]) { display: none !important; }
+    }
   }
 
   /* ---- 18 phones -------------------------------------------------------------------------------------------------- */
   @media (max-width: 860px) {
+    /* every card in a row is the same card as on a wide screen: beige, no outline */
+    main :is(.how-steps > ol, .stepper, .pl-steps, .ref-list, .locs, .gx-steps, .proof-figs) > :is(li, div), main :is(.jr-text, .jr-plate, .prl-lead, .prl-row, .led-row, .led-card, .pp2-feat), main .ledger tbody > tr, main .m-group .market:not(.has-photo) { background: var(--c-card) !important; border: 0 !important; box-shadow: none !important; }
+    main .opr-grid > li { background: none !important; border-color: var(--c-line) !important; }
+    /* a caption under its picture is quiet, a caption on its picture is white */
+    main .varieties > .photo > figcaption { color: var(--c-text) !important; text-shadow: none !important; }
+    main #data .dt-photo figcaption { color: #fff !important; }
+    main #data .dt-photo { border-radius: var(--r-img) !important; overflow: clip !important; } /* the caption lies on the picture here, so the figure cuts the corners of both */
     .site-header .brand .logo { height: 24px !important; }
-    .cta-full .cb-copy .actions .btn { flex: 1 1 100% !important; justify-content: center !important; }
-    /* on a phone the words cover the whole photograph, so the shade is even */
-    main :is(.band, .fs-lead)::after { background: rgba(10, 10, 10, 0.66) !important; }
     main .p-head .src { margin-top: 16px !important; }
     main :is(.how-lede, .how-note) { padding: 0 !important; border: 0 !important; }
     main .how-note::before { content: none !important; }
 
-    /* the menu inside a long page, and what opens in place: white marks, as on a wide screen */
-    main .subnav a.on { color: #fff !important; box-shadow: inset 0 -1px 0 #fff !important; }
-    main .mx-rows summary > i::before, main .mx-rows summary > i::after { height: 1px !important; background: rgba(255, 255, 255, 0.8) !important; }
-    main .src-fold summary { font: 500 var(--t-small)/1.4 var(--font) !important; color: #fff !important; }
+    /* the menu inside a long page, and what opens in place: black marks, as on a wide screen */
+    main .subnav a.on { color: var(--c-ink) !important; box-shadow: inset 0 -1px 0 var(--c-ink) !important; }
+    main .mx-rows summary > i::before, main .mx-rows summary > i::after { height: 1px !important; background: var(--c-ink) !important; }
+    main .src-fold summary { font: 500 var(--t-small)/1.4 var(--font) !important; color: var(--c-ink) !important; }
     main .pcar .pk-k > i { display: none !important; }
 
     /* the pipeline: the chosen project is at full strength with its name underlined, the state of a step is a plain word */
     main .pl-tabs-pic .pl-pic { outline: 0 !important; border-radius: var(--r-in) !important; }
-    main .pl-tabs-pic .on .pl-tname { font-weight: 400 !important; color: #fff !important; text-decoration: underline 1px !important; text-underline-offset: 5px !important; }
-    main .pl-tabs-pic .on .pl-tstat { color: var(--c-sage) !important; }
+    main .pl-tabs-pic .on .pl-tname { font-weight: 400 !important; color: var(--c-ink) !important; text-decoration: underline 1px !important; text-underline-offset: 5px !important; }
+    main .pl-tabs-pic .on .pl-tstat { color: var(--c-ink) !important; }
     main .pl-steps li::after { padding: 0 !important; border-radius: 0 !important; background: none !important; font: 500 var(--t-note)/1.4 var(--font) !important; color: var(--c-quiet) !important; }
-    main .pl-steps li.now::after { color: var(--c-sage) !important; }
-    main .mxo-bar i.n { background: #fff !important; }
+    main .pl-steps li.now::after { color: var(--c-ink) !important; }
 
     /* the road to scale, and the farm from the tank to the shelf: thin lines, pictures with the corners of every other */
-    main :is(.mxh-line, .mxh-done) { left: 75px !important; width: 2px !important; border-radius: 1px !important; background: rgba(255, 255, 255, 0.16) !important; }
-    main .mxh-done { background: rgba(255, 255, 255, 0.62) !important; }
-    main .mxh-oka::before { height: 2px !important; margin-top: -1px !important; border-radius: 1px !important; background: var(--c-sage) !important; }
+    main :is(.mxh-line, .mxh-done) { left: 75px !important; width: 2px !important; border-radius: 1px !important; background: rgba(14, 14, 14, 0.16) !important; }
+    main .mxh-done { background: var(--c-ink) !important; }
+    main .mxh-oka::before { height: 2px !important; margin-top: -1px !important; border-radius: 1px !important; background: var(--c-ink) !important; }
     main .mx-map { height: max(270px, 43.1vw) !important; }
     main .page .p-head { margin-bottom: 20px !important; }
     main .page .p-head + :is(.m-group, .mx-loop) { margin-top: 0 !important; }
@@ -494,8 +508,8 @@
     main .mxl-ph { border: 0 !important; border-radius: var(--r-in) !important; }
     main :is(.mxs-row img, .mxh-oka) { border-radius: var(--r-in) !important; }
     main .mxo { border-radius: var(--r-img) !important; }
-    main .mx-loop > li:not(:last-child)::before, main .mx-loop > li:not(:last-child)::after { left: 56px !important; width: 1px !important; background: rgba(255, 255, 255, 0.16) !important; }
-    main .mx-loop > li:not(:last-child)::after { background: var(--c-sage) !important; }
+    main .mx-loop > li:not(:last-child)::before, main .mx-loop > li:not(:last-child)::after { left: 56px !important; width: 1px !important; background: rgba(14, 14, 14, 0.16) !important; }
+    main .mx-loop > li:not(:last-child)::after { background: var(--c-ink) !important; }
     .pp2-pick > .pp2-pic { width: 95% !important; margin-bottom: 12px !important; opacity: 0.7; }
     .pp2-pick.on > .pp2-pic { opacity: 1; }
     #partners .led-who img { width: 48px !important; height: 48px !important; }
@@ -503,8 +517,8 @@
 }
 
 /* ---- motion ------------------------------------------------------------------------------------------------------- */
-html.js body .reveal { transition: opacity 0.9s var(--m-out) var(--d, 0s), translate 1.1s var(--m-out) var(--d, 0s), box-shadow 0.4s var(--m-ui), border-color 0.4s var(--m-ui), background-color 0.4s var(--m-ui); }
-html.js body .reveal:not(.in) { translate: 0 20px; }
+html.js body .reveal { transition: opacity 0.65s var(--m-out) var(--d, 0s), translate 0.8s var(--m-out) var(--d, 0s), box-shadow 0.4s var(--m-ui), border-color 0.4s var(--m-ui), background-color 0.4s var(--m-ui); }
+html.js body .reveal:not(.in) { translate: 0 14px; }
 html.js body .reveal-img img { transition: transform 1.4s var(--m-out) var(--d, 0s); }
 
 /* the cross-fade between pages (components/Effects.tsx): the old page eases out quickly, the new one settles in with a
