@@ -41,7 +41,7 @@ export type Concern = "Sensitive" | "Age-prevent" | "Anti-ageing" | "Pigmentatio
 export const CONCERNS: { id: Concern; summary: string }[] = [
   { id: "Sensitive", summary: "Redness, reactivity and a weakened barrier." },
   { id: "Age-prevent", summary: "Keep skin firm and even before lines set in." },
-  { id: "Anti-ageing", summary: "Soften lines and restore density and glow." },
+  { id: "Anti-ageing", summary: "Soften the look of lines and help skin look firmer." },
   { id: "Pigmentation", summary: "Uneven tone, dark marks and dullness." },
   { id: "Acne", summary: "Breakouts, congestion and excess oil." },
 ];

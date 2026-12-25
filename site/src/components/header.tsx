@@ -4,16 +4,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { RANGES } from "@/data/ranges";
+import { NAV } from "@/data/site";
 import { useCart } from "@/lib/cart";
 import { Logo } from "./logo";
 import { BagIcon, ChevronIcon, CloseIcon, MenuIcon } from "./icons";
 
-const LINKS = [
-  { href: "/skin-concerns", label: "Find your routine" },
-  { href: "/supplements", label: "Supplements" },
-  { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
-];
+const LINKS = NAV;
 
 export function Header() {
   const pathname = usePathname();
@@ -141,6 +137,9 @@ export function Header() {
               </button>
             </div>
             <nav aria-label="Mobile" className="px-5 pb-10">
+              <Link href="/skin-concerns" className="btn btn-primary mb-4 w-full">
+                Find your routine
+              </Link>
               <Link href="/shop" className="display block py-3 text-xl">
                 Shop all
               </Link>
@@ -155,7 +154,7 @@ export function Header() {
                   </li>
                 ))}
               </ul>
-              {[...LINKS, { href: "/my-account", label: "Account" }].map((l) => (
+              {[...LINKS.slice(1), { href: "/contact", label: "Contact" }, { href: "/my-account", label: "Account" }].map((l) => (
                 <Link key={l.href} href={l.href} className="display block py-2.5 text-xl">
                   {l.label}
                 </Link>

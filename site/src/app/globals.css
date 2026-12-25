@@ -45,8 +45,18 @@
   --text-5xl--line-height: 0.92;
 
   --radius-tile: 0.375rem;
+  --radius-control: 0.1875rem;
 
+  /* Motion: "settle, don't bounce" */
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --duration-instant: 90ms;
+  --duration-fast: 160ms;
+  --duration-base: 240ms;
+  --duration-drawer: 320ms;
+  --duration-reveal: 600ms;
 }
 
 @layer base {
@@ -99,41 +109,125 @@
     letter-spacing: -0.012em;
   }
 
+  /*
+    CTA system. Primary (cobalt) = the one action that moves you forward.
+    Secondary (ink outline) = an alternative. Tertiary (.link) = learn more.
+    States: hover (pointer devices only), focus-visible, active, success, disabled.
+  */
   .btn {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    min-height: 3rem;
-    padding: 0 1.5rem;
-    border-radius: 999px;
+    min-height: 3.25rem;
+    padding: 0 1.6rem;
+    border-radius: var(--radius-control);
     font-weight: 600;
     font-size: var(--text-sm);
-    transition: background-color 160ms var(--ease-out-soft), color 160ms, border-color 160ms, transform 120ms;
+    letter-spacing: 0.005em;
+    transition:
+      background-color var(--duration-fast) var(--ease-standard),
+      color var(--duration-fast) var(--ease-standard),
+      border-color var(--duration-fast) var(--ease-standard),
+      transform var(--duration-instant) var(--ease-standard);
     -webkit-tap-highlight-color: transparent;
     user-select: none;
   }
-  .btn:active {
+  .btn:active:not(:disabled) {
     transform: scale(0.98);
   }
-  .btn:disabled {
-    opacity: 0.5;
+  .btn:focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+  .btn:disabled,
+  .btn[aria-disabled="true"] {
+    opacity: 0.4;
     cursor: not-allowed;
   }
   .btn-primary {
-    background: var(--color-ink);
+    background: var(--color-cobalt);
     color: white;
   }
-  .btn-primary:hover {
-    background: var(--color-cobalt);
+  /* A thin highlight that passes over the button once on hover */
+  .btn-primary::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.16) 50%, transparent 70%);
+    transform: translateX(-110%);
+  }
+  .btn[data-state="success"] {
+    background: var(--color-ink);
+    color: white;
   }
   .btn-secondary {
     border: 1px solid var(--color-ink);
     color: var(--color-ink);
   }
-  .btn-secondary:hover {
-    background: var(--color-ink);
-    color: white;
+  .btn-on-dark {
+    background: white;
+    color: var(--color-ink);
+  }
+  @media (hover: hover) {
+    .btn-primary:hover:not(:disabled) {
+      background: var(--color-cobalt-deep);
+    }
+    .btn-primary:hover:not(:disabled)::after {
+      transform: translateX(110%);
+      transition: transform 700ms var(--ease-settle);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--color-ink) 6%, transparent);
+    }
+    .btn-on-dark:hover {
+      background: var(--color-mist);
+    }
+  }
+
+  /* Tertiary: an underlined text link whose rule firms up on hover */
+  .link,
+  .policy a {
+    font-weight: 600;
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+    text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+    transition: text-decoration-color var(--duration-fast) var(--ease-standard), color var(--duration-fast);
+  }
+  @media (hover: hover) {
+    .link:hover,
+    .policy a:hover {
+      text-decoration-color: currentColor;
+    }
+  }
+
+  .policy a {
+    color: var(--color-ink);
+  }
+  .policy h2 {
+    font-family: var(--font-display);
+    font-variation-settings: "SOFT" 100, "WONK" 0, "opsz" 144;
+    font-weight: 560;
+    font-size: var(--text-xl);
+    line-height: 1.15;
+    color: var(--color-ink);
+    margin-top: 2.5rem;
+    margin-bottom: 0.5rem;
+  }
+  .policy h2:first-child {
+    margin-top: 0;
+  }
+
+  /* Small label used above a section's content when it carries information */
+  .kicker {
+    font-size: var(--text-xs);
+    font-weight: 600;
+    color: var(--color-muted);
   }
 
   .field {
@@ -205,7 +299,46 @@
   }
 }
 
+/* Scroll reveal: only armed once JS has run, so content never hides without it */
+.reveal-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity var(--duration-reveal) var(--ease-settle),
+    transform var(--duration-reveal) var(--ease-settle);
+  transition-delay: calc(var(--i, 0) * 60ms);
+}
+.reveal-ready [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Hero headline: words rise once on load */
+.rise-word {
+  display: inline-block;
+  animation: rise 900ms var(--ease-settle) both;
+  animation-delay: calc(var(--w, 0) * 45ms + 80ms);
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.45em);
+  }
+}
+.fade-in {
+  animation: fade 1100ms var(--ease-settle) both 200ms;
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: scale(1.03);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .reveal-ready [data-reveal] {
+    transform: none;
+  }
   *,
   *::before,
   *::after {

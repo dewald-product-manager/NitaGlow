@@ -29,10 +29,10 @@ export function ProductCard({ product, preload = false }: { product: Product; pr
               {displayName(product)}
             </Link>
           </h3>
-          <p className="mt-1 flex items-center gap-2 text-sm text-muted">
+          <p className="mt-1 flex flex-wrap items-center gap-x-2 text-sm text-muted">
             {shade && <span aria-hidden className="size-3 rounded-full ring-1 ring-black/10" style={{ background: shade }} />}
-            <span className="font-semibold text-ink tabular-nums">{money(product.price)}</span>
-            {product.size && <span>{product.size}</span>}
+            <span className="whitespace-nowrap font-semibold text-ink tabular-nums">{money(product.price)}</span>
+            {product.size && <span className="whitespace-nowrap">{product.size}</span>}
           </p>
         </div>
         <AddToCartButton slug={product.slug} inStock={product.inStock} compact label={`Add ${displayName(product)} to cart`} className="mt-1 shrink-0" />

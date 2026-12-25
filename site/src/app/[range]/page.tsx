@@ -1,3 +1,4 @@
+import { VITALITY_DISCLAIMER } from "@/data/site";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -54,7 +55,10 @@ async function RangeView({ params }: { params: PageProps<"/[range]">["params"] }
             </h1>
             <p className="mt-2 text-lg text-ink-soft">{range.short}</p>
           </div>
-          <p className="max-w-md self-end text-ink-soft lg:col-span-4 lg:col-start-9">{range.description}</p>
+          <div className="max-w-md self-end text-ink-soft lg:col-span-4 lg:col-start-9">
+            <p>{range.description}</p>
+            {range.slug === "supplements" && <p className="mt-3 text-xs leading-relaxed text-muted">{VITALITY_DISCLAIMER}</p>}
+          </div>
         </div>
       </section>
 

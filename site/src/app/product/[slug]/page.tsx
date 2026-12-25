@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import { BuyBox } from "@/components/add-to-cart";
+import { BuyBox, StickyBuyBar } from "@/components/add-to-cart";
+import { JsonLd } from "@/components/json-ld";
 import { ProductImage } from "@/components/product-image";
 import { ProductGrid } from "@/components/product-card";
 import { WarnIcon } from "@/components/icons";
@@ -11,7 +12,7 @@ import { displayName } from "@/lib/catalog-lite";
 import { money } from "@/lib/money";
 import { SPF_SHADES } from "@/data/ranges";
 import { regimeChip, regimesUsing } from "@/data/regimes";
-import { SITE } from "@/data/site";
+import { SITE, VITALITY_DISCLAIMER } from "@/data/site";
 
 export function generateStaticParams() {
   return PRODUCTS.map((p) => ({ slug: p.slug }));
@@ -90,7 +91,18 @@ async function ProductView({ params }: { params: PageProps<"/product/[slug]">["p
 
   return (
     <div style={{ ["--swatch" as string]: range.color }}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      <JsonLd data={jsonLd} />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Shop", item: `${SITE.url}/shop` },
+            { "@type": "ListItem", position: 2, name: range.name, item: `${SITE.url}/${range.slug}` },
+            { "@type": "ListItem", position: 3, name: displayName(p), item: `${SITE.url}/product/${p.slug}` },
+          ],
+        }}
+      />
 
       <nav aria-label="Breadcrumb" className="container-x pt-6 text-sm text-muted">
         <ol className="flex flex-wrap items-center gap-2">
@@ -157,11 +169,16 @@ async function ProductView({ params }: { params: PageProps<"/product/[slug]">["p
           )}
 
           <div className="mt-8">
-            <BuyBox slug={p.slug} inStock={p.inStock} />
+            <BuyBox slug={p.slug} inStock={p.inStock} priceLabel={money(p.price)} />
           </div>
 
           <ul className="mt-6 grid gap-2 border-y border-line py-5 text-sm text-ink-soft">
-            <li>Delivered by courier anywhere in South Africa.</li>
+            <li>
+              Delivered by courier anywhere in South Africa.{" "}
+              <Link href="/returns" className="link text-ink">
+                Delivery and returns
+              </Link>
+            </li>
             <li>Pay by card, Instant EFT (PayFast) or direct bank transfer.</li>
             <li>
               Not sure it&apos;s right for you?{" "}
@@ -180,6 +197,12 @@ async function ProductView({ params }: { params: PageProps<"/product/[slug]">["p
                 ))}
               </div>
             </div>
+          )}
+
+          {isSupplement && (
+            <p className="mt-6 rounded-tile bg-paper p-4 text-xs leading-relaxed text-ink-soft" role="note">
+              {VITALITY_DISCLAIMER}
+            </p>
           )}
 
           {p.overview && <div className="prose-copy mt-8" dangerouslySetInnerHTML={{ __html: p.overview }} />}
@@ -228,6 +251,7 @@ async function ProductView({ params }: { params: PageProps<"/product/[slug]">["p
           </div>
         </section>
       )}
+      <StickyBuyBar slug={p.slug} name={displayName(p)} price={money(p.price)} inStock={p.inStock} />
     </div>
   );
 }

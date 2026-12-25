@@ -78,9 +78,8 @@ const products = raw.map((p) => {
   const short = strip(p.short_description);
   const size = short.match(/(\d+\s?(?:ml|g)|\d+\s?Capsules)\s*$/i)?.[1]?.replace(/\s?(ml|g)$/i, "$1") ?? null;
   const highlight = short.match(/\(([^)]+)\)/)?.[1] ?? null;
-  const src = p.images[0]?.src.replace(/^https:\/\/i\d\.wp\.com\//, "https://").split("?")[0] ?? "";
-  const ext = path.extname(src).toLowerCase();
-  const image = `/images/products/${p.slug}${ext}`;
+  // Enhanced, consistently framed JPGs (see scripts/enhance-images.py). Originals live in assets/originals.
+  const image = `/images/products/${p.slug}.jpg`;
   if (!existsSync(path.join(root, "public", image))) throw new Error(`Missing image ${image}`);
   const categories = p.categories.map((c) => c.slug);
   const range = RANGE_ORDER.find((r) => categories.includes(r) && r !== "vivante-cleansers") ?? categories[0];

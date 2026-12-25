@@ -5,7 +5,10 @@ import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { CartDrawer } from "@/components/cart-drawer";
 import { WhatsAppButton } from "@/components/whatsapp-button";
-import { SITE } from "@/data/site";
+import { AnnouncementBar } from "@/components/announcement-bar";
+import { RevealObserver } from "@/components/reveal";
+import { JsonLd } from "@/components/json-ld";
+import { BRAND, SITE } from "@/data/site";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -24,12 +27,17 @@ const instrument = Instrument_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: "NitaGlow | Vivanté cosmeceutical skincare and supplements",
+    default: "NitaGlow | Considered skin, for every tone. Vivanté skincare in South Africa",
     template: "%s | NitaGlow",
   },
   description:
-    "Shop the full Vivanté cosmeceutical skincare range and Vivanté Vitality supplements. Medically researched ingredients, routines matched to your skin concern, delivered across South Africa.",
-  openGraph: { siteName: "NitaGlow", locale: "en_ZA", type: "website" },
+    "Vivanté cosmeceutical skincare, curated by Dr. Aniali. Vitamin C, vitamin A, tinted SPF in seven shades and routines for every skin concern, with free WhatsApp advice. Delivered across South Africa.",
+  openGraph: {
+    siteName: "NitaGlow",
+    locale: "en_ZA",
+    type: "website",
+    images: [{ url: "/images/editorial/portrait-profile.jpg", width: 2400, height: 3360, alt: BRAND.tagline }],
+  },
   icons: { icon: "/images/site/nitaglow-icon.png", apple: "/images/site/nitaglow-icon.png" },
 };
 
@@ -41,7 +49,29 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en-ZA" className={`${fraunces.variable} ${instrument.variable} antialiased`}>
       <body className="flex min-h-dvh flex-col">
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@graph": [
+              {
+                "@type": "OnlineStore",
+                "@id": `${SITE.url}/#org`,
+                name: SITE.name,
+                url: SITE.url,
+                logo: `${SITE.url}/nitaglow-logo.svg`,
+                slogan: BRAND.tagline,
+                email: SITE.email,
+                telephone: SITE.phone,
+                areaServed: "ZA",
+                currenciesAccepted: "ZAR",
+                contactPoint: { "@type": "ContactPoint", telephone: SITE.phone, email: SITE.email, contactType: "customer service", areaServed: "ZA" },
+              },
+              { "@type": "WebSite", "@id": `${SITE.url}/#site`, name: SITE.name, url: SITE.url, publisher: { "@id": `${SITE.url}/#org` }, inLanguage: "en-ZA" },
+            ],
+          }}
+        />
         <CartProvider>
+          <AnnouncementBar />
           <Header />
           <main id="main" className="flex-1">
             {children}
@@ -49,6 +79,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Footer />
           <CartDrawer />
           <WhatsAppButton />
+          <RevealObserver />
         </CartProvider>
       </body>
     </html>

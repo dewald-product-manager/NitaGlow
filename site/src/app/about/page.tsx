@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ABOUT, FOUNDER } from "@/data/site";
+import { ABOUT, BRAND, FOUNDER } from "@/data/site";
 import { RANGES } from "@/data/ranges";
 
 export const metadata: Metadata = {
-  title: "About NitaGlow and Vivanté",
+  title: "Considered skin: about NitaGlow and Vivanté",
   description: "NitaGlow is a proud distributor of Vivanté cosmeceutical skincare and Vitality supplements, curated by Dr. Aniali.",
   alternates: { canonical: "/about" },
 };
@@ -25,6 +25,35 @@ export default function AboutPage() {
         </div>
         <div className="relative aspect-[3600/2048] self-center overflow-hidden rounded-tile lg:col-span-5">
           <Image src="/images/regimes/sensitive-normal.jpg" alt="A Vivanté skincare and Vitality supplement routine" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
+        </div>
+      </section>
+
+      <section aria-labelledby="manifesto-heading" className="bg-ink text-white">
+        <div className="container-x grid gap-12 py-16 lg:grid-cols-12 lg:py-28">
+          <div className="lg:col-span-7">
+            <h2 id="manifesto-heading" className="text-sm font-semibold text-white/70">
+              {BRAND.essence}
+            </h2>
+            <div className="mt-6 space-y-5">
+              {BRAND.manifesto.map((line, i) => (
+                <p
+                  key={line}
+                  className={i === BRAND.manifesto.length - 1 ? "display text-[clamp(2.25rem,5vw,4rem)]" : "display-light text-[clamp(1.35rem,2.4vw,2rem)] text-white/90"}
+                >
+                  {line}
+                </p>
+              ))}
+              <p className="display text-[clamp(2.25rem,5vw,4rem)] text-[#9fb0ff]">This is considered skin.</p>
+            </div>
+          </div>
+          <ul className="grid content-start gap-6 lg:col-span-4 lg:col-start-9">
+            {BRAND.beliefs.map((b) => (
+              <li key={b.title} className="border-t border-white/15 pt-5">
+                <h3 className="font-semibold text-white">{b.title}</h3>
+                <p className="mt-1 text-sm text-white/70">{b.body}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

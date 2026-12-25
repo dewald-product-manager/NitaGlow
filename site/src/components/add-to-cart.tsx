@@ -1,8 +1,23 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useCart } from "@/lib/cart";
-import { MinusIcon, PlusIcon } from "./icons";
+import { CheckIcon, MinusIcon, PlusIcon } from "./icons";
+
+/** Briefly flags a successful add so the button can confirm it ("Added ✓"). */
+function useAddedFlash(ms = 1600) {
+  const [added, setAdded] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => {
+    if (timer.current) clearTimeout(timer.current);
+  }, []);
+  const flash = () => {
+    setAdded(true);
+    if (timer.current) clearTimeout(timer.current);
+    timer.current = setTimeout(() => setAdded(false), ms);
+  };
+  return [added, flash] as const;
+}
 
 export function AddToCartButton({
   slug,
@@ -18,6 +33,11 @@ export function AddToCartButton({
   className?: string;
 }) {
   const { add } = useCart();
+  const [added, flash] = useAddedFlash();
+  const onAdd = () => {
+    add(slug);
+    flash();
+  };
   if (!inStock) {
     return (
       <button type="button" disabled className={`btn btn-secondary ${className}`}>
@@ -29,17 +49,19 @@ export function AddToCartButton({
     return (
       <button
         type="button"
-        onClick={() => add(slug)}
-        className={`grid size-10 place-items-center rounded-full bg-ink text-white hover:bg-cobalt active:scale-95 ${className}`}
-        aria-label={label}
+        onClick={onAdd}
+        className={`grid size-10 place-items-center rounded-full border transition-[background-color,color,border-color,transform] duration-150 active:scale-90 ${
+          added ? "border-ink bg-ink text-white" : "border-ink/80 bg-paper text-ink [@media(hover:hover)]:hover:border-cobalt [@media(hover:hover)]:hover:bg-cobalt [@media(hover:hover)]:hover:text-white"
+        } ${className}`}
+        aria-label={added ? "Added to cart" : label}
       >
-        <PlusIcon width={18} height={18} />
+        {added ? <CheckIcon width={18} height={18} /> : <PlusIcon width={18} height={18} />}
       </button>
     );
   }
   return (
-    <button type="button" onClick={() => add(slug)} className={`btn btn-primary ${className}`}>
-      {label}
+    <button type="button" onClick={onAdd} data-state={added ? "success" : undefined} className={`btn btn-primary ${className}`}>
+      {added ? <AddedLabel /> : label}
     </button>
   );
 }
@@ -73,16 +95,78 @@ export function QuantityStepper({
 }
 
 /** Quantity picker + add button for the product page. */
-export function BuyBox({ slug, inStock }: { slug: string; inStock: boolean }) {
+export function BuyBox({ slug, inStock, priceLabel }: { slug: string; inStock: boolean; priceLabel?: string }) {
   const { add } = useCart();
   const [qty, setQty] = useState(1);
+  const [added, flash] = useAddedFlash();
   if (!inStock) return <AddToCartButton slug={slug} inStock={false} className="w-full" />;
   return (
-    <div className="flex gap-3">
+    <div className="flex gap-3" id="buy-box">
       <QuantityStepper value={qty} onChange={(n) => setQty(Math.max(1, Math.min(20, n)))} label="Quantity" />
-      <button type="button" className="btn btn-primary flex-1" onClick={() => add(slug, qty)}>
-        Add to cart
+      <button
+        type="button"
+        className="btn btn-primary flex-1"
+        data-state={added ? "success" : undefined}
+        onClick={() => {
+          add(slug, qty);
+          flash();
+        }}
+      >
+        {added ? <AddedLabel /> : <>Add to cart{priceLabel && <span className="font-normal opacity-80">· {priceLabel}</span>}</>}
       </button>
+    </div>
+  );
+}
+
+function AddedLabel() {
+  return (
+    <span className="inline-flex items-center gap-2" role="status">
+      Added <CheckIcon width={16} height={16} />
+    </span>
+  );
+}
+
+/**
+ * Mobile-only bar that appears once the main add-to-cart button scrolls out
+ * of view, so the action stays under the thumb.
+ */
+export function StickyBuyBar({ slug, name, price, inStock }: { slug: string; name: string; price: string; inStock: boolean }) {
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    // Looks the button up on each check, so it survives re-renders that
+    // replace the node. Passive and rAF-throttled.
+    let frame = 0;
+    const check = () => {
+      frame = 0;
+      const box = document.getElementById("buy-box");
+      setShow(box ? box.getBoundingClientRect().bottom < 0 : false);
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(check);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    check();
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, []);
+  if (!inStock) return null;
+  return (
+    <div
+      aria-hidden={!show}
+      inert={!show}
+      className={`fixed inset-x-0 bottom-0 z-40 border-t border-line bg-porcelain/95 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur-md transition-transform duration-[var(--duration-drawer)] ease-[var(--ease-settle)] lg:hidden ${
+        show ? "translate-y-0" : "translate-y-full"
+      }`}
+    >
+      <div className="flex items-center gap-3">
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-sm font-semibold">{name}</p>
+          <p className="text-sm tabular-nums text-ink-soft">{price}</p>
+        </div>
+        <AddToCartButton slug={slug} className="shrink-0" />
+      </div>
     </div>
   );
 }
