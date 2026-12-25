@@ -135,6 +135,7 @@ export function ShopBrowser({
               <span className="shrink-0 text-sm font-semibold underline underline-offset-4">See routine</span>
             </Link>
           )}
+          <h2 className="sr-only">Products</h2>
           <ul className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 md:gap-x-6 xl:grid-cols-4">
             {cards.map(({ p, shades }, i) => (
               <li key={p.slug}>

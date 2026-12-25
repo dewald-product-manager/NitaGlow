@@ -298,7 +298,7 @@ function StepRow({ step }: { step: Step }) {
   return (
     <div className={`grid min-w-0 flex-1 grid-cols-[3.5rem_1fr] items-start gap-x-3 sm:grid-cols-[3.5rem_1fr_auto] ${skipped ? "opacity-60" : ""}`}>
       {p ? (
-        <Link href={`/product/${p.slug}`} className="relative row-span-2 size-14 shrink-0 overflow-hidden rounded-tile border border-line bg-paper sm:row-span-1">
+        <Link href={`/product/${p.slug}`} tabIndex={-1} aria-hidden className="relative row-span-2 size-14 shrink-0 overflow-hidden rounded-tile border border-line bg-paper sm:row-span-1">
           <Image src={p.image} alt="" fill sizes="56px" className="object-contain p-1" />
         </Link>
       ) : (

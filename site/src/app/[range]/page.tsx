@@ -62,7 +62,8 @@ async function RangeView({ params }: { params: PageProps<"/[range]">["params"] }
         </div>
       </section>
 
-      <section className="container-x py-12 lg:py-16" aria-label={`${range.name} products`}>
+      <section className="container-x py-12 lg:py-16" aria-labelledby="range-products">
+        <h2 id="range-products" className="sr-only">{range.name} products</h2>
         <p className="mb-8 text-sm text-muted">
           {products.length} {products.length === 1 ? "product" : "products"}
         </p>

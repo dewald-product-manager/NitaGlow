@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ProductCard } from "@/components/product-card";
@@ -8,6 +9,8 @@ import { BRAND, FOUNDER, SITE, TESTIMONIALS } from "@/data/site";
 import { CONCERNS } from "@/data/regimes";
 import { RANGE_BY_SLUG, SPF_SHADES } from "@/data/ranges";
 import { ACTIVES } from "@/data/actives";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const pick = (slugs: string[]) => slugs.map(getProduct).filter(Boolean) as Product[];
 
@@ -445,7 +448,7 @@ export default function Home() {
           <h2 id="testimonials-heading" className="display text-[clamp(2rem,4.4vw,3.5rem)]" data-reveal>
             In their words.
           </h2>
-          <ul className="-mx-5 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 [scrollbar-width:thin] sm:mx-0 sm:px-0">
+          <ul tabIndex={0} aria-label="Customer testimonials" className="-mx-5 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 [scrollbar-width:thin] sm:mx-0 sm:px-0">
             {TESTIMONIALS.map((t) => (
               <li key={t.name} className="flex w-[min(26rem,85vw)] shrink-0 snap-start flex-col rounded-tile bg-porcelain p-7">
                 <blockquote className="display-light text-lg leading-relaxed text-ink">&ldquo;{t.quote}&rdquo;</blockquote>
