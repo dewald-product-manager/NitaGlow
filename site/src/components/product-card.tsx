@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ViewTransition } from "react";
 import { money } from "@/lib/money";
 import { displayName } from "@/lib/catalog-lite";
 import type { LiteProduct as Product } from "@/lib/catalog-lite";
@@ -24,13 +25,15 @@ export function ProductCard({
   return (
     <article className="group relative flex flex-col">
       <Link href={`/product/${product.slug}`} className="block overflow-hidden rounded-tile outline-offset-4">
-        <ProductImage
-          src={product.image}
-          alt={product.imageAlt}
-          sizes="(min-width: 1280px) 22vw, (min-width: 768px) 30vw, 46vw"
-          preload={preload}
-          className="transition-transform duration-500 ease-[var(--ease-out-soft)] group-hover:scale-[1.02]"
-        />
+        <ViewTransition name={`product-${product.slug}`} share="morph" default="none">
+          <ProductImage
+            src={product.image}
+            alt={product.imageAlt}
+            sizes="(min-width: 1280px) 22vw, (min-width: 768px) 30vw, 46vw"
+            preload={preload}
+            className="transition-transform duration-500 ease-[var(--ease-out-soft)] group-hover:scale-[1.02]"
+          />
+        </ViewTransition>
         <span className="sr-only">{product.name}</span>
       </Link>
       <div className="mt-3 flex items-start gap-3">

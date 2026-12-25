@@ -80,14 +80,14 @@ export function QuantityStepper({
   const h = size === "sm" ? "h-9" : "h-12";
   const w = size === "sm" ? "w-9" : "w-11";
   return (
-    <div className={`inline-flex ${h} items-center rounded-full border border-line bg-paper`} role="group" aria-label={label}>
-      <button type="button" className={`grid ${h} ${w} place-items-center rounded-full hover:bg-mist`} aria-label="Decrease quantity" onClick={() => onChange(value - 1)}>
+    <div className={`inline-flex ${h} items-center rounded-[var(--radius-control)] border border-line bg-paper`} role="group" aria-label={label}>
+      <button type="button" className={`grid ${h} ${w} place-items-center rounded-[var(--radius-control)] hover:bg-mist active:bg-line`} aria-label="Decrease quantity" onClick={() => onChange(value - 1)}>
         <MinusIcon width={16} height={16} />
       </button>
       <span className="min-w-6 text-center text-sm font-semibold tabular-nums" aria-live="polite">
         {value}
       </span>
-      <button type="button" className={`grid ${h} ${w} place-items-center rounded-full hover:bg-mist`} aria-label="Increase quantity" onClick={() => onChange(value + 1)}>
+      <button type="button" className={`grid ${h} ${w} place-items-center rounded-[var(--radius-control)] hover:bg-mist active:bg-line`} aria-label="Increase quantity" onClick={() => onChange(value + 1)}>
         <PlusIcon width={16} height={16} />
       </button>
     </div>

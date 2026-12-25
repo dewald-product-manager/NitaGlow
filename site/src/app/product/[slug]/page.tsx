@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Suspense } from "react";
+import { Suspense, ViewTransition } from "react";
 import { notFound } from "next/navigation";
 import { BuyBox, StickyBuyBar } from "@/components/add-to-cart";
 import { JsonLd } from "@/components/json-ld";
@@ -13,6 +13,7 @@ import { money } from "@/lib/money";
 import { SPF_SHADES } from "@/data/ranges";
 import { goodFor, pricePer10ml, rampFor, stepUpNote } from "@/lib/product-guidance";
 import { SITE, VITALITY_DISCLAIMER } from "@/data/site";
+import { ACTIVES } from "@/data/actives";
 
 export function generateStaticParams() {
   return PRODUCTS.map((p) => ({ slug: p.slug }));
@@ -69,6 +70,7 @@ async function ProductView({ params }: { params: PageProps<"/product/[slug]">["p
   const family = familyOf(p.slug);
   const concerns = goodFor(p.slug);
   const ramp = rampFor(p.slug);
+  const actives = ACTIVES.filter((a) => a.products.includes(p.slug));
   const stepUp = stepUpNote(p);
   const per10 = pricePer10ml(p);
   const related = relatedProducts(p);
@@ -121,7 +123,9 @@ async function ProductView({ params }: { params: PageProps<"/product/[slug]">["p
         {/* Image */}
         <div className="lg:col-span-7">
           <div className="lg:sticky lg:top-24">
-            <ProductImage src={p.image} alt={p.imageAlt} preload quality={90} sizes="(min-width: 1024px) 55vw, 100vw" className="rounded-tile" />
+            <ViewTransition name={`product-${p.slug}`} share="morph" default="none">
+              <ProductImage src={p.image} alt={p.imageAlt} preload quality={90} sizes="(min-width: 1024px) 55vw, 100vw" className="rounded-tile" />
+            </ViewTransition>
           </div>
         </div>
 
@@ -236,6 +240,36 @@ async function ProductView({ params }: { params: PageProps<"/product/[slug]">["p
           )}
 
           {p.overview && <div className="prose-copy mt-8" dangerouslySetInnerHTML={{ __html: p.overview }} />}
+
+          {actives.length > 0 && (
+            <section aria-labelledby="actives-heading" className="mt-8">
+              <h2 id="actives-heading" className="font-semibold">
+                Key actives in this bottle
+              </h2>
+              <ul className="mt-3 grid gap-2">
+                {actives.map((a) => (
+                  <li key={a.slug}>
+                    <details className="group rounded-tile border border-line bg-paper open:border-ink">
+                      <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 [&::-webkit-details-marker]:hidden">
+                        <span>
+                          <span className="block text-sm font-semibold">{a.name}</span>
+                          <span className="block text-xs text-muted">{a.does[0]}</span>
+                        </span>
+                        <span aria-hidden className="text-lg leading-none text-ink-soft transition-transform duration-[var(--duration-fast)] group-open:rotate-45">+</span>
+                      </summary>
+                      <div className="border-t border-line px-4 pb-4 pt-3 text-sm text-ink-soft">
+                        <p>{a.definition}</p>
+                        <p className="mt-2"><span className="font-semibold text-ink">Go carefully: </span>{a.careful}</p>
+                        <Link href={`/actives#${a.slug}`} className="link mt-3 inline-block font-semibold text-ink">
+                          Read the full guide to {a.name}
+                        </Link>
+                      </div>
+                    </details>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
           {ramp && (
             <section aria-labelledby="ramp-heading" className="mt-8 rounded-tile border border-line bg-paper p-5">

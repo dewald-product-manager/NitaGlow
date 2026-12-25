@@ -86,7 +86,7 @@ export default function Home() {
     <>
       {/* 1. Hero: human skin beside clinical glass */}
       <section className="relative overflow-hidden">
-        <div className="container-x grid items-center gap-10 pb-14 pt-10 lg:grid-cols-12 lg:gap-12 lg:pb-24 lg:pt-16">
+        <div className="container-x grid items-center gap-10 pb-14 pt-10 lg:grid-cols-12 lg:gap-12 lg:pb-16 lg:pt-10">
           <div className="relative z-10 lg:col-span-6 xl:col-span-5">
             <h1 className="display text-[clamp(3rem,7.2vw,6.4rem)] leading-[0.94]" aria-label={BRAND.tagline}>
               {HEADLINE.map((w, i) => (
@@ -111,7 +111,7 @@ export default function Home() {
           </div>
 
           <div className="relative lg:col-span-6 xl:col-span-7">
-            <div className="fade-in relative ml-auto aspect-[4/5] w-full max-w-[34rem] overflow-hidden rounded-tile bg-[#d9a659] lg:max-w-none xl:aspect-[5/5.4]">
+            <div className="fade-in relative ml-auto aspect-[4/5] w-full max-w-[34rem] overflow-hidden rounded-tile bg-[#d9a659] lg:aspect-auto lg:h-[clamp(32rem,calc(100svh-11rem),46rem)] lg:max-w-none">
               <Image
                 src="/images/editorial/portrait-profile.jpg"
                 alt="Profile of a woman with deep brown skin and a long braided ponytail against a warm ochre background"

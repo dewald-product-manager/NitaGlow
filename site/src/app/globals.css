@@ -259,8 +259,10 @@
     border-radius: var(--radius-tile);
     transition: border-color 140ms;
   }
-  .field:hover {
-    border-color: var(--color-muted);
+  @media (hover: hover) and (pointer: fine) {
+    .field:hover {
+      border-color: var(--color-muted);
+    }
   }
   .field:focus {
     outline: none;
@@ -405,5 +407,21 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Product image morph: card to product page (React <ViewTransition share="morph">). */
+::view-transition-group(.morph) {
+  animation-duration: 420ms;
+  animation-timing-function: var(--ease-settle);
+}
+::view-transition-image-pair(.morph) {
+  isolation: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }
