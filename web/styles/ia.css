@@ -1,0 +1,127 @@
+/* =========================================================================
+   The six-page structure of the website guidance (December 2026): the home page sections in the guidance's order (proof
+   strip, what Oribi is, the flagship, how it works, produce, on shelf at, the two routes), the "In the press" line on About,
+   and the four-person team. In the design system's layer, after it, so these few layouts sit on its type and colour.
+   ========================================================================= */
+
+@layer system {
+  /* ---- proof strip: four numbers, large numerals with a short label under each */
+  main .proof-strip { padding-block: clamp(40px, 5vw, 72px) !important; }
+  main .ps-row { list-style: none !important; margin: 0 !important; padding: 0 !important; display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; border-top: 1px solid var(--c-ink) !important; }
+  main .ps-row > li { display: flex !important; flex-direction: column !important; gap: 10px !important; padding: clamp(20px, 2.2vw, 28px) clamp(14px, 2vw, 28px) 0 0 !important; margin: 0 !important; background: none !important; }
+  main .ps-row > li + li { padding-left: clamp(14px, 2vw, 28px) !important; border-left: 1px solid var(--c-line) !important; }
+  main .ps-fig { display: block !important; font: 300 clamp(2.5rem, 3.5vw, 4rem)/1 var(--serif) !important; letter-spacing: -0.02em !important; color: var(--c-ink) !important; font-variant-numeric: lining-nums proportional-nums !important; white-space: nowrap !important; }
+  main .ps-fig small { font: 400 0.3em/1 var(--font) !important; letter-spacing: 0 !important; color: var(--c-quiet) !important; vertical-align: 0.15em; }
+  main .ps-label { display: block !important; max-width: 24ch; font: 400 var(--t-small)/1.45 var(--font) !important; color: var(--c-text) !important; }
+
+  /* ---- what Oribi is: three short sentences and the one pipeline line */
+  main .hm-what-text > p { margin: 0 0 14px !important; max-width: 46ch; }
+  main .hm-what-text > p:not(.lead) { font-size: var(--t-body) !important; color: var(--c-text) !important; }
+  main .hm-pipe { display: flex !important; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin-top: 26px !important; padding-top: 18px !important; border-top: 1px solid var(--c-line) !important; color: var(--c-ink) !important; }
+
+  /* ---- the flagship: the aerial photograph, and the site by area beside it */
+  main .hm-flag-grid { display: grid !important; grid-template-columns: minmax(0, 1.65fr) minmax(260px, 1fr) !important; gap: clamp(28px, 4vw, 56px) !important; align-items: start; margin-top: clamp(32px, 4vw, 52px) !important; }
+  main .hm-aerial { margin: 0 !important; }
+  main .hm-aerial img { display: block; width: 100% !important; height: auto !important; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--r-img) !important; }
+  main .hm-aerial figcaption, main .hm-roots figcaption { margin-top: 10px !important; font: 400 var(--t-note)/1.4 var(--font) !important; color: var(--c-quiet) !important; position: static !important; background: none !important; text-shadow: none !important; padding: 0 !important; }
+  main :is(.hm-areas, .hm-loop) { list-style: none !important; margin: 0 !important; padding: 0 !important; counter-reset: none; }
+  main .hm-areas > li { display: grid !important; grid-template-columns: 34px minmax(0, 1fr) !important; column-gap: 12px; padding: 14px 0 !important; margin: 0 !important; border-top: 1px solid var(--c-line) !important; background: none !important; }
+  main .hm-areas > li:last-child { border-bottom: 1px solid var(--c-line) !important; }
+  main .hm-areas b, main .hm-loop b { grid-column: 2; font: 500 var(--t-body)/1.3 var(--font) !important; color: var(--c-ink) !important; }
+  main .hm-areas > li > span:not(.hm-n), main .hm-loop > li > span:not(.hm-n) { grid-column: 2; font: 400 var(--t-small)/1.45 var(--font) !important; color: var(--c-text) !important; }
+  main .hm-n { grid-row: 1 / span 2; font: 400 var(--t-note)/1.6 var(--font) !important; font-variant-numeric: tabular-nums; color: var(--c-quiet) !important; }
+  main .hm-more { margin-top: clamp(28px, 3.4vw, 44px) !important; }
+
+  /* ---- how it works: fish, nutrients, plants go round; pack and shelf leave the loop */
+  main .hm-how-grid { display: grid !important; grid-template-columns: minmax(240px, 0.78fr) minmax(0, 1.5fr) !important; gap: clamp(32px, 5vw, 80px) !important; align-items: center; }
+  main .hm-roots { margin: 0 !important; }
+  main .hm-roots img { display: block; width: 100% !important; aspect-ratio: 4 / 5; height: auto !important; object-fit: cover; object-position: 50% 38%; border-radius: var(--r-img) !important; }
+  main .hm-how .lead { margin-top: 18px !important; max-width: 52ch; }
+  main .hm-loop { position: relative; display: grid !important; grid-template-columns: repeat(5, minmax(0, 1fr)) !important; gap: 0 !important; margin-top: clamp(28px, 3.4vw, 40px) !important; padding-bottom: 46px !important; }
+  main .hm-loop > li { position: relative; display: grid !important; grid-template-columns: 0 minmax(0, 1fr) !important; grid-template-rows: auto auto 1fr; row-gap: 6px; padding: 18px 16px 0 0 !important; margin: 0 !important; border-top: 1px solid var(--c-ink) !important; background: none !important; }
+  main .hm-loop > li .hm-n { grid-column: 2; grid-row: auto; }
+  main .hm-loop > li.out { border-top-style: dashed !important; border-top-color: var(--c-rule) !important; }
+  /* the dot where each step sits on the line */
+  main .hm-loop > li::before { content: "" !important; position: absolute; top: -4px; left: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--c-ink) !important; }
+  main .hm-loop > li.out::before { background: var(--c-ground) !important; border: 1px solid var(--c-ink); }
+  /* the return: a line under the first three steps, from the plants back to the fish */
+  main .hm-loop::after { content: "back to the fish" !important; position: absolute; left: 3px; width: calc(40% + 1px); bottom: 0; height: 28px; border: 1px solid var(--c-mark); border-top: 0; border-radius: 0 0 12px 12px; display: grid; place-items: end center; padding-bottom: 6px; font: 400 var(--t-label)/1 var(--font); letter-spacing: 0.04em; color: var(--c-quiet); box-sizing: border-box; translate: 0 -2px; }
+  main .hm-loop-note { margin-top: 18px !important; font: 400 var(--t-note)/1.5 var(--font) !important; color: var(--c-quiet) !important; }
+
+  /* ---- produce: eight heads, square, in one grid */
+  main .hm-heads { list-style: none !important; margin: clamp(32px, 4vw, 52px) 0 0 !important; padding: 0 !important; display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: clamp(14px, 1.8vw, 24px) !important; }
+  main .hm-heads > li { margin: 0 !important; background: none !important; }
+  main .hm-heads a { display: block; text-decoration: none !important; color: inherit !important; }
+  main .hm-head-pic { display: block; overflow: hidden; border-radius: var(--r-img) !important; background: var(--c-card); aspect-ratio: 1; }
+  main .hm-head-pic img { display: block; width: 100% !important; height: 100% !important; object-fit: cover; transition: scale 0.7s var(--m-out); }
+  main .hm-heads a:is(:hover, :focus-visible) .hm-head-pic img { scale: 1.04; }
+  main .hm-heads a:focus-visible { outline: 2px solid var(--c-ink); outline-offset: 4px; border-radius: var(--r-img); }
+  main .hm-head-name { display: block; margin-top: 10px; font: 400 var(--t-small)/1.4 var(--font) !important; color: var(--c-ink) !important; }
+
+  /* ---- on shelf at: the names in plain text, set large, until each logo is approved in writing */
+  main .shelf-names { padding-block: clamp(48px, 5.5vw, 88px) !important; }
+  main h2.sec-label { margin: 0 0 18px !important; }
+  main .sn-list { list-style: none !important; margin: 0 !important; padding: 0 !important; display: flex !important; flex-wrap: wrap; gap: 6px 0 !important; border-top: 1px solid var(--c-line) !important; border-bottom: 1px solid var(--c-line) !important; padding-block: clamp(18px, 2.4vw, 30px) !important; }
+  main .sn-list > li { margin: 0 !important; font: 300 clamp(1.5rem, 2.6vw, 2.375rem)/1.25 var(--serif) !important; color: var(--c-ink) !important; background: none !important; padding: 0 !important; }
+  main .sn-list > li:not(:last-child)::after { content: "·" !important; margin: 0 0.5em; color: var(--c-mark); }
+  main .sn-note { margin-top: 14px !important; font: 400 var(--t-note)/1.5 var(--font) !important; color: var(--c-quiet) !important; }
+  main .sup-who .sn-list { margin-top: clamp(24px, 3vw, 36px) !important; }
+
+  /* ---- the two routes, side by side */
+  main .routes h2 { margin-bottom: clamp(28px, 3.4vw, 44px) !important; }
+  main .rt-grid { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: clamp(16px, 2vw, 28px) !important; }
+  main .rt-card { display: flex !important; flex-direction: column; gap: 12px; padding: clamp(26px, 3vw, 40px) !important; border-radius: var(--card-r) !important; background: var(--c-card) !important; border: 0 !important; }
+  main .rt-k { font: 500 var(--t-label)/1.3 var(--font) !important; letter-spacing: 0.08em !important; text-transform: uppercase !important; color: var(--c-quiet) !important; }
+  main .rt-card h3 { margin: 0 !important; }
+  main .rt-card p { margin: 0 !important; max-width: 40ch; color: var(--c-text) !important; }
+  main .rt-actions { display: flex; flex-wrap: wrap; gap: 10px 12px; margin-top: auto !important; padding-top: 14px; }
+
+  /* ---- About: "In the press", one line of four links under the team */
+  main .press-line { padding-block: clamp(36px, 4vw, 56px) clamp(56px, 6vw, 96px) !important; }
+  main .prl-line { list-style: none !important; margin: 0 !important; padding: 0 !important; display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; border-top: 1px solid var(--c-line) !important; }
+  main .prl-line > li { margin: 0 !important; background: none !important; }
+  main .prl-line > li + li { border-left: 1px solid var(--c-line) !important; }
+  main .prl-line a { display: grid !important; grid-template-columns: minmax(0, 1fr) auto !important; gap: 6px 10px; height: 100%; padding: 18px clamp(20px, 2.4vw, 32px) 18px 0 !important; text-decoration: none !important; text-decoration: none !important; color: var(--c-ink) !important; }
+  main .prl-line > li + li a { padding-left: clamp(20px, 2.4vw, 32px) !important; }
+  main .prl-line small { display: block !important; grid-column: 1; grid-row: 1; font: 500 var(--t-label)/1.3 var(--font) !important; letter-spacing: 0.08em; text-transform: uppercase; color: var(--c-quiet) !important; }
+  main .prl-line a > span:not(.vh) { grid-column: 1 / -1; grid-row: 2; font: 400 var(--t-small)/1.45 var(--font) !important; }
+  main .prl-line a:is(:hover, :focus-visible) > span:not(.vh) { text-decoration: underline; text-underline-offset: 3px; }
+  main .prl-line svg { grid-column: 2; grid-row: 1; align-self: start; width: 14px !important; height: 14px !important; margin-top: 3px; flex: none; }
+
+  /* the team is four people now */
+  @media (min-width: 861px) { main .pp2-team { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; } }
+
+  /* footer: the sales line under the links */
+  footer .ft-sales { margin: 16px 0 0 !important; font: 400 var(--t-small)/1.5 var(--font) !important; color: inherit; opacity: 0.8; }
+  footer .ft-sales a { display: block; color: inherit !important; text-decoration: underline; text-underline-offset: 3px; }
+
+  /* ---- tablets */
+  @media (max-width: 1100px) and (min-width: 861px) {
+    main .ps-row { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    main .ps-row > li:nth-child(3) { padding-left: 0 !important; border-left: 0 !important; }
+    main .ps-row > li:nth-child(n + 3) { margin-top: 24px !important; padding-top: 20px !important; border-top: 1px solid var(--c-line) !important; }
+    main .prl-line { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  }
+
+  /* ---- phones */
+  @media (max-width: 860px) {
+    main .ps-row { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    main .ps-row > li { padding: 18px 12px 18px 0 !important; }
+    main .ps-row > li + li { padding-left: 0 !important; border-left: 0 !important; }
+    main .ps-row > li:nth-child(even) { padding-left: 14px !important; border-left: 1px solid var(--c-line) !important; }
+    main .ps-row > li:nth-child(n + 3) { border-top: 1px solid var(--c-line) !important; }
+    main .ps-fig { font-size: clamp(2.5rem, 11vw, 3.25rem) !important; }
+    main :is(.hm-flag-grid, .hm-how-grid, .rt-grid) { grid-template-columns: minmax(0, 1fr) !important; }
+    main .hm-roots img { aspect-ratio: 4 / 3; }
+    main .hm-loop { grid-template-columns: minmax(0, 1fr) !important; padding: 0 0 0 22px !important; }
+    main .hm-loop > li { border-top: 0 !important; border-left: 1px solid var(--c-ink) !important; padding: 0 0 22px 18px !important; margin-left: -22px !important; }
+    main .hm-loop > li.out { border-left-style: dashed !important; border-left-color: var(--c-rule) !important; }
+    main .hm-loop > li::before { top: 4px; left: -4px; }
+    main .hm-loop::after { content: none !important; }
+    main .hm-heads { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 14px 12px !important; }
+    main .prl-line { grid-template-columns: minmax(0, 1fr) !important; }
+    main .prl-line > li + li { border-left: 0 !important; border-top: 1px solid var(--c-line) !important; }
+    main .prl-line a, main .prl-line > li + li a { padding: 14px 0 !important; }
+    main .sn-list > li { font-size: 1.375rem !important; }
+  }
+}

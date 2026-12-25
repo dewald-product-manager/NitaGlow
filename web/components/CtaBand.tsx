@@ -12,7 +12,7 @@ export function CtaBand({
   label = 'Next step',
   title,
   children,
-  primary = { href: '/contact?as=investor#enquiry', label: 'Talk to us about a project' },
+  primary = { href: '/contact?as=investor#enquiry', label: 'Start a conversation' },
   secondary,
   image = 'tilapia-school.webp',
   focus,

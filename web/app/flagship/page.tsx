@@ -18,8 +18,8 @@ import { WaterLoop } from '@/components/mobile/WaterLoop';
 
 export const metadata: Metadata = pageMeta({
   path: '/flagship',
-  title: "The Okahandja farm: an import gap, closed | Oribi",
-  description: "Namibia imported most of its lettuce and herbs. The Okahandja farm grows them locally: 9,500 m\u00b2 under cover, with a hatchery, greenhouse, net house and high-care packhouse on one off-grid site.",
+  title: "Oribi Aquaponics, Okahandja: the flagship farm, aquaponics in Namibia | Oribi",
+  description: "9,500 m\u00b2 under cover outside Okahandja, Namibia: hatchery, seedling house, greenhouse, net house and high-care packhouse on one site, on off-grid solar and run on data from seed to shelf.",
 });
 
 export default function Page() {
@@ -27,13 +27,13 @@ export default function Page() {
     <>
       <Masthead
         photo="bays"
-        label="The Okahandja farm · Operating since late 2023"
-        title={<>A market gap, <em>filled.</em></>}
-        lede={<>A farm 70&nbsp;km north of Windhoek that grows, at home, the lettuce and herbs Namibia used to import: one of the largest commercial aquaponics facilities in Africa, with 9,500&nbsp;m² under cover and six independent growing systems.</>}
-        actions={<><Link className="btn btn-primary" href="/contact?as=investor#enquiry">Arrange a visit <Arrow /></Link> <Link className="btn btn-ghost" href="/supply">For buyers</Link></>}
+        label="The flagship · Oribi Aquaponics, Okahandja"
+        title={<>One site. <em>Seed to shelf.</em></>}
+        lede={<>Hatchery, seedlings, greenhouse, herb fields and packhouse, powered by its own off-grid solar system and run on data from seed to shelf. One of the largest commercial aquaponics facilities in Africa, with 9,500&nbsp;m² under cover, 70&nbsp;km north of Windhoek.</>}
+        actions={<><Link className="btn btn-primary" href="/contact?as=investor#enquiry">Arrange a visit <Arrow /></Link> <Link className="btn btn-ghost" href="/supply#order">Supply enquiry</Link></>}
       />
       <nav className="subnav" aria-label="On this page">
-        <div className="wrap"><a href="#problem">Problem</a><a href="#solution">Solution</a><a href="#proof">Proof</a><a href="#method">Method</a><a href="#record">Record</a><a href="#grows">What it grows</a></div>
+        <div className="wrap"><a href="#problem">Why it exists</a><a href="#solution">The site</a><a href="#proof">Proof</a><a href="#method">How it works</a><a href="#data">Data</a><a href="#record">Build story</a><a href="#grows">What it grows</a></div>
       </nav>
       <section className="section" id="problem">
         <div className="wrap">
@@ -67,7 +67,7 @@ export default function Page() {
           <div>
             <div className="sec-label reveal">The gap</div>
             <h2 className="reveal">Demand for local supply was there. <em>Supply at scale was the gap.</em></h2>
-            <p className="muted reveal">National policy already pulls toward local production: the Namibian Agronomic Board’s Market Share Promotion scheme requires traders to buy a minimum share of fresh produce from Namibian growers. The minimum is currently 47%, up from 5% when the scheme began in 2005 (Namibian Agronomic Board). <Link href="/market#policy">See the market data.</Link></p>
+            <p className="muted reveal">National policy already pulls toward local production: the Namibian Agronomic Board’s Market Share Promotion scheme requires traders to buy a minimum share of fresh produce from Namibian growers. The minimum is currently 47%, up from 5% when the scheme began in 2005 (Namibian Agronomic Board).</p>
             <p className="muted reveal">Retailers want consistency, shelf life and food safety, all three, every week. That is the gap we built into.</p>
           </div>
           <figure className="photo tall px reveal-img">
@@ -80,8 +80,8 @@ export default function Page() {
         <div className="wrap">
           <div className="sec-label reveal">The solution</div>
           <div className="p-head">
-            <h2 className="reveal">One site. <em>Seed to shelf.</em></h2>
-            <p className="reveal" style={{ "--d": ".08s" }}>Everything the product needs is on one farm, so nothing waits on a supplier or a truck.</p>
+            <h2 className="reveal">The site, <em>by area.</em></h2>
+            <p className="reveal" style={{ "--d": ".08s" }}>A 5,000&nbsp;m² aquaponic greenhouse and a 4,500&nbsp;m² net house, with the hatchery, seedling house and packhouse beside them. Everything the product needs is on one farm, so nothing waits on a supplier or a truck.</p>
           </div>
           <SiteMap />
           <div className="map reveal-img" style={{ marginTop: "48px" }}>
@@ -175,7 +175,7 @@ export default function Page() {
             { t: 'For investors', s: 'An operating asset', body: <p>An operating asset with a record that can be verified on site, and a playbook that can be repeated rather than reinvented. Project detail is shared under a non-disclosure agreement, and participation is by conversation and subject to documentation.</p> },
             { t: 'For the local economy', s: 'Value that stays', body: <p>Skilled jobs, local procurement and import substitution: 35 jobs, 22 of them permanent, and value kept in Namibia instead of leaving the country with every truckload.</p> },
             { t: 'For retailers and food service', s: 'A supplier you can plan around', body: <p>A local grower that can hold a weekly programme to a fixed specification, shorten the chain from days to hours, and put fresher product on the shelf at a lower landed cost.</p> },
-            { t: 'For the next project', s: 'The method travels', body: <p>The same reasoning applies beyond salad and beyond primary farming, into processing. What was learned here about water, nutrients, data and food safety is what the next project starts with. Potato processing is in development.</p> },
+            { t: 'For the next project', s: 'The method travels', body: <p>The same reasoning applies beyond salad and beyond primary farming, into processing. What was learned here about water, nutrients, data and food safety is what the next project starts with.</p> },
           ]} />
           <ol className="unlock tiles" data-deck="" data-deck-label="What it makes possible, for four groups">
             <li className="reveal">
@@ -208,7 +208,7 @@ export default function Page() {
                 <h3>For the next project</h3>
                 <span className="kv">The method travels</span>
               </div>
-              <p>The same reasoning applies beyond salad and beyond primary farming, into processing. What was learned here about water, nutrients, data and food safety is what the next project starts with. Potato processing is in development.</p>
+              <p>The same reasoning applies beyond salad and beyond primary farming, into processing. What was learned here about water, nutrients, data and food safety is what the next project starts with.</p>
             </li>
           </ol>
         </div>
@@ -314,7 +314,7 @@ export default function Page() {
       </section>
       <section className="section tint" id="record">
         <div className="wrap">
-          <div className="sec-label reveal">What it took</div>
+          <div className="sec-label reveal">The build story</div>
           <div className="p-head">
             <h2 className="reveal">Built, fixed <em>and measured.</em></h2>
             <p className="reveal" style={{ "--d": ".08s" }}>The farm that supplies retailers today is the result of three years of building, fixing and measuring. This is how it got here.</p>
@@ -385,10 +385,9 @@ export default function Page() {
             <h2 className="reveal">Lettuce, herbs <em>and leafy greens.</em></h2>
             <p className="muted reveal">The greenhouse grows lettuce on floating rafts, with celery, leeks, spring onions and soft herbs. The net house grows the crops that prefer soil, such as rocket and baby spinach. Thyme, rosemary, oregano and lemongrass are grown to order.</p>
             <div className="dl-row reveal">
-              <a className="btn btn-primary dl-btn" href={asset("/assets/docs/oribi-product-catalogue.pdf")} download="Oribi-product-catalogue.pdf"><span className="dl-ico" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16"><path d="M10 3v10m0 0l-4-4m4 4l4-4M4 16h12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg></span>Download the Oribi product catalogue</a>
-              <span className="dl-meta">PDF · 10 pages · 4 MB</span>
+              <Link className="btn btn-primary" href="/produce">See the range <Arrow /></Link>
+              <Link className="btn btn-ghost" href="/supply#order">Trade presenter on request</Link>
             </div>
-            <p className="reveal" style={{ marginTop: "18px" }}><Link className="clink" href="/produce"><span>Or browse the range online</span><Arrow /></Link></p>
           </div>
           <div className="grows-list reveal">
             <div><span className="k">Lettuce</span><p>Crisp, frilly, Lolla Rosso, red butter, salad cos, little gem and mixed leaf</p></div>
@@ -398,11 +397,11 @@ export default function Page() {
           </div>
         </div>
       </section>
-      <CtaBand image="tex-lettuce-rows.webp" label="Next step" title={<>A farm you can <em>visit</em>, and a method you can <em>repeat</em>.</>} secondary={{ href: "/projects", label: "See the projects" }}>
+      <CtaBand image="tex-lettuce-rows.webp" label="Next step" title={<>A farm you can <em>visit</em>, and a method you can <em>repeat</em>.</>} secondary={{ href: "/supply#order", label: "Supply enquiry" }}>
         Visit the farm and meet the team. Project detail is shared under a non-disclosure agreement, and participation is by conversation and subject to documentation.
       </CtaBand>
 
-      <NextUp href="/market" title="The opportunity: Namibia’s import gaps, category by category" />
+      <NextUp href="/produce" title="Produce: the range, the packs and where to buy" />
     </>
   );
 }

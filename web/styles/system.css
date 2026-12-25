@@ -464,8 +464,8 @@
       header#top #nav > a:not(.btn):is(:hover, :focus-visible)::after { transform: scaleX(1) !important; transform-origin: 0 50% !important; }
       header#top #nav > a:not(.btn)[aria-current="page"] { color: var(--c-ink) !important; background: none !important; box-shadow: none !important; }
       header#top #nav > a:not(.btn)[aria-current="page"]::after { transform: scaleX(1) !important; opacity: 0.45 !important; }
-      /* four places and the call to action; Resources and Contact stay in the phone menu and the footer */
-      header#top #nav > a:is([data-nav="/resources"], [data-nav="/contact"]) { display: none !important; }
+      /* four places and the call to action; Contact is the button, and a tile in the phone menu */
+      header#top #nav > a[data-nav="/contact"] { display: none !important; }
     }
   }
 

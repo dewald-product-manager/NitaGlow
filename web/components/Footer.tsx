@@ -22,33 +22,30 @@ export function Footer() {
               <Logo id="lg-ft" />
             </a>
             <p>
-              A collective of investors and operators. Local production and processing that replaces imports.
+              Oribi builds and operates food production and processing in Namibia that replaces imports.
             </p>
           </div>
-          <Link className="btn btn-ghost ft-cta" href="/investors">
-            Partner with us <Arrow />
+          <Link className="btn btn-ghost ft-cta" href="/contact?as=investor#enquiry">
+            Partnerships and investment <Arrow />
           </Link>
         </div>
 
         <div className="ft-grid">
+          <nav aria-label="The farm" className="ft-col">
+            <h4>The farm</h4>
+            <ul>
+              <li><FLink href="/flagship">Okahandja farm</FLink></li>
+              <li><FLink href="/produce">Produce</FLink></li>
+              <li><FLink href="/supply">Supply</FLink></li>
+            </ul>
+          </nav>
           <nav aria-label="Oribi" className="ft-col">
             <h4>Oribi</h4>
             <ul>
               <li><FLink href="/about">About</FLink></li>
-              <li><FLink href="/projects">Projects</FLink></li>
-              <li><FLink href="/flagship">The Okahandja farm</FLink></li>
-              <li><FLink href="/market">The opportunity</FLink></li>
-              <li><FLink href="/resources">Resources and press</FLink></li>
-            </ul>
-          </nav>
-          <nav aria-label="Work with us" className="ft-col">
-            <h4>Work with us</h4>
-            <ul>
-              <li><FLink href="/investors">Investors</FLink></li>
-              <li><FLink href="/produce">Our produce</FLink></li>
-              <li><FLink href="/supply">For buyers</FLink></li>
               <li><FLink href="/contact">Contact</FLink></li>
             </ul>
+            <p className="ft-sales">Supply enquiries <a href="tel:+264831666301">+264 831 666 301</a></p>
           </nav>
           <div className="ft-col">
             <h4>Head office</h4>

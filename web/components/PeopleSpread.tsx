@@ -7,11 +7,10 @@ import { Arrow } from './Arrow';
 import { people, tidy } from './Team';
 import { asset } from '@/lib/site';
 
-const order = ['willem-bodenstein', 'ryno-postma', 'ian-matthews', 'jan-conradie', 'stuart-batchelor'];
-const row = order.map((s) => people.find((p) => p.slug === s)!);
+const row = people;
 
 /**
- * "The people": the five portraits in one even row, each with its role and name, and the selected person's profile in
+ * "The people": the four principals' portraits in one even row, each with its role and name, and the selected person's profile in
  * a ruled band beneath. Flat and square, on the section's own ground, set in the site's usual section head. The names,
  * roles and biographies are the same as everywhere else on the site.
  */
@@ -24,7 +23,7 @@ export function PeopleSpread({ id, foot, more = true, head = true }: { id?: stri
         <div className="sec-label reveal">The people</div>
         <div className="p-head">
           <h2 className={head ? 'reveal' : 'vh'} id="ppl-h">A collective of <em>investors and operators.</em></h2>
-          <p className="reveal" style={{ '--d': '.08s' } as CSSProperties}>Finance, structuring, energy and growing, brought together in Agtech Management Trust, the management collective behind Oribi.</p>
+          <p className="reveal" style={{ '--d': '.08s' } as CSSProperties}>The four principals behind Agtech Management Trust, the management collective: finance, structuring, farming and energy at one table.</p>
         </div>
         <ul className="pp2-team" aria-label="Choose a person to read about">
           {row.map((m, i) => (

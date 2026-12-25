@@ -20,11 +20,14 @@ export function icon(file: string): string {
   return `${asset('/assets/img/' + file)}?v=2`;
 }
 
+/** The six pages, as the website guidance sets them: Home, the flagship, Produce, Supply, About and Contact. */
 export const nav = [
+  { href: '/flagship', label: 'Okahandja farm' },
+  { href: '/produce', label: 'Produce' },
+  { href: '/supply', label: 'Supply' },
   { href: '/about', label: 'About' },
-  { href: '/projects', label: 'Projects' },
-  { href: '/market', label: 'The opportunity' },
-  { href: '/investors', label: 'Investors' },
-  { href: '/resources', label: 'Resources' },
   { href: '/contact', label: 'Contact' },
 ] as const;
+
+/** The one sales line, for buyers. */
+export const salesPhone = { href: 'tel:+264831666301', label: '+264 831 666 301' };

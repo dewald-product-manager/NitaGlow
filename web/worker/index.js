@@ -111,9 +111,19 @@ async function enquiry(request, env) {
   return json(201, { ok: true });
 }
 
+/* Pages folded into the six of the website guidance (December 2026). Old links, bookmarks and search results land on the
+   page that now carries that content, with a permanent redirect so search engines move their listing too. */
+const MOVED = [
+  [/^\/projects(\/|\.html)?$/, '/about#next'],
+  [/^\/investors(\/|\.html)?$/, '/contact#partnerships'],
+  [/^\/market(\/|\.html)?$/, '/about#thesis'],
+  [/^\/resources(\/.*|\.html)?$/, '/about#press'],
+];
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    for (const [re, to] of MOVED) if (re.test(url.pathname)) return Response.redirect(new URL(to, url).toString(), 301);
     if (url.pathname === '/api/enquiries') {
       if (request.method !== 'POST') return json(405, { code: 'method' });
       try {

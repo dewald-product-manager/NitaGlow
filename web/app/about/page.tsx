@@ -8,12 +8,13 @@ import Link from 'next/link';
 import { Arrow } from '@/components/Arrow';
 import { NextUp } from '@/components/NextUp';
 import { MilestoneIcon } from '@/components/MilestoneIcon';
+import { PressLine } from '@/components/PressLine';
 import { asset } from '@/lib/site';
 
 export const metadata: Metadata = pageMeta({
   path: '/about',
-  title: "About: a collective of investors and operators | Oribi",
-  description: "Oribi is a collective of investors and operators. We identify food Namibia imports, structure the project, build it and run it.",
+  title: "About Oribi: the collective, the team and the timeline | Oribi",
+  description: "Oribi is a collective of investors and operators building Namibia’s capacity to grow and process its own food. The thesis, the four principals behind it, and the timeline from market entry in late 2023 to Phase 1B in 2026.",
 });
 
 export default function Page() {
@@ -23,8 +24,25 @@ export default function Page() {
         photo="team"
         label="About"
         title={<>A collective of investors <em>and operators.</em></>}
-        lede="Oribi brings together people from finance, farming, energy and business structuring. We find food Namibia imports that it could produce or process at home, and we build and run the operations that replace it."
+        lede="Oribi is a collective of investors and operators building Namibia’s capacity to grow and process its own food."
+        actions={<><a className="btn btn-primary" href="#people">Who is behind it <Arrow /></a> <a className="btn btn-ghost" href="#timeline">The timeline</a></>}
       />
+      <nav className="subnav" aria-label="On this page">
+        <div className="wrap"><a href="#thesis">Thesis</a><a href="#how">Method</a><a href="#people">Team</a><a href="#press">Press</a><a href="#partners">Partners</a><a href="#timeline">Timeline</a><a href="#next">Next</a></div>
+      </nav>
+      <section className="section ab-thesis" id="thesis">
+        <div className="wrap split top">
+          <div>
+            <div className="sec-label reveal">The thesis</div>
+            <h2 className="reveal">Import replacement, <em>not a technology label.</em></h2>
+          </div>
+          <div>
+            <p className="lead reveal">Namibia buys in much of its fresh and processed food. Producing and processing it locally shortens the chain, cuts transport, and lowers the cost that reaches the shelf.</p>
+            <p className="reveal" style={{ "--d": ".06s" }}>Shorter supply chains. Less transport. Fresher product at a lower price: we estimate fancy lettuce in Namibia costs 30 to 50% less than before we entered the market in late 2023, and quality rose as the price fell.</p>
+            <p className="muted reveal" style={{ "--d": ".12s" }}>Aquaponics is the method at Okahandja, not the headline. The same thesis fits primary production and processing alike.</p>
+          </div>
+        </div>
+      </section>
       <section className="section how-ed" id="how">
         <div className="wrap">
           <div className="how-top">
@@ -52,10 +70,11 @@ export default function Page() {
               ))}
             </ol>
           </div>
-          <p className="how-note reveal">The first project is the Okahandja farm, with 9,500 m² under cover. It began supplying Namibian retailers in late 2023. Potato processing and fish feed production are in development. <Link href="/projects">See the projects</Link>.</p>
+          <p className="how-note reveal">The first asset is the Okahandja farm, with 9,500 m² under cover. It began supplying Namibian retailers in late 2023. <Link href="/flagship">See the flagship</Link>.</p>
         </div>
       </section>
       <PeopleSpread id="people" more={false} head={false} foot={<p>The farm is run day to day by its General Manager.<Link className="fn-link" href="/contact"><span>Contact details</span><span className="fn-arrow"><Arrow /></span></Link></p>} />
+      <PressLine />
       <section className="section">
         <div className="wrap">
           <div className="edp" data-deck="" data-deck-label="Jobs at the farm, in photographs">
@@ -130,7 +149,7 @@ export default function Page() {
                 ['truck', 'Late 2023', 'Market entry', <>Oribi begins supplying Namibian retailers.</>],
                 ['market', '2025', 'Run on data', <>Production tracking begins in April&nbsp;2025 across all six systems.</>],
                 ['check', '2026', 'Phase 1B', <>The aquaponic growing area doubles; net house, seedling house and expanded packhouse added.</>],
-                ['grow', 'Next', 'The next project', <>Potato processing and fish feed production are in development. <Link href="/projects">See the projects.</Link></>],
+                ['grow', 'Next', 'Further projects', <>Further projects are in development. <Link href="/contact#partnerships">Talk to us.</Link></>],
               ] as const).map(([ico, when, title, text], i) => (
                 <li key={title} className="reveal" style={{ "--d": `${i * 0.08}s` }}>
                   <span className="how-ico how-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
@@ -144,10 +163,12 @@ export default function Page() {
           </div>
         </div>
       </section>
-      <CtaBand image="potato-hydroponic.webp" label="Next step" title={<>Considering a role in the <em>next</em> project?</>} secondary={{ href: "/projects", label: "See the projects" }}>
-        Tell us what you are looking at. We reply personally, and share project detail under a non-disclosure agreement.
-      </CtaBand>
-      <NextUp href="/projects" title="The projects: one operating, two in development" />
+      <div id="next">
+        <CtaBand image="greenhouse-rows.webp" label="What comes next" title={<>Further projects are in development. <em>Talk to us.</em></>} secondary={{ href: "/flagship", label: "See the flagship" }}>
+          Partnerships and investment are handled by conversation. Investor information on request.
+        </CtaBand>
+      </div>
+      <NextUp href="/contact" title="Contact: supply, partnerships and investment, and general enquiries" />
     </>
   );
 }

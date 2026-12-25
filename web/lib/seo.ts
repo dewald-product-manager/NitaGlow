@@ -42,7 +42,7 @@ export function organisationGraph() {
         logo: { '@type': 'ImageObject', url: new URL(icon('app-icon-512.png'), siteUrl).toString(), width: 512, height: 512 },
         image: new URL(asset(OG_IMAGE), siteUrl).toString(),
         description:
-          'A collective of investors and operators that builds and operates food production and processing in Namibia that replaces imports, and is building the next projects across Southern Africa.',
+          'Oribi builds and operates food production and processing in Namibia that replaces imports. Its first asset, outside Okahandja, supplies Namibia’s major retailers every week of the year.',
         address: {
           '@type': 'PostalAddress',
           streetAddress: 'Unit 4, Mandela Offices, Corner of Nelson Mandela and Simón Bolívar Street',
@@ -63,12 +63,22 @@ export function organisationGraph() {
           'Aquaponics',
           'Food processing',
         ],
-        contactPoint: {
-          '@type': 'ContactPoint',
-          contactType: 'investor relations',
-          url: new URL(asset('/investors#enquiry-section'), siteUrl).toString(),
-          availableLanguage: ['English'],
-        },
+        contactPoint: [
+          {
+            '@type': 'ContactPoint',
+            contactType: 'sales',
+            telephone: '+264831666301',
+            url: new URL(asset('/supply#order'), siteUrl).toString(),
+            areaServed: 'NA',
+            availableLanguage: ['English'],
+          },
+          {
+            '@type': 'ContactPoint',
+            contactType: 'partnerships and investment',
+            url: new URL(asset('/contact#partnerships'), siteUrl).toString(),
+            availableLanguage: ['English'],
+          },
+        ],
       },
       {
         '@type': 'WebSite',

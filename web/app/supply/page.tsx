@@ -5,14 +5,14 @@ import { Arrow } from '@/components/Arrow';
 import { QuoteBand } from '@/components/Band';
 import { CtaBand } from '@/components/CtaBand';
 import { EagerOnPhone } from '@/components/EagerOnPhone';
-import { PartnerMarquee } from '@/components/Partners';
+import { retailers } from '@/components/ShelfNames';
 import { NextUp } from '@/components/NextUp';
 import { asset } from '@/lib/site';
 
 export const metadata: Metadata = pageMeta({
   path: '/supply',
-  title: "Supply: a local fresh-produce supplier in Namibia | Oribi",
-  description: "Year-round weekly supply for retailers, wholesalers and food service. Local GAP certified. Custom packs and private label.",
+  title: "Lettuce and herb supplier in Namibia: year-round supply | Oribi",
+  description: "A fresh produce supplier 70 km from Windhoek: lettuce, herbs, spinach and greens for retailers, wholesalers and food service, every week of the year. Custom packs, short lead times, high-care packing and cold chain, Local GAP certified.",
 });
 
 export default function Page() {
@@ -22,14 +22,15 @@ export default function Page() {
         photo="leeks"
         label="Supply"
         title={<>A local supplier <em>you can plan around.</em></>}
-        lede="Buyers need a supplier that holds specification every week of the year. Weekly programmes, custom packs, short lead times, and one person who answers the phone."
+        lede="Year-round programmes, custom packs and short lead times, with one person who answers the phone."
+        actions={<><a className="btn btn-primary" href="#order">Supply enquiry <Arrow /></a> <a className="btn btn-ghost" href="/produce">See the range</a></>}
       />
       <section className="section">
         <div className="wrap">
           <div className="sec-label reveal">Why buyers switch</div>
           <div className="p-head">
             <h2 className="reveal">Fresher on arrival, <em>steady all year.</em></h2>
-            <p className="reveal">Imported leaf spends days on the road before it reaches a shelf. Ours is cut, packed and delivered from 70 kilometres away, to the same specification every week.</p>
+            <p className="reveal">Imported leaf spends days on the road before it reaches a shelf. Ours is cut, packed and delivered from 70 kilometres away, to the same specification every week. Lead times are short because the farm is close.</p>
           </div>
           <div className="grid g4 rail" data-deck="" data-deck-label="Why buyers switch" style={{ marginTop: "clamp(36px,5vw,56px)" }}>
             <div className="card reveal">
@@ -60,10 +61,12 @@ export default function Page() {
         <div className="wrap">
           <div className="sec-label reveal">Who we supply</div>
           <div className="p-head">
-            <h2 className="reveal">Already on the shelves of <em>the biggest names.</em></h2>
-            <p className="reveal">Freshmark Namibia, SPAR stores, Food Lover’s Market, Metro Namibia and the Namibian Fresh Produce Market, as well as wholesalers and food-service customers.</p>
+            <h2 className="reveal">On shelf at Namibia’s <em>major retailers.</em></h2>
+            <p className="reveal">As well as wholesalers and food-service customers.</p>
           </div>
-          <PartnerMarquee />
+          <ul className="sn-list reveal">
+            {retailers.map((r) => <li key={r}>{r}</li>)}
+          </ul>
         </div>
       </section>
       <section className="section navy sup-next">
@@ -76,8 +79,8 @@ export default function Page() {
           <div className="m-group">
             <div className="m-head reveal"><span className="m-dot now" />Supplying today</div>
             <div className="markets m4 rail" data-deck="" data-deck-label="Markets we supply today">
-              <div className="market has-photo reveal" style={{ "--d": ".00s" }}><span className="m-photo"><img src={asset("/assets/img/store-fridge-900.webp")} alt="A retail chiller stocked with packed salad greens" width={1200} height={540} loading="lazy" decoding="async" /></span><div className="m-body"><span className="m-n">01</span><h3>Retail chains</h3><p>National grocery groups, supplied every week of the year, including Freshmark Namibia.</p></div></div>
-              <div className="market has-photo reveal" style={{ "--d": ".06s" }}><span className="m-photo"><img src={asset("/assets/img/harvest-crates-900.webp")} alt="Crates of freshly cut lettuce at the packhouse" width={1200} height={800} loading="lazy" decoding="async" /></span><div className="m-body"><span className="m-n">02</span><h3>Wholesale and markets</h3><p>Wholesale buyers including Metro Namibia, and the Namibian Fresh Produce Market.</p></div></div>
+              <div className="market has-photo reveal" style={{ "--d": ".00s" }}><span className="m-photo"><img src={asset("/assets/img/store-fridge-900.webp")} alt="A retail chiller stocked with packed salad greens" width={1200} height={540} loading="lazy" decoding="async" /></span><div className="m-body"><span className="m-n">01</span><h3>Retail chains</h3><p>National grocery groups, supplied every week of the year, including Checkers through Freshmark.</p></div></div>
+              <div className="market has-photo reveal" style={{ "--d": ".06s" }}><span className="m-photo"><img src={asset("/assets/img/harvest-crates-900.webp")} alt="Crates of freshly cut lettuce at the packhouse" width={1200} height={800} loading="lazy" decoding="async" /></span><div className="m-body"><span className="m-n">02</span><h3>Wholesale and markets</h3><p>Wholesale buyers including Metro, and the Namibia Fresh Produce Market.</p></div></div>
               <div className="market has-photo reveal" style={{ "--d": ".12s" }}><span className="m-photo"><img src={asset("/assets/img/wash-line-900.webp")} alt="Leaf being washed and dried on the packhouse line" width={1200} height={800} loading="lazy" decoding="async" /></span><div className="m-body"><span className="m-n">03</span><h3>Food service</h3><p>Restaurants, caterers and distributors who need consistent leaf and herbs to a fixed specification.</p></div></div>
               <div className="market has-photo reveal" style={{ "--d": ".18s" }}><span className="m-photo"><img src={asset("/assets/img/oribi-pillow-packs-900.webp")} alt="Oribi pillow packs of mixed leaf salad, cos lettuce, spinach and butter lettuce" width={1200} height={900} loading="lazy" decoding="async" /></span><div className="m-body"><span className="m-n">04</span><h3>Own label</h3><p>Washed, ready-to-eat packs sold under the ORIBI label.</p></div></div>
             </div>
@@ -90,11 +93,11 @@ export default function Page() {
               <div className="market reveal" style={{ "--d": ".12s" }}><div className="m-body"><span className="m-n">07</span><h3>Processing</h3><p>Ready-to-eat salads and other value-added lines.</p></div></div>
             </div>
           </div>
-          <div className="supply-contact reveal">
+          <div className="supply-contact reveal" id="order">
             <div className="sc-text">
               <span className="k">Start a supply conversation</span>
               <h3>Tell us what you need each week.</h3>
-              <p>We will come back with a programme and a price list. Ordering by WhatsApp catalogue and the trade presenter are available on request.</p>
+              <p>We will come back with a programme and a price list. Ordering by WhatsApp catalogue, and the trade presenter, are available on request.</p>
             </div>
             <div className="sc-person">
               <div className="sc-id">

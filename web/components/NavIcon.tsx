@@ -6,7 +6,7 @@ export type NavIconName = keyof typeof pen | 'study' | 'permit' | 'grow' | 'truc
 
 /** The icon for each page path. */
 export const iconFor: Record<string, NavIconName> = {
-  '/': 'home', '/about': 'about', '/projects': 'projects', '/market': 'market', '/investors': 'investors', '/resources': 'resources', '/contact': 'contact',
+  '/': 'home', '/flagship': 'leaf', '/produce': 'grow', '/supply': 'truck', '/about': 'about', '/contact': 'contact',
 };
 
 const lineOf = (name: NavIconName) => (name in pen ? pen[name as keyof typeof pen][0] : milestoneArt[name]?.[0]);
@@ -21,8 +21,9 @@ export function NavIcon({ name, size = 22 }: { name: NavIconName; size?: number 
 }
 
 /** A tab's icon: the pen line, and the beige wash that comes up behind it when the tab is the current one. */
-export function TabIcon({ name }: { name: 'home' | 'projects' | 'investors' | 'about' | 'menu' }) {
-  const [line, wash] = pen[name];
+export function TabIcon({ name }: { name: NavIconName }) {
+  const line = lineOf(name);
+  const wash = name in pen ? pen[name as keyof typeof pen][1] : '';
   return (
     <span className="tab-ico" aria-hidden="true">
       <svg viewBox="0 0 48 48" width={27} height={27} fill="none" stroke="currentColor" strokeWidth="2.7" strokeLinecap="round" strokeLinejoin="round">

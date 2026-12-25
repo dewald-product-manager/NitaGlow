@@ -12,8 +12,8 @@ import { EagerOnPhone } from '@/components/EagerOnPhone';
 
 export const metadata: Metadata = pageMeta({
   path: '/produce',
-  title: "Produce: lettuce, herbs and greens | Oribi",
-  description: "Washed, ready-to-eat pillow packs, fresh herbs, celery, leeks, spring onions and salad bowls, grown and packed in Namibia.",
+  title: "Produce: lettuce, herbs, celery, leeks and spring onions | Oribi",
+  description: "Lettuce, herbs, celery, leeks and spring onions, grown outside Okahandja. Washed, dried and packed on the farm. Ready to eat. Pack formats, the full range and where to buy ORIBI in Namibia.",
 });
 
 export default function Page() {
@@ -23,14 +23,18 @@ export default function Page() {
         photo="raft"
         label="Produce"
         title={<>Washed. Ready to eat. <em>Grown here.</em></>}
-        lede={<>More than 20 lines of lettuce, herbs and greens, harvested, washed and packed on the farm, and on a shelf 70&nbsp;km away instead of 1,600. Fresher when it arrives, and fresher for longer at home.</>}
+        lede={<>Lettuce, herbs, celery, leeks and spring onions. Washed, dried and packed on the farm. Ready to eat.</>}
+        actions={<><a className="btn btn-primary" href="#lines">The range and pack formats</a> <a className="btn btn-ghost" href="#where-to-buy">Where to buy</a></>}
       />
-      <section className="section">
+      <nav className="subnav" aria-label="On this page">
+        <div className="wrap"><a href="#range">In the greenhouse</a><a href="#heads">By the head</a><a href="#lines">Range and packs</a><a href="#where-to-buy">Where to buy</a></div>
+      </nav>
+      <section className="section" id="range">
         <div className="wrap">
           <div className="sec-label reveal">The range</div>
           <div className="p-head" style={{ marginBottom: "clamp(36px,5vw,56px)" }}>
-            <h2 className="reveal">Twenty lines, <em>one standard.</em></h2>
-            <p className="reveal">Lettuce, spinach, herbs and greens, each grown to the same specification, cut and packed on the farm, and kept cold all the way to the shelf.</p>
+            <h2 className="reveal">More than twenty lines, <em>one standard.</em></h2>
+            <p className="reveal">Lettuce, spinach, herbs and greens, each grown to the same specification, cut and packed on the farm, and kept cold to a shelf 70&nbsp;km away instead of 1,600.</p>
           </div>
           <div className="prod-grid" data-deck="" data-deck-label="The range in photographs">
             <figure className="photo a px reveal-img">
@@ -104,7 +108,7 @@ export default function Page() {
         </div>
       </section>
       <QuoteBand className="ph-hide" image="tex-herbs-dark.webp" aria-label="Fresh herbs" label="The range" quote="More than twenty lines, cut and packed a short drive from the shelf." by="Lettuce · spinach · herbs · greens · salad bowls" />
-      <section className="section lines-garden">
+      <section className="section lines-garden" id="lines">
         <EagerOnPhone selector=".rg-tile img, .varieties img" />
         <div className="wrap">
           <div className="sec-label reveal">The lines</div>
@@ -183,8 +187,8 @@ export default function Page() {
             <p className="muted reveal">The leaves last longer in your fridge. They are already washed and ready to open. And because the lettuce was cut a short drive from the store, it starts fresher than anything that crossed a border to get there.</p>
           </div>
           <div>
-            <div className="sec-label reveal">Where to buy</div>
-            <p className="lead reveal">Look for the ORIBI label at Freshmark Namibia, SPAR stores, Food Lover’s Market and Metro across Namibia.</p>
+            <div className="sec-label reveal" id="where-to-buy">Where to buy</div>
+            <p className="lead reveal">Look for the ORIBI label at Checkers, SPAR, Food Lover’s Market and Metro across Namibia.</p>
             <p className="muted reveal">Buying for a store or a kitchen? <Link href="/supply">Talk to our sales team.</Link></p>
           </div>
         </div>
@@ -205,7 +209,7 @@ export default function Page() {
           </div>
         </div>
       </section>
-      <CtaBand image="greenhouse-rows.webp" label="For buyers" title={<>Stock Oribi <em>in your store.</em></>} primary={{ href: "/supply", label: "Supply enquiry" }} secondary={{ href: "/contact?as=off-taker#enquiry", label: "Contact sales" }}>
+      <CtaBand image="greenhouse-rows.webp" label="For buyers" title={<>Stock Oribi <em>in your store.</em></>} primary={{ href: "/supply#order", label: "Supply enquiry" }} secondary={{ href: "/contact?as=off-taker#enquiry", label: "Contact sales" }}>
         Weekly programmes for retailers, wholesalers and kitchens, packed to your specification and delivered from 70 kilometres away.
       </CtaBand>
       <NextUp href="/supply" title="Supply: a local partner you can plan around" />

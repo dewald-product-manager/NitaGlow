@@ -10,8 +10,7 @@ const useRoute = () => `/${useSelectedLayoutSegments().join('/')}`;
 
 /** On phones and tablets the top bar names the page you are on, beside the logo, as an app's title bar does. */
 const titles: [string, string][] = [
-  ['/about', 'About'], ['/projects', 'Projects'], ['/market', 'Opportunity'], ['/investors', 'Investors'], ['/resources', 'Resources'],
-  ['/contact', 'Contact'], ['/flagship', 'The farm'], ['/produce', 'Produce'], ['/supply', 'For buyers'],
+  ['/flagship', 'The farm'], ['/produce', 'Produce'], ['/supply', 'Supply'], ['/about', 'About'], ['/contact', 'Contact'],
 ];
 
 export function PageTitle() {
@@ -20,11 +19,9 @@ export function PageTitle() {
   return hit ? <span className="hd-title" aria-hidden="true">{hit[1]}</span> : null;
 }
 
-/* pages that sit under another one: the farm's three pages under Projects, an article under Resources */
-const parents: [RegExp, string, string][] = [
-  [/^\/(flagship|produce|supply)(\/|$)/, '/projects', 'Projects'],
-  [/^\/resources\/.+/, '/resources', 'Resources'],
-];
+/* pages that sit under another one. The six pages are all at the top, so there are none today; when a second project is
+   real and the farm moves under a Projects page, add it here */
+const parents: [RegExp, string, string][] = [];
 
 /** The way back up, at the left of the phone's top bar, on pages that sit under another. */
 export function BackLink() {
@@ -37,7 +34,6 @@ export function BackLink() {
     contact form with "I am" already filled in where the page makes it clear. */
 export function HeaderCta() {
   const path = useRoute();
-  const href = path.startsWith('/investors') ? '/investors#enquiry-section'
-    : /^\/(produce|supply)/.test(path) ? '/contact?as=off-taker#enquiry' : '/contact#enquiry';
+  const href = /^\/(produce|supply)/.test(path) ? '/contact?as=off-taker#enquiry' : '/contact#enquiry';
   return <Link className="hd-cta" href={href}>Talk to us</Link>;
 }

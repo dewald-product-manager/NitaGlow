@@ -6,13 +6,6 @@ import { nav } from '@/lib/site';
 import { NavIcon, iconFor } from './NavIcon';
 import { BackLink, HeaderCta, PageTitle } from './PageTitle';
 
-/* home and the farm's own pages: in the phone menu only, the desktop bar stays with the six main places */
-const farm = [
-  { href: '/flagship', label: 'The Okahandja farm', icon: 'leaf' },
-  { href: '/produce', label: 'Our produce', icon: 'grow' },
-  { href: '/supply', label: 'For buyers', icon: 'truck' },
-] as const;
-
 export function Header() {
   return (
     <header className="site-header on-light tone-light" id="top">
@@ -46,16 +39,8 @@ export function Header() {
               <svg className="nav-go" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M10 7l5 5-5 5" /></svg>
             </Link>
           ))}
-          {farm.map((item) => (
-            <Link key={item.href} className="nav-farm" href={item.href} data-nav={item.href}>
-              <span className="nav-ico" aria-hidden="true">
-                <NavIcon name={item.icon} />
-              </span>
-              <span className="nav-label">{item.label}</span>
-            </Link>
-          ))}
-          <Link className="btn btn-primary" href="/investors#enquiry-section">
-            Start a conversation <Arrow />
+          <Link className="btn btn-primary" href="/contact#enquiry">
+            Get in touch <Arrow />
           </Link>
           <p className="nav-foot">
             <span>General enquiries</span>
