@@ -123,6 +123,13 @@ export default {
         return json(500, { code: 'error' });
       }
     }
-    return env.ASSETS.fetch(request);
+    /* only requests that match no file come this far. Build files and photographs are kept by the browser for a long time;
+       "not found" must not be, or someone who opens the site while a new version is still reaching Cloudflare's servers
+       would hold on to a missing stylesheet for a year */
+    const res = await env.ASSETS.fetch(request);
+    if (res.status !== 404) return res;
+    const miss = new Response(res.body, res);
+    miss.headers.set('Cache-Control', 'no-store');
+    return miss;
   },
 };

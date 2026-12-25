@@ -18,8 +18,10 @@
 .masthead h1 { margin: 0; font: 400 clamp(2.4rem, min(4.2vw, 7.4vh), 3.75rem)/1.06 var(--serif); letter-spacing: -0.02em; color: #fff; text-wrap: balance; }
 .masthead-home h1 { font-size: clamp(2.6rem, min(4.6vw, 8vh), 4.25rem); line-height: 1.04; }
 .masthead h1 em { font: inherit; font-style: italic; letter-spacing: inherit; }
-.masthead .mh-lede { margin: 0; max-width: 56ch; font: 400 1.0625rem/1.65 var(--font); color: rgba(255, 255, 255, 0.76); text-wrap: pretty; }
-.masthead .mh-note { margin: 12px 0 0; max-width: 60ch; font: 400 0.8125rem/1.55 var(--font); color: rgba(255, 255, 255, 0.56); }
+/* widths in rem, not ch: these lines are still arriving when the font loads, and a width in ch would stay at whichever font came first */
+.masthead .mh-lede { margin: 0; max-width: 36rem; font: 400 1.0625rem/1.65 var(--font); color: rgba(255, 255, 255, 0.76); text-wrap: pretty; }
+@media (min-width: 861px) { .masthead .mh-lede { text-wrap: balance; } } /* no short last line */
+.masthead .mh-note { margin: 12px 0 0; max-width: 31rem; font: 400 0.8125rem/1.55 var(--font); color: rgba(255, 255, 255, 0.56); }
 .masthead .mh-note span + span::before { content: "·"; margin-inline: 0.6em; }
 .mh-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(24px, 3.4vh, 32px); }
 
