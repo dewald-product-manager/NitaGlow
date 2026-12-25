@@ -1,0 +1,233 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Suspense } from "react";
+import { notFound } from "next/navigation";
+import { BuyBox } from "@/components/add-to-cart";
+import { ProductImage } from "@/components/product-image";
+import { ProductGrid } from "@/components/product-card";
+import { WarnIcon } from "@/components/icons";
+import { familyOf, getProduct, PRODUCTS, rangeOf, relatedProducts, summary } from "@/lib/catalog";
+import { displayName } from "@/lib/catalog-lite";
+import { money } from "@/lib/money";
+import { SPF_SHADES } from "@/data/ranges";
+import { regimeChip, regimesUsing } from "@/data/regimes";
+import { SITE } from "@/data/site";
+
+export function generateStaticParams() {
+  return PRODUCTS.map((p) => ({ slug: p.slug }));
+}
+
+export async function generateMetadata({ params }: PageProps<"/product/[slug]">): Promise<Metadata> {
+  const { slug } = await params;
+  const p = getProduct(slug);
+  if (!p) return {};
+  const title = `${p.name}${p.size ? ` ${p.size}` : ""}`;
+  return {
+    title,
+    description: `${summary(p, 150)} ${money(p.price)}. Delivered across South Africa.`,
+    alternates: { canonical: `/product/${p.slug}` },
+    openGraph: { title, images: [{ url: p.image, alt: p.imageAlt }] },
+  };
+}
+
+const SECTIONS = [
+  ["benefits", "Benefits"],
+  ["howToUse", "How to use"],
+  ["ingredients", "Ingredients"],
+  ["sideEffects", "Side effects"],
+] as const;
+
+export default function ProductPage({ params }: PageProps<"/product/[slug]">) {
+  return (
+    <Suspense fallback={<ProductSkeleton />}>
+      <ProductView params={params} />
+    </Suspense>
+  );
+}
+
+function ProductSkeleton() {
+  return (
+    <div className="container-x grid animate-pulse gap-10 pb-16 pt-12 lg:grid-cols-12 lg:gap-16" aria-busy="true" aria-label="Loading product">
+      <div className="aspect-square rounded-tile bg-paper lg:col-span-7" />
+      <div className="space-y-4 lg:col-span-5">
+        <div className="h-7 w-40 rounded-full bg-mist" />
+        <div className="h-14 w-4/5 rounded bg-mist" />
+        <div className="h-10 w-32 rounded bg-mist" />
+        <div className="h-12 w-full rounded-full bg-mist" />
+      </div>
+    </div>
+  );
+}
+
+async function ProductView({ params }: { params: PageProps<"/product/[slug]">["params"] }) {
+  const { slug } = await params;
+  const p = getProduct(slug);
+  if (!p) notFound();
+
+  const range = rangeOf(p);
+  const family = familyOf(p.slug);
+  const regimes = regimesUsing(p.slug);
+  const related = relatedProducts(p);
+  const isSupplement = p.range === "supplements";
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: p.name,
+    sku: p.sku,
+    image: `${SITE.url}${p.image}`,
+    description: summary(p, 300),
+    brand: { "@type": "Brand", name: "Vivanté" },
+    offers: {
+      "@type": "Offer",
+      priceCurrency: "ZAR",
+      price: (p.price / 100).toFixed(2),
+      availability: p.inStock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+      url: `${SITE.url}/product/${p.slug}`,
+      seller: { "@type": "Organization", name: "NitaGlow" },
+    },
+  };
+
+  return (
+    <div style={{ ["--swatch" as string]: range.color }}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+
+      <nav aria-label="Breadcrumb" className="container-x pt-6 text-sm text-muted">
+        <ol className="flex flex-wrap items-center gap-2">
+          <li><Link href="/shop" className="hover:text-ink">Shop</Link></li>
+          <li aria-hidden>/</li>
+          <li><Link href={`/${range.slug}`} className="hover:text-ink">{range.name}</Link></li>
+          <li aria-hidden>/</li>
+          <li aria-current="page" className="text-ink">{displayName(p)}</li>
+        </ol>
+      </nav>
+
+      <div className="container-x grid gap-10 pb-16 pt-6 lg:grid-cols-12 lg:gap-16 lg:pb-24">
+        {/* Image */}
+        <div className="lg:col-span-7">
+          <div className="lg:sticky lg:top-24">
+            <ProductImage src={p.image} alt={p.imageAlt} preload quality={90} sizes="(min-width: 1024px) 55vw, 100vw" className="rounded-tile" />
+          </div>
+        </div>
+
+        {/* Details */}
+        <div className="lg:col-span-5">
+          <Link
+            href={`/${range.slug}`}
+            className="inline-flex items-center gap-2 rounded-full py-1 pl-1 pr-3 text-sm font-semibold"
+            style={{ background: `color-mix(in srgb, ${range.color} 12%, white)` }}
+          >
+            <span aria-hidden className="size-4 rounded-full" style={{ background: range.color }} />
+            Vivanté {range.name}
+          </Link>
+          <h1 className="display mt-4 text-[clamp(2.25rem,4.2vw,3.5rem)]">{p.name.replace(/^Vivanté\s+/, "")}</h1>
+          <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-ink-soft">
+            {p.size && <span>{p.size}</span>}
+            {p.highlight && <span>{p.highlight}</span>}
+            <span className="text-muted">SKU {p.sku}</span>
+          </p>
+          <p className="display mt-6 text-3xl tabular-nums">{money(p.price)}</p>
+
+          {family && (
+            <fieldset className="mt-8">
+              <legend className="text-sm font-semibold">
+                {family.kind}: <span className="font-normal text-ink-soft">{family.names[family.slugs.indexOf(p.slug)]}</span>
+              </legend>
+              <ul className="mt-3 flex flex-wrap gap-2">
+                {family.slugs.map((s, i) => {
+                  const current = s === p.slug;
+                  const shade = SPF_SHADES[s];
+                  return (
+                    <li key={s}>
+                      <Link
+                        href={`/product/${s}`}
+                        aria-current={current ? "true" : undefined}
+                        className={`flex h-11 items-center gap-2 rounded-full border px-4 text-sm font-medium transition-colors ${
+                          current ? "border-ink bg-ink text-white" : "border-line bg-paper hover:border-ink"
+                        }`}
+                      >
+                        {shade && <span aria-hidden className="size-4 rounded-full ring-1 ring-black/15" style={{ background: shade }} />}
+                        {family.names[i]}
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </fieldset>
+          )}
+
+          <div className="mt-8">
+            <BuyBox slug={p.slug} inStock={p.inStock} />
+          </div>
+
+          <ul className="mt-6 grid gap-2 border-y border-line py-5 text-sm text-ink-soft">
+            <li>Delivered by courier anywhere in South Africa.</li>
+            <li>Pay by card, Instant EFT (PayFast) or direct bank transfer.</li>
+            <li>
+              Not sure it&apos;s right for you?{" "}
+              <a href={`${SITE.whatsapp}?text=${encodeURIComponent(`Hi NitaGlow, is ${p.name} right for my skin?`)}`} target="_blank" rel="noopener noreferrer" className="font-semibold text-ink underline underline-offset-4 hover:text-cobalt">
+                Ask us on WhatsApp
+              </a>
+            </li>
+          </ul>
+
+          {p.cautions.length > 0 && (
+            <div className="mt-6 flex gap-3 rounded-tile border border-[#e7c9a3] bg-[#fdf6ec] p-4 text-sm text-[#5b3d17]" role="note">
+              <WarnIcon className="mt-0.5 shrink-0" />
+              <div className="space-y-1">
+                {p.cautions.map((c) => (
+                  <p key={c}>{c}</p>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {p.overview && <div className="prose-copy mt-8" dangerouslySetInnerHTML={{ __html: p.overview }} />}
+
+          <div className="mt-8 border-t border-line">
+            {SECTIONS.filter(([k]) => p[k]).map(([k, label], i) => (
+              <details key={k} className="group border-b border-line" open={i === 0 && !p.overview}>
+                <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 font-semibold [&::-webkit-details-marker]:hidden">
+                  {isSupplement && k === "howToUse" ? "Directions for use" : label}
+                  <span aria-hidden className="relative size-4">
+                    <span className="absolute inset-x-0 top-1/2 h-px bg-current" />
+                    <span className="absolute inset-y-0 left-1/2 w-px bg-current transition-transform duration-200 group-open:scale-y-0" />
+                  </span>
+                </summary>
+                <div className="prose-copy pb-6 text-[0.98rem]" dangerouslySetInnerHTML={{ __html: p[k] }} />
+              </details>
+            ))}
+          </div>
+
+          {regimes.length > 0 && (
+            <div className="mt-10">
+              <h2 className="font-semibold">Part of these routines</h2>
+              <ul className="mt-3 flex flex-wrap gap-2">
+                {regimes.map((r) => (
+                  <li key={r.id}>
+                    <Link href={`/skin-concerns?routine=${r.id}`} className="inline-flex h-10 items-center rounded-full border border-line bg-paper px-4 text-sm hover:border-ink">
+                      {r.concern}, {regimeChip(r).toLowerCase()}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      </div>
+
+      {related.length > 0 && (
+        <section aria-labelledby="related-heading" className="border-t border-line bg-paper">
+          <div className="container-x py-16">
+            <h2 id="related-heading" className="display text-[clamp(1.75rem,3vw,2.5rem)]">
+              {p.range === "vivante-tinted-spf" ? "Pair with a Precision serum" : related.every((r) => r.range === p.range) ? `More from ${range.name}` : "You may also need"}
+            </h2>
+            <div className="mt-8">
+              <ProductGrid products={related} />
+            </div>
+          </div>
+        </section>
+      )}
+    </div>
+  );
+}

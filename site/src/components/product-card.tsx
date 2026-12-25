@@ -1,0 +1,54 @@
+import Link from "next/link";
+import { money } from "@/lib/money";
+import { displayName } from "@/lib/catalog-lite";
+import type { LiteProduct as Product } from "@/lib/catalog-lite";
+import { SPF_SHADES } from "@/data/ranges";
+import { ProductImage } from "./product-image";
+import { RangeSwatch } from "./range-swatch";
+import { AddToCartButton } from "./add-to-cart";
+
+export function ProductCard({ product, preload = false }: { product: Product; preload?: boolean }) {
+  const shade = SPF_SHADES[product.slug];
+  return (
+    <article className="group relative flex flex-col">
+      <Link href={`/product/${product.slug}`} className="block overflow-hidden rounded-tile outline-offset-4">
+        <ProductImage
+          src={product.image}
+          alt={product.imageAlt}
+          sizes="(min-width: 1280px) 22vw, (min-width: 768px) 30vw, 46vw"
+          preload={preload}
+          className="transition-transform duration-500 ease-[var(--ease-out-soft)] group-hover:scale-[1.02]"
+        />
+        <span className="sr-only">{product.name}</span>
+      </Link>
+      <div className="mt-3 flex items-start gap-3">
+        <div className="min-w-0 flex-1">
+          <RangeSwatch range={product.range} />
+          <h3 className="mt-1 text-[0.98rem] font-semibold leading-snug text-balance">
+            <Link href={`/product/${product.slug}`} className="hover:text-cobalt">
+              {displayName(product)}
+            </Link>
+          </h3>
+          <p className="mt-1 flex items-center gap-2 text-sm text-muted">
+            {shade && <span aria-hidden className="size-3 rounded-full ring-1 ring-black/10" style={{ background: shade }} />}
+            <span className="font-semibold text-ink tabular-nums">{money(product.price)}</span>
+            {product.size && <span>{product.size}</span>}
+          </p>
+        </div>
+        <AddToCartButton slug={product.slug} inStock={product.inStock} compact label={`Add ${displayName(product)} to cart`} className="mt-1 shrink-0" />
+      </div>
+    </article>
+  );
+}
+
+export function ProductGrid({ products, preloadFirst = 0 }: { products: Product[]; preloadFirst?: number }) {
+  return (
+    <ul className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 md:gap-x-6 xl:grid-cols-4">
+      {products.map((p, i) => (
+        <li key={p.slug}>
+          <ProductCard product={p} preload={i < preloadFirst} />
+        </li>
+      ))}
+    </ul>
+  );
+}

@@ -1,0 +1,245 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useEffect, useRef, useState, useTransition } from "react";
+import { useCart } from "@/lib/cart";
+import { money } from "@/lib/money";
+import { shortName } from "@/lib/catalog-lite";
+import { useBrowserValue } from "@/lib/use-browser-value";
+import { PAYMENT_METHODS, SHIPPING } from "@/data/site";
+import { placeOrder, type CheckoutInput } from "./actions";
+
+type Errors = Record<string, string>;
+
+export const LAST_ORDER_KEY = "nitaglow-last-order";
+
+export function CheckoutForm() {
+  const { items, subtotal, ready, clear } = useCart();
+  const router = useRouter();
+  const [errors, setErrors] = useState<Errors>({});
+  const [message, setMessage] = useState<string | null>(null);
+  const cancelled = useBrowserValue(() => new URLSearchParams(window.location.search).has("cancelled"), false);
+  const [payment, setPayment] = useState<CheckoutInput["paymentMethod"]>("payfast");
+  const [pending, startTransition] = useTransition();
+  const [payfast, setPayfast] = useState<{ action: string; fields: [string, string][] } | null>(null);
+  const payfastRef = useRef<HTMLFormElement>(null);
+  const shipping = SHIPPING.methods[0];
+
+  useEffect(() => {
+    if (payfast) payfastRef.current?.submit();
+  }, [payfast]);
+
+  if (!ready) return <div className="mt-10 h-96 animate-pulse rounded-tile bg-paper" aria-busy="true" aria-label="Loading checkout" />;
+
+  if (items.length === 0 && !pending && !payfast) {
+    return (
+      <div className="mt-10 max-w-xl">
+        <p className="display text-2xl">Your cart is empty.</p>
+        <p className="mt-2 text-ink-soft">Add products to your cart, then come back here to check out.</p>
+        <div className="mt-6 flex gap-3">
+          <Link href="/shop" className="btn btn-primary">Shop all products</Link>
+          <Link href="/skin-concerns" className="btn btn-secondary">Find your routine</Link>
+        </div>
+      </div>
+    );
+  }
+
+  const clearError = (name: string) => {
+    if (errors[name]) setErrors((prev) => Object.fromEntries(Object.entries(prev).filter(([k]) => k !== name)));
+  };
+
+  const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const fd = new FormData(e.currentTarget);
+    const v = (k: string) => (fd.get(k) ?? "").toString();
+    const input: CheckoutInput = {
+      lines: items.map((i) => ({ slug: i.slug, qty: i.qty })),
+      customer: { firstName: v("firstName"), lastName: v("lastName"), email: v("email"), phone: v("phone") },
+      shipping: { address1: v("address1"), address2: v("address2"), suburb: v("suburb"), city: v("city"), province: v("province"), postalCode: v("postalCode"), method: shipping.id },
+      notes: v("notes"),
+      paymentMethod: payment,
+      acceptTerms: fd.get("acceptTerms") === "on",
+    };
+    setMessage(null);
+    startTransition(async () => {
+      const res = await placeOrder(input);
+      if (!res.ok) {
+        setErrors(res.errors);
+        setMessage(res.message);
+        const first = Object.keys(res.errors)[0];
+        if (first) document.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
+        return;
+      }
+      sessionStorage.setItem(
+        LAST_ORDER_KEY,
+        JSON.stringify({ id: res.orderId, total: res.total, method: payment, email: input.customer.email, firstName: input.customer.firstName, items: items.map((i) => ({ name: i.product.name, qty: i.qty, lineTotal: i.lineTotal })) }),
+      );
+      if (res.payfast) {
+        setPayfast(res.payfast);
+      } else {
+        clear();
+        router.push(`/checkout/complete?order=${res.orderId}`);
+      }
+    });
+  };
+
+  return (
+    <>
+      {cancelled && (
+        <p className="mt-6 rounded-tile border border-line bg-paper p-4 text-sm" role="status">
+          Payment was cancelled, and you haven&apos;t been charged. Your cart is saved. Choose a payment method below to try again.
+        </p>
+      )}
+      <form onSubmit={onSubmit} noValidate className="mt-8 grid gap-10 lg:grid-cols-12 lg:gap-16">
+        <div className="grid content-start gap-10 lg:col-span-7">
+          <Section title="Contact details">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Field name="firstName" label="First name" autoComplete="given-name" errors={errors} onClear={clearError} />
+              <Field name="lastName" label="Last name" autoComplete="family-name" errors={errors} onClear={clearError} />
+              <Field name="email" label="Email" type="email" autoComplete="email" hint="We'll send your order confirmation here." errors={errors} onClear={clearError} />
+              <Field name="phone" label="Mobile number" type="tel" autoComplete="tel" hint="For delivery updates from the courier." errors={errors} onClear={clearError} />
+            </div>
+          </Section>
+
+          <Section title="Delivery address">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Field name="address1" label="Street address" autoComplete="address-line1" className="sm:col-span-2" errors={errors} onClear={clearError} />
+              <Field name="address2" label="Apartment, complex or business (optional)" autoComplete="address-line2" className="sm:col-span-2" errors={errors} onClear={clearError} />
+              <Field name="suburb" label="Suburb (optional)" autoComplete="address-level3" errors={errors} onClear={clearError} />
+              <Field name="city" label="Town or city" autoComplete="address-level2" errors={errors} onClear={clearError} />
+              <div>
+                <label htmlFor="province" className="mb-1.5 block text-sm font-medium">Province</label>
+                <select id="province" name="province" defaultValue="" autoComplete="address-level1" className="field" aria-invalid={!!errors.province} aria-describedby={errors.province ? "province-error" : undefined} onChange={() => clearError("province")}>
+                  <option value="" disabled>Choose a province</option>
+                  {SHIPPING.provinces.map(([code, name]) => (
+                    <option key={code} value={code}>{name}</option>
+                  ))}
+                </select>
+                {errors.province && <p id="province-error" className="mt-1.5 text-sm text-alert">{errors.province}</p>}
+              </div>
+              <Field name="postalCode" label="Postal code" inputMode="numeric" autoComplete="postal-code" maxLength={4} errors={errors} onClear={clearError} />
+            </div>
+            <div className="mt-5 flex items-start justify-between gap-4 rounded-tile border border-ink bg-paper p-4">
+              <div>
+                <p className="font-semibold">{shipping.label}</p>
+                <p className="mt-0.5 text-sm text-ink-soft">{shipping.detail}</p>
+              </div>
+              <span className="font-semibold">{shipping.price === 0 ? "Free" : money(shipping.price)}</span>
+            </div>
+          </Section>
+
+          <Section title="Payment">
+            <fieldset>
+              <legend className="sr-only">Payment method</legend>
+              <div className="grid gap-3">
+                {PAYMENT_METHODS.map((m) => (
+                  <label key={m.id} className={`flex cursor-pointer gap-4 rounded-tile border bg-paper p-4 transition-colors ${payment === m.id ? "border-ink" : "border-line hover:border-muted"}`}>
+                    <input type="radio" name="paymentMethod" value={m.id} checked={payment === m.id} onChange={() => setPayment(m.id)} className="mt-1 size-5 accent-[var(--color-ink)]" />
+                    <span>
+                      <span className="block font-semibold">{m.label}</span>
+                      <span className="mt-0.5 block text-sm text-ink-soft">{m.detail}</span>
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          </Section>
+
+          <Section title="Order notes (optional)">
+            <label htmlFor="notes" className="sr-only">Order notes</label>
+            <textarea id="notes" name="notes" rows={3} className="field" placeholder="Delivery instructions, or anything we should know about your skin." />
+          </Section>
+        </div>
+
+        {/* Summary */}
+        <aside className="lg:col-span-5" aria-labelledby="summary-heading">
+          <div className="rounded-tile bg-paper p-6 lg:sticky lg:top-24">
+            <h2 id="summary-heading" className="text-lg font-semibold">Order summary</h2>
+            <ul className="mt-4 divide-y divide-line">
+              {items.map((i) => (
+                <li key={i.slug} className="flex items-center gap-4 py-3">
+                  <span className="relative size-14 shrink-0 overflow-hidden rounded-tile border border-line">
+                    <Image src={i.product.image} alt="" fill sizes="56px" className="object-contain p-1" />
+                    <span className="absolute -right-0 -top-0 grid size-5 place-items-center rounded-bl-md bg-ink text-[0.7rem] font-semibold text-white">{i.qty}</span>
+                  </span>
+                  <span className="flex-1 text-sm font-medium leading-snug">{shortName(i.product.name)}</span>
+                  <span className="text-sm font-semibold tabular-nums">{money(i.lineTotal)}</span>
+                </li>
+              ))}
+            </ul>
+            <dl className="mt-4 grid gap-2 border-t border-line pt-4 text-sm">
+              <div className="flex justify-between"><dt className="text-ink-soft">Subtotal</dt><dd className="tabular-nums">{money(subtotal)}</dd></div>
+              <div className="flex justify-between"><dt className="text-ink-soft">Delivery</dt><dd>{shipping.price === 0 ? "Free" : money(shipping.price)}</dd></div>
+              <div className="mt-2 flex items-baseline justify-between border-t border-line pt-3">
+                <dt className="font-semibold">Total</dt>
+                <dd className="display text-2xl tabular-nums">{money(subtotal + shipping.price)}</dd>
+              </div>
+            </dl>
+
+            <label className="mt-6 flex cursor-pointer items-start gap-3 text-sm">
+              <input type="checkbox" name="acceptTerms" className="mt-0.5 size-5 shrink-0 accent-[var(--color-ink)]" aria-invalid={!!errors.acceptTerms} aria-describedby={errors.acceptTerms ? "acceptTerms-error" : undefined} onChange={() => clearError("acceptTerms")} />
+              <span>I&apos;ve read the cautions on each product page, including pregnancy warnings for vitamin A products, and the delivery terms.</span>
+            </label>
+            {errors.acceptTerms && <p id="acceptTerms-error" className="mt-1.5 text-sm text-alert">{errors.acceptTerms}</p>}
+
+            {message && (
+              <p className="mt-4 rounded-tile bg-[#fbeceb] p-3 text-sm text-alert" role="alert">
+                {message}
+              </p>
+            )}
+
+            <button type="submit" disabled={pending || !!payfast} className="btn btn-primary mt-5 w-full">
+              {payfast ? "Taking you to PayFast…" : pending ? "Placing your order…" : payment === "payfast" ? `Pay ${money(subtotal + shipping.price)}` : "Place order"}
+            </button>
+            <p className="mt-3 text-center text-xs text-muted">
+              {payment === "payfast" ? "You'll finish paying on PayFast's secure page." : "We'll email our banking details with your order number."}
+            </p>
+          </div>
+        </aside>
+      </form>
+
+      {payfast && (
+        <form ref={payfastRef} action={payfast.action} method="post" className="hidden">
+          {payfast.fields.map(([k, v]) => (
+            <input key={k} type="hidden" name={k} value={v} />
+          ))}
+        </form>
+      )}
+    </>
+  );
+}
+
+function Section({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <section>
+      <h2 className="mb-4 text-lg font-semibold">{title}</h2>
+      {children}
+    </section>
+  );
+}
+
+function Field({
+  name,
+  label,
+  hint,
+  errors,
+  onClear,
+  className = "",
+  ...rest
+}: { name: string; label: string; hint?: string; errors: Errors; onClear: (n: string) => void; className?: string } & React.InputHTMLAttributes<HTMLInputElement>) {
+  const err = errors[name];
+  const describedBy = [err && `${name}-error`, hint && `${name}-hint`].filter(Boolean).join(" ") || undefined;
+  return (
+    <div className={className}>
+      <label htmlFor={name} className="mb-1.5 block text-sm font-medium">{label}</label>
+      <input id={name} name={name} className="field" aria-invalid={!!err} aria-describedby={describedBy} onInput={() => onClear(name)} {...rest} />
+      {err ? (
+        <p id={`${name}-error`} className="mt-1.5 text-sm text-alert">{err}</p>
+      ) : (
+        hint && <p id={`${name}-hint`} className="mt-1.5 text-xs text-muted">{hint}</p>
+      )}
+    </div>
+  );
+}
