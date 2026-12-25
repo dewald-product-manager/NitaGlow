@@ -50,7 +50,7 @@ export default function Page() {
               <div className="pc-head"><span className="ico-chip"><Icon name="clock" /></span><span className="k">Quality</span></div>
               <div className="pc-metric">1,600&nbsp;km<small>Johannesburg to Windhoek</small></div>
               <h3>Days lost on the way</h3>
-              <p>A lettuce pillow pack used to travel about 1,600 km to a Windhoek shelf, giving up days of shelf life in transit.</p>
+              <p>A lettuce pillow pack used to travel about 1,600&nbsp;km to a Windhoek shelf, giving up days of shelf life in transit.</p>
             </div>
             <div className="card pcard reveal" style={{ "--d": ".16s" }}>
               <div className="pc-head"><span className="ico-chip"><Icon name="link" /></span><span className="k">Dependence</span></div>

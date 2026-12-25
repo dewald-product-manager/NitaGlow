@@ -22,7 +22,8 @@
 .masthead .mh-lede { margin: 0; max-width: 36rem; font: 400 1.0625rem/1.65 var(--font); color: rgba(255, 255, 255, 0.76); text-wrap: pretty; }
 @media (min-width: 861px) { .masthead .mh-lede { text-wrap: balance; } } /* no short last line */
 .masthead .mh-note { margin: 12px 0 0; max-width: 31rem; font: 400 0.8125rem/1.55 var(--font); color: rgba(255, 255, 255, 0.56); text-wrap: balance; }
-.masthead .mh-note span + span::before { content: "·"; margin-inline: 0.6em; }
+.masthead .mh-note span { display: inline-block; } /* a line may end after the dot, never inside a date */
+.masthead .mh-note span:not(:last-child)::after { content: "·"; margin-inline: 0.6em; }
 .mh-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(24px, 3.4vh, 32px); }
 
 .mh-photo { position: relative; border-radius: var(--r-img, 16px); overflow: hidden; background: #171717; }

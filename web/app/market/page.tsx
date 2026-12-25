@@ -24,7 +24,7 @@ export default function Page() {
         photo="shelf"
         label="The opportunity"
         title={<>Namibia imports food <em>it could grow and process.</em></>}
-        lede="Sub-Saharan Africa imported US$62.8 billion of food in 2024. In Namibia the gaps can be named one category at a time, and each one points at a possible project."
+        lede="Sub-Saharan Africa imported US$62.8&nbsp;billion of food in 2024. In Namibia the gaps can be named one category at a time, and each one points at a possible project."
         note="FAO Food Outlook, reported by Food Business MEA, 20 Nov 2025"
         actions={<><a className="btn btn-primary" href="#open">See the open gaps <Arrow /></a> <Link className="btn btn-ghost" href="/projects">See the projects</Link></>}
       />
@@ -38,12 +38,12 @@ export default function Page() {
           <div>
             <div className="sec-label reveal">The gap already closed</div>
             <h2 className="reveal">Fresh leaf: <em>grown at home.</em></h2>
-            <p className="lead reveal">Most of Namibia’s lettuce and herbs came by road from South Africa. Since late 2023 the Okahandja farm has supplied Namibian retailers from 70 km outside Windhoek.</p>
+            <p className="lead reveal">Most of Namibia’s lettuce and herbs came by road from South Africa. Since late 2023 the Okahandja farm has supplied Namibian retailers from 70&nbsp;km outside Windhoek.</p>
             <p className="muted reveal">We estimate fancy lettuce in Namibia now costs 30 to 50% less than it did before we entered the market, and quality rose as the price fell. That is what closing one gap looks like.</p>
             <p className="reveal" style={{ marginTop: "24px" }}><Link className="clink" href="/flagship"><span>See the Okahandja farm</span><Arrow /></Link></p>
           </div>
           <figure className="photo tall ri">
-            <img src={asset("/assets/img/variety-mint-basil-top.webp")} sizes="100vw" alt="Raft beds of green and red lettuce under the greenhouse roof" loading="lazy" />
+            <img src={asset("/assets/img/cos-roots.webp")} srcSet={`${asset("/assets/img/cos-roots-900.webp")} 540w, ${asset("/assets/img/cos-roots.webp")} 900w`} sizes="(max-width: 860px) 100vw, 550px" alt="Cos lettuce lifted from the raft, white roots grown in water" loading="lazy" decoding="async" style={{ objectPosition: "50% 38%" }} />
             <figcaption>Lettuce on the raft beds at Okahandja</figcaption>
           </figure>
         </div>
@@ -158,7 +158,7 @@ export default function Page() {
                   <span className="gx-k"><Icon name="globe" />The region</span>
                   <span className="gx-fig" aria-hidden="true"><span className="gx-fig-t"><b>US$2.1bn</b>regional investment cases</span></span>
                   <h3>About <span className="gx-v">US$2.1 billion</span> of regional agri-food investment cases</h3>
-                  <p>Presented by the SADC Secretariat and the FAO in October 2025, across irrigation, mechanisation, agro-processing and trade. They are investment cases, not committed funds.</p>
+                  <p>Presented by the SADC Secretariat and the FAO in October&nbsp;2025, across irrigation, mechanisation, agro-processing and trade. They are investment cases, not committed funds.</p>
                   <span className="src">SADC Secretariat and FAO, October 2025</span>
                 </li>
               </ol>
@@ -173,7 +173,7 @@ export default function Page() {
           <div className="p-head">
             <h2 className="reveal">The same gaps, <em>across Southern Africa.</em></h2>
             <div>
-            <p className="muted reveal" style={{ "--d": ".08s" }}>In October 2025 the SADC Secretariat and the FAO presented about US$2.1 billion of regional agri-food investment cases, covering irrigation, mechanisation, agro-processing and trade. They are investment cases rather than committed funds, but they show the region organising around the same gaps.</p>
+            <p className="muted reveal" style={{ "--d": ".08s" }}>In October&nbsp;2025 the SADC Secretariat and the FAO presented about US$2.1&nbsp;billion of regional agri-food investment cases, covering irrigation, mechanisation, agro-processing and trade. They are investment cases rather than committed funds, but they show the region organising around the same gaps.</p>
             <p className="src">SADC Secretariat and FAO, Hand-in-Hand Investment Forum, Rome, 15 Oct 2025</p>
             </div>
           </div>

@@ -98,6 +98,7 @@
 
   /* ---- 5 notes: field names, dates, captions, sources. Sentence case, quiet ------------------------------------ */
   main :where(.pp-sub, .pk-cols b, .tl-lab > small, .tl-name > small, .tl-cap, .tl-today em, .ledger caption, .ledger th, .pl-tstat, .pl-steps li > small, .ne-steps small, .shl-by > p, .jf2-head > span, .pc-metric > small, .rg-src > span, .rg-more > span, .sc-lines dt, .loc .meta, .prl-meta, .prl-meta i, .dm-land, .band .by, .pp2-role, .jf2-axis u, .rg-ticks em, .hot > span, .note, .src, .pk-nda, .pj-src, .ind-src, .ind-fig > small, .ind-key, .sh-note, .jr-src, .article-sources .note, .rg-pack, .tl-key > li, .gx-num > span, .kv, .fac-spec, .jr-meta, .jf-arrow > i, .jf-return > span, .ref-pub, .ref-pub > i, .opr-sub, .jr-src > i, .tl-when) { font: 400 var(--t-note)/1.5 var(--font) !important; font-style: normal !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--c-quiet) !important; }
+  main :where(.src, .pj-src, .ind-src, .rb-src) { text-wrap: balance !important; } /* so that a date is not left on two lines */
   main .pcar .pp-h em { white-space: nowrap; }
   main .pcar .pp-k { align-items: baseline !important; }
   main .pk-cols b { display: block !important; margin-bottom: 4px !important; }
@@ -211,6 +212,8 @@
   .ft .flogo { display: inline-block !important; margin: 0 0 28px !important; line-height: 0 !important; }
   .ft .flogo .logo { display: block !important; width: auto !important; height: clamp(32px, 2.8vw, 40px) !important; shape-rendering: geometricPrecision; }
   .ft .flogo:focus-visible { outline: 2px solid #fff !important; outline-offset: 6px !important; }
+  /* the usual phone widths: a little more for the second column, so "Namibian Agronomic Board." stays on one line */
+  @media (min-width: 386px) and (max-width: 430px) { .site-footer .ft-grid { grid-template-columns: minmax(0, 163fr) minmax(0, 174fr) !important; column-gap: 14px !important; } }
   .ft .ft-brand > p { font: 400 1.5rem/1.35 var(--serif) !important; letter-spacing: -0.005em !important; color: rgba(255, 255, 255, 0.9) !important; text-wrap: balance; }
 
   /* ---- 14 people ------------------------------------------------------------------------------------------------ */

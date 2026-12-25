@@ -136,7 +136,7 @@ export default function Page() {
             <ol data-deck="" data-deck-label="Timeline">
               {([
                 ['truck', 'Late 2023', 'Market entry', <>Oribi begins supplying Namibian retailers.</>],
-                ['market', '2025', 'Run on data', <>Production tracking begins in April 2025 across all six systems.</>],
+                ['market', '2025', 'Run on data', <>Production tracking begins in April&nbsp;2025 across all six systems.</>],
                 ['check', '2026', 'Phase 1B', <>The aquaponic growing area doubles; net house, seedling house and expanded packhouse added.</>],
                 ['grow', 'Next', 'The next project', <>Potato processing and fish feed production are in development. <Link href="/projects">See the projects.</Link></>],
               ] as const).map(([ico, when, title, text], i) => (
