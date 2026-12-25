@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { RANGES } from "@/data/ranges";
 import { NAV } from "@/data/site";
 import { useCart } from "@/lib/cart";
@@ -126,10 +127,12 @@ export function Header() {
       </div>
 
       {/* Mobile menu */}
-      {mobileOpen && (
+      {/* Portalled: the header's backdrop-filter would otherwise trap this fixed sheet inside it */}
+      {mobileOpen &&
+        createPortal(
         <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Menu">
-          <div className="absolute inset-0 bg-ink/40" onClick={() => setMobileOpen(false)} />
-          <div className="absolute inset-y-0 left-0 flex w-[min(24rem,88vw)] flex-col overflow-y-auto bg-porcelain">
+          <div className="sheet-fade absolute inset-0 bg-ink/40" onClick={() => setMobileOpen(false)} />
+          <div className="sheet-left absolute inset-y-0 left-0 flex w-[min(24rem,88vw)] flex-col overflow-y-auto overscroll-contain bg-porcelain pb-[env(safe-area-inset-bottom)] pt-[env(safe-area-inset-top)]">
             <div className="flex h-[4.5rem] items-center justify-between px-5">
               <Logo className="h-10" />
               <button type="button" className="grid size-11 place-items-center" aria-label="Close menu" onClick={() => setMobileOpen(false)}>
@@ -162,7 +165,9 @@ export function Header() {
             </nav>
           </div>
         </div>
-      )}
+      ,
+          document.body,
+        )}
     </header>
   );
 }

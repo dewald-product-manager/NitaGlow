@@ -156,8 +156,8 @@ export function StickyBuyBar({ slug, name, price, inStock }: { slug: string; nam
     <div
       aria-hidden={!show}
       inert={!show}
-      className={`fixed inset-x-0 bottom-0 z-40 border-t border-line bg-porcelain/95 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur-md transition-transform duration-[var(--duration-drawer)] ease-[var(--ease-settle)] lg:hidden ${
-        show ? "translate-y-0" : "translate-y-full"
+      className={`fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom,0px))] z-30 border-t border-line bg-porcelain/95 px-4 py-3 backdrop-blur-md transition-[transform,opacity] duration-[var(--duration-drawer)] ease-[var(--ease-settle)] lg:hidden ${
+        show ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-[calc(100%+5rem)] opacity-0"
       }`}
     >
       <div className="flex items-center gap-3">

@@ -64,7 +64,26 @@
     background: var(--color-porcelain);
     color: var(--color-ink);
     -webkit-text-size-adjust: 100%;
+    /* No grey flash on tap: every control has its own :active state instead */
+    -webkit-tap-highlight-color: transparent;
     scroll-padding-top: 6rem;
+  }
+  /* Fire taps immediately (no double-tap-zoom wait) */
+  a,
+  button,
+  summary,
+  label,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+  /* Controls aren't content: long-press shouldn't select their labels */
+  button,
+  summary,
+  [role="button"],
+  .btn {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
   }
   body {
     font-family: var(--font-sans);
@@ -291,6 +310,11 @@
     font-weight: 600;
   }
 
+  /* Height of the mobile tab bar, including the home-indicator inset */
+  .pb-tabbar {
+    padding-bottom: calc(4rem + env(safe-area-inset-bottom, 0px));
+  }
+
   .container-x {
     width: 100%;
     max-width: 88rem;
@@ -311,6 +335,37 @@
 .reveal-ready [data-reveal].is-visible {
   opacity: 1;
   transform: none;
+}
+
+/* Sheets entering: backdrop fades, panel settles in from its edge */
+.sheet-fade {
+  animation: fade-only var(--duration-base) var(--ease-standard) both;
+}
+.sheet-left {
+  animation: sheet-left var(--duration-drawer) var(--ease-settle) both;
+}
+@keyframes fade-only {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes sheet-left {
+  from {
+    transform: translateX(-100%);
+  }
+}
+
+/* Cart count badge: a small pop when the number changes */
+.badge-pop {
+  animation: badge-pop 420ms var(--ease-settle);
+}
+@keyframes badge-pop {
+  0% {
+    transform: scale(0.4);
+  }
+  60% {
+    transform: scale(1.15);
+  }
 }
 
 /* Hero headline: words rise once on load */

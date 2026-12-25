@@ -77,7 +77,7 @@ export function CartDrawer() {
           </div>
         ) : (
           <>
-            <ul className="flex-1 divide-y divide-line overflow-y-auto px-6">
+            <ul className="flex-1 divide-y divide-line overflow-y-auto overscroll-contain px-6">
               {items.map((i) => (
                 <li key={i.slug} className="flex gap-4 py-5">
                   <Link href={`/product/${i.slug}`} onClick={closeDrawer} className="relative size-20 shrink-0 overflow-hidden rounded-tile bg-paper">

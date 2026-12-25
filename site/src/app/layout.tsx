@@ -7,6 +7,7 @@ import { CartDrawer } from "@/components/cart-drawer";
 import { WhatsAppButton } from "@/components/whatsapp-button";
 import { AnnouncementBar } from "@/components/announcement-bar";
 import { RevealObserver } from "@/components/reveal";
+import { TabBar } from "@/components/tab-bar";
 import { JsonLd } from "@/components/json-ld";
 import { BRAND, SITE } from "@/data/site";
 import "./globals.css";
@@ -42,13 +43,16 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f4f5f9",
+  // Status bar matches the ink announcement bar at the very top of the page
+  themeColor: "#161a33",
+  viewportFit: "cover",
+  interactiveWidget: "resizes-content",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en-ZA" className={`${fraunces.variable} ${instrument.variable} antialiased`}>
-      <body className="flex min-h-dvh flex-col">
+      <body className="pb-tabbar flex min-h-dvh flex-col lg:pb-0">
         <JsonLd
           data={{
             "@context": "https://schema.org",
@@ -79,6 +83,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Footer />
           <CartDrawer />
           <WhatsAppButton />
+          <TabBar />
           <RevealObserver />
         </CartProvider>
       </body>
