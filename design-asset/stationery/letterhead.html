@@ -1,0 +1,56 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Oribi, letterhead</title>
+<style>@font-face { font-family: Inter; src: url(fonts/Inter-Regular.ttf) format('truetype'); font-weight: 400; }
+@font-face { font-family: Inter; src: url(fonts/Inter-Medium.ttf) format('truetype'); font-weight: 500; }
+@font-face { font-family: Inter; src: url(fonts/Inter-SemiBold.ttf) format('truetype'); font-weight: 600; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: Inter, Arial, sans-serif; color: #0E0E0E; }
+@page { size: A4; margin: 0; }
+body { background: #ECE9E4; }
+.page { position: relative; width: 210mm; height: 297mm; margin: 10mm auto; padding: 18mm 20mm 0; background: #FFFFFF;
+  overflow: hidden; box-shadow: 0 2px 18px rgb(0 0 0 / .12); }
+.head svg { display: block; width: 30mm; height: auto; }
+.lbl { font-size: 6.5pt; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; font-feature-settings: 'case' 1;
+  color: #656565; margin-bottom: 1.8mm; line-height: 1.3; }
+.foot { position: absolute; left: 20mm; right: 20mm; bottom: 12mm; padding-top: 4mm; border-top: .25mm solid #C4AB82;
+  display: grid; grid-template-columns: 1.45fr 1fr 1fr; column-gap: 8mm; font-size: 7pt; line-height: 1.55; color: #656565; }
+.foot h4 { font-size: 6.2pt; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; font-feature-settings: 'case' 1;
+  color: #0E0E0E; margin-bottom: 1.2mm; }
+[contenteditable] { outline: none; }
+[contenteditable]:empty::before { content: attr(data-hint); color: #B5B5B5; }
+[contenteditable]:focus { box-shadow: 0 0 0 1.4mm rgb(196 171 130 / .2); border-radius: .4mm; }
+.tools { position: fixed; top: 14px; right: 14px; display: flex; gap: 8px; z-index: 9; }
+.tools button { font: 500 14px/1 Inter, Arial, sans-serif; padding: 11px 18px; border-radius: 999px; border: 1px solid #0E0E0E;
+  background: #0E0E0E; color: #fff; cursor: pointer; }
+.tools button.ghost { background: #fff; color: #0E0E0E; }
+.tools button:focus-visible { outline: 2px solid #C4AB82; outline-offset: 2px; }
+@media print {
+  body { background: none; }
+  .page { margin: 0; box-shadow: none; }
+  .tools, .no-print { display: none !important; }
+  [contenteditable]:empty::before { content: none; }
+  [contenteditable]:focus { box-shadow: none; }
+}
+.marks i { position: absolute; left: 7mm; width: 3.5mm; height: .25mm; background: #C4AB82; }
+.marks i.punch { width: 5.5mm; }
+.letter { padding-top: 24mm; font-size: 10pt; line-height: 1.6; }
+.letter .meta { display: grid; grid-template-columns: 1fr 48mm; column-gap: 10mm; }
+.letter .to { white-space: pre-line; min-height: 22mm; }
+.letter .subj { margin-top: 12mm; font-size: 13pt; font-weight: 500; letter-spacing: -0.01em; line-height: 1.35; }
+.letter .text { margin-top: 6mm; white-space: pre-line; min-height: 50mm; max-height: 118mm; overflow: hidden; }
+.letter .close { margin-top: 8mm; }
+.letter .who { margin-top: 12mm; font-weight: 500; }
+.letter .role { font-size: 9pt; color: #656565; }</style></head><body><div class="tools"><button type="button" onclick="print()">Print or save as PDF</button></div>
+<div class="page"><div class="marks" aria-hidden="true"><i style="top:105mm"></i><i class="punch" style="top:148.5mm"></i><i style="top:210mm"></i></div><header class="head"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 238 71" role="img" aria-label="Oribi"><path fill="#000000" d="M34.5362 71C22.9864 71 14.3429 68.1486 8.60575 62.4458C2.86858 56.6717 0 47.761 0 35.7139C0 23.1677 2.86858 14.0788 8.60575 8.44729C14.3429 2.81576 22.9864 0 34.5362 0C46.1615 0 54.805 2.81576 60.4667 8.44729C66.2039 14.0788 69.0724 23.1677 69.0724 35.7139C69.0724 47.761 66.2039 56.6717 60.4667 62.4458C54.805 68.1486 46.1615 71 34.5362 71ZM34.5362 61.1626C42.1606 61.1626 47.7468 59.2023 51.2948 55.2816C54.9183 51.2897 56.73 44.7671 56.73 35.7139C56.73 26.1616 54.9183 19.4965 51.2948 15.7184C47.7468 11.869 42.1606 9.94428 34.5362 9.94428C26.9873 9.94428 21.4011 11.869 17.7777 15.7184C14.2297 19.4965 12.4557 26.1616 12.4557 35.7139C12.4557 44.7671 14.2297 51.2897 17.7777 55.2816C21.4011 59.2023 26.9873 61.1626 34.5362 61.1626Z"/><path fill="#000000" d="M75.4462 69.9307V1.06928H108.963C117.116 1.06928 123.042 3.06526 126.741 7.05723C130.515 10.9779 132.403 16.3243 132.403 23.0964C132.403 27.9438 131.119 32.0783 128.553 35.5C125.986 38.9217 122.287 41.3097 117.456 42.6642C118.815 43.5909 119.872 44.5889 120.626 45.6581C121.381 46.7274 122.136 48.1531 122.891 49.9352L132.063 69.9307H119.381L110.435 50.6837C109.605 48.8303 108.586 47.5115 107.378 46.7274C106.246 45.9433 104.283 45.5512 101.49 45.5512H87.7887V69.9307H75.4462ZM87.7887 36.1416H105.68C110.133 36.1416 113.644 35.1079 116.21 33.0407C118.777 30.9734 120.06 27.6586 120.06 23.0964C120.06 14.4709 115.644 10.1581 106.812 10.1581H87.7887V36.1416Z"/><path fill="#000000" d="M138.897 69.9307V1.06928H151.239V69.9307H138.897Z"/><path fill="#000000" d="M159.885 69.9307V1.06928H195.214C202.461 1.06928 207.82 2.67319 211.293 5.88102C214.765 9.08886 216.502 13.6155 216.502 19.4608C216.502 23.1677 215.709 26.3042 214.124 28.8705C212.538 31.3655 210.425 33.2545 207.783 34.5376C211.331 35.4644 214.124 37.1396 216.162 39.5633C218.276 41.9157 219.332 45.4086 219.332 50.0422C219.332 56.743 217.407 61.7329 213.557 65.012C209.783 68.2912 204.197 69.9307 196.799 69.9307H159.885ZM172.227 30.4744H193.515C197.667 30.4744 200.611 29.5833 202.347 27.8012C204.159 25.9478 205.065 23.4885 205.065 20.4232C205.065 16.8589 204.159 14.2214 202.347 12.5105C200.536 10.7284 197.139 9.83735 192.156 9.83735H172.227V30.4744ZM172.227 61.3765H194.195C198.573 61.3765 201.781 60.5211 203.819 58.8102C205.858 57.0281 206.877 53.9628 206.877 49.6145C206.877 46.0502 205.858 43.4126 203.819 41.7018C201.857 39.9197 198.233 39.0286 192.949 39.0286H172.227V61.3765Z"/><path fill="#000000" d="M225.658 69.9307V1.06928H238V69.9307H225.658Z"/></svg></header><div class="letter">
+    <div class="meta"><div><p class="lbl">To</p><p contenteditable class="to" data-hint="Name, company and address"></p></div>
+      <div><p class="lbl">Date</p><p contenteditable data-hint="Date"></p></div></div>
+    <p contenteditable class="subj" data-hint="Subject"></p>
+    <div contenteditable class="text" data-hint="Dear ... Type your letter here."></div>
+    <div class="close"><p>Kind regards</p><p contenteditable class="who" data-hint="Your name"></p>
+      <p contenteditable class="role" data-hint="Your role"></p></div>
+  </div><footer class="foot">
+  <div><h4>Head office</h4><p>Unit 4, Mandela Offices<br>Corner of Nelson Mandela and Simón Bolívar Street<br>Windhoek, Namibia<br>P.O. Box 90693, Klein Windhoek</p></div>
+  <div><h4>The farm</h4><p>Outside Okahandja, 70 kilometres north of Windhoek on the B1.</p></div>
+  <div><h4>Contact</h4><p>+264 831 666 301<br>accounts@oribi.com.na<br>www.oribi.com.na</p></div>
+</footer></div>
+</body></html>

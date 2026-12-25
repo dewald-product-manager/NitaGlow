@@ -18,3 +18,8 @@
 
 /_next/static/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Email signature pictures: mail programs load them from other sites, so this folder is shared cross-origin.
+/assets/brand/email/*
+  ! Cross-Origin-Resource-Policy
+  Cross-Origin-Resource-Policy: cross-origin

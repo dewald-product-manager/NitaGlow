@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Oribi, business card</title>
+<style>@font-face { font-family: Inter; src: url(fonts/Inter-Regular.ttf) format('truetype'); font-weight: 400; }
+@font-face { font-family: Inter; src: url(fonts/Inter-Medium.ttf) format('truetype'); font-weight: 500; }
+@font-face { font-family: Inter; src: url(fonts/Inter-SemiBold.ttf) format('truetype'); font-weight: 600; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: Inter, Arial, sans-serif; color: #0E0E0E; }
+@page { size: 96mm 56mm; margin: 0; }
+.side { position: relative; width: 96mm; height: 56mm; overflow: hidden; break-after: page; }
+.side:last-child { break-after: auto; }
+/* Front: the wordmark alone, on beige, the way the site sets it on its beige bands. */
+.front { background: #E6D9C2; display: grid; place-items: center; }
+.front svg { display: block; width: 31mm; height: auto; }
+/* Back: white, the details left aligned, all of it 5 mm inside the trim (3 mm bleed + 5 mm from the page edge). */
+.back { background: #FFFFFF; }
+.back .in { position: absolute; inset: 8mm; }
+.back h1 { font-weight: 600; font-size: 10pt; line-height: 1.25; letter-spacing: -0.01em; }
+.back .role { margin-top: .6mm; padding-right: 12mm; font-size: 6.5pt; line-height: 1.4; color: #656565; }
+.back .mark { position: absolute; top: .4mm; right: .4mm; height: 6.4mm; width: auto; }   /* the drop's curve reaches just past its box */
+.back .details { position: absolute; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: 33mm 1fr;
+  column-gap: 5mm; align-items: end; font-size: 6.8pt; line-height: 1.55; }
+.back ul { list-style: none; }
+.back .addr { color: #434343; }
+@media screen {
+  body { background: #ECE9E4; padding: 12mm; display: grid; justify-content: center; gap: 8mm; }
+  .side { box-shadow: 0 1px 2px rgb(0 0 0 / .08), 0 12px 30px -14px rgb(0 0 0 / .3); }
+  .side::after { content: ''; position: absolute; inset: 3mm; outline: 1px dashed rgb(0 0 0 / .2); pointer-events: none; }
+  .note { font: 13px/1.5 Inter, Arial, sans-serif; color: #656565; max-width: 96mm; }
+}
+@media print { .note { display: none; } }</style></head><body>
+<p class="note">Business card, 90 x 50 mm with 3 mm bleed. The dashed line is the trim. Print from the PDF.</p>
+<div class="side front"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 238 71" role="img" aria-label="Oribi"><path fill="#000000" d="M34.5362 71C22.9864 71 14.3429 68.1486 8.60575 62.4458C2.86858 56.6717 0 47.761 0 35.7139C0 23.1677 2.86858 14.0788 8.60575 8.44729C14.3429 2.81576 22.9864 0 34.5362 0C46.1615 0 54.805 2.81576 60.4667 8.44729C66.2039 14.0788 69.0724 23.1677 69.0724 35.7139C69.0724 47.761 66.2039 56.6717 60.4667 62.4458C54.805 68.1486 46.1615 71 34.5362 71ZM34.5362 61.1626C42.1606 61.1626 47.7468 59.2023 51.2948 55.2816C54.9183 51.2897 56.73 44.7671 56.73 35.7139C56.73 26.1616 54.9183 19.4965 51.2948 15.7184C47.7468 11.869 42.1606 9.94428 34.5362 9.94428C26.9873 9.94428 21.4011 11.869 17.7777 15.7184C14.2297 19.4965 12.4557 26.1616 12.4557 35.7139C12.4557 44.7671 14.2297 51.2897 17.7777 55.2816C21.4011 59.2023 26.9873 61.1626 34.5362 61.1626Z"/><path fill="#000000" d="M75.4462 69.9307V1.06928H108.963C117.116 1.06928 123.042 3.06526 126.741 7.05723C130.515 10.9779 132.403 16.3243 132.403 23.0964C132.403 27.9438 131.119 32.0783 128.553 35.5C125.986 38.9217 122.287 41.3097 117.456 42.6642C118.815 43.5909 119.872 44.5889 120.626 45.6581C121.381 46.7274 122.136 48.1531 122.891 49.9352L132.063 69.9307H119.381L110.435 50.6837C109.605 48.8303 108.586 47.5115 107.378 46.7274C106.246 45.9433 104.283 45.5512 101.49 45.5512H87.7887V69.9307H75.4462ZM87.7887 36.1416H105.68C110.133 36.1416 113.644 35.1079 116.21 33.0407C118.777 30.9734 120.06 27.6586 120.06 23.0964C120.06 14.4709 115.644 10.1581 106.812 10.1581H87.7887V36.1416Z"/><path fill="#000000" d="M138.897 69.9307V1.06928H151.239V69.9307H138.897Z"/><path fill="#000000" d="M159.885 69.9307V1.06928H195.214C202.461 1.06928 207.82 2.67319 211.293 5.88102C214.765 9.08886 216.502 13.6155 216.502 19.4608C216.502 23.1677 215.709 26.3042 214.124 28.8705C212.538 31.3655 210.425 33.2545 207.783 34.5376C211.331 35.4644 214.124 37.1396 216.162 39.5633C218.276 41.9157 219.332 45.4086 219.332 50.0422C219.332 56.743 217.407 61.7329 213.557 65.012C209.783 68.2912 204.197 69.9307 196.799 69.9307H159.885ZM172.227 30.4744H193.515C197.667 30.4744 200.611 29.5833 202.347 27.8012C204.159 25.9478 205.065 23.4885 205.065 20.4232C205.065 16.8589 204.159 14.2214 202.347 12.5105C200.536 10.7284 197.139 9.83735 192.156 9.83735H172.227V30.4744ZM172.227 61.3765H194.195C198.573 61.3765 201.781 60.5211 203.819 58.8102C205.858 57.0281 206.877 53.9628 206.877 49.6145C206.877 46.0502 205.858 43.4126 203.819 41.7018C201.857 39.9197 198.233 39.0286 192.949 39.0286H172.227V61.3765Z"/><path fill="#000000" d="M225.658 69.9307V1.06928H238V69.9307H225.658Z"/></svg></div>
+<div class="side back"><div class="in">
+  <h1>Oribi</h1>
+  <p class="role">Local production and processing that replaces imports</p>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 123 149" class="mark" aria-hidden="true"><path fill="#C4AB82" d="M103.838 99.5107C110.812 99.0512 115.427 99.8289 122.15 100.661C117.458 117.268 110.23 133.784 94.2627 142.677C90.6589 144.702 86.7944 146.234 82.7754 147.23C81.7176 147.503 75.9494 148.427 75.6846 148.622L70.2363 148.835C69.8786 148.634 66.4934 148.408 65.7852 148.332C63.0307 148.037 60.3189 147.434 57.7031 146.532C58.5073 145.723 60.1554 143.23 60.8701 142.207C62.1164 140.409 63.4396 138.665 64.835 136.979C73.4327 126.473 86.4233 114.201 99.6982 109.855L99.8271 109.319C96.053 110.079 92.2999 111.003 88.6797 112.682C74.83 119.102 63.861 130.726 55.0742 142.873C54.6405 143.473 54.2026 144.172 53.8184 144.786C59.7897 118.163 75.5154 101.377 103.838 99.5107ZM8.50879 98.1924C9.95782 98.1465 11.5986 98.3311 13.0479 98.4111C23.1235 98.9679 32.5713 102.372 39.8604 109.531C47.5844 117.118 50.3738 125.715 52.6006 135.914C51.8103 134.644 50.9808 133.314 50.0898 132.116C41.1548 120.105 31.0776 108.311 15.5498 105.87C17.531 107.109 20.3502 108.292 22.6748 109.695C31.2079 114.889 38.5699 122.527 44.6748 130.39C46.3274 132.519 47.7713 134.958 49.4072 137.087C43.8045 138.465 39.4792 139.535 33.5879 138.596C13.5564 135.396 5.22713 116.008 0 98.9287C2.47909 98.4563 5.99889 98.2772 8.50879 98.1924Z"/><path fill="#C4AB82" d="M59.3936 0.885742C60.5525 -0.294693 62.4468 -0.294984 63.6064 0.884766C88.1604 25.8696 115 61.7137 115 90.376C115 92.2705 114.9 94.1418 114.707 95.9854C110.402 95.2705 106.705 94.761 101.663 94.8975C82.7479 95.4095 69.5602 103.341 61.1953 116.902C58.7259 120.334 56.7747 123.874 55.3721 127.334C54.1928 121.867 51.4047 115.967 47 110.5C45.9954 109.253 44.9419 108.074 43.8535 106.967C42.6536 105.539 41.2975 104.166 39.7451 102.85C32.8842 97.0295 24.3566 94.6333 15.4531 94.7686C14.1725 94.788 12.7169 94.7277 11.4443 94.8574C10.4865 94.9572 9.362 95.085 8.21973 95.2432C8.07453 93.6402 8.00001 92.0167 8 90.376C8 61.7344 35.4239 25.2996 59.3936 0.885742Z"/></svg>
+  <div class="details"><ul><li>+264 831 666 301</li><li>accounts@oribi.com.na</li><li>www.oribi.com.na</li></ul><p class="addr">Unit 4, Mandela Offices<br>Corner of Nelson Mandela and Simón Bolívar Street<br>Windhoek, Namibia</p></div>
+</div></div>
+</body></html>
