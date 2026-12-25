@@ -51,7 +51,8 @@ type CartContext = {
   count: number;
   subtotal: number;
   ready: boolean;
-  add: (slug: string, qty?: number) => void;
+  /** quiet: confirm inline instead of opening the drawer. */
+  add: (slug: string, qty?: number, opts?: { quiet?: boolean }) => void;
   addMany: (slugs: string[]) => void;
   setQty: (slug: string, qty: number) => void;
   remove: (slug: string) => void;
@@ -71,7 +72,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [lastAdded, setLastAdded] = useState<string | null>(null);
 
-  const add = useCallback((slug: string, qty = 1) => {
+  const add = useCallback((slug: string, qty = 1, opts?: { quiet?: boolean }) => {
     const cur = read();
     const existing = cur.find((l) => l.slug === slug);
     const next = existing
@@ -79,7 +80,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       : [...cur, { slug, qty: Math.min(MAX_QTY, qty) }];
     write(next);
     setLastAdded(slug);
-    setDrawerOpen(true);
+    if (!opts?.quiet) setDrawerOpen(true);
   }, []);
 
   const addMany = useCallback((slugs: string[]) => {

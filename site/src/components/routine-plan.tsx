@@ -29,15 +29,15 @@ function Row({ slugs, onNavigate }: { slugs: string[]; onNavigate?: () => void }
 }
 
 /** Morning and evening order for what's in the cart, with care notes. */
-export function RoutinePlan({ slugs, compact = false, onNavigate }: { slugs: string[]; compact?: boolean; onNavigate?: () => void }) {
+export function RoutinePlan({ slugs, compact = false, onNavigate, title = "How to use these together" }: { slugs: string[]; compact?: boolean; onNavigate?: () => void; title?: string | null }) {
   const plan = useMemo(() => planRoutine(slugs), [slugs]);
   const skincare = plan.morning.length + plan.evening.length + plan.weekly.length + plan.alternate.length;
   if (skincare < 2 && plan.notes.length === 0) return null;
 
   return (
     <div className={compact ? "" : "rounded-tile border border-line bg-paper p-6"}>
-      {!compact && <h2 className="display text-2xl">How to use these together</h2>}
-      <div className={`grid gap-6 ${compact ? "" : "mt-5 sm:grid-cols-2"}`}>
+      {!compact && title && <h2 className="display text-2xl">{title}</h2>}
+      <div className={`grid gap-6 ${compact ? "" : `${title ? "mt-5" : ""} sm:grid-cols-2`}`}>
         {plan.morning.length > 0 && (
           <div>
             <p className="flex items-center gap-2 text-sm font-semibold">

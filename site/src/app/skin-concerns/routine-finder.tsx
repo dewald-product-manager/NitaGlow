@@ -3,14 +3,20 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useMemo, useState } from "react";
+import { createContext, useContext, useMemo, useState } from "react";
 import { CONCERNS, REGIMES, regimeChip, regimeProducts, regimeTitle, type EveningBlock, type Regime, type Step } from "@/data/regimes";
 import { RANGE_BY_SLUG } from "@/data/ranges";
 import { SITE } from "@/data/site";
 import { getLiteProduct, shortName } from "@/lib/catalog-lite";
 import { useCart } from "@/lib/cart";
 import { money } from "@/lib/money";
-import { MoonIcon, PlusIcon, SunIcon, WarnIcon } from "@/components/icons";
+import { CheckIcon, MoonIcon, PlusIcon, SunIcon, WarnIcon } from "@/components/icons";
+import { DockedBar, useAddedFlash, useScrolledPast } from "@/components/add-to-cart";
+import { ASK_DOCTOR_SUPPLEMENTS, avoidInPregnancy } from "@/data/safety";
+
+/** Whether the shopper said they're pregnant or breastfeeding. */
+const PregnancyContext = createContext(false);
+const leaveOut = (slug: string) => avoidInPregnancy(slug) || ASK_DOCTOR_SUPPLEMENTS.has(slug);
 
 function initialRegime(params: URLSearchParams): Regime {
   const byId = REGIMES.find((r) => r.id === params.get("routine"));
@@ -25,20 +31,35 @@ export function RoutineFinder() {
   const pathname = usePathname();
   const [regime, setRegime] = useState<Regime>(() => initialRegime(params));
   const [withSupplements, setWithSupplements] = useState(true);
+  const [pregnant, setPregnant] = useState(() => params.get("pregnant") === "1");
   const { addMany } = useCart();
+  const [added, flash] = useAddedFlash(2200);
+  const pastSummary = useScrolledPast("routine-summary");
 
+  const sync = (r: Regime, p: boolean) => router.replace(`${pathname}?routine=${r.id}${p ? "&pregnant=1" : ""}`, { scroll: false });
   const select = (r: Regime) => {
     setRegime(r);
-    router.replace(`${pathname}?routine=${r.id}`, { scroll: false });
+    sync(r, pregnant);
+  };
+  const togglePregnant = (p: boolean) => {
+    setPregnant(p);
+    sync(regime, p);
   };
 
   const types = REGIMES.filter((r) => r.concern === regime.concern);
   const supplementSlugs = new Set(regime.supplements.map((s) => s.product));
   const all = regimeProducts(regime);
-  const chosen = withSupplements ? all : all.filter((s) => !supplementSlugs.has(s));
+  const left = pregnant ? all.filter(leaveOut) : [];
+  const chosen = all.filter((s) => (withSupplements || !supplementSlugs.has(s)) && !left.includes(s));
   const total = useMemo(() => chosen.reduce((n, s) => n + (getLiteProduct(s)?.price ?? 0), 0), [chosen]);
+  const addRoutine = () => {
+    addMany(chosen);
+    flash();
+  };
+  const addLabel = added ? "Routine added" : `Add ${chosen.length} products to cart`;
 
   return (
+    <PregnancyContext.Provider value={pregnant}>
     <div className="container-x pb-20">
       {/* Selectors */}
       <div className="grid gap-6 border-b border-line pb-8 pt-4">
@@ -81,6 +102,16 @@ export function RoutineFinder() {
             })}
           </div>
         </fieldset>
+        <fieldset>
+          <legend className="mb-3 text-sm font-semibold">3. Anything we should plan around?</legend>
+          <label className="flex min-h-12 cursor-pointer items-center gap-3 rounded-tile border border-line bg-paper px-4 py-3 text-sm has-[:checked]:border-ink">
+            <input type="checkbox" checked={pregnant} onChange={(e) => togglePregnant(e.target.checked)} className="size-5 shrink-0 accent-[var(--color-ink)]" />
+            <span>
+              <span className="block font-semibold">I&apos;m pregnant or breastfeeding</span>
+              <span className="block text-ink-soft">We&apos;ll leave out vitamin A, salicylic acid and supplements to check with your doctor first.</span>
+            </span>
+          </label>
+        </fieldset>
       </div>
 
       {/* Result */}
@@ -93,24 +124,38 @@ export function RoutineFinder() {
             <h2 id="routine-title" className="display mt-6 text-[clamp(2rem,3.5vw,2.75rem)]">
               {regimeTitle(regime)}
             </h2>
-            <div className="mt-6 rounded-tile bg-paper p-5">
+            <div id="routine-summary" className="mt-6 rounded-tile bg-paper p-5">
               <div className="flex items-baseline justify-between gap-4">
                 <span className="text-sm text-ink-soft">
-                  {chosen.length} products
+                  {chosen.length} products, morning to night
                 </span>
                 <span className="display text-2xl tabular-nums">{money(total)}</span>
               </div>
               {regime.supplements.length > 0 && (
-                <label className="mt-3 flex cursor-pointer items-center gap-3 text-sm">
+                <label className="mt-3 flex min-h-11 cursor-pointer items-center gap-3 text-sm">
                   <input type="checkbox" checked={withSupplements} onChange={(e) => setWithSupplements(e.target.checked)} className="size-5 accent-[var(--color-cobalt)]" />
                   Include the recommended supplements
                 </label>
               )}
-              <button type="button" className="btn btn-primary mt-4 w-full" onClick={() => addMany(chosen)}>
-                Add the full routine to cart
+              {left.length > 0 && (
+                <p className="mt-3 rounded-tile bg-porcelain p-3 text-sm text-ink-soft">
+                  We&apos;ve left out {left.length} {left.length === 1 ? "product" : "products"} for now.{" "}
+                  <a
+                    href={`${SITE.whatsapp}?text=${encodeURIComponent(`Hi NitaGlow, I'm pregnant or breastfeeding and looking at the ${regime.concern} routine. What can I use instead?`)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="link font-semibold text-ink"
+                  >
+                    Ask us what to use instead
+                  </a>
+                </p>
+              )}
+              <button type="button" data-state={added ? "success" : undefined} className="btn btn-primary mt-4 w-full" onClick={addRoutine} disabled={chosen.length === 0}>
+                {added && <CheckIcon width={18} height={18} />}
+                {addLabel}
               </button>
               <p className="mt-3 text-xs text-muted">
-                Includes the starting strength of each product. Sunscreen isn&apos;t included, so you can choose your shade.
+                Each product comes in its starting strength. Sunscreen is added separately, so you can choose your shade.
               </p>
             </div>
             <p className="mt-4 text-sm text-ink-soft">
@@ -169,7 +214,22 @@ export function RoutineFinder() {
           )}
         </div>
       </section>
+
+      <DockedBar show={pastSummary}>
+        <div className="flex items-center gap-3">
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-sm font-semibold">{regimeTitle(regime)}</p>
+            <p className="text-sm tabular-nums text-ink-soft">
+              {chosen.length} products · {money(total)}
+            </p>
+          </div>
+          <button type="button" data-state={added ? "success" : undefined} className="btn btn-primary h-11 shrink-0 px-4" onClick={addRoutine} disabled={chosen.length === 0}>
+            {added ? <><CheckIcon width={16} height={16} /> Added</> : "Add routine"}
+          </button>
+        </div>
+      </DockedBar>
     </div>
+    </PregnancyContext.Provider>
   );
 }
 
@@ -229,21 +289,24 @@ function EveningBlockView({ block }: { block: EveningBlock }) {
 
 function StepRow({ step }: { step: Step }) {
   const { add } = useCart();
+  const pregnant = useContext(PregnancyContext);
+  const [added, flash] = useAddedFlash();
   const p = step.product ? getLiteProduct(step.product) : undefined;
   const range = step.range ? RANGE_BY_SLUG[step.range] : p ? RANGE_BY_SLUG[p.range] : undefined;
+  const skipped = pregnant && !!p && leaveOut(p.slug);
 
   return (
-    <div className="flex min-w-0 flex-1 items-start gap-3">
+    <div className={`grid min-w-0 flex-1 grid-cols-[3.5rem_1fr] items-start gap-x-3 sm:grid-cols-[3.5rem_1fr_auto] ${skipped ? "opacity-60" : ""}`}>
       {p ? (
-        <Link href={`/product/${p.slug}`} className="relative size-14 shrink-0 overflow-hidden rounded-tile border border-line bg-paper">
+        <Link href={`/product/${p.slug}`} className="relative row-span-2 size-14 shrink-0 overflow-hidden rounded-tile border border-line bg-paper sm:row-span-1">
           <Image src={p.image} alt="" fill sizes="56px" className="object-contain p-1" />
         </Link>
       ) : (
-        <span aria-hidden className="grid size-14 shrink-0 place-items-center rounded-tile" style={{ background: range?.color ?? "var(--color-mist)" }}>
+        <span aria-hidden className="row-span-2 grid size-14 shrink-0 place-items-center rounded-tile sm:row-span-1" style={{ background: range?.color ?? "var(--color-mist)" }}>
           <SunIcon className="text-white" />
         </span>
       )}
-      <div className="min-w-0 flex-1">
+      <div className="min-w-0">
         <p className="flex items-center gap-2 font-semibold leading-snug">
           {range && <span aria-hidden className="h-3 w-1 shrink-0 rounded-full" style={{ background: range.color }} />}
           {p ? (
@@ -258,6 +321,11 @@ function StepRow({ step }: { step: Step }) {
             step.label
           )}
         </p>
+        {skipped && (
+          <p className="mt-1 text-sm font-semibold text-ink">
+            {ASK_DOCTOR_SUPPLEMENTS.has(p.slug) ? "Check with your doctor before taking this." : "Leave this out while pregnant or breastfeeding."}
+          </p>
+        )}
         {step.note && <p className="mt-0.5 text-sm text-ink-soft">{step.note}</p>}
         {step.alternatives && (
           <p className="mt-1 text-sm text-ink-soft">
@@ -276,28 +344,32 @@ function StepRow({ step }: { step: Step }) {
             .
           </p>
         )}
-        {step.caution && (
+        {step.caution && !skipped && (
           <p className="mt-1.5 flex items-start gap-1.5 text-sm text-[#8a5a1c]">
             <WarnIcon width={16} height={16} className="mt-0.5 shrink-0" />
             {step.caution}
           </p>
         )}
       </div>
-      {p && (
-        <div className="flex shrink-0 flex-col items-end gap-1.5">
+      {p && !skipped && (
+        <div className="col-start-2 mt-2.5 flex items-center justify-between gap-3 sm:col-start-3 sm:mt-0 sm:flex-col sm:items-end sm:justify-start sm:gap-1.5">
           <span className="text-sm font-semibold tabular-nums">{money(p.price)}</span>
           <button
             type="button"
-            onClick={() => add(p.slug)}
-            className="flex h-8 items-center gap-1 rounded-full border border-line px-3 text-xs font-semibold hover:border-ink"
-            aria-label={`Add ${p.name} to cart`}
+            onClick={() => {
+              add(p.slug, 1, { quiet: true });
+              flash();
+            }}
+            data-state={added ? "success" : undefined}
+            className="flex h-9 items-center gap-1 rounded-full border border-line px-3.5 text-xs font-semibold transition-colors hover:border-ink active:scale-[0.97] data-[state=success]:border-ink data-[state=success]:bg-ink data-[state=success]:text-white"
+            aria-label={added ? `${p.name} added to cart` : `Add ${p.name} to cart`}
           >
-            <PlusIcon width={14} height={14} /> Add
+            {added ? <CheckIcon width={14} height={14} /> : <PlusIcon width={14} height={14} />} {added ? "Added" : "Add"}
           </button>
         </div>
       )}
       {!p && step.range && (
-        <Link href={`/${step.range}`} className="flex h-8 shrink-0 items-center rounded-full border border-line px-3 text-xs font-semibold hover:border-ink">
+        <Link href={`/${step.range}`} className="col-start-2 mt-2.5 flex h-9 w-fit items-center rounded-full border border-line px-3.5 text-xs font-semibold hover:border-ink sm:col-start-3 sm:mt-0">
           Choose shade
         </Link>
       )}

@@ -7,8 +7,9 @@ import { useCart } from "@/lib/cart";
 import { money } from "@/lib/money";
 import { SITE } from "@/data/site";
 import { CheckIcon } from "@/components/icons";
+import { RoutinePlan } from "@/components/routine-plan";
 
-type LastOrder = { id: string; total: number; method: "payfast" | "eft"; email: string; firstName: string; items: { name: string; qty: number; lineTotal: number }[] };
+type LastOrder = { id: string; total: number; method: "payfast" | "eft"; email: string; firstName: string; items: { slug?: string; name: string; qty: number; lineTotal: number }[] };
 
 export function OrderComplete() {
   const { clear, ready } = useCart();
@@ -22,6 +23,8 @@ export function OrderComplete() {
       return null;
     }
   }, [savedRaw, orderId]);
+
+  const slugs = order?.items.flatMap((i) => (i.slug ? [i.slug] : [])) ?? [];
 
   // Keep a local order history for the account page.
   useEffect(() => {
@@ -61,7 +64,7 @@ export function OrderComplete() {
         </div>
       ) : (
         <p className="mt-6 text-ink-soft">
-          {order ? <>We&apos;ve sent a confirmation to <strong className="text-ink">{order.email}</strong>.</> : "We'll email your confirmation shortly."} We&apos;ll let you know when your order is on its way.
+          Your order is in. {order ? <>We&apos;ll email your confirmation to <strong className="text-ink">{order.email}</strong></> : "We'll email your confirmation"} and let you know when your order is with the courier.
         </p>
       )}
 
@@ -72,7 +75,7 @@ export function OrderComplete() {
             {order.items.map((i) => (
               <li key={i.name} className="flex justify-between gap-4 py-2.5">
                 <span>{i.qty} × {i.name}</span>
-                <span className="tabular-nums">{money(i.lineTotal)}</span>
+                <span className="shrink-0 whitespace-nowrap tabular-nums">{money(i.lineTotal)}</span>
               </li>
             ))}
           </ul>
@@ -83,8 +86,18 @@ export function OrderComplete() {
         </div>
       )}
 
+      {slugs.length > 0 && (
+        <section className="mt-10" aria-labelledby="use-heading">
+          <h2 id="use-heading" className="display text-2xl">While you wait: how to use what you ordered</h2>
+          <p className="mt-2 text-ink-soft">Save this page or take a screenshot. Start one new product at a time, and introduce actives slowly.</p>
+          <div className="mt-5">
+            <RoutinePlan slugs={slugs} title={null} />
+          </div>
+        </section>
+      )}
+
       <div className="mt-10 flex flex-wrap gap-3">
-        <Link href="/skin-concerns" className="btn btn-primary">See how to use your routine</Link>
+        <Link href="/actives" className="btn btn-primary">Learn what&apos;s in your products</Link>
         <Link href="/shop" className="btn btn-secondary">Continue shopping</Link>
       </div>
       <p className="mt-6 text-sm text-ink-soft">

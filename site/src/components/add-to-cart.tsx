@@ -5,7 +5,7 @@ import { useCart } from "@/lib/cart";
 import { CheckIcon, MinusIcon, PlusIcon } from "./icons";
 
 /** Briefly flags a successful add so the button can confirm it ("Added ✓"). */
-function useAddedFlash(ms = 1600) {
+export function useAddedFlash(ms = 1600) {
   const [added, setAdded] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(() => () => {
@@ -126,20 +126,16 @@ function AddedLabel() {
   );
 }
 
-/**
- * Mobile-only bar that appears once the main add-to-cart button scrolls out
- * of view, so the action stays under the thumb.
- */
-export function StickyBuyBar({ slug, name, price, inStock }: { slug: string; name: string; price: string; inStock: boolean }) {
-  const [show, setShow] = useState(false);
+/** True once the element with this id has scrolled up out of view. Passive and rAF-throttled;
+ *  looks the node up on each check so it survives re-renders that replace it. */
+export function useScrolledPast(id: string) {
+  const [past, setPast] = useState(false);
   useEffect(() => {
-    // Looks the button up on each check, so it survives re-renders that
-    // replace the node. Passive and rAF-throttled.
     let frame = 0;
     const check = () => {
       frame = 0;
-      const box = document.getElementById("buy-box");
-      setShow(box ? box.getBoundingClientRect().bottom < 0 : false);
+      const el = document.getElementById(id);
+      setPast(el ? el.getBoundingClientRect().bottom < 0 : false);
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(check);
@@ -150,8 +146,12 @@ export function StickyBuyBar({ slug, name, price, inStock }: { slug: string; nam
       window.removeEventListener("scroll", onScroll);
       if (frame) cancelAnimationFrame(frame);
     };
-  }, []);
-  if (!inStock) return null;
+  }, [id]);
+  return past;
+}
+
+/** Mobile bar that docks above the tab bar. */
+export function DockedBar({ show, children }: { show: boolean; children: React.ReactNode }) {
   return (
     <div
       aria-hidden={!show}
@@ -160,6 +160,20 @@ export function StickyBuyBar({ slug, name, price, inStock }: { slug: string; nam
         show ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-[calc(100%+5rem)] opacity-0"
       }`}
     >
+      {children}
+    </div>
+  );
+}
+
+/**
+ * Mobile-only bar that appears once the main add-to-cart button scrolls out
+ * of view, so the action stays under the thumb.
+ */
+export function StickyBuyBar({ slug, name, price, inStock }: { slug: string; name: string; price: string; inStock: boolean }) {
+  const show = useScrolledPast("buy-box");
+  if (!inStock) return null;
+  return (
+    <DockedBar show={show}>
       <div className="flex items-center gap-3">
         <div className="min-w-0 flex-1">
           <p className="truncate text-sm font-semibold">{name}</p>
@@ -167,6 +181,6 @@ export function StickyBuyBar({ slug, name, price, inStock }: { slug: string; nam
         </div>
         <AddToCartButton slug={slug} className="shrink-0" />
       </div>
-    </div>
+    </DockedBar>
   );
 }

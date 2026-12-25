@@ -26,6 +26,7 @@ export function TabBar() {
 
   return (
     <nav
+      data-tabbar
       aria-label="Quick"
       className="fixed inset-x-0 bottom-0 z-40 border-t border-line/80 bg-porcelain/92 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl lg:hidden"
     >

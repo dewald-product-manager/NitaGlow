@@ -8,6 +8,7 @@ import { WhatsAppButton } from "@/components/whatsapp-button";
 import { AnnouncementBar } from "@/components/announcement-bar";
 import { RevealObserver } from "@/components/reveal";
 import { TabBar } from "@/components/tab-bar";
+import { CheckoutFooter, HideInCheckout } from "@/components/checkout-chrome";
 import { JsonLd } from "@/components/json-ld";
 import { BRAND, SITE } from "@/data/site";
 import "./globals.css";
@@ -75,12 +76,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           }}
         />
         <CartProvider>
-          <AnnouncementBar />
+          <HideInCheckout>
+            <AnnouncementBar />
+          </HideInCheckout>
           <Header />
           <main id="main" className="flex-1">
             {children}
           </main>
-          <Footer />
+          <HideInCheckout replacement={<CheckoutFooter />}>
+            <Footer />
+          </HideInCheckout>
           <CartDrawer />
           <WhatsAppButton />
           <TabBar />

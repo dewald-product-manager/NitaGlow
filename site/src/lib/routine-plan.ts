@@ -6,6 +6,7 @@
 */
 import { REGIMES, type Step } from "@/data/regimes";
 import { getLiteProduct } from "@/lib/catalog-lite";
+import { avoidInPregnancy, isRetinoid } from "@/data/safety";
 
 type Usage = { am: number[]; pm: number[]; weekly: boolean };
 
@@ -36,7 +37,7 @@ function guessPosition(name: string): number {
   return 0.8;
 }
 
-const RETINOID = /vitamin-a|transform-anti-ageing-eye|radiance-illuminating-night/;
+
 const ACID = /intensive-resurfacing|purify-regulating|purify-refining/;
 const isSpf = (slug: string) => slug.startsWith("tinted-spf");
 
@@ -85,7 +86,7 @@ export function planRoutine(slugs: string[]): RoutinePlan {
     }
     const pos = guessPosition(p.name);
     // Night-only products: retinoids, and anything the regimes only use at night
-    const nightOnly = RETINOID.test(slug) || (u && u.pm.length > 0 && u.am.length === 0);
+    const nightOnly = isRetinoid(slug) || (u && u.pm.length > 0 && u.am.length === 0);
     if (!nightOnly) morning.push([slug, pos]);
     evening.push([slug, pos]);
   }
@@ -109,7 +110,7 @@ export function planRoutine(slugs: string[]): RoutinePlan {
   const sorted = (xs: [string, number][]) => xs.sort((a, b) => a[1] - b[1]).map(([s]) => s);
 
   const notes: RoutinePlan["notes"] = [];
-  const hasRetinoid = slugs.some((s) => RETINOID.test(s));
+  const hasRetinoid = slugs.some(isRetinoid);
   const hasAcid = slugs.some((s) => ACID.test(s));
   const hasSpf = slugs.some(isSpf);
   if (actives.length > 0) {
@@ -131,7 +132,7 @@ export function planRoutine(slugs: string[]): RoutinePlan {
       cta: "Choose your SPF shade",
     });
   }
-  if (hasRetinoid || slugs.some((s) => s.startsWith("purify-"))) {
+  if (slugs.some(avoidInPregnancy)) {
     notes.push({ text: "Vitamin A and salicylic acid aren't recommended during pregnancy or breastfeeding. Ask us if you're unsure." });
   }
 

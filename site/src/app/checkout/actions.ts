@@ -45,7 +45,7 @@ export async function placeOrder(input: CheckoutInput): Promise<CheckoutResult> 
     return p && p.inStock ? [{ slug: p.slug, sku: p.sku, name: p.name, qty, unitPrice: p.price, lineTotal: p.price * qty }] : [];
   });
   if (lines.length === 0) return { ok: false, errors, message: "Your cart is empty. Add a product before checking out." };
-  if (Object.keys(errors).length) return { ok: false, errors, message: "Check the highlighted fields and try again." };
+  if (Object.keys(errors).length) return { ok: false, errors, message: "A few details need another look. We've marked them above. Nothing has been charged." };
 
   const method = SHIPPING.methods.find((m) => m.id === input.shipping.method) ?? SHIPPING.methods[0];
   const subtotal = lines.reduce((n, l) => n + l.lineTotal, 0);
