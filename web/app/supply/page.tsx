@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { pageMeta } from '@/lib/seo';
+import { Masthead } from '@/components/Masthead';
 import { Arrow } from '@/components/Arrow';
 import { CtaBand } from '@/components/CtaBand';
 import { EagerOnPhone } from '@/components/EagerOnPhone';
@@ -16,14 +17,12 @@ export const metadata: Metadata = pageMeta({
 export default function Page() {
   return (
     <>
-      <section className="page-hero has-img">
-        <div className="bg" data-parallax="0.1"><img src={asset("/assets/img/leeks.webp")} srcSet={`${asset("/assets/img/leeks-900.webp")} 1200w, ${asset("/assets/img/leeks.webp")} 1920w`} sizes="100vw" alt="Leeks growing in the aquaponic greenhouse" fetchPriority="high" decoding="async" /></div>
-        <div className="wrap">
-          <div className="eyebrow reveal">Supply</div>
-          <h1 className="reveal" style={{ "--d": ".08s" }}>A local supplier <em>you can plan around.</em></h1>
-          <p className="lede reveal" style={{ "--d": ".16s" }}>Buyers need a supplier that holds specification every week of the year. Weekly programmes, custom packs, short lead times, and one person who answers the phone.</p>
-        </div>
-      </section>
+      <Masthead
+        photo="leeks"
+        label="Supply"
+        title={<>A local supplier <em>you can plan around.</em></>}
+        lede="Buyers need a supplier that holds specification every week of the year. Weekly programmes, custom packs, short lead times, and one person who answers the phone."
+      />
       <section className="section">
         <div className="wrap">
           <div className="sec-label reveal">Why buyers switch</div>
@@ -68,7 +67,7 @@ export default function Page() {
           <div className="sec-label reveal">Who we supply</div>
           <div className="p-head">
             <h2 className="reveal">Already on the shelves of <em>the biggest names.</em></h2>
-            <p className="reveal">Freshmark Namibia, SPAR stores, Food Lover's Market, Metro Namibia and the Namibian Fresh Produce Market, as well as wholesalers and food-service customers.</p>
+            <p className="reveal">Freshmark Namibia, SPAR stores, Food Lover’s Market, Metro Namibia and the Namibian Fresh Produce Market, as well as wholesalers and food-service customers.</p>
           </div>
           <PartnerMarquee />
         </div>

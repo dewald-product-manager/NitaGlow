@@ -1,21 +1,6 @@
 /* Phones: investors-resources. Everything here sits inside @media (max-width: 860px). */
 
 @media (max-width: 860px) {
-  /* ---- Investors hero: the opening screen holds the headline, the words, both buttons and the four figures above the bar */
-  html body main#main#main .page-hero.hero-ed:has(.hero-stats) { min-height: calc(100svh - var(--header) - var(--tab-b)) !important; padding-top: calc(var(--header) + 20px) !important; padding-bottom: 20px !important; align-items: flex-end; }
-  html body main#main#main .page-hero.hero-ed:has(.hero-stats) .eyebrow { margin: 0 !important; }
-  html body main#main#main .page-hero.hero-ed:has(.hero-stats) h1 { margin: 14px 0 0 !important; font-size: clamp(32px, 9.4vw, 38px) !important; line-height: 1.06 !important; letter-spacing: -0.02em !important; max-width: none !important; }
-  /* the paragraph sits on a dark pane so the engraving never runs through the words */
-  html body main#main#main .page-hero.hero-ed:has(.hero-stats) .lede { margin: 16px 0 0 !important; padding: 12px 14px !important; border: 0 !important; border-left: 2px solid rgba(169, 199, 159, 0.6) !important; border-radius: 0 10px 10px 0; background: rgba(10, 10, 10, 0.72); font: 400 15px/22px var(--font) !important; color: #ececec !important; }
-  html body main#main#main .page-hero.hero-ed:has(.hero-stats) .hero-actions { display: grid !important; grid-template-columns: minmax(0, 1fr); gap: 8px !important; margin: 16px 0 0 !important; }
-  html body main#main#main .page-hero.hero-ed:has(.hero-stats) .hero-actions .btn { width: 100% !important; min-height: 48px; margin: 0 !important; justify-content: center; }
-  html body main#main#main .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; margin: 16px 0 0 !important; max-width: none !important; border-radius: 12px; translate: none !important; background: rgba(255, 255, 255, 0.06) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; border: 1px solid rgba(255, 255, 255, 0.14); }
-  html body main#main#main .hero-stats > div { margin: 0 !important; padding: 10px 14px !important; }
-  html body main#main#main .hero-stats dt { font: 500 12px/16px var(--font) !important; letter-spacing: 0.04em !important; text-transform: none !important; color: #a9c79f !important; white-space: nowrap; }
-  html body main#main#main .hero-stats dd { margin: 2px 0 0 !important; font: 300 20px/24px var(--serif) !important; letter-spacing: 0 !important; white-space: nowrap; }
-}
-
-@media (max-width: 860px) {
   /* ---- section labels on these pages: the longest ("Operating proof and pipeline") stays on one line at 320 */
   html body main#main#main :is(#track-record, #looking-for, #investment-context, #process, #enquiry-section, #press, #articles, #reading, #contact) .sec-label { gap: 10px !important; font-size: 12px !important; letter-spacing: 0.1em !important; }
   html body main#main#main :is(#track-record, #looking-for, #investment-context, #process, #enquiry-section, #press, #articles, #reading, #contact) .sec-label::before { width: 20px !important; }
@@ -63,12 +48,10 @@
   html body main#main#main .pcar .pc-track { --deck-w: calc(100% - 12px); }
   html body main#main#main .pcar .pk-foot .btn { padding-inline: 4px !important; letter-spacing: -0.01em !important; }
   html body main#main#main .pcar .pk-foot .btn svg { display: none; }
-  html body main#main#main .page-hero.hero-ed:has(a[href="#press"]) .hero-actions { grid-template-columns: minmax(0, 1fr) !important; }
 }
 
 @media (max-width: 860px) {
   /* the statement is simply readable, not filled in word by word */
-  html body main#main#main #looking-for [data-fill] .fw { opacity: 1 !important; color: inherit !important; }
   html body main#main#main #looking-for .p-head p[data-fill] { font: 400 16px/24px var(--font) !important; color: #afafaf !important; }
   html body main#main#main .ledger tbody th { margin: 0 0 4px !important; }
 
@@ -178,21 +161,7 @@
 }
 
 @media (max-width: 860px) {
-  /* Resources and Contact heroes: the same dark pane behind the paragraph, so the engraving never runs through the words */
-  html body main#main#main .page-hero.hero-ed:is(:has(a[href="#press"]), :has(a[href="#contact"])) .lede { margin: 16px 0 0 !important; padding: 12px 14px !important; border: 0 !important; border-left: 2px solid rgba(169, 199, 159, 0.6) !important; border-radius: 0 10px 10px 0; background: rgba(10, 10, 10, 0.72); font: 400 15px/22px var(--font) !important; color: #ececec !important; }
-  html body main#main#main .page-hero.hero-ed:has(a[href="#press"]) .hero-actions { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px !important; margin: 16px 0 0 !important; }
-  html body main#main#main .page-hero.hero-ed:has(a[href="#press"]) .hero-actions .btn { width: 100% !important; min-height: 48px; margin: 0 !important; padding-inline: 12px !important; justify-content: center; }
-}
-
-@media (max-width: 860px) {
   /* ---- Articles: a comfortable column to read, tight headings, a quiet list of sources */
-  html body main#main#main .article-hero { min-height: 0 !important; padding: calc(var(--header) + 32px) 0 28px !important; }
-  html body main#main#main .article-hero .eyebrow { margin: 0 !important; }
-  html body main#main#main .article-hero h1 { margin: 12px 0 0 !important; font-size: clamp(30px, 8.6vw, 36px) !important; line-height: 1.1 !important; letter-spacing: -0.015em !important; }
-  html body main#main#main .article-hero .lede { margin: 14px 0 0 !important; font: 400 16px/24px var(--font) !important; }
-  html body main#main#main .article-hero .article-meta { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 18px 0 0 !important; font: 500 12px/16px var(--font) !important; letter-spacing: 0.06em !important; }
-  html body main#main#main .article-hero .article-meta span + span::before { display: none !important; }
-  html body main#main#main .article-hero .article-meta span { margin: 0 !important; white-space: nowrap; }
 
   html body main#main#main .prose { max-width: 38rem; font: 400 17px/28px var(--serif) !important; }
   html body main#main#main .prose p { margin: 0 0 16px !important; font: inherit !important; }
@@ -227,7 +196,6 @@
 
 @media (max-width: 860px) {
   /* ---- Investors hero: the four figures in two even rows; the page under it is dark too, so its first panel opens without a white seam */
-  html body main#main#main#main .hero-stats.hero-stats { gap: 0 !important; overflow: hidden; }
   html body main#main#main#main #track-record.section { clip-path: none !important; animation: none !important; }
 
   /* ---- the portfolio chart in its dark setting keeps dark ground behind its white names and dates */
@@ -352,7 +320,5 @@
 /* a tablet: two cards across (core.css), buttons and figures side by side */
 @media (min-width: 600px) and (max-width: 860px) {
   html body main#main#main#main .pcar .pc-track { --deck-w: calc(50% - 22px); }
-  html body main#main#main#main .page-hero.hero-ed:has(.hero-stats) .hero-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   html body main#main#main#main :is(#looking-for, #investment-context, #process, #track-record, #press, #articles, #reading) .p-head p { max-width: 66ch !important; }
-  html body main#main#main#main .hero-stats.hero-stats { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
 }

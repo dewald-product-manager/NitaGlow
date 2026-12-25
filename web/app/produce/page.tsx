@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { pageMeta } from '@/lib/seo';
+import { Masthead } from '@/components/Masthead';
 import { CtaBand } from '@/components/CtaBand';
 import Link from 'next/link';
 import { NextUp } from '@/components/NextUp';
@@ -17,14 +18,12 @@ export const metadata: Metadata = pageMeta({
 export default function Page() {
   return (
     <>
-      <section className="page-hero has-img">
-        <div className="bg" data-parallax="0.1"><img src={asset("/assets/img/raft-red.webp")} srcSet={`${asset("/assets/img/raft-red-900.webp")} 1200w, ${asset("/assets/img/raft-red.webp")} 1920w`} sizes="100vw" alt="A raft of red oak lettuce seedlings in the greenhouse" fetchPriority="high" decoding="async" /></div>
-        <div className="wrap">
-          <div className="eyebrow reveal">Produce</div>
-          <h1 className="reveal" style={{ "--d": ".08s" }}>Washed. Ready to eat. <em>Grown here.</em></h1>
-          <p className="lede reveal" style={{ "--d": ".16s" }}>More than 20 lines of lettuce, herbs and greens, harvested, washed and packed on the farm, and on a shelf 70&nbsp;km away instead of 1,600. Fresher when it arrives, and fresher for longer at home.</p>
-        </div>
-      </section>
+      <Masthead
+        photo="raft"
+        label="Produce"
+        title={<>Washed. Ready to eat. <em>Grown here.</em></>}
+        lede={<>More than 20 lines of lettuce, herbs and greens, harvested, washed and packed on the farm, and on a shelf 70&nbsp;km away instead of 1,600. Fresher when it arrives, and fresher for longer at home.</>}
+      />
       <section className="section">
         <div className="wrap">
           <div className="sec-label reveal">The range</div>
@@ -112,11 +111,12 @@ export default function Page() {
         </div>
       </section>
       <section className="section lines-garden">
-        <div className="lg-bg" aria-hidden="true"><img src={asset("/assets/img/produce-greens-1200.webp")} srcSet={`${asset("/assets/img/produce-greens-1200.webp")} 1200w, ${asset("/assets/img/produce-greens.webp")} 2400w`} sizes="100vw" alt="" loading="lazy" decoding="async" /></div>
         <EagerOnPhone selector=".rg-tile img, .varieties img" />
         <div className="wrap">
           <div className="sec-label reveal">The lines</div>
-          <h2 className="reveal" style={{ marginBottom: "clamp(32px,4vw,52px)" }}>What we grow, <em>week in, week out.</em></h2>
+          <div className="p-head">
+            <h2 className="reveal">What we grow, <em>week in, week out.</em></h2>
+          </div>
         </div>
         <div className="wrap">
           <div className="rg-range" data-deck="" data-deck-label="What we grow, line by line">
@@ -182,7 +182,7 @@ export default function Page() {
         </div>
       </section>
       <section className="section navy">
-        <div className="wrap split">
+        <div className="wrap split top">
           <div>
             <div className="sec-label reveal">Why a pillow pack</div>
             <h2 className="reveal">The pack protects <em>the leaves.</em></h2>
@@ -190,7 +190,7 @@ export default function Page() {
           </div>
           <div>
             <div className="sec-label reveal">Where to buy</div>
-            <p className="lead reveal">Look for the ORIBI label at Freshmark Namibia, SPAR stores, Food Lover's Market and Metro across Namibia.</p>
+            <p className="lead reveal">Look for the ORIBI label at Freshmark Namibia, SPAR stores, Food Lover’s Market and Metro across Namibia.</p>
             <p className="muted reveal">Buying for a store or a kitchen? <Link href="/supply">Talk to our sales team.</Link></p>
           </div>
         </div>

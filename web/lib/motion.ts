@@ -318,19 +318,6 @@ export function initMotion(reduce: boolean): Cleanup {
     add(k, enter(0.6), (p) => k.style.setProperty('--kv', smooth(0.05, 0.85, p).toFixed(4)));
     off.push(() => { k.classList.remove('live'); k.style.removeProperty('--kv'); });
   });
-  calm('.hero-stats').forEach((h) => {
-    add(h, (r, vh) => clamp(1 - r.top / vh, 0, 1), (p) => h.style.setProperty('--hs', p.toFixed(4)));
-  });
-
-  /* section arrivals, on every page: each section after the hero arrives once as it enters, in CSS (.sx-in): dark sections and
-     bands open from an inset rounded panel to full width; light sections draw a rule along their top and their label,
-     heading and text rise in turn. Triggered once, never tied to the scroll. */
-  {
-    const secs = all('main > section, main > div > section, main section.people, main section.ppl').filter((s) => !s.matches('.page-hero, .hero, [class*="hero"], :first-child') && !s.closest('.page-hero, .hero'));
-    const sio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { (e.target as HTMLElement).classList.add('sx-in'); sio.unobserve(e.target); } }), { rootMargin: '0px 0px -14% 0px', threshold: 0 });
-    secs.forEach((s) => { s.classList.add('sx'); sio.observe(s); });
-    off.push(() => { sio.disconnect(); secs.forEach((s) => s.classList.remove('sx', 'sx-in')); });
-  }
 
   /* The opportunity, 01: the proof panel arrives once, in CSS, when it is well into view (.opr.go), not tied to the scroll */
   all('.opr').forEach((o) => {
@@ -363,62 +350,6 @@ export function initMotion(reduce: boolean): Cleanup {
   });
 
   /* the footer mark is still: a quiet engraved finish, no water */
-
-  /* steppers: a channel of water runs from step to step, and a leaf opens at each one it reaches */
-  all('.stepper').forEach((st) => {
-    const items = all(':scope > li', st);
-    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    svg.setAttribute('class', 'sp-flow');
-    svg.setAttribute('aria-hidden', 'true');
-    svg.innerHTML = '<path class="sp-bed"/><path class="sp-water"/><path class="sp-glint"/><g class="sp-stops"></g><g class="sp-drop"><circle class="sp-glow" r="17"/><path d="M0-13C5-6 8.500-1.500 8.500 3.200A8.500 8.500 0 0 1-8.500 3.200C-8.500-1.500-5-6 0-13Z"/><path class="sp-shine" d="M-3.600 3.800A4.200 4.200 0 0 0-.4 7.400"/></g>';
-    st.prepend(svg);
-    const bed = svg.querySelector<SVGPathElement>('.sp-bed')!, water = svg.querySelector<SVGPathElement>('.sp-water')!, stops = svg.querySelector<SVGGElement>('.sp-stops')!, drop = svg.querySelector<SVGGElement>('.sp-drop')!;
-    let len = 1, at: number[] = [];
-    const leaf = 'M0 0C2-9 9-15 20-15C19-5 12 1 0 0Z';
-    const layout = () => {
-      const w = st.clientWidth, h = st.clientHeight;
-      const vertical = window.innerWidth <= 1040;
-      st.classList.toggle('vertical', vertical);
-      svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
-      const pts = items.map((li, i) => (vertical
-        ? { x: 22 + (i % 2 ? 9 : -5), y: li.offsetTop + 40 }
-        : { x: li.offsetLeft + li.offsetWidth / 2, y: i % 2 ? 78 : 34 }));
-      const first = vertical ? { x: 20, y: 0 } : { x: 0, y: 56 };
-      const end = vertical ? { x: 22, y: h } : { x: w, y: items.length % 2 ? 60 : 50 };
-      const line = [first, ...pts, end];
-      let d = `M${first.x} ${first.y}`;
-      for (let i = 0; i < line.length - 1; i++) {
-        const a = line[i], b = line[i + 1];
-        d += vertical ? `C${a.x} ${(a.y + b.y) / 2} ${b.x} ${(a.y + b.y) / 2} ${b.x} ${b.y}` : `C${(a.x + b.x) / 2} ${a.y} ${(a.x + b.x) / 2} ${b.y} ${b.x} ${b.y}`;
-      }
-      bed.setAttribute('d', d); water.setAttribute('d', d); svg.querySelector('.sp-glint')!.setAttribute('d', d);
-      len = water.getTotalLength();
-      water.style.strokeDasharray = `${len}`;
-      at = pts.map((q) => { let best = 0, bd = Infinity; for (let s = 0; s <= 240; s++) { const o = water.getPointAtLength((len * s) / 240); const dd = (o.x - q.x) ** 2 + (o.y - q.y) ** 2; if (dd < bd) { bd = dd; best = s / 240; } } return best; });
-      const arts = items.map((li) => li.querySelector('.sp-art svg')?.innerHTML ?? '');
-      stops.innerHTML = pts.map((q, i) => `<g class="sp-stop${arts[i] ? ' art' : ''}" transform="translate(${q.x} ${q.y})"><circle r="${arts[i] ? 22 : 13}"/>${arts[i] ? `<svg class="mi" x="-15" y="-15" width="30" height="30" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">${arts[i]}</svg>` : `<text dy=".36em">${i + 1}</text>`}<g class="sp-leaf" transform="translate(9 -9)"><path d="${leaf}"/></g><g class="sp-leaf b" transform="translate(-9 -9) scale(-.8 .8)"><path d="${leaf}"/></g></g>`).join('');
-    };
-    layout();
-    const ro = new ResizeObserver(() => { layout(); ask(); });
-    ro.observe(st);
-    add(st, (r, vh) => (st.classList.contains('vertical') ? clamp((vh * 0.6 - r.top) / Math.max(1, r.height), 0, 1) : clamp((vh * 0.86 - r.top) / (vh * 0.56), 0, 1)), (p) => {
-      water.style.strokeDashoffset = `${len * (1 - p)}`;
-      (svg.querySelector('.sp-glint') as SVGPathElement).style.strokeDasharray = `14 22 ${len * p} ${len * 2}`;
-      const o = water.getPointAtLength(len * p), b = water.getPointAtLength(Math.min(len, len * p + 2)), a = water.getPointAtLength(Math.max(0, len * p - 2));
-      const turn = st.classList.contains('vertical') ? (b.x - a.x) * -6 : (b.y - a.y) * 9;
-      drop.setAttribute('transform', `translate(${o.x.toFixed(1)} ${o.y.toFixed(1)}) rotate(${clamp(turn, -32, 32).toFixed(1)})`);
-      drop.style.opacity = p > 0.004 && p < 0.996 ? '1' : '0';
-      let cur = -1;
-      at.forEach((s, i) => { if (p >= s - 0.012) cur = i; });
-      items.forEach((li, i) => {
-        li.classList.toggle('on', i <= cur); li.classList.toggle('cur', i === cur);
-        stops.children[i]?.classList.toggle('on', i <= cur);
-        li.style.setProperty('--k', smooth(at[i] - 0.16, at[i] + 0.02, p).toFixed(3));
-      });
-    });
-    st.classList.add('flow');
-    off.push(() => { ro.disconnect(); svg.remove(); st.classList.remove('flow', 'vertical'); items.forEach((li) => { li.classList.remove('on', 'cur'); li.style.removeProperty('--k'); }); });
-  });
 
   window.addEventListener('scroll', ask, { passive: true });
   window.addEventListener('resize', ask);

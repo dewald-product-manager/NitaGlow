@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { pageMeta } from '@/lib/seo';
-import { HeroPhoto } from '@/components/HeroArt';
-import { HeroInside } from '@/components/HeroInside';
+import { Masthead } from '@/components/Masthead';
 import Link from 'next/link';
 import { Arrow } from '@/components/Arrow';
 import { NextUp } from '@/components/NextUp';
@@ -18,19 +17,13 @@ export const metadata: Metadata = pageMeta({
 export default function Page() {
   return (
     <>
-      <section className="page-hero hero-ed">
-        <HeroPhoto name="potatoes" />
-        <div className="wrap">
-          <div className="eyebrow reveal">Projects</div>
-          <h1 className="reveal" style={{ "--d": ".08s" }}>One method, <em>gap by gap.</em></h1>
-          <p className="lede reveal" style={{ "--d": ".16s" }}>Every Oribi project starts with an import gap that has been sized. We build the case, put supply, offtake and funding in place, then build and operate. Each project has its own timeline, so you can see exactly where it stands.</p>
-          <div className="hero-actions reveal" style={{ "--d": ".24s" }}><a className="btn btn-primary" href="#pipeline">See the pipeline <Arrow /></a> <Link className="btn btn-ghost" href="/flagship">The Okahandja farm</Link></div>
-        </div>
-        <HeroInside className="page-inside" title="On this page" items={[
-          { href: '#pipeline', title: 'The pipeline', note: 'Where each project stands' },
-          { href: '#projects', title: 'The projects', note: 'One operating, two in development' },
-        ]} />
-      </section>
+      <Masthead
+        photo="potatoes"
+        label="Projects"
+        title={<>One method, <em>gap by gap.</em></>}
+        lede="Every Oribi project starts with an import gap that has been sized. We build the case, put supply, offtake and funding in place, then build and operate. Each project has its own timeline, so you can see exactly where it stands."
+        actions={<><a className="btn btn-primary" href="#pipeline">See the pipeline <Arrow /></a> <Link className="btn btn-ghost" href="/flagship">The Okahandja farm</Link></>}
+      />
 
       <section className="section" id="pipeline">
         <div className="wrap">
@@ -46,7 +39,9 @@ export default function Page() {
       <section className="section tint" id="projects">
         <div className="wrap">
           <div className="sec-label reveal">The projects</div>
-          <h2 className="reveal" style={{ maxWidth: "20ch" }}>One operating, <em>two in development.</em></h2>
+          <div className="p-head">
+            <h2 className="reveal">One operating, <em>two in development.</em></h2>
+          </div>
           <PortfolioTimeline />
           <div className="proj-cards pj-rows mx-stack">
             <article className="proj-card reveal" id="okahandja">

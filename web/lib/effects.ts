@@ -7,18 +7,11 @@ import { glideTo } from './glide';
 import { basePath } from './site';
 import { initEnquiryForm } from './enquiry';
 import { mailHref, type Inbox } from './mail';
-import { Soundtrack, BAR } from './sound';
 import { initNextUp } from './nextup';
-import { initSheets, initTilt, initReel, initFooterLight } from './polish';
-import { initHeadings, initSectionIndex, initAmbient } from './lux';
-import { initJourney, initProofCarousel, initProofStage, initRoadmap, initStackCards, initFillText } from './journey';
+import { initJourney, initProofCarousel } from './journey';
 import { initMotion } from './motion';
 import { initDecks } from './deck';
 import { initMobile } from './mobile';
-import { initGlobe } from './globe';
-import { initMascot } from './mascot';
-/** the hero film is cut on a 97.5 bpm bar grid; the song runs at 98 bpm, so the film plays about 0.5% faster while the music is on */
-const FILM_BAR = (4 * 60) / 97.5;
 
 type Cleanup = () => void;
 
@@ -103,16 +96,15 @@ export function initEffects(): Cleanup {
     disposers.push(() => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onResize); offFrame(tick); });
   });
 
-  /* Home: every section slides up over the one before it, as the proof does over the hero. Each section scrolls through
+  /* Home: every section slides up over the one before it, the opening included. Each section scrolls through
      as usual until its foot meets the bottom of the screen; there it holds (sticky, its top set to screen height minus
      its own height) while the next section, one layer higher on its own ground, comes up over it. Wide screens only. */
-  if (document.querySelector('.hero.hero-ed') && !reduce) {
+  if (document.querySelector('.masthead-home') && !reduce) {
     const stackQ = window.matchMedia('(min-width: 861px) and (min-height: 640px)');
     const secs = Array.from(document.querySelectorAll<HTMLElement>('#main > .page > section, #main > .page > .section, #main > section'));
     const layout = () => {
       const on = stackQ.matches;
       secs.forEach((sec, i) => {
-        if (i === 0) return; /* the hero has its own hold */
         if (!on) { sec.classList.remove('stack'); sec.style.removeProperty('--stack-top'); sec.style.removeProperty('z-index'); return; }
         sec.classList.add('stack');
         sec.style.zIndex = String(i + 1);
@@ -157,7 +149,6 @@ export function initEffects(): Cleanup {
     if (reduce || CALM) all('.w', el).forEach((w) => w.classList.add('on'));
   });
 
-  const heroes = all('.hero, .page-hero.has-img');
   const parallax = all('[data-parallax]');
   const framed = all('.photo.px');
   const bigs = all('.bigtext');
@@ -207,7 +198,7 @@ export function initEffects(): Cleanup {
     { rootMargin: '160px 0px' },
   );
   const parallaxBox = (el: HTMLElement) => el.parentElement ?? el;
-  [...heroes, ...framed, ...words, ...bigs, ...galleries, ...clashers, ...parallax.map(parallaxBox), ...all('[data-land]')].forEach((el) =>
+  [...framed, ...words, ...bigs, ...galleries, ...clashers, ...parallax.map(parallaxBox), ...all('[data-land]')].forEach((el) =>
     watch.observe(el),
   );
   disposers.push(() => watch.disconnect());
@@ -260,8 +251,13 @@ export function initEffects(): Cleanup {
   disposers.push(() => window.cancelAnimationFrame(glide));
   let docH = 0;
   let vw = window.innerWidth;
+  /* on a wide screen the floating button has the margin beside the page column to itself. In a narrower window it would
+     sit on the text, so there it steps aside while the reader moves down the page and comes back when they turn up */
+  let beside = true, turnedAt = window.scrollY, goingUp = false;
   const measure = () => {
     vw = window.innerWidth;
+    const col = document.querySelector<HTMLElement>('main .wrap');
+    if (floatCta && col) beside = floatCta.offsetLeft >= col.getBoundingClientRect().right - parseFloat(getComputedStyle(col).paddingRight) + 16;
     docH = document.documentElement.scrollHeight - window.innerHeight;
     bigRows.forEach((rows) => rows.forEach((r) => (r.over = Math.max(0, r.row.scrollWidth - vw))));
   };
@@ -293,29 +289,18 @@ export function initEffects(): Cleanup {
       const under = document.elementsFromPoint(fr.left + fr.width / 2, fr.top + fr.height / 2).find((e) => !floatCta.contains(e));
       floatDark = !!under && darkGround(under);
     }
+    if (Math.abs(y - turnedAt) > 8) { goingUp = y < turnedAt; turnedAt = y; }
+    const aside = !beside && !goingUp;
     writes.push(() => {
       bar.style.setProperty('--p', progress);
       floatCta?.classList.toggle('on-dark', floatDark);
       header?.classList.toggle('is-solid', solid);
-      floatCta?.classList.toggle('show', !hasEnquiry && y > vh * 0.9 && !clash);
+      floatCta?.classList.toggle('show', !hasEnquiry && y > vh * 0.9 && !clash && !aside);
     });
 
     if (!reduce) {
-      heroes.forEach((h) => {
-        if (!near.has(h)) return;
-        const r = h.getBoundingClientRect();
-        const p = clamp(-r.top / (r.height * 0.9), 0, 1);
-        const media = h.querySelector<HTMLElement>('.hero-media, .bg');
-        writes.push(() => {
-          h.style.setProperty('--hp', p.toFixed(3));
-          h.style.setProperty('--hd', (p * 0.55).toFixed(3));
-          /* the hero photograph stays still under calm motion: no drift or zoom with the scroll */
-          if (media) media.style.transform = CALM ? '' : `translate3d(0,${(y * 0.28).toFixed(1)}px,0) scale(${(1 + p * 0.12).toFixed(4)})`;
-        });
-      });
-
       parallax.forEach((el) => {
-        if (CALM || el.closest('.hero, .page-hero')) return;
+        if (CALM) return;
         const box = parallaxBox(el);
         if (!near.has(box)) return;
         const r = box.getBoundingClientRect();
@@ -420,209 +405,6 @@ export function initEffects(): Cleanup {
   });
   listen(window, 'pointerup', press(false));
   listen(window, 'blur', press(false));
-
-  /* home film: sized to the screen, playing only while the hero is in view and the tab is visible */
-  const film = document.querySelector<HTMLVideoElement>('.hero-film');
-  if (film) {
-    type Conn = { saveData?: boolean; effectiveType?: string };
-    const conn = (navigator as Navigator & { connection?: Conn }).connection;
-    const skip = reduce || !!conn?.saveData || /2g$/.test(conn?.effectiveType ?? '');
-    /* the mascot is only the fallback: it is shown when the film cannot play, never first */
-    const media = film.closest('.hero-media');
-    const showFallback = () => media?.classList.add('film-off');
-    if (skip) showFallback();
-    if (!skip) {
-      film.muted = true;
-      /* 1080p only for large, sharp screens on a fast connection; everything else gets the lighter 720p file */
-      const px = window.innerWidth * Math.min(2, window.devicePixelRatio || 1);
-      const fast = !conn?.effectiveType || conn.effectiveType === '4g';
-      const size = px >= 1800 && window.innerWidth >= 1100 && fast ? '1080' : '720';
-      /* MP4 (H.264) is decoded by the graphics chip on almost every device, which keeps scrolling smooth */
-      const mp4 = film.canPlayType('video/mp4; codecs="avc1.640029"') !== '';
-      film.preload = 'auto';
-      /* start one beat in, on the first clean frame of the aerial shot */
-      film.addEventListener('loadedmetadata', () => { if (film.currentTime < 0.1) film.currentTime = (60 / 97.5); }, { once: true });
-      film.src = `${film.dataset.src ?? ''}-${size}.${mp4 ? 'mp4' : 'webm'}`;
-      let inView = true;
-      const play = () => {
-        if (inView && !document.hidden) film.play().catch(() => undefined);
-      };
-      /* The film fades in once it is actually moving. If it cannot start (blocked autoplay, slow or failed
-         load), the mascot appears after a few seconds and the film simply fades in over it if it starts later. */
-      let startTimer = 0;
-      let userOff = false;
-      const hero = film.closest<HTMLElement>('.hero');
-      /* switching between the film and the editorial hero: the copy fades out, the layout changes, then it fades back in */
-      let swapT = 0;
-      const swap = (change: () => void) => {
-        if (!hero || reduce) { change(); return; }
-        window.clearTimeout(swapT);
-        hero.classList.add('hero-swap');
-        swapT = window.setTimeout(() => { change(); requestAnimationFrame(() => hero.classList.remove('hero-swap')); }, 320);
-      };
-      /* once the film is really moving it takes over from the fallback, unless the visitor switched it off */
-      const show = () => {
-        window.clearTimeout(startTimer);
-        film.classList.add('playing');
-        if (!userOff && media?.classList.contains('film-off')) swap(() => media.classList.remove('film-off'));
-      };
-      const onPlaying = () => {
-        if (film.readyState >= 3) show();
-        else film.addEventListener('canplaythrough', show, { once: true });
-      };
-      const onFail = () => { window.clearTimeout(startTimer); film.classList.remove('playing'); film.removeAttribute('src'); film.load(); showFallback(); };
-      startTimer = window.setTimeout(() => { if (!film.classList.contains('playing')) showFallback(); }, 5000);
-      film.addEventListener('playing', onPlaying);
-      /* a film that was paused and plays again (switched back on) takes over at once */
-      film.addEventListener('play', () => { if (film.classList.contains('playing') && !userOff && media?.classList.contains('film-off')) swap(() => media.classList.remove('film-off')); });
-      film.addEventListener('error', onFail, { once: true });
-      const filmWatch = new IntersectionObserver(([e]) => {
-        inView = e.isIntersecting;
-        if (inView) play();
-        else film.pause();
-      });
-      filmWatch.observe(film.closest('.hero') ?? film);
-      const onVisibility = () => (document.hidden ? film.pause() : play());
-      document.addEventListener('visibilitychange', onVisibility);
-      /* the film switch: off pauses the film and lets the mascot stand in the hero; remembered for the visit */
-      const ftg = document.querySelector<HTMLButtonElement>('.film-toggle');
-      if (ftg) {
-        const label = ftg.querySelector('.ft-label');
-        const setFilm = (on: boolean, remember = true) => {
-          userOff = !on;
-          ftg.setAttribute('aria-pressed', String(on));
-          if (label) label.textContent = on ? 'Film on' : 'Film off';
-          media?.classList.toggle('user-off', !on);
-          /* on: the editorial hero stays until the film is actually moving (show() swaps it out), so it never sits over the video */
-          if (on) { if (film.classList.contains('playing') && !film.paused) swap(() => media?.classList.remove('film-off')); play(); }
-          else { swap(() => { film.pause(); media?.classList.add('film-off'); }); }
-          if (remember) { try { sessionStorage.setItem('oribi-film', on ? '1' : '0'); } catch { /* private mode */ } }
-        };
-        ftg.hidden = false;
-        const onToggle = () => setFilm(userOff);
-        ftg.addEventListener('click', onToggle);
-        /* the film is always where a visit starts; switching it off holds only for the page it was switched on */
-        const keep = () => { if (userOff) film.pause(); };
-        film.addEventListener('play', keep);
-        disposers.push(() => { ftg.removeEventListener('click', onToggle); film.removeEventListener('play', keep); ftg.hidden = true; });
-      }
-      /* as the reader scrolls on, the film gives way to the engraving: over the first half screen of scroll the film
-         dims out while the oribi and "Inside the project" come in over the same ground (--hs, 0 to 1,
-         eased towards the scroll so a wheel step glides) */
-      const heroEl = film.closest<HTMLElement>('.hero');
-      let hs = -1;
-      const hsTick = () => {
-        if (!heroEl) return;
-        const r = heroEl.getBoundingClientRect();
-        /* on wide screens the hero holds in place (sticky) while the change plays over the first half screen of scroll,
-           then the proof slides up over it; elsewhere it plays as the hero scrolls away */
-        const pinned = getComputedStyle(heroEl).position === 'sticky';
-        const target = Math.min(1, Math.max(0, pinned ? window.scrollY / (window.innerHeight * 0.5) : -r.top / (r.height * 0.45)));
-        if (target === hs) return;
-        hs = target;
-        write(() => {
-          heroEl.style.setProperty('--hs', target.toFixed(4));
-          heroEl.classList.toggle('hs-on', target > 0.5);
-        });
-        /* the film rests once it has given way entirely, and picks up again on the way back up */
-        if (hs > 0.98) { if (!film.paused) film.pause(); } else if (film.paused && !userOff && film.classList.contains('playing')) play();
-      };
-      const hsAsk = () => onFrame(hsTick);
-      if (!reduce) { window.addEventListener('scroll', hsAsk, { passive: true }); hsTick(); }
-      disposers.push(() => {
-        window.removeEventListener('scroll', hsAsk);
-        offFrame(hsTick);
-        heroEl?.style.removeProperty('--hs');
-        filmWatch.disconnect();
-        film.removeEventListener('playing', onPlaying);
-        window.clearTimeout(startTimer);
-        window.clearTimeout(swapT);
-        document.removeEventListener('visibilitychange', onVisibility);
-        film.pause();
-      });
-    }
-  }
-
-  /* soundtrack: off by default; the sound button invites a tap and starts it */
-  const toggle = document.querySelector<HTMLButtonElement>('.sound-toggle');
-  if (toggle) {
-    type SoundWindow = Window & { __oribiSound?: Soundtrack; __oribiSoundTried?: boolean };
-    const w = window as SoundWindow;
-    if (!w.__oribiSound) {
-      const probe = document.createElement('audio');
-      const opus = probe.canPlayType('audio/webm; codecs="opus"') === 'probably';
-      w.__oribiSound = new Soundtrack(`${toggle.dataset.src ?? ''}.${opus ? 'webm' : 'm4a'}`);
-    }
-    const audio = w.__oribiSound;
-    audio.load().catch(() => undefined);
-    toggle.hidden = false;
-    const label = toggle.querySelector('.st-label');
-    const show = () => {
-      const on = audio.playing;
-      toggle.setAttribute('aria-pressed', String(on));
-      toggle.classList.toggle('on', on);
-      toggle.classList.remove('waiting');
-      if (label) label.textContent = on ? 'Sound on' : 'Sound off';
-      toggle.setAttribute('aria-label', on ? 'Turn the soundtrack off' : 'Play the soundtrack');
-    };
-    /* Below the hero the toggle is out of sight, so while the music plays a small switch-off button
-       sits at the left edge. It appears only when sound is playing and the hero is off screen. */
-    const dock = document.createElement('button');
-    dock.type = 'button';
-    dock.className = 'sound-dock';
-    dock.setAttribute('aria-label', 'Turn the soundtrack off');
-    dock.innerHTML = '<span class="st-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path class="w1" d="M15.2 9.2a4 4 0 0 1 0 5.6"/><path class="w2" d="M17.8 6.6a7.7 7.7 0 0 1 0 10.8"/></svg></span><span class="st-label">Sound off</span>';
-    document.body.appendChild(dock);
-    let heroSeen = true;
-    const syncDock = () => dock.classList.toggle('show', audio.playing && !heroSeen);
-    const heroEl = toggle.closest('.hero') ?? document.querySelector('.hero');
-    if (heroEl) {
-      const heroIo = new IntersectionObserver(([e]) => { heroSeen = e.isIntersecting; syncDock(); }, { threshold: 0.15 });
-      heroIo.observe(heroEl);
-      disposers.push(() => heroIo.disconnect());
-    }
-    listen(dock, 'click', () => { audio.stop(500); });
-    disposers.push(() => dock.remove());
-    disposers.push(audio.onChange(() => { show(); syncDock(); }) as () => void);
-    /* The film's dissolves sit on bar lines. While the music plays, the film runs at the song's tempo
-       (about 0.5% faster than it was cut, which nobody can see) and a gentle playback-rate nudge keeps
-       each film bar starting with a bar of the music. The music starts in step with the film's bar
-       phase instead of jumping the film. */
-    const BASE = FILM_BAR / BAR;
-    let lock = 0;
-    const keepInStep = () => {
-      window.clearInterval(lock);
-      if (!film) return;
-      lock = window.setInterval(() => {
-        if (!audio.playing || film.paused) {
-          film.playbackRate = 1;
-          return;
-        }
-        let d = (film.currentTime / FILM_BAR - audio.time / BAR) % 1;
-        if (d < -0.5) d += 1;
-        if (d >= 0.5) d -= 1;
-        const sec = d * FILM_BAR;
-        film.playbackRate = Math.abs(sec) < 0.03 ? BASE : BASE * (1 - Math.max(-0.06, Math.min(0.06, sec * 0.6)));
-      }, 400);
-    };
-    const start = () => {
-      keepInStep();
-      return audio.start(() => (film && !film.paused ? ((film.currentTime % FILM_BAR) / FILM_BAR) * BAR : 0), 0.6, 1400);
-    };
-    disposers.push(() => window.clearInterval(lock));
-    listen(toggle, 'click', () => {
-      if (audio.playing) audio.stop(500);
-      else start().catch(() => undefined);
-    });
-
-    /* sound is off by default: the button pulses gently to invite a tap, until it has been used once */
-    toggle.classList.add('invite');
-    listen(toggle, 'click', () => toggle.classList.remove('invite'));
-    show();
-    disposers.push(() => {
-      if (audio.playing) audio.stop(600);
-    });
-  }
 
   /* scrollytelling: the step in view drives the sticky photo */
   all('.story').forEach((story) => {
@@ -867,7 +649,8 @@ export function initEffects(): Cleanup {
     const groups = new Map<Element, Element[]>();
     revealEls.forEach((el) => {
       /* cards in a swipe rail reveal together, since most of them start off screen to the side */
-      const target = el.closest('.rail') ?? (el.matches('h1, h2') ? (el.parentElement ?? el) : el);
+      let target = el.closest('.rail') ?? (el.matches('h1, h2') ? (el.parentElement ?? el) : el);
+      while (target.parentElement && getComputedStyle(target).display === 'contents') target = target.parentElement;
       groups.set(target, [...(groups.get(target) ?? []), el]);
     });
     /* everything that comes into view in the same moment reveals in reading order, 80ms apart (at most 0.4s),
@@ -955,22 +738,9 @@ export function initEffects(): Cleanup {
   }
 
   disposers.push(initNextUp(reduce, finePointer));
-  disposers.push(initSheets(true));
-  disposers.push(initTilt(true, false));
-  disposers.push(initHeadings(true));
-  disposers.push(initSectionIndex());
-  disposers.push(initAmbient(true, false));
   disposers.push(initJourney(reduce));
-  disposers.push(initProofStage(reduce));
   disposers.push(initProofCarousel(reduce));
-  disposers.push(initStackCards(reduce));
-  disposers.push(initFillText(reduce));
-  disposers.push(initRoadmap(reduce));
   disposers.push(initMotion(reduce));
-  disposers.push(initGlobe(reduce));
-  disposers.push(initMascot(true));
-  disposers.push(initReel(reduce));
-  disposers.push(initFooterLight(true, false));
   disposers.push(initEnquiryForm());
 
   const year = document.getElementById('yr');
@@ -982,7 +752,7 @@ export function initEffects(): Cleanup {
 /* whether an element sits on a dark ground: the nearest opaque background, or a photograph, decides */
 function darkGround(start: Element): boolean {
   for (let el: Element | null = start; el && el !== document.documentElement; el = el.parentElement) {
-    if (el.matches('img, video, picture, canvas, .hero, .page-hero.has-img, .cta-end, .navy, .gx-band')) return true;
+    if (el.matches('img, video, picture, canvas, .cta-end, .navy, .gx-band')) return true;
     const cs = getComputedStyle(el);
     if (cs.backgroundImage.includes('url(')) return true;
     /* a gradient ground: judged by its first colour */

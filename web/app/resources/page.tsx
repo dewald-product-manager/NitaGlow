@@ -1,8 +1,7 @@
 import type React from 'react';
 import type { Metadata } from 'next';
 import { pageMeta } from '@/lib/seo';
-import { HeroPhoto } from '@/components/HeroArt';
-import { HeroInside } from '@/components/HeroInside';
+import { Masthead } from '@/components/Masthead';
 import Link from 'next/link';
 import { Arrow, ArrowOut } from '@/components/Arrow';
 import { CtaBand } from '@/components/CtaBand';
@@ -44,20 +43,13 @@ const reading = [
 export default function Page() {
   return (
     <>
-      <section className="page-hero hero-ed">
-        <HeroPhoto name="harvest" />
-        <div className="wrap">
-          <div className="eyebrow reveal">Resources</div>
-          <h1 className="reveal" style={{ '--d': '.08s' }}>Read up before <em>you visit.</em></h1>
-          <p className="lede reveal" style={{ '--d': '.16s' }}>What the trade and farming press have written about Oribi, our own notes on how the method works, and the public sources behind the numbers on this site.</p>
-          <div className="hero-actions reveal" style={{ '--d': '.24s' }}><a className="btn btn-primary" href="#press">Press coverage <Arrow /></a><a className="btn btn-ghost" href="#articles">Oribi articles</a></div>
-        </div>
-        <HeroInside className="page-inside" title="On this page" items={[
-          { href: '#press', title: 'Oribi in the press', note: 'What the trade has written about us' },
-          { href: '#articles', title: 'Greenhouse journal', note: 'Notes from the greenhouse floor' },
-          { href: '#reading', title: 'Further reading', note: 'The sources behind the numbers' },
-        ]} />
-      </section>
+      <Masthead
+        photo="harvest"
+        label="Resources"
+        title={<>Read up before <em>you visit.</em></>}
+        lede="What the trade and farming press have written about Oribi, our own notes on how the method works, and the public sources behind the numbers on this site."
+        actions={<><a className="btn btn-primary" href="#press">Press coverage <Arrow /></a> <a className="btn btn-ghost" href="#articles">Oribi articles</a></>}
+      />
       <section className="section" id="press">
         <div className="wrap">
           <div className="sec-label reveal">Oribi in the press</div>

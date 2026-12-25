@@ -9,6 +9,8 @@ export type Article = {
   date: string;
   read: string;
   image: string;
+  /** real width of the smaller file (-900) */
+  imageSmall: number;
   imageAlt: string;
   body: ReactNode;
   sources: { label: string; url: string }[];
@@ -25,6 +27,7 @@ export const articles: Article[] = [
     date: 'November 2026',
     read: '5 minute read',
     image: '/assets/img/raft-red.webp',
+    imageSmall: 1200,
     imageAlt: 'A raft of red oak lettuce seedlings floating on the water in an Oribi greenhouse bay',
     body: (
       <>
@@ -41,7 +44,7 @@ export const articles: Article[] = [
           nitrogen plants take up readily, so the plants feed on it and, in doing so, return cleaner water to the fish.
         </p>
         <p>
-          The FAO's technical guide to the method describes it as an integrated approach to the efficient and
+          The FAO’s technical guide to the method describes it as an integrated approach to the efficient and
           sustainable intensification of agriculture. In practice, that means three populations to keep healthy at
           once: the fish, the bacteria and the crop. Each has its own ideal temperature, pH and oxygen level, and they
           do not quite agree.
@@ -101,6 +104,7 @@ export const articles: Article[] = [
     date: 'November 2026',
     read: '4 minute read',
     image: '/assets/img/spring-onions.webp',
+    imageSmall: 900,
     imageAlt: 'Spring onions being bunched by hand at harvest at the Okahandja farm',
     body: (
       <>

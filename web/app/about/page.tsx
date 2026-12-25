@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { pageMeta } from '@/lib/seo';
-import { HeroPhoto } from '@/components/HeroArt';
+import { Masthead } from '@/components/Masthead';
 import { CtaBand } from '@/components/CtaBand';
 import { PeopleSpread } from '@/components/PeopleSpread';
 import Link from 'next/link';
@@ -8,7 +8,6 @@ import { Arrow } from '@/components/Arrow';
 import { NextUp } from '@/components/NextUp';
 import { MilestoneIcon } from '@/components/MilestoneIcon';
 import { asset } from '@/lib/site';
-import { HeroInside } from '@/components/HeroInside';
 
 export const metadata: Metadata = pageMeta({
   path: '/about',
@@ -19,20 +18,12 @@ export const metadata: Metadata = pageMeta({
 export default function Page() {
   return (
     <>
-      <section className="page-hero hero-ed">
-        <HeroPhoto name="team" />
-        <div className="wrap">
-          <div className="eyebrow reveal">About</div>
-          <h1 className="reveal" style={{ "--d": ".08s" }}>A collective of investors <em>and operators.</em></h1>
-          <p className="lede reveal" style={{ "--d": ".16s" }}>Oribi brings together people from finance, farming, energy and business structuring. We find food Namibia imports that it could produce or process at home, and we build and run the operations that replace it.</p>
-        </div>
-        <HeroInside className="page-inside" title="On this page" items={[
-          { href: '#how', title: 'How the collective works', note: 'One method, four steps' },
-          { href: '#people', title: 'The people behind Oribi', note: 'Finance, structuring, farming and energy, at one table' },
-          { href: '#partners', title: 'Partners in the collective', note: 'Two partners, at the table from the start' },
-          { href: '#timeline', title: 'Timeline', note: 'Three years in, and just getting started' },
-        ]} />
-      </section>
+      <Masthead
+        photo="team"
+        label="About"
+        title={<>A collective of investors <em>and operators.</em></>}
+        lede="Oribi brings together people from finance, farming, energy and business structuring. We find food Namibia imports that it could produce or process at home, and we build and run the operations that replace it."
+      />
       <section className="section how-ed" id="how">
         <div className="wrap">
           <div className="how-top">
@@ -64,7 +55,7 @@ export default function Page() {
           <p className="how-note reveal">The first project is the Okahandja farm, one of the largest aquaponics facilities in Africa, with 9,800 m² under cover. It began supplying Namibian retailers in late 2023. Potato processing and fish feed production are in development. <Link href="/projects">See the projects</Link>.</p>
         </div>
       </section>
-      <PeopleSpread id="people" more={false} foot={<p>The farm is run day to day by its General Manager.<Link className="fn-link" href="/contact"><span>Contact details</span><span className="fn-arrow"><Arrow /></span></Link></p>} />
+      <PeopleSpread id="people" more={false} head={false} foot={<p>The farm is run day to day by its General Manager.<Link className="fn-link" href="/contact"><span>Contact details</span><span className="fn-arrow"><Arrow /></span></Link></p>} />
       <section className="section">
         <div className="wrap">
           <div className="edp" data-deck="" data-deck-label="Jobs at the farm, in photographs">

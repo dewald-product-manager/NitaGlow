@@ -1,23 +1,21 @@
 import Link from 'next/link';
 import { Arrow, ArrowOut } from './Arrow';
 import { CtaBand } from './CtaBand';
+import { Masthead } from './Masthead';
 import { NextUp } from './NextUp';
 import { articles, type Article } from '@/lib/articles';
-import { asset } from '@/lib/site';
 
 export function ArticlePage({ article }: { article: Article }) {
   const other = articles.find((a) => a.slug !== article.slug);
   return (
     <>
-      <section className="page-hero has-img article-hero">
-        <div className="bg" data-parallax="0.1"><img src={asset(article.image)} srcSet={`${asset(article.image.replace(/\.webp$/, "-900.webp"))} 1200w, ${asset(article.image)} 1920w`} sizes="100vw" alt={article.imageAlt} fetchPriority="high" decoding="async" /></div>
-        <div className="wrap">
-          <div className="eyebrow reveal"><Link href="/resources">Resources</Link> · Oribi articles</div>
-          <h1 className="reveal" style={{ '--d': '.08s' }}>{article.title} <em>{article.titleEm}</em></h1>
-          <p className="lede reveal" style={{ '--d': '.16s' }}>{article.summary}</p>
-          <p className="article-meta reveal" style={{ '--d': '.22s' }}><span>{article.kicker}</span><span>{article.date}</span><span>{article.read}</span></p>
-        </div>
-      </section>
+      <Masthead
+        photo={{ src: article.image.replace(/^.*\/|\.webp$/g, ''), alt: article.imageAlt, w: 1920, h: 1280, small: article.imageSmall }}
+        label={<><Link href="/resources">Resources</Link> · Oribi articles</>}
+        title={<>{article.title} <em>{article.titleEm}</em></>}
+        lede={article.summary}
+        note={<><span>{article.kicker}</span><span>{article.date}</span><span>{article.read}</span></>}
+      />
       <section className="section">
         <div className="wrap">
           <article className="prose reveal">
@@ -31,7 +29,7 @@ export function ArticlePage({ article }: { article: Article }) {
                   </li>
                 ))}
               </ol>
-              <p className="note">Figures marked as Oribi's are company estimates. Third-party figures are as published by the sources above.</p>
+              <p className="note">Figures marked as Oribi’s are company estimates. Third-party figures are as published by the sources above.</p>
             </footer>
             <p className="article-back"><Link className="clink" href="/resources"><span>All resources and press coverage</span><Arrow /></Link></p>
           </article>

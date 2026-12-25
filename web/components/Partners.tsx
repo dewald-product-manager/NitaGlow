@@ -3,7 +3,7 @@ import { asset } from '@/lib/site';
 
 const partners = [
   { src: '/assets/img/logo-freshmark.svg', alt: 'Freshmark', name: 'Freshmark Namibia', w: 170, h: 46 },
-  { src: '/assets/img/logo-foodlovers.png', alt: "Food Lover's Market", name: "Food Lover's Market", w: 120, h: 74 },
+  { src: '/assets/img/logo-foodlovers.png', alt: "Food Lover’s Market", name: "Food Lover’s Market", w: 120, h: 74 },
   { src: '/assets/img/logo-metro.png', alt: 'Metro', name: 'Metro Namibia', w: 150, h: 62 },
   { src: '/assets/img/logo-nfpm.png', alt: 'Namibian Fresh Produce Market', name: 'Namibian Fresh Produce Market', w: 118, h: 74 },
 ];
@@ -96,7 +96,7 @@ export function ShelvesSpread() {
         <div className="shl-text">
           <p className="shl-eyebrow reveal">Local retail, lasting impact</p>
           <h2 className="reveal" id="partners-h">Namibian shelves.</h2>
-          <p className="shl-lede reveal" style={{ '--d': '.08s' } as React.CSSProperties}>A route to market for established Namibian retailers and wholesalers. This route to market is the operating proof behind Oribi&apos;s next import-substitution projects.</p>
+          <p className="shl-lede reveal" style={{ '--d': '.08s' } as React.CSSProperties}>A route to market for established Namibian retailers and wholesalers. This route to market is the operating proof behind Oribi’s next import-substitution projects.</p>
           <ol className="shl-list reveal" style={{ '--d': '.12s' } as React.CSSProperties}>
             {points.map((pt, i) => (
               <li key={pt.label}><span>{String(i + 1).padStart(2, '0')}</span>{pt.label}</li>

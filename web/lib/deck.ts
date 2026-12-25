@@ -14,7 +14,7 @@ const arrow = (d: string) => `<svg viewBox="0 0 24 24" width="18" height="18" fi
 
 /** Is the ground behind this element dark? The first painted background up the tree decides; a photograph counts as dark. */
 function onDark(el: HTMLElement): boolean {
-  if (el.closest('.navy, .on-dark, .band, .cta-end, .hero, .site-footer')) return true;
+  if (el.closest('.navy, .on-dark, .band, .cta-end, .site-footer')) return true;
   for (let n: HTMLElement | null = el.parentElement; n; n = n.parentElement) {
     const m = getComputedStyle(n).backgroundColor.match(/[\d.]+/g)?.map(Number);
     if (m && (m[3] ?? 1) > 0.5) return m[0] * 0.299 + m[1] * 0.587 + m[2] * 0.114 < 128;

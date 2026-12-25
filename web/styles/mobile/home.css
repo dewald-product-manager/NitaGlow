@@ -1,49 +1,4 @@
-/* Phones: home. Everything here sits inside @media (max-width: 860px). */
-
-@media (max-width: 860px) {
-  /* ================= hero: exactly the screen between the two bars ================= */
-  html body main#main#main .hero.hero-ed { box-sizing: border-box; height: calc(100svh - var(--tab-b)) !important; min-height: 0 !important; padding-top: calc(var(--header) + env(safe-area-inset-top)); align-items: stretch; }
-  /* the film keeps its place: no parallax, so no strip of bare ground shows under it */
-  html body main#main#main .hero.hero-ed .hero-media { inset: 0 !important; transform: none !important; translate: none !important; }
-  html body main#main#main .hero.hero-ed .hero-inner { display: flex; flex-direction: column; justify-content: flex-end; height: 100%; padding-top: 60px !important; padding-bottom: 16px !important; }
-  html body main#main#main .hero.hero-ed .hero-inner > * { transform: none !important; }
-  html body main#main#main .hero.hero-ed .hero-inner > .reveal.in { opacity: 1 !important; }
-  html body main#main#main .hero.hero-ed .hero-copy { display: flex; flex-direction: column; min-height: 0; }
-
-  html body main#main#main .hero.hero-ed .hero-inner .eyebrow { margin: 0 !important; gap: 0 !important; white-space: nowrap; font: 500 12px/16px var(--font) !important; letter-spacing: .06em !important; }
-  html body main#main#main .hero.hero-ed .hero-inner .eyebrow::before { display: none; }
-  html body main#main#main .hero.hero-ed .hero-inner h1 { margin: 12px 0 0 !important; font-size: clamp(30px, 9vw, 36px) !important; line-height: 1.06 !important; max-width: none !important; }
-  html body main#main#main .hero.hero-ed .hero-inner .hero-rule { margin: 16px 0 0 !important; }
-  html body main#main#main .hero.hero-ed .hero-inner .lede { max-width: none !important; margin: 16px 0 0 !important; font-size: 16px !important; line-height: 24px !important; }
-  html body main#main#main .hero.hero-ed .hero-inner .hero-actions { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: 8px !important; margin: 20px 0 0 !important; }
-  html body main#main#main .hero.hero-ed .hero-inner .hero-actions .btn { width: 100%; height: 48px !important; min-height: 48px !important; border-radius: 12px !important; justify-content: center; font: 500 16px/1 var(--font) !important; white-space: nowrap; }
-
-  /* the film and sound switches: two quiet 44px icon buttons, clear of the words */
-  html body main#main#main .hero-ctl { top: calc(var(--header) + env(safe-area-inset-top) + 8px) !important; right: var(--gutter) !important; gap: 8px !important; }
-  html body main#main#main .hero-ctl :is(.film-toggle, .sound-toggle) { display: grid; place-items: center; width: 44px !important; min-width: 44px !important; height: 44px !important; min-height: 44px !important; padding: 0 !important; border: 0 !important; border-radius: 12px !important; background: rgba(14, 14, 14, .42) !important; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22) !important; opacity: 1 !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; animation: none !important; }
-  html body main#main#main .hero-ctl :is(.film-toggle, .sound-toggle)[hidden] { display: none; }
-  html body main#main#main .hero-ctl :is(.ft-label, .st-label) { position: absolute !important; display: block !important; width: 1px; height: 1px; margin: -1px; clip-path: inset(50%); white-space: nowrap; }
-  html body main#main#main .hero-ctl :is(.ft-icon, .st-icon) { display: grid; place-items: center; }
-  html body main#main#main .hero-ctl :is(.film-toggle, .sound-toggle):active { background: rgba(14, 14, 14, .66) !important; }
-
-  /* while the soundtrack plays and the hero is out of sight: one 44px switch in the top bar, never over the content */
-  html body .sound-dock { top: calc(env(safe-area-inset-top) + 6px); right: calc(var(--gutter) + 100px); bottom: auto; left: auto; width: 44px; min-height: 44px; height: 44px; padding: 0; justify-content: center; border-radius: 12px; background: #131313; z-index: 1002; }
-  html body .sound-dock .st-label { position: absolute; width: 1px; height: 1px; margin: -1px; clip-path: inset(50%); white-space: nowrap; }
-}
 /* a shorter screen: the same hero, a little tighter */
-@media (max-width: 860px) and (max-height: 760px) {
-  html body main#main#main .hero.hero-ed .hero-inner h1 { font-size: 30px !important; margin-top: 8px !important; }
-  html body main#main#main .hero.hero-ed .hero-inner .hero-rule { display: none; }
-  html body main#main#main .hero.hero-ed .hero-inner .lede { margin-top: 12px !important; font-size: 15px !important; line-height: 22px !important; }
-  html body main#main#main .hero.hero-ed .hero-inner .hero-actions { margin-top: 16px !important; }
-  html body main#main#main .hero.hero-ed .hero-inner .hero-actions .btn { height: 44px !important; min-height: 44px !important; }
-}
-@media (max-width: 359px) {
-  /* no room beside the logo for both: while the soundtrack plays the switch takes the call to action's place */
-  html body .sound-dock { right: var(--gutter); }
-  html:has(.sound-dock.show) body .hd-cta { display: none; }
-  html body main#main#main .hero.hero-ed .hero-inner .eyebrow { text-transform: none; letter-spacing: .02em !important; font-size: 13px !important; }
-}
 
 @media (max-width: 860px) {
   /* ================= #proof: four cards to swipe ================= */
@@ -51,35 +6,6 @@
   html body main#main#main #proof .p-head h2 { font-size: 28px !important; line-height: 34px !important; }
   /* the opening paragraph is the first card's own text, so the heading block keeps just the heading */
   html body main#main#main #proof .p-head p { display: none !important; }
-  html body main#main#main #proof .pcar .pc-card[data-i="0"] .pp-top { display: block !important; }
-  html body main#main#main #proof .pcar .pc-card[data-i="0"] .pp-h { display: none !important; }
-  html body main#main#main #proof .pcar { margin-top: 0 !important; }
-  html body main#main#main #proof .pcar .pc-pin { position: static !important; }
-  html body main#main#main #proof .pcar .pc-rail { display: none !important; }
-  html body main#main#main #proof .pcar .pc-card { display: flex !important; flex-direction: column; gap: 12px; height: auto !important; min-height: 0 !important; padding: 16px !important; border: 1px solid rgba(224, 224, 224, 0.1) !important; border-radius: 16px !important; background: #0e0e0e !important; box-shadow: none !important; overflow: hidden; }
-  html body main#main#main #proof .pcar .pc-img { flex: none; aspect-ratio: 2 / 1 !important; border-radius: 10px !important; overflow: hidden; }
-  html body main#main#main #proof .pcar .pc-img img { transform: none !important; animation: none !important; }
-  html body main#main#main #proof .pcar .pc-img figcaption { left: 8px !important; bottom: 8px !important; max-width: calc(100% - 16px); padding: 5px 8px !important; border-radius: 6px; font: 500 12px/16px var(--font) !important; letter-spacing: 0 !important; text-transform: none !important; }
-  html body main#main#main #proof .pcar .pc-body { flex: 1 1 auto; gap: 0 !important; padding: 0 !important; justify-content: flex-start !important; min-height: 0; }
-  html body main#main#main #proof .pcar .pp-k { gap: 10px !important; font: 600 12px/16px var(--font) !important; letter-spacing: .08em !important; }
-  html body main#main#main #proof .pcar .pp-k i { width: 24px !important; height: 24px !important; border-radius: 6px; font-size: 12px !important; }
-  html body main#main#main #proof .pcar .pc-body .pp-top { margin-top: 8px; }
-  html body main#main#main #proof .pcar .pc-body .pp-h { margin: 0 0 6px !important; font-size: 22px !important; line-height: 28px !important; max-width: none !important; }
-  html body main#main#main #proof .pcar .pc-body .pp-d { font-size: 15px !important; line-height: 22px !important; max-width: none !important; }
-  html body main#main#main #proof .pcar .pc-body .pp-body { display: block !important; margin-top: auto !important; padding-top: 12px !important; }
-  html body main#main#main #proof .pcar .pp-sub { margin-bottom: 8px !important; padding-bottom: 0 !important; border: 0 !important; font: 600 12px/16px var(--font) !important; letter-spacing: .08em !important; }
-  html body main#main#main #proof .pcar .pp-row { align-items: center !important; gap: 12px !important; }
-  html body main#main#main #proof .pcar .pp-art { flex: none; width: auto !important; height: 52px !important; max-width: 72px; object-fit: contain; }
-  html body main#main#main #proof .pcar .num { font-size: 36px !important; line-height: 40px !important; }
-  html body main#main#main #proof .pcar .num small { margin-left: 4px !important; font-size: 16px !important; line-height: 1; color: #9e9e9e !important; }
-  html body main#main#main #proof .pcar .cap { margin-top: 4px !important; font-size: 14px !important; line-height: 20px !important; max-width: none !important; }
-  html body main#main#main #proof .pcar .pp-viz { max-width: none !important; margin-top: 10px !important; }
-  html body main#main#main #proof .pcar .pp-viz em { font-size: 12px !important; }
-  html body main#main#main #proof .pcar .pp-viz.split { padding-bottom: 22px !important; }
-  html body main#main#main #proof .pcar .pp-viz.bars { gap: 10px !important; }
-  html body main#main#main #proof .pcar .pp-viz.bars span { display: grid !important; grid-template-columns: minmax(0, 1fr) 32px; grid-template-areas: "l l" "b v"; gap: 4px 10px !important; align-items: center; }
-  html body main#main#main #proof .pcar .pp-viz.bars i { width: var(--w) !important; min-width: 6px; }
-  html body main#main#main #proof .pcar .pp-viz.bars b { text-align: right; }
 }
 
 /* the farm's photograph and map: one wrapper per card; outside phones they add no box of their own */
@@ -193,89 +119,25 @@
   html body main#main#main .shl-ed .shl-by img { max-height: 32px; }
 }
 
-@media (max-width: 860px) {
-  /* ================= four ways to work with us: a swipe row; its own arrows, steps and counter give way to the deck's ================= */
-  html body main#main#main .ww { padding: 44px 0 !important; background: #0e0e0e !important; overflow: hidden; }
-  html body main#main#main .ww :is(.ww-leaves, .ww-stone, .ww-join, .ww-ctl, .ww-rail) { display: none !important; }
-  html body main#main#main .ww .ww-head { gap: 8px !important; margin-top: 0 !important; }
-  html body main#main#main .ww .ww-head h2 { font-size: 28px !important; line-height: 34px !important; max-width: none !important; }
-  html body main#main#main .ww .ww-head p { max-width: none !important; padding: 0 !important; border: 0 !important; font: 400 15px/22px var(--font) !important; color: #c3c3c3 !important; }
-  html body main#main#main .ww :is(.ww-pin, .ww-sticky) { position: static !important; height: auto !important; min-height: 0 !important; }
-  html body main#main#main .ww .ww-stage { margin: 16px 0 0 !important; touch-action: auto; }
-  html body main#main#main .ww .ww-cards { --deck-gap: 12px; margin-bottom: 0; padding-block: 0 !important; transition: none !important; }
-  html body main#main#main .ww .ww-card { display: flex !important; flex-direction: column; gap: 12px; visibility: visible !important; pointer-events: auto !important; padding: 16px !important; border: 1px solid rgba(224, 224, 224, 0.1) !important; border-radius: 16px !important; background: #0e0e0e !important; box-shadow: none !important; cursor: default; transition: none !important; }
-  html body main#main#main .ww .ww-card:is(::before, ::after) { display: none; }
-  html body main#main#main .ww .ww-card.on { border-top: 1px solid rgba(224, 224, 224, 0.1) !important; }
-  html body main#main#main .ww .ww-card .ww-cta { pointer-events: auto !important; }
-  html body main#main#main .ww .ww-img { flex: none; margin: 0; aspect-ratio: 2 / 1; border-radius: 10px !important; overflow: hidden; }
-  html body main#main#main .ww .ww-img img { width: 100%; height: 100%; object-fit: cover; transform: none !important; border-radius: 0 !important; }
-  html body main#main#main .ww .ww-body { display: flex; flex: 1; flex-direction: column; min-height: 0; padding: 0 !important; }
-  html body main#main#main .ww .ww-k { display: flex; align-items: center; justify-content: space-between; margin: 0; }
-  html body main#main#main .ww .ww-k i { width: auto !important; height: auto !important; min-width: 0 !important; padding: 0 !important; background: none !important; border-radius: 0 !important; font: italic 400 24px/28px var(--serif) !important; color: #a9c79f !important; }
-  html body main#main#main .ww .ww-ico { width: 40px !important; height: 40px !important; }
-  html body main#main#main .ww .ww-card h3 { margin: 4px 0 8px !important; min-height: 0 !important; font: 400 24px/28px var(--serif) !important; }
-  html body main#main#main .ww .ww-card p { font: 400 15px/22px var(--font) !important; }
-  html body main#main#main .ww .ww-card p + p { margin-top: 10px !important; }
-  html body main#main#main .ww .ww-card p b { margin-bottom: 2px !important; font: 600 12px/16px var(--font) !important; letter-spacing: .08em !important; }
-  html body main#main#main .ww .ww-card p:last-of-type { margin-bottom: 12px !important; }
-  html body main#main#main .ww .ww-cta { min-height: 44px; margin-top: auto !important; padding-top: 12px !important; }
-}
-
 /* a short phone (320 x 568): cards still fit between the bars */
-@media (max-width: 860px) and (max-height: 640px) {
-  html body main#main#main #proof .pcar .pc-img, html body main#main#main .ww .ww-img { aspect-ratio: 3 / 1 !important; }
-  html body main#main#main #proof .pcar .pc-card { gap: 6px; padding: 12px !important; }
-  html body main#main#main #proof .pcar .pp-art { height: 40px !important; }
-  html body main#main#main #proof .pcar .pc-body .pp-body { padding-top: 8px !important; }
-  html body main#main#main #proof .pcar .pc-body .pp-top { margin-top: 6px; }
-  html body main#main#main #proof .pcar .pc-body .pp-h { font-size: 20px !important; line-height: 24px !important; }
-  html body main#main#main #proof .pcar .pc-body .pp-d, html body main#main#main .ww .ww-card p { font-size: 14px !important; line-height: 20px !important; }
-  html body main#main#main #proof .pcar .num { font-size: 30px !important; line-height: 34px !important; }
-  html body main#main#main #proof .pcar .pp-viz { margin-top: 6px !important; }
-  html body main#main#main .ww .ww-card { gap: 8px; padding: 12px !important; }
-  html body main#main#main .ww .ww-card h3 { font-size: 21px !important; line-height: 24px !important; margin: 0 0 4px !important; }
-  html body main#main#main .ww .ww-ico { width: 32px !important; height: 32px !important; }
-  html body main#main#main .ww .ww-card p + p { margin-top: 6px !important; }
-}
 
 /* a tablet: the photographs in the cards stay a band, not a wall */
-@media (min-width: 600px) and (max-width: 860px) {
-  html body main#main#main #proof .pcar .pc-img, html body main#main#main .ww .ww-img { aspect-ratio: auto !important; height: 220px; }
-}
 
 /* the first proof card: the section already says "The proof", so on phones its label names the figure instead */
 .pp-kp { display: none; }
 
 @media (max-width: 860px) {
-  /* the hero never cuts its own words or buttons off: taller than the screen when it has to be (a small or sideways phone) */
-  html body main#main#main#main .hero.hero-ed { height: auto !important; min-height: calc(100svh - var(--tab-b)) !important; }
-  html body main#main#main#main .hero.hero-ed .hero-inner { height: auto; align-self: stretch; }
 
   /* the sound switch in the top bar: quiet, the height of the button beside it, and out of the way of the open menu */
-  html body .sound-dock.sound-dock.sound-dock { top: calc(env(safe-area-inset-top) + 10px); width: 40px; height: 36px; min-height: 36px; border: 1px solid rgba(224, 224, 224, 0.16) !important; border-radius: 10px !important; background: #0e0e0e !important; color: #e0e0e0 !important; box-shadow: none !important; }
-  html body .sound-dock.sound-dock::after { content: ""; position: absolute; inset: -5px -3px; }
-  html:has(.nav.open) body .sound-dock.sound-dock { visibility: hidden; }
 
-  html body main#main#main#main #proof .pcar .pc-track { --deck-w: calc(100% - 28px); }
   html body main#main#main#main #proof .pp-kw { display: none; }
   html body main#main#main#main #proof .pp-kp { display: inline; }
-  html body main#main#main#main #proof .pcar .pc-card[data-i="0"] .pp-sub { display: none !important; }
-  html body main#main#main#main #proof .pcar .pc-card[data-i="0"] .pp-body { order: 1; margin-top: 0 !important; padding-top: 8px !important; }
-  html body main#main#main#main #proof .pcar .pc-card[data-i="0"] .pp-top { order: 2; margin-top: 12px; }
   /* a card with fewer words has a taller photograph, not a hole in the middle */
-  html body main#main#main#main #proof .pcar .pc-card .pc-img { flex: 1 1 auto !important; }
-  html body main#main#main#main #proof .pcar .pc-card .pc-body { flex: 0 0 auto !important; }
-  html body main#main#main#main #proof .pcar .num small { font-size: 18px !important; }
-  html body main#main#main#main #proof .pcar .pc-card[data-i="1"] .num small { font-size: 26px !important; }
   /* all 48 dots show at any width: sixteen to a row */
-  html body main#main#main#main #proof .pcar .pp-viz.dots { grid-template-columns: repeat(16, minmax(0, 1fr)) !important; gap: 6px !important; }
-  html body main#main#main#main #proof .pcar .pp-viz.dots i { width: 100% !important; height: auto !important; }
-  html body main#main#main#main #proof .pcar .pp-viz.bars span { padding: 0; margin: 0; }
-  html body main#main#main#main #proof .pcar .pp-viz.bars { flex: 1 1 auto; width: 100%; margin-top: 0 !important; }
 
   html body main#main#main#main #farm { scroll-margin-top: -28px; }
   html body main#main#main#main #farm .dm-cd .dm-map { margin: 0 !important; background: none; }
-  html body main#main#main#main #farm .dm-map > img { border-radius: 0 !important; }
+  html body main#main#main#main #farm .dm-in > img { border-radius: 0 !important; }
   /* the map's names, set apart from each other at this size */
   html body main#main#main#main #farm .dm-land:nth-of-type(1) { left: 15% !important; }
   html body main#main#main#main #farm .dm-land:nth-of-type(2) { left: 70% !important; }
@@ -294,28 +156,14 @@
   html body main#main#main#main #next .ne-actions .clink { justify-self: center; margin: 0 !important; }
 
   /* one size of section heading and of opening line down the whole page */
-  html body main#main#main#main :is(#farm .dm-head h3, .shl-ed h2, .ww .ww-head h2) { font-size: 32px !important; line-height: 36px !important; }
-  html body main#main#main#main :is(#next .p-head p, .shl-ed .shl-lede, .ww .ww-head p) { font-size: 16px !important; line-height: 24px !important; }
-  html body main#main#main#main .ww .ww-ico { flex: none; opacity: 1 !important; }
-  html body main#main#main#main .ww .ww-ico svg { display: block; width: 100% !important; height: 100% !important; }
+  html body main#main#main#main :is(#farm .dm-head h3, .shl-ed h2) { font-size: 32px !important; line-height: 36px !important; }
+  html body main#main#main#main :is(#next .p-head p, .shl-ed .shl-lede) { font-size: 16px !important; line-height: 24px !important; }
 }
 @media (max-width: 359px) {
-  html body main#main#main#main .hero.hero-ed .hero-inner { padding-top: 48px !important; padding-bottom: 12px !important; }
-  html body main#main#main#main .hero.hero-ed .hero-inner h1 { font-size: 27px !important; }
-  html body main#main#main#main .hero.hero-ed .hero-inner .lede { font-size: 14px !important; line-height: 20px !important; }
-  html body main#main#main#main .hero.hero-ed .hero-inner .hero-actions { margin-top: 12px !important; }
-  html body main#main#main#main #proof .pcar .pc-track { --deck-w: calc(100% - 20px); }
-  html body main#main#main#main #proof .pcar .cap { font-size: 13px !important; line-height: 18px !important; text-wrap: balance; }
-  html body main#main#main#main #proof .pcar .pc-card .pc-img { aspect-ratio: 16 / 5 !important; }
   html body main#main#main#main #farm .dm-bars :is(dt, dd) { font-size: 14px !important; letter-spacing: -.01em; white-space: nowrap; }
   html body main#main#main#main .shl-ed .shl-eyebrow::after { display: none; }
-  html body main#main#main#main .ww .ww-label.ww-label.ww-label { gap: 10px !important; letter-spacing: .02em !important; }
-  html body main#main#main#main .ww .ww-label.ww-label.ww-label > * { white-space: nowrap !important; }
-  html body main#main#main#main .ww .ww-label.ww-label.ww-label::before, html body main#main#main#main .ww .ww-label.ww-label.ww-label::after { max-width: 12px !important; }
 }
 @media (min-width: 600px) and (max-width: 860px) {
-  html body main#main#main#main #proof .pcar .pc-track { --deck-w: calc(50% - 22px); }
-  html body main#main#main#main #proof .pcar .pc-card .pc-img { aspect-ratio: auto !important; height: auto !important; min-height: 200px !important; }
   /* two cards, both in view */
   html body main#main#main#main #farm .dm-deck { --deck-w: calc(50% - 6px); }
   html body main#main#main#main #next .ne-photo img, html body main#main#main#main .shl-ed .shl-photo { aspect-ratio: 5 / 2 !important; }

@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { pageMeta } from '@/lib/seo';
-import { HeroPhoto } from '@/components/HeroArt';
-import { HeroInside } from '@/components/HeroInside';
+import { Masthead } from '@/components/Masthead';
 import { EnquiryForm } from '@/components/EnquiryForm';
 import { NextUp } from '@/components/NextUp';
 
@@ -14,18 +13,12 @@ export const metadata: Metadata = pageMeta({
 export default function Page() {
   return (
     <>
-      <section className="page-hero hero-ed">
-        <HeroPhoto name="hands" />
-        <div className="wrap">
-          <div className="eyebrow reveal">Contact</div>
-          <h1 className="reveal" style={{ "--d": ".08s" }}>Talk to <em>the people who run it.</em></h1>
-          <p className="lede reveal" style={{ "--d": ".16s" }}>Use the form, or reach us directly. Every message is read and answered by the Oribi team.</p>
-        </div>
-        <HeroInside className="page-inside" title="On this page" items={[
-          { href: '#contact', title: 'Direct details', note: 'General enquiries' },
-          { href: '#enquiry-wrap', title: 'Send an enquiry', note: 'Tell us what you have in mind' },
-        ]} />
-      </section>
+      <Masthead
+        photo="hands"
+        label="Contact"
+        title={<>Talk to <em>the people who run it.</em></>}
+        lede="Use the form, or reach us directly. Every message is read and answered by the Oribi team."
+      />
       <section className="section" id="contact">
         <div className="wrap split top">
           <div className="sticky-col">

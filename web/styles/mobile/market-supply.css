@@ -19,13 +19,8 @@
   html body main#main#main :is(#open + .band, .band:has(+ .sup-who))::after { background: rgba(12, 12, 12, 0.68) !important; }
   html body main#main#main :is(#open + .band, .band:has(+ .sup-who)) .q { color: #fff !important; text-wrap: balance; }
   html body main#main#main :is(#open + .band, .band:has(+ .sup-who)) .by { font: 500 14px/20px var(--font) !important; letter-spacing: 0 !important; text-transform: none !important; color: rgba(255, 255, 255, 0.86) !important; }
-  html body main#main#main .page-hero.has-img:has(~ .sup-who) .eyebrow { color: rgba(255, 255, 255, 0.9) !important; }
 
   /* ================================================================= The opportunity */
-
-  /* the engraving stays behind the words; the source's date is not left alone on a line */
-  html body main#main#main .page-hero.hero-ed .he-gemsbok .he-animal { opacity: 0.3 !important; }
-  html body main#main#main .page-hero.hero-ed:has(.he-gemsbok) .src { text-wrap: balance; }
 
   /* 01: the story, then its photograph in a frame that does not run to four fifths of the screen */
   html body main#main #closed .split.ri-pair { gap: 24px !important; }

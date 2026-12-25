@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Arrow } from '@/components/Arrow';
+import { Masthead } from '@/components/Masthead';
 
 export const metadata: Metadata = {
   title: 'Page not found | Oribi',
@@ -9,22 +9,11 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <section className="page-hero">
-      <div className="wrap">
-        <div className="eyebrow">Page not found</div>
-        <h1>
-          This page has <em>moved on.</em>
-        </h1>
-        <p className="lede">The link may be out of date. The farm, the market data and the team are all one click away.</p>
-        <div className="hero-actions">
-          <Link className="btn btn-primary" href="/">
-            Back to the beginning <Arrow />
-          </Link>
-          <Link className="btn btn-line" href="/flagship">
-            See the Okahandja farm
-          </Link>
-        </div>
-      </div>
-    </section>
+    <Masthead
+      label="Page not found"
+      title={<>This page has <em>moved on.</em></>}
+      lede="The link may be out of date. The farm, the market data and the team are all one click away."
+      actions={<><Link className="btn btn-primary" href="/">Back to the beginning</Link> <Link className="btn btn-ghost" href="/flagship">See the Okahandja farm</Link></>}
+    />
   );
 }

@@ -18,8 +18,8 @@ export function Distance({ children }: { children?: React.ReactNode }) {
       <div className="dm-main">
         <header className="dm-head">
           <span className="dm-eyebrow">Global food supply</span>
-          <h3>From a Namibian Farm to <em>a City Shelf</em></h3>
-          <p>How a short drive from Okahandja is growing one of Africa&apos;s largest aquaponics harvests.</p>
+          <h3>From a Namibian farm to <em>a city shelf.</em></h3>
+          <p>How a short drive from Okahandja is growing one of Africa’s largest aquaponics harvests.</p>
         </header>
         <div className="dm-body">
           <span className="k">To a Windhoek shelf</span>
@@ -49,6 +49,7 @@ export function Distance({ children }: { children?: React.ReactNode }) {
         </div>
         <div className="dm-cd">
         <figure className="dm-map" role="img" aria-label={MAP_LABEL}>
+          <div className="dm-in">
           <img src={asset('/assets/img/map-windhoek.webp')} alt="" width={1200} height={686} loading="lazy" decoding="async" />
           <svg viewBox="150 130 1120 640" preserveAspectRatio="none" aria-hidden="true">
             <path className="dm-border" d={BORDERS} />
@@ -58,10 +59,11 @@ export function Distance({ children }: { children?: React.ReactNode }) {
           </svg>
           <span className="dm-land" style={{ left: '13%', top: '62%' }}>Namibia</span>
           <span className="dm-land" style={{ left: '61%', top: '24%' }}>Botswana</span>
-          <span className="dm-land" style={{ left: '40%', top: '84%' }}>South Africa</span>
+          <span className="dm-land" style={{ left: '46%', top: '80%' }}>South Africa</span>
           <span className="dm-pin far" style={at(JHB)}><i />Johannesburg</span>
           <span className="dm-pin near" style={at(OKA)}><i />Okahandja</span>
           <span className="dm-pin shelf" style={at(WHK)}><i />Windhoek</span>
+          </div>
         </figure>
         <p className="dm-cap-m" aria-hidden="true">{MAP_LABEL}</p>
         </div>

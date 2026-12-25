@@ -20,7 +20,6 @@ export function Footer() {
           <div className="ft-brand">
             <a className="flogo" href={asset('/')} aria-label="Oribi home">
               <Logo id="lg-ft" />
-              <i aria-hidden="true" />
             </a>
             <p>
               A collective of investors and operators. Local production and processing that replaces imports.
@@ -80,10 +79,6 @@ export function Footer() {
               Participation is discussed privately and is subject to formal documentation. Oribi figures describe capacity and
               structure, not sales results; third-party figures are credited to their sources.
             </p>
-            <a className="made-by" href="https://www.terrahealthtech.co.za" target="_blank" rel="noopener">
-              <span>Website by</span>
-              <img src={asset('/assets/img/crafted-white.svg')} alt="Crafted" width={354} height={100} loading="lazy" />
-            </a>
           </div>
         </div>
 

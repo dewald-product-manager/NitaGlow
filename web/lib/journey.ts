@@ -1,6 +1,6 @@
 /**
- * Moving through content: numbered lists that follow the reader,
- * and a story rail that fills as the steps go by. Plain DOM, no dependencies; skipped for reduced motion.
+ * Moving through content: a story rail that fills as the steps go by, and rows of cards that slide with the scroll.
+ * Plain DOM, no dependencies; skipped for reduced motion.
  */
 import { offFrame, onFrame, write } from './frame';
 import { damper } from './motion';
@@ -14,38 +14,12 @@ const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
 /** One frame loop for everything here, driven by scroll and resize. */
 export function initJourney(reduce: boolean): Cleanup {
   const q = <T extends HTMLElement>(s: string) => Array.from(document.querySelectorAll<T>(s));
-  const lists = q('.unlock, .numbered').map((list) => ({ list, rows: Array.from(list.querySelectorAll<HTMLElement>(':scope > li')) }));
   const stories = q('.story-steps').map((el) => ({ el, steps: Array.from(el.querySelectorAll<HTMLElement>('.story-step')), media: el.closest('.story-wrap')?.querySelector<HTMLElement>('.story-media') ?? null }));
-  if (!lists.length && !stories.length) return () => {};
+  if (!stories.length || reduce) return () => {};
 
-  if (reduce) {
-    lists.forEach(({ list, rows }) => { list.style.setProperty('--rp', '1'); rows.forEach((r) => r.classList.add('seen')); });
-    return () => lists.forEach(({ list, rows }) => { list.style.removeProperty('--rp'); rows.forEach((r) => r.classList.remove('seen')); });
-  }
-
-  lists.forEach(({ list }) => list.classList.add('follow'));
   const paint = () => {
     const vh = window.innerHeight;
     const mid = vh * 0.55;
-    lists.forEach(({ list, rows }) => {
-      const r = list.getBoundingClientRect();
-      if (r.bottom < -80 || r.top > vh + 80) return;
-      let best = -1, dist = Infinity;
-      rows.forEach((row, i) => {
-        const b = row.getBoundingClientRect();
-        const d = Math.abs(b.top + b.height / 2 - mid);
-        if (d < dist) { dist = d; best = i; }
-      });
-      const inside = r.top < mid && r.bottom > mid - 40;
-      const seen = rows.map((row) => row.getBoundingClientRect().top < mid);
-      write(() => {
-        list.style.setProperty('--rp', clamp((mid - r.top) / Math.max(1, r.height), 0, 1).toFixed(3));
-        rows.forEach((row, i) => {
-          row.classList.toggle('cur', inside && i === best);
-          row.classList.toggle('seen', seen[i]);
-        });
-      });
-    });
     stories.forEach(({ el, steps, media }) => {
       const r = el.getBoundingClientRect();
       if (r.bottom < 0 || r.top > vh) return;
@@ -66,7 +40,6 @@ export function initJourney(reduce: boolean): Cleanup {
     window.removeEventListener('scroll', ask);
     window.removeEventListener('resize', ask);
     offFrame(paint);
-    lists.forEach(({ list, rows }) => { list.classList.remove('follow'); list.style.removeProperty('--rp'); rows.forEach((r) => r.classList.remove('cur', 'seen')); });
     stories.forEach(({ el, steps, media }) => { el.style.removeProperty('--sp'); media?.style.removeProperty('--sp'); steps.forEach((s) => s.classList.remove('past')); });
   };
 }
@@ -457,16 +430,12 @@ export function initRoadmap(reduce: boolean): Cleanup {
       if (score?.on) { score.stop(); mark(false); return; }
       score ??= new Score();
       score.set(Math.max(0, lastPP));
-      /* one piece of music at a time: the film's soundtrack steps aside */
-      document.querySelector<HTMLButtonElement>('.sound-toggle[aria-pressed="true"]')?.click();
       mark(await score.start());
     };
     sBtn.addEventListener('click', toggle);
-    const filmSound = (e: Event) => { if ((e.target as HTMLElement)?.closest?.('.sound-toggle') && score?.on) { score.stop(); mark(false); } };
-    document.addEventListener('click', filmSound);
     const away = new IntersectionObserver(([e]) => { if (!e.isIntersecting && score?.on) { score.stop(); mark(false); } });
     away.observe(root);
-    offPlay.push(() => { sBtn.removeEventListener('click', toggle); document.removeEventListener('click', filmSound); away.disconnect(); score?.destroy(); score = null; });
+    offPlay.push(() => { sBtn.removeEventListener('click', toggle); away.disconnect(); score?.destroy(); score = null; });
   }
   return () => {
     offPlay.forEach((f) => f());
@@ -488,95 +457,126 @@ export function initRoadmap(reduce: boolean): Cleanup {
   };
 }
 
+/** How far along the row is, eased card by card: slow as a card settles on the page's column, quicker in between, and never at a stop. */
+const settle = (x: number) => { const i = Math.floor(x), u = x - i; return i + 0.3 * u + 0.7 * u * u * (3 - 2 * u); };
+
 /**
- * "The proof" as a carousel of cards: on wide screens the stage holds while the scroll moves the track one card at a
- * time (the next card always in view at the right), then lets go after the last; scrolling back steps it back.
+ * A row of cards held on screen while the scroll slides it ("The proof" and "Four ways to work with us" on the home page,
+ * "What Oribi looks for" on Investors). On wide screens the heading, the cards and the counter are one held screen: the
+ * first card starts on the page's left edge, each card settles there in turn, and the last one finishes on its right edge.
+ * The tallest card decides how much is held: with the heading where the window is tall enough, the cards alone where it is
+ * not, set a little tighter on a short laptop screen; and where even that would cut words off, the cards stay a plain list.
  */
 export function initProofCarousel(reduce: boolean): Cleanup {
   const offs = Array.from(document.querySelectorAll<HTMLElement>('[data-pcar]')).map((root) => initOneCarousel(root, reduce));
   return () => offs.forEach((off) => off());
 }
 
-function initOneCarousel(root: HTMLElement | null, reduce: boolean): Cleanup {
-  const pin = root?.querySelector<HTMLElement>('.pc-pin');
-  const track = root?.querySelector<HTMLElement>('.pc-track');
-  const cards = root ? Array.from(root.querySelectorAll<HTMLElement>('.pc-card')) : [];
-  const nEl = root?.querySelector<HTMLElement>('.pc-n b');
-  const bar = root?.querySelector<HTMLElement>('.pc-bar');
-  if (!root || !pin || !track || cards.length < 2) return () => {};
+function initOneCarousel(root: HTMLElement, reduce: boolean): Cleanup {
+  const pin = root.querySelector<HTMLElement>('.pc-pin');
+  const track = root.querySelector<HTMLElement>('.pc-track');
+  const cards = Array.from(root.querySelectorAll<HTMLElement>('.pc-card'));
+  const nEl = root.querySelector<HTMLElement>('.pc-n b');
+  const bar = root.querySelector<HTMLElement>('.pc-bar');
+  if (!pin || !track || cards.length < 2) return () => {};
+  const photos = cards.map((c) => c.querySelector<HTMLElement>('.pc-img img'));
+  const bodies = cards.map((c) => c.querySelector<HTMLElement>('.pc-body'));
   const wide = window.matchMedia('(min-width: 861px) and (min-height: 560px)');
   const total = cards.length;
-  let shown = -1;
+  let shown = -1, cur = -1, live = false, plain = false;
+  /* where the row rests for each card; measured when the row goes live and after a resize, never inside a frame */
+  let rests: number[] = [];
   const show = (c: number) => {
     shown = c;
-    track.style.setProperty('--a', String(c));
     cards.forEach((card, i) => {
       card.classList.toggle('on', i === c);
-      card.classList.toggle('past', i < c);
       card.querySelector('.item')?.classList.toggle('on', i === c);
     });
     if (nEl) nEl.textContent = String(c + 1).padStart(2, '0');
   };
-  /* the track is locked to the scroll, which is itself smooth */
-  let target = 0, cur = 0, step = 0, fresh = true, cleared = false;
-  /* the card pitch is measured once and on resize, never inside the frame */
-  const measure = () => { step = cards[0].offsetWidth + (parseFloat(getComputedStyle(track).columnGap) || 0); };
-  const glide = () => {
-    cur = target;
-    track.style.transform = `translate3d(${(-cur * step).toFixed(2)}px, 0, 0)`;
-    /* each card brightens as it nears the middle and its photograph drifts a little against the card */
-    cards.forEach((el, i) => {
-      const d = i - cur;
-      /* the neighbours dim, and fade almost away when the row is at either end, so it lets go clean */
-      const edge = Math.min(1, Math.min(cur, total - 1 - cur) + 0.15);
-      el.style.setProperty('opacity', (1 - Math.min(1, Math.abs(d)) * (0.5 + 0.42 * (1 - edge))).toFixed(3), 'important');
-      const img = el.querySelector<HTMLElement>('.pc-img img');
-      if (img) img.style.transform = `translate3d(${(Math.max(-1, Math.min(1, d)) * -4).toFixed(2)}%, 0, 0) scale(1.1)`;
+  /* the height the tallest card needs for its words, read with the cards set to nothing */
+  const tallest = () => {
+    pin.style.setProperty('--deck', '1px');
+    const cs = getComputedStyle(cards[0]);
+    const frame = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + parseFloat(cs.borderTopWidth) + parseFloat(cs.borderBottomWidth);
+    return Math.ceil(frame + Math.max(...bodies.map((b) => b?.scrollHeight ?? 0)));
+  };
+  const measure = () => {
+    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+    const step = cards[0].offsetWidth + gap;
+    const end = Math.max(0, step * total - gap - track.clientWidth);
+    rests = cards.map((_, i) => Math.min(i * step, end));
+    cur = -1;
+    const head = track.offsetTop;
+    const header = parseFloat(getComputedStyle(root).getPropertyValue('--header')) || 0;
+    const room = window.innerHeight - header - (document.querySelector<HTMLElement>('.tabbar')?.offsetHeight ?? 0);
+    pin.classList.remove('head-in', 'tight');
+    let need = tallest(), deck = 0;
+    if (room - head - 108 >= Math.max(need, 460)) { pin.classList.add('head-in'); deck = Math.min(Math.max(680, need), room - head - 108); }
+    else if (room - 104 >= need) deck = Math.min(Math.max(560, need), room - 104);
+    else { pin.classList.add('tight'); need = tallest(); if (room - 68 >= need) deck = room - 68; }
+    pin.style.setProperty('--hh', `${head}px`);
+    pin.style.setProperty('--deck', `${Math.floor(deck)}px`);
+    return deck > 0;
+  };
+  const place = (at: number) => {
+    cur = at;
+    const i = Math.min(total - 2, Math.floor(at));
+    const x = rests[i] + (rests[i + 1] - rests[i]) * (at - i);
+    track.style.transform = `translate3d(${(-x).toFixed(2)}px, 0, 0)`;
+    /* the card at rest is bright and its neighbours are dimmed; half way between two both are clear, so the row never
+       looks faded wherever the reader stops. Each photograph drifts a little inside its frame */
+    cards.forEach((card, k) => {
+      const d = Math.max(-1, Math.min(1, k - at));
+      const f = Math.max(0, Math.abs(d) * 2 - 1);
+      card.style.setProperty('opacity', (1 - f * f * (3 - 2 * f) * 0.62).toFixed(3), 'important');
+      const photo = photos[k];
+      if (photo) photo.style.transform = `translate3d(${(d * -4).toFixed(2)}%, 0, 0) scale(1.1)`;
     });
-    bar?.style.setProperty('--rp', (cur / (total - 1)).toFixed(4));
-    const c = Math.round(cur);
-    if (c !== shown) show(c);
+    bar?.style.setProperty('--rp', (at / (total - 1)).toFixed(4));
+    if (Math.round(at) !== shown) show(Math.round(at));
+  };
+  const clear = () => {
+    live = false;
+    root.classList.remove('live');
+    pin.classList.remove('head-in', 'tight');
+    pin.style.removeProperty('--hh');
+    pin.style.removeProperty('--deck');
+    track.style.transform = '';
+    cards.forEach((card, k) => { card.style.removeProperty('opacity'); const photo = photos[k]; if (photo) photo.style.transform = ''; });
+  };
+  const still = () => {
+    if (!live && shown >= 0) return;
+    clear();
+    shown = 0;
+    cards.forEach((card) => { card.classList.add('on'); card.querySelector('.item')?.classList.add('on'); });
   };
   const paint = () => {
-    if (reduce || !wide.matches) {
-      if (cleared) return;
-      cleared = true;
-      root.classList.remove('live'); track.style.transform = '';
-      cards.forEach((c) => { c.style.removeProperty('opacity'); const img = c.querySelector<HTMLElement>('.pc-img img'); if (img) img.style.transform = ''; });
-      cards.forEach((c) => { c.classList.add('on'); c.querySelector('.item')?.classList.add('on'); });
-      return;
-    }
-    cleared = false;
-    /* the pitch is taken from the live layout, the first time it applies and after any resize */
-    if (!root.classList.contains('live')) { root.classList.add('live'); step = 0; fresh = true; }
-    if (!step) measure();
+    if (reduce || plain || !wide.matches) { still(); return; }
+    if (!live) { live = true; root.classList.add('live'); shown = -1; rests = []; }
+    if (!rests.length && !measure()) { plain = true; still(); return; }
     const r = root.getBoundingClientRect();
     const top = parseFloat(getComputedStyle(pin).top) || 0;
-    /* the row starts moving while the section is still arriving, a third of a screen before it holds, and reaches the
-       last card just before it lets go: no dead stop on the way in */
-    const lead = window.innerHeight * 0.34;
-    const span = Math.max(1, r.height - pin.offsetHeight + lead);
-    const t = Math.min(1, Math.max(0, (top + lead - r.top) / span));
-    const on = r.top < window.innerHeight * 0.5 && r.bottom > window.innerHeight * 0.5;
-    target = Math.min(1, t / 0.9) * (total - 1);
+    const t = Math.min(1, Math.max(0, (top - r.top) / Math.max(1, r.height - pin.offsetHeight)));
+    const at = settle(t * (total - 1));
     /* moved in the same frame as the scroll itself, so the row never trails the page */
-    const still = target === cur && !fresh;
-    fresh = false;
-    write(() => { document.documentElement.classList.toggle('pc-on', on); if (!still) glide(); });
+    if (at !== cur) write(() => place(at));
   };
   const ask = () => onFrame(paint);
+  const again = () => { rests = []; ask(); };
+  const resized = () => { plain = false; again(); };
   window.addEventListener('scroll', ask, { passive: true });
-  const onResize = () => { step = 0; fresh = true; ask(); };
-  window.addEventListener('resize', onResize);
+  window.addEventListener('resize', resized);
+  /* the heading's height settles once the fonts are in */
+  const ro = new ResizeObserver(again);
+  ro.observe(pin);
   ask();
   return () => {
     window.removeEventListener('scroll', ask);
-    window.removeEventListener('resize', onResize);
+    window.removeEventListener('resize', resized);
+    ro.disconnect();
     offFrame(paint);
-    root.classList.remove('live');
-    cards.forEach((el) => { el.style.removeProperty('opacity'); const img = el.querySelector<HTMLElement>('.pc-img img'); if (img) img.style.transform = ''; });
-    document.documentElement.classList.remove('pc-on');
-    track.style.transform = '';
+    clear();
   };
 }
 
@@ -613,53 +613,4 @@ export function initStackCards(reduce: boolean): Cleanup {
   window.addEventListener('resize', ask);
   ask();
   return () => { window.removeEventListener('scroll', ask); window.removeEventListener('resize', ask); offFrame(paint); clear(); };
-}
-
-/**
- * A statement that fills in as it is read: the words start pale and darken one after another as the paragraph
- * travels up the screen. The text itself is untouched; each word is wrapped in a span at run time.
- */
-export function initFillText(reduce: boolean): Cleanup {
-  const els = Array.from(document.querySelectorAll<HTMLElement>('[data-fill]'));
-  if (!els.length || reduce) return () => {};
-  const sets = els.map((el) => {
-    if (el.classList.contains('fill-on')) return { el, words: Array.from(el.querySelectorAll<HTMLElement>('.fw')) };
-    const words: HTMLElement[] = [];
-    const walk = (node: Node) => {
-      Array.from(node.childNodes).forEach((n) => {
-        if (n.nodeType === Node.TEXT_NODE) {
-          const parts = (n.textContent || '').split(/(\s+)/);
-          const frag = document.createDocumentFragment();
-          parts.forEach((t) => {
-            if (!t) return;
-            if (/^\s+$/.test(t)) { frag.appendChild(document.createTextNode(t)); return; }
-            const s = document.createElement('span'); s.className = 'fw'; s.textContent = t; words.push(s); frag.appendChild(s);
-          });
-          n.parentNode?.replaceChild(frag, n);
-        } else if (n.nodeType === Node.ELEMENT_NODE) walk(n);
-      });
-    };
-    walk(el);
-    el.classList.add('fill-on');
-    return { el, words };
-  });
-  const filled = new Map<HTMLElement, number>();
-  const paint = () => {
-    const vh = window.innerHeight;
-    sets.forEach(({ el, words }) => {
-      const r = el.getBoundingClientRect();
-      /* on a phone the paragraph is fully read by the time it sits in the upper half of the screen */
-      const narrow = window.innerWidth <= 860;
-      const p = Math.min(1, Math.max(0, (vh * 0.9 - r.top) / Math.max(1, narrow ? vh * 0.34 + r.height * 0.2 : vh * 0.86 - vh * 0.38 + r.height * 0.4)));
-      if (filled.get(el) === p) return;
-      filled.set(el, p);
-      const at = p * (words.length + 2);
-      write(() => words.forEach((w, i) => { w.style.opacity = String(0.18 + 0.82 * Math.min(1, Math.max(0, at - i))); }));
-    });
-  };
-  const ask = () => onFrame(paint);
-  window.addEventListener('scroll', ask, { passive: true });
-  window.addEventListener('resize', ask);
-  ask();
-  return () => { window.removeEventListener('scroll', ask); window.removeEventListener('resize', ask); offFrame(paint); };
 }

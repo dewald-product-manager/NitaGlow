@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { pageMeta } from '@/lib/seo';
+import { Masthead } from '@/components/Masthead';
 import { CtaBand } from '@/components/CtaBand';
 import Link from 'next/link';
 import { Arrow } from '@/components/Arrow';
@@ -23,17 +24,15 @@ export const metadata: Metadata = pageMeta({
 export default function Page() {
   return (
     <>
-      <section className="page-hero has-img">
-        <div className="bg" data-parallax="0.1"><img src={asset("/assets/img/hero-still.webp")} srcSet={`${asset("/assets/img/hero-still-960.webp")} 960w, ${asset("/assets/img/hero-still.webp")} 1920w`} sizes="100vw" alt="The Okahandja farm from the air: greenhouse bays, the herb net house and the bushveld around them" fetchPriority="high" decoding="async" /></div>
-        <div className="wrap">
-          <div className="eyebrow reveal">The Okahandja farm · Operating since late 2023</div>
-          <h1 className="reveal" style={{ "--d": ".08s" }}>A market gap, <em>filled.</em></h1>
-          <p className="lede reveal" style={{ "--d": ".16s" }}>A farm 70&nbsp;km north of Windhoek that grows, at home, the lettuce and herbs Namibia used to import: one of the largest aquaponics facilities in Africa, with 9,800&nbsp;m² under cover and six independent growing systems.</p>
-          <div className="hero-actions reveal" style={{ "--d": ".24s" }}><Link className="btn btn-primary" href="/contact?as=investor#enquiry">Arrange a visit <Arrow /></Link> <a className="btn btn-ghost" href="#buyers">For buyers</a></div>
-        </div>
-      </section>
+      <Masthead
+        photo="bays"
+        label="The Okahandja farm · Operating since late 2023"
+        title={<>A market gap, <em>filled.</em></>}
+        lede={<>A farm 70&nbsp;km north of Windhoek that grows, at home, the lettuce and herbs Namibia used to import: one of the largest aquaponics facilities in Africa, with 9,800&nbsp;m² under cover and six independent growing systems.</>}
+        actions={<><Link className="btn btn-primary" href="/contact?as=investor#enquiry">Arrange a visit <Arrow /></Link> <Link className="btn btn-ghost" href="/supply">For buyers</Link></>}
+      />
       <nav className="subnav" aria-label="On this page">
-        <div className="wrap"><a href="#problem">Problem</a><a href="#gap">Gap</a><a href="#solution">Solution</a><a href="#proof">Proof</a><a href="#opportunity">Opportunity</a><a href="#method">Method</a><a href="#data">Data</a><a href="#record">Record</a><a href="#grows">What it grows</a><a href="#buyers">For buyers</a> <Link className="cta" href="/investors">Partner with us</Link></div>
+        <div className="wrap"><a href="#problem">Problem</a><a href="#solution">Solution</a><a href="#proof">Proof</a><a href="#method">Method</a><a href="#record">Record</a><a href="#grows">What it grows</a></div>
       </nav>
       <section className="section" id="problem">
         <div className="wrap">
@@ -67,7 +66,7 @@ export default function Page() {
           <div>
             <div className="sec-label reveal">The gap</div>
             <h2 className="reveal">Demand for local supply was there. <em>Supply at scale was the gap.</em></h2>
-            <p className="muted reveal">National policy already pulls toward local production: the Namibian Agronomic Board's Market Share Promotion scheme requires traders to buy a minimum share of fresh produce from Namibian growers. The minimum is currently 47%, up from 5% when the scheme began in 2005 (Namibian Agronomic Board). <Link href="/market#policy">See the market data.</Link></p>
+            <p className="muted reveal">National policy already pulls toward local production: the Namibian Agronomic Board’s Market Share Promotion scheme requires traders to buy a minimum share of fresh produce from Namibian growers. The minimum is currently 47%, up from 5% when the scheme began in 2005 (Namibian Agronomic Board). <Link href="/market#policy">See the market data.</Link></p>
             <p className="muted reveal">Retailers want consistency, shelf life and food safety, all three, every week. That is the gap we built into.</p>
           </div>
           <figure className="photo tall px reveal-img">
@@ -79,8 +78,10 @@ export default function Page() {
       <section className="section" id="solution">
         <div className="wrap">
           <div className="sec-label reveal">The solution</div>
-          <h2 className="reveal" style={{ maxWidth: "22ch" }}>One site. <em>Seed to shelf.</em></h2>
-          <p className="muted reveal narrow">Everything the product needs is on one farm, so nothing waits on a supplier or a truck.</p>
+          <div className="p-head">
+            <h2 className="reveal">One site. <em>Seed to shelf.</em></h2>
+            <p className="reveal" style={{ "--d": ".08s" }}>Everything the product needs is on one farm, so nothing waits on a supplier or a truck.</p>
+          </div>
           <SiteMap />
           <div className="map reveal-img" style={{ marginTop: "48px" }}>
             <img src={asset("/assets/img/farm-illustration.webp")} alt="Illustration of the Okahandja farm from the air, with its greenhouse, net house, water storage, packhouse, seedling house and solar field marked" width={1912} height={823} loading="lazy" />
@@ -134,9 +135,11 @@ export default function Page() {
       <section className="section navy" id="proof">
         <div className="wrap">
           <div className="sec-label reveal">Evidence the gap is closing</div>
-          <h2 className="reveal" style={{ maxWidth: "22ch" }}>Results the market can <em>verify.</em></h2>
-          <p className="lead muted narrow reveal" style={{ "--d": ".08s", marginTop: "18px" }}>We would rather show you four numbers than ten adjectives.<span className="ph-hide"> Each one is either a public policy fact, a company figure, or an estimate we label as ours.</span></p>
-          <div className="grid g4 proof-figs" data-deck="" data-deck-label="Four results" style={{ marginTop: "56px" }}>
+          <div className="p-head">
+            <h2 className="reveal">Results the market can <em>verify.</em></h2>
+            <p className="reveal" style={{ "--d": ".08s" }}>We would rather show you four numbers than ten adjectives.<span className="ph-hide"> Each one is either a public policy fact, a company figure, or an estimate we label as ours.</span></p>
+          </div>
+          <div className="grid g4 proof-figs" data-deck="" data-deck-label="Four results">
             <div className="reveal">
               <div className="stat-viz"><Range from={30} to={50} /></div>
               <div className="stat-big"><span data-count="30">30</span>–<span data-count="50">50</span>%</div>
@@ -163,8 +166,10 @@ export default function Page() {
       <section className="section" id="opportunity">
         <div className="wrap">
           <div className="sec-label reveal">What it makes possible</div>
-          <h2 className="reveal" style={{ maxWidth: "20ch" }}>A closed gap creates <em>room to build.</em></h2>
-          <p className="lead statement reveal" data-fill style={{ "--d": ".08s" }}>One farm does not close a national import gap. What it does is <b>prove the gap can be closed</b>, and show four groups of people exactly what that is worth to them.</p>
+          <div className="p-head">
+            <h2 className="reveal">A closed gap creates <em>room to build.</em></h2>
+            <p className="reveal" style={{ "--d": ".08s" }}>One farm does not close a national import gap. What it does is <b>prove the gap can be closed</b>, and show four groups of people exactly what that is worth to them.</p>
+          </div>
           <Rows name="unlock" items={[
             { t: 'For investors', s: 'An operating asset', body: <p>An operating asset with a record that can be verified on site, and a playbook that can be repeated rather than reinvented. Project detail is shared under a non-disclosure agreement, and participation is by conversation and subject to documentation.</p> },
             { t: 'For the local economy', s: 'Value that stays', body: <p>Skilled jobs, local procurement and import substitution: 35 jobs, most of them permanent, and value kept in Namibia instead of leaving the country with every truckload.</p> },
@@ -218,8 +223,10 @@ export default function Page() {
       <section className="section story" id="method">
         <div className="wrap">
           <div className="sec-label reveal">How we grow</div>
-          <h2 className="reveal" style={{ maxWidth: "22ch" }}>Aquaponics is the method, <em>not the headline.</em></h2>
-          <p className="muted reveal narrow">Fish provide the nutrient base. We measure the water, add precisely what each crop stage needs, and recirculate it.<span className="ph-hide"> Fish do not supply everything a crop needs, which is where many commercial systems struggle.</span> We test every system, make small regular water changes, and harvest lettuce up to 11 times a year to the same specification each time.</p>
+          <div className="p-head">
+            <h2 className="reveal">Aquaponics is the method, <em>not the headline.</em></h2>
+            <p className="reveal" style={{ "--d": ".08s" }}>Fish provide the nutrient base. We measure the water, add precisely what each crop stage needs, and recirculate it.<span className="ph-hide"> Fish do not supply everything a crop needs, which is where many commercial systems struggle.</span> We test every system, make small regular water changes, and harvest lettuce up to 11 times a year to the same specification each time.</p>
+          </div>
           <WaterLoop />
           <div className="story-wrap">
             <div className="story-media" aria-hidden="true">
@@ -284,14 +291,14 @@ export default function Page() {
       <FishStory />
       <section className="section navy" id="data">
         <div className="wrap">
-          <div className="sec-label reveal">Run on data</div>
           <div className="dt-grid">
           <figure className="dt-photo reveal-img">
             <img src={asset("/assets/img/batch-portrait-900.webp")} srcSet={`${asset("/assets/img/batch-portrait-900.webp")} 800w, ${asset("/assets/img/batch-portrait.webp")} 1400w`} sizes="(max-width: 860px) 100vw, 40vw" alt="A grower kneeling at a seedling bed beside a batch label" width={1400} height={2100} loading="lazy" decoding="async" />
             <figcaption>A batch label at the seedling bed</figcaption>
           </figure>
           <div className="dt-body">
-          <h2 className="reveal" style={{ maxWidth: "20ch" }}>Every batch tracked from <em>seed to pack.</em></h2>
+          <div className="sec-label reveal">Run on data</div>
+          <h2 className="reveal">Every batch tracked from <em>seed to pack.</em></h2>
           <div className="grid g3 rail data-figs" data-deck="" data-deck-label="Data the farm keeps" style={{ marginTop: "48px" }}>
             <div className="card reveal">
               <div className="stat-big"><span data-count="1100" data-format="group">1,100</span>+</div>
@@ -340,7 +347,7 @@ export default function Page() {
                 <p>The aquaponic growing area doubled, the net house and seedling house were added, and the packhouse was expanded.</p>
               </li>
           </ol>
-          <div className="sec-label reveal" style={{ marginTop: "clamp(56px,7vw,88px)" }}>Certified</div>
+          <div className="sec-label sec-label-2 reveal">Certified</div>
           <div className="grid g2 rail certs">
             <div className="card cert reveal">
               <span className="ico-chip"><Icon name="shield" /></span>
@@ -397,29 +404,11 @@ export default function Page() {
           </div>
         </div>
       </section>
-      <section className="section" id="buyers">
-        <div className="wrap split">
-          <div>
-            <div className="sec-label reveal">For buyers</div>
-            <h2 className="reveal">A local supplier <em>you can plan around.</em></h2>
-            <p className="muted reveal">Weekly programmes, pack specifications, price lists and lead times for retailers, wholesalers and food service.</p>
-            <p className="reveal" style={{ marginTop: "24px" }}><Link className="clink" href="/supply"><span>What we supply today</span><Arrow /></Link></p>
-          </div>
-          <div className="card buyer-card reveal">
-            <span className="k">Buyers and orders</span>
-            <h3>Supply enquiries</h3>
-            <p className="muted">Retailers, wholesalers and food service</p>
-            <p><a className="clink" href="tel:+264831666301"><span>+264 831 666 301</span><Arrow /></a></p>
-            <p><button type="button" className="clink" data-mail="sales"><span>Email us about an order</span><Arrow /></button></p>
-            <p><a className="clink" href={asset("/assets/docs/oribi-product-catalogue.pdf")} download="Oribi-product-catalogue.pdf"><span>Product catalogue (PDF)</span><Arrow /></a></p>
-          </div>
-        </div>
-      </section>
       <CtaBand image="tex-lettuce-rows.webp" label="Next step" title={<>A farm you can <em>visit</em>, and a method you can <em>repeat</em>.</>} secondary={{ href: "/projects", label: "See the projects" }}>
         Visit the farm and meet the team. Project detail is shared under a non-disclosure agreement, and participation is by conversation and subject to documentation.
       </CtaBand>
 
-      <NextUp href="/market" title="The opportunity: Namibia's import gaps, category by category" />
+      <NextUp href="/market" title="The opportunity: Namibia’s import gaps, category by category" />
     </>
   );
 }

@@ -39,8 +39,8 @@ function MinimumLine() {
         <svg viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
           <defs>
             <linearGradient id="il-fill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#2f5d2a" stopOpacity="0.2" />
-              <stop offset="1" stopColor="#2f5d2a" stopOpacity="0" />
+              <stop offset="0" stopColor="#a9c79f" stopOpacity="0.16" />
+              <stop offset="1" stopColor="#a9c79f" stopOpacity="0" />
             </linearGradient>
           </defs>
           <path className="il-area" d={`${d} L${W},${H} L0,${H} Z`} fill="url(#il-fill)" />
@@ -75,7 +75,7 @@ export function Indicators() {
         Namibia ranked second globally in the 2026 fDi Intelligence index for greenfield FDI relative to economy size; this is a country-wide ranking, not an agribusiness ranking.
       </Card>
       <Card d={0.08} k="Agriculture’s contribution to GDP" fig={<b>4–5<span>%</span></b>} note="of GDP, by published estimate" viz={<><Hundred on={4} part={1} label="Agriculture is about 4 to 5% of GDP" /><small className="ind-key">Each square is 1% of GDP</small></>} src={<><a href="https://www.nhcdelhi.com/agricultural-sector/" {...ext}>Namibia High Commission</a> · <a href="https://www.trade.gov/country-commercial-guides/namibia-agricultural-sector" {...ext}>U.S. International Trade Administration</a></>}>
-        Published estimates vary: Namibia&apos;s High Commission reports around 5.1%; the U.S. International Trade Administration reported just over 4% over the five years to February 2024, excluding fishing.
+        Published estimates vary: Namibia’s High Commission reports around 5.1%; the U.S. International Trade Administration reported just over 4% over the five years to February 2024, excluding fishing.
       </Card>
       <Card d={0.16} k="Market Share Promotion" fig={<b>47<span>%</span></b>} note="minimum local share, by value, per quarter" viz={<MinimumLine />} src={<a href="https://www.nab.com.na/horticulture/market-share-price/" {...ext}>Namibian Agronomic Board</a>}>
         The NAB’s 47% minimum is calculated by monetary value per quarter and is a prerequisite for unrestricted horticulture imports. It supports demand for local produce but does not guarantee a project-specific off-take agreement.

@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { pageMeta } from '@/lib/seo';
-import { HeroPhoto } from '@/components/HeroArt';
-import { HeroInside } from '@/components/HeroInside';
+import { Masthead, MastheadStats } from '@/components/Masthead';
 import Link from 'next/link';
 import { EnquiryForm } from '@/components/EnquiryForm';
 import { Arrow } from '@/components/Arrow';
@@ -21,28 +20,20 @@ export const metadata: Metadata = pageMeta({
 export default function Page() {
   return (
     <>
-      <section className="page-hero hero-ed">
-        <HeroPhoto name="fish" />
-        <div className="wrap">
-          <div className="eyebrow reveal">Partner with us</div>
-          <h1 className="reveal" style={{ "--d": ".08s" }}>Agribusiness investment in Namibia, built on operating proof.</h1>
-          <p className="lede reveal" style={{ "--d": ".16s" }}>Oribi Namibia identifies food imports and develops locally built, locally run production and processing to replace them. The Okahandja farm has supplied Namibian retailers since 2023; potato processing and fish-feed production are the next projects in development.</p>
-          <div className="hero-actions reveal" style={{ "--d": ".24s" }}><a className="btn btn-primary" href="#enquiry">Start a conversation <Arrow /></a> <Link className="btn btn-ghost" href="/projects">See the projects</Link></div>
-          <dl className="hero-stats reveal" style={{ "--d": ".32s" }}>
-            <div><dt>Under cover</dt><dd><span data-count="9800" data-format="group">9,800</span> m²</dd></div>
-            <div><dt>Plants a week</dt><dd><span data-count="12000" data-format="group">12,000</span>+</dd></div>
-            <div><dt>Supplying since</dt><dd>2023</dd></div>
-            <div><dt>In development</dt><dd>2 projects</dd></div>
-          </dl>
-        </div>
-        <HeroInside className="page-inside" title="On this page" items={[
-          { href: '#track-record', title: 'Operating proof and pipeline', note: 'One operating asset, two projects in development' },
-          { href: '#looking-for', title: 'What Oribi looks for', note: 'Partners for the next gap' },
-          { href: '#investment-context', title: 'Namibia investment context', note: 'Market demand, policy direction and project realities' },
-          { href: '#process', title: 'How a conversation works', note: 'From first message to farm gate' },
-          { href: '#enquiry-section', title: 'Start a conversation', note: 'Tell us what you are looking at' },
+      <Masthead
+        photo="fish"
+        label="Partner with us"
+        title="Agribusiness investment in Namibia, built on operating proof."
+        lede="Oribi Namibia identifies food imports and develops locally built, locally run production and processing to replace them. The Okahandja farm has supplied Namibian retailers since 2023; potato processing and fish-feed production are the next projects in development."
+        actions={<><a className="btn btn-primary" href="#enquiry">Start a conversation <Arrow /></a> <Link className="btn btn-ghost" href="/projects">See the projects</Link></>}
+      >
+        <MastheadStats items={[
+          { label: 'Under cover', value: <><span data-count="9800" data-format="group">9,800</span> m²</> },
+          { label: 'Plants a week', value: <><span data-count="12000" data-format="group">12,000</span>+</> },
+          { label: 'Supplying since', value: '2023' },
+          { label: 'In development', value: '2 projects' },
         ]} />
-      </section>
+      </Masthead>
 
       <section className="section navy pf-sec" id="track-record">
         <div className="wrap">
@@ -58,12 +49,13 @@ export default function Page() {
 
       <section className="section" id="looking-for">
         <div className="wrap">
-          <div className="sec-label reveal">What Oribi looks for</div>
-          <div className="p-head">
-            <h2 className="reveal">Partners for the <em>next gap.</em></h2>
-            <p className="reveal" data-fill style={{ "--d": ".08s" }}>Every project needs capital, people who can run it, growers who can supply it and buyers who will take what it makes. Choose who you are.</p>
-          </div>
-          <PartnerPicker />
+          <PartnerPicker>
+            <div className="sec-label reveal">What Oribi looks for</div>
+            <div className="p-head">
+              <h2 className="reveal">Partners for the <em>next gap.</em></h2>
+              <p className="reveal">Every project needs capital, people who can run it, growers who can supply it and buyers who will take what it makes. Choose who you are.</p>
+            </div>
+          </PartnerPicker>
         </div>
       </section>
 

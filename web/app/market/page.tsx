@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { pageMeta } from '@/lib/seo';
-import { HeroPhoto } from '@/components/HeroArt';
-import { HeroInside } from '@/components/HeroInside';
+import { Masthead } from '@/components/Masthead';
 import { CtaBand } from '@/components/CtaBand';
 import { EagerOnPhone } from '@/components/EagerOnPhone';
 import Link from 'next/link';
@@ -14,32 +13,23 @@ import { Bars, Dots, Range, StepLine, Waffle } from '@/components/Viz';
 
 export const metadata: Metadata = pageMeta({
   path: '/market',
-  title: "The opportunity: Namibia's food import gaps | Oribi",
+  title: "The opportunity: Namibia’s food import gaps | Oribi",
   description: "Namibia imports food it could grow and process. Fresh leaf has been closed; processed products, potatoes and fruit are still open, policy pulls toward local supply, and the same gaps run across Southern Africa. Every figure is attributed.",
 });
 
 export default function Page() {
   return (
     <>
-      <section className="page-hero hero-ed">
-        <HeroPhoto name="shelf" />
-        <div className="wrap">
-          <div className="eyebrow reveal">The opportunity</div>
-          <h1 className="reveal" style={{ "--d": ".08s" }}>Namibia imports food <em>it could grow and process.</em></h1>
-          <p className="lede reveal" style={{ "--d": ".16s" }}>Sub-Saharan Africa imported US$62.8 billion of food in 2024. In Namibia the gaps can be named one category at a time, and each one points at a possible project.</p>
-          <p className="src reveal" style={{ "--d": ".2s" }}>FAO Food Outlook, reported by Food Business MEA, 20 Nov 2025</p>
-          <div className="hero-actions reveal" style={{ "--d": ".24s" }}><a className="btn btn-primary" href="#open">See the open gaps <Arrow /></a> <Link className="btn btn-ghost" href="/projects">See the projects</Link></div>
-        </div>
-        <HeroInside className="page-inside" title="On this page" items={[
-          { href: '#closed', title: 'The gap already closed', note: 'Fresh leaf: grown at home' },
-          { href: '#open', title: 'The gaps still open', note: 'Processed products, potatoes and fruit' },
-          { href: '#policy', title: 'The policy', note: 'Local share of the market, raised step by step' },
-          { href: '#region', title: 'The region', note: 'The same gaps, across Southern Africa' },
-          { href: '#sources', title: 'Sources', note: 'Every figure, attributed' },
-        ]} />
-      </section>
+      <Masthead
+        photo="shelf"
+        label="The opportunity"
+        title={<>Namibia imports food <em>it could grow and process.</em></>}
+        lede="Sub-Saharan Africa imported US$62.8 billion of food in 2024. In Namibia the gaps can be named one category at a time, and each one points at a possible project."
+        note="FAO Food Outlook, reported by Food Business MEA, 20 Nov 2025"
+        actions={<><a className="btn btn-primary" href="#open">See the open gaps <Arrow /></a> <Link className="btn btn-ghost" href="/projects">See the projects</Link></>}
+      />
       <nav className="subnav" aria-label="On this page">
-        <div className="wrap"><a href="#closed">Closed</a><a href="#open">Still open</a><a href="#policy">Policy</a><a href="#region">Region</a><a href="#sources">Sources</a> <Link className="cta" href="/investors">Partner with us</Link></div>
+        <div className="wrap"><a href="#closed">Closed</a><a href="#open">Still open</a><a href="#policy">Policy</a><a href="#region">Region</a><a href="#sources">Sources</a></div>
       </nav>
 
       <section className="section" id="closed">
@@ -48,7 +38,7 @@ export default function Page() {
           <div>
             <div className="sec-label reveal">The gap already closed</div>
             <h2 className="reveal">Fresh leaf: <em>grown at home.</em></h2>
-            <p className="lead reveal">Most of Namibia's lettuce and herbs came by road from South Africa. Since late 2023 the Okahandja farm has supplied Namibian retailers from 70 km outside Windhoek.</p>
+            <p className="lead reveal">Most of Namibia’s lettuce and herbs came by road from South Africa. Since late 2023 the Okahandja farm has supplied Namibian retailers from 70 km outside Windhoek.</p>
             <p className="muted reveal">We estimate fancy lettuce in Namibia now costs 30 to 50% less than it did before we entered the market, and quality rose as the price fell. That is what closing one gap looks like.</p>
             <p className="reveal" style={{ marginTop: "24px" }}><Link className="clink" href="/flagship"><span>See the Okahandja farm</span><Arrow /></Link></p>
           </div>
@@ -64,7 +54,7 @@ export default function Page() {
             </div>
             <div className="opr-rail" aria-hidden="true"><i /><span>Late 2023<br /><small>First supply</small></span><span>Today<br /><small>Weekly programme</small></span></div>
             <ul className="opr-grid" data-deck="" data-deck-label="Operating proof figures">
-              <li><div className="pv"><Range from={30} to={50} /></div><b><span data-count="30">30</span>–<span data-count="50">50</span>%</b><p>estimated fall in the price of fancy lettuce, with quality rising as price fell. Oribi's estimate.</p></li>
+              <li><div className="pv"><Range from={30} to={50} /></div><b><span data-count="30">30</span>–<span data-count="50">50</span>%</b><p>estimated fall in the price of fancy lettuce, with quality rising as price fell. Oribi’s estimate.</p></li>
               <li><div className="pv"><Dots n={48} cols={16} unit="Each square is 250 plants" /></div><b><span data-count="12000" data-format="group">12,000</span>+</b><p>lettuce plants a week at full capacity, grown to a fixed specification.</p></li>
               <li><div className="pv stat-viz" style={{ "--ww": "98px" }}><Waffle size="sm" on={35} total={35} cols={7} onLabel="Jobs" /></div><b><span data-count="35">35</span></b><p>jobs, most of them permanent.</p></li>
               <li><div className="pv"><Bars rows={[{ label: "From Johannesburg, by road", v: 1600, shown: "1,600" }, { label: "From the farm", v: 70, shown: "70", us: true }]} /></div><b><span data-count="70">70</span> km</b><p>from the farm to Windhoek, about 96% shorter than the 1,600 km by road from Johannesburg.</p></li>
@@ -118,7 +108,7 @@ export default function Page() {
       </section>
 
       <section className="band" aria-label="Fresh produce">
-        <img src={asset("/assets/img/tex-herbs-marble.webp")} alt="" loading="lazy" aria-hidden="true" />
+        <img src={asset("/assets/img/produce-greens-1200.webp")} srcSet={`${asset("/assets/img/produce-greens-1200.webp")} 1200w, ${asset("/assets/img/produce-greens.webp")} 2400w`} sizes="100vw" alt="" loading="lazy" decoding="async" aria-hidden="true" />
         <div className="wrap">
           <div className="sec-label reveal">The opportunity</div>
           <p className="q reveal" style={{ "--d": ".06s" }}>Every box grown at home keeps its margin in Namibia.</p>
@@ -178,14 +168,14 @@ export default function Page() {
       </section>
 
       <section className="section tint" id="region">
-        <div className="wrap split">
-          <div>
-            <div className="sec-label reveal">The region</div>
+        <div className="wrap">
+          <div className="sec-label reveal">The region</div>
+          <div className="p-head">
             <h2 className="reveal">The same gaps, <em>across Southern Africa.</em></h2>
-          </div>
-          <div>
-            <p className="lead reveal">In October 2025 the SADC Secretariat and the FAO presented about US$2.1 billion of regional agri-food investment cases, covering irrigation, mechanisation, agro-processing and trade. They are investment cases rather than committed funds, but they show the region organising around the same gaps.</p>
+            <div>
+            <p className="muted reveal" style={{ "--d": ".08s" }}>In October 2025 the SADC Secretariat and the FAO presented about US$2.1 billion of regional agri-food investment cases, covering irrigation, mechanisation, agro-processing and trade. They are investment cases rather than committed funds, but they show the region organising around the same gaps.</p>
             <p className="src">SADC Secretariat and FAO, Hand-in-Hand Investment Forum, Rome, 15 Oct 2025</p>
+            </div>
           </div>
         </div>
       </section>
@@ -193,9 +183,11 @@ export default function Page() {
       <section className="section" id="sources">
         <div className="wrap">
           <div className="sec-label reveal">Sources</div>
-          <h2 className="reveal" style={{ maxWidth: "20ch" }}>Every figure, <em>attributed.</em></h2>
-          <p className="muted narrow reveal" style={{ "--d": ".08s", marginTop: "16px" }}>Third-party figures are listed with their publisher and date so they can be checked.</p>
-          <Fold className="src-fold" summary="See the six sources"><ul className="facts reveal" style={{ marginTop: "36px" }}>
+          <div className="p-head">
+            <h2 className="reveal">Every figure, <em>attributed.</em></h2>
+            <p className="reveal" style={{ "--d": ".08s" }}>Third-party figures are listed with their publisher and date so they can be checked.</p>
+          </div>
+          <Fold className="src-fold" summary="See the six sources"><ul className="facts reveal">
             <li><span>Sub-Saharan Africa food imports, US$62.8bn in 2024</span><span><a href="https://www.foodbusinessmea.com/sub-saharan-africa-food-imports-to-reach-us65-billion-in-2025-fao/" rel="noopener" target="_blank">Food Business MEA, 20 Nov 2025</a></span></li>
             <li><span>Potatoes: local production well below consumption</span><span><a href="https://www.freshplaza.com/europe/article/9803204/namibia-remains-dependent-on-potato-imports-due-to-limited-local-production/" rel="noopener" target="_blank">FreshPlaza, 21 Jan 2026</a></span></li>
             <li><span>97% of fruit imported; orchard entry cost</span><span><a href="https://thebrief.com.na/2026/07/namibia-imports-97-of-its-fruit-as-n600000-entry-costs-stall-local-production/" rel="noopener" target="_blank">The Brief, 17 Jul 2026</a></span></li>
