@@ -123,13 +123,14 @@ export default {
         return json(500, { code: 'error' });
       }
     }
-    /* only requests that match no file come this far. Build files and photographs are kept by the browser for a long time;
-       "not found" must not be, or someone who opens the site while a new version is still reaching Cloudflare's servers
-       would hold on to a missing stylesheet for a year */
+    /* only requests that match no file come this far (wrangler.jsonc: not_found_handling "none"). Build files and photographs
+       are kept by the browser for a long time; "not found" must not be, or someone who opens the site while a new version is
+       still reaching Cloudflare's servers would hold on to a missing stylesheet for a year */
     const res = await env.ASSETS.fetch(request);
     if (res.status !== 404) return res;
-    const miss = new Response(res.body, res);
-    miss.headers.set('Cache-Control', 'no-store');
-    return miss;
+    const page = await env.ASSETS.fetch(new URL('/404', url));
+    const headers = new Headers(page.headers);
+    headers.set('Cache-Control', 'no-store');
+    return new Response(request.method === 'HEAD' ? null : page.body, { status: 404, headers });
   },
 };
