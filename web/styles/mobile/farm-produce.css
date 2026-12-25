@@ -168,11 +168,6 @@
 
   /* ---- 12 for buyers */
   html body main#main#main #buyers .split { gap: 24px !important; }
-  html body main#main#main #buyers .buyer-card { padding: 16px !important; border: 1px solid rgba(224, 224, 224, 0.1) !important; border-radius: 16px !important; background: #0e0e0e !important; box-shadow: none !important; }
-  html body main#main#main #buyers .buyer-card h3 { margin: 4px 0 0 !important; font: 400 22px/28px var(--serif) !important; }
-  html body main#main#main #buyers .buyer-card p { margin: 0 !important; }
-  html body main#main#main #buyers .buyer-card p:has(> .clink) { height: 44px; }
-  html body main#main#main #buyers .buyer-card :is(a, button).clink { display: inline-flex; align-items: center; min-height: 44px; margin-block: 0 !important; }
 
 
   /* ================= Our produce ================= */

@@ -54,10 +54,6 @@
   html body main#main#main #farm .dm-foot .lead { margin: 0 !important; }
 
   /* ================= #next: heading, three tabs, one project at a time ================= */
-  html body main#main#main #next .hchip-w { vertical-align: -3px; }
-  html body main#main#main #next .hchip-w .hchip { width: 40px !important; height: 26px !important; margin: 0 2px !important; border-radius: 8px !important; }
-  html body main#main#main #next .hchip img { border-radius: 8px !important; }
-  html body main#main#main #next .hchip-w .hchip { clip-path: inset(0 round 8px) !important; }
   html body main#main#main #next .p-head { margin-bottom: 16px !important; }
   html body main#main#main #next .p-head h2 { font-size: 28px !important; line-height: 36px !important; }
   html body main#main#main #next .p-head p { margin-top: 10px !important; font-size: 15px !important; line-height: 22px !important; }
@@ -124,14 +120,8 @@
 /* a tablet: the photographs in the cards stay a band, not a wall */
 
 /* the first proof card: the section already says "The proof", so on phones its label names the figure instead */
-.pp-kp { display: none; }
 
 @media (max-width: 860px) {
-
-  /* the sound switch in the top bar: quiet, the height of the button beside it, and out of the way of the open menu */
-
-  html body main#main#main#main #proof .pp-kw { display: none; }
-  html body main#main#main#main #proof .pp-kp { display: inline; }
   /* a card with fewer words has a taller photograph, not a hole in the middle */
   /* all 48 dots show at any width: sixteen to a row */
 

@@ -62,11 +62,6 @@
   html body main#main .gx-fig { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 88px; padding: 12px 0; border-block: 1px solid rgba(255, 255, 255, 0.14); color: #fff; }
   html body main#main .gx-fig-t { display: block; min-width: 0; font: 400 13px/18px var(--font); color: rgba(255, 255, 255, 0.72); }
   html body main#main .gx-fig-t b { display: block; margin-bottom: 2px; font: 400 36px/40px var(--serif); letter-spacing: -0.02em; color: #fff; white-space: nowrap; }
-  /* a ten-by-ten plate drawn with one element: --b dots in the tint, the first --a of them in their own colour, the rest faint */
-  html body main#main .gx-dots { position: relative; flex: none; width: 80px; aspect-ratio: 1; background: radial-gradient(circle, rgba(255, 255, 255, 0.16) 0 32%, transparent 36%) 0 0 / 10% 10%; }
-  html body main#main .gx-dots::before, html body main#main .gx-dots::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle, var(--c) 0 32%, transparent 36%) 0 0 / 10% 10%; }
-  html body main#main .gx-dots::before { --c: var(--cb); clip-path: polygon(0 0, 100% 0, 100% calc(round(down, var(--b) / 10, 1) * 10%), calc(mod(var(--b), 10) * 10%) calc(round(down, var(--b) / 10, 1) * 10%), calc(mod(var(--b), 10) * 10%) calc(round(down, var(--b) / 10, 1) * 10% + 10%), 0 calc(round(down, var(--b) / 10, 1) * 10% + 10%)); }
-  html body main#main .gx-dots::after { --c: var(--ca); clip-path: polygon(0 0, 100% 0, 100% calc(round(down, var(--a) / 10, 1) * 10%), calc(mod(var(--a), 10) * 10%) calc(round(down, var(--a) / 10, 1) * 10%), calc(mod(var(--a), 10) * 10%) calc(round(down, var(--a) / 10, 1) * 10% + 10%), 0 calc(round(down, var(--a) / 10, 1) * 10% + 10%)); }
   /* potatoes have no count to plot, so the picture takes the plate's place */
   html body main#main .gx-fig img { flex: none; width: 80px; height: 80px; border-radius: 10px; object-fit: cover; }
   html body main#main .gx-end { margin-top: 24px !important; font-size: 17px !important; line-height: 26px !important; }
@@ -185,7 +180,6 @@
   html body main#main .cta-end.cta-full .cb-glass .actions .btn { padding-inline: 14px !important; font-size: 14px !important; }
   html body main#main .gx-fig { min-height: 64px; padding-block: 6px; }
   html body main#main .gx-fig-t b { font-size: 30px; line-height: 34px; }
-  html body main#main .gx-dots { width: 60px; }
   html body main#main .gx-fig img { width: 60px; height: 60px; }
   html body main#main .gx-steps[data-deck] { --deck-w: calc(100% - 18px); }
   html body main#main .gx-step p { line-height: 20px !important; }

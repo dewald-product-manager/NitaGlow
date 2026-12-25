@@ -91,9 +91,9 @@
   main :where(.viz, .pp-viz) b { font: 500 var(--t-note)/1.4 var(--font) !important; letter-spacing: 0 !important; color: #fff !important; }
 
   /* ---- 4 labels: the small line over a heading or a card ------------------------------------------------------- */
-  main :where(.sec-label, .how-label > span, .ppl-label, .dm-eyebrow, .shl-eyebrow, .eyebrow-n, .k, .cb-k, .gx-k, .ind-k, .fs-k, .pp-k, .pp-kw, .pp-kp, .led-tag, .ne-status, .pl-status, .m-head, .jr-no, .opr-live), .ft h4 { font: 600 var(--t-label)/1.4 var(--font) !important; letter-spacing: 0.14em !important; text-transform: uppercase !important; color: var(--c-sage) !important; }
-  main :where(.sec-label, .how-label, .ppl-label, .eyebrow-n, .cb-k)::before, main :where(.sec-label, .how-label, .ppl-label, .eyebrow-n, .cb-k)::after { content: none !important; display: none !important; }
-  main :where(.sec-label, .how-label, .ppl-label) { gap: 0 !important; margin: 0 0 20px !important; }
+  main :where(.sec-label, .how-label > span, .dm-eyebrow, .shl-eyebrow, .eyebrow-n, .k, .cb-k, .gx-k, .ind-k, .fs-k, .pp-k, .led-tag, .ne-status, .pl-status, .m-head, .jr-no, .opr-live), .ft h4 { font: 600 var(--t-label)/1.4 var(--font) !important; letter-spacing: 0.14em !important; text-transform: uppercase !important; color: var(--c-sage) !important; }
+  main :where(.sec-label, .how-label, .eyebrow-n, .cb-k)::before, main :where(.sec-label, .how-label, .eyebrow-n, .cb-k)::after { content: none !important; display: none !important; }
+  main :where(.sec-label, .how-label) { gap: 0 !important; margin: 0 0 20px !important; }
   main .sec-label-2 { margin-top: clamp(48px, 5vw, 72px) !important; } /* a second label further down a section */
 
   /* ---- 5 notes: field names, dates, captions, sources. Sentence case, quiet ------------------------------------ */
@@ -136,8 +136,8 @@
   main :where(.dt-photo, .led-fig, .rg-tile, .tl, .ne-photo) { border-radius: 0 !important; overflow: visible !important; }
   main .rg-tile > img { border-radius: var(--r-in) !important; }
   @media (min-width: 861px) { main .proj-card .pj-tri { border-radius: 0 !important; } main .proj-card .pj-tri img { border-radius: var(--r-in) !important; } }
-  main :where(.pc-img, .pc-thumb, .prl-thumb, .dm-proof, .market .m-photo, .proj-card .pj-img, .rg-row .rg-ph, .fs-community .fs-ph) { border-radius: var(--r-in) !important; }
-  main :where(.pc-img, .pc-thumb, .prl-thumb, .dm-proof) img { border-radius: 0 !important; }
+  main :where(.pc-img, .prl-thumb, .dm-proof, .market .m-photo, .proj-card .pj-img, .rg-row .rg-ph, .fs-community .fs-ph) { border-radius: var(--r-in) !important; }
+  main :where(.pc-img, .prl-thumb, .dm-proof) img { border-radius: 0 !important; }
   /* at full clarity: no grain or vignette, and a short shade at the foot, only as tall as a caption needs */
   :is(.photo, .pp-img, .ri)::before { display: none !important; }
   :is(.photo, .pp-img, .pf-media):has(figcaption, .pp-cap)::after { display: block !important; background: linear-gradient(0deg, rgba(0, 0, 0, 0.74), rgba(0, 0, 0, 0.56) 40px, transparent 104px) !important; }
@@ -175,8 +175,8 @@
   main .pcar .pp-viz.bars b { grid-area: 2 / 2 !important; text-align: right !important; }
 
   /* ---- 11 actions: white with black words; on hover, black with a white edge ------------------------------------ */
-  :is(header, main, footer, .dm-foot, .nav-sheet) :is(a, button).btn.btn-primary, .rb-btn, .hd-cta { background: #fff !important; border: 1px solid #fff !important; color: #0e0e0e !important; box-shadow: none !important; }
-  :is(header, main, footer, .dm-foot, .nav-sheet) :is(a, button).btn.btn-primary:is(:hover, :focus-visible), .rb-btn:is(:hover, :focus-visible) { background: #0e0e0e !important; border-color: #fff !important; color: #fff !important; }
+  :is(header, main, footer, .dm-foot) :is(a, button).btn.btn-primary, .rb-btn, .hd-cta { background: #fff !important; border: 1px solid #fff !important; color: #0e0e0e !important; box-shadow: none !important; }
+  :is(header, main, footer, .dm-foot) :is(a, button).btn.btn-primary:is(:hover, :focus-visible), .rb-btn:is(:hover, :focus-visible) { background: #0e0e0e !important; border-color: #fff !important; color: #fff !important; }
   :is(header, main, footer) :is(a, button).btn :is(span, svg) { color: inherit !important; }
   :is(header, main, footer) :is(a, button).btn.btn-ghost, :is(header, main, footer) :is(a, button).btn.btn-line { background: transparent !important; border: 1px solid rgba(255, 255, 255, 0.4) !important; color: #fff !important; box-shadow: none !important; }
   :is(header, main, footer) :is(a, button).btn:is(.btn-ghost, .btn-line):is(:hover, :focus-visible) { background: #fff !important; border-color: #fff !important; color: #0e0e0e !important; }

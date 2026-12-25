@@ -28,7 +28,6 @@
   html body .hd-back { display: grid; place-items: center; flex: none; width: 44px; height: 44px; margin: 0 -8px 0 -12px; border-radius: 10px; color: #e0e0e0; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
   html body .hd-back:active { background: #121212; }
   html body .hd-back:focus-visible { outline: 2px solid #a9c79f; outline-offset: -2px; }
-  html body .site-header:has(.hd-back) .wm-letters { display: none; }
   html body .hd-cta { display: inline-flex; align-items: center; flex: none; margin-left: auto; height: 36px; padding: 0 14px; border-radius: 10px; background: #2f5d2a; color: #fff; font: 500 14px/1 var(--font); text-decoration: none; white-space: nowrap; position: relative; -webkit-tap-highlight-color: transparent; transition: background-color .2s ease, scale .2s ease; }
   html body .hd-cta::after { content: ""; position: absolute; inset: -6px -4px; }
   html body .hd-cta:active { scale: .97; background: #264c22; }
@@ -115,13 +114,13 @@
   /* ---- rhythm: sections close together, as screens in an app, not pages in a book */
   html body main#main .section.section { padding-block: 44px !important; }
   html body main#main section.section + section.same-bg { padding-top: 40px !important; }
-  html body main :is(.sec-label, .how-label, .ppl-label) { display: flex !important; flex-flow: row nowrap !important; align-items: center !important; gap: 12px !important; margin-bottom: 12px !important; white-space: nowrap; }
-  html body main :is(.sec-label, .how-label, .ppl-label) > * { flex: none; white-space: nowrap !important; }
-  html body main :is(.sec-label, .how-label, .ppl-label)::before, html body main :is(.sec-label, .how-label, .ppl-label)::after { flex: none; }
+  html body main :is(.sec-label, .how-label) { display: flex !important; flex-flow: row nowrap !important; align-items: center !important; gap: 12px !important; margin-bottom: 12px !important; white-space: nowrap; }
+  html body main :is(.sec-label, .how-label) > * { flex: none; white-space: nowrap !important; }
+  html body main :is(.sec-label, .how-label)::before, html body main :is(.sec-label, .how-label)::after { flex: none; }
   /* the longest label still sits on one line beside its number */
-  html body main#main :is(.sec-label, .how-label, .ppl-label):is(.sec-label, .how-label, .ppl-label) { letter-spacing: .06em !important; font-size: 12px !important; line-height: 20px !important; }
-  html body main#main :is(.sec-label, .how-label, .ppl-label):is(.sec-label, .how-label, .ppl-label) > *:not(b) { letter-spacing: inherit !important; }
-  html body main#main :is(.sec-label, .how-label, .ppl-label):is(.sec-label, .how-label, .ppl-label)::before, html body main#main :is(.sec-label, .how-label, .ppl-label):is(.sec-label, .how-label, .ppl-label)::after { max-width: 24px !important; }
+  html body main#main :is(.sec-label, .how-label):is(.sec-label, .how-label) { letter-spacing: .06em !important; font-size: 12px !important; line-height: 20px !important; }
+  html body main#main :is(.sec-label, .how-label):is(.sec-label, .how-label) > *:not(b) { letter-spacing: inherit !important; }
+  html body main#main :is(.sec-label, .how-label):is(.sec-label, .how-label)::before, html body main#main :is(.sec-label, .how-label):is(.sec-label, .how-label)::after { max-width: 24px !important; }
   html body main .p-head { margin-bottom: 20px !important; }
   html body main :is(h1, h2, h3) { text-wrap: balance; overflow-wrap: break-word; hyphens: none; }
   html body main :is(p, li) { text-wrap: pretty; overflow-wrap: break-word; }
@@ -180,8 +179,8 @@
   html body .site-footer .legal { padding: 16px 0 0 !important; margin: 0 !important; }
 }
 @media (max-width: 359px) {
-  html body main#main :is(.sec-label, .how-label, .ppl-label):is(.sec-label, .how-label, .ppl-label), html body main#main :is(.sec-label, .how-label, .ppl-label):is(.sec-label, .how-label, .ppl-label) > * { white-space: normal !important; flex-shrink: 1; }
-  html body main#main :is(.sec-label, .how-label, .ppl-label):is(.sec-label, .how-label, .ppl-label) > b { white-space: nowrap !important; flex-shrink: 0; }
+  html body main#main :is(.sec-label, .how-label):is(.sec-label, .how-label), html body main#main :is(.sec-label, .how-label):is(.sec-label, .how-label) > * { white-space: normal !important; flex-shrink: 1; }
+  html body main#main :is(.sec-label, .how-label):is(.sec-label, .how-label) > b { white-space: nowrap !important; flex-shrink: 0; }
   html body .hd-title { display: none; }
   html body .site-footer .ft-grid { gap: 20px 12px !important; }
 }
@@ -191,12 +190,6 @@
 }
 @media (prefers-reduced-motion: reduce) {
   html body .tabbar.tabbar.tabbar *, html body .deck-ui * { transition: none !important; }
-}
-
-/* The photo chip in a headline has a larger card that opens on hover. A phone cannot hover, and the hidden card still
-   made the page a few pixels wider than the screen. */
-@media (max-width: 1040px) {
-  html body .hchip-w .hc-tip { display: none !important; }
 }
 
 /* Scrolling on a phone stays with the finger: the photographs no longer open and zoom in step with the scroll (that
@@ -219,6 +212,5 @@
   html body .nav.nav > a:not(.btn) { gap: 5px !important; padding-inline: 6px 4px !important; font-size: 14px !important; letter-spacing: -0.02em !important; }
   html body .nav.nav .nav-ico { width: 20px !important; height: 20px !important; }
 }
-@media (max-width: 860px) { html body .site-footer .made-by span { font-size: 12px !important; letter-spacing: 0.06em !important; } }
 /* pages with a way back show the mark alone, so there is room for the page's name on the smallest phones too */
 @media (max-width: 1040px) { html body .site-header:has(.hd-back) .hd-title.hd-title { display: block !important; } }
