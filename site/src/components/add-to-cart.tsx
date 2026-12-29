@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useCart } from "@/lib/cart";
+import { showToast } from "@/lib/ui-store";
 import { CheckIcon, MinusIcon, PlusIcon } from "./icons";
 
 /** Briefly flags a successful add so the button can confirm it ("Added ✓"). */
@@ -23,7 +24,7 @@ export function AddToCartButton({
   slug,
   inStock = true,
   compact = false,
-  label = "Add to cart",
+  label = "Add to bag",
   className = "",
 }: {
   slug: string;
@@ -32,14 +33,22 @@ export function AddToCartButton({
   label?: string;
   className?: string;
 }) {
-  const { add } = useCart();
+  const { add, openDrawer } = useCart();
   const [added, flash] = useAddedFlash();
   const onAdd = () => {
-    add(slug);
+    if (compact) {
+      // Quick add from a list: confirm in place and keep browsing.
+      add(slug, 1, { quiet: true });
+      showToast("Added to your bag", { label: "View bag", run: openDrawer });
+    } else {
+      add(slug);
+    }
     flash();
   };
   if (!inStock) {
-    return (
+    return compact ? (
+      <span className={`text-xs font-semibold text-muted ${className}`}>Out of stock</span>
+    ) : (
       <button type="button" disabled className={`btn btn-secondary ${className}`}>
         Out of stock
       </button>
@@ -47,15 +56,16 @@ export function AddToCartButton({
   }
   if (compact) {
     return (
-      <button
-        type="button"
-        onClick={onAdd}
-        className={`grid size-10 place-items-center rounded-full border transition-[background-color,color,border-color,transform] duration-150 active:scale-90 ${
-          added ? "border-ink bg-ink text-white" : "border-ink/80 bg-paper text-ink [@media(hover:hover)]:hover:border-cobalt [@media(hover:hover)]:hover:bg-cobalt [@media(hover:hover)]:hover:text-white"
-        } ${className}`}
-        aria-label={added ? "Added to cart" : label}
-      >
-        {added ? <CheckIcon width={18} height={18} /> : <PlusIcon width={18} height={18} />}
+      <button type="button" onClick={onAdd} data-state={added ? "success" : undefined} className={`pill ${className}`} aria-label={added ? "Added to bag" : label}>
+        {added ? (
+          <>
+            Added <CheckIcon width={15} height={15} />
+          </>
+        ) : (
+          <>
+            Add <PlusIcon width={15} height={15} />
+          </>
+        )}
       </button>
     );
   }
@@ -112,7 +122,7 @@ export function BuyBox({ slug, inStock, priceLabel }: { slug: string; inStock: b
           flash();
         }}
       >
-        {added ? <AddedLabel /> : <>Add to cart{priceLabel && <span className="font-normal opacity-80">· {priceLabel}</span>}</>}
+        {added ? <AddedLabel /> : <>Add to bag{priceLabel && <span className="font-normal opacity-85">· {priceLabel}</span>}</>}
       </button>
     </div>
   );
@@ -152,6 +162,13 @@ export function useScrolledPast(id: string) {
 
 /** Mobile bar that docks above the tab bar. */
 export function DockedBar({ show, children }: { show: boolean; children: React.ReactNode }) {
+  // Lets other floating controls (Nita) step up above the bar while it shows.
+  useEffect(() => {
+    const html = document.documentElement;
+    if (show) html.dataset.docked = "";
+    else delete html.dataset.docked;
+    return () => void delete html.dataset.docked;
+  }, [show]);
   return (
     <div
       aria-hidden={!show}

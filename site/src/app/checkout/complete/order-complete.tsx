@@ -9,11 +9,12 @@ import { SITE } from "@/data/site";
 import { CheckIcon } from "@/components/icons";
 import { RoutinePlan } from "@/components/routine-plan";
 
-type LastOrder = { id: string; total: number; method: "payfast" | "eft"; email: string; firstName: string; items: { slug?: string; name: string; qty: number; lineTotal: number }[] };
+type LastOrder = { id: string; total: number; method: "payfast" | "payflex" | "payjustnow" | "eft"; email: string; firstName: string; items: { slug?: string; name: string; qty: number; lineTotal: number }[] };
 
 export function OrderComplete() {
   const { clear, ready } = useCart();
   const orderId = useBrowserValue(() => new URLSearchParams(window.location.search).get("order"), null);
+  const demo = useBrowserValue(() => new URLSearchParams(window.location.search).get("demo"), null);
   const savedRaw = useBrowserValue(() => sessionStorage.getItem("nitaglow-last-order"), null);
   const order = useMemo(() => {
     try {
@@ -54,6 +55,11 @@ export function OrderComplete() {
         </p>
       )}
 
+      {demo === "payjustnow" && (
+        <p className="mt-6 rounded-tile border border-line bg-paper p-4 text-sm" role="status">
+          Preview only: PayJustNow isn&apos;t connected to this store yet, so nothing was charged and this order won&apos;t ship.
+        </p>
+      )}
       {order?.method === "eft" ? (
         <div className="mt-8 rounded-tile bg-paper p-6">
           <h2 className="font-semibold">Next step: pay by bank transfer</h2>

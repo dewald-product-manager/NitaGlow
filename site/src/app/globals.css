@@ -1,66 +1,92 @@
 @import "tailwindcss";
 
 /*
-  NitaGlow design tokens
-  - porcelain: the cool studio white of the Vivanté product photography, so
-    shots blend into the page instead of sitting in boxes.
-  - ink: a deep blue-black taken from the Precision cobalt, used for text and
-    primary actions.
-  - Each range carries its packaging colour (see src/data/ranges.ts).
+  Nita Glow design tokens (from the Studio Edit art direction)
+  - paper: warm porcelain, so the coloured studio scenes sit on the page.
+  - ink: deep mulberry, the wordmark colour, used for text and primary actions.
+  - Five tonal families carry the ranges: sea glass (cleanse, purify),
+    mineral blue (precision, transform), lilac (sublime), rose (resilience,
+    intensive) and sand (radiance, SPF, Vitality).
+  - Spacing follows a Fibonacci rhythm (8, 13, 21, 34, 55, 89).
+  (Legacy token names porcelain/cobalt are kept so every page re-skins at once.)
 */
 @theme {
-  --color-porcelain: #f4f5f9;
-  --color-paper: #ffffff;
-  --color-mist: #e8eaf0;
-  --color-line: #d7dae3;
-  --color-ink: #161a33;
-  --color-ink-soft: #4d5268;
-  --color-muted: #61667c;
-  --color-cobalt: #2230b4;
-  --color-cobalt-deep: #18228a;
+  --color-porcelain: #fbf9f5;
+  --color-paper: #fffdf9;
+  --color-mist: #f3ede6;
+  --color-line: #eadfd6;
+  --color-ink: #39041f;
+  --color-ink-soft: #70374a;
+  --color-muted: #7a5662;
+  --color-cobalt: #39041f;
+  --color-cobalt-deep: #5c1434;
+  --color-blush: #facbbd;
+  --color-honey: #fad594;
   --color-alert: #a3242c;
-  --color-ok: #24683a;
+  --color-ok: #2f6b4a;
 
-  --font-display: var(--font-fraunces), "Iowan Old Style", Georgia, serif;
-  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+  --color-sea-50: #ebf7f1;
+  --color-sea-100: #d6ede2;
+  --color-sea-200: #bcdfd0;
+  --color-sea-400: #90bba9;
+  --color-mineral-50: #edf4fc;
+  --color-mineral-100: #dae8f7;
+  --color-mineral-200: #c3d9ef;
+  --color-mineral-400: #99b3cc;
+  --color-lilac-50: #f7f1fa;
+  --color-lilac-100: #ece2f2;
+  --color-lilac-200: #dfcfe8;
+  --color-lilac-400: #bba7c5;
+  --color-rose-50: #fcf0f0;
+  --color-rose-100: #f7e0df;
+  --color-rose-200: #efcccb;
+  --color-rose-400: #cca4a3;
+  --color-sand-50: #f8f3e9;
+  --color-sand-100: #efe5d2;
+  --color-sand-200: #e4d4b6;
+  --color-sand-400: #c0ad8a;
 
-  /* Type scale (perfect fourth, 17px base) */
+  --font-display: var(--font-bodoni), "Didot", "Bodoni 72", Georgia, serif;
+  --font-sans: var(--font-dm), ui-sans-serif, system-ui, sans-serif;
+
+  /* Type scale: 16px base, ratio 1.272 (√φ) */
   --text-xs: 0.8125rem;
   --text-xs--line-height: 1.45;
   --text-sm: 0.9375rem;
   --text-sm--line-height: 1.5;
-  --text-base: 1.0625rem;
+  --text-base: 1rem;
   --text-base--line-height: 1.6;
-  --text-lg: 1.3125rem;
-  --text-lg--line-height: 1.45;
-  --text-xl: 1.75rem;
-  --text-xl--line-height: 1.2;
-  --text-2xl: 2.375rem;
+  --text-lg: 1.272rem;
+  --text-lg--line-height: 1.4;
+  --text-xl: 1.618rem;
+  --text-xl--line-height: 1.18;
+  --text-2xl: 2.058rem;
   --text-2xl--line-height: 1.08;
-  --text-3xl: 3.25rem;
+  --text-3xl: 2.618rem;
   --text-3xl--line-height: 1.02;
-  --text-4xl: 4.5rem;
+  --text-4xl: 3.33rem;
   --text-4xl--line-height: 0.98;
-  --text-5xl: 6.25rem;
-  --text-5xl--line-height: 0.92;
+  --text-5xl: 4.236rem;
+  --text-5xl--line-height: 0.94;
 
-  --radius-tile: 0.375rem;
-  --radius-control: 0.1875rem;
+  --radius-tile: 0.875rem;
+  --radius-control: 0.4375rem;
 
-  /* Motion: "settle, don't bounce" */
-  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Motion: the Studio Edit curve, 150ms presses, 250ms swaps */
+  --ease-out-soft: cubic-bezier(0.2, 0.75, 0.25, 1);
+  --ease-settle: cubic-bezier(0.2, 0.75, 0.25, 1);
   --ease-exit: cubic-bezier(0.4, 0, 1, 1);
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --duration-instant: 90ms;
-  --duration-fast: 160ms;
-  --duration-base: 240ms;
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
   --duration-drawer: 320ms;
-  --duration-reveal: 600ms;
+  --duration-reveal: 560ms;
 }
 
 @layer base {
   html {
+    --gutter: clamp(1.3125rem, 4vw, 3rem);
     background: var(--color-porcelain);
     color: var(--color-ink);
     -webkit-text-size-adjust: 100%;
@@ -89,7 +115,6 @@
     font-family: var(--font-sans);
     font-size: var(--text-base);
     line-height: var(--text-base--line-height);
-    font-feature-settings: "ss01", "cv11";
   }
   ::selection {
     background: var(--color-cobalt);
@@ -111,21 +136,24 @@
 }
 
 @layer components {
-  /* Fraunces set soft and heavy, echoing the rounded serif of the "Glow" wordmark */
+  /* Bodoni Moda at regular weight: high contrast, set tight, optically sized */
   .display {
     font-family: var(--font-display);
-    font-variation-settings: "SOFT" 100, "WONK" 0, "opsz" 144;
-    font-weight: 560;
-    line-height: 1.02;
-    letter-spacing: -0.022em;
+    font-weight: 400;
+    font-optical-sizing: auto;
+    line-height: 1.04;
+    letter-spacing: -0.018em;
     text-wrap: balance;
+  }
+  .display em,
+  .display i {
+    font-style: italic;
   }
   .display-light {
     font-family: var(--font-display);
-    font-variation-settings: "SOFT" 100, "WONK" 0, "opsz" 72;
-    font-weight: 380;
+    font-weight: 400;
     line-height: 1.35;
-    letter-spacing: -0.012em;
+    letter-spacing: -0.008em;
   }
 
   /*
@@ -144,9 +172,9 @@
     min-height: 3.25rem;
     padding: 0 1.6rem;
     border-radius: var(--radius-control);
-    font-weight: 600;
+    font-weight: 700;
     font-size: var(--text-sm);
-    letter-spacing: 0.005em;
+    letter-spacing: 0.002em;
     transition:
       background-color var(--duration-fast) var(--ease-standard),
       color var(--duration-fast) var(--ease-standard),
@@ -168,8 +196,8 @@
     cursor: not-allowed;
   }
   .btn-primary {
-    background: var(--color-cobalt);
-    color: white;
+    background: var(--color-ink);
+    color: var(--color-porcelain);
   }
   /* A thin highlight that passes over the button once on hover */
   .btn-primary::after {
@@ -230,8 +258,7 @@
   }
   .policy h2 {
     font-family: var(--font-display);
-    font-variation-settings: "SOFT" 100, "WONK" 0, "opsz" 144;
-    font-weight: 560;
+    font-weight: 400;
     font-size: var(--text-xl);
     line-height: 1.15;
     color: var(--color-ink);
@@ -325,7 +352,156 @@
     width: 100%;
     max-width: 88rem;
     margin-inline: auto;
-    padding-inline: clamp(1.25rem, 4vw, 3rem);
+    padding-inline: var(--gutter);
+  }
+
+  /* Small tracked label with the four-point glint, used where the content needs a source line */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-ink-soft);
+  }
+  .eyebrow::before {
+    content: "";
+    width: 0.75rem;
+    height: 0.75rem;
+    background: currentColor;
+    mask: url("/studio/brand/glint.svg") center / contain no-repeat;
+  }
+
+  /* Organic studio niche: three related Lamé/C² shapes, carried through tiles */
+  /* Organic niche (shapes in studio-shapes.css): default, left and right variants */
+  .niche {
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(at 76% 13%, var(--surface, var(--color-sand-50)), var(--surface-3, var(--color-sand-200)) 94%);
+    -webkit-mask: var(--niche-a) center / 100% 100% no-repeat;
+    mask: var(--niche-a) center / 100% 100% no-repeat;
+  }
+  .niche-left {
+    -webkit-mask-image: var(--niche-b);
+    mask-image: var(--niche-b);
+  }
+  .niche-right {
+    -webkit-mask-image: var(--niche-c);
+    mask-image: var(--niche-c);
+  }
+
+  /* Range surfaces (tonal families) */
+  .fam-sea { --surface: var(--color-sea-50); --surface-2: var(--color-sea-100); --surface-3: var(--color-sea-200); }
+  .fam-mineral { --surface: var(--color-mineral-50); --surface-2: var(--color-mineral-100); --surface-3: var(--color-mineral-200); }
+  .fam-lilac { --surface: var(--color-lilac-50); --surface-2: var(--color-lilac-100); --surface-3: var(--color-lilac-200); }
+  .fam-rose { --surface: var(--color-rose-50); --surface-2: var(--color-rose-100); --surface-3: var(--color-rose-200); }
+  .fam-sand { --surface: var(--color-sand-50); --surface-2: var(--color-sand-100); --surface-3: var(--color-sand-200); }
+
+  /* Curved section seam: one C²-continuous spline family, filled with the next section's colour */
+  .seam {
+    display: block;
+    width: 100%;
+    height: clamp(24px, 3.65vw, 74px);
+    margin-top: calc(-1 * clamp(24px, 3.65vw, 74px) + 1px);
+    position: relative;
+    z-index: 1;
+    color: var(--seam, var(--color-porcelain));
+    pointer-events: none;
+  }
+
+  /* Choice chips: filters, formulas, shades */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    min-height: 2.75rem;
+    padding: 0 1.05rem;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--color-ink) 18%, transparent);
+    background: var(--color-paper);
+    font-size: var(--text-sm);
+    white-space: nowrap;
+    transition: background-color var(--duration-fast), border-color var(--duration-fast), color var(--duration-fast), transform var(--duration-instant);
+  }
+  .chip:active {
+    transform: scale(0.97);
+  }
+  .chip[aria-pressed="true"],
+  .chip[aria-current="true"],
+  .chip[aria-checked="true"] {
+    border-color: var(--color-ink);
+    background: var(--color-blush);
+    font-weight: 700;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .chip:hover {
+      border-color: var(--color-ink);
+    }
+  }
+
+  /* Outline pill for quick add */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 2.75rem;
+    padding: 0 1rem;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--color-ink) 22%, transparent);
+    background: var(--color-paper);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    transition: background-color var(--duration-fast), color var(--duration-fast), border-color var(--duration-fast), transform var(--duration-instant);
+  }
+  .pill:active {
+    transform: scale(0.96);
+  }
+  .pill[data-state="success"] {
+    background: var(--color-ink);
+    border-color: var(--color-ink);
+    color: var(--color-porcelain);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .pill:hover {
+      background: var(--color-ink);
+      border-color: var(--color-ink);
+      color: var(--color-porcelain);
+    }
+  }
+
+  /* Round icon button on imagery (save, quick look) */
+  .icon-btn {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-paper) 92%, transparent);
+    color: var(--color-ink);
+    transition: transform var(--duration-instant), background-color var(--duration-fast);
+  }
+  .icon-btn:active {
+    transform: scale(0.92);
+  }
+
+  /* Horizontal scrollers: native momentum, snap, no scrollbar */
+  .rail {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .rail::-webkit-scrollbar {
+    display: none;
+  }
+  .rail > * {
+    scroll-snap-align: start;
+    flex-shrink: 0;
   }
 }
 
@@ -424,4 +600,176 @@
   ::view-transition-new(*) {
     animation: none !important;
   }
+}
+
+/* ── Sheets (native <dialog>) ─────────────────────────────────────────── */
+html:has(dialog.sheet[open]) {
+  overflow: hidden;
+}
+dialog.sheet {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+dialog.sheet::backdrop {
+  background: rgb(57 4 31 / 0.32);
+  animation: fade-only var(--duration-base) var(--ease-standard) both;
+}
+dialog.sheet[data-closing]::backdrop {
+  animation: fade-out 220ms var(--ease-exit) both;
+}
+.sheet-panel {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - env(safe-area-inset-top, 0px) - 2.5rem);
+  background: var(--color-porcelain);
+  border-radius: 1.25rem 1.25rem 0 0;
+  box-shadow: 0 -18px 50px -20px rgb(57 4 31 / 0.35);
+  transition: transform var(--duration-drawer) var(--ease-settle);
+  animation: sheet-up var(--duration-drawer) var(--ease-settle) both;
+  will-change: transform;
+}
+dialog.sheet[data-variant="full"] .sheet-panel {
+  height: calc(100dvh - env(safe-area-inset-top, 0px) - 0.75rem);
+  max-height: none;
+}
+dialog.sheet[data-closing] .sheet-panel {
+  animation: sheet-down 220ms var(--ease-exit) both;
+}
+.sheet-bar {
+  flex-shrink: 0;
+  touch-action: none;
+  cursor: grab;
+}
+.sheet-handle {
+  display: block;
+  width: 2.5rem;
+  height: 0.3rem;
+  margin: 0.5rem auto 0;
+  border-radius: 999px;
+  background: rgb(57 4 31 / 0.18);
+}
+.sheet-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 0 1.25rem 1.5rem;
+}
+.sheet-footer {
+  flex-shrink: 0;
+  padding: 0.75rem 1.25rem calc(0.75rem + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--color-line);
+  background: var(--color-porcelain);
+}
+.sheet-panel:not(:has(.sheet-footer)) .sheet-body {
+  padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+}
+@media (min-width: 768px) {
+  .sheet-panel {
+    inset: 0 0 0 auto;
+    width: min(30rem, 100vw);
+    max-height: none;
+    border-radius: 0;
+    animation-name: sheet-in-right;
+  }
+  .sheet-handle {
+    display: none;
+  }
+  .sheet-bar {
+    cursor: auto;
+    touch-action: auto;
+  }
+  dialog.sheet[data-variant="full"] .sheet-panel {
+    inset: 0;
+    width: 100%;
+    height: auto;
+    max-height: min(44rem, 88dvh);
+    border-radius: 0 0 1.25rem 1.25rem;
+    animation-name: sheet-in-top;
+  }
+  dialog.sheet[data-variant="center"] .sheet-panel {
+    inset: 50% auto auto 50%;
+    translate: -50% -50%;
+    width: min(56rem, calc(100vw - 4rem));
+    max-height: min(46rem, 90dvh);
+    border-radius: 1.25rem;
+    animation-name: fade-only;
+  }
+  dialog.sheet[data-closing] .sheet-panel {
+    animation: fade-out 200ms var(--ease-exit) both;
+  }
+}
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes sheet-down {
+  to {
+    transform: translateY(100%);
+  }
+}
+@keyframes sheet-in-right {
+  from {
+    transform: translateX(100%);
+  }
+}
+@keyframes sheet-in-top {
+  from {
+    transform: translateY(-1.5rem);
+    opacity: 0;
+  }
+}
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+.toast-in {
+  animation: toast-in var(--duration-base) var(--ease-settle) both;
+}
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem) scale(0.98);
+  }
+}
+
+/* Toolbars that stick under the header and follow it when it tucks away (phones) */
+.under-header {
+  position: sticky;
+  top: calc(3.5rem + env(safe-area-inset-top, 0px));
+  transition: top var(--duration-drawer) var(--ease-settle);
+}
+@media (max-width: 1023.98px) {
+  html[data-header="hidden"] .under-header {
+    top: env(safe-area-inset-top, 0px);
+  }
+}
+@media (min-width: 1024px) {
+  .under-header {
+    top: 4.25rem;
+  }
+}
+
+/* Our own clear button replaces the browser's on search fields */
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
 }

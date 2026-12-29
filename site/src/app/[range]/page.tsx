@@ -3,9 +3,26 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import { ProductGrid } from "@/components/product-card";
-import { productsInRange } from "@/lib/catalog";
 import { RANGES, RANGE_BY_SLUG } from "@/data/ranges";
+import { LITE_PRODUCTS } from "@/lib/catalog-lite";
+import { SEARCH_INDEX } from "@/lib/search-index";
+import { HERO_EDGE, RANGE_ART, RANGE_LIGHT, RANGE_STILL } from "@/lib/studio";
+import { CategoryHero } from "@/components/category-hero";
+import { ArrowIcon } from "@/components/icons";
+import { ShopBrowser } from "../shop/shop-browser";
+import { BrowserFallback } from "../shop/browser-fallback";
+
+// The packs that stand in each category scene: one of each format where possible.
+const HERO_PICKS: Record<string, string[]> = {
+  "vivante-cleansers": ["vivante-hydrating-cleanse", "vivante-foaming-cleanse", "purify-refining-cleanse"],
+  "vivante-precision": ["precision-vitamin-c-20-serum", "precision-hyaluronic-acid-serum", "precision-vitamin-c-20-gel-cream"],
+  "vivante-purify": ["purify-refining-cleanse", "purify-oil-control-gel-cream", "purify-regulating-spot-treatment"],
+  "vivante-resilience": ["resilience-rejuvenating-gel-cream", "resilience-sensitive-eye-gel-cream"],
+  "vivante-sublime": ["sublime-moisture-restoring-cream", "sublime-intensive-hydrating-cream", "sublime-hydrating-eye-cream"],
+  "vivante-tinted-spf": ["tinted-spf-pearl", "tinted-spf-honey", "tinted-spf-tawny"],
+  "vivante-transform": ["transform-restoring-cream-stage-1", "transform-restoring-cream-stage-2", "transform-anti-ageing-eye-cream"],
+  supplements: ["vivante-c", "vivante-collagen", "vivante-calm"],
+};
 
 export function generateStaticParams() {
   return RANGES.map((r) => ({ range: r.slug }));
@@ -16,7 +33,12 @@ export async function generateMetadata({ params }: PageProps<"/[range]">): Promi
   const r = RANGE_BY_SLUG[slug];
   if (!r) return {};
   const title = r.slug === "supplements" ? "Vivanté Vitality supplements" : `Vivanté ${r.name}`;
-  return { title, description: r.description, alternates: { canonical: `/${r.slug}` } };
+  return {
+    title,
+    description: r.description,
+    alternates: { canonical: `/${r.slug}` },
+    openGraph: { images: [{ url: RANGE_ART[r.slug]?.portrait ?? "/studio/portraits/owner.webp" }] },
+  };
 }
 
 export default function RangePage({ params }: PageProps<"/[range]">) {
@@ -37,53 +59,62 @@ async function RangeView({ params }: { params: PageProps<"/[range]">["params"] }
   const { range: slug } = await params;
   const range = RANGE_BY_SLUG[slug];
   if (!range) notFound();
-  const products = productsInRange(slug);
+  const art = RANGE_ART[slug];
+  const products = LITE_PRODUCTS.filter((p) => p.range === slug);
   const idx = RANGES.indexOf(range);
   const next = RANGES[(idx + 1) % RANGES.length];
+  const isVitality = slug === "supplements";
+  const title = isVitality ? "Vitality" : range.name;
+
+  const portrait = art?.portrait ?? "/studio/human/hero-all.webp";
+  const heroProducts = HERO_PICKS[slug]?.map((s) => products.find((p) => p.slug === s)).filter((p): p is (typeof products)[number] => Boolean(p)) ?? products.slice(0, 3);
 
   return (
     <>
-      <section className="relative overflow-hidden border-b border-line">
-        <span aria-hidden className="absolute inset-y-0 left-0 w-2 sm:w-3" style={{ background: range.color }} />
-        <div className="container-x grid gap-6 py-14 lg:grid-cols-12 lg:py-20">
-          <div className="lg:col-span-7">
-            <p className="text-sm text-muted">
-              <Link href="/shop" className="hover:text-ink">Shop</Link> / {range.slug === "supplements" ? "Supplements" : "Skincare"}
-            </p>
-            <h1 className="display mt-3 text-[clamp(3rem,8vw,6.25rem)] leading-[0.92]">
-              {range.slug === "supplements" ? "Vitality" : range.name}
-            </h1>
-            <p className="mt-2 text-lg text-ink-soft">{range.short}</p>
-          </div>
-          <div className="max-w-md self-end text-ink-soft lg:col-span-4 lg:col-start-9">
-            <p>{range.description}</p>
-            {range.slug === "supplements" && <p className="mt-3 text-xs leading-relaxed text-muted">{VITALITY_DISCLAIMER}</p>}
-          </div>
-        </div>
-      </section>
+      <nav aria-label="Breadcrumb" className="container-x py-3 text-sm text-ink-soft">
+        <Link href="/" className="link">Home</Link> <span aria-hidden>/</span>{" "}
+        <Link href="/shop" className="link">Shop</Link> <span aria-hidden>/</span> <span aria-current="page">{title}</span>
+      </nav>
 
-      <section className="container-x py-12 lg:py-16" aria-labelledby="range-products">
-        <h2 id="range-products" className="sr-only">{range.name} products</h2>
-        <p className="mb-8 text-sm text-muted">
-          {products.length} {products.length === 1 ? "product" : "products"}
-        </p>
-        <ProductGrid products={products} preloadFirst={4} />
-      </section>
+      <CategoryHero
+        family={art?.family ?? "sand"}
+        edge={HERO_EDGE[portrait] ?? ["#d9cfc0", "#d9cfc0"]}
+        still={RANGE_STILL[slug]}
+        light={RANGE_LIGHT[slug]}
+        portrait={portrait}
+        priority
+        eyebrow={isVitality ? "Vivanté Vitality" : "Vivanté skincare"}
+        title={isVitality ? <>Vitality <em className="italic">supplements</em></> : title}
+        line={
+          <>
+            <p>{art?.line ?? range.description}</p>
+            {isVitality && <p className="mt-3 text-xs leading-relaxed text-muted">{VITALITY_DISCLAIMER}</p>}
+          </>
+        }
+        products={heroProducts}
+        cta={{ href: "#products", label: `Shop ${products.length} ${products.length === 1 ? "product" : "products"}` }}
+      />
 
-      <section className="border-t border-line">
+      <div id="products" className="contour seam-618 z-[3] scroll-mt-28 bg-porcelain pt-[calc(var(--contour)+0.75rem)]">
+        <Suspense fallback={<BrowserFallback products={products} />}>
+          <ShopBrowser products={products} searchIndex={SEARCH_INDEX} heading={`${title} products`} />
+        </Suspense>
+      </div>
+
+      <section className="border-t border-ink/[0.08]">
         <div className="container-x flex flex-wrap items-center justify-between gap-6 py-10">
           <p className="text-ink-soft">
             Not sure what to pair it with?{" "}
-            <Link href="/skin-concerns" className="font-semibold text-ink underline underline-offset-4 hover:text-cobalt">
+            <Link href="/skin-concerns" className="link font-bold text-ink">
               Find your full routine
             </Link>
           </p>
-          <Link href={`/${next.slug}`} className="group flex items-center gap-4">
+          <Link href={`/${next.slug}`} className="group flex min-h-11 items-center gap-3">
             <span className="text-right">
               <span className="block text-sm text-muted">Next range</span>
-              <span className="display block text-2xl group-hover:text-cobalt">{next.name}</span>
+              <span className="display block text-2xl">{next.slug === "supplements" ? "Vitality" : next.name}</span>
             </span>
-            <span aria-hidden className="h-12 w-2 rounded-full" style={{ background: next.color }} />
+            <ArrowIcon width={20} height={20} className="transition-transform group-hover:translate-x-1" />
           </Link>
         </div>
       </section>

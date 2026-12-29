@@ -91,7 +91,7 @@ export const RANGES: Range[] = [
     name: "Vitality",
     short: "Supplements",
     description:
-      "Vivanté Vitality supplements for daily concerns: stress, sleep, ageing, gut health, insulin resistance, weight gain and problematic skin.",
+      "Vivanté Vitality daily supplements to support restful sleep, a calmer mind, gut comfort, collagen and vitamin C intake.",
     color: "#22344A",
     onColor: "#FFFFFF",
   },

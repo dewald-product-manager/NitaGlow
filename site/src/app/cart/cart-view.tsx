@@ -1,5 +1,6 @@
 "use client";
 
+import { InstalmentNote } from "@/components/instalment-note";
 import Image from "next/image";
 import Link from "next/link";
 import { useCart } from "@/lib/cart";
@@ -68,11 +69,12 @@ export function CartView() {
             <span className="font-semibold">Subtotal</span>
             <span className="display whitespace-nowrap text-2xl tabular-nums">{money(subtotal)}</span>
           </div>
+          <InstalmentNote cents={subtotal} className="mt-1 text-right text-xs" />
           <div className="mt-2 flex items-baseline justify-between text-sm">
             <span className="text-ink-soft">Delivery</span>
-            <span className="font-semibold">{SHIPPING.methods[0].price === 0 ? "Free" : money(SHIPPING.methods[0].price)}</span>
+            <span className="font-semibold">From {money(Math.min(...SHIPPING.methods.map((m) => m.price)))}</span>
           </div>
-          <p className="mt-1 text-xs text-muted">Courier, door to door anywhere in South Africa.</p>
+          <p className="mt-1 text-xs text-muted">To your door, a Pudo locker or a Pargo point, chosen at checkout.</p>
           <Link href="/checkout" className="btn btn-primary mt-5 w-full">Check out</Link>
           <Link href="/shop" className="mt-2 block py-2 text-center text-sm font-medium underline-offset-4 hover:underline">Continue shopping</Link>
         </div>

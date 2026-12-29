@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { SITE } from "@/data/site";
-import { WhatsAppIcon } from "@/components/icons";
+import { MailIcon, PhoneIcon, WhatsAppIcon } from "@/components/icons";
 
 export const metadata: Metadata = {
   title: "Contact us",
-  description: "Contact NitaGlow by email, phone or WhatsApp for help choosing a Vivanté routine or with an order.",
+  description: "Contact Nita Glow by email, phone or WhatsApp for help choosing a Vivanté routine or with an order.",
   alternates: { canonical: "/contact" },
 };
 
@@ -25,13 +25,15 @@ export default function ContactPage() {
         </li>
         <li>
           <a href={`mailto:${SITE.email}`} className="flex h-full flex-col rounded-tile bg-paper p-7 hover:bg-mist">
-            <span className="display mt-[3.75rem] text-2xl">Email</span>
+            <MailIcon width={28} height={28} />
+            <span className="display mt-8 text-2xl">Email</span>
             <span className="mt-1 text-ink-soft">{SITE.email}</span>
           </a>
         </li>
         <li>
           <a href={SITE.phoneHref} className="flex h-full flex-col rounded-tile bg-paper p-7 hover:bg-mist">
-            <span className="display mt-[3.75rem] text-2xl">Phone</span>
+            <PhoneIcon width={28} height={28} />
+            <span className="display mt-8 text-2xl">Phone</span>
             <span className="mt-1 text-ink-soft">{SITE.phone}</span>
           </a>
         </li>

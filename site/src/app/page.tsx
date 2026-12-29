@@ -1,513 +1,456 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import Link from "next/link";
 import { ProductCard } from "@/components/product-card";
-import { ProductImage } from "@/components/product-image";
-import { getProduct, rangesWithCounts, type Product } from "@/lib/catalog";
+import { Seam } from "@/components/seam";
+import { CarouselNav, SnapCarousel, Tabs } from "@/components/snap-tabs";
+import { CategoryHero } from "@/components/category-hero";
+import { ArrowIcon } from "@/components/icons";
+import { getLiteProduct, type LiteProduct } from "@/lib/catalog-lite";
+import { assetsOf, PORTRAIT_EDGE, PRODUCT_TYPES, RANGE_ART, RANGE_LIGHT, RANGE_STILL, studioOf, typeHref } from "@/lib/studio";
 import { money } from "@/lib/money";
-import { BRAND, FOUNDER, SITE, TESTIMONIALS } from "@/data/site";
-import { CONCERNS } from "@/data/regimes";
-import { RANGE_BY_SLUG, SPF_SHADES } from "@/data/ranges";
-import { ACTIVES } from "@/data/actives";
+import { RANGE_BY_SLUG } from "@/data/ranges";
+import { FOUNDER, SITE } from "@/data/site";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
-const pick = (slugs: string[]) => slugs.map(getProduct).filter(Boolean) as Product[];
+const pick = (slugs: string[]) => slugs.map(getLiteProduct).filter(Boolean) as LiteProduct[];
 
-// "The five we'd start with": one product for each core job.
-const STARTERS = pick([
-  "precision-vitamin-c-20-serum",
-  "tinted-spf-honey",
-  "precision-vitamin-a-3-serum",
-  "purify-oil-control-gel-cream",
-  "vivante-hydrating-cleanse",
-]);
-
-const VITAMIN_C = getProduct("precision-vitamin-c-20-serum")!;
-
-const DAILY_THREE = [
-  {
-    when: "Morning",
-    title: "Vitamin C",
-    body: "After cleansing, on its own. Helps protect against the look of daily stress and evens out tone.",
-    product: getProduct("precision-vitamin-c-20-serum")!,
-  },
-  {
-    when: "Every day",
-    title: "SPF, in your shade",
-    body: "The last step every morning, all year. It protects everything else you do.",
-    product: getProduct("tinted-spf-honey")!,
-    href: "/vivante-tinted-spf",
-  },
-  {
-    when: "Evening",
-    title: "Vitamin A",
-    body: "Renews while you sleep. Start at 3%, every third evening, and build up slowly.",
-    product: getProduct("precision-vitamin-a-3-serum")!,
-  },
+// Each product appears in one tab only: hidden tab panels stay mounted, and
+// a product's image carries a unique view-transition name.
+const ESSENTIALS: [string, LiteProduct[]][] = [
+  ["Featured", pick(["precision-hyaluronic-acid-serum", "sublime-intensive-hydrating-cream", "radiance-illuminating-night-cream", "resilience-rejuvenating-gel-cream"])],
+  ["Cleansers", pick(["vivante-hydrating-cleanse", "vivante-foaming-cleanse", "purify-refining-cleanse"])],
+  ["Serums", pick(["precision-vitamin-c-20-serum", "precision-vitamin-a-3-serum", "precision-antioxidant-serum", "precision-illuminating-serum"])],
+  ["Face creams", pick(["sublime-moisture-restoring-cream", "purify-oil-control-gel-cream", "precision-vitamin-c-20-gel-cream", "transform-restoring-cream-stage-1"])],
+  ["Eye care", pick(["sublime-hydrating-eye-cream", "resilience-sensitive-eye-gel-cream", "transform-anti-ageing-eye-cream"])],
 ];
 
-const SHADES = [
-  ["tinted-spf-pearl", "Pearl"],
-  ["tinted-spf-creme", "Crème"],
-  ["tinted-spf-beige", "Beige"],
-  ["tinted-spf-honey", "Honey"],
-  ["tinted-spf-almond", "Almond"],
-  ["tinted-spf-taupe", "Taupe"],
-  ["tinted-spf-tawny", "Tawny"],
-] as const;
+const RANGE_TOUR: { slug: string; products: string[] }[] = [
+  { slug: "vivante-cleansers", products: ["vivante-hydrating-cleanse", "vivante-foaming-cleanse", "purify-refining-cleanse"] },
+  { slug: "vivante-precision", products: ["precision-antioxidant-serum", "precision-vitamin-c-20-serum", "precision-hyaluronic-acid-serum"] },
+  { slug: "vivante-purify", products: ["purify-refining-cleanse", "purify-oil-control-gel-cream", "purify-regulating-spot-treatment"] },
+  { slug: "vivante-radiance", products: ["radiance-illuminating-night-cream"] },
+  { slug: "vivante-resilience", products: ["resilience-rejuvenating-gel-cream", "resilience-sensitive-eye-gel-cream"] },
+  { slug: "vivante-sublime", products: ["sublime-moisture-restoring-cream", "sublime-intensive-hydrating-cream", "sublime-hydrating-eye-cream"] },
+  { slug: "vivante-tinted-spf", products: ["tinted-spf-pearl", "tinted-spf-honey", "tinted-spf-tawny"] },
+  { slug: "vivante-transform", products: ["transform-restoring-cream-stage-1", "transform-restoring-cream-stage-2", "transform-anti-ageing-eye-cream"] },
+  { slug: "vivante-intensive", products: ["intensive-resurfacing-lotion"] },
+];
 
-const VITAMIN_A_PATH = [
-  { slug: "precision-vitamin-a-3-serum", step: "Vitamin A 3%", note: "A pea-sized amount every third evening, then every second. Finish one bottle first." },
-  { slug: "precision-vitamin-a-5-serum", step: "Vitamin A 5%", note: "Once you have finished a bottle of 3% and your skin is comfortable." },
-  { slug: "transform-restoring-cream-stage-1", step: "Transform Stage 1", note: "For mature skin ready for more. Guided by our team." },
-  { slug: "transform-restoring-cream-stage-2", step: "Stage 2", note: "Step up only when Stage 1 is comfortable." },
-  { slug: "transform-restoring-cream-stage-3", step: "Stage 3", note: "The strongest step. Ask us before you start." },
-].map((s) => ({ ...s, product: getProduct(s.slug)! }));
+const SUPPLEMENTS = pick(["vivante-c", "vivante-calm", "vivante-collagen", "vivante-sleep"]);
+const HA = getLiteProduct("precision-hyaluronic-acid-serum")!;
+const SPF = getLiteProduct("tinted-spf-honey")!;
+const CLEANSER = getLiteProduct("purify-refining-cleanse")!;
+const NICHE = ["niche-a", "niche-b", "niche-c"];
 
-// Each concern borrows the colour of the range that leads its routine.
-const CONCERN_COLOUR: Record<string, string> = {
-  Sensitive: RANGE_BY_SLUG["vivante-resilience"].color,
-  "Age-prevent": RANGE_BY_SLUG["vivante-precision"].color,
-  "Anti-ageing": RANGE_BY_SLUG["vivante-transform"].color,
-  Pigmentation: RANGE_BY_SLUG["vivante-radiance"].color,
-  Acne: RANGE_BY_SLUG["vivante-purify"].color,
-};
-const CONCERN_LABEL: Record<string, string> = {
-  Sensitive: "Sensitive and reactive",
-  "Age-prevent": "Early lines, prevention",
-  "Anti-ageing": "Lines and loss of firmness",
-  Pigmentation: "Uneven tone and dark marks",
-  Acne: "Breakouts and oil",
-};
+function Kicker({ children }: { children: React.ReactNode }) {
+  return <p className="eyebrow">{children}</p>;
+}
 
-const HEADLINE = BRAND.tagline.split(" ");
+/** Display heading with its second line in italic, as in the Studio Edit. */
+function Display({ id, a, b, className = "" }: { id?: string; a: string; b: string; className?: string }) {
+  return (
+    <h2 id={id} className={`reveal display leading-[0.98] ${className}`}>
+      {a}
+      <br />
+      <em className="italic">{b}</em>
+    </h2>
+  );
+}
+
+function Hero() {
+  const {
+    props: { srcSet, ...rest },
+  } = getImageProps({ alt: "", src: "/studio/portraits/owner-screen.webp", width: 1760, height: 763, sizes: "100vw", quality: 75, fetchPriority: "high" });
+  return (
+    <section className="relative isolate overflow-hidden bg-[linear-gradient(175deg,#c8e6d9_34%,#e4f2df_66%,#f4f5e5)] md:bg-[#cce8dd]">
+      <picture>
+        <source srcSet={srcSet} />
+        {/* eslint-disable-next-line jsx-a11y/alt-text */}
+        <img {...rest} className="photo-tone fade-b block aspect-[390/285] w-full object-cover object-[50%_48%] md:absolute md:inset-0 md:-z-10 md:aspect-auto md:h-full md:object-[56%_46%] md:[mask-image:none]" />
+      </picture>
+      <div className="rise container-x relative pb-[calc(var(--contour)+3rem)] pt-2 text-center md:flex md:min-h-[clamp(34rem,48vw,46rem)] md:flex-col md:justify-center md:pb-24 md:pl-[max(var(--gutter),8.5vw)] md:pt-10 md:text-left">
+        <span aria-hidden className="pointer-events-none absolute -inset-x-[14%] -bottom-[15%] -top-[24%] -z-10 bg-[radial-gradient(at_44%_50%,rgb(229_244_220/0.667)_0%,rgb(229_244_220/0.333)_49%,transparent_75%)] md:inset-y-[-15%] md:left-[-2%] md:right-auto md:w-[50rem]" />
+        <Kicker>Vivanté skincare · South Africa</Kicker>
+        <h1 className="display mt-3 text-[clamp(2.3rem,10.4vw,2.75rem)] leading-[1] md:mt-5 md:max-w-[34rem] md:text-[clamp(4rem,7.6vw,7.4rem)] md:leading-[0.93]">
+          Skincare <br className="hidden md:block" />
+          that <br className="hidden md:block" />
+          <em className="italic">fits you.</em>
+        </h1>
+        <p className="mx-auto mt-3 max-w-[34ch] text-[0.9375rem] text-ink-soft md:mx-0 md:mt-7 md:max-w-[26rem] md:text-lg">
+          Explore Vivanté cleansers, serums, moisturisers and daily SPF. Find the right products for your routine.
+        </p>
+        <div className="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 md:mt-7 md:justify-start">
+          <Link href="/shop" className="btn btn-primary">
+            Shop skincare <ArrowIcon width={18} height={18} />
+          </Link>
+          <Link href="/skin-concerns" className="link text-sm font-bold">
+            Help me choose
+          </Link>
+        </div>
+      </div>
+      <Seam shape="c382" color="var(--color-porcelain)" className="absolute inset-x-0 bottom-[-1px] !h-[calc(var(--contour)+2px)]" />
+    </section>
+  );
+}
+
+function Directory() {
+  return (
+    <section aria-labelledby="types" className="container-x pb-4 pt-6 md:pt-10">
+      <h2 id="types" className="sr-only">
+        Shop by product type
+      </h2>
+      <ul className="grid grid-cols-3 gap-x-[0.5625rem] gap-y-4 md:grid-cols-6 md:gap-x-[1.6rem]">
+        {PRODUCT_TYPES.map((t, i) => {
+          const p = getLiteProduct(t.cutout)!;
+          return (
+            <li key={t.id} className={`fam-${RANGE_ART[p.range]?.family ?? "sand"}`}>
+              <Link href={typeHref(t.id)} className="group block text-center transition-transform duration-150 active:scale-[0.97]">
+                <span className="relative block aspect-[110/103] md:aspect-[198/175]">
+                  <span aria-hidden className={`tile-field ${NICHE[i % 3]} absolute inset-0`} />
+                  <Image
+                    src={assetsOf(t.cutout).cutout}
+                    alt=""
+                    fill
+                    sizes="(min-width: 768px) 14vw, 30vw"
+                    className="scale-[1.02] object-contain transition-transform duration-[var(--duration-base)] [@media(hover:hover)]:group-hover:scale-[1.06]"
+                  />
+                </span>
+                <span className="display mt-2 inline-flex items-center gap-1 text-[1.0625rem] leading-tight md:mt-3 md:text-xl">
+                  {t.label}
+                  <ArrowIcon width={14} height={14} className="hidden md:inline" />
+                </span>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+      <ul className="mt-5 flex justify-between gap-x-4 text-[0.8125rem] md:mt-6 md:justify-center md:gap-x-6">
+        {[
+          ["/shipping-details", "Delivery", " & collection"],
+          ["/returns", "Returns", " & refunds"],
+          ["/contact", "Ask for help", ""],
+        ].map(([href, label, more]) => (
+          <li key={href}>
+            <Link href={href} className="link inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap">
+              {label}
+              {more && <span className="hidden md:inline">{more}</span>} <ArrowIcon width={14} height={14} />
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function SectionHead({ id, a, b, href, cta }: { id: string; a: string; b: string; href: string; cta: string }) {
+  return (
+    <div className="reveal flex items-end justify-between gap-4">
+      <h2 id={id} className="display text-[clamp(2.05rem,8vw,3.25rem)] leading-[1.02]">
+        {a} <br className="md:hidden" />
+        <em className="italic">{b}</em>
+      </h2>
+      <Link href={href} className="link mb-1.5 inline-flex shrink-0 items-center gap-1.5 text-sm font-bold">
+        {cta} <ArrowIcon width={16} height={16} />
+      </Link>
+    </div>
+  );
+}
+
+function Shelf({ products }: { products: LiteProduct[] }) {
+  return (
+    <ul className="grid grid-cols-2 gap-x-3.5 gap-y-9 sm:gap-x-6 lg:grid-cols-4">
+      {products.map((p, i) => (
+        <li key={p.slug} className="min-w-0">
+          <ProductCard product={p} index={i} />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** A pack standing on its own cast shadow, with its ingredient prop. */
+/**
+ * A natural still life: the pack on a soft light, one botanical set back
+ * (slightly out of focus) and one in front. On hover the light warms and the
+ * pack lifts a little.
+ */
+function PackObject({
+  product,
+  botanical,
+  back,
+  className = "",
+  sizes = "260px",
+}: {
+  product: LiteProduct;
+  botanical?: string;
+  back?: string;
+  className?: string;
+  sizes?: string;
+}) {
+  return (
+    <Link href={`/product/${product.slug}`} className={`pack group relative block shrink-0 ${className}`} aria-label={`${studioOf(product.slug)?.name ?? product.name}, ${money(product.price)}`}>
+      <span aria-hidden className="pack-halo" />
+      {back && <Image src={back} alt="" width={640} height={600} sizes="200px" loading="lazy" className="pack-back absolute left-[-22%] top-[4%] w-[68%]" />}
+      <Image src={assetsOf(product.slug).campaign} alt="" fill sizes={sizes} loading="lazy" className="pack-lift object-contain" />
+      {botanical && <Image src={botanical} alt="" width={1000} height={667} sizes="200px" loading="lazy" className="pack-front absolute bottom-[9%] right-[-20%] w-[62%]" />}
+    </Link>
+  );
+}
+
+function MirrorRitual() {
+  return (
+    <section aria-labelledby="moment" className="contour seam-618 isolate z-0 bg-[#efe5d2] md:min-h-[clamp(30rem,42vw,40rem)]">
+      <Image
+        src="/studio/human/mirror-ritual.webp"
+        alt="A woman in a towel and robe smiling into a mirror as she applies cream"
+        width={1672}
+        height={941}
+        sizes="100vw"
+        className="photo-tone block aspect-[390/312] w-full object-cover object-[35%_50%] md:absolute md:inset-0 md:-z-20 md:aspect-auto md:h-full md:object-[50%_45%]"
+      />
+      <span aria-hidden className="absolute inset-0 -z-10 hidden bg-[linear-gradient(90deg,transparent_38%,rgb(233_216_193/0.243)_67%,rgb(234_217_194/0.65)_100%)] md:block" />
+      <div className="container-x relative py-7 pb-[calc(var(--contour)+2.25rem)] md:ml-[55%] md:flex md:min-h-[inherit] md:w-[37.5rem] md:max-w-[45%] md:flex-col md:justify-center md:px-6 md:py-16">
+        <Kicker>Your daily ritual</Kicker>
+        <Display id="moment" a="A moment" b="for yourself." className="mt-3 text-[clamp(2.6rem,11vw,5.4rem)]" />
+        <p className="mt-3 text-ink-soft">Make a little time for skin care, every day.</p>
+        <Link href="/shop" className="btn btn-primary mt-6 self-start">
+          Explore skincare <ArrowIcon width={18} height={18} />
+        </Link>
+      </div>
+    </section>
+  );
+}
+
+function CleanseRitual() {
+  return (
+    <section aria-labelledby="cleanse" className="contour seam-382 z-[1] overflow-x-clip bg-[linear-gradient(120deg,#efe5d2,#f8f3e9_68%,#fbf9f5)] md:grid md:grid-cols-[61.8%_1fr]">
+      <Image
+        src="/studio/human/profile-day.webp"
+        alt="Side profile of a woman with damp, swept-back hair and clear skin"
+        width={1782}
+        height={2048}
+        sizes="(min-width: 768px) 62vw, 100vw"
+        className="photo-tone md-fade-r md-arc-r block h-[20rem] w-full rounded-[0_0_28%_12%/0_0_13%_7%] object-cover object-[50%_44%] md:h-full md:min-h-[clamp(40rem,71vw,64rem)] md:object-[50%_43%]"
+      />
+      <div className="container-x py-9 pb-[calc(var(--contour)+3rem)] md:flex md:flex-col md:justify-center md:pl-[clamp(2rem,6.4vw,5.75rem)] md:pr-[clamp(1.5rem,4vw,4rem)] md:py-24">
+        <Kicker>Find your cleanser</Kicker>
+        <Display id="cleanse" a="A fresh start" b="for your skin." className="mt-3 text-[clamp(2.6rem,11vw,4.6rem)] md:text-[clamp(2.4rem,4.3vw,4.2rem)]" />
+        <p className="mt-4 max-w-[30ch] text-ink-soft">Find your cleanser by skin type, formula and price.</p>
+        <div className="mt-7 flex flex-col items-start gap-6">
+          <Link href="/vivante-cleansers" className="btn btn-primary">
+            Compare cleansers <ArrowIcon width={18} height={18} />
+          </Link>
+          <PackObject product={CLEANSER} back="/studio/botanical/sa/aloe-ferox.webp" botanical="/studio/botanical/sa/camomile-flower.webp" className="aspect-[216/245] w-[12.5rem] md:ml-[4%] md:w-[min(78%,21rem)]" sizes="(min-width: 768px) 368px, 200px" />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function RangeSlide({ slug, products }: { slug: string; products: string[] }) {
+  const range = RANGE_BY_SLUG[slug];
+  const art = RANGE_ART[slug];
+  return (
+    <CategoryHero
+      as="h3"
+      family={art.family}
+      edge={PORTRAIT_EDGE[slug] ?? ["#d9cfc0", "#d9cfc0"]}
+      still={RANGE_STILL[slug]}
+      light={RANGE_LIGHT[slug]}
+      portrait={art.homePortrait ?? art.portrait}
+      eyebrow="Vivanté skincare"
+      title={range.name}
+      line={art.line}
+      products={pick(products)}
+      cta={{ href: `/${slug}`, label: `Shop ${range.name}` }}
+      className="[--lead:var(--contour)]"
+    >
+      <CarouselNav className="mt-3 self-start" />
+    </CategoryHero>
+  );
+}
+
+function Sunlight() {
+  return (
+    <section aria-labelledby="spf" className="contour seam-315 z-[1] overflow-x-clip bg-[linear-gradient(135deg,#f7e0df,#f8f3e9)] md:grid md:min-h-[clamp(30rem,39vw,38rem)] md:grid-cols-[51%_1fr]">
+      <div className="md-fade-r md-arc-r relative h-[19.25rem] overflow-hidden rounded-[0_0_35%_13%/0_0_13%_7%] md:h-auto">
+        <Image src="/studio/human/sunshine.webp" alt="A smiling woman with glowing skin against a bright pink background" fill sizes="(min-width: 768px) 52vw, 100vw" className="photo-tone scale-[1.08] object-cover object-[48%_40%]" />
+      </div>
+      <div className="container-x flex items-center gap-3 py-5 pb-[calc(var(--contour)+1.5rem)] md:gap-8 md:px-[clamp(1.5rem,4vw,3.5rem)] md:py-14">
+        <div className="min-w-0 flex-1">
+          <Kicker>Tinted SPF 50</Kicker>
+          <Display id="spf" a="Your shade." b="Daily SPF." className="mt-3 text-[clamp(2.1rem,9vw,4.3rem)]" />
+          <p className="mt-3 max-w-[30ch] text-[0.9375rem] text-ink-soft md:text-base">Seven shades. Find yours by the name on your bottle, or ask for help choosing.</p>
+          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
+            <Link href="/vivante-tinted-spf" className="btn btn-primary">
+              Shop all shades <ArrowIcon width={18} height={18} />
+            </Link>
+            <Link href="/vivante-tinted-spf" className="link inline-flex min-h-11 items-center text-sm font-bold">
+              Find by name
+            </Link>
+          </div>
+        </div>
+        <PackObject product={SPF} back="/studio/botanical/spf-camellia.webp" botanical="/studio/botanical/spf-sunflower-sprout.webp" className="aspect-[108/190] w-[8.25rem] md:aspect-[205/330] md:w-[min(42%,18rem)]" sizes="(min-width: 768px) 288px, 132px" />
+      </div>
+    </section>
+  );
+}
+
+function SerumEditorial() {
+  return (
+    <section
+      aria-labelledby="ha"
+      className="contour seam-618 overflow-x-clip bg-[linear-gradient(#4b6067_0%,#7b9195_33%,#cfdcdd_49%,#dee5e4_62%)] pb-[var(--contour)] md:grid md:min-h-[clamp(28rem,37vw,36rem)] md:grid-cols-[50%_50%] md:bg-[linear-gradient(90deg,#4b6067_0%,#5c7178_18%,#748a90_32%,#92a7aa_41%,#b1c1c3_49%,#cbd7d7_57%,#dee5e4_68%,#dee5e4_100%)]"
+    >
+      <Image
+        src="/studio/human/evening.webp"
+        alt="A woman with eyes closed touching her cheek, against a deep teal background"
+        width={2048}
+        height={1366}
+        sizes="(min-width: 768px) 62vw, 100vw"
+        className="photo-tone fade-b-long md-fade-r-long block h-[18.3rem] w-full object-cover object-[50%_0%] md:absolute md:inset-y-0 md:left-0 md:h-full md:w-[61.8%]"
+      />
+      <div className="container-x relative flex items-end justify-between gap-4 pt-2 md:col-start-2 md:items-center md:px-[clamp(1.5rem,5vw,4.5rem)] md:py-16">
+        <div>
+          <Kicker>Vivanté Precision</Kicker>
+          <Display id="ha" a="Hyaluronic" b="Acid Serum" className="mt-3 text-[clamp(2.2rem,9vw,4.1rem)]" />
+          <Link href={`/product/${HA.slug}`} className="btn btn-primary mt-6 whitespace-nowrap max-[380px]:px-5">
+            View serum · {money(HA.price)} <ArrowIcon width={18} height={18} />
+          </Link>
+        </div>
+        <PackObject product={HA} back="/studio/botanical/serum-eucalyptus.webp" botanical="/studio/botanical/serum-grapefruit-lemongrass.webp" className="aspect-[164/265] w-[7.75rem] md:aspect-[259/360] md:w-[min(44%,22rem)]" sizes="(min-width: 768px) 352px, 124px" />
+      </div>
+    </section>
+  );
+}
+
+const FOUNDER_FACTS = [
+  { k: "Since 2004", v: "In medical aesthetics" },
+  { k: "Certified", v: "In a wide range of cosmeceutical skincare" },
+  { k: "Curated", v: "Every formula in the Vivanté range" },
+];
+
+function Founder() {
+  return (
+    <section
+      aria-labelledby="founder"
+      className="contour seam-382 relative isolate overflow-hidden bg-[linear-gradient(172deg,#fbf8f2_0%,#f1e5d1_55%,#f8f3e9_100%)] pb-14 pt-[calc(var(--contour)+2.25rem)] md:pb-20 md:pt-[calc(var(--contour)+3.5rem)]"
+    >
+      <span aria-hidden className="leaf-light leaf-right inset-0 -z-10" />
+      <div className="container-x grid items-center gap-8 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] md:gap-[clamp(2.5rem,6vw,6rem)] lg:max-w-[76rem]">
+        <figure className="reveal relative mx-auto w-[min(78%,19rem)] md:mx-0 md:ml-auto md:w-[min(100%,23rem)]">
+          <Image
+            src="/studio/botanical/sa/rooibos-sprig.webp"
+            alt=""
+            width={400}
+            height={452}
+            loading="lazy"
+            sizes="12rem"
+            className="sway cutout-shadow pointer-events-none absolute -left-[17%] bottom-[-4%] z-[2] w-[44%] [transform:rotate(-18deg)]"
+          />
+          <span className="niche-a relative block aspect-[4/5] overflow-hidden bg-[#efe4d3] shadow-[0_2rem_3rem_-1.75rem_rgb(92_58_30/0.35)]">
+            <Image
+              src={FOUNDER.image}
+              alt={`Portrait of ${FOUNDER.name}`}
+              fill
+              loading="lazy"
+              sizes="(min-width: 768px) 23rem, 78vw"
+              className="object-cover object-[50%_18%]"
+            />
+          </span>
+          <p className="mt-6 text-center text-[0.6875rem] text-muted md:text-right">Portrait concept · likeness approval before publication</p>
+          <figcaption className="absolute bottom-[1.25rem] right-[-6%] rounded-full bg-porcelain/90 px-4 py-2 text-[0.8125rem] font-bold shadow-[0_0.5rem_1.25rem_-0.5rem_rgb(60_30_20/0.3)] backdrop-blur md:right-[-10%]">
+            {FOUNDER.name}
+            <span className="ml-1.5 font-normal text-ink-soft">Medical aesthetics</span>
+          </figcaption>
+        </figure>
+        <div className="reveal">
+          <Kicker>{FOUNDER.title}</Kicker>
+          <Display id="founder" a="Every formula," b="chosen by a doctor." className="mt-3 text-[clamp(2.2rem,8vw,3.75rem)]" />
+          <p className="mt-5 max-w-[46ch] text-[0.9375rem] text-ink-soft md:text-[1.0625rem]">{FOUNDER.paragraphs[1]}</p>
+          <dl className="mt-7 grid max-w-[36rem] grid-cols-3 border-y border-ink/10">
+            {FOUNDER_FACTS.map((f, i) => (
+              <div key={f.k} className={`min-w-0 py-4 pr-2 md:pr-3 ${i ? "border-l border-ink/10 pl-2.5 md:pl-5" : ""}`}>
+                <dt className="display whitespace-nowrap text-[clamp(1.1rem,4.4vw,1.6rem)] leading-tight">{f.k}</dt>
+                <dd className="mt-1 text-[0.75rem] leading-snug text-ink-soft md:text-[0.8125rem]">{f.v}</dd>
+              </div>
+            ))}
+          </dl>
+          <Link href="/about" className="link mt-6 inline-flex min-h-11 items-center gap-1.5 text-sm font-bold">
+            Read her story <ArrowIcon width={16} height={16} />
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
 
 export default function Home() {
-  const ranges = rangesWithCounts();
   return (
     <>
-      {/* 1. Hero: human skin beside clinical glass */}
-      <section className="relative overflow-hidden">
-        <div className="container-x grid items-center gap-10 pb-14 pt-10 lg:grid-cols-12 lg:gap-12 lg:pb-16 lg:pt-10">
-          <div className="relative z-10 lg:col-span-6 xl:col-span-5">
-            <h1 className="display text-[clamp(3rem,7.2vw,6.4rem)] leading-[0.94]" aria-label={BRAND.tagline}>
-              {HEADLINE.map((w, i) => (
-                <span key={i} aria-hidden className="rise-word" style={{ ["--w" as string]: i }}>
-                  {w}
-                  {i < HEADLINE.length - 1 ? "\u00a0" : ""}
-                </span>
-              ))}
-            </h1>
-            <p className="fade-in mt-7 max-w-[32rem] text-lg text-ink-soft">
-              Vivanté cosmeceutical skincare, curated by Dr. Aniali after twenty years in medical aesthetics. Vitamin C by day, vitamin A by night, SPF
-              always.
-            </p>
-            <div className="fade-in mt-9 flex flex-wrap gap-3">
-              <Link href="/skin-concerns" className="btn btn-primary max-sm:w-full">
-                Find your routine
-              </Link>
-              <Link href="/shop" className="btn btn-secondary max-sm:w-full">
-                Shop all 42 products
-              </Link>
-            </div>
-          </div>
+      <Hero />
+      <Directory />
 
-          <div className="relative lg:col-span-6 xl:col-span-7">
-            <div className="fade-in relative ml-auto aspect-[4/5] w-full max-w-[34rem] overflow-hidden rounded-tile bg-[#d9a659] lg:aspect-auto lg:h-[clamp(32rem,calc(100svh-11rem),46rem)] lg:max-w-none">
-              <Image
-                src="/images/editorial/portrait-profile.jpg"
-                alt="Profile of a woman with deep brown skin and a long braided ponytail against a warm ochre background"
-                fill
-                preload
-                fetchPriority="high"
-                sizes="(min-width: 1280px) 52vw, (min-width: 1024px) 46vw, 100vw"
-                className="object-cover object-[50%_30%]"
-              />
-            </div>
-            {/* Product tile overlapping the portrait: the clinical half of the pair */}
-            <Link
-              href={`/product/${VITAMIN_C.slug}`}
-              className="fade-in group absolute -bottom-6 left-0 flex w-[min(19.5rem,72%)] items-center gap-3 rounded-tile bg-paper p-2.5 pr-4 shadow-[0_30px_60px_-30px_rgba(22,26,51,0.45)] sm:left-6 lg:-left-10 lg:bottom-10"
-            >
-              <ProductImage src={VITAMIN_C.image} alt="" sizes="80px" className="size-20 shrink-0 rounded-[0.25rem]" />
-              <span className="min-w-0">
-                <span className="block text-xs text-muted">Where most routines start</span>
-                <span className="block text-sm font-semibold leading-snug group-hover:text-cobalt">Precision Vitamin C 20% Serum</span>
-                <span className="block text-sm tabular-nums text-ink-soft">{money(VITAMIN_C.price)}</span>
-              </span>
-            </Link>
-          </div>
+      <section aria-labelledby="essentials" className="pb-[calc(var(--contour)+2.5rem)] pt-8 md:pb-[calc(var(--contour)+4.5rem)] md:pt-16">
+        <div className="container-x">
+          <SectionHead id="essentials" a="Find your" b="everyday essentials." href="/shop" cta="Shop all" />
+          <Tabs className="mt-5" label="Essentials" labels={ESSENTIALS.map(([l]) => l)} panels={ESSENTIALS.map(([l, ps]) => <Shelf key={l} products={ps} />)} />
         </div>
       </section>
 
-      {/* 2. Concern entry */}
-      <section aria-labelledby="concerns-heading" className="border-t border-line bg-paper">
-        <div className="container-x py-16 lg:py-24">
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <h2 id="concerns-heading" className="display text-[clamp(2rem,4.4vw,3.5rem)]" data-reveal>
-              Start with what you see.
-            </h2>
-            <p className="max-w-sm text-ink-soft" data-reveal>
-              Choose the concern that bothers you most. We&apos;ll show you the morning and evening routine Vivanté recommends.
-            </p>
-          </div>
-          <ul className="-mx-5 mt-10 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-5">
-            {CONCERNS.map((c, i) => (
-              <li key={c.id} className="w-[72vw] shrink-0 snap-start sm:w-auto" data-reveal style={{ ["--i" as string]: Math.min(i, 3) }}>
-                <Link
-                  href={`/skin-concerns?concern=${encodeURIComponent(c.id)}`}
-                  className="group relative flex h-full min-h-48 flex-col overflow-hidden rounded-tile border border-line bg-porcelain p-5 transition-colors duration-200 [@media(hover:hover)]:hover:border-ink"
-                >
-                  <span
-                    aria-hidden
-                    className="absolute inset-x-0 top-0 h-1 origin-left transition-transform duration-500 ease-[var(--ease-settle)] [@media(hover:hover)]:group-hover:scale-y-[3]"
-                    style={{ background: CONCERN_COLOUR[c.id] }}
-                  />
-                  <span className="display text-2xl">{CONCERN_LABEL[c.id] ?? c.id}</span>
-                  <span className="mt-2 text-sm text-ink-soft">{c.summary}</span>
-                  <span className="mt-auto pt-6 text-sm font-semibold">
-                    <span className="link">See routines</span>
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <MirrorRitual />
+      <CleanseRitual />
 
-      {/* 3. The five we'd start with */}
-      <section aria-labelledby="starters-heading" className="container-x py-16 lg:py-24">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <div data-reveal>
-            <h2 id="starters-heading" className="display text-[clamp(2rem,4.4vw,3.5rem)]">
-              The five we&apos;d start with.
-            </h2>
-            <p className="mt-3 max-w-xl text-ink-soft">A cleanser, an antioxidant, a retinoid, an oil balancer and daily SPF. Between them, most of what skin needs.</p>
-          </div>
-          <Link href="/shop" className="link text-sm">
-            Shop everything
-          </Link>
+      <section aria-labelledby="ranges" className="pt-6 md:pt-10">
+        <div className="container-x mb-2">
+          <SectionHead id="ranges" a="Explore the" b="Vivanté ranges." href="/shop" cta="All skincare" />
         </div>
-        <ul className="-mx-5 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0 xl:grid-cols-5">
-          {STARTERS.map((p, i) => (
-            <li key={p.slug} className="w-[60vw] shrink-0 snap-start md:w-auto" data-reveal style={{ ["--i" as string]: Math.min(i, 3) }}>
-              <ProductCard product={p} />
-            </li>
+        <SnapCarousel
+          label="Vivanté ranges"
+          railClassName="mb-[calc(var(--contour)+0.5rem)] [mask-image:linear-gradient(90deg,transparent,#000_3%,#000_94%,transparent)]"
+          trackClassName="contour seam-618"
+          labels={RANGE_TOUR.map((r) => RANGE_BY_SLUG[r.slug].name)}
+          slides={RANGE_TOUR.map((r) => (
+            <RangeSlide key={r.slug} {...r} />
           ))}
-        </ul>
-      </section>
-
-      {/* 4. The Daily Three: a real sequence, so it is numbered */}
-      <section aria-labelledby="daily-heading" className="border-y border-line bg-paper">
-        <div className="container-x grid gap-12 py-16 lg:grid-cols-12 lg:py-24">
-          <div className="lg:col-span-4" data-reveal>
-            <h2 id="daily-heading" className="display text-[clamp(2rem,4.4vw,3.5rem)]">
-              Three steps. Most of what skin needs.
-            </h2>
-            <p className="mt-5 max-w-md text-ink-soft">
-              We call it the Daily Three. It sits at the centre of every Vivanté routine, whatever your skin type. Add a cleanser and a moisturiser
-              that suit you, and you have a complete routine.
-            </p>
-            <Link href="/skin-concerns" className="btn btn-primary mt-8 max-sm:w-full">
-              Build my routine
-            </Link>
-          </div>
-          <ol className="grid gap-4 sm:grid-cols-3 lg:col-span-8">
-            {DAILY_THREE.map((s, i) => (
-              <li key={s.title} className="flex flex-col rounded-tile bg-porcelain p-5" data-reveal style={{ ["--i" as string]: i }}>
-                <div className="flex items-baseline justify-between text-sm">
-                  <span className="display text-3xl text-cobalt">{i + 1}</span>
-                  <span className="text-muted">{s.when}</span>
-                </div>
-                <h3 className="display mt-6 text-2xl">{s.title}</h3>
-                <p className="mt-2 text-sm text-ink-soft">{s.body}</p>
-                <Link href={s.href ?? `/product/${s.product.slug}`} className="group mt-auto flex items-center gap-3 pt-6">
-                  <ProductImage src={s.product.image} alt="" sizes="64px" className="size-16 shrink-0 rounded-[0.25rem]" />
-                  <span className="text-sm">
-                    <span className="block font-semibold group-hover:text-cobalt">{s.href ? "Tinted SPF, 7 shades" : s.product.name.replace(/^Vivanté\s+/, "")}</span>
-                    <span className="tabular-nums text-muted">{money(s.product.price)}</span>
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* 5. Manifesto: the soul of the house, set large */}
-      <section aria-labelledby="manifesto-heading" className="relative isolate overflow-hidden bg-ink text-white">
-        <Image
-          src="/images/editorial/golden-hour.jpg"
-          alt=""
-          fill
-          sizes="100vw"
-          className="-z-10 object-cover object-[50%_35%] opacity-35"
         />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-ink via-ink/85 to-ink/30" />
-        <div className="container-x py-20 lg:py-32">
-          <h2 id="manifesto-heading" className="text-sm font-semibold text-white/70">
-            {BRAND.essence}
-          </h2>
-          <div className="mt-6 max-w-4xl space-y-5">
-            {BRAND.manifesto.map((line, i) => (
-              <p
-                key={line}
-                data-reveal
-                style={{ ["--i" as string]: Math.min(i, 3) }}
-                className={i === BRAND.manifesto.length - 1 ? "display text-[clamp(2.25rem,5vw,4.25rem)]" : "display-light text-[clamp(1.35rem,2.6vw,2.1rem)] text-white/90"}
-              >
-                {line}
-              </p>
-            ))}
+      </section>
+
+      <Sunlight />
+
+      <section aria-labelledby="vitality" className="pb-[calc(var(--contour)+2.5rem)] pt-9 md:pb-[calc(var(--contour)+4.5rem)] md:pt-16">
+        <div className="container-x">
+          <SectionHead id="vitality" a="Vitality" b="supplements" href="/supplements" cta="View all" />
+          <div className="mt-7">
+            <Shelf products={SUPPLEMENTS} />
           </div>
-          <Link href="/about" className="btn btn-on-dark mt-10">
-            Read what we believe
-          </Link>
         </div>
       </section>
 
-      {/* 6. Seven shades */}
-      <section aria-labelledby="shades-heading" className="container-x grid gap-12 py-16 lg:grid-cols-12 lg:items-center lg:py-24">
-        <div className="lg:col-span-5" data-reveal>
-          <h2 id="shades-heading" className="display text-[clamp(2rem,4.4vw,3.5rem)]">
-            Seven shades. Pearl to Tawny.
-          </h2>
-          <p className="mt-5 max-w-md text-ink-soft">
-            Tinted sun protection made to disappear into South African skin, from the fairest to the deepest. Not sure which is yours? Send us a photo
-            in daylight and we&apos;ll suggest one.
-          </p>
-          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <Link href="/vivante-tinted-spf" className="btn btn-primary max-sm:w-full">
-              Shop Tinted SPF
+      <SerumEditorial />
+
+      <Founder />
+
+      <section aria-labelledby="help" className="bg-[linear-gradient(120deg,#f8f3e9,#fbf9f5)]">
+        <div className="container-x flex flex-col gap-6 py-12 md:flex-row md:items-end md:justify-between md:py-[4.5rem]">
+          <div>
+            <Kicker>Nita Glow · South Africa</Kicker>
+            <h2 id="help" className="display mt-3 text-[clamp(2.4rem,9vw,4rem)] leading-none">
+              Need help <em className="italic">choosing?</em>
+            </h2>
+            <p className="mt-3 max-w-[40ch] text-ink-soft">Answer a few questions for a routine, or message us on WhatsApp. A real person replies.</p>
+          </div>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+            <Link href="/skin-concerns" className="btn btn-primary">
+              Help me choose <ArrowIcon width={18} height={18} />
             </Link>
-            <a
-              href={`${SITE.whatsapp}?text=${encodeURIComponent("Hi NitaGlow, please help me choose my Tinted SPF shade.")}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="link text-sm"
-            >
-              Ask on WhatsApp
+            <a href={SITE.whatsapp} target="_blank" rel="noopener noreferrer" className="link inline-flex min-h-11 items-center gap-1.5 text-sm font-bold">
+              Ask Nita Glow <ArrowIcon width={16} height={16} />
             </a>
           </div>
         </div>
-        <ul className="grid grid-cols-4 gap-x-3 gap-y-8 sm:grid-cols-7 lg:col-span-7">
-          {SHADES.map(([slug, name], i) => (
-            <li key={slug} data-reveal style={{ ["--i" as string]: Math.min(i, 3) }}>
-              <Link href={`/product/${slug}`} className="group flex flex-col items-center gap-3 text-center">
-                <span
-                  aria-hidden
-                  className="relative block aspect-[1/2.2] w-full max-w-16 overflow-hidden rounded-full ring-1 ring-black/10 transition-transform duration-500 ease-[var(--ease-settle)] [@media(hover:hover)]:group-hover:-translate-y-2"
-                  style={{ background: SPF_SHADES[slug] }}
-                >
-                  <span className="absolute inset-x-0 top-0 h-1/3 bg-gradient-to-b from-white/35 to-transparent" />
-                </span>
-                <span className="text-sm font-semibold group-hover:text-cobalt">{name}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      {/* 7. Dr. Aniali */}
-      <section aria-labelledby="founder-heading" className="border-t border-line bg-paper">
-        <div className="container-x grid gap-10 py-16 md:grid-cols-12 lg:py-24">
-          <div className="md:col-span-4 lg:col-span-3" data-reveal>
-            <div className="relative aspect-[535/582] overflow-hidden rounded-tile bg-porcelain">
-              <Image src={FOUNDER.image} alt={`Portrait of ${FOUNDER.name}`} fill sizes="(min-width: 768px) 25vw, 100vw" className="object-cover" />
-            </div>
-          </div>
-          <div className="md:col-span-8 lg:col-span-7 lg:col-start-5" data-reveal>
-            <h2 id="founder-heading" className="display text-[clamp(2rem,4.4vw,3.5rem)]">
-              Curated by a practitioner, not a trend.
-            </h2>
-            <p className="display-light mt-8 text-[clamp(1.3rem,2.2vw,1.75rem)] text-ink">
-              &ldquo;A meticulously crafted collection of ingredients, selected for their proven effectiveness in skin rejuvenation.&rdquo;
-            </p>
-            <p className="mt-6 max-w-2xl text-ink-soft">
-              {FOUNDER.name} has worked in medical aesthetics since 2004. Every Vivanté product was chosen from years of prescribing cosmeceuticals in
-              practice, for what it does and how well skin tolerates it.
-            </p>
-            <Link href="/about" className="link mt-6 inline-block text-sm">
-              Meet {FOUNDER.name}
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* 8. The Vitamin A Path: a sequence, drawn as a line */}
-      <section aria-labelledby="path-heading" className="container-x py-16 lg:py-24">
-        <div className="grid gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-5" data-reveal>
-            <h2 id="path-heading" className="display text-[clamp(2rem,4.4vw,3.5rem)]">
-              Start low. Go slow.
-            </h2>
-            <p className="mt-5 max-w-md text-ink-soft">
-              Vitamin A works best when skin builds tolerance. Start at 3%, step up to 5% when your skin is ready, and move on to Transform only when
-              you need more. We&apos;re on WhatsApp at every step.
-            </p>
-            <Link href="/actives#vitamin-a" className="link mt-6 inline-block text-sm">
-              How vitamin A works
-            </Link>
-          </div>
-          <div className="relative aspect-[3/2] overflow-hidden rounded-tile lg:col-span-6 lg:col-start-7" data-reveal>
-            <Image
-              src="/images/editorial/serum-hand.jpg"
-              alt="A drop of serum falling from a glass dropper into an open palm"
-              fill
-              sizes="(min-width: 1024px) 45vw, 100vw"
-              className="object-cover object-[50%_60%]"
-            />
-          </div>
-        </div>
-        <ol className="relative mt-14 grid gap-8 md:grid-cols-5 md:gap-6">
-          <span aria-hidden className="absolute left-[0.4375rem] top-2 h-[calc(100%-1rem)] w-px bg-line md:left-0 md:top-[0.4375rem] md:h-px md:w-full" />
-          {VITAMIN_A_PATH.map((s, i) => (
-            <li key={s.slug} className="relative pl-8 md:pl-0 md:pt-8" data-reveal style={{ ["--i" as string]: Math.min(i, 3) }}>
-              <span
-                aria-hidden
-                className="absolute left-0 top-1 size-[0.9375rem] rounded-full border-2 border-porcelain md:top-0"
-                style={{ background: i < 2 ? RANGE_BY_SLUG["vivante-precision"].color : RANGE_BY_SLUG["vivante-transform"].color }}
-              />
-              <Link href={`/product/${s.slug}`} className="group block">
-                <span className="display block text-xl group-hover:text-cobalt">{s.step}</span>
-                <span className="mt-1 block text-sm tabular-nums text-muted">{money(s.product.price)}</span>
-                <span className="mt-2 block text-sm text-ink-soft">{s.note}</span>
-              </Link>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      {/* 9. Ten ranges: the colour index taken from the packaging */}
-      <section aria-labelledby="ranges-heading" className="border-y border-line bg-paper">
-        <div className="container-x py-16 lg:py-24">
-          <div className="flex flex-wrap items-end justify-between gap-6" data-reveal>
-            <h2 id="ranges-heading" className="display max-w-xl text-[clamp(2rem,4.4vw,3.5rem)]">
-              Ten ranges, each for a job.
-            </h2>
-            <p className="max-w-md text-ink-soft">Every Vivanté range answers one skin need. The colour on each pack is the colour you&apos;ll see here.</p>
-          </div>
-          <ul className="mt-12 grid border-t border-line sm:grid-cols-2">
-            {ranges.map((r) => (
-              <li key={r.slug} className="border-b border-line sm:odd:border-r sm:odd:pr-8 sm:even:pl-8">
-                <Link href={`/${r.slug}`} className="group flex items-center gap-5 py-5">
-                  <span
-                    aria-hidden
-                    className="h-14 w-1.5 shrink-0 rounded-full transition-[width] duration-300 ease-[var(--ease-settle)] [@media(hover:hover)]:group-hover:w-4"
-                    style={{ background: r.color }}
-                  />
-                  <span className="min-w-0 flex-1">
-                    <span className="display block text-2xl group-hover:text-cobalt">{r.name}</span>
-                    <span className="block text-sm text-muted">{r.short}</span>
-                  </span>
-                  <span className="text-sm tabular-nums text-muted">
-                    {r.count} {r.count === 1 ? "product" : "products"}
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* 10. Know what's in the bottle */}
-      <section aria-labelledby="actives-heading" className="container-x py-16 lg:py-24">
-        <div className="grid gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-4" data-reveal>
-            <h2 id="actives-heading" className="display text-[clamp(2rem,4.4vw,3.5rem)]">
-              Know what&apos;s in the bottle.
-            </h2>
-            <p className="mt-5 max-w-md text-ink-soft">
-              Every active in the range, explained plainly: what it does, how to start, who should be careful and how long it takes.
-            </p>
-            <Link href="/actives" className="btn btn-secondary mt-8 max-sm:w-full">
-              Explore the Actives
-            </Link>
-            <div className="relative mt-10 hidden aspect-[4/3] overflow-hidden rounded-tile lg:block">
-              <Image src="/images/editorial/texture-gel.jpg" alt="Two clear serum textures overlapping on a soft beige surface" fill sizes="30vw" className="object-cover" />
-            </div>
-          </div>
-          <ul className="grid gap-px overflow-hidden rounded-tile border border-line bg-line sm:grid-cols-2 lg:col-span-8 lg:grid-cols-3">
-            {ACTIVES.slice(0, 9).map((a, i) => (
-              <li key={a.slug} className="bg-porcelain" data-reveal style={{ ["--i" as string]: Math.min(i % 3, 3) }}>
-                <Link href={`/actives#${a.slug}`} className="group flex h-full flex-col p-6 transition-colors duration-200 [@media(hover:hover)]:hover:bg-paper">
-                  <span className="display text-2xl group-hover:text-cobalt">{a.name}</span>
-                  <span className="mt-1 text-xs text-muted">{a.aka}</span>
-                  <span className="mt-4 text-sm text-ink-soft">{a.does[0]}.</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* 11. In their words */}
-      <section aria-labelledby="testimonials-heading" className="border-t border-line bg-paper">
-        <div className="container-x py-16 lg:py-24">
-          <h2 id="testimonials-heading" className="display text-[clamp(2rem,4.4vw,3.5rem)]" data-reveal>
-            In their words.
-          </h2>
-          <ul tabIndex={0} aria-label="Customer testimonials" className="-mx-5 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 [scrollbar-width:thin] sm:mx-0 sm:px-0">
-            {TESTIMONIALS.map((t) => (
-              <li key={t.name} className="flex w-[min(26rem,85vw)] shrink-0 snap-start flex-col rounded-tile bg-porcelain p-7">
-                <blockquote className="display-light text-lg leading-relaxed text-ink">&ldquo;{t.quote}&rdquo;</blockquote>
-                <p className="mt-auto pt-6 text-sm">
-                  <strong>{t.name}</strong>
-                  <span className="block text-muted">{t.role}</span>
-                </p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* 12. Ask before you buy */}
-      <section aria-labelledby="consult-heading" className="bg-ink text-white">
-        <div className="container-x grid items-center gap-10 py-16 lg:grid-cols-12 lg:py-24">
-          <div className="relative aspect-[3/2] overflow-hidden rounded-tile lg:col-span-6" data-reveal>
-            <Image
-              src="/images/editorial/ritual-bathroom.jpg"
-              alt="A woman in a head wrap applying cream to her face in warm bathroom light"
-              fill
-              sizes="(min-width: 1024px) 45vw, 100vw"
-              className="object-cover"
-            />
-          </div>
-          <div className="lg:col-span-5 lg:col-start-8" data-reveal>
-            <h2 id="consult-heading" className="display text-[clamp(2rem,4.4vw,3.5rem)]">
-              Ask before you buy.
-            </h2>
-            <p className="mt-5 max-w-md text-white/75">
-              Tell us about your skin on WhatsApp and we&apos;ll suggest where to start, what to skip and how to use it. Free, with no obligation to buy.
-            </p>
-            <a
-              href={`${SITE.whatsapp}?text=${encodeURIComponent("Hi NitaGlow, I'd like some advice on a skincare routine.")}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-on-dark mt-8 max-sm:w-full"
-            >
-              Start a WhatsApp consult
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* 13. Trust row: only promises the store keeps today */}
-      <section aria-label="Why shop with NitaGlow" className="border-b border-line">
-        <ul className="container-x grid grid-cols-2 gap-x-6 gap-y-6 py-10 text-sm md:grid-cols-4">
-          {[
-            ["Made in South Africa", "Vivanté is formulated and made locally."],
-            ["Delivered nationwide", "By courier, door to door."],
-            ["Pay your way", "Card or Instant EFT via PayFast, or bank transfer."],
-            ["Advice included", "Free skin advice on WhatsApp, before and after you buy."],
-          ].map(([t, d]) => (
-            <li key={t}>
-              <strong className="block font-semibold">{t}</strong>
-              <span className="text-ink-soft">{d}</span>
-            </li>
-          ))}
-        </ul>
       </section>
     </>
   );

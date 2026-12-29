@@ -1,18 +1,24 @@
+import { InstalmentNote } from "@/components/instalment-note";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { Suspense, ViewTransition } from "react";
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { BuyBox, StickyBuyBar } from "@/components/add-to-cart";
 import { JsonLd } from "@/components/json-ld";
-import { ProductImage } from "@/components/product-image";
-import { ProductGrid } from "@/components/product-card";
-import { WarnIcon } from "@/components/icons";
+import { ProductCard } from "@/components/product-card";
+import { ProductGallery } from "@/components/product-gallery";
+import { DeliveryEstimate } from "@/components/delivery-estimate";
+import { CompareButton, type CompareItem } from "@/components/compare-sheet";
+import { SaveButton, TrackView } from "@/components/product-actions";
+import { WarnIcon, WhatsAppIcon } from "@/components/icons";
 import { familyOf, getProduct, PRODUCTS, rangeOf, relatedProducts, summary } from "@/lib/catalog";
-import { displayName } from "@/lib/catalog-lite";
+import { displayName, getLiteProduct, type LiteProduct } from "@/lib/catalog-lite";
 import { money } from "@/lib/money";
+import { assetsOf, compareSetOf, famClass, studioOf, textureOf } from "@/lib/studio";
 import { SPF_SHADES } from "@/data/ranges";
 import { goodFor, pricePer10ml, rampFor, stepUpNote } from "@/lib/product-guidance";
-import { SITE, VITALITY_DISCLAIMER } from "@/data/site";
+import { SHIPPING, SITE, VITALITY_DISCLAIMER } from "@/data/site";
 import { ACTIVES } from "@/data/actives";
 
 export function generateStaticParams() {
@@ -28,16 +34,9 @@ export async function generateMetadata({ params }: PageProps<"/product/[slug]">)
     title,
     description: `${summary(p, 150)} ${money(p.price)}. Delivered across South Africa.`,
     alternates: { canonical: `/product/${p.slug}` },
-    openGraph: { title, images: [{ url: p.image, alt: p.imageAlt }] },
+    openGraph: { title, images: [{ url: assetsOf(p.slug).scene, width: 960, height: 1120, alt: p.imageAlt }] },
   };
 }
-
-const SECTIONS = [
-  ["benefits", "Benefits"],
-  ["howToUse", "How to use"],
-  ["ingredients", "Ingredients"],
-  ["sideEffects", "Side effects"],
-] as const;
 
 export default function ProductPage({ params }: PageProps<"/product/[slug]">) {
   return (
@@ -49,15 +48,30 @@ export default function ProductPage({ params }: PageProps<"/product/[slug]">) {
 
 function ProductSkeleton() {
   return (
-    <div className="container-x grid animate-pulse gap-10 pb-16 pt-12 lg:grid-cols-12 lg:gap-16" aria-busy="true" aria-label="Loading product">
-      <div className="aspect-square rounded-tile bg-paper lg:col-span-7" />
-      <div className="space-y-4 lg:col-span-5">
-        <div className="h-7 w-40 rounded-full bg-mist" />
+    <div className="container-x grid animate-pulse gap-8 pb-16 pt-4 lg:grid-cols-2 lg:gap-16" aria-busy="true" aria-label="Loading product">
+      <div className="aspect-[6/7] rounded-tile bg-paper" />
+      <div className="space-y-4">
+        <div className="h-4 w-32 rounded bg-mist" />
         <div className="h-14 w-4/5 rounded bg-mist" />
-        <div className="h-10 w-32 rounded bg-mist" />
-        <div className="h-12 w-full rounded-full bg-mist" />
+        <div className="h-8 w-28 rounded bg-mist" />
+        <div className="h-13 w-full rounded bg-mist" />
       </div>
     </div>
+  );
+}
+
+function Accordion({ title, children, open = false }: { title: string; children: React.ReactNode; open?: boolean }) {
+  return (
+    <details className="group border-b border-ink/10" open={open}>
+      <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 font-bold [&::-webkit-details-marker]:hidden">
+        {title}
+        <span aria-hidden className="relative size-4 shrink-0">
+          <span className="absolute inset-x-0 top-1/2 h-px bg-current" />
+          <span className="absolute inset-y-0 left-1/2 w-px bg-current transition-transform duration-200 group-open:scale-y-0" />
+        </span>
+      </summary>
+      <div className="pb-6 text-[0.9375rem]">{children}</div>
+    </details>
   );
 }
 
@@ -67,21 +81,37 @@ async function ProductView({ params }: { params: PageProps<"/product/[slug]">["p
   if (!p) notFound();
 
   const range = rangeOf(p);
+  const meta = studioOf(p.slug);
+  const art = assetsOf(p.slug);
+  const name = meta?.name ?? displayName(p);
   const family = familyOf(p.slug);
   const concerns = goodFor(p.slug);
   const ramp = rampFor(p.slug);
   const actives = ACTIVES.filter((a) => a.products.includes(p.slug));
+  const texture = textureOf(p.slug);
   const stepUp = stepUpNote(p);
   const per10 = pricePer10ml(p);
-  const related = relatedProducts(p);
+  const related = relatedProducts(p).map((r) => getLiteProduct(r.slug)).filter(Boolean) as LiteProduct[];
   const isSupplement = p.range === "supplements";
+  const chips = [...new Set([...(meta?.format.split(" · ") ?? []), ...(meta?.what ? [meta.what] : [])])].filter((c) => c && !c.startsWith("Shade"));
+
+  const compare: CompareItem[] = compareSetOf(p.slug)
+    .map((s) => {
+      const lp = getLiteProduct(s);
+      const m = studioOf(s);
+      return lp && { slug: s, name: m?.short ?? displayName(lp), image: assetsOf(s).cutout, format: m?.format ?? "", what: m?.what ?? "", size: lp.size ?? "", price: lp.price, inStock: lp.inStock };
+    })
+    .filter(Boolean)
+    .slice(0, 4) as CompareItem[];
+
+  const ask = `${SITE.whatsapp}?text=${encodeURIComponent(`Hi Nita Glow, I have a question about ${p.name}.`)}`;
 
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Product",
     name: p.name,
     sku: p.sku,
-    image: `${SITE.url}${p.image}`,
+    image: [`${SITE.url}${art.scene}`, `${SITE.url}${art.studio}`, `${SITE.url}${p.image}`],
     description: summary(p, 300),
     brand: { "@type": "Brand", name: "Vivanté" },
     offers: {
@@ -90,12 +120,23 @@ async function ProductView({ params }: { params: PageProps<"/product/[slug]">["p
       price: (p.price / 100).toFixed(2),
       availability: p.inStock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
       url: `${SITE.url}/product/${p.slug}`,
-      seller: { "@type": "Organization", name: "NitaGlow" },
+      seller: { "@type": "Organization", name: SITE.name },
+      shippingDetails: SHIPPING.methods.map((m) => ({
+        "@type": "OfferShippingDetails",
+        shippingRate: { "@type": "MonetaryAmount", value: (m.price / 100).toFixed(2), currency: "ZAR" },
+        shippingDestination: { "@type": "DefinedRegion", addressCountry: "ZA" },
+        deliveryTime: {
+          "@type": "ShippingDeliveryTime",
+          handlingTime: { "@type": "QuantitativeValue", minValue: 0, maxValue: 1, unitCode: "DAY" },
+          transitTime: { "@type": "QuantitativeValue", minValue: m.days[0], maxValue: m.days[1], unitCode: "DAY" },
+        },
+      })),
     },
   };
 
   return (
-    <div style={{ ["--swatch" as string]: range.color }}>
+    <div className={famClass(p.range)}>
+      <TrackView slug={p.slug} />
       <JsonLd data={jsonLd} />
       <JsonLd
         data={{
@@ -109,65 +150,63 @@ async function ProductView({ params }: { params: PageProps<"/product/[slug]">["p
         }}
       />
 
-      <nav aria-label="Breadcrumb" className="container-x pt-6 text-sm text-muted">
-        <ol className="flex flex-wrap items-center gap-2">
-          <li><Link href="/shop" className="hover:text-ink">Shop</Link></li>
-          <li aria-hidden>/</li>
-          <li><Link href={`/${range.slug}`} className="hover:text-ink">{range.name}</Link></li>
-          <li aria-hidden>/</li>
-          <li aria-current="page" className="text-ink">{displayName(p)}</li>
-        </ol>
-      </nav>
-
-      <div className="container-x grid gap-10 pb-16 pt-6 lg:grid-cols-12 lg:gap-16 lg:pb-24">
-        {/* Image */}
-        <div className="lg:col-span-7">
+      <div className="container-x grid gap-6 pb-14 lg:grid-cols-2 lg:gap-16 lg:pb-24 lg:pt-8">
+        <div>
           <div className="lg:sticky lg:top-24">
-            <ViewTransition name={`product-${p.slug}`} share="morph" default="none">
-              <ProductImage src={p.image} alt={p.imageAlt} preload quality={90} sizes="(min-width: 1024px) 55vw, 100vw" className="rounded-tile" />
-            </ViewTransition>
+            <ProductGallery
+              slug={p.slug}
+              alt={p.imageAlt}
+              views={[
+                { id: "scene", label: "Editorial", src: art.scene, w: 960, h: 1120 },
+                { id: "studio", label: "Studio", src: art.studio, w: 960, h: 1120 },
+                { id: "label", label: "Label", src: art.label, w: 647, h: 1998, contain: true },
+              ]}
+            />
           </div>
         </div>
 
-        {/* Details */}
-        <div className="lg:col-span-5">
-          <Link
-            href={`/${range.slug}`}
-            className="inline-flex items-center gap-2 rounded-full py-1 pl-1 pr-3 text-sm font-semibold"
-            style={{ background: `color-mix(in srgb, ${range.color} 12%, white)` }}
-          >
-            <span aria-hidden className="size-4 rounded-full" style={{ background: range.color }} />
-            Vivanté {range.name}
-          </Link>
-          <h1 className="display mt-4 text-[clamp(2.25rem,4.2vw,3.5rem)]">{p.name.replace(/^Vivanté\s+/, "")}</h1>
-          <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-ink-soft">
-            {p.size && <span>{p.size}</span>}
-            {p.highlight && <span>{p.highlight}</span>}
-            <span className="text-muted">SKU {p.sku}</span>
+        <div className="min-w-0">
+          <nav aria-label="Breadcrumb" className="text-[0.6875rem] font-bold uppercase tracking-[0.16em] text-ink-soft">
+            <ol className="flex flex-wrap items-center gap-1.5">
+              <li><Link href="/shop" className="hover:text-ink">Shop</Link></li>
+              <li aria-hidden>/</li>
+              <li><Link href={`/${range.slug}`} className="hover:text-ink">{range.slug === "supplements" ? "Vitality" : range.name}</Link></li>
+            </ol>
+          </nav>
+          <div className="mt-2 flex items-start justify-between gap-3">
+            <h1 className="display text-[clamp(2.1rem,7.5vw,3.4rem)] leading-[1.02]">{name}</h1>
+            <SaveButton slug={p.slug} name={name} className="mt-1 shrink-0 border border-ink/15" size={20} />
+          </div>
+          {meta?.why && <p className="mt-3 max-w-[46ch] text-ink-soft">{meta.why}</p>}
+
+          <p className="mt-5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <span className="text-2xl font-bold tabular-nums">{money(p.price)}</span>
+            {p.size && <span className="text-sm text-ink-soft">{p.size}</span>}
+            {per10 && <span className="text-sm tabular-nums text-muted">{money(Math.round(per10 / 100) * 100)} per 10 ml</span>}
           </p>
-          <p className="mt-6 flex flex-wrap items-baseline gap-x-3">
-            <span className="display text-3xl tabular-nums">{money(p.price)}</span>
-            {per10 && <span className="text-sm tabular-nums text-muted">{money(per10)} per 10 ml</span>}
-          </p>
+          <InstalmentNote cents={p.price} className="mt-1" />
+
+          {chips.length > 0 && (
+            <ul className="mt-4 flex flex-wrap gap-2" aria-label="Formula">
+              {chips.map((c) => (
+                <li key={c} className="rounded-full bg-[var(--surface)] px-3 py-1.5 text-[0.8125rem]">
+                  {c}
+                </li>
+              ))}
+            </ul>
+          )}
 
           {family && (
-            <fieldset className="mt-8">
-              <legend className="text-sm font-semibold">
+            <fieldset className="mt-6">
+              <legend className="text-sm font-bold">
                 {family.kind}: <span className="font-normal text-ink-soft">{family.names[family.slugs.indexOf(p.slug)]}</span>
               </legend>
               <ul className="mt-3 flex flex-wrap gap-2">
                 {family.slugs.map((s, i) => {
-                  const current = s === p.slug;
                   const shade = SPF_SHADES[s];
                   return (
                     <li key={s}>
-                      <Link
-                        href={`/product/${s}`}
-                        aria-current={current ? "true" : undefined}
-                        className={`flex h-11 items-center gap-2 rounded-full border px-4 text-sm font-medium transition-colors ${
-                          current ? "border-ink bg-ink text-white" : "border-line bg-paper hover:border-ink"
-                        }`}
-                      >
+                      <Link href={`/product/${s}`} aria-current={s === p.slug ? "true" : undefined} className="chip" replace scroll={false}>
                         {shade && <span aria-hidden className="size-4 rounded-full ring-1 ring-black/15" style={{ background: shade }} />}
                         {family.names[i]}
                       </Link>
@@ -177,14 +216,9 @@ async function ProductView({ params }: { params: PageProps<"/product/[slug]">["p
               </ul>
               {family.kind === "Shade" && (
                 <p className="mt-3 text-sm text-ink-soft">
-                  Not sure which is yours?{" "}
-                  <a
-                    href={`${SITE.whatsapp}?text=${encodeURIComponent("Hi NitaGlow, please help me choose my Tinted SPF shade. I'll send a photo in daylight.")}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="link text-ink"
-                  >
-                    Send us a daylight photo on WhatsApp
+                  Check the shade name on your current bottle, or{" "}
+                  <a href={`${SITE.whatsapp}?text=${encodeURIComponent("Hi Nita Glow, please help me choose my Tinted SPF shade. I'll send a photo in daylight.")}`} target="_blank" rel="noopener noreferrer" className="link text-ink">
+                    send us a daylight photo
                   </a>{" "}
                   and we&apos;ll match you.
                 </p>
@@ -193,7 +227,7 @@ async function ProductView({ params }: { params: PageProps<"/product/[slug]">["p
           )}
 
           {stepUp && (
-            <p className="mt-4 rounded-tile bg-paper px-4 py-3 text-sm text-ink-soft">
+            <p className="mt-5 rounded-tile bg-[var(--surface)] px-4 py-3 text-sm text-ink-soft">
               {stepUp.text}{" "}
               <Link href={stepUp.href} className="link text-ink">
                 {stepUp.cta}
@@ -201,29 +235,23 @@ async function ProductView({ params }: { params: PageProps<"/product/[slug]">["p
             </p>
           )}
 
-          <div className="mt-8">
+          <div className="mt-6">
             <BuyBox slug={p.slug} inStock={p.inStock} priceLabel={money(p.price)} />
           </div>
 
-          <ul className="mt-6 grid gap-2 border-y border-line py-5 text-sm text-ink-soft">
-            <li>
-              Delivered by courier anywhere in South Africa.{" "}
-              <Link href="/returns" className="link text-ink">
-                Delivery and returns
-              </Link>
-            </li>
-            <li>Pay by card, Instant EFT (PayFast) or direct bank transfer.</li>
-            <li>If your skin reacts, stop using it and WhatsApp us a photo. We&apos;ll help you adjust your routine.</li>
-            <li>
-              Not sure it&apos;s right for you?{" "}
-              <a href={`${SITE.whatsapp}?text=${encodeURIComponent(`Hi NitaGlow, is ${p.name} right for my skin?`)}`} target="_blank" rel="noopener noreferrer" className="font-semibold text-ink underline underline-offset-4 hover:text-cobalt">
-                Ask us on WhatsApp
-              </a>
-            </li>
-          </ul>
+          <div className="mt-2 flex flex-wrap items-center gap-x-6">
+            {compare.length > 1 && <CompareButton items={compare} current={p.slug} title={isSupplement ? "Compare supplements" : "Compare options"} />}
+            <a href={ask} target="_blank" rel="noopener noreferrer" className="link inline-flex min-h-11 items-center gap-2 text-sm font-bold">
+              <WhatsAppIcon width={16} height={16} /> Ask about this product
+            </a>
+          </div>
+
+          <div className="mt-5">
+            <DeliveryEstimate />
+          </div>
 
           {p.cautions.length > 0 && (
-            <div className="mt-6 flex gap-3 rounded-tile border border-[#e7c9a3] bg-[#fdf6ec] p-4 text-sm text-[#5b3d17]" role="note">
+            <div className="mt-5 flex gap-3 rounded-tile border border-[#e7c9a3] bg-[#fdf6ec] p-4 text-sm text-[#5b3d17]" role="note">
               <WarnIcon className="mt-0.5 shrink-0" />
               <div className="space-y-1">
                 {p.cautions.map((c) => (
@@ -234,33 +262,45 @@ async function ProductView({ params }: { params: PageProps<"/product/[slug]">["p
           )}
 
           {isSupplement && (
-            <p className="mt-6 rounded-tile bg-paper p-4 text-xs leading-relaxed text-ink-soft" role="note">
+            <p className="mt-5 rounded-tile bg-paper p-4 text-xs leading-relaxed text-ink-soft" role="note">
               {VITALITY_DISCLAIMER}
             </p>
           )}
 
           {p.overview && <div className="prose-copy mt-8" dangerouslySetInnerHTML={{ __html: p.overview }} />}
 
+          {texture && (
+            <figure className="mt-8">
+              <div className="relative aspect-[3/2] overflow-hidden rounded-[1.75rem_1.75rem_1.75rem_0.5rem] bg-[#efe3d1]">
+                <Image src={texture.src} alt="" fill sizes="(min-width: 1024px) 34rem, 92vw" quality={75} className="object-cover" />
+              </div>
+              <figcaption className="mt-2.5 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 text-sm">
+                <span><span className="font-bold">Texture:</span> {texture.label.charAt(0).toLowerCase() + texture.label.slice(1)}</span>
+                <span className="text-xs text-muted">Illustration, not a photo of this product</span>
+              </figcaption>
+            </figure>
+          )}
+
           {actives.length > 0 && (
             <section aria-labelledby="actives-heading" className="mt-8">
-              <h2 id="actives-heading" className="font-semibold">
-                Key actives in this bottle
+              <h2 id="actives-heading" className="font-bold">
+                Key actives in this formula
               </h2>
               <ul className="mt-3 grid gap-2">
                 {actives.map((a) => (
                   <li key={a.slug}>
-                    <details className="group rounded-tile border border-line bg-paper open:border-ink">
+                    <details className="group rounded-tile border border-ink/10 bg-paper open:border-ink">
                       <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 [&::-webkit-details-marker]:hidden">
                         <span>
-                          <span className="block text-sm font-semibold">{a.name}</span>
+                          <span className="block text-sm font-bold">{a.name}</span>
                           <span className="block text-xs text-muted">{a.does[0]}</span>
                         </span>
                         <span aria-hidden className="text-lg leading-none text-ink-soft transition-transform duration-[var(--duration-fast)] group-open:rotate-45">+</span>
                       </summary>
-                      <div className="border-t border-line px-4 pb-4 pt-3 text-sm text-ink-soft">
+                      <div className="border-t border-ink/10 px-4 pb-4 pt-3 text-sm text-ink-soft">
                         <p>{a.definition}</p>
-                        <p className="mt-2"><span className="font-semibold text-ink">Go carefully: </span>{a.careful}</p>
-                        <Link href={`/actives#${a.slug}`} className="link mt-3 inline-block font-semibold text-ink">
+                        <p className="mt-2"><span className="font-bold text-ink">Go carefully: </span>{a.careful}</p>
+                        <Link href={`/actives#${a.slug}`} className="link mt-3 inline-block font-bold text-ink">
                           Read the full guide to {a.name}
                         </Link>
                       </div>
@@ -272,50 +312,93 @@ async function ProductView({ params }: { params: PageProps<"/product/[slug]">["p
           )}
 
           {ramp && (
-            <section aria-labelledby="ramp-heading" className="mt-8 rounded-tile border border-line bg-paper p-5">
-              <h2 id="ramp-heading" className="font-semibold">
+            <section aria-labelledby="ramp-heading" className="mt-8 rounded-tile bg-[var(--surface)] p-5">
+              <h2 id="ramp-heading" className="font-bold">
                 {ramp.title}
               </h2>
               <ol className="relative mt-4 grid gap-4 pl-6">
-                <span aria-hidden className="absolute bottom-2 left-[0.3125rem] top-2 w-px bg-line" />
+                <span aria-hidden className="absolute bottom-2 left-[0.3125rem] top-2 w-px bg-ink/20" />
                 {ramp.steps.map((st) => (
                   <li key={st.when} className="relative text-sm">
-                    <span aria-hidden className="absolute -left-6 top-1 size-[0.6875rem] rounded-full border-2 border-paper" style={{ background: range.color }} />
-                    <span className="block font-semibold">{st.when}</span>
+                    <span aria-hidden className="absolute -left-6 top-1 size-[0.6875rem] rounded-full border-2 border-[var(--surface)] bg-ink" />
+                    <span className="block font-bold">{st.when}</span>
                     <span className="text-ink-soft">{st.what}</span>
                   </li>
                 ))}
               </ol>
-              <p className="mt-4 border-t border-line pt-3 text-sm text-ink-soft">{ramp.pause}</p>
+              <p className="mt-4 border-t border-ink/10 pt-3 text-sm text-ink-soft">{ramp.pause}</p>
             </section>
           )}
 
-          <div className="mt-8 border-t border-line">
-            {SECTIONS.filter(([k]) => p[k]).map(([k, label], i) => (
-              <details key={k} className="group border-b border-line" open={i === 0 && !p.overview}>
-                <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 font-semibold [&::-webkit-details-marker]:hidden">
-                  {isSupplement && k === "howToUse" ? "Directions for use" : label}
-                  <span aria-hidden className="relative size-4">
-                    <span className="absolute inset-x-0 top-1/2 h-px bg-current" />
-                    <span className="absolute inset-y-0 left-1/2 w-px bg-current transition-transform duration-200 group-open:scale-y-0" />
-                  </span>
-                </summary>
-                <div className="prose-copy pb-6 text-[0.98rem]" dangerouslySetInnerHTML={{ __html: p[k] }} />
-              </details>
-            ))}
+          <div className="mt-8 border-t border-ink/10">
+            {(p.ingredients || p.howToUse) && (
+              <Accordion title="Ingredients & directions" open={!p.overview}>
+                {p.howToUse && (
+                  <>
+                    <h3 className="text-sm font-bold">{isSupplement ? "Directions for use" : "How to use"}</h3>
+                    <div className="prose-copy mt-1" dangerouslySetInnerHTML={{ __html: p.howToUse }} />
+                  </>
+                )}
+                {p.ingredients && (
+                  <>
+                    <h3 className="mt-5 text-sm font-bold">Ingredients</h3>
+                    <div className="prose-copy mt-1" dangerouslySetInnerHTML={{ __html: p.ingredients }} />
+                  </>
+                )}
+              </Accordion>
+            )}
+            {p.benefits && (
+              <Accordion title="Benefits">
+                <div className="prose-copy" dangerouslySetInnerHTML={{ __html: p.benefits }} />
+              </Accordion>
+            )}
+            {p.sideEffects && (
+              <Accordion title="Side effects">
+                <div className="prose-copy" dangerouslySetInnerHTML={{ __html: p.sideEffects }} />
+              </Accordion>
+            )}
+            <Accordion title="How to identify your pack">
+              <div className="flex gap-4">
+                <Image src={art.label} alt={`Label of ${p.name}`} width={647} height={1998} sizes="64px" className="h-40 w-auto shrink-0" />
+                <div className="text-ink-soft">
+                  <p>
+                    Look for <span className="font-bold text-ink">{range.slug === "supplements" ? "Vivanté Vitality" : `Vivanté ${range.name}`}</span> and <span className="font-bold text-ink">{name}</span> printed on the label
+                    {p.size ? `, in the ${p.size} size` : ""}.
+                  </p>
+                  <p className="mt-2">Reordering? Match the name on your current pack. If the label is worn, WhatsApp us a photo and we&apos;ll confirm it.</p>
+                </div>
+              </div>
+            </Accordion>
+            <Accordion title="Delivery, returns & payment">
+              <ul className="grid gap-2 text-ink-soft">
+                {SHIPPING.methods.map((m) => (
+                  <li key={m.id}>
+                    <span className="font-bold text-ink">{m.label}, {money(m.price)}.</span> {m.detail} {m.days[0]}–{m.days[1]} business days.
+                  </li>
+                ))}
+                <li>Pay by card, Instant EFT or wallet with PayFast, in 3 interest-free payments with PayJustNow, in 4 with Payflex, or by bank transfer.</li>
+                <li>
+                  Unopened products can be returned.{" "}
+                  <Link href="/returns" className="link text-ink">
+                    Returns policy
+                  </Link>
+                </li>
+                <li>If your skin reacts, stop using it and WhatsApp us a photo. We&apos;ll help you adjust your routine.</li>
+              </ul>
+            </Accordion>
           </div>
 
           {concerns.length > 0 && (
             <section aria-labelledby="goodfor-heading" className="mt-10">
-              <h2 id="goodfor-heading" className="font-semibold">
-                Recommended in Vivanté routines for
+              <h2 id="goodfor-heading" className="font-bold">
+                Part of these routines
               </h2>
-              <ul className="mt-3 divide-y divide-line border-y border-line">
+              <ul className="mt-3 divide-y divide-ink/10 border-y border-ink/10">
                 {concerns.map((c) => (
                   <li key={c.concern}>
-                    <Link href={`/skin-concerns?routine=${c.routineId}`} className="group flex items-center justify-between gap-4 py-3">
+                    <Link href={`/skin-concerns?routine=${c.routineId}`} className="group flex min-h-14 items-center justify-between gap-4 py-3">
                       <span>
-                        <span className="block text-sm font-semibold group-hover:text-cobalt">{c.label}</span>
+                        <span className="block text-sm font-bold">{c.label}</span>
                         <span className="block text-xs text-muted first-letter:uppercase">{c.skinTypes.join(", ")} skin</span>
                       </span>
                       <span className="text-sm text-ink-soft group-hover:text-ink">See routine</span>
@@ -329,18 +412,28 @@ async function ProductView({ params }: { params: PageProps<"/product/[slug]">["p
       </div>
 
       {related.length > 0 && (
-        <section aria-labelledby="related-heading" className="border-t border-line bg-paper">
-          <div className="container-x py-16">
-            <h2 id="related-heading" className="display text-[clamp(1.75rem,3vw,2.5rem)]">
-              {p.range === "vivante-tinted-spf" ? "Pair with a Precision serum" : related.every((r) => r.range === p.range) ? `More from ${range.name}` : "You may also need"}
+        <section aria-labelledby="related-heading" className="border-t border-ink/[0.08]">
+          <div className="container-x py-14">
+            <h2 id="related-heading" className="display text-[clamp(1.9rem,6vw,2.75rem)] leading-[1.05]">
+              {p.range === "vivante-tinted-spf" ? (
+                <>Pair with a <em className="italic">Precision serum</em></>
+              ) : related.every((r) => r.range === p.range) ? (
+                <>More from <em className="italic">{range.name}</em></>
+              ) : (
+                <>You may <em className="italic">also need</em></>
+              )}
             </h2>
-            <div className="mt-8">
-              <ProductGrid products={related} />
-            </div>
+            <ul className="mt-7 grid grid-cols-2 gap-x-3 gap-y-9 sm:gap-x-5 lg:grid-cols-4">
+              {related.map((r, i) => (
+                <li key={r.slug} className="min-w-0">
+                  <ProductCard product={r} index={i} />
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
       )}
-      <StickyBuyBar slug={p.slug} name={displayName(p)} price={money(p.price)} inStock={p.inStock} />
+      <StickyBuyBar slug={p.slug} name={name} price={money(p.price)} inStock={p.inStock} />
     </div>
   );
 }

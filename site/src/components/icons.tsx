@@ -102,9 +102,78 @@ export const ChatIcon = (p: P) => (
     <path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12Z" />
   </svg>
 );
+export const MailIcon = (p: P) => (
+  <svg {...base(p)}>
+    <rect x="3.5" y="5.5" width="17" height="13" rx="2" />
+    <path d="m4.5 7 7.5 6 7.5-6" />
+  </svg>
+);
+export const PhoneIcon = (p: P) => (
+  <svg {...base(p)}>
+    <path d="M6.6 3.5h2.6l1.4 4.2-2 1.4a12 12 0 0 0 6.3 6.3l1.4-2 4.2 1.4v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z" />
+  </svg>
+);
 export const LockIcon = (p: P) => (
   <svg {...base(p)}>
     <rect x="5" y="10.5" width="14" height="9.5" rx="2" />
     <path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" />
+  </svg>
+);
+export const HeartIcon = ({ filled = false, ...p }: P & { filled?: boolean }) => (
+  <svg {...base(p)} fill={filled ? "#d7263d" : "none"} stroke={filled ? "#d7263d" : "currentColor"}>
+    <path d="M12 20s-7.5-4.6-7.5-10.1A4.4 4.4 0 0 1 12 7.3a4.4 4.4 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20Z" />
+  </svg>
+);
+export const EyeIcon = (p: P) => (
+  <svg {...base(p)}>
+    <path d="M2.5 12s3.4-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.4 6.5-9.5 6.5S2.5 12 2.5 12Z" />
+    <circle cx="12" cy="12" r="2.8" />
+  </svg>
+);
+export const ArrowIcon = (p: P) => (
+  <svg {...base(p)}>
+    <path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5" />
+  </svg>
+);
+export const BackIcon = (p: P) => (
+  <svg {...base(p)}>
+    <path d="M20 12H5M10.5 6.5 5 12l5.5 5.5" />
+  </svg>
+);
+export const FilterIcon = (p: P) => (
+  <svg {...base(p)}>
+    <path d="M4 7h10M18 7h2M4 17h4M12 17h8" />
+    <circle cx="16" cy="7" r="2" />
+    <circle cx="10" cy="17" r="2" />
+  </svg>
+);
+export const ZoomIcon = (p: P) => (
+  <svg {...base(p)}>
+    <circle cx="11" cy="11" r="6.5" />
+    <path d="m16 16 4 4M11 8.5v5M8.5 11h5" />
+  </svg>
+);
+export const TruckIcon = (p: P) => (
+  <svg {...base(p)}>
+    <path d="M3 6.5h11v9H3zM14 9.5h3.6l3.4 3.4v2.6h-7" />
+    <circle cx="7" cy="17.5" r="1.8" />
+    <circle cx="17" cy="17.5" r="1.8" />
+  </svg>
+);
+export const PinIcon = (p: P) => (
+  <svg {...base(p)}>
+    <path d="M12 21s6.5-6 6.5-11.2a6.5 6.5 0 0 0-13 0C5.5 15 12 21 12 21Z" />
+    <circle cx="12" cy="9.8" r="2.3" />
+  </svg>
+);
+export const GlintIcon = (p: P) => (
+  <svg viewBox="44 224 96 154" width={p.width ?? 12} height={p.height ?? 12} className={p.className} aria-hidden fill="currentColor">
+    <path d="M92 224.875C86.35 273.6 73.65 294.53 44.95 301c28.7 6.47 41.4 27.4 47.05 76.13 5.65-48.73 18.35-69.66 47.05-76.13-28.7-6.47-41.4-27.4-47.05-76.13Z" />
+  </svg>
+);
+export const ClockIcon = (p: P) => (
+  <svg {...base(p)}>
+    <circle cx="12" cy="12" r="8.5" />
+    <path d="M12 7.5V12l3 2" />
   </svg>
 );

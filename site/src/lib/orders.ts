@@ -8,11 +8,17 @@ import path from "node:path";
 
 export type OrderLine = { slug: string; sku: string; name: string; qty: number; unitPrice: number; lineTotal: number };
 
+export type PickupPoint = { provider: "pudo" | "pargo"; code: string; name: string; address?: string };
+
 export type Order = {
   id: string;
   createdAt: string;
   status: "pending-payment" | "awaiting-eft" | "paid" | "cancelled" | "payment-failed";
-  paymentMethod: "payfast" | "eft";
+  paymentMethod: "payfast" | "payflex" | "payjustnow" | "eft";
+  /** Locker or pickup point for Pudo and Pargo orders. */
+  pickupPoint?: PickupPoint;
+  /** Placed while a payment provider was not connected yet: never ship. */
+  demo?: boolean;
   customer: { firstName: string; lastName: string; email: string; phone: string };
   shipping: { address1: string; address2: string; suburb: string; city: string; province: string; postalCode: string; method: string };
   notes: string;

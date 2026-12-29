@@ -4,7 +4,7 @@ import { SITE } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Privacy policy (POPIA)",
-  description: "How NitaGlow collects, uses and protects your personal information under the Protection of Personal Information Act (POPIA).",
+  description: "How Nita Glow collects, uses and protects your personal information under the Protection of Personal Information Act (POPIA).",
   alternates: { canonical: "/privacy" },
 };
 

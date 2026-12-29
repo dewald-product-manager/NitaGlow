@@ -2,176 +2,147 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
-import { RANGES } from "@/data/ranges";
-import { NAV } from "@/data/site";
+import { useEffect, useState } from "react";
 import { useCart } from "@/lib/cart";
+import { useSaved } from "@/lib/local-list";
+import { openSheet } from "@/lib/ui-store";
 import { Logo } from "./logo";
-import { BagIcon, ChevronIcon, CloseIcon, MenuIcon } from "./icons";
+import { BagIcon, ChevronIcon, HeartIcon, MenuIcon, SearchIcon } from "./icons";
 
-const LINKS = NAV;
+const SHORTNAV = [
+  { href: "/shop", label: "Skincare" },
+  { href: "/vivante-tinted-spf", label: "Tinted SPF" },
+  { href: "/supplements", label: "Supplements" },
+  { href: "/skin-concerns", label: "Skin needs" },
+  { href: "/actives", label: "Ingredients" },
+];
+
+/** Hides on scroll down, returns on scroll up (phones), like a native app bar. */
+function useHideOnScroll() {
+  const [hidden, setHidden] = useState(false);
+  useEffect(() => {
+    let last = window.scrollY;
+    let frame = 0;
+    const onScroll = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        const y = window.scrollY;
+        const dy = y - last;
+        if (Math.abs(dy) > 6) {
+          setHidden(dy > 0 && y > 140);
+          last = y;
+        }
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, []);
+  return hidden;
+}
 
 export function Header() {
   const pathname = usePathname();
   const { count, ready, openDrawer } = useCart();
-  const [shopOpen, setShopOpen] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const shopRef = useRef<HTMLDivElement>(null);
-
-  // Close menus on navigation
-  const [prevPath, setPrevPath] = useState(pathname);
-  if (prevPath !== pathname) {
-    setPrevPath(pathname);
-    setShopOpen(false);
-    setMobileOpen(false);
-  }
-
+  const { saved } = useSaved();
+  const hidden = useHideOnScroll();
+  const inCheckout = pathname.startsWith("/checkout");
+  // Lets sticky toolbars below the header slide up when it tucks away.
   useEffect(() => {
-    if (!shopOpen) return;
-    const onDown = (e: MouseEvent) => !shopRef.current?.contains(e.target as Node) && setShopOpen(false);
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setShopOpen(false);
-    document.addEventListener("mousedown", onDown);
-    document.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("mousedown", onDown);
-      document.removeEventListener("keydown", onKey);
-    };
-  }, [shopOpen]);
-
-  useEffect(() => {
-    document.body.style.overflow = mobileOpen ? "hidden" : "";
-    if (!mobileOpen) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMobileOpen(false);
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, [mobileOpen]);
-
+    document.documentElement.dataset.header = hidden && !inCheckout ? "hidden" : "shown";
+  }, [hidden, inCheckout]);
   const isActive = (href: string) => pathname === href || pathname.startsWith(href + "/");
+  const bagLabel = `Bag, ${ready ? count : 0} ${count === 1 ? "item" : "items"}`;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line/70 bg-porcelain/90 backdrop-blur-md">
-      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded focus:bg-ink focus:px-4 focus:py-2 focus:text-white">
-        Skip to content
-      </a>
-      <div className="container-x flex h-[4.5rem] items-center gap-6">
-        <button
-          type="button"
-          className="-ml-2 grid size-11 place-items-center lg:hidden"
-          aria-label="Open menu"
-          aria-expanded={mobileOpen}
-          onClick={() => setMobileOpen(true)}
-        >
-          <MenuIcon />
-        </button>
-
-        <Logo className="h-11 lg:h-12" />
-
-        <nav aria-label="Main" className="ml-6 hidden items-center gap-1 lg:flex">
-          <div ref={shopRef} className="relative">
-            <button
-              type="button"
-              aria-expanded={shopOpen}
-              aria-controls="shop-menu"
-              onClick={() => setShopOpen((o) => !o)}
-              className={`flex h-11 items-center gap-1 rounded-full px-4 text-sm font-medium hover:bg-mist ${shopOpen || isActive("/shop") ? "bg-mist" : ""}`}
-            >
-              Shop
-              <ChevronIcon width={16} height={16} className={`transition-transform duration-200 ${shopOpen ? "rotate-180" : ""}`} />
-            </button>
-            {shopOpen && (
-              <div id="shop-menu" className="absolute left-0 top-[calc(100%+0.75rem)] w-[40rem] rounded-tile border border-line bg-paper p-3 shadow-[0_24px_60px_-24px_rgba(22,26,51,0.35)]">
-                <ul className="grid grid-cols-2 gap-x-2">
-                  {RANGES.map((r) => (
-                    <li key={r.slug}>
-                      <Link href={`/${r.slug}`} className="group flex items-center gap-3 rounded-tile px-3 py-2.5 hover:bg-porcelain">
-                        <span aria-hidden className="h-8 w-1.5 rounded-full" style={{ background: r.color }} />
-                        <span>
-                          <span className="block text-sm font-semibold">{r.name}</span>
-                          <span className="block text-xs text-muted">{r.short}</span>
-                        </span>
-                      </Link>
-                    </li>
+    <>
+      <header
+        className={`sticky top-0 z-40 border-b border-ink/[0.07] bg-porcelain/95 pt-[env(safe-area-inset-top)] backdrop-blur-md transition-transform duration-[var(--duration-drawer)] ease-[var(--ease-settle)] max-lg:data-[hidden=true]:-translate-y-full`}
+        data-hidden={hidden && !inCheckout}
+      >
+        <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded focus:bg-ink focus:px-4 focus:py-2 focus:text-porcelain">
+          Skip to content
+        </a>
+        <div className="container-x grid h-14 grid-cols-[1fr_auto_1fr] items-center gap-2 lg:h-[4.25rem]">
+          {/* Left */}
+          <div className="flex items-center gap-1">
+            {!inCheckout && (
+              <>
+                <button type="button" className="icon-btn -ml-2 bg-transparent lg:hidden" aria-label="Shop menu" aria-haspopup="dialog" onClick={() => openSheet({ kind: "menu" })}>
+                  <MenuIcon />
+                </button>
+                <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
+                  <button type="button" aria-haspopup="dialog" onClick={() => openSheet({ kind: "menu" })} className="flex h-11 items-center gap-1 rounded-full px-3 text-sm font-bold hover:bg-mist">
+                    Shop <ChevronIcon width={14} height={14} />
+                  </button>
+                  {SHORTNAV.slice(0, 4).map((l) => (
+                    <Link
+                      key={l.href}
+                      href={l.href}
+                      aria-current={isActive(l.href) ? "page" : undefined}
+                      className="flex h-11 items-center rounded-full px-3 text-sm hover:bg-mist aria-[current=page]:underline aria-[current=page]:underline-offset-[0.6em]"
+                    >
+                      {l.label}
+                    </Link>
                   ))}
-                </ul>
-                <Link href="/shop" className="mt-2 flex items-center justify-between rounded-tile bg-porcelain px-4 py-3 text-sm font-semibold hover:bg-mist">
-                  Shop all 42 products
-                </Link>
-              </div>
+                </nav>
+              </>
             )}
           </div>
-          {LINKS.map((l) => (
-            <Link
-              key={l.href}
-              href={l.href}
-              aria-current={isActive(l.href) ? "page" : undefined}
-              className={`flex h-11 items-center rounded-full px-4 text-sm font-medium hover:bg-mist ${isActive(l.href) ? "bg-mist" : ""}`}
-            >
-              {l.label}
-            </Link>
-          ))}
-        </nav>
 
-        <div className="ml-auto flex items-center gap-1">
-          <Link href="/my-account" className="hidden h-11 items-center rounded-full px-4 text-sm font-medium hover:bg-mist sm:flex">
-            Account
-          </Link>
-          <button
-            type="button"
-            onClick={openDrawer}
-            className="relative flex h-11 items-center gap-2 rounded-full bg-ink pl-4 pr-4 text-sm font-semibold text-white hover:bg-cobalt"
-            aria-label={`Open cart, ${count} ${count === 1 ? "item" : "items"}`}
-          >
-            <BagIcon width={18} height={18} />
-            <span className="tabular-nums" aria-hidden>
-              {ready ? count : 0}
-            </span>
-          </button>
-        </div>
-      </div>
+          {/* Centre: wordmark */}
+          <Logo className="h-[1.375rem] sm:h-6 lg:h-[1.75rem]" />
 
-      {/* Mobile menu */}
-      {/* Portalled: the header's backdrop-filter would otherwise trap this fixed sheet inside it */}
-      {mobileOpen &&
-        createPortal(
-        <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Menu">
-          <div className="sheet-fade absolute inset-0 bg-ink/40" onClick={() => setMobileOpen(false)} />
-          <div className="sheet-left absolute inset-y-0 left-0 flex w-[min(24rem,88vw)] flex-col overflow-y-auto overscroll-contain bg-porcelain pb-[env(safe-area-inset-bottom)] pt-[env(safe-area-inset-top)]">
-            <div className="flex h-[4.5rem] items-center justify-between px-5">
-              <Logo className="h-10" />
-              <button type="button" className="grid size-11 place-items-center" aria-label="Close menu" onClick={() => setMobileOpen(false)}>
-                <CloseIcon />
-              </button>
-            </div>
-            <nav aria-label="Mobile" className="px-5 pb-10">
-              <Link href="/skin-concerns" className="btn btn-primary mb-4 w-full">
-                Find your routine
-              </Link>
-              <Link href="/shop" className="display block py-3 text-xl">
-                Shop all
-              </Link>
-              <ul className="mb-4 border-y border-line py-2">
-                {RANGES.map((r) => (
-                  <li key={r.slug}>
-                    <Link href={`/${r.slug}`} className="flex items-center gap-3 py-2.5 text-sm font-medium">
-                      <span aria-hidden className="h-5 w-1.5 rounded-full" style={{ background: r.color }} />
-                      {r.name}
-                      <span className="text-muted">{r.short}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-              {[...LINKS.slice(1), { href: "/contact", label: "Contact" }, { href: "/my-account", label: "Account" }].map((l) => (
-                <Link key={l.href} href={l.href} className="display block py-2.5 text-xl">
-                  {l.label}
+          {/* Right */}
+          <div className="flex items-center justify-end gap-0.5">
+            {!inCheckout && (
+              <>
+                <Link href="/shipping-details" className="hidden h-11 items-center rounded-full px-3 text-sm hover:bg-mist xl:flex">
+                  Delivery
                 </Link>
-              ))}
-            </nav>
+                <button type="button" onClick={() => openSheet({ kind: "search" })} className="icon-btn bg-transparent lg:flex lg:w-auto lg:gap-2 lg:rounded-full lg:px-3 lg:text-sm lg:hover:bg-mist" aria-label="Search" aria-haspopup="dialog">
+                  <SearchIcon />
+                  <span className="hidden lg:inline">Search</span>
+                </button>
+                <Link href="/saved" className="icon-btn relative hidden bg-transparent hover:bg-mist lg:grid" aria-label={`Saved, ${saved.length} ${saved.length === 1 ? "product" : "products"}`}>
+                  <HeartIcon filled={saved.length > 0} />
+                </Link>
+              </>
+            )}
+            <button type="button" onClick={openDrawer} className="icon-btn relative -mr-2 bg-transparent lg:mr-0 lg:flex lg:w-auto lg:gap-2 lg:rounded-full lg:px-3 lg:text-sm lg:hover:bg-mist" aria-label={bagLabel}>
+              <BagIcon />
+              <span className="hidden lg:inline">Bag ({ready ? count : 0})</span>
+              {ready && count > 0 && (
+                <span key={count} aria-hidden className="badge-pop absolute right-0.5 top-1 grid min-w-[1.15rem] place-items-center rounded-full bg-ink px-1 text-[0.65rem] font-bold leading-[1.15rem] text-porcelain lg:hidden">
+                  {count}
+                </span>
+              )}
+            </button>
           </div>
         </div>
-      ,
-          document.body,
-        )}
-    </header>
+      </header>
+
+      {/* Phones: category shortcuts under the bar, scrolling away with the page */}
+      {!inCheckout && (
+        <nav aria-label="Categories" className="border-b border-ink/[0.07] lg:hidden">
+          <ul className="rail container-x gap-1 py-1">
+            {SHORTNAV.map((l) => (
+              <li key={l.href}>
+                <Link
+                  href={l.href}
+                  aria-current={isActive(l.href) ? "page" : undefined}
+                  className="flex h-11 items-center px-3 text-sm aria-[current=page]:font-bold aria-[current=page]:underline aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-[0.7em]"
+                >
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
+    </>
   );
 }

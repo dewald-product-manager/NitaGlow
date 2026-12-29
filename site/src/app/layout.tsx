@@ -1,58 +1,58 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Instrument_Sans } from "next/font/google";
+import { Bodoni_Moda, DM_Sans } from "next/font/google";
 import { CartProvider } from "@/lib/cart";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { CartDrawer } from "@/components/cart-drawer";
-import { WhatsAppButton } from "@/components/whatsapp-button";
-import { AnnouncementBar } from "@/components/announcement-bar";
+import { GlobalSheets } from "@/components/global-sheets";
 import { RevealObserver } from "@/components/reveal";
 import { TabBar } from "@/components/tab-bar";
+import { NitaAssistant } from "@/components/nita-assistant";
 import { CheckoutFooter, HideInCheckout } from "@/components/checkout-chrome";
 import { JsonLd } from "@/components/json-ld";
 import { BRAND, SITE } from "@/data/site";
 import "./globals.css";
+import "./studio-shapes.css";
 
-const fraunces = Fraunces({
+const bodoni = Bodoni_Moda({
   subsets: ["latin"],
-  variable: "--font-fraunces",
-  axes: ["SOFT", "WONK", "opsz"],
+  variable: "--font-bodoni",
+  style: ["normal", "italic"],
   display: "swap",
 });
 
-const instrument = Instrument_Sans({
+const dm = DM_Sans({
   subsets: ["latin"],
-  variable: "--font-instrument",
+  variable: "--font-dm",
   display: "swap",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: "NitaGlow | Considered skin, for every tone. Vivanté skincare in South Africa",
-    template: "%s | NitaGlow",
+    default: "Nita Glow | Skincare that fits you. Vivanté skincare in South Africa",
+    template: "%s | Nita Glow",
   },
   description:
-    "Vivanté cosmeceutical skincare, curated by Dr. Aniali. Vitamin C, vitamin A, tinted SPF in seven shades and routines for every skin concern, with free WhatsApp advice. Delivered across South Africa.",
+    "Vivanté cosmeceutical skincare and Vitality supplements, chosen for your skin. Vitamin C, vitamin A, tinted SPF in seven shades and routines for every skin need, with free WhatsApp advice. Courier and Pargo delivery across South Africa.",
   openGraph: {
-    siteName: "NitaGlow",
+    siteName: "Nita Glow",
     locale: "en_ZA",
     type: "website",
-    images: [{ url: "/images/editorial/portrait-profile.jpg", width: 2400, height: 3360, alt: BRAND.tagline }],
+    images: [{ url: "/studio/portraits/owner.webp", width: 2490, height: 1080, alt: BRAND.tagline }],
   },
-  icons: { icon: "/images/site/nitaglow-icon.png", apple: "/images/site/nitaglow-icon.png" },
 };
 
 export const viewport: Viewport = {
-  // Status bar matches the ink announcement bar at the very top of the page
-  themeColor: "#161a33",
+  // Status bar matches the paper header at the very top of the page
+  themeColor: "#fbf9f5",
   viewportFit: "cover",
   interactiveWidget: "resizes-content",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-ZA" className={`${fraunces.variable} ${instrument.variable} antialiased`}>
+    <html lang="en-ZA" className={`${bodoni.variable} ${dm.variable} antialiased`}>
       <body className="pb-tabbar flex min-h-dvh flex-col lg:pb-0">
         <JsonLd
           data={{
@@ -76,9 +76,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           }}
         />
         <CartProvider>
-          <HideInCheckout>
-            <AnnouncementBar />
-          </HideInCheckout>
           <Header />
           <main id="main" className="flex-1">
             {children}
@@ -87,8 +84,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Footer />
           </HideInCheckout>
           <CartDrawer />
-          <WhatsAppButton />
+          <GlobalSheets />
           <TabBar />
+          <NitaAssistant />
           <RevealObserver />
         </CartProvider>
       </body>

@@ -30,7 +30,7 @@ export function TrackForm() {
           <p className="mt-2 text-ink-soft">
             Online tracking is coming soon. For an update on this order now, email{" "}
             <a href={`mailto:${SITE.email}?subject=${encodeURIComponent(`Order ${ref}`)}`} className="underline underline-offset-4">{SITE.email}</a> or{" "}
-            <a href={`${SITE.whatsapp}?text=${encodeURIComponent(`Hi NitaGlow, could I get an update on order ${ref}?`)}`} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
+            <a href={`${SITE.whatsapp}?text=${encodeURIComponent(`Hi Nita Glow, could I get an update on order ${ref}?`)}`} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
               WhatsApp us
             </a>{" "}
             with your order number.

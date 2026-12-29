@@ -42,3 +42,6 @@ next-env.d.ts
 
 # local order store (development)
 /.data
+
+# generated image sizes (scripts/optimize-images.mjs)
+/public/_img/

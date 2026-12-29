@@ -74,7 +74,7 @@ export function RoutineFinder() {
                   type="button"
                   aria-pressed={active}
                   onClick={() => select(REGIMES.find((r) => r.concern === c.id)!)}
-                  className={`h-12 rounded-full border px-5 text-sm font-semibold transition-colors ${active ? "border-ink bg-ink text-white" : "border-line bg-paper hover:border-ink"}`}
+                  className="chip h-12 px-5"
                 >
                   {c.id}
                 </button>
@@ -94,7 +94,7 @@ export function RoutineFinder() {
                   type="button"
                   aria-pressed={active}
                   onClick={() => select(r)}
-                  className={`h-11 rounded-full border px-4 text-sm font-medium transition-colors ${active ? "border-cobalt bg-cobalt text-white" : "border-line bg-paper hover:border-ink"}`}
+                  className="chip"
                 >
                   {regimeChip(r)}
                 </button>
@@ -141,7 +141,7 @@ export function RoutineFinder() {
                 <p className="mt-3 rounded-tile bg-porcelain p-3 text-sm text-ink-soft">
                   We&apos;ve left out {left.length} {left.length === 1 ? "product" : "products"} for now.{" "}
                   <a
-                    href={`${SITE.whatsapp}?text=${encodeURIComponent(`Hi NitaGlow, I'm pregnant or breastfeeding and looking at the ${regime.concern} routine. What can I use instead?`)}`}
+                    href={`${SITE.whatsapp}?text=${encodeURIComponent(`Hi Nita Glow, I'm pregnant or breastfeeding and looking at the ${regime.concern} routine. What can I use instead?`)}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="link font-semibold text-ink"
@@ -161,7 +161,7 @@ export function RoutineFinder() {
             <p className="mt-4 text-sm text-ink-soft">
               Want a second opinion?{" "}
               <a
-                href={`${SITE.whatsapp}?text=${encodeURIComponent(`Hi NitaGlow, I'm looking at the ${regime.concern} routine for ${regime.skinType.toLowerCase()} skin.`)}`}
+                href={`${SITE.whatsapp}?text=${encodeURIComponent(`Hi Nita Glow, I'm looking at the ${regime.concern} routine for ${regime.skinType.toLowerCase()} skin.`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-semibold text-ink underline underline-offset-4 hover:text-cobalt"

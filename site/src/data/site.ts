@@ -1,8 +1,8 @@
 // Business details and editorial copy carried over from nitaglow.co.za.
 
 export const SITE = {
-  name: "NitaGlow",
-  tagline: "Considered skin, for every tone.",
+  name: "Nita Glow",
+  tagline: "Skincare that fits you.",
   url: "https://nitaglow.co.za",
   email: "info@nitaglow.co.za",
   phone: "+27 71 638 0885",
@@ -12,7 +12,7 @@ export const SITE = {
 };
 
 export const ABOUT = {
-  intro: "NitaGlow is a proud distributor of Vivanté Cosmeceutical Products and Vitality Supplements.",
+  intro: "Nita Glow is a proud distributor of Vivanté Cosmeceutical Products and Vitality Supplements.",
   paragraphs: [
     "Vivanté is a cosmeceutical range that can be customised to suit young, mature, as well as problematic skin types. It contains only medically researched ingredients, expertly combined to offer extensive benefits.",
     "The Vivanté range has been carefully developed to offer focused care to specific skin concerns. Vivanté homecare regimes contain specially selected ingredients to obtain excellent results with a few targeted products. Detailed instructions ensure the correct use of these medically researched ingredients to provide optimal results in the shortest space of time.",
@@ -25,7 +25,7 @@ export const ABOUT = {
 export const FOUNDER = {
   name: "Dr. Aniali",
   title: "The face behind Vivanté",
-  image: "/images/site/dr-aniali.jpg",
+  image: "/studio/portraits/dr-aniali-atelier.webp",
   paragraphs: [
     "Dr. Aniali has been a dedicated professional in the field of medical aesthetics since 2004. Her passion for skin rejuvenation has been a driving force throughout her career, leading her to earn certifications in a wide range of cosmeceutical skincare products.",
     "Drawing on her extensive knowledge and years of experience in prescribing cosmeceuticals, she curated the Vivanté skincare range: a meticulously crafted collection of ingredients, selected for their proven effectiveness in skin rejuvenation.",
@@ -71,11 +71,13 @@ export const NAV = [
 
 /*
   Brand platform (see research/world-class-design-direction.md).
-  NitaGlow is the house, Vivanté the product brand, Dr. Aniali the authority.
+  Nita Glow is the house, Vivanté the product brand, Dr. Aniali the authority.
 */
 export const BRAND = {
   essence: "Considered skin",
-  tagline: "Considered skin, for every tone.",
+  tagline: "Skincare that fits you.",
+  /** Footer sign-off from the Studio Edit. */
+  signoff: "Skincare & vitality, thoughtfully presented.",
   manifesto: [
     "We don't believe in miracles. We believe in vitamin C in the morning, vitamin A at night, and sunscreen every single day.",
     "We believe skin changes slowly, and that's fine.",
@@ -108,11 +110,16 @@ export const PHOTO_CREDITS = [
 ];
 
 export const SHIPPING = {
-  // The live store has no shipping rates configured; orders are confirmed
-  // with the customer. Set real rates here once agreed.
+  // CONFIRM before launch: rates and transit times are placeholders until the
+  // live quotes come through Bob Go / The Courier Guy, Pudo and Pargo.
+  // kind "point" = the shopper collects from a locker or pickup point and
+  // chooses it at checkout (see src/components/pickup-picker.tsx).
   methods: [
-    { id: "courier", label: "Courier delivery", detail: "Door-to-door anywhere in South Africa. We confirm the delivery date once your order is placed.", price: 0 },
-  ],
+    { id: "door", kind: "door", carrier: "The Courier Guy", label: "Delivered to your door", detail: "The Courier Guy, anywhere in South Africa. They SMS you on delivery day.", price: 8500, days: [2, 4] as [number, number] },
+    { id: "express", kind: "door", carrier: "The Courier Guy", label: "Express to your door", detail: "Overnight to main centres. Order before 12:00 on a business day.", price: 12500, days: [1, 2] as [number, number] },
+    { id: "pudo", kind: "point", carrier: "Pudo", label: "Pudo locker", detail: "Collect from a 24/7 Pudo locker near you with the code we SMS you.", price: 6000, days: [2, 4] as [number, number] },
+    { id: "pargo", kind: "point", carrier: "Pargo", label: "Pargo pickup point", detail: "Collect from a Pargo point in a store near you. We SMS you when it's ready.", price: 6500, days: [3, 5] as [number, number] },
+  ] as { id: string; kind: "door" | "point"; carrier: string; label: string; detail: string; price: number; days: [number, number] }[],
   provinces: [
     ["EC", "Eastern Cape"],
     ["FS", "Free State"],
@@ -127,6 +134,16 @@ export const SHIPPING = {
 };
 
 export const PAYMENT_METHODS = [
-  { id: "payfast", label: "Card or Instant EFT", detail: "Pay securely with PayFast. You'll be taken to PayFast to finish paying." },
-  { id: "eft", label: "Direct bank transfer", detail: "We'll email our banking details. Use your order number as the payment reference; your order ships once payment clears." },
+  { id: "payfast", label: "Card, Instant EFT or wallet", detail: "Visa, Mastercard, Instant EFT, Capitec Pay, Apple Pay, Samsung Pay, SnapScan and Zapper, through PayFast." },
+  { id: "payjustnow", label: "PayJustNow: 3 interest-free payments", detail: "Pay a third today and the rest over the next two months. No interest when you pay on time." },
+  { id: "payflex", label: "Payflex: 4 payments over 6 weeks", detail: "Interest-free. Choose Payflex on PayFast's page to finish." },
+  { id: "eft", label: "Direct bank transfer", detail: "We'll email our banking details. Use your order number as the reference; your order ships once payment clears." },
 ] as const;
+
+export type PaymentMethodId = (typeof PAYMENT_METHODS)[number]["id"];
+
+/** PayJustNow splits the total into 3 equal payments; any cents go on the first. */
+export function instalments(totalCents: number, n = 3) {
+  const each = Math.floor(totalCents / n);
+  return { first: totalCents - each * (n - 1), each, n };
+}

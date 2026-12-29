@@ -1,0 +1,667 @@
+{
+ "intensive-resurfacing-lotion": {
+  "asset": "intensive-resurfacing-lotion",
+  "name": "Intensive Resurfacing Lotion",
+  "short": "Intensive Resurfacing Lotion",
+  "kind": "Lotion",
+  "stage": "ruby",
+  "format": "Lotion",
+  "why": "A resurfacing lotion from the Intensive range. Ask us for the current label if you’re checking ingredients.",
+  "what": "",
+  "tags": "",
+  "compare": [
+   "radiance-illuminating-night-cream"
+  ]
+ },
+ "precision-antioxidant-serum": {
+  "asset": "precision-antioxidant-serum",
+  "name": "Precision Antioxidant Serum",
+  "short": "Antioxidant Serum",
+  "kind": "Serums",
+  "stage": "water",
+  "format": "Serum",
+  "why": "The Precision dropper that pairs alpha lipoic acid with glutathione.",
+  "what": "Alpha lipoic acid and glutathione",
+  "tags": "",
+  "compare": [
+   "precision-hyaluronic-acid-serum",
+   "precision-illuminating-serum",
+   "precision-intensive-restoring-serum"
+  ]
+ },
+ "precision-hyaluronic-acid-serum": {
+  "asset": "precision-hyaluronic-acid-serum",
+  "name": "Precision Hyaluronic Acid Serum",
+  "short": "Hyaluronic Acid Serum",
+  "kind": "Serums",
+  "stage": "water",
+  "format": "Serum",
+  "why": "A hydration serum with sodium hyaluronate. The formula also includes citrus oils.",
+  "what": "Sodium hyaluronate, orange oil and grapefruit",
+  "tags": "hydration hydrating",
+  "compare": [
+   "precision-antioxidant-serum",
+   "precision-illuminating-serum",
+   "precision-intensive-restoring-serum"
+  ]
+ },
+ "precision-illuminating-serum": {
+  "asset": "precision-illuminating-serum",
+  "name": "Precision Illuminating Serum",
+  "short": "Illuminating Serum",
+  "kind": "Serums",
+  "stage": "water",
+  "format": "Serum",
+  "why": "Arbutin and glutathione feature together in this Precision serum.",
+  "what": "Arbutin and glutathione",
+  "tags": "",
+  "compare": [
+   "precision-hyaluronic-acid-serum",
+   "precision-antioxidant-serum",
+   "precision-intensive-restoring-serum"
+  ]
+ },
+ "precision-intensive-restoring-serum": {
+  "asset": "precision-intensive-restoring-serum",
+  "name": "Precision Intensive Restoring Serum",
+  "short": "Intensive Restoring Serum",
+  "kind": "Serums",
+  "stage": "water",
+  "format": "Serum",
+  "why": "Look for the blue dropper marked “restoring serum”. The formula includes nicotinamide.",
+  "what": "Nicotinamide and acetyl hexapeptide-8",
+  "tags": "",
+  "compare": [
+   "precision-antioxidant-serum",
+   "precision-illuminating-serum",
+   "precision-hyaluronic-acid-serum"
+  ]
+ },
+ "precision-vitamin-a-3-gel-cream": {
+  "asset": "precision-vitamin-a-3-gel-cream",
+  "name": "Precision Vitamin A 3% Gel Cream",
+  "short": "Vitamin A 3% Gel Cream",
+  "kind": "Creams",
+  "stage": "water",
+  "format": "Water base · Pump",
+  "why": "Water comes first in this gel cream. Choose the pump for this format or the dropper for the 3% serum.",
+  "what": "Water and hydroxypinacolone retinoate",
+  "tags": "",
+  "compare": [
+   "precision-vitamin-a-3-serum",
+   "precision-vitamin-a-5-gel-cream",
+   "precision-vitamin-a-5-serum"
+  ]
+ },
+ "precision-vitamin-a-3-serum": {
+  "asset": "precision-vitamin-a-3-serum",
+  "name": "Precision Vitamin A 3% Serum",
+  "short": "Vitamin A 3% Serum",
+  "kind": "Serums",
+  "stage": "water",
+  "format": "Jojoba oil base · Dropper",
+  "why": "The oil-based 3% option in a dropper. The gel cream at the same strength comes in a pump.",
+  "what": "Jojoba seed oil and hydroxypinacolone retinoate",
+  "tags": "",
+  "compare": [
+   "precision-vitamin-a-3-gel-cream",
+   "precision-vitamin-a-5-gel-cream",
+   "precision-vitamin-a-5-serum"
+  ]
+ },
+ "precision-vitamin-a-5-gel-cream": {
+  "asset": "precision-vitamin-a-5-gel-cream",
+  "name": "Precision Vitamin A 5% Gel Cream",
+  "short": "Vitamin A 5% Gel Cream",
+  "kind": "Creams",
+  "stage": "water",
+  "format": "Water base · Pump",
+  "why": "The 5% gel cream comes in a pump. Its ingredient list starts with water.",
+  "what": "Water and hydroxypinacolone retinoate",
+  "tags": "",
+  "compare": [
+   "precision-vitamin-a-3-gel-cream",
+   "precision-vitamin-a-3-serum",
+   "precision-vitamin-a-5-serum"
+  ]
+ },
+ "precision-vitamin-a-5-serum": {
+  "asset": "precision-vitamin-a-5-serum",
+  "name": "Precision Vitamin A 5% Serum",
+  "short": "Vitamin A 5% Serum",
+  "kind": "Serums",
+  "stage": "water",
+  "format": "Jojoba oil base · Dropper",
+  "why": "The 5% serum comes in a dropper. Its ingredient list starts with jojoba seed oil.",
+  "what": "Jojoba seed oil and hydroxypinacolone retinoate",
+  "tags": "",
+  "compare": [
+   "precision-vitamin-a-3-gel-cream",
+   "precision-vitamin-a-3-serum",
+   "precision-vitamin-a-5-gel-cream"
+  ]
+ },
+ "precision-vitamin-c-20-gel-cream": {
+  "asset": "precision-vitamin-c-20-gel-cream",
+  "name": "Precision Vitamin C 20% Gel Cream",
+  "short": "Vitamin C 20% Gel Cream",
+  "kind": "Creams",
+  "stage": "water",
+  "format": "Water base · Pump",
+  "why": "A water-based gel cream in a pump. The 20% serum uses jojoba oil and costs the same.",
+  "what": "Water and tetrahexyldecyl ascorbate",
+  "tags": "",
+  "compare": [
+   "precision-vitamin-c-20-serum",
+   "precision-vitamin-c-30-serum"
+  ]
+ },
+ "precision-vitamin-c-20-serum": {
+  "asset": "precision-vitamin-c-20-serum",
+  "name": "Precision Vitamin C 20% Serum",
+  "short": "Vitamin C 20% Serum",
+  "kind": "Serums",
+  "stage": "water",
+  "format": "Jojoba oil base · Dropper",
+  "why": "An oil-based serum in a dropper. The 20% gel cream is water-based and costs the same.",
+  "what": "Jojoba seed oil and tetrahexyldecyl ascorbate",
+  "tags": "",
+  "compare": [
+   "precision-vitamin-c-20-gel-cream",
+   "precision-vitamin-c-30-serum"
+  ]
+ },
+ "precision-vitamin-c-30-serum": {
+  "asset": "precision-vitamin-c-30-serum",
+  "name": "Precision Vitamin C 30% Serum",
+  "short": "Vitamin C 30% Serum",
+  "kind": "Serums",
+  "stage": "water",
+  "format": "Jojoba oil base · Dropper",
+  "why": "The 30% formula is a serum with a jojoba oil base. Check the percentage on your pack before reordering.",
+  "what": "Jojoba seed oil and tetrahexyldecyl ascorbate",
+  "tags": "",
+  "compare": [
+   "precision-vitamin-c-20-gel-cream",
+   "precision-vitamin-c-20-serum"
+  ]
+ },
+ "purify-oil-control-gel-cream": {
+  "asset": "purify-oil-control-gel-cream",
+  "name": "Purify Oil-Control Gel Cream",
+  "short": "Oil-Control Gel Cream",
+  "kind": "Creams",
+  "stage": "mint",
+  "format": "Gel cream",
+  "why": "A gel cream for oily skin, with niacinamide and salicylic acid.",
+  "what": "Niacinamide and salicylic acid",
+  "tags": "oily oiliness",
+  "compare": [
+   "purify-refining-cleanse",
+   "purify-regulating-spot-treatment"
+  ]
+ },
+ "purify-refining-cleanse": {
+  "asset": "purify-refining-cleanse",
+  "name": "Purify Refining Cleanse",
+  "short": "Refining Cleanse",
+  "kind": "Cleansers",
+  "stage": "mint",
+  "format": "Refining · Oily skin",
+  "why": "A rinse-off wash for oily skin. If your cheeks feel dry and only your T-zone gets oily, compare Foaming Cleanse.",
+  "what": "Sodium lauroyl glutamate and macrogol",
+  "tags": "oily oiliness",
+  "compare": [
+   "vivante-hydrating-cleanse",
+   "vivante-foaming-cleanse"
+  ]
+ },
+ "purify-regulating-spot-treatment": {
+  "asset": "purify-regulating-spot-treatment",
+  "name": "Purify Regulating Spot Treatment",
+  "short": "Regulating Spot Treatment",
+  "kind": "Serums",
+  "stage": "mint",
+  "format": "Spot treatment",
+  "why": "The small Purify dropper labelled “spot tx serum” pairs salicylic acid with papaya extract.",
+  "what": "Salicylic acid and papaya fruit extract",
+  "tags": "",
+  "compare": [
+   "purify-oil-control-gel-cream",
+   "purify-refining-cleanse"
+  ]
+ },
+ "radiance-illuminating-night-cream": {
+  "asset": "radiance-illuminating-night-cream",
+  "name": "Radiance Illuminating Night Cream",
+  "short": "Illuminating Night Cream",
+  "kind": "Creams",
+  "stage": "sun",
+  "format": "Night cream",
+  "why": "An evening cream with nicotinamide and jojoba oil. Look for the golden pump.",
+  "what": "Nicotinamide and jojoba oil",
+  "tags": "",
+  "compare": [
+   "sublime-intensive-hydrating-cream",
+   "sublime-moisture-restoring-cream"
+  ]
+ },
+ "resilience-rejuvenating-gel-cream": {
+  "asset": "resilience-rejuvenating-gel-cream",
+  "name": "Resilience Rejuvenating Gel Cream",
+  "short": "Rejuvenating Gel Cream",
+  "kind": "Creams",
+  "stage": "bougainvillea",
+  "format": "Face gel cream",
+  "why": "The lighter face moisturiser from Resilience. The smaller rose pump is for the eye area.",
+  "what": "Jojoba oil and butylene glycol",
+  "tags": "",
+  "compare": [
+   "resilience-sensitive-eye-gel-cream",
+   "sublime-intensive-hydrating-cream"
+  ]
+ },
+ "resilience-sensitive-eye-gel-cream": {
+  "asset": "resilience-sensitive-eye-gel-cream",
+  "name": "Resilience Sensitive Eye Gel Cream",
+  "short": "Sensitive Eye Gel Cream",
+  "kind": "Eye care",
+  "stage": "bougainvillea",
+  "format": "Eye gel cream",
+  "why": "A light gel cream for sensitive eyes and dry skin around the eyes.",
+  "what": "Glycerin and acetyl hexapeptide-8",
+  "tags": "",
+  "compare": [
+   "sublime-hydrating-eye-cream",
+   "transform-anti-ageing-eye-cream"
+  ]
+ },
+ "sublime-hydrating-eye-cream": {
+  "asset": "sublime-hydrating-eye-cream",
+  "name": "Sublime Hydrating Eye Cream",
+  "short": "Hydrating Eye Cream",
+  "kind": "Eye care",
+  "stage": "silk",
+  "format": "Eye cream",
+  "why": "The small Sublime pump for the eye area. The formula includes squalane.",
+  "what": "Squalane and glyceryl stearate",
+  "tags": "",
+  "compare": [
+   "resilience-sensitive-eye-gel-cream",
+   "transform-anti-ageing-eye-cream"
+  ]
+ },
+ "sublime-intensive-hydrating-cream": {
+  "asset": "sublime-intensive-hydrating-cream",
+  "name": "Sublime Intensive Hydrating Cream",
+  "short": "Intensive Hydrating Cream",
+  "kind": "Creams",
+  "stage": "silk",
+  "format": "Cream · Pump",
+  "why": "A pump moisturiser for dry skin, with glycerin and lanolin.",
+  "what": "Glycerin and lanolin",
+  "tags": "dry hydration sensitive",
+  "compare": [
+   "sublime-moisture-restoring-cream",
+   "sublime-soothing-barrier-cream"
+  ]
+ },
+ "sublime-moisture-restoring-cream": {
+  "asset": "sublime-moisture-restoring-cream",
+  "name": "Sublime Moisture Restoring Cream",
+  "short": "Moisture Restoring Cream",
+  "kind": "Creams",
+  "stage": "silk",
+  "format": "Cream · Jar",
+  "why": "The wide Sublime jar for dry, sensitive skin. It contains glycerin and lanolin.",
+  "what": "Glycerin and lanolin",
+  "tags": "dry sensitive hydration",
+  "compare": [
+   "sublime-intensive-hydrating-cream",
+   "sublime-soothing-barrier-cream"
+  ]
+ },
+ "sublime-soothing-barrier-cream": {
+  "asset": "sublime-soothing-barrier-cream",
+  "name": "Sublime Soothing Barrier Cream",
+  "short": "Soothing Barrier Cream",
+  "kind": "Creams",
+  "stage": "silk",
+  "format": "Barrier cream · Jar",
+  "why": "A barrier cream for very dry skin. Look for the jar marked Soothing Barrier Cream.",
+  "what": "Glycerin and ceramide",
+  "tags": "dry hydration",
+  "compare": [
+   "sublime-intensive-hydrating-cream",
+   "sublime-moisture-restoring-cream"
+  ]
+ },
+ "tinted-spf-almond": {
+  "asset": "tinted-spf-almond",
+  "name": "Tinted SPF - Almond",
+  "short": "Tinted SPF 50 · Almond",
+  "kind": "SPF 50",
+  "stage": "copper",
+  "format": "Shade · Almond",
+  "why": "Almond is one of seven tints. Check the shade printed on the label before ordering. The copper packaging is the same for every shade.",
+  "what": "Mica, iron oxide and titanium dioxide",
+  "tags": "tint tinted sunscreen sunblock",
+  "compare": [
+   "tinted-spf-beige",
+   "tinted-spf-creme",
+   "tinted-spf-honey",
+   "tinted-spf-pearl",
+   "tinted-spf-taupe",
+   "tinted-spf-tawny"
+  ]
+ },
+ "tinted-spf-beige": {
+  "asset": "tinted-spf-beige",
+  "name": "Tinted SPF - Beige",
+  "short": "Tinted SPF 50 · Beige",
+  "kind": "SPF 50",
+  "stage": "copper",
+  "format": "Shade · Beige",
+  "why": "Beige is one of seven tints. Check the shade printed on the label before ordering. The copper packaging is the same for every shade.",
+  "what": "Mica, iron oxide and titanium dioxide",
+  "tags": "tint tinted sunscreen sunblock",
+  "compare": [
+   "tinted-spf-almond",
+   "tinted-spf-creme",
+   "tinted-spf-honey",
+   "tinted-spf-pearl",
+   "tinted-spf-taupe",
+   "tinted-spf-tawny"
+  ]
+ },
+ "tinted-spf-creme": {
+  "asset": "tinted-spf-creme",
+  "name": "Tinted SPF - Crème",
+  "short": "Tinted SPF 50 · Crème",
+  "kind": "SPF 50",
+  "stage": "copper",
+  "format": "Shade · Crème",
+  "why": "Crème is one of seven tints. Check the shade printed on the label before ordering. The copper packaging is the same for every shade.",
+  "what": "Mica, iron oxide and titanium dioxide",
+  "tags": "tint tinted sunscreen sunblock",
+  "compare": [
+   "tinted-spf-almond",
+   "tinted-spf-beige",
+   "tinted-spf-honey",
+   "tinted-spf-pearl",
+   "tinted-spf-taupe",
+   "tinted-spf-tawny"
+  ]
+ },
+ "tinted-spf-honey": {
+  "asset": "tinted-spf-honey",
+  "name": "Tinted SPF - Honey",
+  "short": "Tinted SPF 50 · Honey",
+  "kind": "SPF 50",
+  "stage": "copper",
+  "format": "Shade · Honey",
+  "why": "Honey is one of seven tints. Check the shade printed on the label before ordering. The copper packaging is the same for every shade.",
+  "what": "Mica, iron oxide and titanium dioxide",
+  "tags": "tint tinted sunscreen sunblock",
+  "compare": [
+   "tinted-spf-almond",
+   "tinted-spf-beige",
+   "tinted-spf-creme",
+   "tinted-spf-pearl",
+   "tinted-spf-taupe",
+   "tinted-spf-tawny"
+  ]
+ },
+ "tinted-spf-pearl": {
+  "asset": "tinted-spf-pearl",
+  "name": "Tinted SPF - Pearl",
+  "short": "Tinted SPF 50 · Pearl",
+  "kind": "SPF 50",
+  "stage": "copper",
+  "format": "Shade · Pearl",
+  "why": "Pearl is one of seven tints. Check the shade printed on the label before ordering. The copper packaging is the same for every shade.",
+  "what": "Mica, iron oxide and titanium dioxide",
+  "tags": "tint tinted sunscreen sunblock",
+  "compare": [
+   "tinted-spf-almond",
+   "tinted-spf-beige",
+   "tinted-spf-creme",
+   "tinted-spf-honey",
+   "tinted-spf-taupe",
+   "tinted-spf-tawny"
+  ]
+ },
+ "tinted-spf-taupe": {
+  "asset": "tinted-spf-taupe",
+  "name": "Tinted SPF - Taupe",
+  "short": "Tinted SPF 50 · Taupe",
+  "kind": "SPF 50",
+  "stage": "copper",
+  "format": "Shade · Taupe",
+  "why": "Taupe is one of seven tints. Check the shade printed on the label before ordering. The copper packaging is the same for every shade.",
+  "what": "Mica, iron oxide and titanium dioxide",
+  "tags": "tint tinted sunscreen sunblock",
+  "compare": [
+   "tinted-spf-almond",
+   "tinted-spf-beige",
+   "tinted-spf-creme",
+   "tinted-spf-honey",
+   "tinted-spf-pearl",
+   "tinted-spf-tawny"
+  ]
+ },
+ "tinted-spf-tawny": {
+  "asset": "tinted-spf-tawny",
+  "name": "Tinted SPF - Tawny",
+  "short": "Tinted SPF 50 · Tawny",
+  "kind": "SPF 50",
+  "stage": "copper",
+  "format": "Shade · Tawny",
+  "why": "Tawny is one of seven tints. Check the shade printed on the label before ordering. The copper packaging is the same for every shade.",
+  "what": "Mica, iron oxide and titanium dioxide",
+  "tags": "tint tinted sunscreen sunblock",
+  "compare": [
+   "tinted-spf-almond",
+   "tinted-spf-beige",
+   "tinted-spf-creme",
+   "tinted-spf-honey",
+   "tinted-spf-pearl",
+   "tinted-spf-taupe"
+  ]
+ },
+ "transform-anti-ageing-eye-cream": {
+  "asset": "transform-anti-ageing-eye-cream",
+  "name": "Transform Anti-Ageing Eye Cream",
+  "short": "Anti-Ageing Eye Cream",
+  "kind": "Eye care",
+  "stage": "fold",
+  "format": "Eye cream",
+  "why": "The dedicated eye cream in the Transform range comes in the smaller charcoal pump.",
+  "what": "Jojoba oil and acetyl hexapeptide-8",
+  "tags": "",
+  "compare": [
+   "resilience-sensitive-eye-gel-cream",
+   "sublime-hydrating-eye-cream"
+  ]
+ },
+ "transform-restoring-cream-stage-1": {
+  "asset": "transform-restoring-cream-stage-1",
+  "name": "Transform Restoring Cream Stage 1",
+  "short": "Restoring Cream Stage 1",
+  "kind": "Creams",
+  "stage": "fold",
+  "format": "Cream · Stage 1",
+  "why": "Look for Stage I on the front of your pump. If you’re unsure which stage to choose, ask before ordering.",
+  "what": "Nicotinamide and acetyl hexapeptide-8",
+  "tags": "",
+  "compare": [
+   "transform-restoring-cream-stage-2",
+   "transform-restoring-cream-stage-3"
+  ]
+ },
+ "transform-restoring-cream-stage-2": {
+  "asset": "transform-restoring-cream-stage-2",
+  "name": "Transform Restoring Cream Stage 2",
+  "short": "Restoring Cream Stage 2",
+  "kind": "Creams",
+  "stage": "fold",
+  "format": "Cream · Stage 2",
+  "why": "Look for Stage II on the front of your pump. If you’re unsure which stage to choose, ask before ordering.",
+  "what": "Nicotinamide and acetyl hexapeptide-8",
+  "tags": "",
+  "compare": [
+   "transform-restoring-cream-stage-1",
+   "transform-restoring-cream-stage-3"
+  ]
+ },
+ "transform-restoring-cream-stage-3": {
+  "asset": "transform-restoring-cream-stage-3",
+  "name": "Transform Restoring Cream Stage 3",
+  "short": "Restoring Cream Stage 3",
+  "kind": "Creams",
+  "stage": "fold",
+  "format": "Cream · Stage 3",
+  "why": "Look for Stage III on the front of your pump. If you’re unsure which stage to choose, ask before ordering.",
+  "what": "Nicotinamide and acetyl hexapeptide-8",
+  "tags": "",
+  "compare": [
+   "transform-restoring-cream-stage-1",
+   "transform-restoring-cream-stage-2"
+  ]
+ },
+ "vivante-acne-control": {
+  "asset": "vivante-acne-control",
+  "name": "Vivanté Acne Control",
+  "short": "Acne Control",
+  "kind": "Supplements",
+  "stage": "arch",
+  "format": "60 capsules",
+  "why": "A capsule supplement with zinc gluconate and niacin.",
+  "what": "Zinc gluconate and niacin",
+  "tags": "",
+  "compare": [
+   "vivante-c",
+   "vivante-collagen"
+  ]
+ },
+ "vivante-c": {
+  "asset": "vivante-c",
+  "name": "Vivanté C",
+  "short": "Vitality C",
+  "kind": "Supplements",
+  "stage": "arch",
+  "format": "120 capsules",
+  "why": "Vitamin C in capsules. For the topical formulas, look under Precision.",
+  "what": "Ascorbic acid",
+  "tags": "",
+  "compare": [
+   "vivante-collagen",
+   "vivante-acne-control"
+  ]
+ },
+ "vivante-calm": {
+  "asset": "vivante-calm",
+  "name": "Vivanté Calm",
+  "short": "Calm",
+  "kind": "Supplements",
+  "stage": "calm",
+  "format": "60 capsules",
+  "why": "A capsule formula with rhodiola and ashwagandha. Check the cautions on the label.",
+  "what": "Rhodiola rosea and ashwagandha",
+  "tags": "",
+  "compare": [
+   "vivante-sleep",
+   "vivante-c"
+  ]
+ },
+ "vivante-collagen": {
+  "asset": "vivante-collagen",
+  "name": "Vivanté Collagen",
+  "short": "Collagen",
+  "kind": "Supplements",
+  "stage": "arch",
+  "format": "300 g powder",
+  "why": "Hydrolysed collagen in a powder. The jar contains 300 g.",
+  "what": "Hydrolysed collagen",
+  "tags": "",
+  "compare": [
+   "vivante-gut-health",
+   "vivante-c"
+  ]
+ },
+ "vivante-foaming-cleanse": {
+  "asset": "vivante-foaming-cleanse",
+  "name": "Vivanté Foaming Cleanse",
+  "short": "Foaming Cleanse",
+  "kind": "Cleansers",
+  "stage": "foam",
+  "format": "Foaming · Normal or combination",
+  "why": "A foaming gel for normal or combination skin, including an oily T-zone with drier cheeks.",
+  "what": "Sodium lauroyl sarcosinate and sodium lauroyl glutamate",
+  "tags": "normal combination",
+  "compare": [
+   "vivante-hydrating-cleanse",
+   "purify-refining-cleanse"
+  ]
+ },
+ "vivante-gut-health": {
+  "asset": "vivante-gut-health",
+  "name": "Vivanté Gut Health",
+  "short": "Gut Health",
+  "kind": "Supplements",
+  "stage": "arch",
+  "format": "200 g powder",
+  "why": "A powder with inulin and zinc glycinate. Check the label for the serving size.",
+  "what": "Inulin and zinc glycinate",
+  "tags": "",
+  "compare": [
+   "vivante-collagen",
+   "vivante-weight-loss"
+  ]
+ },
+ "vivante-hydrating-cleanse": {
+  "asset": "vivante-hydrating-cleanse",
+  "name": "Vivanté Hydrating Cleanse",
+  "short": "Hydrating Cleanse",
+  "kind": "Cleansers",
+  "stage": "foam",
+  "format": "Hydrating · Dry or sensitive",
+  "why": "A gentle wash for dry or sensitive skin. The formula includes glycerin and jojoba oil.",
+  "what": "Glycerin and jojoba oil",
+  "tags": "dry sensitive hydration",
+  "compare": [
+   "vivante-foaming-cleanse",
+   "purify-refining-cleanse"
+  ]
+ },
+ "vivante-weight-loss": {
+  "asset": "vivante-metabolic-control",
+  "name": "Vivanté Metabolic Control",
+  "short": "Metabolic Control",
+  "kind": "Supplements",
+  "stage": "arch",
+  "format": "300 capsules",
+  "why": "A capsule supplement with myo-inositol and berberine.",
+  "what": "Myo-inositol and berberine",
+  "tags": "",
+  "compare": [
+   "vivante-gut-health",
+   "vivante-c"
+  ]
+ },
+ "vivante-sleep": {
+  "asset": "vivante-sleep",
+  "name": "Vivanté Sleep",
+  "short": "Sleep",
+  "kind": "Supplements",
+  "stage": "arch",
+  "format": "150 capsules",
+  "why": "A capsule formula with magnesium citrate and ashwagandha. Check the cautions on the label.",
+  "what": "Magnesium citrate and ashwagandha",
+  "tags": "",
+  "compare": [
+   "vivante-calm",
+   "vivante-c"
+  ]
+ }
+}

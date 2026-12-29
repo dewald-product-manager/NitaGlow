@@ -57,6 +57,11 @@ function expand(query: string): string[][] {
       }
     }
   }
+  // "vitamin c", "vit a": the single letter is the whole point, so keep it as a phrase.
+  q = q.replace(/ vit(?:amin)?\s?([ac]) /g, (_, l: string) => {
+    groups.push(l === "c" ? ["vitamin c", "ascorb", "tetrahexyldecyl"] : ["vitamin a", "retin"]);
+    return " ";
+  });
   for (const token of q.split(" ").filter((t) => t.length > 1)) groups.push([token]);
   return groups;
 }
@@ -72,4 +77,18 @@ export function score(searchText: string, query: string): number {
     else return 0;
   }
   return total;
+}
+
+/** Queries that describe a skin concern: offer the full routine, not just products. */
+export const CONCERN_QUERIES: { id: string; title: string; words: string[] }[] = [
+  { id: "Acne", title: "Looking for help with breakouts?", words: ["acne", "pimple", "breakout", "blemish", "spots", "oily"] },
+  { id: "Pigmentation", title: "Looking to even out your tone?", words: ["pigment", "dark spot", "dark mark", "melasma", "uneven", "brighten"] },
+  { id: "Anti-ageing", title: "Looking to soften lines?", words: ["wrinkle", "lines", "ageing", "aging", "firm", "mature"] },
+  { id: "Sensitive", title: "Looking after sensitive skin?", words: ["sensitive", "redness", "reactive", "rosacea", "irritat"] },
+];
+
+export function concernFor(query: string) {
+  const q = query.toLowerCase();
+  if (q.trim().length < 3) return undefined;
+  return CONCERN_QUERIES.find((c) => c.words.some((w) => q.includes(w)));
 }
