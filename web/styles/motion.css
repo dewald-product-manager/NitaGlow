@@ -85,10 +85,30 @@
 
 @keyframes m-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes m-wake { from { opacity: 0.28; } to { opacity: 1; } }
-@keyframes m-settle { from { scale: 1.16; } to { scale: 1; } }
+@keyframes m-settle { from { scale: 1.08; } to { scale: 1; } }
 @keyframes m-leave { from { transform: none; } to { transform: scale(1.1) translateY(4%); } }
 @keyframes m-left { from { transform: none; } to { transform: translateX(calc(100vw - 100%)); } }
 @keyframes m-right { from { transform: translateX(calc(100vw - 100%)); } to { transform: none; } }
 @keyframes m-run { from { scale: 0 1; } to { scale: 1; } }
 @keyframes m-under { from { scale: 1; } to { scale: 0.95; } }
 @keyframes m-shade { from { opacity: 0; } to { opacity: 0.14; } }
+
+/* Scroll reveals should keep pace with the reader. Opacity and translation stay cheap to composite;
+   blur makes every revealed block repaint while it moves and adds little to the finished page. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .reveal { translate: 0 12px; filter: none; transition: opacity 680ms var(--ease-refined) var(--d, 0s), translate 760ms var(--ease-refined) var(--d, 0s), box-shadow 0.6s var(--ease), border-color 0.5s var(--ease), background-color 0.5s var(--ease); }
+  .js :is(h1, h2).reveal { translate: 0 0.14em; filter: none; transition: opacity 760ms var(--ease-refined) var(--d, 0s), translate 860ms var(--ease-refined) var(--d, 0s); }
+  .js .reveal.in, .js :is(h1, h2).reveal.in { filter: none; }
+}
+
+/* A thumb moves the page quickly. Keep phone reveals short and remove blur and large travel so
+   text and controls are ready before the reader reaches them. */
+@media (max-width: 860px) and (prefers-reduced-motion: no-preference) {
+  .js .reveal { translate: 0 8px; transition: opacity 420ms var(--ease-refined) var(--d, 0s), translate 480ms var(--ease-refined) var(--d, 0s), box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease; }
+  .js :is(h1, h2).reveal { translate: 0 0.1em; transition: opacity 500ms var(--ease-refined) var(--d, 0s), translate 540ms var(--ease-refined) var(--d, 0s); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  .js .reveal, .js :is(h1, h2).reveal { opacity: 1 !important; translate: none !important; filter: none !important; transition: none !important; }
+}

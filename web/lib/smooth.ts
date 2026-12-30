@@ -2,7 +2,7 @@
  * The mouse wheel. A notched wheel moves the page in steps of about 100 px; here the page runs through those steps as one
  * movement: it answers on the very next frame, runs on evenly between notches and comes to rest softly.
  *
- * It follows the hand as closely as the browser's own wheel does (about 110 ms behind it on average; the browser: 100 ms).
+ * It follows the hand closely (about 80 ms behind on average), with enough ease to settle cleanly between wheel notches.
  * Anything slower reads as lag, however soft it looks, so do not lengthen FOLLOW.
  *
  * Only for a notched wheel: a trackpad, touch, the keyboard and the scrollbar are smooth already and stay native. Off for
@@ -14,10 +14,10 @@
  */
 type Cleanup = () => void;
 
-/** ms: how far behind the wheel each of the two easings runs */
-const FOLLOW = 55;
+/** ms: response time of each easing stage */
+const FOLLOW = 42;
 /** px per ms: the last few pixels are covered at this pace, instead of creeping up to the resting place */
-const LAST = 0.03;
+const LAST = 0.07;
 
 export function initSmoothWheel(): Cleanup {
   if (typeof window === 'undefined') return () => {};

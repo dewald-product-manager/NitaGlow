@@ -196,7 +196,7 @@ export function initEffects(): Cleanup {
   const glideStep = (now: number) => {
     const dt = lastT ? Math.min(64, now - lastT) : 16;
     lastT = now;
-    const k = 1 - Math.exp(-dt / 110);
+    const k = 1 - Math.exp(-dt / 78);
     let moving = false;
     galleryParts.forEach((parts, sec) => {
       if (sec.classList.contains('hs-static') || sec._dist === undefined) return;
