@@ -7,7 +7,7 @@ import { CarouselNav, SnapCarousel, Tabs } from "@/components/snap-tabs";
 import { CategoryHero } from "@/components/category-hero";
 import { ArrowIcon } from "@/components/icons";
 import { getLiteProduct, type LiteProduct } from "@/lib/catalog-lite";
-import { assetsOf, PORTRAIT_EDGE, PRODUCT_TYPES, RANGE_ART, RANGE_LIGHT, RANGE_STILL, studioOf, typeHref } from "@/lib/studio";
+import { assetsOf, PORTRAIT_EDGE, PRODUCT_TYPES, RANGE_ART, RANGE_LIGHT, RANGE_SCENE, RANGE_STILL, studioOf, typeHref } from "@/lib/studio";
 import { money } from "@/lib/money";
 import { RANGE_BY_SLUG } from "@/data/ranges";
 import { FOUNDER, SITE } from "@/data/site";
@@ -258,6 +258,7 @@ function RangeSlide({ slug, products }: { slug: string; products: string[] }) {
       family={art.family}
       edge={PORTRAIT_EDGE[slug] ?? ["#d9cfc0", "#d9cfc0"]}
       still={RANGE_STILL[slug]}
+      scene={RANGE_SCENE[slug]}
       light={RANGE_LIGHT[slug]}
       portrait={art.homePortrait ?? art.portrait}
       eyebrow="Vivanté skincare"

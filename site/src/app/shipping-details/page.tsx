@@ -5,6 +5,7 @@ import { SHIPPING, SITE } from "@/data/site";
 import { money } from "@/lib/money";
 import { ArrowIcon, BagIcon, ClockIcon, PinIcon, TruckIcon, WhatsAppIcon } from "@/components/icons";
 import { DeliveryEstimate } from "@/components/delivery-estimate";
+import { PhotoHero } from "@/components/photo-hero";
 
 export const metadata: Metadata = {
   title: "Track your order",
@@ -29,20 +30,20 @@ const FAQ = [
 export default function ShippingDetailsPage() {
   return (
     <>
-      <section aria-labelledby="track" className="relative isolate overflow-hidden bg-[linear-gradient(120deg,#e9d8bb,#f1e5d1_52%,#f7efe3)] pb-[calc(var(--contour)+2.5rem)] md:pb-[calc(var(--contour)+4rem)]">
-        <span aria-hidden className="leaf-light leaf-right inset-0 -z-[1]" />
-        <div className="container-x grid items-center gap-6 pt-8 md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] md:gap-12 md:pt-16">
-          <div>
-            <p className="eyebrow">Delivery</p>
-            <h1 id="track" className="display mt-3 text-[clamp(2.6rem,9vw,5rem)] leading-[0.98]">
-              Track your <em className="italic">order.</em>
-            </h1>
-            <p className="mt-4 max-w-[40ch] text-ink-soft md:text-lg">Enter your order number or the courier&rsquo;s tracking reference.</p>
-            <TrackForm />
-          </div>
-          <TrackIllustration className="order-first mx-auto w-[min(78%,20rem)] md:order-none md:w-full md:max-w-[30rem]" />
-        </div>
-      </section>
+      <PhotoHero
+        labelledBy="track"
+        photo={{ src: "/studio/scenes/delivery-desktop.webp", w: 2560, h: 1707 }}
+        mobile={{ src: "/studio/scenes/delivery-mobile.webp", w: 1440, h: 1800 }}
+        mobilePosition="50% 78%"
+        wall="#f2e8e0"
+      >
+        <p className="eyebrow">Delivery</p>
+        <h1 id="track" className="display mt-3 text-[clamp(2.6rem,9vw,5rem)] leading-[0.98]">
+          Track your <em className="italic">order.</em>
+        </h1>
+        <p className="mt-4 max-w-[40ch] text-ink-soft md:text-lg">Enter your order number or the courier&rsquo;s tracking reference.</p>
+        <TrackForm />
+      </PhotoHero>
 
       <section aria-labelledby="steps" className="contour seam-382 bg-porcelain pb-16 pt-[calc(var(--contour)+2rem)] md:pb-24 md:pt-[calc(var(--contour)+3.5rem)]">
         <div className="container-x">
@@ -133,79 +134,5 @@ export default function ShippingDetailsPage() {
         </div>
       </section>
     </>
-  );
-}
-
-/**
- * Line illustration in the brand's botanical linework: a parcel tied with a
- * sprig, travelling a dotted route to a pin. Decorative.
- */
-function TrackIllustration({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 480 400" aria-hidden focusable="false" className={className} fill="none" strokeLinecap="round" strokeLinejoin="round">
-      <defs>
-        <radialGradient id="tk-glow" cx="50%" cy="46%" r="50%">
-          <stop offset="0" stopColor="#fffaf1" />
-          <stop offset="0.6" stopColor="#f6ecdb" stopOpacity="0.7" />
-          <stop offset="1" stopColor="#efe5d2" stopOpacity="0" />
-        </radialGradient>
-        <linearGradient id="tk-box" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#f3e3c8" />
-          <stop offset="1" stopColor="#e2c9a4" />
-        </linearGradient>
-        <linearGradient id="tk-side" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#e6cfac" />
-          <stop offset="1" stopColor="#cfb18a" />
-        </linearGradient>
-      </defs>
-      <ellipse cx="240" cy="196" rx="236" ry="190" fill="url(#tk-glow)" />
-
-      {/* Route: a golden-section arc from the parcel to the pin */}
-      <path d="M86 318 C150 352 250 352 300 300 S 384 182 404 132" stroke="#3a0a24" strokeOpacity="0.35" strokeWidth="2" strokeDasharray="2 9" />
-
-      {/* Pin */}
-      <g transform="translate(404 112)">
-        <ellipse cx="0" cy="34" rx="15" ry="4.5" fill="#3a0a24" fillOpacity="0.1" />
-        <path d="M0 32 C-14 14 -20 4 -20 -6 A20 20 0 0 1 20 -6 C20 4 14 14 0 32Z" fill="#d7263d" fillOpacity="0.88" />
-        <circle cx="0" cy="-6" r="7" fill="#fff6ef" />
-      </g>
-
-      {/* Parcel shadow */}
-      <ellipse cx="226" cy="304" rx="118" ry="17" fill="#3a0a24" fillOpacity="0.08" />
-      {/* Parcel: isometric box */}
-      <path d="M128 168 L226 128 L324 168 L226 208 Z" fill="#f8ecd8" stroke="#3a0a24" strokeOpacity="0.55" strokeWidth="1.6" />
-      <path d="M128 168 L226 208 L226 300 L128 260 Z" fill="url(#tk-box)" stroke="#3a0a24" strokeOpacity="0.55" strokeWidth="1.6" />
-      <path d="M324 168 L226 208 L226 300 L324 260 Z" fill="url(#tk-side)" stroke="#3a0a24" strokeOpacity="0.55" strokeWidth="1.6" />
-      {/* Ribbon */}
-      <path d="M177 148 L275 188 L275 280" stroke="#3a0a24" strokeOpacity="0.75" strokeWidth="5" />
-      <path d="M275 148 L177 188 L177 280" stroke="#3a0a24" strokeOpacity="0.75" strokeWidth="5" />
-      <path d="M226 168 C206 150 196 140 206 132 C216 126 224 146 226 168 C228 146 238 126 248 132 C258 140 246 150 226 168Z" fill="#3a0a24" fillOpacity="0.82" />
-      {/* Label */}
-      <path d="M144 214 L196 235 L196 258 L144 237 Z" fill="#fffaf3" stroke="#3a0a24" strokeOpacity="0.4" strokeWidth="1.2" />
-      <path d="M152 226 L186 240 M152 234 L178 245" stroke="#3a0a24" strokeOpacity="0.35" strokeWidth="1.4" />
-
-      {/* Botanical sprig tucked under the ribbon */}
-      <g stroke="#4f6b4a" strokeWidth="1.6">
-        <path d="M232 160 C256 132 286 112 320 102" />
-        <path d="M262 132 C258 118 266 108 280 104 C282 118 274 128 262 132Z" fill="#9fbf93" fillOpacity="0.85" />
-        <path d="M282 118 C290 104 304 100 316 104 C310 116 298 122 282 118Z" fill="#b6d1a8" fillOpacity="0.85" />
-        <path d="M250 146 C240 134 242 122 252 116 C258 128 256 138 250 146Z" fill="#9fbf93" fillOpacity="0.85" />
-        <path d="M300 108 C304 96 314 90 326 92" />
-      </g>
-      {/* Chamomile */}
-      <g transform="translate(326 92)">
-        {Array.from({ length: 10 }, (_, i) => (
-          <ellipse key={i} cx="0" cy="-9" rx="3.2" ry="7" fill="#fffdf7" stroke="#3a0a24" strokeOpacity="0.3" strokeWidth="0.8" transform={`rotate(${i * 36})`} />
-        ))}
-        <circle r="4.6" fill="#e8b84a" />
-      </g>
-
-      {/* Phyllotaxis linework, quiet, top left */}
-      <g stroke="#3a0a24" strokeOpacity="0.12" strokeWidth="1">
-        <circle cx="74" cy="92" r="30" />
-        <circle cx="74" cy="92" r="48" />
-        <path d="M74 44 C96 70 96 114 74 140 M74 44 C52 70 52 114 74 140 M26 92 C52 70 96 70 122 92 M26 92 C52 114 96 114 122 92" />
-      </g>
-    </svg>
   );
 }

@@ -167,8 +167,8 @@ export const PinIcon = (p: P) => (
   </svg>
 );
 export const GlintIcon = (p: P) => (
-  <svg viewBox="44 224 96 154" width={p.width ?? 12} height={p.height ?? 12} className={p.className} aria-hidden fill="currentColor">
-    <path d="M92 224.875C86.35 273.6 73.65 294.53 44.95 301c28.7 6.47 41.4 27.4 47.05 76.13 5.65-48.73 18.35-69.66 47.05-76.13-28.7-6.47-41.4-27.4-47.05-76.13Z" />
+  <svg viewBox="3.5 33.5 11 20" width={p.width ?? 12} height={p.height ?? 12} className={p.className} aria-hidden fill="currentColor">
+    <path d="M9 34C8.5 40 7 43 4 43.7C7 44.5 8.5 47 9 53C9.6 47 11 44.5 14 43.7C11 43 9.6 40 9 34Z" />
   </svg>
 );
 export const ClockIcon = (p: P) => (

@@ -6,7 +6,7 @@ import { notFound } from "next/navigation";
 import { RANGES, RANGE_BY_SLUG } from "@/data/ranges";
 import { LITE_PRODUCTS } from "@/lib/catalog-lite";
 import { SEARCH_INDEX } from "@/lib/search-index";
-import { HERO_EDGE, RANGE_ART, RANGE_LIGHT, RANGE_STILL } from "@/lib/studio";
+import { HERO_EDGE, RANGE_ART, RANGE_LIGHT, RANGE_SCENE, RANGE_STILL } from "@/lib/studio";
 import { CategoryHero } from "@/components/category-hero";
 import { ArrowIcon } from "@/components/icons";
 import { ShopBrowser } from "../shop/shop-browser";
@@ -80,6 +80,7 @@ async function RangeView({ params }: { params: PageProps<"/[range]">["params"] }
         family={art?.family ?? "sand"}
         edge={HERO_EDGE[portrait] ?? ["#d9cfc0", "#d9cfc0"]}
         still={RANGE_STILL[slug]}
+        scene={RANGE_SCENE[slug]}
         light={RANGE_LIGHT[slug]}
         portrait={portrait}
         priority

@@ -60,7 +60,7 @@ export function Footer() {
         <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] md:items-end md:gap-16">
           <div>
             <p className="text-ink">
-              <Wordmark className="h-10 w-auto md:h-14" />
+              <Wordmark className="h-12 w-auto md:h-16" />
               <span className="sr-only">{SITE.name}</span>
             </p>
             <p className="display mt-4 max-w-[22ch] text-[clamp(1.5rem,4vw,2.25rem)] leading-[1.1]">

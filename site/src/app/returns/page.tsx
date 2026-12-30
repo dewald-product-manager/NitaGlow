@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SHIPPING, SITE } from "@/data/site";
 import { money } from "@/lib/money";
+import { PhotoHero } from "@/components/photo-hero";
 import { ArrowIcon, BagIcon, CheckIcon, ChatIcon, DropIcon, MailIcon, PhoneIcon, TruckIcon, WarnIcon, WhatsAppIcon } from "@/components/icons";
 
 export const metadata: Metadata = {
@@ -40,24 +41,21 @@ const CASES = [
 export default function ReturnsPage() {
   return (
     <>
-      <section aria-labelledby="returns" className="relative isolate overflow-hidden bg-[linear-gradient(120deg,#ead9c6,#f3e7d8_52%,#f8f1e7)] pb-[calc(var(--contour)+2.5rem)] md:pb-[calc(var(--contour)+4rem)]">
-        <span aria-hidden className="leaf-light leaf-left inset-0 -z-[1]" />
-        <div className="container-x pt-8 md:pt-16">
-          <p className="eyebrow">Returns and refunds</p>
-          <h1 id="returns" className="display mt-3 max-w-[14ch] text-[clamp(2.6rem,9vw,5rem)] leading-[0.98]">
-            Something not right? <em className="italic">We&rsquo;ll sort it.</em>
-          </h1>
-          <p className="mt-4 max-w-[46ch] text-ink-soft md:text-lg">Tell us what happened and we&rsquo;ll replace the product, refund you or help you adjust your routine.</p>
-          <div className="mt-6 flex flex-wrap items-center gap-3">
-            <a href={`${SITE.whatsapp}?text=${encodeURIComponent("Hi Nita Glow, I need help with my order NG-")}`} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
-              <WhatsAppIcon width={18} height={18} /> Start a return on WhatsApp
-            </a>
-            <a href={`mailto:${SITE.email}?subject=${encodeURIComponent("Return or refund")}`} className="link inline-flex min-h-11 items-center gap-1.5 text-sm font-bold">
-              Or email us <ArrowIcon width={16} height={16} />
-            </a>
-          </div>
+      <PhotoHero labelledBy="returns" photo={{ src: "/studio/scenes/returns.webp", w: 2560, h: 1707 }} mobilePosition="82% 60%" wall="#ebded2">
+        <p className="eyebrow">Returns and refunds</p>
+        <h1 id="returns" className="display mt-3 max-w-[14ch] text-[clamp(2.6rem,9vw,5rem)] leading-[0.98]">
+          Something not right? <em className="italic">We&rsquo;ll sort it.</em>
+        </h1>
+        <p className="mt-4 max-w-[46ch] text-ink-soft md:text-lg">Tell us what happened and we&rsquo;ll replace the product, refund you or help you adjust your routine.</p>
+        <div className="mt-6 flex flex-wrap items-center gap-3">
+          <a href={`${SITE.whatsapp}?text=${encodeURIComponent("Hi Nita Glow, I need help with my order NG-")}`} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+            <WhatsAppIcon width={18} height={18} /> Start a return on WhatsApp
+          </a>
+          <a href={`mailto:${SITE.email}?subject=${encodeURIComponent("Return or refund")}`} className="link inline-flex min-h-11 items-center gap-1.5 text-sm font-bold">
+            Or email us <ArrowIcon width={16} height={16} />
+          </a>
         </div>
-      </section>
+      </PhotoHero>
 
       <section aria-labelledby="how" className="contour seam-382 bg-porcelain pb-16 pt-[calc(var(--contour)+2rem)] md:pb-24 md:pt-[calc(var(--contour)+3.5rem)]">
         <div className="container-x">

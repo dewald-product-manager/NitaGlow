@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { ArrowIcon } from "@/components/icons";
 import type { LiteProduct } from "@/lib/catalog-lite";
-import { assetsOf, studioOf, type Still } from "@/lib/studio";
+import { assetsOf, studioOf, type Scene, type Still } from "@/lib/studio";
 
 type Props = {
   family: string;
@@ -12,6 +12,8 @@ type Props = {
   portrait: string;
   /** Botanical for the scene: one large, soft-focus piece behind the packs, cropped by the hero edge (only `back` is used). */
   still?: Still;
+  /** A whole range still life. When set it replaces the cutout packs and botanical, and on phones the portrait too. */
+  scene?: Scene;
   /** Which photographic leaf light falls across the scene. */
   light?: "left" | "right" | "crown";
   eyebrow: string;
@@ -33,7 +35,7 @@ type Props = {
  * portrait, with the hero packs standing on a colour band shaped by the low seam.
  * The next section overlaps it with `.contour`, so it pads its own bottom.
  */
-export function CategoryHero({ family, edge, portrait, still, light = "crown", eyebrow, title, line, products, cta, as: H = "h1", priority, children, className = "" }: Props) {
+export function CategoryHero({ family, edge, portrait, still, scene, light = "crown", eyebrow, title, line, products, cta, as: H = "h1", priority, children, className = "" }: Props) {
   const style = { "--edge-l": edge[0], "--edge-r": edge[1] } as CSSProperties;
   // Desktop: the portrait is exactly as tall as the stage plus the overlap of the
   // next section, so its base always runs under the next curve (no gap, no cut).
@@ -55,11 +57,11 @@ export function CategoryHero({ family, edge, portrait, still, light = "crown", e
         )}
         {children}
       </div>
-      <div className="stage-band relative isolate mt-1 h-[33rem] md:mt-0 md:h-auto md:min-h-[var(--stage-h)]">
+      <div className={`stage-band relative isolate mt-1 md:mt-0 md:h-auto md:min-h-[var(--stage-h)] ${scene ? "" : "h-[33rem]"}`}>
         {/* Aura in the portrait's own edge tones: the feathered photo fades into its own colour, not into a box. */}
         <span
           aria-hidden
-          className="absolute left-1/2 top-[2%] z-0 aspect-[5/4] w-[min(124%,40rem)] -translate-x-1/2 bg-[linear-gradient(90deg,var(--edge-l),var(--edge-r))] [mask-image:radial-gradient(closest-side,#000_46%,rgb(0_0_0/0.72)_62%,rgb(0_0_0/0.36)_78%,rgb(0_0_0/0.1)_91%,transparent)] md:bottom-[calc(-1*var(--contour))] md:left-[calc(-13%-0.3*var(--portrait))] md:top-auto md:aspect-auto md:h-[calc(1.1*var(--portrait))] md:w-[calc(1.6*var(--portrait))] md:translate-x-0"
+          className={`${scene ? "hidden md:block" : ""} absolute left-1/2 top-[2%] z-0 aspect-[5/4] w-[min(124%,40rem)] -translate-x-1/2 bg-[linear-gradient(90deg,var(--edge-l),var(--edge-r))] [mask-image:radial-gradient(closest-side,#000_46%,rgb(0_0_0/0.72)_62%,rgb(0_0_0/0.36)_78%,rgb(0_0_0/0.1)_91%,transparent)] md:bottom-[calc(-1*var(--contour))] md:left-[calc(-13%-0.3*var(--portrait))] md:top-auto md:aspect-auto md:h-[calc(1.1*var(--portrait))] md:w-[calc(1.6*var(--portrait))] md:translate-x-0`}
         />
         <Image
           src={portrait}
@@ -71,9 +73,36 @@ export function CategoryHero({ family, edge, portrait, still, light = "crown", e
           loading={priority ? undefined : "lazy"}
           quality={90}
           sizes="(min-width: 768px) 40vw, 86vw"
-          className="drift photo-tone feather absolute bottom-[19%] left-1/2 z-[1] aspect-square w-[min(88%,26rem)] -translate-x-1/2 md:bottom-[calc(-1*var(--contour))] md:left-[-13%] md:z-[2] md:h-[var(--portrait)] md:w-auto md:translate-x-0"
+          className={`${scene ? "hidden md:block" : ""} drift photo-tone feather absolute bottom-[19%] left-1/2 z-[1] aspect-square w-[min(88%,26rem)] -translate-x-1/2 md:bottom-[calc(-1*var(--contour))] md:left-[-13%] md:z-[2] md:h-[var(--portrait)] md:w-auto md:translate-x-0`}
         />
-        {products.length > 0 && (
+        {scene ? (
+          <div className="relative z-[3] px-[var(--gutter,1.25rem)] pb-3 pt-2 md:absolute md:inset-y-0 md:right-[1.5%] md:flex md:w-[50%] lg:w-[47%] md:flex-col md:justify-center md:p-0">
+            {/* The whole photograph, never cropped: a soft edge lets its backdrop meet the hero's own colour. */}
+            <Image
+              src={scene.src}
+              alt={scene.alt}
+              width={scene.w}
+              height={scene.h}
+              preload={priority}
+              fetchPriority={priority ? "high" : undefined}
+              loading={priority ? undefined : "lazy"}
+              sizes="(min-width: 768px) 40vw, 100vw"
+              className="scene-fade block aspect-[3/2] h-auto w-full"
+            />
+            {products.length > 0 && (
+              <ul className="-mt-1 flex flex-wrap justify-center gap-2" aria-label="In this range">
+                {products.slice(0, 3).map((p) => (
+                  <li key={p.slug}>
+                    <Link href={`/product/${p.slug}`} className="group flex min-h-11 items-center gap-1.5 rounded-full bg-[#fbf8f1]/90 px-4 py-2 text-[0.8125rem] font-bold leading-tight shadow-[0_0_0_1px_rgb(57_4_31/0.08)] transition-colors [@media(hover:hover)]:hover:bg-white">
+                      {studioOf(p.slug)?.short ?? p.name}
+                      <ArrowIcon width={14} height={14} className="shrink-0 transition-transform [@media(hover:hover)]:group-hover:translate-x-0.5" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        ) : products.length > 0 && (
           <div className="absolute inset-x-3 bottom-[1.1rem] z-[3] md:inset-y-[7%] md:left-auto md:right-[2%] md:w-[62%]">
             {still && (
               <Image
@@ -83,7 +112,11 @@ export function CategoryHero({ family, edge, portrait, still, light = "crown", e
                 height={still.back.h}
                 loading="lazy"
                 sizes="(min-width: 768px) 24rem, 14rem"
-                className="pointer-events-none absolute bottom-[1.5rem] right-[-18%] z-0 h-[14rem] w-auto max-w-none origin-bottom object-contain opacity-70 blur-[3px] saturate-[0.85] [transform:rotate(-14deg)] md:bottom-[0.5rem] md:right-[-12%] md:h-[26rem] md:blur-[4px]"
+                className={
+                  still.soft
+                    ? "pointer-events-none absolute bottom-[-1rem] right-[-14%] z-0 h-[19rem] w-auto max-w-none object-contain opacity-90 md:bottom-[-2rem] md:right-[-10%] md:h-[34rem]"
+                    : "pointer-events-none absolute bottom-[1.5rem] right-[-18%] z-0 h-[14rem] w-auto max-w-none origin-bottom object-contain opacity-70 blur-[3px] saturate-[0.85] [transform:rotate(-14deg)] md:bottom-[0.5rem] md:right-[-12%] md:h-[26rem] md:blur-[4px]"
+                }
               />
             )}
             <ul className="relative z-[1] grid h-full grid-cols-3 gap-1.5 md:gap-2">

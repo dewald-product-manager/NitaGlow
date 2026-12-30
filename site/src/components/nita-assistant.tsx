@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { SITE } from "@/data/site";
 import { FAQS, type Faq } from "@/data/faq";
@@ -12,19 +12,29 @@ import { useCart } from "@/lib/cart";
 import { money } from "@/lib/money";
 import { CONFIDENT, matchFaqs, productScore } from "@/lib/nita-match";
 import { concernFor } from "@/lib/search";
+import { planRoutine } from "@/lib/routine-plan";
 import { assetsOf } from "@/lib/studio";
 import { showToast } from "@/lib/ui-store";
 import { ArrowIcon, BagIcon, CheckIcon, DropIcon, WhatsAppIcon } from "./icons";
 import { Sheet } from "./sheet";
+import { GLINT_PATH, N_PATH, PEACH } from "./logo";
 
 const SEEN = "nita-intro";
 
-/** The approved monogram: the n and its peach dot are separate layers so the dot can land on its own. */
+/**
+ * The Nita Glow monogram, reversed for the plum button: ivory n, peach glint.
+ * The n and the glint are separate layers so the intro can write the n and
+ * then let the glint land on its shoulder.
+ */
 function NitaMark({ className = "" }: { className?: string }) {
   return (
-    <span aria-hidden className={`nita-mark relative block aspect-[902/645] ${className}`}>
-      <Image src="/studio/brand/nita-n.webp" alt="" fill sizes="48px" className="nita-n object-contain" unoptimized />
-      <span className="nita-dot absolute left-[83.76%] top-[12.33%] aspect-square w-[17.2%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#fbd4b7]" />
+    <span aria-hidden className={`nita-mark relative block aspect-[106/88] ${className}`}>
+      <svg viewBox="-3 -3 106 88" className="nita-n absolute inset-0 size-full" focusable="false">
+        <path fill="#FBF8F2" d={N_PATH} />
+      </svg>
+      <svg viewBox="4 34 10 19" className="nita-dot absolute left-[76.7%] top-[3.4%] w-[11.3%]" focusable="false">
+        <path fill={PEACH} d={GLINT_PATH} />
+      </svg>
     </span>
   );
 }
@@ -70,8 +80,8 @@ export function NitaAssistant() {
         <span className="nita-label pointer-events-none absolute right-[calc(100%+0.5rem)] whitespace-nowrap rounded-full bg-ink px-3.5 py-2 text-[0.8125rem] font-bold text-porcelain shadow-[0_0.5rem_1.25rem_-0.5rem_rgb(57_4_31/0.5)]">
           Ask Nita
         </span>
-        <span className="nita-orb grid size-14 place-items-center rounded-full bg-[radial-gradient(at_30%_25%,#fffdf9,#f6ede0_80%)] shadow-[0_0.875rem_1.75rem_-0.75rem_rgb(74_32_18/0.45),0_0_0_1px_rgb(57_4_31/0.07),inset_0_1px_0_#fff] transition-transform duration-200 active:scale-[0.94] lg:size-[3.75rem] [@media(hover:hover)]:group-hover:scale-105">
-          <NitaMark className="w-[2.15rem] lg:w-[2.35rem]" />
+        <span className="nita-orb grid size-14 place-items-center rounded-full bg-[radial-gradient(at_32%_24%,#5a1438,#39041f_70%)] shadow-[0_0.875rem_1.75rem_-0.75rem_rgb(57_4_31/0.6),0_0_0_1px_rgb(251_248_242/0.5),inset_0_1px_0_rgb(255_255_255/0.12)] transition-transform duration-200 active:scale-[0.94] lg:size-[3.75rem] [@media(hover:hover)]:group-hover:scale-105">
+          <NitaMark className="w-[1.9rem] translate-x-[0.06rem] lg:w-[2.05rem]" />
         </span>
       </button>
 
@@ -81,8 +91,8 @@ export function NitaAssistant() {
         label="Nita, your skincare guide"
         title={
           <span className="flex items-center gap-2.5">
-            <span className="grid size-10 place-items-center rounded-full bg-[radial-gradient(at_30%_25%,#fffdf9,#f3e8d8_80%)] shadow-[0_0_0_1px_rgb(57_4_31/0.08)]">
-              <NitaMark className="w-6" />
+            <span className="grid size-10 place-items-center rounded-full bg-[radial-gradient(at_32%_24%,#5a1438,#39041f_70%)]">
+              <NitaMark className="w-[1.4rem]" />
             </span>
             <span className="leading-tight">
               <span className="display block text-xl">Nita</span>
@@ -110,13 +120,25 @@ function greeting(pathname: string) {
 const POPULAR = ["start-vitamin-a", "vitamin-c-and-a", "breakouts", "pregnancy", "instalments", "delivery-time"];
 const FAQ_BY_ID = new Map(FAQS.map((f) => [f.id, f]));
 const AI = process.env.NEXT_PUBLIC_NITA_AI === "1";
+const normalActionText = (s: string) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9% ]+/g, " ").replace(/\s+/g, " ").trim();
+function namedProducts(text: string) {
+  const q = normalActionText(text);
+  return LITE_PRODUCTS.filter((p) => p.inStock).filter((p) => [p.name, p.name.replace(/^Vivant[eé]\s+/i, ""), p.name.replace(/^Precision\s+/i, "")]
+    .some((name) => { const normalized = normalActionText(name); return normalized.length >= 9 && q.includes(normalized); })).map((p) => p.slug);
+}
+function directBagRequest(text: string) {
+  const q = text.trim();
+  if (/\b(?:add|put|place|include)\b.{0,90}\b(?:to|in)\s+(?:my\s+)?(?:bag|cart)\b/i.test(q)) return true;
+  if (/^(?:what|which|should|do|does|is|are|how)\b/i.test(q)) return false;
+  return /^(?:(?:please\s+)?(?:buy|purchase)|(?:i want to|i'd like to|can you|could you|please)\s+(?:buy|purchase|add|put|place|include))\b/i.test(q);
+}
 
 type Msg =
   | { id: number; from: "you"; text: string }
   | { id: number; from: "nita"; kind: "confirm"; faq: Faq; others: Faq[]; asked: string; settled?: "yes" | "no" }
   | { id: number; from: "nita"; kind: "answer"; faq: Faq }
   | { id: number; from: "nita"; kind: "shop"; text: string; slugs: string[]; related: Faq[]; concern?: string; asked: string }
-  | { id: number; from: "nita"; kind: "text"; text: string; slugs?: string[] };
+  | { id: number; from: "nita"; kind: "text"; text: string; slugs?: string[]; bundle?: string[] };
 
 type NewMsg = Msg extends infer M ? (M extends Msg ? Omit<M, "id"> : never) : never;
 
@@ -124,6 +146,8 @@ let indexPromise: Promise<Record<string, string>> | null = null;
 const loadIndex = (): Promise<Record<string, string>> => (indexPromise ??= fetch("/api/search-index").then((r) => (r.ok ? r.json() : {}), () => ({})));
 
 function NitaPanel({ pathname, onDone }: { pathname: string; onDone: () => void }) {
+  const router = useRouter();
+  const cart = useCart();
   const [q, setQ] = useState("");
   const [thread, setThread] = useState<Msg[]>([]);
   const [busy, setBusy] = useState(false);
@@ -162,11 +186,30 @@ function NitaPanel({ pathname, onDone }: { pathname: string; onDone: () => void 
 
     if (AI) {
       try {
-        const res = await fetch("/api/nita", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: text, page: pathname }) });
+        const context = thread.flatMap<{ role: "user" | "assistant"; content: string }>((m) => {
+          if (m.from === "you") return [{ role: "user" as const, content: m.text }];
+          if (m.kind === "answer") return [{ role: "assistant" as const, content: m.faq.a }];
+          if (m.kind === "text") return [{ role: "assistant" as const, content: `${m.text}${m.slugs?.length ? ` Products: ${m.slugs.join(", ")}.` : ""}${m.bundle?.length ? ` Suggested set: ${m.bundle.join(", ")}.` : ""}` }];
+          if (m.kind === "shop") return [{ role: "assistant" as const, content: `${m.text}${m.slugs.length ? ` Products: ${m.slugs.join(", ")}.` : ""}` }];
+          return [];
+        }).slice(-6);
+        const bag = cart.items.map((item) => ({ slug: item.slug, qty: item.qty }));
+        const res = await fetch("/api/nita", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: text, page: pathname, context, bag }) });
         if (res.ok) {
-          const data = (await res.json()) as { text: string; products: string[] };
+          const data = (await res.json()) as { text: string; products: string[]; bundle?: string[]; action?: "add_bundle" | null };
           if (data.text) {
-            push({ from: "nita", kind: "text", text: data.text, slugs: data.products.length ? data.products : slugs });
+            const bundle = Array.isArray(data.bundle) ? data.bundle : [];
+            if (data.action === "add_bundle" && bundle.length) {
+              const already = new Set(cart.items.map((item) => item.slug));
+              const toAdd = bundle.filter((slug) => !already.has(slug));
+              push({ from: "nita", kind: "text", text: toAdd.length ? `${data.text} Added ${toAdd.length === 1 ? "the item" : `${toAdd.length} items`} to your bag.` : `${data.text} Those items are already in your bag.`, slugs: data.products, bundle });
+              if (toAdd.length) {
+                onDone();
+                cart.addMany(toAdd);
+              }
+            } else {
+              push({ from: "nita", kind: "text", text: data.text, slugs: data.products, bundle });
+            }
             setBusy(false);
             return;
           }
@@ -174,6 +217,20 @@ function NitaPanel({ pathname, onDone }: { pathname: string; onDone: () => void 
       } catch {
         /* fall back to the catalogue below */
       }
+    }
+    const exactRequestedProducts = namedProducts(text);
+    const safetyContext = [text, ...thread.slice(-4).flatMap((m) => m.from === "you" ? [m.text] : [])].join(" ");
+    const safetyRelated = /\b(?:pregnan|breastfeed|trying to conceiv|medication|prescription|rash|swelling|burning|allerg|eczema|rosacea|reaction|cure|treat my)\b/i.test(safetyContext);
+    if (exactRequestedProducts.length && !safetyRelated && directBagRequest(text)) {
+      const already = new Set(cart.items.map((item) => item.slug));
+      const toAdd = exactRequestedProducts.filter((slug) => !already.has(slug));
+      push({ from: "nita", kind: "text", text: toAdd.length ? `Added ${toAdd.length === 1 ? "the product" : `${toAdd.length} products`} you named to your bag. You can review the items or go to checkout.` : "The product you named is already in your bag. You can review it or go to checkout.", slugs: exactRequestedProducts, bundle: exactRequestedProducts });
+      if (toAdd.length) {
+        onDone();
+        cart.addMany(toAdd);
+      }
+      setBusy(false);
+      return;
     }
     push(
       slugs.length
@@ -188,6 +245,24 @@ function NitaPanel({ pathname, onDone }: { pathname: string; onDone: () => void 
     if (!t) return;
     setQ("");
     push({ from: "you", text: t });
+    if (/\b(?:take me to|go to|open|show me|send me to)\s+(?:the\s+)?checkout\b|\bcheckout\s+now\b/i.test(t)) {
+      if (cart.count > 0) {
+        onDone();
+        router.push("/checkout");
+      } else {
+        push({ from: "nita", kind: "text", text: "Your bag is empty, so there is nothing to check out yet. Ask me to build a routine or suggest a product, and I can add a set to your bag." });
+      }
+      return;
+    }
+    if (/\b(?:open|show|view|go to)\s+(?:my\s+)?(?:bag|cart)\b/i.test(t)) {
+      onDone();
+      router.push("/cart");
+      return;
+    }
+    if (directBagRequest(t)) {
+      void shop(t);
+      return;
+    }
     const [top, ...rest] = matchFaqs(t, 3);
     if (top && top.score >= CONFIDENT) push({ from: "nita", kind: "confirm", faq: top.faq, others: rest.filter((m) => m.score >= 0.4).map((m) => m.faq), asked: t });
     else void shop(t);
@@ -207,6 +282,16 @@ function NitaPanel({ pathname, onDone }: { pathname: string; onDone: () => void 
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-4">
       <Bubble>{g.text}</Bubble>
+
+      {cart.count > 0 && (
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-tile border border-ink/10 bg-paper px-3.5 py-3 text-sm">
+          <span className="font-semibold">Your bag · {cart.count} {cart.count === 1 ? "item" : "items"}</span>
+          <span className="flex gap-3">
+            <Link href="/cart" onClick={onDone} className="link">Review bag</Link>
+            <Link href="/checkout" onClick={onDone} className="link font-bold">Checkout</Link>
+          </span>
+        </div>
+      )}
 
       {thread.length === 0 && !q.trim() && (
         <div className="grid gap-2">
@@ -310,6 +395,7 @@ function NitaPanel({ pathname, onDone }: { pathname: string; onDone: () => void 
             <div key={m.id} className="grid gap-3">
               <Bubble>{m.text}</Bubble>
               {m.slugs && m.slugs.length > 0 && <ProductRow slugs={m.slugs} />}
+              {m.bundle && m.bundle.length > 0 && <BundlePanel slugs={m.bundle} onDone={onDone} />}
               <p className="text-[0.6875rem] text-muted">AI answer. Check product cautions, and ask a doctor about any skin condition.</p>
             </div>
           );
@@ -388,5 +474,59 @@ function ProductRow({ slugs }: { slugs: string[] }) {
         );
       })}
     </ul>
+  );
+}
+
+function BundlePanel({ slugs, onDone }: { slugs: string[]; onDone: () => void }) {
+  const { addMany, items } = useCart();
+  const products = [...new Set(slugs)].flatMap((slug) => {
+    const p = getLiteProduct(slug);
+    return p?.inStock ? [p] : [];
+  });
+  if (!products.length) return null;
+
+  const plan = planRoutine(products.map((p) => p.slug));
+  const alreadyInBag = new Set(items.map((item) => item.slug));
+  const toAdd = products.filter((p) => !alreadyInBag.has(p.slug));
+  const total = toAdd.reduce((sum, p) => sum + p.price, 0);
+  const steps = [
+    { label: "Morning", slugs: plan.morning },
+    { label: "Evening", slugs: plan.evening },
+    { label: "Alternate", slugs: plan.alternate },
+    { label: "Weekly", slugs: plan.weekly },
+    { label: "Supplements", slugs: plan.supplements },
+  ].filter((group) => group.slugs.length > 0);
+  const name = (slug: string) => {
+    const p = getLiteProduct(slug);
+    return p ? shortName(p.name) : slug;
+  };
+
+  return (
+    <section className="grid gap-3 rounded-tile border border-ink/10 bg-paper p-3.5" aria-label="Suggested product set">
+      <div>
+        <p className="text-sm font-bold">Your suggested set</p>
+        <p className="mt-0.5 text-xs text-ink-soft">Review the items and routine order before adding them.</p>
+      </div>
+      <ul className="grid gap-1.5 text-sm">
+        {products.map((p) => <li key={p.slug} className="flex justify-between gap-3"><span>{shortName(p.name)}</span><span className="shrink-0 text-ink-soft">{money(p.price)}</span></li>)}
+      </ul>
+      {steps.length > 0 && (
+        <div className="grid gap-2 border-t border-ink/10 pt-3 sm:grid-cols-2">
+          {steps.map((group) => (
+            <div key={group.label}>
+              <p className="text-xs font-bold uppercase tracking-wide text-ink-soft">{group.label}</p>
+              <p className="mt-1 text-xs leading-relaxed">{group.slugs.map(name).join(" → ")}</p>
+            </div>
+          ))}
+        </div>
+      )}
+      {plan.notes.slice(0, 3).map((note) => <p key={note.text} className="rounded-xl bg-white/70 px-3 py-2 text-xs leading-relaxed">{note.text}</p>)}
+      <div className="flex flex-wrap gap-2">
+        <button type="button" disabled={!toAdd.length} onClick={() => addMany(toAdd.map((p) => p.slug))} className="btn btn-primary min-h-11 px-4 disabled:opacity-60">
+          {toAdd.length ? `Add ${toAdd.length === products.length ? "set" : "remaining items"} · ${money(total)}` : "Set is in your bag"}
+        </button>
+        {items.length > 0 && <Link href="/checkout" onClick={onDone} className="btn btn-secondary min-h-11 px-4">Go to checkout</Link>}
+      </div>
+    </section>
   );
 }

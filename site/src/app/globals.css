@@ -136,6 +136,16 @@
 }
 
 @layer components {
+  /* Range still life: every edge dissolves into the hero wash, so the photo
+     reads as part of the scene rather than a pasted rectangle */
+  .scene-fade {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent),
+      linear-gradient(180deg, transparent, #000 14%, #000 82%, transparent);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent),
+      linear-gradient(180deg, transparent, #000 14%, #000 82%, transparent);
+    mask-composite: intersect;
+  }
   /* Bodoni Moda at regular weight: high contrast, set tight, optically sized */
   .display {
     font-family: var(--font-display);

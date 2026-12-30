@@ -2,6 +2,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
+  // Self-contained server for the container image (Dockerfile, Cloud Run).
+  output: "standalone",
   // No floating dev badge; errors still surface in the overlay.
   devIndicators: false,
   poweredByHeader: false,

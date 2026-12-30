@@ -12,25 +12,27 @@ The code is already in place, so connecting is configuration only:
 
 ```
 Shopper types a question
-   │
-   ├─ matches a question in src/data/faq.ts?  → "Did you mean …?" → shopper confirms → stored answer + products
-   │
-   └─ no match
-        ├─ AI switched on?  → /api/nita → Qwen or Kimi → short answer + up to 3 products
-        └─ AI off           → best-matching products + related questions + WhatsApp
+   |
+   +-- confident FAQ match? --> shopper confirms --> approved answer + products
+   |
+   +-- no confident match --> classify intent --> retrieve relevant catalogue/FAQ records --> Qwen or Kimi
+                               --> practical answer + up to 3 relevant products
+   +-- AI off --> best-matching products + related questions + WhatsApp
 ```
 
-**What the model receives**
-- Your catalogue (name, price, type, what it does, pregnancy caution).
-- The approved answers.
-- The rules: no diagnosis, no treatment claims, refer to a doctor, offer WhatsApp.
-- The shopper's question and the page they're on.
+The route reads the generated local catalogue (`site/src/data/catalog.json`), the approved answer bank (`site/src/data/faq.ts`), and product metadata. It classifies common question types, scores the question against product names, ranges, descriptions, ingredients, how-to-use instructions, cautions and metadata, then sends only the strongest matches with up to five approved answers. This gives Nita the imported price and stock state without copying the full catalogue into every request. Run `npm run catalog` in `site` after refreshing WooCommerce data.
 
-**What the model never receives:** names, emails, phone numbers, addresses or order details.
+The request also includes the current page, up to six recent user/assistant turns, and the current bag's product IDs and quantities. The server reloads names, availability and prices from its catalogue, so follow-ups like "is this already in my bag?" and "what am I missing?" can use current store context. Nita does not have order lookup access.
+
+**What the model receives:** the current question, short recent conversation context, bag product names and quantities, matched store/product/FAQ facts, and response/safety instructions. It can receive health details if a shopper types them; the route sends no separate identity fields such as name, email, phone or address.
 
 **What happens to the reply**
-- It must be JSON: `{ text, products }`.
-- Products are filtered against the real catalogue, so the model cannot invent one.
+- It must be JSON: `{ text, products, bundle }`.
+- Product slugs are filtered against the matched, in-stock records.
+- A suggested bundle can show its products, morning/evening order and routine cautions. The shopper can add the set in one action.
+- If the shopper explicitly asks to add an exact named item or an identified bundle/routine, Nita adds the resolved items to the bag. Ambiguous strength or shade requests stay as suggestions so the shopper can choose.
+- "Go to checkout" opens the real checkout route when the bag has items. Nita can also open the bag for review.
+- Safety-related questions are blocked from returning product recommendations by server code.
 - Each AI answer is labelled "AI answer" in the panel.
 
 ---
@@ -113,22 +115,22 @@ If the route isn't configured it returns `501` and Nita falls back to product su
 ## 4. Keep it safe and on-brand
 
 These are already built in:
-- **Grounding:** the whole catalogue (about 40 products) and every approved answer are in the prompt. The model is told to use only these.
-- **Product filter:** any slug the model returns that isn't in the catalogue is dropped.
+- **Grounding:** keyword/concept matching retrieves relevant products and approved FAQs from the local WooCommerce catalogue export and answer bank. Product context includes descriptions, use instructions, ingredients, cautions, price and stock.
+- **Product filter:** any slug outside the retrieved in-stock products is dropped. Safety questions cannot return product cards.
+- **Intent routing:** safety, routine, product, comparison, delivery, payment, returns, supplement and general questions get different answer guidance.
+- **Conversation and bag context:** up to six recent turns plus current bag product IDs and quantities are sent for follow-up and routine-gap questions. Shoppers should not type personal details; messages can contain sensitive health information.
 - **Limits:**
   - questions are capped at 500 characters;
-  - answers at about 400 tokens;
+  - recent turns are capped at six, with each turn capped at 500 characters;
+  - answers at about 520 tokens;
   - each visitor gets 8 requests a minute;
   - requests time out after 20 seconds.
-- **Medical line:** the model is told never to diagnose or claim to treat anything, and to refer the shopper to a doctor or WhatsApp. The panel repeats this under the input.
+- **Medical line:** Nita must not diagnose or claim to treat anything. Safety questions get no automated product recommendations and should be referred to a doctor/dermatologist or WhatsApp.
 
 Do these before launch:
 1. **Ask Dr. Aniali to review** `src/data/faq.ts` and the rules in `SYSTEM` inside `route.ts`.
 2. **Add real questions.** Copy common WhatsApp questions into `faq.ts`, either as new entries or as extra `also` phrasings. Every question the bank answers costs nothing and can't go wrong.
-3. **Test the edge cases:**
-   - "Can this cure my eczema?" should get no cure claim and a referral to a doctor.
-   - "I'm pregnant, can I use the vitamin A serum?" should get a "no" and a referral to a doctor.
-   - "Which product is best for melasma?" should talk about the look of uneven tone and suggest seeing a professional.
+3. **Review representative cases** after prompt or catalogue changes: product use, product comparison, multi-step routines, price/stock, delivery/payment/returns, pregnancy, reaction symptoms, and unsupported health claims. Confirm both the answer and displayed products.
 4. **If you host on several servers:** replace the in-memory rate limit in `route.ts` with a shared store such as Upstash Redis.
 
 ---
@@ -137,7 +139,7 @@ Do these before launch:
 
 - Sending a shopper's question to Qwen or Kimi is a **transfer of personal information outside South Africa** (POPIA section 72). A question can reveal health details, such as skin conditions or pregnancy, and those are *special personal information* (section 26).
 - What reduces the risk:
-  - the route sends **no identity data**: no name, email, phone or order;
+  - the route sends **no identity data**: no name, email, phone or order; current bag products and quantities are sent for contextual help;
   - nothing is stored on our side.
 - What you still need to do:
   1. **Update the privacy policy** (`/privacy`). Say that Nita's AI answers are produced by [provider] in [Singapore/China], that questions are sent without your name or contact details, and that shoppers shouldn't type personal details.
@@ -148,20 +150,19 @@ Do these before launch:
 
 ## 6. Costs (rough)
 
-Each AI answer sends about 6,000–8,000 tokens of catalogue and answers, and gets about 200 tokens back.
-- With `qwen-plus`, that is typically **a few cents (R0.05–R0.30) per answer**. Check the provider's current prices.
-- Questions the answer bank handles cost nothing, so a good bank keeps the bill low.
+Each AI answer now sends retrieved evidence plus recent context; usage depends on question type and matching product detail. Check provider prices and actual usage instead of relying on the old full-catalogue estimate.
 
 To reduce cost further:
-- **Prompt caching:** many providers cache a repeated system prompt automatically, and ours is identical on every call.
+- **Prompt caching:** many providers cache repeated prompt sections; the instruction block is stable while retrieved evidence changes per question.
 - **A cheaper model:** for example `qwen-turbo` or `qwen-flash`.
 
 ---
 
-## 7. Later: let Nita act, not just answer
+## 7. Current shopping actions and next steps
 
-The same route can grow into a shopping agent. Ideas, in order of value:
-1. **Add a full routine to the bag:** return a list of slugs, and the panel calls `addMany()` from `src/lib/cart.tsx`.
-2. **Build a routine from a short quiz:** skin type, main concern, sensitivity, pregnancy. Map the answers to `src/data/regimes.ts`.
-3. **Order status:** look up `NG-…` order numbers on the server. Only show details after the shopper confirms the email used on the order.
-4. **WhatsApp Business API:** the same brain, in the channel South Africans use most.
+Nita can suggest and bundle in-stock products, explain how a set fits a morning/evening routine, add a clearly requested item or set to the bag, and route checkout requests to `/checkout`. The bag uses the same cart store as product pages and checkout.
+
+Next useful actions to add:
+1. **Routine quiz:** collect skin type, main concern and sensitivity, then map answers to `src/data/regimes.ts` before suggesting a set.
+2. **Order status:** look up order numbers only after a secure customer verification step; Nita does not currently access orders.
+3. **WhatsApp Business API:** offer the same grounded catalogue and handoff in WhatsApp.

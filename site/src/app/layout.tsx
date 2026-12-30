@@ -27,8 +27,12 @@ const dm = DM_Sans({
   display: "swap",
 });
 
+const PREVIEW = process.env.NEXT_PUBLIC_SITE_PREVIEW === "1";
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
+  // Preview deployments stay out of search results until launch.
+  ...(PREVIEW ? { robots: { index: false, follow: false } } : {}),
   title: {
     default: "Nita Glow | Skincare that fits you. Vivanté skincare in South Africa",
     template: "%s | Nita Glow",
@@ -39,8 +43,10 @@ export const metadata: Metadata = {
     siteName: "Nita Glow",
     locale: "en_ZA",
     type: "website",
-    images: [{ url: "/studio/portraits/owner.webp", width: 2490, height: 1080, alt: BRAND.tagline }],
+    // CONFIRM: AI flat lay (Round 3). Check the labels against the real packs before launch.
+    images: [{ url: "/og/share.jpg", width: 1200, height: 630, alt: "Nita Glow: Vivanté serums and moisturiser with a protea bud" }],
   },
+  twitter: { card: "summary_large_image", images: ["/og/share.jpg"] },
 };
 
 export const viewport: Viewport = {
@@ -75,6 +81,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             ],
           }}
         />
+        {PREVIEW && (
+          <p className="bg-ink px-4 py-2 text-center text-[0.8125rem] text-porcelain">
+            Preview site: prices, delivery and payments are not live yet. To order, WhatsApp us on {SITE.phone}.
+          </p>
+        )}
         <CartProvider>
           <Header />
           <main id="main" className="flex-1">
