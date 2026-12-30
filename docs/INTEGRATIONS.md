@@ -25,6 +25,10 @@ Delivery prices in `site/src/data/site.ts` (`SHIPPING.methods`) are **placeholde
   - `site/src/app/api/payfast/notify/route.ts` checks PayFast's payment notification (ITN). It verifies four things: the signature, the amount, PayFast's validate call, and the order.
 - **Orders are only marked paid by the ITN**, never by the shopper returning to the site.
 
+### Homepage trending items
+
+The home page ranks in-stock products by unit quantity in confirmed, non-demo orders. A valid PayFast ITN that marks an order paid revalidates the home page; the ranking also refreshes on its five-minute cache interval. The current order ledger is file-based and explicitly for development. Before production, move orders to a durable shared database and point this aggregation at that store; container-local files can disappear on deploy or differ between instances. EFT and PayJustNow orders only count after a verified process marks them paid.
+
 ```bash
 PAYFAST_MODE=live              # leave out to use the sandbox
 PAYFAST_MERCHANT_ID=...

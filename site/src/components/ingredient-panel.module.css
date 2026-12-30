@@ -1,0 +1,267 @@
+/*
+ * Nita Glow — Botanical editorial
+ * Scope all changes to this component. Existing host contour/seam handles transitions.
+ * The section remains in document flow; no negative margin, absolute photo or background botanical.
+ */
+.section {
+  --inside-ink: #39041f;
+  --inside-support: #704854;
+  --inside-line: rgba(57, 4, 31, .17);
+  --inside-surface: var(--color-porcelain, #fbf9f5);
+  --inside-wash: rgba(220, 230, 221, .58);
+  --inside-bloom: rgba(239, 227, 209, .24);
+  --inside-gutter: clamp(1.125rem, 4.5vw, 5rem);
+  --inside-arch: 45% 45% 17% 17% / 36% 36% 16% 16%;
+  position: relative;
+  color: var(--inside-ink);
+  background-color: var(--inside-surface);
+  background-image:
+    radial-gradient(ellipse 52% 47% at 28% 50%, var(--inside-wash) 0%, transparent 99%),
+    radial-gradient(ellipse 40% 47% at 78% 50%, var(--inside-bloom) 0%, transparent 99%);
+  padding-block: clamp(2.75rem, 5.1vw, 5.25rem);
+  isolation: isolate;
+}
+.section[data-ingredient-side="right"] {
+  background-image:
+    radial-gradient(ellipse 52% 47% at 72% 50%, var(--inside-wash) 0%, transparent 99%),
+    radial-gradient(ellipse 40% 47% at 22% 50%, var(--inside-bloom) 0%, transparent 99%);
+}
+.section[data-ingredient-panel="precision-citrus"] {
+  --inside-wash: rgba(227, 225, 239, .76);
+}
+.section[data-ingredient-panel="spf-sunflower"] {
+  --inside-wash: rgba(242, 214, 203, .70);
+}
+.section[data-ingredient-panel="eye-lily"] {
+  --inside-wash: rgba(232, 223, 234, .72);
+}
+.section[data-ingredient-panel="fruit-enzymes"],
+.section[data-ingredient-panel="gut-health"] {
+  --inside-wash: rgba(239, 227, 209, .75);
+}
+.section[data-ingredient-panel="jojoba"] {
+  --inside-wash: rgba(243, 231, 214, .82);
+}
+
+.inner {
+  width: min(100%, 86rem);
+  margin-inline: auto;
+  padding-inline: var(--inside-gutter);
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1.19fr) minmax(0, 1fr);
+  align-items: center;
+  column-gap: clamp(2rem, 5.5vw, 5.75rem);
+}
+.figure {
+  margin: 0;
+  min-width: 0;
+}
+.photo {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  border-radius: var(--inside-arch);
+  overflow: hidden;
+  /* Intentional transparent corner crop only. No border or card shadow. */
+  background: transparent;
+}
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+.content {
+  min-width: 0;
+  max-width: 39rem;
+  padding-block: .5rem;
+}
+.heading {
+  margin: 0;
+  font-weight: 400;
+}
+.eyebrow {
+  font-family: var(--font-sans);
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  font-size: .6875rem;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  margin-bottom: clamp(.75rem, 1.2vw, 1.15rem);
+  color: var(--inside-ink);
+}
+.glint {
+  font-size: .9rem;
+  line-height: 1;
+}
+.title {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 3.45vw, 3.7rem);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -.038em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+.description {
+  margin: .9rem 0 0;
+  max-width: 45ch;
+  color: var(--inside-support);
+  font-size: clamp(.9375rem, 1.22vw, 1.0625rem);
+  line-height: 1.6;
+}
+.productGroup {
+  margin-top: clamp(1.25rem, 2.25vw, 1.85rem);
+}
+.productLabel {
+  display: block;
+  font-size: .6875rem;
+  line-height: 1.45;
+  letter-spacing: .115em;
+  text-transform: uppercase;
+  color: var(--inside-support);
+  font-weight: 700;
+}
+.products {
+  margin: .15rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.product {
+  margin: 0;
+  padding: 0;
+}
+.productLink, .current {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: .8rem;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding-block: .45rem;
+  font-size: 1rem;
+  line-height: 1.45;
+  color: var(--inside-ink);
+  font-weight: 700;
+  background: transparent;
+  text-decoration: none;
+}
+.productLink > span {
+  text-decoration: underline;
+  text-underline-offset: .28em;
+  text-decoration-thickness: 1px;
+  text-decoration-color: rgba(57, 4, 31, .36);
+}
+.arrow {
+  flex: none;
+  transition: transform 240ms cubic-bezier(.22, .61, .36, 1);
+}
+@media (hover:hover) {
+  .productLink:hover > span { text-decoration-color: currentColor; }
+  .productLink:hover .arrow { transform: translateX(4px); }
+}
+.productLink:focus-visible, .summary:focus-visible {
+  outline: 2px solid var(--inside-ink);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+.labelDetails {
+  border-top: 1px solid var(--inside-line);
+  border-bottom: 1px solid var(--inside-line);
+  margin-top: .6rem;
+  max-width: 38rem;
+}
+.summary {
+  color: var(--inside-ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  list-style: none;
+  cursor: pointer;
+  gap: 1rem;
+  min-height: 44px;
+  font-size: .875rem;
+  font-weight: 400;
+  padding: .25rem 0;
+  box-sizing: border-box;
+}
+.summary::-webkit-details-marker { display: none; }
+.summary::marker { content: ""; }
+.plus {
+  display: block;
+  position: relative;
+  height: 16px;
+  width: 16px;
+  flex: none;
+}
+.plus::before, .plus::after {
+  content: "";
+  display: block;
+  position: absolute;
+  width: 12px;
+  height: 1px;
+  top: 50%;
+  left: 50%;
+  background: currentColor;
+  transform: translate(-50%, -50%);
+}
+.plus::after { transform: translate(-50%, -50%) rotate(90deg); transition: transform 180ms ease; }
+.labelDetails[open] .plus::after { transform: translate(-50%, -50%) rotate(0deg); }
+.labelContent {
+  padding: .05rem 0 1rem;
+  font-size: .8125rem;
+  line-height: 1.6;
+  color: var(--inside-support);
+  overflow-wrap: anywhere;
+}
+.labelContent p, .labels, .labels dd { margin: 0; }
+.labels { display: grid; gap: .8rem; }
+.labels dt { font-weight: 700; color: var(--inside-ink); }
+.note {
+  max-width: 58ch;
+  margin: .85rem 0 0;
+  font-size: .75rem;
+  line-height: 1.5;
+  color: var(--inside-support);
+}
+
+/* Same family, different density on a product detail page. */
+.section[data-ingredient-layout="detail"] {
+  padding-block: clamp(2.5rem, 4.2vw, 4.4rem);
+}
+.section[data-ingredient-layout="detail"] .inner { width: min(100%, 74rem); }
+.section[data-ingredient-layout="detail"] .title { font-size: clamp(2rem, 3vw, 3.25rem); }
+
+@media (min-width: 768px) {
+  .section[data-ingredient-side="right"] .inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.19fr);
+  }
+  .section[data-ingredient-side="right"] .figure { grid-column: 2; grid-row: 1; }
+  .section[data-ingredient-side="right"] .content { grid-column: 1; grid-row: 1; }
+}
+/* At phone/tablet portrait widths, use one true column and keep the image in the same source order. */
+@media (max-width: 767px) {
+  .section {
+    padding-block: 2.35rem 2.9rem;
+    background-image: radial-gradient(ellipse 80% 29% at 50% 31%, var(--inside-wash) 0%, transparent 98%);
+  }
+  .section[data-ingredient-side="right"] {
+    background-image: radial-gradient(ellipse 80% 29% at 50% 31%, var(--inside-wash) 0%, transparent 98%);
+  }
+  .inner { grid-template-columns: minmax(0, 1fr); gap: 1.7rem; }
+  .figure { width: min(100%, 34rem); margin-inline: auto; }
+  .content { width: 100%; max-width: 34rem; margin-inline: auto; padding-block: 0; }
+  .title { font-size: clamp(2.25rem, 7.6vw, 3.25rem); text-wrap: initial; }
+  .section[data-ingredient-layout="detail"] .title { font-size: clamp(2.125rem, 7vw, 3.125rem); }
+  .description { font-size: .9375rem; }
+  .productGroup { margin-top: 1.15rem; }
+  .note { font-size: .75rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arrow, .plus::after { transition: none; }
+}

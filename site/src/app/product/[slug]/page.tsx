@@ -415,7 +415,7 @@ async function ProductView({ params }: { params: PageProps<"/product/[slug]">["p
 
       {(() => {
         const panel = panelForProduct(p.slug);
-        return panel ? <IngredientPanelSection panel={panel} only={[p.slug]} className="border-t border-ink/[0.08]" /> : null;
+        return panel ? <IngredientPanelSection panel={panel} only={[p.slug]} layout="detail" currentSlug={p.slug} /> : null;
       })()}
 
       {related.length > 0 && (

@@ -13,8 +13,10 @@ import { RANGE_BY_SLUG } from "@/data/ranges";
 import { IngredientPanelSection } from "@/components/ingredient-panel";
 import { PANELS } from "@/lib/ingredients";
 import { FOUNDER, SITE } from "@/data/site";
+import { trendingProducts } from "@/lib/trending-products";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
+export const revalidate = 300;
 
 const pick = (slugs: string[]) => slugs.map(getLiteProduct).filter(Boolean) as LiteProduct[];
 
@@ -195,13 +197,12 @@ function MirrorRitual() {
     <section aria-labelledby="moment" className="contour seam-618 isolate z-0 bg-[#efe5d2] md:min-h-[clamp(30rem,42vw,40rem)]">
       <Image
         src="/studio/human/mirror-ritual.webp"
-        alt="A woman in a towel and robe smiling into a mirror as she applies cream"
-        width={3200}
-        height={1801}
-        sizes="100vw"
-        className="photo-tone block aspect-[390/312] w-full object-cover object-[35%_50%] md:absolute md:inset-0 md:-z-20 md:aspect-auto md:h-full md:object-[50%_45%]"
+        alt="A woman with her eyes closed and a quiet smile, her skin soft and glowing"
+        width={2000}
+        height={3000}
+        sizes="(min-width: 768px) 56vw, 100vw"
+        className="photo-tone md-fade-r block aspect-[390/340] w-full object-cover object-[50%_30%] md:absolute md:inset-y-0 md:left-0 md:-z-20 md:aspect-auto md:h-full md:w-[56%] md:object-[50%_28%]"
       />
-      <span aria-hidden className="absolute inset-0 -z-10 hidden bg-[linear-gradient(90deg,transparent_38%,rgb(233_216_193/0.243)_67%,rgb(234_217_194/0.65)_100%)] md:block" />
       <div className="container-x relative py-7 pb-[calc(var(--contour)+2.25rem)] md:ml-[55%] md:flex md:min-h-[inherit] md:w-[37.5rem] md:max-w-[45%] md:flex-col md:justify-center md:px-6 md:py-16">
         <Kicker>Your daily ritual</Kicker>
         <Display id="moment" a="A moment" b="for yourself." className="mt-3 text-[clamp(2.6rem,11vw,5.4rem)]" />
@@ -218,12 +219,12 @@ function CleanseRitual() {
   return (
     <section aria-labelledby="cleanse" className="contour seam-382 z-[1] overflow-x-clip bg-[linear-gradient(120deg,#efe5d2,#f8f3e9_68%,#fbf9f5)] md:grid md:grid-cols-[61.8%_1fr]">
       <Image
-        src="/studio/human/profile-day.webp"
-        alt="Side profile of a woman with damp, swept-back hair and clear skin"
-        width={1782}
-        height={2048}
+        src="/studio/human/fresh-start.webp"
+        alt="Profiles of a young woman and an older woman with clear, calm skin, looking the same way"
+        width={3200}
+        height={2133}
         sizes="(min-width: 768px) 62vw, 100vw"
-        className="photo-tone md-fade-r md-arc-r block h-[20rem] w-full rounded-[0_0_28%_12%/0_0_13%_7%] object-cover object-[50%_44%] md:h-full md:min-h-[clamp(40rem,71vw,64rem)] md:object-[50%_43%]"
+        className="photo-tone md-fade-r md-arc-r block h-[20rem] w-full rounded-[0_0_28%_12%/0_0_13%_7%] object-cover object-[30%_40%] md:h-full md:min-h-[clamp(40rem,71vw,64rem)] md:object-[28%_40%]"
       />
       <div className="container-x py-9 pb-[calc(var(--contour)+3rem)] md:flex md:flex-col md:justify-center md:pl-[clamp(2rem,6.4vw,5.75rem)] md:pr-[clamp(1.5rem,4vw,4rem)] md:py-24">
         <Kicker>Find your cleanser</Kicker>
@@ -367,11 +368,26 @@ function Founder() {
   );
 }
 
-export default function Home() {
+export default async function Home() {
+  const trending = await trendingProducts(4);
   return (
     <>
       <Hero />
       <Directory />
+
+      <section aria-labelledby="trending" className="container-x pb-[calc(var(--contour)+2.25rem)] pt-7 md:pb-[calc(var(--contour)+3.5rem)] md:pt-12">
+        <SectionHead id="trending" a="Trending" b="items." href="/shop" cta="Shop all" />
+        {trending.length ? (
+          <>
+            <p className="mt-2 text-sm text-ink-soft">Most purchased, based on confirmed orders.</p>
+            <div className="mt-6"><Shelf products={trending} /></div>
+          </>
+        ) : (
+          <div className="mt-5 rounded-tile border border-ink/10 bg-paper px-5 py-4 text-sm text-ink-soft">
+            <p>Customer favourites will appear here as confirmed sales are recorded.</p>
+          </div>
+        )}
+      </section>
 
       <section aria-labelledby="essentials" className="pb-[calc(var(--contour)+2.5rem)] pt-8 md:pb-[calc(var(--contour)+4.5rem)] md:pt-16">
         <div className="container-x">
@@ -400,7 +416,7 @@ export default function Home() {
       </section>
 
       <Sunlight />
-      <IngredientPanelSection panel={PANELS["spf-sunflower"]} only={["tinted-spf-honey"]} />
+      <IngredientPanelSection panel={PANELS["spf-sunflower"]} only={["tinted-spf-honey"]} side="right" />
 
       <section aria-labelledby="vitality" className="pb-[calc(var(--contour)+2.5rem)] pt-9 md:pb-[calc(var(--contour)+4.5rem)] md:pt-16">
         <div className="container-x">

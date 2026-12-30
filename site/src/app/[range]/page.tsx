@@ -109,7 +109,6 @@ async function RangeView({ params }: { params: PageProps<"/[range]">["params"] }
           panel={PANELS[RANGE_PANEL[slug]!]}
           // One representative per shared formula (all SPF shades list the same extract).
           only={slug === "vivante-tinted-spf" ? ["tinted-spf-honey"] : products.map((p) => p.slug)}
-          className="border-t border-ink/[0.08]"
         />
       )}
 

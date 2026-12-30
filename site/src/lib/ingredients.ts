@@ -15,6 +15,8 @@ import { getProduct } from "@/lib/catalog";
 
 export type IngredientPanel = {
   id: string;
+  /** Short editorial headline. */
+  title: string;
   image: string;
   /** Describes only what is in the photo. */
   alt: string;
@@ -31,6 +33,7 @@ export type IngredientPanel = {
 export const PANELS = {
   "refining-cleanse": {
     id: "refining-cleanse",
+    title: "Aloe vera & chamomile",
     image: "/studio/editorial/ingredient-refining-cleanse.webp",
     alt: "A cut aloe vera leaf, chamomile flowers, witch hazel leaves and tea tree leaves on pale sage stone.",
     plants: "Aloe vera and chamomile flower, with witch hazel and tea tree leaf oil",
@@ -39,6 +42,7 @@ export const PANELS = {
   },
   "precision-citrus": {
     id: "precision-citrus",
+    title: "Citrus & lemongrass",
     image: "/studio/editorial/ingredient-precision-citrus.webp",
     alt: "Half a pink grapefruit, an orange segment and two stalks of lemongrass on pale lavender stone.",
     plants: "Orange oil, grapefruit and lemongrass",
@@ -47,6 +51,7 @@ export const PANELS = {
   },
   "spf-sunflower": {
     id: "spf-sunflower",
+    title: "Sunflower sprout extract",
     image: "/studio/editorial/ingredient-spf-sunflower.webp",
     alt: "Fresh sunflower sprouts in a small white dish, with a few loose sprouts and seed husks.",
     plants: "Sunflower sprout extract",
@@ -56,6 +61,7 @@ export const PANELS = {
   },
   "eye-lily": {
     id: "eye-lily",
+    title: "Madonna lily flower",
     image: "/studio/editorial/ingredient-eye-lily.webp",
     alt: "A white Madonna lily stem with two open flowers and a bud on pale mauve stone.",
     plants: "Madonna lily flower extract",
@@ -64,6 +70,7 @@ export const PANELS = {
   },
   "fruit-enzymes": {
     id: "fruit-enzymes",
+    title: "Papaya & pineapple",
     image: "/studio/editorial/ingredient-fruit-enzymes.webp",
     alt: "A slice of ripe papaya with seeds and a wedge of pineapple on pale sand stone.",
     plants: "Papaya and pineapple extract",
@@ -72,6 +79,7 @@ export const PANELS = {
   },
   jojoba: {
     id: "jojoba",
+    title: "Jojoba",
     image: "/studio/editorial/ingredient-jojoba.webp",
     alt: "Jojoba seeds, a jojoba branch with grey-green leaves and a small glass dish of golden oil.",
     plants: "Jojoba oil",
@@ -80,6 +88,7 @@ export const PANELS = {
   },
   "gut-health": {
     id: "gut-health",
+    title: "Turmeric, ginger & botanicals",
     image: "/studio/editorial/ingredient-gut-health.webp",
     alt: "Fresh ginger root, a cut turmeric root, a sprig of peppermint, a sprig of thyme and black peppercorns on sand stone.",
     plants: "Curcumin (from turmeric), ginger root, peppermint leaf, thyme and black pepper",

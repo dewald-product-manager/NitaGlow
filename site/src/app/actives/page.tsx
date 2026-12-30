@@ -117,8 +117,8 @@ export default function ActivesPage() {
         );
       })}
 
-      <IngredientPanelSection panel={PANELS["fruit-enzymes"]} className="border-t border-line" />
-      <IngredientPanelSection panel={PANELS.jojoba} only={["radiance-illuminating-night-cream", "intensive-resurfacing-lotion", "precision-vitamin-a-3-serum"]} className="border-t border-line" />
+      <IngredientPanelSection panel={PANELS["fruit-enzymes"]} />
+      <IngredientPanelSection panel={PANELS.jojoba} only={["radiance-illuminating-night-cream", "intensive-resurfacing-lotion", "precision-vitamin-a-3-serum"]} side="right" />
 
       <section className="border-t border-line bg-ink text-white">
         <div className="container-x flex flex-col items-start gap-6 py-14 md:flex-row md:items-center md:justify-between">
