@@ -16,7 +16,6 @@ import { FOUNDER, SITE } from "@/data/site";
 import { trendingProducts } from "@/lib/trending-products";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
-export const revalidate = 300;
 
 const pick = (slugs: string[]) => slugs.map(getLiteProduct).filter(Boolean) as LiteProduct[];
 
