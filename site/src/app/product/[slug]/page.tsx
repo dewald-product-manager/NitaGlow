@@ -1,4 +1,6 @@
 import { InstalmentNote } from "@/components/instalment-note";
+import { IngredientPanelSection } from "@/components/ingredient-panel";
+import { panelForProduct } from "@/lib/ingredients";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -410,6 +412,11 @@ async function ProductView({ params }: { params: PageProps<"/product/[slug]">["p
           )}
         </div>
       </div>
+
+      {(() => {
+        const panel = panelForProduct(p.slug);
+        return panel ? <IngredientPanelSection panel={panel} only={[p.slug]} className="border-t border-ink/[0.08]" /> : null;
+      })()}
 
       {related.length > 0 && (
         <section aria-labelledby="related-heading" className="border-t border-ink/[0.08]">

@@ -9,7 +9,9 @@ Brand palette: plum `#39041F` · peach `#FBD4B7` · porcelain `#FBF8F2` · sand 
 
 ---
 
-## 1. Ingredient photographs (new): bring the botanicals back, truthfully
+## 1. Ingredient photographs: delivered in Round 6 and on the site
+
+All seven photos are live in "What's inside" panels: home (cleanser, SPF and serum features), the Purify, Precision, Tinted SPF, Radiance, Intensive, Sublime, Resilience and Transform range pages, every matching product page, and the Actives page. Captions quote each label from the product data, so a panel only appears where the label lists the plant. **Still needed: Vivanté's confirmation of the table below before launch.** The reference below stays for that check and for any reshoot.
 
 ### What the products actually contain
 
@@ -140,7 +142,7 @@ right third empty.
 
 ---
 
-## 2. Mirror photo and nine carousel portraits: a real upscale
+## 2. Mirror photo and nine carousel portraits: delivered in Round 6 (neural upscale, faces unchanged). A Topaz or Krea pass, or the camera originals, would still add more detail
 
 **Files** (in `site/public/studio/human/`): `mirror-ritual.webp` (1672 × 941) and `hero-home-cleansers.webp`, `hero-home-precision.webp`, `hero-home-purify.webp`, `hero-home-radiance.webp`, `hero-home-resilience.webp`, `hero-home-sublime.webp`, `hero-home-tinted-spf.webp`, `hero-home-transform.webp`, `hero-home-intensive.webp` (625 × 625 each)
 

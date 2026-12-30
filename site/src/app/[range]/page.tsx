@@ -10,6 +10,8 @@ import { HERO_EDGE, RANGE_ART, RANGE_LIGHT, RANGE_PLATE } from "@/lib/studio";
 import { CategoryHero } from "@/components/category-hero";
 import { ArrowIcon } from "@/components/icons";
 import { ShopBrowser } from "../shop/shop-browser";
+import { IngredientPanelSection } from "@/components/ingredient-panel";
+import { PANELS, RANGE_PANEL } from "@/lib/ingredients";
 import { BrowserFallback } from "../shop/browser-fallback";
 
 // The packs that stand in each category scene: one of each format where possible.
@@ -101,6 +103,15 @@ async function RangeView({ params }: { params: PageProps<"/[range]">["params"] }
           <ShopBrowser products={products} searchIndex={SEARCH_INDEX} heading={`${title} products`} />
         </Suspense>
       </div>
+
+      {RANGE_PANEL[slug] && (
+        <IngredientPanelSection
+          panel={PANELS[RANGE_PANEL[slug]!]}
+          // One representative per shared formula (all SPF shades list the same extract).
+          only={slug === "vivante-tinted-spf" ? ["tinted-spf-honey"] : products.map((p) => p.slug)}
+          className="border-t border-ink/[0.08]"
+        />
+      )}
 
       <section className="border-t border-ink/[0.08]">
         <div className="container-x flex flex-wrap items-center justify-between gap-6 py-10">

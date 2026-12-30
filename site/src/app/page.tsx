@@ -10,6 +10,8 @@ import { getLiteProduct, type LiteProduct } from "@/lib/catalog-lite";
 import { assetsOf, PORTRAIT_EDGE, PRODUCT_TYPES, RANGE_ART, RANGE_LIGHT, RANGE_PLATE, studioOf, typeHref } from "@/lib/studio";
 import { money } from "@/lib/money";
 import { RANGE_BY_SLUG } from "@/data/ranges";
+import { IngredientPanelSection } from "@/components/ingredient-panel";
+import { PANELS } from "@/lib/ingredients";
 import { FOUNDER, SITE } from "@/data/site";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
@@ -194,8 +196,8 @@ function MirrorRitual() {
       <Image
         src="/studio/human/mirror-ritual.webp"
         alt="A woman in a towel and robe smiling into a mirror as she applies cream"
-        width={1672}
-        height={941}
+        width={3200}
+        height={1801}
         sizes="100vw"
         className="photo-tone block aspect-[390/312] w-full object-cover object-[35%_50%] md:absolute md:inset-0 md:-z-20 md:aspect-auto md:h-full md:object-[50%_45%]"
       />
@@ -380,6 +382,7 @@ export default function Home() {
 
       <MirrorRitual />
       <CleanseRitual />
+      <IngredientPanelSection panel={PANELS["refining-cleanse"]} />
 
       <section aria-labelledby="ranges" className="pt-6 md:pt-10">
         <div className="container-x mb-2">
@@ -397,6 +400,7 @@ export default function Home() {
       </section>
 
       <Sunlight />
+      <IngredientPanelSection panel={PANELS["spf-sunflower"]} only={["tinted-spf-honey"]} />
 
       <section aria-labelledby="vitality" className="pb-[calc(var(--contour)+2.5rem)] pt-9 md:pb-[calc(var(--contour)+4.5rem)] md:pt-16">
         <div className="container-x">
@@ -408,6 +412,7 @@ export default function Home() {
       </section>
 
       <SerumEditorial />
+      <IngredientPanelSection panel={PANELS["precision-citrus"]} only={["precision-hyaluronic-acid-serum"]} className="pb-[calc(var(--contour)+2.5rem)] md:pb-[calc(var(--contour)+4rem)]" />
 
       <Founder />
 

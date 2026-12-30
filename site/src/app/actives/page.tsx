@@ -5,6 +5,8 @@ import { ProductCard } from "@/components/product-card";
 import { JsonLd } from "@/components/json-ld";
 import { getProduct, type Product } from "@/lib/catalog";
 import { ACTIVES } from "@/data/actives";
+import { IngredientPanelSection } from "@/components/ingredient-panel";
+import { PANELS } from "@/lib/ingredients";
 import { SITE } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -114,6 +116,9 @@ export default function ActivesPage() {
           </section>
         );
       })}
+
+      <IngredientPanelSection panel={PANELS["fruit-enzymes"]} className="border-t border-line" />
+      <IngredientPanelSection panel={PANELS.jojoba} only={["radiance-illuminating-night-cream", "intensive-resurfacing-lotion", "precision-vitamin-a-3-serum"]} className="border-t border-line" />
 
       <section className="border-t border-line bg-ink text-white">
         <div className="container-x flex flex-col items-start gap-6 py-14 md:flex-row md:items-center md:justify-between">
