@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import type { PickupPoint } from "@/lib/orders";
 import { PinIcon } from "./icons";
 
@@ -8,9 +8,6 @@ type Locker = { code: string; name: string; address: string };
 
 const PARGO_TOKEN = process.env.NEXT_PUBLIC_PARGO_MAP_TOKEN ?? "";
 const PARGO_ORIGIN = "https://map.pargo.co.za";
-
-let lockersPromise: Promise<Locker[]> | null = null;
-const loadLockers = () => (lockersPromise ??= fetch("/api/pudo/lockers").then((r) => (r.ok ? r.json() : []), () => []));
 
 /**
  * Choose a Pudo locker or a Pargo pickup point at checkout.
@@ -61,22 +58,40 @@ export function PickupPicker({
 }
 
 function PudoList({ near, onChange }: { near: string; onChange: (p: PickupPoint) => void }) {
-  const [all, setAll] = useState<Locker[] | null>(null);
+  const [available, setAvailable] = useState<boolean | null>(null);
+  const [hits, setHits] = useState<Locker[]>([]);
+  const [loading, setLoading] = useState(false);
   const [q, setQ] = useState(near);
   useEffect(() => {
-    let live = true;
-    loadLockers().then((l) => live && setAll(l));
+    const query = q.trim();
+    if (query.length < 2) {
+      setHits([]);
+      setLoading(false);
+      return;
+    }
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => {
+      setLoading(true);
+      fetch(`/api/pudo/lockers?q=${encodeURIComponent(query)}`, { signal: controller.signal })
+        .then(async (response) => response.ok ? response.json() as Promise<{ available: boolean; lockers: Locker[] }> : { available: false, lockers: [] })
+        .then((result) => {
+          setAvailable(result.available);
+          setHits(result.lockers);
+        })
+        .catch(() => {
+          if (!controller.signal.aborted) setHits([]);
+        })
+        .finally(() => {
+          if (!controller.signal.aborted) setLoading(false);
+        });
+    }, 220);
     return () => {
-      live = false;
+      window.clearTimeout(timer);
+      controller.abort();
     };
-  }, []);
-  const hits = useMemo(() => {
-    const t = q.trim().toLowerCase();
-    if (!all || t.length < 2) return [];
-    return all.filter((l) => `${l.name} ${l.address}`.toLowerCase().includes(t)).slice(0, 6);
-  }, [all, q]);
+  }, [q]);
 
-  if (!all || all.length === 0) return null;
+  if (available === false) return null;
   return (
     <div className="mb-4">
       <label htmlFor="pudo-search" className="mb-1.5 block text-sm font-medium">Find a locker near you</label>
@@ -96,6 +111,8 @@ function PudoList({ near, onChange }: { near: string; onChange: (p: PickupPoint)
           ))}
         </ul>
       )}
+      {loading && <p className="mt-2 text-xs text-muted" role="status">Looking for nearby lockers…</p>}
+      {!loading && available && q.trim().length >= 2 && hits.length === 0 && <p className="mt-2 text-xs text-muted">No nearby lockers found for that search.</p>}
       <p className="mt-3 text-xs text-muted">Can&apos;t find it? Type the locker name below.</p>
     </div>
   );

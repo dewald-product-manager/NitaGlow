@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import { cacheLife, cacheTag } from "next/cache";
 import Image, { getImageProps } from "next/image";
 import Link from "next/link";
+import { Suspense } from "react";
 import { ProductCard } from "@/components/product-card";
 import { Seam } from "@/components/seam";
 import { CarouselNav, SnapCarousel, Tabs } from "@/components/snap-tabs";
@@ -16,7 +18,6 @@ import { FOUNDER, SITE } from "@/data/site";
 import { trendingProducts } from "@/lib/trending-products";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
-export const revalidate = 300;
 
 const pick = (slugs: string[]) => slugs.map(getLiteProduct).filter(Boolean) as LiteProduct[];
 
@@ -171,6 +172,38 @@ function Shelf({ products }: { products: LiteProduct[] }) {
         </li>
       ))}
     </ul>
+  );
+}
+
+async function TrendingSection() {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("trending-products");
+  const trending = await trendingProducts(4);
+  return (
+    <section aria-labelledby="trending" className="container-x pb-[calc(var(--contour)+2.25rem)] pt-7 md:pb-[calc(var(--contour)+3.5rem)] md:pt-12">
+      <SectionHead id="trending" a="Trending" b="items." href="/shop" cta="Shop all" />
+      {trending.length ? (
+        <>
+          <p className="mt-2 text-sm text-ink-soft">Most purchased, based on confirmed orders.</p>
+          <div className="mt-6"><Shelf products={trending} /></div>
+        </>
+      ) : (
+        <div className="mt-5 rounded-tile border border-ink/10 bg-paper px-5 py-4 text-sm text-ink-soft">
+          <p>Customer favourites will appear here as confirmed sales are recorded.</p>
+        </div>
+      )}
+    </section>
+  );
+}
+
+function TrendingFallback() {
+  return (
+    <section aria-labelledby="trending" className="container-x pb-[calc(var(--contour)+2.25rem)] pt-7 md:pb-[calc(var(--contour)+3.5rem)] md:pt-12">
+      <SectionHead id="trending" a="Trending" b="items." href="/shop" cta="Shop all" />
+      <div aria-hidden className="mt-5 h-16 animate-pulse rounded-tile bg-mist motion-reduce:animate-none" />
+      <span className="sr-only">Loading customer favourites</span>
+    </section>
   );
 }
 
@@ -368,26 +401,12 @@ function Founder() {
   );
 }
 
-export default async function Home() {
-  const trending = await trendingProducts(4);
+export default function Home() {
   return (
     <>
       <Hero />
       <Directory />
-
-      <section aria-labelledby="trending" className="container-x pb-[calc(var(--contour)+2.25rem)] pt-7 md:pb-[calc(var(--contour)+3.5rem)] md:pt-12">
-        <SectionHead id="trending" a="Trending" b="items." href="/shop" cta="Shop all" />
-        {trending.length ? (
-          <>
-            <p className="mt-2 text-sm text-ink-soft">Most purchased, based on confirmed orders.</p>
-            <div className="mt-6"><Shelf products={trending} /></div>
-          </>
-        ) : (
-          <div className="mt-5 rounded-tile border border-ink/10 bg-paper px-5 py-4 text-sm text-ink-soft">
-            <p>Customer favourites will appear here as confirmed sales are recorded.</p>
-          </div>
-        )}
-      </section>
+      <Suspense fallback={<TrendingFallback />}><TrendingSection /></Suspense>
 
       <section aria-labelledby="essentials" className="pb-[calc(var(--contour)+2.5rem)] pt-8 md:pb-[calc(var(--contour)+4.5rem)] md:pt-16">
         <div className="container-x">

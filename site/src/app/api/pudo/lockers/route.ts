@@ -36,6 +36,11 @@ async function lockers(): Promise<Locker[]> {
   }
 }
 
-export async function GET() {
-  return Response.json(await lockers());
+export async function GET(request: Request) {
+  if (!process.env.PUDO_API_KEY) return Response.json({ available: false, lockers: [] });
+  const query = new URL(request.url).searchParams.get("q")?.trim().toLowerCase().slice(0, 80) ?? "";
+  const matches = query.length < 2
+    ? []
+    : (await lockers()).filter((locker) => `${locker.name} ${locker.address}`.toLowerCase().includes(query)).slice(0, 8);
+  return Response.json({ available: true, lockers: matches }, { headers: { "Cache-Control": "private, max-age=60" } });
 }

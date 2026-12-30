@@ -1,28 +1,33 @@
 import type { Metadata, Viewport } from "next";
-import { Bodoni_Moda, DM_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import { CartProvider } from "@/lib/cart";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
-import { CartDrawer } from "@/components/cart-drawer";
-import { GlobalSheets } from "@/components/global-sheets";
+import { CartDrawerLoader } from "@/components/cart-drawer-loader";
+import { GlobalSheetsLoader } from "@/components/global-sheets-loader";
 import { RevealObserver } from "@/components/reveal";
 import { TabBar } from "@/components/tab-bar";
-import { NitaAssistant } from "@/components/nita-assistant";
+import { NitaAssistantLoader } from "@/components/nita-assistant-loader";
 import { CheckoutFooter, HideInCheckout } from "@/components/checkout-chrome";
 import { JsonLd } from "@/components/json-ld";
 import { BRAND, SITE } from "@/data/site";
 import "./globals.css";
 import "./studio-shapes.css";
 
-const bodoni = Bodoni_Moda({
-  subsets: ["latin"],
+const bodoni = localFont({
+  src: [
+    { path: "./fonts/BodoniModa_400Regular.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/BodoniModa_400Regular_Italic.woff2", weight: "400", style: "italic" },
+  ],
   variable: "--font-bodoni",
-  style: ["normal", "italic"],
   display: "swap",
 });
 
-const dm = DM_Sans({
-  subsets: ["latin"],
+const dm = localFont({
+  src: [
+    { path: "./fonts/DMSans_400Regular.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/DMSans_700Bold.woff2", weight: "700", style: "normal" },
+  ],
   variable: "--font-dm",
   display: "swap",
 });
@@ -94,10 +99,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <HideInCheckout replacement={<CheckoutFooter />}>
             <Footer />
           </HideInCheckout>
-          <CartDrawer />
-          <GlobalSheets />
+          <CartDrawerLoader />
+          <GlobalSheetsLoader />
           <TabBar />
-          <NitaAssistant />
+          <NitaAssistantLoader />
           <RevealObserver />
         </CartProvider>
       </body>

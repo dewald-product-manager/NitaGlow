@@ -6,9 +6,9 @@ const CarouselContext = createContext<{ active: number; total: number; go: (i: n
 import { ArrowIcon, BackIcon } from "./icons";
 
 /**
- * Tabs whose panels are rendered on the server and only shown or hidden here,
- * so every product is in the HTML for search engines and no fetch is needed.
- * Arrow keys move between tabs (WAI-ARIA tabs pattern).
+ * Keep the tab controls and panel relationships stable, but mount only the
+ * active shelf. This avoids hydrating product actions and image wrappers for
+ * several offscreen shelves at once. Arrow keys follow the WAI-ARIA tabs pattern.
  */
 export function Tabs({ labels, panels, label, className = "" }: { labels: string[]; panels: ReactNode[]; label: string; className?: string }) {
   const [active, setActive] = useState(0);
@@ -48,7 +48,7 @@ export function Tabs({ labels, panels, label, className = "" }: { labels: string
       </div>
       {panels.map((p, i) => (
         <div key={i} id={`${id}-p${i}`} role="tabpanel" aria-labelledby={`${id}-t${i}`} hidden={active !== i} className="pt-6">
-          {p}
+          {active === i ? p : null}
         </div>
       ))}
     </div>

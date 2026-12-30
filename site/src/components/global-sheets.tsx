@@ -14,7 +14,7 @@ import { useRecentlyViewed, useRecentSearches } from "@/lib/local-list";
 import { money } from "@/lib/money";
 import { concernFor, score } from "@/lib/search";
 import { assetsOf, cardNote, famClass, PRODUCT_TYPES, RANGE_ART, RANGE_ICON, studioOf, typeHref } from "@/lib/studio";
-import { closeSheet, dismissToast, useSheet, useToast } from "@/lib/ui-store";
+import { closeSheet, useSheet } from "@/lib/ui-store";
 import { ArrowIcon, CloseIcon, SearchIcon, WhatsAppIcon } from "./icons";
 import { Sheet } from "./sheet";
 import { SaveButton } from "./product-actions";
@@ -33,7 +33,6 @@ export function GlobalSheets() {
       <Sheet open={sheet.kind === "quick"} onClose={closeSheet} label="Quick look" variant="center" title={<span className="text-sm font-bold">Quick look</span>}>
         {sheet.kind === "quick" && <QuickLook slug={sheet.slug} />}
       </Sheet>
-      <Toaster />
     </>
   );
 }
@@ -420,27 +419,3 @@ function QuickLook({ slug: initial }: { slug: string }) {
 
 /* ── Toast ──────────────────────────────────────────────────────────── */
 
-function Toaster() {
-  const toast = useToast();
-  return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-[calc(4.75rem+env(safe-area-inset-bottom,0px))] z-[60] flex justify-center px-4 lg:bottom-6" aria-live="polite" role="status">
-      {toast && (
-        <div key={toast.id} className="toast-in pointer-events-auto flex w-full max-w-sm items-center gap-3 rounded-full bg-ink py-2 pl-5 pr-2 text-sm text-porcelain shadow-[0_18px_40px_-16px_rgba(57,4,31,0.6)]">
-          <span className="flex-1 font-bold">{toast.text}</span>
-          {toast.action && (
-            <button
-              type="button"
-              className="min-h-10 rounded-full bg-porcelain px-4 font-bold text-ink"
-              onClick={() => {
-                toast.action?.run();
-                dismissToast();
-              }}
-            >
-              {toast.action.label}
-            </button>
-          )}
-        </div>
-      )}
-    </div>
-  );
-}

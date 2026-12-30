@@ -26,17 +26,20 @@ for await (const src of walk(PUBLIC)) {
   // Faces get a little more quality; everything else stays light.
   const quality = rel.startsWith("studio/human/") || rel.startsWith("studio/portraits/") ? 88 : rel.startsWith("studio/range-packs/") ? 86 : 76;
   const srcTime = (await stat(src)).mtimeMs;
-  for (const w of WIDTHS) {
+  const checks = await Promise.all(WIDTHS.map(async (w) => {
     const out = join(OUT, `${base}-${w}.webp`);
     const fresh = await stat(out).then((s) => s.mtimeMs >= srcTime, () => false);
-    if (!fresh) jobs.push({ src, out, w, quality });
-  }
+    return fresh ? null : { src, out, w, quality };
+  }));
+  for (const job of checks) if (job) jobs.push(job);
 }
 
 let done = 0;
+let nextJob = 0;
 const t0 = performance.now();
 async function worker() {
-  for (let j; (j = jobs.shift()); ) {
+  while (nextJob < jobs.length) {
+    const j = jobs[nextJob++];
     await mkdir(dirname(j.out), { recursive: true });
     await sharp(j.src).resize({ width: j.w, withoutEnlargement: true }).webp({ quality: j.quality, alphaQuality: 90, effort: 4 }).toFile(j.out);
     if (++done % 250 === 0) console.log(`${done} written`);

@@ -1,4 +1,4 @@
-import { revalidatePath } from "next/cache";
+import { revalidateTag } from "next/cache";
 import { payfastConfig, payfastSignature } from "@/lib/payfast";
 import { getOrder, updateOrder } from "@/lib/orders";
 
@@ -34,7 +34,7 @@ export async function POST(request: Request) {
     status,
     payfast: { paymentId: data.pf_payment_id, status: data.payment_status, amountGross: data.amount_gross, updatedAt: new Date().toISOString() },
   }));
-  if (updated?.status === "paid" || order.status === "paid") revalidatePath("/");
+  if (updated?.status === "paid" || order.status === "paid") revalidateTag("trending-products", { expire: 0 });
   // TODO: send the paid-order email and notify the dispatch team.
   return new Response("OK");
 }

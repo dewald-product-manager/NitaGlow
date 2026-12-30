@@ -62,26 +62,28 @@ function NitaMark({ className = "" }: { className?: string }) {
  * get products with Add to bag. With NEXT_PUBLIC_NITA_AI=1 and a Qwen or Kimi
  * key on the server (/api/nita), unmatched questions get an AI answer.
  */
-export function NitaAssistant() {
+export function NitaAssistant({ initialOpen = false, showLauncher = true, onReady }: { initialOpen?: boolean; showLauncher?: boolean; onReady?: () => void } = {}) {
   const pathname = usePathname();
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(initialOpen);
   const fab = useRef<HTMLButtonElement>(null);
 
   // The intro plays after a 1.1s delay, so a returning visitor's button is made static before it starts.
   useEffect(() => {
+    if (!showLauncher) return;
     try {
       if (sessionStorage.getItem(SEEN)) fab.current?.removeAttribute("data-intro");
       else sessionStorage.setItem(SEEN, "1");
     } catch {
       /* private mode: just play it */
     }
-  }, []);
+  }, [showLauncher]);
+  useEffect(() => { onReady?.(); }, [onReady]);
 
   if (pathname.startsWith("/checkout")) return null;
 
   return (
     <>
-      <button
+      {showLauncher && <button
         type="button"
         aria-haspopup="dialog"
         aria-expanded={open}
@@ -97,7 +99,7 @@ export function NitaAssistant() {
         <span className="nita-orb grid size-14 place-items-center rounded-full bg-[radial-gradient(at_32%_24%,#5a1438,#39041f_70%)] shadow-[0_0.875rem_1.75rem_-0.75rem_rgb(57_4_31/0.6),0_0_0_1px_rgb(251_248_242/0.5),inset_0_1px_0_rgb(255_255_255/0.12)] transition-transform duration-200 active:scale-[0.94] lg:size-[3.75rem] [@media(hover:hover)]:group-hover:scale-105">
           <NitaMark className="w-[1.9rem] translate-x-[0.06rem] lg:w-[2.05rem]" />
         </span>
-      </button>
+      </button>}
 
       <Sheet
         open={open}
