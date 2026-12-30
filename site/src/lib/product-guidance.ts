@@ -91,7 +91,7 @@ export function pricePer10ml(p: Product): number | undefined {
   const m = p.size?.match(/(\d+(?:[.,]\d+)?)\s*ml/i);
   if (!m) return;
   const ml = Number(m[1].replace(",", "."));
-  if (!ml || ml === 10) return;
+  if (!ml) return;
   return Math.round((p.price / ml) * 10);
 }
 

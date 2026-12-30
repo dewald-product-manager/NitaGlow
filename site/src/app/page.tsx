@@ -62,7 +62,7 @@ function Display({ id, a, b, className = "" }: { id?: string; a: string; b: stri
 function Hero() {
   const {
     props: { srcSet, ...rest },
-  } = getImageProps({ alt: "", src: "/studio/portraits/owner-screen.webp", width: 1760, height: 763, sizes: "100vw", quality: 75, fetchPriority: "high" });
+  } = getImageProps({ alt: "", src: "/studio/portraits/owner-screen.webp", width: 3840, height: 1665, sizes: "100vw", quality: 75, fetchPriority: "high" });
   return (
     <section className="relative isolate overflow-hidden bg-[linear-gradient(175deg,#c8e6d9_34%,#e4f2df_66%,#f4f5e5)] md:bg-[#cce8dd]">
       <picture>

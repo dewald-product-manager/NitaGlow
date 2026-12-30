@@ -11,6 +11,20 @@ import { LITE_PRODUCTS, getLiteProduct, shortName } from "@/lib/catalog-lite";
 import { useCart } from "@/lib/cart";
 import { money } from "@/lib/money";
 import { CONFIDENT, matchFaqs, productScore } from "@/lib/nita-match";
+import {
+  MATRIX_ACTIONS,
+  MATRIX_CONCERNS,
+  MATRIX_FOCI,
+  MATRIX_PATH_COUNT,
+  MATRIX_SKIN_TYPES,
+  MATRIX_STYLES,
+  matrixQuestion,
+  suggestNita,
+  type MatrixAction,
+  type MatrixStyle,
+  type NitaSuggestion,
+} from "@/lib/nita-suggest";
+import { clearNitaLearning, learnSuggestionSelection, preferredMatrixAction, rememberMatrixAction } from "@/lib/nita-learning";
 import { concernFor } from "@/lib/search";
 import { planRoutine } from "@/lib/routine-plan";
 import { assetsOf } from "@/lib/studio";
@@ -138,7 +152,7 @@ type Msg =
   | { id: number; from: "nita"; kind: "confirm"; faq: Faq; others: Faq[]; asked: string; settled?: "yes" | "no" }
   | { id: number; from: "nita"; kind: "answer"; faq: Faq }
   | { id: number; from: "nita"; kind: "shop"; text: string; slugs: string[]; related: Faq[]; concern?: string; asked: string }
-  | { id: number; from: "nita"; kind: "text"; text: string; slugs?: string[]; bundle?: string[] };
+  | { id: number; from: "nita"; kind: "text"; text: string; slugs?: string[]; bundle?: string[]; followUps?: string[] };
 
 type NewMsg = Msg extends infer M ? (M extends Msg ? Omit<M, "id"> : never) : never;
 
@@ -149,6 +163,16 @@ function NitaPanel({ pathname, onDone }: { pathname: string; onDone: () => void 
   const router = useRouter();
   const cart = useCart();
   const [q, setQ] = useState("");
+  const [activeSuggestion, setActiveSuggestion] = useState(-1);
+  const [matrixSkin, setMatrixSkin] = useState(MATRIX_SKIN_TYPES[0]);
+  const [matrixConcern, setMatrixConcern] = useState(MATRIX_CONCERNS[0].label);
+  const [matrixFocus, setMatrixFocus] = useState(MATRIX_FOCI[0].id);
+  const [matrixPairFocus, setMatrixPairFocus] = useState("any");
+  const [matrixAction, setMatrixAction] = useState<MatrixAction>("routine");
+  // The saved default action is read when the builder first opens (localStorage is client-only).
+  const matrixPrimed = useRef(false);
+  const [matrixStyle, setMatrixStyle] = useState<MatrixStyle>("balanced");
+  const [learningRevision, setLearningRevision] = useState(0);
   const [thread, setThread] = useState<Msg[]>([]);
   const [busy, setBusy] = useState(false);
   const nextId = useRef(1);
@@ -157,7 +181,11 @@ function NitaPanel({ pathname, onDone }: { pathname: string; onDone: () => void 
   const wa = (text: string) => `${SITE.whatsapp}?text=${encodeURIComponent(text)}`;
 
   // Typeahead: likely questions while typing. Choosing one counts as confirming it.
-  const suggestions = useMemo(() => (q.trim().length >= 3 ? matchFaqs(q, 3).filter((m) => m.score >= 0.34) : []), [q]);
+  const suggestions = useMemo(() => suggestNita(q, 6), [q, learningRevision]);
+  const suggestionListId = "nita-suggestions";
+  const selectedFocus = MATRIX_FOCI.find((focus) => focus.id === matrixFocus) ?? MATRIX_FOCI[0];
+  const selectedPairFocus = MATRIX_FOCI.find((focus) => focus.id === matrixPairFocus);
+  const matrixPrompt = matrixQuestion(matrixSkin, matrixConcern, selectedFocus, matrixAction, selectedPairFocus, matrixStyle);
 
   useEffect(() => {
     loadIndex();
@@ -183,32 +211,34 @@ function NitaPanel({ pathname, onDone }: { pathname: string; onDone: () => void 
       .map((r) => r.slug);
     const related = matchFaqs(text, 3).filter((m) => m.score >= 0.3).map((m) => m.faq);
     const concern = concernFor(text)?.id;
+    let aiUnavailable = AI;
 
     if (AI) {
       try {
         const context = thread.flatMap<{ role: "user" | "assistant"; content: string }>((m) => {
           if (m.from === "you") return [{ role: "user" as const, content: m.text }];
           if (m.kind === "answer") return [{ role: "assistant" as const, content: m.faq.a }];
-          if (m.kind === "text") return [{ role: "assistant" as const, content: `${m.text}${m.slugs?.length ? ` Products: ${m.slugs.join(", ")}.` : ""}${m.bundle?.length ? ` Suggested set: ${m.bundle.join(", ")}.` : ""}` }];
+          if (m.kind === "text") return [{ role: "assistant" as const, content: `${m.slugs?.length ? `Products: ${m.slugs.join(", ")}. ` : ""}${m.bundle?.length ? `Suggested set: ${m.bundle.join(", ")}. ` : ""}${m.text}` }];
           if (m.kind === "shop") return [{ role: "assistant" as const, content: `${m.text}${m.slugs.length ? ` Products: ${m.slugs.join(", ")}.` : ""}` }];
           return [];
         }).slice(-6);
         const bag = cart.items.map((item) => ({ slug: item.slug, qty: item.qty }));
         const res = await fetch("/api/nita", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: text, page: pathname, context, bag }) });
         if (res.ok) {
-          const data = (await res.json()) as { text: string; products: string[]; bundle?: string[]; action?: "add_bundle" | null };
+          const data = (await res.json()) as { text: string; products: string[]; bundle?: string[]; followUps?: string[]; action?: "add_bundle" | null };
           if (data.text) {
+            aiUnavailable = false;
             const bundle = Array.isArray(data.bundle) ? data.bundle : [];
             if (data.action === "add_bundle" && bundle.length) {
               const already = new Set(cart.items.map((item) => item.slug));
               const toAdd = bundle.filter((slug) => !already.has(slug));
-              push({ from: "nita", kind: "text", text: toAdd.length ? `${data.text} Added ${toAdd.length === 1 ? "the item" : `${toAdd.length} items`} to your bag.` : `${data.text} Those items are already in your bag.`, slugs: data.products, bundle });
+              push({ from: "nita", kind: "text", text: toAdd.length ? `${data.text} Added ${toAdd.length === 1 ? "the item" : `${toAdd.length} items`} to your bag.` : `${data.text} Those items are already in your bag.`, slugs: data.products, bundle, followUps: data.followUps });
               if (toAdd.length) {
                 onDone();
                 cart.addMany(toAdd);
               }
             } else {
-              push({ from: "nita", kind: "text", text: data.text, slugs: data.products, bundle });
+              push({ from: "nita", kind: "text", text: data.text, slugs: data.products, bundle, followUps: data.followUps });
             }
             setBusy(false);
             return;
@@ -234,8 +264,8 @@ function NitaPanel({ pathname, onDone }: { pathname: string; onDone: () => void 
     }
     push(
       slugs.length
-        ? { from: "nita", kind: "shop", text: "Here's what I'd look at first:", slugs, related, concern, asked: text }
-        : { from: "nita", kind: "shop", text: "I don't have an answer for that one yet. Our team can help on WhatsApp, or try one of these:", slugs: [], related: related.length ? related : POPULAR.slice(0, 3).map((id) => FAQ_BY_ID.get(id)!), concern, asked: text },
+        ? { from: "nita", kind: "shop", text: aiUnavailable ? "I couldn't load a full answer just now, but these are the closest in-stock matches I found:" : "Here's what I'd look at first:", slugs, related, concern, asked: text }
+        : { from: "nita", kind: "shop", text: aiUnavailable ? "I couldn't load a full answer just now, and I don't have a confident catalogue match. Try naming the product or concern, or ask our team on WhatsApp." : "I can't verify that from our catalogue yet. Our team can help on WhatsApp, or try one of these:", slugs: [], related: related.length ? related : POPULAR.slice(0, 3).map((id) => FAQ_BY_ID.get(id)!), concern, asked: text },
     );
     setBusy(false);
   };
@@ -259,19 +289,72 @@ function NitaPanel({ pathname, onDone }: { pathname: string; onDone: () => void 
       router.push("/cart");
       return;
     }
+    if (/^(?:thanks?(?:,? that(?:'s| is) (?:all|it))?|thank you(?:,? that's all)?|cheers|all good|no thanks|that's it|that is all|i'm done|goodbye|bye)[.! ]*$/i.test(t)) {
+      push({ from: "nita", kind: "text", text: /\b(?:bye|goodbye)\b/i.test(t) ? "Bye for now." : "You're welcome." });
+      return;
+    }
     if (directBagRequest(t)) {
       void shop(t);
       return;
     }
     const [top, ...rest] = matchFaqs(t, 3);
-    if (top && top.score >= CONFIDENT) push({ from: "nita", kind: "confirm", faq: top.faq, others: rest.filter((m) => m.score >= 0.4).map((m) => m.faq), asked: t });
+    if (top && top.score >= 0.82) open(top.faq);
+    else if (top && top.score >= CONFIDENT) push({ from: "nita", kind: "confirm", faq: top.faq, others: rest.filter((m) => m.score >= 0.4).map((m) => m.faq), asked: t });
     else void shop(t);
   };
 
   const pick = (faq: Faq) => {
     setQ("");
+    setActiveSuggestion(-1);
     push({ from: "you", text: faq.q });
     open(faq);
+  };
+
+  const chooseSuggestion = (suggestion: NitaSuggestion) => {
+    learnSuggestionSelection(q, suggestion.id);
+    setLearningRevision((revision) => revision + 1);
+    if (suggestion.faq) pick(suggestion.faq);
+    else ask(suggestion.query);
+    setActiveSuggestion(-1);
+  };
+
+  const onQuestionKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "ArrowDown" && suggestions.length) {
+      e.preventDefault();
+      setActiveSuggestion((index) => (index + 1) % suggestions.length);
+    } else if (e.key === "ArrowUp" && suggestions.length) {
+      e.preventDefault();
+      setActiveSuggestion((index) => (index <= 0 ? suggestions.length - 1 : index - 1));
+    } else if (e.key === "Enter" && activeSuggestion >= 0 && suggestions[activeSuggestion]) {
+      e.preventDefault();
+      chooseSuggestion(suggestions[activeSuggestion]);
+    } else if (e.key === "Escape") {
+      setActiveSuggestion(-1);
+    }
+  };
+
+  const runMatrixPath = () => {
+    rememberMatrixAction(matrixAction);
+    if (matrixAction === "checkout") {
+      if (cart.count > 0) {
+        onDone();
+        router.push("/checkout");
+      } else ask(matrixPrompt);
+      return;
+    }
+    if (matrixAction === "open" && selectedFocus.kind === "product" && selectedFocus.slug) {
+      onDone();
+      router.push(`/product/${selectedFocus.slug}`);
+      return;
+    }
+    if (matrixAction === "add" && selectedFocus.kind === "product" && selectedFocus.slug) {
+      push({ from: "you", text: matrixPrompt });
+      push({ from: "nita", kind: "text", text: `Added ${selectedFocus.label} to your bag. You can review it or continue to checkout.`, bundle: [selectedFocus.slug] });
+      onDone();
+      cart.addMany([selectedFocus.slug]);
+      return;
+    }
+    ask(matrixPrompt);
   };
 
   const onSubmit = (e: FormEvent) => {
@@ -282,6 +365,75 @@ function NitaPanel({ pathname, onDone }: { pathname: string; onDone: () => void 
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-4">
       <Bubble>{g.text}</Bubble>
+
+      <details
+        className="group rounded-tile border border-ink/10 bg-paper"
+        onToggle={(e) => {
+          if (e.currentTarget.open && !matrixPrimed.current) {
+            matrixPrimed.current = true;
+            setMatrixAction(preferredMatrixAction());
+          }
+        }}
+      >
+        <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 [&::-webkit-details-marker]:hidden">
+          <span>
+            <span className="block text-sm font-bold">Explore the question matrix</span>
+            <span className="mt-0.5 block text-xs text-ink-soft">Build a question or take a product action</span>
+          </span>
+          <span className="shrink-0 rounded-full bg-[#f4e7da] px-2.5 py-1 text-[0.6875rem] font-bold text-ink">{MATRIX_PATH_COUNT.toLocaleString()} paths</span>
+        </summary>
+        <div className="grid gap-3 border-t border-ink/10 px-4 pb-4 pt-3">
+          <p className="text-xs leading-relaxed text-ink-soft">Mix your skin profile with a focus and a goal. Nita builds the question from current ingredient, routine and product records.</p>
+          <div className="grid gap-2 sm:grid-cols-2">
+            <label className="grid gap-1 text-xs font-semibold">Skin type
+              <select value={matrixSkin} onChange={(e) => setMatrixSkin(e.target.value)} className="field min-h-11 w-full text-sm" aria-label="Matrix skin type">
+                {MATRIX_SKIN_TYPES.map((skin) => <option key={skin}>{skin}</option>)}
+              </select>
+            </label>
+            <label className="grid gap-1 text-xs font-semibold">Main concern
+              <select value={matrixConcern} onChange={(e) => setMatrixConcern(e.target.value)} className="field min-h-11 w-full text-sm" aria-label="Matrix skin concern">
+                {MATRIX_CONCERNS.map((concern) => <option key={concern.id}>{concern.label}</option>)}
+              </select>
+            </label>
+            <label className="grid gap-1 text-xs font-semibold">Ingredient or product
+              <select value={matrixFocus} onChange={(e) => { setMatrixFocus(e.target.value); if (e.target.value === matrixPairFocus) setMatrixPairFocus("any"); }} className="field min-h-11 w-full text-sm" aria-label="Matrix ingredient or product">
+                <optgroup label="General and product types">{MATRIX_FOCI.filter((focus) => focus.kind === "any" || focus.kind === "category").map((focus) => <option key={focus.id} value={focus.id}>{focus.label}</option>)}</optgroup>
+                <optgroup label="Ingredients">{MATRIX_FOCI.filter((focus) => focus.kind === "ingredient").map((focus) => <option key={focus.id} value={focus.id}>{focus.label}</option>)}</optgroup>
+                <optgroup label="In-stock products">{MATRIX_FOCI.filter((focus) => focus.kind === "product").map((focus) => <option key={focus.id} value={focus.id}>{focus.label}</option>)}</optgroup>
+              </select>
+            </label>
+            <label className="grid gap-1 text-xs font-semibold">What do you want to do?
+              <select value={matrixAction} onChange={(e) => setMatrixAction(e.target.value as MatrixAction)} className="field min-h-11 w-full text-sm" aria-label="Matrix action">
+                {MATRIX_ACTIONS.map((action) => <option key={action.id} value={action.id}>{action.label}</option>)}
+              </select>
+            </label>
+            <label className="grid gap-1 text-xs font-semibold">Answer style
+              <select value={matrixStyle} onChange={(e) => setMatrixStyle(e.target.value as MatrixStyle)} className="field min-h-11 w-full text-sm" aria-label="Matrix answer style">
+                {MATRIX_STYLES.map((style) => <option key={style.id} value={style.id}>{style.label}</option>)}
+              </select>
+            </label>
+            {matrixAction === "pair" && (
+              <label className="grid gap-1 text-xs font-semibold sm:col-span-2">Pair it with
+                <select value={matrixPairFocus} onChange={(e) => setMatrixPairFocus(e.target.value)} className="field min-h-11 w-full text-sm" aria-label="Second ingredient or product for pairing">
+                  <option value="any">Other ingredients or products</option>
+                  {MATRIX_FOCI.filter((focus) => focus.kind !== "any" && focus.id !== matrixFocus).map((focus) => <option key={focus.id} value={focus.id}>{focus.label}</option>)}
+                </select>
+              </label>
+            )}
+          </div>
+          <div className="grid gap-2 rounded-[0.875rem] bg-[#f7f1e8] p-3">
+            <p className="text-xs leading-relaxed text-ink">{matrixPrompt}</p>
+            <button type="button" onClick={runMatrixPath} disabled={busy} className="btn btn-primary min-h-11 w-full justify-center px-4 text-sm disabled:opacity-50">
+              {matrixAction === "add" && selectedFocus.kind === "product" ? "Add selected product" : matrixAction === "open" && selectedFocus.kind === "product" ? "View selected product" : matrixAction === "checkout" ? "Continue to checkout" : matrixAction === "add" ? "Find a product to add" : matrixAction === "open" ? "Ask Nita to find it" : "Ask Nita"}
+            </button>
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-ink/10 pt-3">
+            <p className="max-w-[18rem] text-[0.6875rem] leading-snug text-ink-soft">Selections personalize vocabulary and matrix defaults on this device. Full questions aren’t saved.</p>
+            <button type="button" onClick={() => { clearNitaLearning(); setMatrixAction("routine"); setLearningRevision((revision) => revision + 1); }} className="link text-xs">Reset learning</button>
+          </div>
+          {(matrixAction === "add" || matrixAction === "open") && selectedFocus.kind !== "product" && <p className="text-[0.6875rem] leading-snug text-ink-soft">Choose an exact in-stock product to add or open it directly. For an ingredient or product type, Nita will find options first.</p>}
+        </div>
+      </details>
 
       {cart.count > 0 && (
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-tile border border-ink/10 bg-paper px-3.5 py-3 text-sm">
@@ -396,6 +548,14 @@ function NitaPanel({ pathname, onDone }: { pathname: string; onDone: () => void 
               <Bubble>{m.text}</Bubble>
               {m.slugs && m.slugs.length > 0 && <ProductRow slugs={m.slugs} />}
               {m.bundle && m.bundle.length > 0 && <BundlePanel slugs={m.bundle} onDone={onDone} />}
+              {m.followUps && m.followUps.length > 0 && (
+                <div className="grid gap-1.5">
+                  <p className="text-xs font-bold text-ink-soft">Try one of these</p>
+                  <div className="flex flex-wrap gap-2">
+                    {m.followUps.map((followUp) => <button key={followUp} type="button" onClick={() => ask(followUp)} disabled={busy} className="chip min-h-10 px-3.5 text-left text-[0.8125rem] disabled:opacity-50">{followUp}</button>)}
+                  </div>
+                </div>
+              )}
               <p className="text-[0.6875rem] text-muted">AI answer. Check product cautions, and ask a doctor about any skin condition.</p>
             </div>
           );
@@ -406,19 +566,19 @@ function NitaPanel({ pathname, onDone }: { pathname: string; onDone: () => void 
 
       <form onSubmit={onSubmit} className="sticky bottom-0 -mx-5 -mb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] grid gap-2 bg-porcelain px-5 pb-[calc(1rem+env(safe-area-inset-bottom,0px))] pt-3 shadow-[0_-1rem_1rem_-0.5rem_var(--color-porcelain),0_2rem_0_0_var(--color-porcelain)]">
         {suggestions.length > 0 && (
-          <div className="grid gap-1.5" role="listbox" aria-label="Did you mean">
-            <p className="text-xs font-bold text-ink-soft">Did you mean</p>
+          <div id={suggestionListId} className="grid gap-1.5" role="listbox" aria-label="Suggested questions and answers">
+            <p className="text-xs font-bold text-ink-soft">Suggested for you</p>
             {suggestions.map((s) => (
-              <button key={s.faq.id} type="button" role="option" aria-selected={false} onClick={() => pick(s.faq)} className="flex min-h-10 items-center justify-between gap-3 rounded-[0.875rem] border border-ink/10 bg-paper px-3.5 py-2 text-left text-[0.8125rem] active:bg-[#f3ebdd] [@media(hover:hover)]:hover:border-ink/25">
-                {s.faq.q}
+              <div key={s.id} id={`nita-option-${s.id}`} role="option" aria-selected={suggestions[activeSuggestion]?.id === s.id} onMouseDown={(e) => e.preventDefault()} onClick={() => chooseSuggestion(s)} className="flex min-h-10 cursor-pointer items-center justify-between gap-3 rounded-[0.875rem] border border-ink/10 bg-paper px-3.5 py-2 text-left text-[0.8125rem] active:bg-[#f3ebdd] [@media(hover:hover)]:hover:border-ink/25">
+                <span>{s.label}</span>
                 <ArrowIcon width={14} height={14} className="shrink-0 text-ink-soft" />
-              </button>
+              </div>
             ))}
           </div>
         )}
         <label htmlFor="nita-q" className="sr-only">Ask Nita about a product, ingredient, your skin or your order</label>
         <div className="flex gap-2">
-          <input id="nita-q" value={q} onChange={(e) => setQ(e.target.value)} enterKeyHint="send" autoComplete="off" placeholder="e.g. can I use retinol with vitamin C?" className="field min-w-0 flex-1" maxLength={300} />
+          <input id="nita-q" role="combobox" aria-autocomplete="list" aria-expanded={suggestions.length > 0} aria-controls={suggestionListId} aria-activedescendant={activeSuggestion >= 0 ? `nita-option-${suggestions[activeSuggestion]?.id}` : undefined} value={q} onChange={(e) => { setQ(e.target.value); setActiveSuggestion(-1); }} onKeyDown={onQuestionKeyDown} enterKeyHint="send" autoComplete="off" placeholder="Search an ingredient, concern or product…" className="field min-w-0 flex-1" maxLength={500} />
           <button type="submit" disabled={!q.trim() || busy} className="btn btn-primary shrink-0 px-5 disabled:opacity-40">Ask</button>
         </div>
         <p className="text-[0.6875rem] leading-snug text-ink-soft">Nita is a shopping guide, not a medical service. For a skin condition, pregnancy or a reaction, speak to a doctor.</p>

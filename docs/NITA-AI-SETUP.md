@@ -2,6 +2,12 @@
 
 Nita already works without AI. She matches questions to the answer bank, asks "Did you mean…?", and suggests products with Add to bag. Connecting a language model adds one thing: an answer for questions the bank doesn't cover. That answer is grounded in your catalogue and approved answers.
 
+The composer also provides predictive suggestions as the shopper types. Its question paths are composed from approved FAQs, ingredient guidance, the live product catalogue, and the concern/skin-type combinations represented in the routine data. This gives broad discovery coverage without treating every generated wording as a separately reviewed answer: FAQ suggestions open their approved response, while generated questions go through normal intent classification and retrieval. Arrow keys, Enter and Escape work in the combobox; suggestions also remain clickable.
+
+The interactive question matrix combines skin type, concern, ingredient/product focus, intent and answer style. It counts the combinations from the data currently available, including a second focus for pairing questions. It generates 100,000+ paths. Its 11 actions include routine guidance, usage, cycles, combinations, comparisons, value, product discovery, add to bag, product-page navigation and checkout. Exact in-stock product selections can be added or opened directly; broader choices are sent to Nita to resolve first.
+
+Nita adapts locally from selected typeahead questions and matrix actions. It remembers short, non-sensitive vocabulary cues and the shopper's most-used matrix action on that device, then uses them to rank suggestions and choose a useful matrix default. It does not save complete questions or train/change the shared model or source code. The shopper can reset these local preferences in the matrix.
+
 The code is already in place, so connecting is configuration only:
 - `site/src/app/api/nita/route.ts`: the server route that calls the model.
 - `site/src/components/nita-assistant.tsx`: the panel that calls the route.
@@ -13,7 +19,8 @@ The code is already in place, so connecting is configuration only:
 ```
 Shopper types a question
    |
-   +-- confident FAQ match? --> shopper confirms --> approved answer + products
+   +-- exact/high-confidence FAQ match? --> approved answer + products
+   +-- uncertain FAQ match? --> shopper confirms the likely question
    |
    +-- no confident match --> classify intent --> retrieve relevant catalogue/FAQ records --> Qwen or Kimi
                                --> practical answer + up to 3 relevant products
@@ -32,6 +39,9 @@ The request also includes the current page, up to six recent user/assistant turn
 - A suggested bundle can show its products, morning/evening order and routine cautions. The shopper can add the set in one action.
 - If the shopper explicitly asks to add an exact named item or an identified bundle/routine, Nita adds the resolved items to the bag. Ambiguous strength or shade requests stay as suggestions so the shopper can choose.
 - "Go to checkout" opens the real checkout route when the bag has items. Nita can also open the bag for review.
+- The answer may include up to three contextual follow-up chips. Choosing one continues the same conversation with recent turns intact.
+- If the AI service is unavailable, Nita says she could not load the full answer and falls back to catalogue matches or WhatsApp instead of presenting the fallback as an AI answer.
+- Short thanks and goodbye messages close naturally without another AI request.
 - Safety-related questions are blocked from returning product recommendations by server code.
 - Each AI answer is labelled "AI answer" in the panel.
 
@@ -108,7 +118,7 @@ You should see:
 - up to three products;
 - the "AI answer" label.
 
-If the route isn't configured it returns `501` and Nita falls back to product suggestions. Shoppers never see an error.
+If the route isn't configured or the model is unavailable, the endpoint returns an error status and Nita says she could not load the full answer before offering catalogue matches or WhatsApp.
 
 ---
 
@@ -116,6 +126,10 @@ If the route isn't configured it returns `501` and Nita falls back to product su
 
 These are already built in:
 - **Grounding:** keyword/concept matching retrieves relevant products and approved FAQs from the local WooCommerce catalogue export and answer bank. Product context includes descriptions, use instructions, ingredients, cautions, price and stock.
+- **Predictive discovery:** the client composes question suggestions across FAQs, actives, concerns, skin types, product categories, cycles and value queries. It ranks a small visible set rather than sending a huge question list to the model.
+- **Interactive matrix:** a data-counted 100k+ combination builder spans skin type, concern, product/ingredient focus, pairing focus, answer style and 11 question or shopping actions. Product additions and navigation require an exact in-stock product selection; broader requests are resolved through normal retrieval.
+- **Local adaptation:** selected question vocabulary and matrix action use update suggestion ranking and matrix defaults on the current device. Full prompts are not stored; shoppers can reset the local data.
+- **Value comparisons:** relevant products with comparable ml sizes include their price per 10 ml. The answer is told to explain the unit-price limit and avoid treating different strengths or formulas as equivalent.
 - **Product filter:** any slug outside the retrieved in-stock products is dropped. Safety questions cannot return product cards.
 - **Intent routing:** safety, routine, product, comparison, delivery, payment, returns, supplement and general questions get different answer guidance.
 - **Conversation and bag context:** up to six recent turns plus current bag product IDs and quantities are sent for follow-up and routine-gap questions. Shoppers should not type personal details; messages can contain sensitive health information.

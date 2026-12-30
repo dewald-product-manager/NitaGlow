@@ -94,7 +94,7 @@ export function Header() {
           </div>
 
           {/* Centre: wordmark */}
-          <Logo className="h-[1.85rem] sm:h-8 lg:h-[2.35rem]" />
+          <Logo className="h-11 lg:h-[3.4rem]" />
 
           {/* Right */}
           <div className="flex items-center justify-end gap-0.5">
