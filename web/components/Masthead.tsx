@@ -45,7 +45,7 @@ function Photo({ photo }: { photo: MastheadPhoto }) {
       <img
         src={file()}
         srcSet={`${file(small)} ${p.small}w, ${file()} ${p.w}w`}
-        sizes={`(max-width: 860px) 100vw, ${across}px`}
+        sizes={`(max-width: 860px) calc(100vw - 40px), ${across}px`}
         width={p.w}
         height={p.h}
         alt={p.alt}

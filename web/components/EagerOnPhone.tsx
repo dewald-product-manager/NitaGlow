@@ -2,15 +2,34 @@
 
 import { useEffect } from 'react';
 
-/**
- * Pictures inside a swipe row that start off to the side are never "near the screen" to the browser, so lazy loading
- * leaves them blank until the card arrives. On phones this loads the pictures that match the selector straight away,
- * and paints each together with its card rather than a moment after it.
- */
+/** Warm images as a swipe row approaches them, without downloading the entire row at once. */
 export function EagerOnPhone({ selector }: { selector: string }) {
   useEffect(() => {
     if (!window.matchMedia('(max-width: 860px)').matches) return;
-    document.querySelectorAll<HTMLImageElement>(selector).forEach((img) => { img.decoding = 'sync'; img.loading = 'eager'; });
+    const images = Array.from(document.querySelectorAll<HTMLImageElement>(selector));
+    if (!('IntersectionObserver' in window)) return;
+
+    const observers = new Map<Element, IntersectionObserver>();
+    for (const img of images) {
+      const row = img.closest('[data-deck]');
+      if (!row) continue;
+      let observer = observers.get(row);
+      if (!observer) {
+        observer = new IntersectionObserver((entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            const image = entry.target as HTMLImageElement;
+            image.loading = 'eager';
+            image.decoding = 'async';
+            observer?.unobserve(image);
+          }
+        }, { root: row, rootMargin: '0px 100% 0px 100%' });
+        observers.set(row, observer);
+      }
+      observer.observe(img);
+    }
+
+    return () => observers.forEach((observer) => observer.disconnect());
   }, [selector]);
   return null;
 }

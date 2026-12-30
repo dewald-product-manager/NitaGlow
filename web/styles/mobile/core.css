@@ -92,7 +92,7 @@
   html body [data-deck]::-webkit-scrollbar { display: none; }
   html body [data-deck][data-deck][data-deck][data-deck] > [data-deck-flat] { display: contents !important; }
   html body [data-deck][data-deck][data-deck][data-deck] > :not([data-deck-flat]),
-  html body [data-deck][data-deck][data-deck][data-deck] > [data-deck-flat] > * { flex: 0 0 var(--deck-w, calc(100% - 28px)) !important; width: auto !important; min-width: 0 !important; max-width: none !important; margin: 0 !important; scroll-snap-align: start; scroll-snap-stop: always; position: relative; opacity: 1 !important; translate: none !important; transform: none !important; clip-path: none !important; }
+  html body [data-deck][data-deck][data-deck][data-deck] > [data-deck-flat] > * { flex: 0 0 var(--deck-w, calc(100% - 28px)) !important; width: auto !important; min-width: 0 !important; max-width: none !important; margin: 0 !important; scroll-snap-align: start; scroll-snap-stop: normal; position: relative; opacity: 1 !important; translate: none !important; transform: none !important; clip-path: none !important; }
   /* cards off to the side never meet the page's reveal, so inside a deck everything is simply there */
   html body [data-deck][data-deck][data-deck] .reveal { opacity: 1 !important; translate: none !important; transform: none !important; clip-path: none !important; }
   html body [data-deck]:focus-visible { outline: 2px solid #0e0e0e; outline-offset: 4px; border-radius: 12px; }
