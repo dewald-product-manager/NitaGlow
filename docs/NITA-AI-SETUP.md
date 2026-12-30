@@ -160,6 +160,28 @@ Do these before launch:
   2. **Check the provider's data terms.** Prefer a provider that doesn't train on API data and lets you set data retention. Keep a copy of their data processing terms; they are your "operator agreement".
   3. **Make it easy to opt out.** Shoppers can always use WhatsApp instead, and the panel shows that link.
 
+### How Nita learns from shoppers
+
+Nita learns in two ways, both without collecting personal information:
+
+1. **On the shopper's device** (`site/src/lib/nita-learning.ts`). She remembers which suggestion a shopper chose for words they typed, and the "Build a question" action they use most. This stays in their browser. Health terms, emails and long numbers are never stored. "Reset learning" clears it.
+2. **Shared, anonymous counts** (`site/src/lib/nita-insights.ts`, `/api/nita/insights`). The server counts:
+   - which FAQ or suggestion people choose;
+   - Yes / No answers to "Was this helpful?" under each answer;
+   - short, scrubbed versions of questions Nita had no confident answer for. Health questions are counted as "(health question)" and never stored as text. Emails, links and numbers are dropped.
+
+   No IP address, cookie or user ID is recorded. Popular, helpful answers rise in the typeahead for everyone; answers voted down drop out of the boost.
+
+**Reading the report.** Set `NITA_INSIGHTS_KEY` (server only) to a long random value, then:
+
+```sh
+curl -H "x-insights-key: YOUR_KEY" https://your-site/api/nita/insights
+```
+
+It returns `unanswered` (questions to turn into new FAQs in `site/src/data/faq.ts`), `notHelpful` (answers to rewrite) and `mostChosen`. Review it monthly, add or improve FAQs, and redeploy: that is how Nita grows.
+
+**Storage.** Counts live in `site/.data/nita-insights.json` (git-ignored). Cloud Run's disk resets on every deploy, so move this to a database (for example Firestore) before launch if you want to keep the history.
+
 ---
 
 ## 6. Costs (rough)

@@ -51,6 +51,20 @@ export function Wordmark({ className = "", stacked = true }: { className?: strin
   );
 }
 
+/** Just "nita" in the logo lettering (n with its glint, i, t, a): the assistant’s name. */
+export function NitaWord({ className = "", label }: { className?: string; label?: string }) {
+  return (
+    <svg viewBox="-3 -12 286 96" className={className} role={label ? "img" : undefined} aria-label={label} aria-hidden={label ? undefined : true} focusable="false">
+      <path d="M0 7.4 C11.8 5.2 22.1 7.4 27.5 13.1 C30.9 16.7 31.8 21.0 31.8 26.2 L31.8 34.3 C38.5 23.0 48.8 16.0 58.7 16.0 C74.0 16.0 80.3 27.4 80.3 42.1 L80.3 56.8 C80.3 66.7 84.4 73.4 90.5 73.4 C94.1 73.4 97.2 71.0 99.35 67.95 L100 68.25 C96.5 77.2 88.0 81.6 78.4 81.6 C67.9 81.6 61.0 75.4 61.0 65.5 L61.0 43.7 C61.0 31.6 56.1 25.2 48.2 25.2 C38.2 25.2 30.45 35.1 30.45 45.8 L30.45 69.0 C30.45 76.1 32.75 78.0 38.25 78.8 L38.25 80.0 L4.8 80.0 L4.8 78.8 C10.6 78.0 12.4 76.0 12.4 69.0 L12.4 29.5 C12.4 19.6 8.4 11.2 0 8.3 Z" fill="currentColor" fillRule="evenodd" />
+      <path d="M9 34C8.5 40 7 43 4 43.7C7 44.5 8.5 47 9 53C9.6 47 11 44.5 14 43.7C11 43 9.6 40 9 34Z" fill={PEACH} fillRule="evenodd" transform="translate(73.5 -40.8) scale(1.2)" />
+      <path d="M0 16.2 C10.8 14.6 20.6 16.4 25.6 22 C28.7 25.5 29.4 30 29.4 35.1 L29.4 69 C29.4 76.1 31.7 78 37.2 78.8 L37.2 80 L3.8 80 L3.8 78.8 C9.6 78 11.4 76 11.4 69 L11.4 36.5 C11.4 27.7 7.8 20.4 0 17.1 Z" fill="currentColor" transform="translate(105 0)" />
+      <circle cx="125" cy="2.3" r="7.15" fill="currentColor" />
+      <path d="M0 26 C10.4 21.9 18 13.8 21.7 0 L23.7 0 L23.7 21.8 L44.2 21.8 L44.2 25.6 L23.7 25.6 L23.7 58.7 C23.7 67.8 26.9 73.8 33.5 73.8 C38.2 73.8 42.3 71 46 66.6 L47 67.2 C43.4 75.8 36 81.4 26.2 81.4 C13.1 81.4 5.1 74.7 5.1 60.2 L5.1 25.6 L0 25.6 Z" fill="currentColor" transform="translate(145 0)" />
+      <path d="M8.1 34.2 C8.1 23.4 20.2 16 36.1 16 C52.7 16 61.3 23.2 61.3 39.1 L61.3 59 C61.3 68.2 64.3 74 70.1 74 C73.7 74 76.6 71.9 78.7 68.2 L79.8 68.8 C76.5 77.1 69.3 81.6 60.9 81.6 C51.8 81.6 45.9 76 43.8 69.5 C38.2 77.4 28.4 81.6 17.5 81.6 C6.5 81.6 0 75.4 0 66.2 C0 52.8 15.6 45.5 42.9 39.2 L42.9 34.6 C42.9 23.2 38.5 19.6 30.1 19.6 C24.4 19.6 17.6 22.4 17.6 26.4 C17.6 29.4 23 30.2 23 35.7 C23 40.2 19.4 43.5 15.1 43.5 C10.9 43.5 8.1 39.6 8.1 34.2 Z M42.9 43 C24.8 47.5 17.5 54.2 17.5 64.8 C17.5 71.4 21.7 75.3 27.4 75.3 C34.1 75.3 40.9 70.7 42.9 65.7 Z" fill="currentColor" fillRule="evenodd" transform="translate(197 0)" />
+    </svg>
+  );
+}
+
 /** The n monogram with its peach glint. Square, with built-in clear space trimmed to the ink. */
 export function Monogram({ className = "", glint = PEACH }: { className?: string; glint?: string }) {
   return (

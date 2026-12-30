@@ -70,7 +70,7 @@ export const NAV = [
 ];
 
 /*
-  Brand platform (see research/world-class-design-direction.md).
+  Brand platform (see docs/research/world-class-design-direction.md).
   Nita Glow is the house, Vivanté the product brand, Dr. Aniali the authority.
 */
 export const BRAND = {

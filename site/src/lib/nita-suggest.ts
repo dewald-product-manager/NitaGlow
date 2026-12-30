@@ -4,6 +4,7 @@ import { FAQS, type Faq } from "@/data/faq";
 import { LITE_PRODUCTS } from "@/lib/catalog-lite";
 import { matchFaqs, tokens } from "@/lib/nita-match";
 import { learnedSuggestionScores } from "@/lib/nita-learning";
+import { popularBoost } from "@/lib/nita-shared";
 import type { MatrixAction } from "@/lib/nita-suggest-types";
 export type { MatrixAction } from "@/lib/nita-suggest-types";
 
@@ -139,6 +140,6 @@ export function suggestNita(query: string, limit = 6): NitaSuggestion[] {
     const prefix = haystack.startsWith(q) || parts.some((part) => words.some((word) => word.startsWith(part)));
     return { ...item, score: overlap(queryConcepts, concepts) + (prefix ? 0.52 : 0) + (learnedScores.get(item.id) ?? 0) };
   }).filter((item) => item.score >= 0.34);
-  return [...faqMatches, ...ranked].sort((a, b) => b.score - a.score).filter((item, index, all) => all.findIndex((x) => x.id === item.id) === index).slice(0, limit)
+  return [...faqMatches, ...ranked].map((item) => ({ ...item, score: item.score + popularBoost(item.id) })).sort((a, b) => b.score - a.score).filter((item, index, all) => all.findIndex((x) => x.id === item.id) === index).slice(0, limit)
     .map(({ score: _score, ...item }) => item);
 }

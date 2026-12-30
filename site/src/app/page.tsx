@@ -7,7 +7,7 @@ import { CarouselNav, SnapCarousel, Tabs } from "@/components/snap-tabs";
 import { CategoryHero } from "@/components/category-hero";
 import { ArrowIcon } from "@/components/icons";
 import { getLiteProduct, type LiteProduct } from "@/lib/catalog-lite";
-import { assetsOf, PORTRAIT_EDGE, PRODUCT_TYPES, RANGE_ART, RANGE_LIGHT, RANGE_SCENE, RANGE_STILL, studioOf, typeHref } from "@/lib/studio";
+import { assetsOf, PORTRAIT_EDGE, PRODUCT_TYPES, RANGE_ART, RANGE_LIGHT, RANGE_PLATE, studioOf, typeHref } from "@/lib/studio";
 import { money } from "@/lib/money";
 import { RANGE_BY_SLUG } from "@/data/ranges";
 import { FOUNDER, SITE } from "@/data/site";
@@ -170,31 +170,20 @@ function Shelf({ products }: { products: LiteProduct[] }) {
   );
 }
 
-/** A pack standing on its own cast shadow, with its ingredient prop. */
-/**
- * A natural still life: the pack on a soft light, one botanical set back
- * (slightly out of focus) and one in front. On hover the light warms and the
- * pack lifts a little.
- */
+/** One real pack on a soft light. No props: plants would imply ingredients (Round 5). */
 function PackObject({
   product,
-  botanical,
-  back,
   className = "",
   sizes = "260px",
 }: {
   product: LiteProduct;
-  botanical?: string;
-  back?: string;
   className?: string;
   sizes?: string;
 }) {
   return (
     <Link href={`/product/${product.slug}`} className={`pack group relative block shrink-0 ${className}`} aria-label={`${studioOf(product.slug)?.name ?? product.name}, ${money(product.price)}`}>
       <span aria-hidden className="pack-halo" />
-      {back && <Image src={back} alt="" width={640} height={600} sizes="200px" loading="lazy" className="pack-back absolute left-[-22%] top-[4%] w-[68%]" />}
       <Image src={assetsOf(product.slug).campaign} alt="" fill sizes={sizes} loading="lazy" className="pack-lift object-contain" />
-      {botanical && <Image src={botanical} alt="" width={1000} height={667} sizes="200px" loading="lazy" className="pack-front absolute bottom-[9%] right-[-20%] w-[62%]" />}
     </Link>
   );
 }
@@ -242,7 +231,7 @@ function CleanseRitual() {
           <Link href="/vivante-cleansers" className="btn btn-primary">
             Compare cleansers <ArrowIcon width={18} height={18} />
           </Link>
-          <PackObject product={CLEANSER} back="/studio/botanical/sa/aloe-ferox.webp" botanical="/studio/botanical/sa/camomile-flower.webp" className="aspect-[216/245] w-[12.5rem] md:ml-[4%] md:w-[min(78%,21rem)]" sizes="(min-width: 768px) 368px, 200px" />
+          <PackObject product={CLEANSER} className="aspect-[216/245] w-[12.5rem] md:ml-[4%] md:w-[min(78%,21rem)]" sizes="(min-width: 768px) 368px, 200px" />
         </div>
       </div>
     </section>
@@ -257,8 +246,8 @@ function RangeSlide({ slug, products }: { slug: string; products: string[] }) {
       as="h3"
       family={art.family}
       edge={PORTRAIT_EDGE[slug] ?? ["#d9cfc0", "#d9cfc0"]}
-      still={RANGE_STILL[slug]}
-      scene={RANGE_SCENE[slug]}
+      slug={slug}
+      plate={RANGE_PLATE[slug]}
       light={RANGE_LIGHT[slug]}
       portrait={art.homePortrait ?? art.portrait}
       eyebrow="Vivanté skincare"
@@ -288,12 +277,9 @@ function Sunlight() {
             <Link href="/vivante-tinted-spf" className="btn btn-primary">
               Shop all shades <ArrowIcon width={18} height={18} />
             </Link>
-            <Link href="/vivante-tinted-spf" className="link inline-flex min-h-11 items-center text-sm font-bold">
-              Find by name
-            </Link>
           </div>
         </div>
-        <PackObject product={SPF} back="/studio/botanical/spf-camellia.webp" botanical="/studio/botanical/spf-sunflower-sprout.webp" className="aspect-[108/190] w-[8.25rem] md:aspect-[205/330] md:w-[min(42%,18rem)]" sizes="(min-width: 768px) 288px, 132px" />
+        <PackObject product={SPF} className="aspect-[108/190] w-[8.25rem] md:aspect-[205/330] md:w-[min(42%,18rem)]" sizes="(min-width: 768px) 288px, 132px" />
       </div>
     </section>
   );
@@ -321,7 +307,7 @@ function SerumEditorial() {
             View serum · {money(HA.price)} <ArrowIcon width={18} height={18} />
           </Link>
         </div>
-        <PackObject product={HA} back="/studio/botanical/serum-eucalyptus.webp" botanical="/studio/botanical/serum-grapefruit-lemongrass.webp" className="aspect-[164/265] w-[7.75rem] md:aspect-[259/360] md:w-[min(44%,22rem)]" sizes="(min-width: 768px) 352px, 124px" />
+        <PackObject product={HA} className="aspect-[164/265] w-[7.75rem] md:aspect-[259/360] md:w-[min(44%,22rem)]" sizes="(min-width: 768px) 352px, 124px" />
       </div>
     </section>
   );
@@ -342,15 +328,6 @@ function Founder() {
       <span aria-hidden className="leaf-light leaf-right inset-0 -z-10" />
       <div className="container-x grid items-center gap-8 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] md:gap-[clamp(2.5rem,6vw,6rem)] lg:max-w-[76rem]">
         <figure className="reveal relative mx-auto w-[min(78%,19rem)] md:mx-0 md:ml-auto md:w-[min(100%,23rem)]">
-          <Image
-            src="/studio/botanical/sa/rooibos-sprig.webp"
-            alt=""
-            width={400}
-            height={452}
-            loading="lazy"
-            sizes="12rem"
-            className="sway cutout-shadow pointer-events-none absolute -left-[17%] bottom-[-4%] z-[2] w-[44%] [transform:rotate(-18deg)]"
-          />
           <span className="niche-a relative block aspect-[4/5] overflow-hidden bg-[#efe4d3] shadow-[0_2rem_3rem_-1.75rem_rgb(92_58_30/0.35)]">
             <Image
               src={FOUNDER.image}

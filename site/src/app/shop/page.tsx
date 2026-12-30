@@ -7,7 +7,7 @@ import { RANGES } from "@/data/ranges";
 import { SEARCH_INDEX } from "@/lib/search-index";
 import Link from "next/link";
 import { CategoryHero } from "@/components/category-hero";
-import { HERO_EDGE, SHOP_STILL } from "@/lib/studio";
+import { HERO_EDGE } from "@/lib/studio";
 
 const PORTRAIT = "/studio/human/hero-all.webp";
 const HERO_PICKS = ["vivante-hydrating-cleanse", "precision-vitamin-c-20-serum", "sublime-moisture-restoring-cream"];
@@ -28,7 +28,7 @@ export default function ShopPage() {
       <CategoryHero
         family="sand"
         edge={HERO_EDGE[PORTRAIT] ?? ["#e8cab0", "#e8cab0"]}
-        still={SHOP_STILL}
+        slug="shop"
         portrait={PORTRAIT}
         priority
         eyebrow={`Vivanté · ${LITE_PRODUCTS.length} products`}

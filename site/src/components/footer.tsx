@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { BRAND, SITE, VITALITY_DISCLAIMER } from "@/data/site";
 import { ArrowIcon, LockIcon, TruckIcon, WhatsAppIcon } from "./icons";
@@ -43,17 +42,7 @@ const PROMISES = [
 
 export function Footer() {
   return (
-    <footer className="contour seam-618 relative isolate mt-auto overflow-hidden bg-[linear-gradient(160deg,#f3e9d8_0%,#ecdfc8_55%,#e5d5ba_100%)] pt-[calc(var(--contour)+2.5rem)] md:pt-[calc(var(--contour)+4rem)]">
-      {/* A single protea bud, quietly at the edge */}
-      <Image
-        src="/studio/botanical/sa/protea-bud.webp"
-        alt=""
-        width={621}
-        height={621}
-        sizes="(min-width: 768px) 300px, 180px"
-        loading="lazy"
-        className="sway pointer-events-none absolute -right-10 top-[calc(var(--contour)+0.5rem)] -z-10 w-[11rem] [transform:rotate(18deg)] opacity-80 md:-right-6 md:w-[19rem]"
-      />
+    <footer className="relative isolate mt-auto overflow-hidden border-t border-ink/10 bg-[linear-gradient(160deg,#f3e9d8_0%,#ecdfc8_55%,#e5d5ba_100%)] pt-10 md:pt-16">
 
       <div className="container-x">
         {/* Brand + newsletter */}

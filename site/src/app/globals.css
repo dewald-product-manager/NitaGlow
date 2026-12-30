@@ -783,3 +783,51 @@ input[type="search"]::-webkit-search-decoration {
   -webkit-appearance: none;
   appearance: none;
 }
+
+/* Round 5 range stage: real packs on one floor, one light (key upper right, shadow falls left). */
+.pack-stage {
+  --row: 10.5rem;
+}
+@media (min-width: 768px) {
+  .pack-stage {
+    --row: clamp(12.5rem, 17vw, 17.5rem);
+  }
+}
+.pack-plate {
+  opacity: 0.22;
+  -webkit-mask-image: radial-gradient(closest-side, #000 35%, transparent 90%);
+  mask-image: radial-gradient(closest-side, #000 35%, transparent 90%);
+}
+.pack-floor {
+  height: var(--row);
+}
+.pack-img {
+  height: calc(var(--row) * var(--rel, 1));
+  transition: transform 480ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  transform-origin: 50% 100%;
+}
+/* Contact shadow tight at the base, plus a soft diffuse falloff to the left. Never behind the cap. */
+.pack-shadow {
+  position: absolute;
+  bottom: -0.35rem;
+  left: 50%;
+  width: min(9rem, 120%);
+  height: 0.9rem;
+  translate: -58% 0;
+  background:
+    radial-gradient(closest-side, rgb(57 4 31 / 0.34), rgb(57 4 31 / 0.12) 55%, transparent),
+    radial-gradient(50% 50% at 38% 60%, rgb(57 4 31 / 0.1), transparent 70%);
+  filter: blur(1.5px);
+  transition: opacity 480ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.pack-tile:focus-visible {
+  outline: 2px solid var(--color-ink, #39041f);
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .pack-tile:hover .pack-img {
+    transform: translateY(-3px) scale(1.018);
+  }
+  .pack-tile:hover .pack-shadow {
+    opacity: 0.85;
+  }
+}

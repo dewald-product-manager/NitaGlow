@@ -24,7 +24,7 @@ for await (const src of walk(PUBLIC)) {
   const rel = relative(PUBLIC, src).replace(/\\/g, "/");
   const base = rel.slice(0, -extname(rel).length);
   // Faces get a little more quality; everything else stays light.
-  const quality = rel.startsWith("studio/human/") || rel.startsWith("studio/portraits/") ? 88 : 76;
+  const quality = rel.startsWith("studio/human/") || rel.startsWith("studio/portraits/") ? 88 : rel.startsWith("studio/range-packs/") ? 86 : 76;
   const srcTime = (await stat(src)).mtimeMs;
   for (const w of WIDTHS) {
     const out = join(OUT, `${base}-${w}.webp`);

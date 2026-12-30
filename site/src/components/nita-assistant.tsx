@@ -24,6 +24,7 @@ import {
   type MatrixStyle,
   type NitaSuggestion,
 } from "@/lib/nita-suggest";
+import { loadPopularity, sendInsight } from "@/lib/nita-shared";
 import { clearNitaLearning, learnSuggestionSelection, preferredMatrixAction, rememberMatrixAction } from "@/lib/nita-learning";
 import { concernFor } from "@/lib/search";
 import { planRoutine } from "@/lib/routine-plan";
@@ -31,7 +32,7 @@ import { assetsOf } from "@/lib/studio";
 import { showToast } from "@/lib/ui-store";
 import { ArrowIcon, BagIcon, CheckIcon, DropIcon, WhatsAppIcon } from "./icons";
 import { Sheet } from "./sheet";
-import { GLINT_PATH, N_PATH, PEACH } from "./logo";
+import { GLINT_PATH, N_PATH, NitaWord, PEACH } from "./logo";
 
 const SEEN = "nita-intro";
 
@@ -109,7 +110,7 @@ export function NitaAssistant() {
               <NitaMark className="w-[1.4rem]" />
             </span>
             <span className="leading-tight">
-              <span className="display block text-xl">Nita</span>
+              <NitaWord label="Nita" className="block h-[1.45rem] w-auto text-ink" />
               <span className="block text-xs text-ink-soft">Your skincare guide</span>
             </span>
           </span>
@@ -150,7 +151,7 @@ function directBagRequest(text: string) {
 type Msg =
   | { id: number; from: "you"; text: string }
   | { id: number; from: "nita"; kind: "confirm"; faq: Faq; others: Faq[]; asked: string; settled?: "yes" | "no" }
-  | { id: number; from: "nita"; kind: "answer"; faq: Faq }
+  | { id: number; from: "nita"; kind: "answer"; faq: Faq; rated?: "up" | "down" }
   | { id: number; from: "nita"; kind: "shop"; text: string; slugs: string[]; related: Faq[]; concern?: string; asked: string }
   | { id: number; from: "nita"; kind: "text"; text: string; slugs?: string[]; bundle?: string[]; followUps?: string[] };
 
@@ -189,6 +190,8 @@ function NitaPanel({ pathname, onDone }: { pathname: string; onDone: () => void 
 
   useEffect(() => {
     loadIndex();
+    // What other shoppers found useful nudges the suggestion order (anonymous, aggregate).
+    void loadPopularity().then(() => setLearningRevision((revision) => revision + 1));
   }, []);
   useEffect(() => {
     end.current?.scrollIntoView({ behavior: "smooth", block: "end" });
@@ -197,7 +200,14 @@ function NitaPanel({ pathname, onDone }: { pathname: string; onDone: () => void 
   const push = (...m: NewMsg[]) => setThread((t) => [...t, ...m.map((x) => ({ ...x, id: nextId.current++ }) as Msg)]);
   const settle = (id: number, settled: "yes" | "no") => setThread((t) => t.map((m) => (m.id === id && m.from === "nita" && m.kind === "confirm" ? { ...m, settled } : m)));
 
-  const open = (faq: Faq) => push({ from: "nita", kind: "answer", faq });
+  const open = (faq: Faq) => {
+    sendInsight({ type: "pick", id: `faq-${faq.id}` });
+    push({ from: "nita", kind: "answer", faq });
+  };
+  const rate = (id: number, faqId: string, up: boolean) => {
+    sendInsight({ type: "helpful", id: `faq-${faqId}`, up });
+    setThread((t) => t.map((m) => (m.id === id && m.from === "nita" && m.kind === "answer" ? { ...m, rated: up ? "up" : "down" } : m)));
+  };
 
   /** No confident answer: help them shop, then (optionally) ask the AI. */
   const shop = async (text: string) => {
@@ -300,7 +310,11 @@ function NitaPanel({ pathname, onDone }: { pathname: string; onDone: () => void 
     const [top, ...rest] = matchFaqs(t, 3);
     if (top && top.score >= 0.82) open(top.faq);
     else if (top && top.score >= CONFIDENT) push({ from: "nita", kind: "confirm", faq: top.faq, others: rest.filter((m) => m.score >= 0.4).map((m) => m.faq), asked: t });
-    else void shop(t);
+    else {
+      // No confident answer: count the (scrubbed) question so the FAQ can grow.
+      sendInsight({ type: "gap", text: t });
+      void shop(t);
+    }
   };
 
   const pick = (faq: Faq) => {
@@ -312,6 +326,7 @@ function NitaPanel({ pathname, onDone }: { pathname: string; onDone: () => void 
 
   const chooseSuggestion = (suggestion: NitaSuggestion) => {
     learnSuggestionSelection(q, suggestion.id);
+    if (!suggestion.faq) sendInsight({ type: "pick", id: suggestion.id });
     setLearningRevision((revision) => revision + 1);
     if (suggestion.faq) pick(suggestion.faq);
     else ask(suggestion.query);
@@ -510,6 +525,17 @@ function NitaPanel({ pathname, onDone }: { pathname: string; onDone: () => void 
                   <span className="block text-xs font-bold text-ink-soft">{m.faq.q}</span>
                   <span className="mt-1 block">{m.faq.a}</span>
                 </Bubble>
+                <div className="-mt-1 flex items-center gap-1 text-xs text-ink-soft">
+                  {m.rated ? (
+                    <span role="status">{m.rated === "up" ? "Thanks, that helps Nita learn." : "Thanks. We’ll improve this answer."}</span>
+                  ) : (
+                    <>
+                      <span>Was this helpful?</span>
+                      <button type="button" onClick={() => rate(m.id, m.faq.id, true)} className="min-h-11 rounded-full px-3 font-bold hover:bg-mist">Yes</button>
+                      <button type="button" onClick={() => rate(m.id, m.faq.id, false)} className="min-h-11 rounded-full px-3 font-bold hover:bg-mist">No</button>
+                    </>
+                  )}
+                </div>
                 {m.faq.products && <ProductRow slugs={m.faq.products} />}
                 {m.faq.links && (
                   <ul className="flex flex-wrap gap-x-4 gap-y-1">

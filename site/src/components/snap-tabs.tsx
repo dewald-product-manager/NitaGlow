@@ -120,6 +120,7 @@ export function SnapCarousel({ labels, slides, label, railClassName = "", trackC
             aria-roledescription="slide"
             aria-label={`${i + 1} of ${slides.length}: ${labels[i]}`}
             inert={active !== i ? true : undefined}
+            aria-hidden={active !== i ? true : undefined}
             className="w-full shrink-0 snap-start snap-always"
           >
             {s}

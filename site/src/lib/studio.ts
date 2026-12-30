@@ -95,63 +95,15 @@ export const RANGE_ICON: Record<string, string> = {
   supplements: "vivante-collagen",
 };
 
-export type Cutout = { src: string; w: number; h: number };
-/** `soft`: the back piece is a purpose-shot, out-of-focus branch, so it is placed as is (no blur or tilt in code). */
-export type Still = { back: Cutout; front: Cutout; soft?: boolean };
-
-/**
- * Botanical still life for each range hero, chosen to suit the product type in
- * the strip. Decorative mood only, never presented as ingredients (camomile and
- * aloe on cleansers match the Aloe & Chamomile cleanser).
- */
-export const RANGE_STILL: Record<string, Still> = {
-  // Aloe & Chamomile cleanser
-  "vivante-cleansers": { back: { src: "/studio/botanical/sa/aloe-ferox.webp", w: 900, h: 818 }, front: { src: "/studio/botanical/sa/camomile-flower.webp", w: 631, h: 900 } },
-  // vitamin C serums
-  "vivante-precision": { back: { src: "/studio/botanical/serum-eucalyptus.webp", w: 900, h: 600 }, front: { src: "/studio/botanical/slice.webp", w: 589, h: 617 } },
-  // cooling, oil-control gels
-  "vivante-purify": { back: { src: "/studio/botanical/cleanser-sprig.webp", w: 900, h: 600 }, front: { src: "/studio/botanical/sa/cucumber-slice.webp", w: 863, h: 900 } },
-  // golden night cream
-  "vivante-radiance": { back: { src: "/studio/botanical/sa/protea-bud.webp", w: 764, h: 900 }, front: { src: "/studio/botanical/sa/marula-half.webp", w: 841, h: 900 } },
-  // calm, sensitive skin
-  "vivante-resilience": { back: { src: "/studio/botanical/serum-eucalyptus.webp", w: 900, h: 600 }, front: { src: "/studio/botanical/sa/camomile-flower.webp", w: 631, h: 900 } },
-  // rich creams for dry skin
-  "vivante-sublime": { back: { src: "/studio/botanical/leaf.webp", w: 639, h: 591 }, front: { src: "/studio/botanical/blossom.webp", w: 621, h: 621 } },
-  // daily tinted SPF
-  "vivante-tinted-spf": { back: { src: "/studio/botanical/spf-camellia.webp", w: 900, h: 600 }, front: { src: "/studio/botanical/spf-sunflower-sprout.webp", w: 900, h: 600 } },
-  // restoring creams
-  "vivante-transform": { back: { src: "/studio/botanical/sa/buchu-sprig.webp", w: 883, h: 900 }, front: { src: "/studio/botanical/sa/baobab-pod.webp", w: 478, h: 900 } },
-  // resurfacing lotion
-  "vivante-intensive": { back: { src: "/studio/botanical/sa/rooibos-sprig.webp", w: 796, h: 900 }, front: { src: "/studio/botanical/pink.webp", w: 619, h: 590 } },
-  // Vitality formulas
-  supplements: { back: { src: "/studio/botanical/sa/rooibos-sprig.webp", w: 796, h: 900 }, front: { src: "/studio/botanical/sa/baobab-pod.webp", w: 478, h: 900 } },
-};
-export const SHOP_STILL: Still = { soft: true, back: { src: "/studio/botanical/soft/protea.webp", w: 1280, h: 1920 }, front: { src: "/studio/botanical/sa/camomile-flower.webp", w: 631, h: 900 } };
-
-/** One whole photograph for a range hero. */
-export type Scene = { src: string; w: number; h: number; alt: string };
-
 /*
-  Range still lifes (Brand and Range Studio, Dec 2026): AI-generated editorial
-  scenes made from the catalogue packshots, 3:2. Used whole in the range hero,
-  never cropped or overlaid; product names sit in a linked row beside them.
-  CONFIRM before launch: brand approval, labels checked against the physical
-  packs, and each botanical checked against the pictured products'
-  ingredients (they are mood only; only aloe and camomile are confirmed, for
-  the cleanser). Keep real packshots for cards, product pages and checkout.
+  Round 5: range heroes show the real catalogue packs (src/lib/packs.ts) on one
+  floor in front of an empty studio photograph. No loose botanicals in shopping
+  stages: plants would imply ingredients not confirmed per product.
+  "water" has faint window light (cleansers, serums); "neutral" is a plain cyclorama.
 */
-const scene = (file: string, alt: string): Scene => ({ src: `/studio/range/${file}.webp`, w: 1920, h: 1280, alt });
-export const RANGE_SCENE: Record<string, Scene> = {
-  "vivante-cleansers": scene("cleansers", "Hydrating Cleanse and Foaming Cleanse on a sea-glass plinth with aloe and camomile"),
-  "vivante-precision": scene("precision", "Precision Vitamin C 20% Serum, Hyaluronic Acid Serum and Vitamin C 20% Gel Cream on a lavender plinth with orange and eucalyptus"),
-  "vivante-purify": scene("purify", "Purify Refining Cleanse, Oil Control Gel Cream and Spot Treatment on a sage plinth with green leaves and cucumber"),
-  "vivante-radiance": scene("radiance", "Radiance Illuminating Night Cream on an apricot plinth with a protea bud and marula"),
-  "vivante-resilience": scene("resilience", "Resilience gel creams on a blush plinth with small white flowers"),
-  "vivante-sublime": scene("sublime", "Sublime creams on a mauve plinth with a white lily"),
-  "vivante-tinted-spf": scene("tinted-spf", "Three Tinted SPF 50 tubes on a coral plinth with a camellia"),
-  "vivante-transform": scene("transform", "Transform restoring creams and eye cream on a stone plinth with green sprigs and a baobab pod"),
-  "vivante-intensive": scene("intensive", "Intensive Resurfacing Lotion on a terracotta plinth with grapefruit and rooibos"),
-  supplements: scene("vitality", "Vitality C, Hydrolysed Collagen and Calm on a sand plinth with rooibos and a baobab pod"),
+export const RANGE_PLATE: Record<string, "water" | "neutral"> = {
+  "vivante-cleansers": "water",
+  "vivante-precision": "water",
 };
 
 /** Leaf light per range: right for serums and creams, left for cleansers and Vitality, canopy otherwise. */
