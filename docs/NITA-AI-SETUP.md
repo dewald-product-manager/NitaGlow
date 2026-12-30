@@ -172,6 +172,10 @@ Nita learns in two ways, both without collecting personal information:
 
    No IP address, cookie or user ID is recorded. Popular, helpful answers rise in the typeahead for everyone; answers voted down drop out of the boost.
 
+   **The library grows by itself.** When at least three shoppers ask the same kind of question that Nita couldn't answer, it becomes a typeahead suggestion for everyone. To keep spam and personal details off other people's screens, a question only qualifies if every word is known shopping vocabulary (product, ingredient, concern and routine words).
+
+   **Patterns learn too.** "Build my question" starts on the action this shopper uses most. A first-time shopper starts on the action most shoppers use.
+
 **Reading the report.** Set `NITA_INSIGHTS_KEY` (server only) to a long random value, then:
 
 ```sh

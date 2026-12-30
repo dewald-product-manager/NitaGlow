@@ -15,7 +15,6 @@ import {
   MATRIX_ACTIONS,
   MATRIX_CONCERNS,
   MATRIX_FOCI,
-  MATRIX_PATH_COUNT,
   MATRIX_SKIN_TYPES,
   MATRIX_STYLES,
   matrixQuestion,
@@ -24,7 +23,7 @@ import {
   type MatrixStyle,
   type NitaSuggestion,
 } from "@/lib/nita-suggest";
-import { loadPopularity, sendInsight } from "@/lib/nita-shared";
+import { loadPopularity, sendInsight, sharedBuilderActions } from "@/lib/nita-shared";
 import { clearNitaLearning, learnSuggestionSelection, preferredMatrixAction, rememberMatrixAction } from "@/lib/nita-learning";
 import { concernFor } from "@/lib/search";
 import { planRoutine } from "@/lib/routine-plan";
@@ -350,6 +349,7 @@ function NitaPanel({ pathname, onDone }: { pathname: string; onDone: () => void 
 
   const runMatrixPath = () => {
     rememberMatrixAction(matrixAction);
+    sendInsight({ type: "pick", id: `builder-${matrixAction}` });
     if (matrixAction === "checkout") {
       if (cart.count > 0) {
         onDone();
@@ -386,44 +386,44 @@ function NitaPanel({ pathname, onDone }: { pathname: string; onDone: () => void 
         onToggle={(e) => {
           if (e.currentTarget.open && !matrixPrimed.current) {
             matrixPrimed.current = true;
-            setMatrixAction(preferredMatrixAction());
+            setMatrixAction(preferredMatrixAction(sharedBuilderActions()));
           }
         }}
       >
         <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 [&::-webkit-details-marker]:hidden">
           <span>
-            <span className="block text-sm font-bold">Explore the question matrix</span>
-            <span className="mt-0.5 block text-xs text-ink-soft">Build a question or take a product action</span>
+            <span className="block text-sm font-bold">Build my question</span>
+            <span className="mt-0.5 block text-xs text-ink-soft">Pick your skin, concern and what you want to know</span>
           </span>
-          <span className="shrink-0 rounded-full bg-[#f4e7da] px-2.5 py-1 text-[0.6875rem] font-bold text-ink">{MATRIX_PATH_COUNT.toLocaleString()} paths</span>
+          <ArrowIcon width={16} height={16} className="shrink-0 rotate-90 transition-transform group-open:-rotate-90" />
         </summary>
         <div className="grid gap-3 border-t border-ink/10 px-4 pb-4 pt-3">
           <p className="text-xs leading-relaxed text-ink-soft">Mix your skin profile with a focus and a goal. Nita builds the question from current ingredient, routine and product records.</p>
           <div className="grid gap-2 sm:grid-cols-2">
             <label className="grid gap-1 text-xs font-semibold">Skin type
-              <select value={matrixSkin} onChange={(e) => setMatrixSkin(e.target.value)} className="field min-h-11 w-full text-sm" aria-label="Matrix skin type">
+              <select value={matrixSkin} onChange={(e) => setMatrixSkin(e.target.value)} className="field min-h-11 w-full text-sm" aria-label="Skin type">
                 {MATRIX_SKIN_TYPES.map((skin) => <option key={skin}>{skin}</option>)}
               </select>
             </label>
             <label className="grid gap-1 text-xs font-semibold">Main concern
-              <select value={matrixConcern} onChange={(e) => setMatrixConcern(e.target.value)} className="field min-h-11 w-full text-sm" aria-label="Matrix skin concern">
+              <select value={matrixConcern} onChange={(e) => setMatrixConcern(e.target.value)} className="field min-h-11 w-full text-sm" aria-label="Main concern">
                 {MATRIX_CONCERNS.map((concern) => <option key={concern.id}>{concern.label}</option>)}
               </select>
             </label>
             <label className="grid gap-1 text-xs font-semibold">Ingredient or product
-              <select value={matrixFocus} onChange={(e) => { setMatrixFocus(e.target.value); if (e.target.value === matrixPairFocus) setMatrixPairFocus("any"); }} className="field min-h-11 w-full text-sm" aria-label="Matrix ingredient or product">
+              <select value={matrixFocus} onChange={(e) => { setMatrixFocus(e.target.value); if (e.target.value === matrixPairFocus) setMatrixPairFocus("any"); }} className="field min-h-11 w-full text-sm" aria-label="Ingredient or product">
                 <optgroup label="General and product types">{MATRIX_FOCI.filter((focus) => focus.kind === "any" || focus.kind === "category").map((focus) => <option key={focus.id} value={focus.id}>{focus.label}</option>)}</optgroup>
                 <optgroup label="Ingredients">{MATRIX_FOCI.filter((focus) => focus.kind === "ingredient").map((focus) => <option key={focus.id} value={focus.id}>{focus.label}</option>)}</optgroup>
                 <optgroup label="In-stock products">{MATRIX_FOCI.filter((focus) => focus.kind === "product").map((focus) => <option key={focus.id} value={focus.id}>{focus.label}</option>)}</optgroup>
               </select>
             </label>
             <label className="grid gap-1 text-xs font-semibold">What do you want to do?
-              <select value={matrixAction} onChange={(e) => setMatrixAction(e.target.value as MatrixAction)} className="field min-h-11 w-full text-sm" aria-label="Matrix action">
+              <select value={matrixAction} onChange={(e) => setMatrixAction(e.target.value as MatrixAction)} className="field min-h-11 w-full text-sm" aria-label="What do you want to do?">
                 {MATRIX_ACTIONS.map((action) => <option key={action.id} value={action.id}>{action.label}</option>)}
               </select>
             </label>
             <label className="grid gap-1 text-xs font-semibold">Answer style
-              <select value={matrixStyle} onChange={(e) => setMatrixStyle(e.target.value as MatrixStyle)} className="field min-h-11 w-full text-sm" aria-label="Matrix answer style">
+              <select value={matrixStyle} onChange={(e) => setMatrixStyle(e.target.value as MatrixStyle)} className="field min-h-11 w-full text-sm" aria-label="Answer style">
                 {MATRIX_STYLES.map((style) => <option key={style.id} value={style.id}>{style.label}</option>)}
               </select>
             </label>
@@ -443,7 +443,7 @@ function NitaPanel({ pathname, onDone }: { pathname: string; onDone: () => void 
             </button>
           </div>
           <div className="flex flex-wrap items-center justify-between gap-2 border-t border-ink/10 pt-3">
-            <p className="max-w-[18rem] text-[0.6875rem] leading-snug text-ink-soft">Selections personalize vocabulary and matrix defaults on this device. Full questions aren’t saved.</p>
+            <p className="max-w-[18rem] text-[0.6875rem] leading-snug text-ink-soft">Nita remembers your choices on this device to suggest better questions. Full questions aren’t saved.</p>
             <button type="button" onClick={() => { clearNitaLearning(); setMatrixAction("routine"); setLearningRevision((revision) => revision + 1); }} className="link text-xs">Reset learning</button>
           </div>
           {(matrixAction === "add" || matrixAction === "open") && selectedFocus.kind !== "product" && <p className="text-[0.6875rem] leading-snug text-ink-soft">Choose an exact in-stock product to add or open it directly. For an ingredient or product type, Nita will find options first.</p>}

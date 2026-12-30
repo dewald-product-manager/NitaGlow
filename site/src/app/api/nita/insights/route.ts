@@ -1,10 +1,11 @@
 import { connection } from "next/server";
-import { insightReport, isId, popularity, recordInsight, type InsightEvent } from "@/lib/nita-insights";
+import { insightReport, isId, learnedQuestions, popularity, recordInsight, type InsightEvent } from "@/lib/nita-insights";
 
 /*
   Nita's shared learning (anonymous, aggregate; see src/lib/nita-insights.ts).
   POST  { type: "pick", id } | { type: "helpful", id, up } | { type: "gap", text }
-  GET                 -> { popular: { [suggestionId]: score } } for ranking suggestions
+  GET                 -> { popular: { [suggestionId]: score }, learned: string[] }
+                         popular ranks suggestions; learned adds recurring questions to the library
   GET with header x-insights-key = NITA_INSIGHTS_KEY -> owner report
 */
 
@@ -32,5 +33,6 @@ export async function GET(request: Request) {
   if (key && request.headers.get("x-insights-key") === key) {
     return Response.json(await insightReport(), { headers: { "Cache-Control": "no-store" } });
   }
-  return Response.json({ popular: await popularity() }, { headers: { "Cache-Control": "public, max-age=300" } });
+  const [popular, learned] = await Promise.all([popularity(), learnedQuestions()]);
+  return Response.json({ popular, learned }, { headers: { "Cache-Control": "public, max-age=300" } });
 }

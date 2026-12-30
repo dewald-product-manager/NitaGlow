@@ -68,10 +68,13 @@ export function rememberMatrixAction(action: MatrixAction) {
   write(value);
 }
 
-export function preferredMatrixAction(): MatrixAction {
+const SUPPORTED: MatrixAction[] = ["routine", "howto", "cycle", "pair", "compare", "value", "find", "overview"];
+
+/** This shopper’s most used action; with no history yet, what most shoppers use (shared), else a routine. */
+export function preferredMatrixAction(shared?: Partial<Record<string, number>>): MatrixAction {
   const actions = read().actions;
-  const supported: MatrixAction[] = ["routine", "howto", "cycle", "pair", "compare", "value", "find", "overview"];
-  return supported.sort((a, b) => (actions[b] ?? 0) - (actions[a] ?? 0))[0] ?? "routine";
+  const source: Partial<Record<string, number>> = Object.values(actions).some((n) => (n ?? 0) > 0) ? actions : shared ?? {};
+  return [...SUPPORTED].sort((a, b) => (source[b] ?? 0) - (source[a] ?? 0))[0] ?? "routine";
 }
 
 export function clearNitaLearning() {

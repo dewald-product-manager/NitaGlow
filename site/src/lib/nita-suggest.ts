@@ -4,7 +4,7 @@ import { FAQS, type Faq } from "@/data/faq";
 import { LITE_PRODUCTS } from "@/lib/catalog-lite";
 import { matchFaqs, tokens } from "@/lib/nita-match";
 import { learnedSuggestionScores } from "@/lib/nita-learning";
-import { popularBoost } from "@/lib/nita-shared";
+import { learnedLibrary, popularBoost } from "@/lib/nita-shared";
 import type { MatrixAction } from "@/lib/nita-suggest-types";
 export type { MatrixAction } from "@/lib/nita-suggest-types";
 
@@ -126,6 +126,23 @@ const indexedBank = questionBank.map((item) => {
   return { item, haystack, concepts: tokens(haystack), words: haystack.split(/\s+/) };
 });
 
+// Questions learned from shoppers (server library), indexed once per update.
+let learnedIndex: { source: string[]; items: typeof indexedBank } = { source: [], items: [] };
+function learnedBank() {
+  const source = learnedLibrary();
+  if (source !== learnedIndex.source) {
+    learnedIndex = {
+      source,
+      items: source.map((query) => {
+        const item: NitaSuggestion = { id: `learned-${query.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 80)}`, label: query, query, kind: "question" };
+        const haystack = query.toLowerCase();
+        return { item, haystack, concepts: tokens(haystack), words: haystack.split(/\s+/) };
+      }),
+    };
+  }
+  return learnedIndex.items;
+}
+
 /** Ranked predictive questions from approved FAQ, active and catalogue data plus compositional routine/value questions. */
 export function suggestNita(query: string, limit = 6): NitaSuggestion[] {
   const q = query.trim().toLowerCase();
@@ -136,7 +153,7 @@ export function suggestNita(query: string, limit = 6): NitaSuggestion[] {
   const faqMatches = matchFaqs(q, 4).filter((m) => m.score >= 0.3).map(({ faq, score }) => ({
     id: `faq-${faq.id}`, label: faq.q, query: faq.q, faq, kind: "answer" as const, score: score + (faq.q.toLowerCase().startsWith(q) ? 0.2 : 0) + (learnedScores.get(`faq-${faq.id}`) ?? 0),
   }));
-  const ranked = indexedBank.map(({ item, haystack, concepts, words }) => {
+  const ranked = [...indexedBank, ...learnedBank()].map(({ item, haystack, concepts, words }) => {
     const prefix = haystack.startsWith(q) || parts.some((part) => words.some((word) => word.startsWith(part)));
     return { ...item, score: overlap(queryConcepts, concepts) + (prefix ? 0.52 : 0) + (learnedScores.get(item.id) ?? 0) };
   }).filter((item) => item.score >= 0.34);

@@ -1,6 +1,9 @@
 import "server-only";
 import { promises as fs } from "node:fs";
 import path from "node:path";
+import { ACTIVES } from "@/data/actives";
+import { CONCERNS } from "@/data/regimes";
+import { LITE_PRODUCTS } from "@/lib/catalog-lite";
 
 /*
   Nita's shared learning: anonymous, aggregate counts only.
@@ -94,6 +97,38 @@ export async function popularity(limit = 60): Promise<Record<string, number>> {
   for (const [id, n] of Object.entries(data.picks)) score[id] = n;
   for (const [id, [up, down]] of Object.entries(data.helpful)) score[id] = (score[id] ?? 0) + up * 2 - down * 3;
   return Object.fromEntries(Object.entries(score).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]).slice(0, limit));
+}
+
+/*
+  The growing library: a question asked by several shoppers becomes a typeahead
+  suggestion for everyone. To keep spam, insults or personal details out of
+  other people's screens, every word must be known shopping vocabulary.
+*/
+const LIBRARY_MIN = 3;
+const COMMON = "a an and are can do does for from how i in is it its my of on or should the to use what when which with your you me we our this that these those there any some more most less much many often every each per day daily night nightly morning evening week weekly month time first start starting beginner new before after together same both vs versus difference between better best good right ok okay safe need want get buy order apply layer mix combine alternate step steps routine regime set kit bundle starter value price cost cheap cheaper cheapest affordable budget worth long last see results work works help helps choose pick find recommend suggest skin face eye eyes under around lips neck hands body type types oily dry very combination normal sensitive mature young teen teens men man women woman age ageing aging anti summer winter sun sunscreen spf tinted shade shades light medium dark cleanser cleansers cleanse serum serums cream creams gel moisturiser moisturisers moisturizer lotion mask toner exfoliate exfoliant eye supplement supplements capsule capsules tablet pump jar bottle size ml strength percent % 1 2 3 5 10 15 20 30 50 stage".split(" ");
+const KNOWN = new Set([
+  ...COMMON,
+  ...[...ACTIVES.flatMap((a) => [a.name, a.aka ?? ""]), ...LITE_PRODUCTS.map((p) => p.name), ...CONCERNS.map((c) => c.summary)]
+    .join(" ").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").split(/[^a-z0-9%]+/).filter(Boolean),
+]);
+
+function asLibraryQuestion(cue: string): string | null {
+  if (cue.startsWith("(")) return null;
+  const words = cue.split(" ");
+  if (words.length < 3 || !words.every((w) => KNOWN.has(w.replace(/'s$/, "")))) return null;
+  const text = cue.replace(/\s+/g, " ").trim();
+  return text.charAt(0).toUpperCase() + text.slice(1) + (/\?$/.test(text) ? "" : "?");
+}
+
+/** Recurring, vocabulary-safe questions from many shoppers, most asked first. */
+export async function learnedQuestions(limit = 40): Promise<string[]> {
+  const data = await read();
+  return Object.entries(data.gaps)
+    .filter(([, n]) => n >= LIBRARY_MIN)
+    .sort((a, b) => b[1] - a[1])
+    .map(([cue]) => asLibraryQuestion(cue))
+    .filter((q): q is string => Boolean(q))
+    .slice(0, limit);
 }
 
 /** For the owner: unanswered questions and answers that need work. */
