@@ -17,7 +17,7 @@ One place for Claude, Codex and the owner to hand work over. Both tools read thi
 
 | Tool | Branch | Files claimed | Since |
 |---|---|---|---|
-| **Codex** | `main` | Responsive animation polish in `site/src/app/globals.css`, `site/src/app/studio-shapes.css`; this board | 31 Dec 2026 SAST |
+| **Codex** | `main` | Mobile photo-card spacing and section transitions in `site/src/app/studio-shapes.css`; this board | 31 Dec 2026 SAST |
 
 ## Requests (for the other tool)
 
@@ -39,6 +39,11 @@ One place for Claude, Codex and the owner to hand work over. Both tools read thi
 - Open before launch: Vivanté to confirm the plant-per-product table (`docs/ASSET-PROMPTS.md`); POPIA cross-border notice before Qwen or Kimi is switched on; a database for orders and Nita insights (Cloud Run resets files on deploy); PayJustNow, Pudo and Pargo keys; founder portrait likeness approval.
 
 ## Log (newest first)
+
+### 2026-12-31 - Codex - separate mobile photo cards from section curves
+- Mobile audit found direct section images were being clipped by the parent contour mask, making each card top sit flush with a wave and appear pinched.
+- Keep organic section seams as background dividers, add responsive section-top breathing room before direct photo cards, and give each card consistent rounded corners and a restrained edge/shadow. Apply to mobile image sections while leaving desktop masks and framing intact.
+- Ran `npx tsc --noEmit`, `npx eslint src`, `npx next build`, and `git diff --check`; typecheck/build passed, lint has 0 errors and the same 3 known warnings. Deployment is pending.
 
 ### 2026-12-31 - Codex - add restrained desktop versions of mobile feedback motion
 - Added low-amplitude desktop versions of the saved-heart settle and order-confirmation check/halo, plus a tailored right-drawer entrance and exit for Nita. The existing phone animations remain unchanged.

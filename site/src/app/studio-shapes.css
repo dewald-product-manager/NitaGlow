@@ -275,6 +275,7 @@
   /* Keep one quiet Studio Edit curve on phones instead of alternating deep seams. */
   :root {
     --contour: clamp(12px, 3.8vw, 24px);
+    --phone-photo-gap: clamp(0.5rem, 2.4vw, 1rem);
     --phone-seam: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201440%20100%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%2058%20Q720%206%201440%2058%20V100%20H0%20Z%22%20fill%3D%22black%22%2F%3E%3C%2Fsvg%3E");
     --phone-balanced-join-seam: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201440%20100%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%2054%20Q720%2015%201440%2054%20V100%20H0%20Z%22%20fill%3D%22black%22%2F%3E%3C%2Fsvg%3E");
   }
@@ -283,6 +284,10 @@
     margin-top: calc(-1 * var(--contour));
   }
   .contour.balanced-join { --c: var(--phone-balanced-join-seam); }
+  /* Keep the section curve in the background; start photo cards below its mask. */
+  .contour:has(> img.photo-tone, > .mobile-photo-panel) {
+    padding-top: calc(var(--contour) + var(--phone-photo-gap));
+  }
   .fade-b,
   .fade-b-long,
   .feather {
@@ -323,9 +328,10 @@
   .mobile-photo-panel {
     width: calc(100% - var(--gutter) - var(--gutter));
     margin-inline: var(--gutter);
-    /* Let the parent section curve own the top edge; keep a soft lower card. */
-    border-radius: 0 0 1.125rem 1.125rem;
+    /* The full card begins after the curve so its rounded top never gets clipped. */
+    border-radius: clamp(0.875rem, 4.6vw, 1.375rem);
     overflow: hidden;
+    box-shadow: 0 0 0 1px rgb(57 4 31 / 0.055), 0 0.75rem 1.5rem -1.375rem rgb(57 4 31 / 0.24);
   }
 }
 
