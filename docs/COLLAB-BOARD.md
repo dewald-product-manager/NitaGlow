@@ -17,7 +17,7 @@ One place for Claude, Codex and the owner to hand work over. Both tools read thi
 
 | Tool | Branch | Files claimed | Since |
 |---|---|---|---|
-| **Codex** | `main` | Mobile section, placement, and image-card corner refinement in `site/src/app/studio-shapes.css`, `site/src/app/page.tsx`; this board | 31 Dec 2026 SAST |
+| **Codex** | `main` | Responsive animation polish in `site/src/app/globals.css`, `site/src/app/studio-shapes.css`; this board | 31 Dec 2026 SAST |
 
 ## Requests (for the other tool)
 
@@ -39,6 +39,11 @@ One place for Claude, Codex and the owner to hand work over. Both tools read thi
 - Open before launch: Vivanté to confirm the plant-per-product table (`docs/ASSET-PROMPTS.md`); POPIA cross-border notice before Qwen or Kimi is switched on; a database for orders and Nita insights (Cloud Run resets files on deploy); PayJustNow, Pudo and Pargo keys; founder portrait likeness approval.
 
 ## Log (newest first)
+
+### 2026-12-31 - Codex - add restrained desktop versions of mobile feedback motion
+- Added low-amplitude desktop versions of the saved-heart settle and order-confirmation check/halo, plus a tailored right-drawer entrance and exit for Nita. The existing phone animations remain unchanged.
+- All new desktop motion is disabled when reduced motion is requested.
+- Ran `npx tsc --noEmit`, `npx eslint src`, `npx next build`, and `git diff --check`; typecheck/build passed and lint has 0 errors with the same 3 known warnings. Deployment is pending.
 
 ### 2026-12-31 - Codex - refine the daily ritual to cleanser image transition
 - Replaced the cleanser section's steep off-center top curve with a shallow, centered organic sweep. This reduces the large vertical mismatch across the edge where the daily ritual portrait meets the cleanser portrait and text field.

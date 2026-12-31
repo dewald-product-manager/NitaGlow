@@ -620,6 +620,35 @@
   100% { opacity: 0; transform: scale(1.28); }
 }
 @keyframes order-check-draw { to { stroke-dashoffset: 0; } }
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .icon-btn[data-save-pop="true"] svg {
+    animation: saved-heart-land-desktop 300ms var(--ease-settle) both;
+  }
+  .order-confirmation {
+    animation: order-confirmation-settle-desktop 440ms var(--ease-settle) both;
+  }
+  .order-confirmation::before {
+    animation: order-confirmation-halo-desktop 680ms var(--ease-settle) both;
+  }
+  .order-confirmation svg path {
+    animation: order-check-draw 360ms 70ms var(--ease-settle) both;
+  }
+}
+@keyframes saved-heart-land-desktop {
+  0% { transform: scale(.9) rotate(-3deg); }
+  58% { transform: scale(1.08) rotate(1.5deg); }
+  84% { transform: scale(.99) rotate(-0.5deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+@keyframes order-confirmation-settle-desktop {
+  0% { opacity: 0; transform: scale(.9); }
+  68% { opacity: 1; transform: scale(1.035); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes order-confirmation-halo-desktop {
+  0% { opacity: .55; transform: scale(.9); }
+  100% { opacity: 0; transform: scale(1.16); }
+}
 @media (prefers-reduced-motion: reduce) {
   .order-confirmation,
   .order-confirmation::before,
