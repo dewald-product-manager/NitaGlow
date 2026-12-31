@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { BRAND, SITE, VITALITY_DISCLAIMER } from "@/data/site";
 import { ArrowIcon, LockIcon, TruckIcon, WhatsAppIcon } from "./icons";
-import { Wordmark } from "./logo";
+import { Logo } from "./logo";
 import { NewsletterForm } from "./newsletter-form";
 
 const COLUMNS = [
@@ -48,10 +48,7 @@ export function Footer() {
         {/* Brand + newsletter */}
         <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] md:items-end md:gap-16">
           <div>
-            <p className="text-ink">
-              <Wordmark className="h-20 w-auto md:h-28" />
-              <span className="sr-only">{SITE.name}</span>
-            </p>
+            <Logo className="h-20 w-auto md:h-28" />
             <p className="display mt-4 max-w-[22ch] text-[clamp(1.5rem,4vw,2.25rem)] leading-[1.1]">
               Skincare that fits you, <em className="italic">delivered with care.</em>
             </p>

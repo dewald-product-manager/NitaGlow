@@ -40,6 +40,10 @@ One place for Claude, Codex and the owner to hand work over. Both tools read thi
 
 ## Log (newest first)
 
+### 2026-12-31 - Codex - link footer logo to home
+- Replaced the footer's unlinked wordmark with the shared accessible `Logo` link, which navigates to `/` and retains the existing footer sizing and ink color.
+- Ran `npx tsc --noEmit`, `npx eslint src`, `npx next build`, and `git diff --check`; typecheck/build passed and lint has 0 errors with the same 3 known warnings. Deployment is pending.
+
 ### 2026-12-31 - Codex - separate mobile photo cards from section curves
 - Mobile audit found direct section images were being clipped by the parent contour mask, making each card top sit flush with a wave and appear pinched.
 - Keep organic section seams as background dividers, add responsive section-top breathing room before direct photo cards, and give each card consistent rounded corners and a restrained edge/shadow. Apply to mobile image sections while leaving desktop masks and framing intact.
