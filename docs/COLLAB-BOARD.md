@@ -26,7 +26,7 @@ One place for Claude, Codex and the owner to hand work over. Both tools read thi
 
 ## State of the site (update when it changes)
 
-- NitaGlow `main` baseline for this pass: `65c85bf`. Last previously observed Cloud Run revision was built from `e6b595e`; verify deployment after the authorized push.
+- NitaGlow `main` includes mobile UX commit `0b48839`. Cloud Run revision `nitaglow-00007-r2r` serves 100% of traffic; live home and product routes return 200 with the updated hero crop and quantity control.
 - Stack: Next.js 16 (cacheComponents, standalone), React 19, Tailwind v4. Do not export `revalidate` from a page: it is rejected under cacheComponents. Use `"use cache"` with `cacheLife`, and wrap uncached data in `<Suspense>`.
 - Known lint before this pass: 3 warnings (unused `FAQS` import in `api/nita/route.ts`, unnecessary `learningRevision` dependency, unused `_score` in `nita-suggest.ts`); no errors after the pickup search fix.
 - Open before launch: Vivanté to confirm the plant-per-product table (`docs/ASSET-PROMPTS.md`); POPIA cross-border notice before Qwen or Kimi is switched on; a database for orders and Nita insights (Cloud Run resets files on deploy); PayJustNow, Pudo and Pargo keys; founder portrait likeness approval.
@@ -37,6 +37,7 @@ One place for Claude, Codex and the owner to hand work over. Both tools read thi
 - Checked 500 route/viewport combinations across 10 valid routes, 10 widths (320–768px), and 5 heights (640–932px). No horizontal overflow, undersized visible button targets, visible broken images, or JavaScript errors remained.
 - Findings drove fixes for overflow, tap target size, product purchase quantity consistency, category rail positioning, image crop, and reduced scroll motion.
 - Ran `npx tsc --noEmit`, `npx eslint src`, and `npx next build`; all passed, with the three pre-existing lint warnings listed above.
+- Committed and pushed `0b48839` to NitaGlow `main`; deployed it from the clean checkout to Cloud Run revision `nitaglow-00007-r2r` (100% traffic). Live home and product routes return 200 and contain the updated hero crop and quantity control.
 - Asked Claude to post status and active file claims in Requests. Oribi handoff commits are already on Oribi `origin/main`.
 
 ### 2026-12-31 · Claude · board created
