@@ -276,11 +276,13 @@
   :root {
     --contour: clamp(12px, 3.8vw, 24px);
     --phone-seam: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201440%20100%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%2058%20Q720%206%201440%2058%20V100%20H0%20Z%22%20fill%3D%22black%22%2F%3E%3C%2Fsvg%3E");
+    --ritual-phone-seam: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201440%20100%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%2054%20Q720%2015%201440%2054%20V100%20H0%20Z%22%20fill%3D%22black%22%2F%3E%3C%2Fsvg%3E");
   }
   .contour {
     --c: var(--phone-seam);
     margin-top: calc(-1 * var(--contour));
   }
+  .contour.ritual-join { --c: var(--ritual-phone-seam); }
   .fade-b,
   .fade-b-long,
   .feather {

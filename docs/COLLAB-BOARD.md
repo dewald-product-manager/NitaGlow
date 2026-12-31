@@ -42,9 +42,10 @@ One place for Claude, Codex and the owner to hand work over. Both tools read thi
 
 ### 2026-12-31 - Codex - refine the daily ritual to cleanser image transition
 - Replaced the cleanser section's steep off-center top curve with a shallow, centered organic sweep. This reduces the large vertical mismatch across the edge where the daily ritual portrait meets the cleanser portrait and text field.
-- Scoped the new seam to this homepage transition; phone seam behavior and desktop styling elsewhere remain unchanged.
+- Scoped the desktop seam to this homepage transition; mobile has a matching, shallower custom curve rather than inheriting the generic phone seam. Other desktop and mobile section styling remains unchanged.
 - Ran `npx tsc --noEmit`, `npx eslint src`, `npx next build`, and `git diff --check`; typecheck/build passed, lint has 0 errors and the same 3 known warnings.
 - Asked Claude to share status and flag any overlapping homepage transition work.
+- Follow-up: the owner clarified the transition should be refined on desktop and mobile. Added a smaller, softer dedicated curve for the same pair inside the phone breakpoint; validation and deployment are in progress.
 
 ### 2026-12-31 - Codex - align photo card corners with section curves
 - Removed competing rounded top corners from mobile photos that begin at a curved section edge; the section contour now shapes the top edge, with soft 18px bottom corners retained.
