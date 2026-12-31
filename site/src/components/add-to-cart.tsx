@@ -59,7 +59,7 @@ export function AddToCartButton({
       <button type="button" onClick={onAdd} data-state={added ? "success" : undefined} className={`pill ${className}`} aria-label={added ? "Added to bag" : label}>
         {added ? (
           <>
-            Added <CheckIcon width={15} height={15} />
+            Added <CheckIcon width={15} height={15} className="added-check" />
           </>
         ) : (
           <>
@@ -166,8 +166,8 @@ export function ProductPurchase({ slug, name, price, inStock }: { slug: string; 
 
 function AddedLabel() {
   return (
-    <span className="inline-flex items-center gap-2" role="status">
-      Added <CheckIcon width={16} height={16} />
+    <span className="added-confirmation inline-flex items-center gap-2" role="status">
+      Added <CheckIcon width={16} height={16} className="added-check" />
     </span>
   );
 }

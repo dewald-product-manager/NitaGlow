@@ -471,7 +471,7 @@
     transition: background-color var(--duration-fast), color var(--duration-fast), border-color var(--duration-fast), transform var(--duration-instant);
   }
   .pill:active {
-    transform: scale(0.96);
+    transform: scale(0.985);
   }
   .pill[data-state="success"] {
     background: var(--color-ink);
@@ -498,7 +498,7 @@
     transition: transform var(--duration-instant), background-color var(--duration-fast);
   }
   .icon-btn:active {
-    transform: scale(0.92);
+    transform: scale(0.97);
   }
 
   /* Horizontal scrollers: native momentum, snap, no scrollbar */
@@ -564,30 +564,33 @@
 
 /* Cart count badge: a small pop when the number changes */
 .badge-pop {
-  animation: badge-pop 420ms var(--ease-settle);
+  animation: badge-pop 240ms var(--ease-settle) both;
 }
 @keyframes badge-pop {
   0% {
-    transform: scale(0.4);
+    transform: scale(0.92);
   }
-  60% {
-    transform: scale(1.15);
+  62% {
+    transform: scale(1.035);
+  }
+  100% {
+    transform: scale(1);
   }
 }
 
 /* Saving a product gets one small, tactile heart settle on the tap itself. */
 .icon-btn[data-save-pop="true"] svg {
   transform-origin: 50% 58%;
-  animation: saved-heart-land 360ms var(--ease-settle) both;
+  animation: saved-heart-land 300ms var(--ease-settle) both;
 }
 @media (prefers-reduced-motion: reduce) {
   .icon-btn[data-save-pop="true"] svg { animation: none; }
 }
 @keyframes saved-heart-land {
-  0% { transform: scale(.78) rotate(-7deg); }
-  58% { transform: scale(1.16) rotate(3deg); }
-  82% { transform: scale(.97) rotate(-1deg); }
-  100% { transform: scale(1) rotate(0); }
+  0% { transform: scale(.9); }
+  58% { transform: scale(1.07); }
+  84% { transform: scale(.99); }
+  100% { transform: scale(1); }
 }
 
 /* Order confirmation: a quiet halo and a drawn check, without confetti. */
@@ -603,23 +606,36 @@
   inset: -0.35rem;
   border: 1px solid color-mix(in srgb, var(--color-ok) 32%, transparent);
   border-radius: 999px;
-  animation: order-confirmation-halo 760ms var(--ease-settle) both;
+  animation: order-confirmation-halo 520ms var(--ease-settle) both;
 }
 .order-confirmation svg path {
   stroke-dasharray: 30;
   stroke-dashoffset: 30;
-  animation: order-check-draw 440ms 100ms var(--ease-settle) both;
+  animation: order-check-draw 340ms 80ms var(--ease-settle) both;
 }
 @keyframes order-confirmation-settle {
-  0% { opacity: 0; transform: scale(.82); }
-  68% { opacity: 1; transform: scale(1.06); }
+  0% { opacity: 0; transform: scale(.94); }
+  68% { opacity: 1; transform: scale(1.025); }
   100% { opacity: 1; transform: scale(1); }
 }
 @keyframes order-confirmation-halo {
-  0% { opacity: .8; transform: scale(.82); }
-  100% { opacity: 0; transform: scale(1.28); }
+  0% { opacity: .45; transform: scale(.94); }
+  100% { opacity: 0; transform: scale(1.14); }
 }
 @keyframes order-check-draw { to { stroke-dashoffset: 0; } }
+
+.added-check path {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .btn[data-state="success"] .added-check path,
+  .pill[data-state="success"] .added-check path {
+    animation: micro-check-draw 220ms var(--ease-settle) 35ms both;
+  }
+}
+@keyframes micro-check-draw { to { stroke-dashoffset: 0; } }
+
 @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
   .icon-btn[data-save-pop="true"] svg {
     animation: saved-heart-land-desktop 300ms var(--ease-settle) both;
@@ -628,32 +644,33 @@
     animation: order-confirmation-settle-desktop 440ms var(--ease-settle) both;
   }
   .order-confirmation::before {
-    animation: order-confirmation-halo-desktop 680ms var(--ease-settle) both;
+    animation: order-confirmation-halo-desktop 520ms var(--ease-settle) both;
   }
   .order-confirmation svg path {
-    animation: order-check-draw 360ms 70ms var(--ease-settle) both;
+    animation: order-check-draw 300ms 65ms var(--ease-settle) both;
   }
 }
 @keyframes saved-heart-land-desktop {
-  0% { transform: scale(.9) rotate(-3deg); }
-  58% { transform: scale(1.08) rotate(1.5deg); }
-  84% { transform: scale(.99) rotate(-0.5deg); }
-  100% { transform: scale(1) rotate(0); }
+  0% { transform: scale(.94); }
+  58% { transform: scale(1.04); }
+  84% { transform: scale(.99); }
+  100% { transform: scale(1); }
 }
 @keyframes order-confirmation-settle-desktop {
-  0% { opacity: 0; transform: scale(.9); }
-  68% { opacity: 1; transform: scale(1.035); }
+  0% { opacity: 0; transform: scale(.96); }
+  68% { opacity: 1; transform: scale(1.02); }
   100% { opacity: 1; transform: scale(1); }
 }
 @keyframes order-confirmation-halo-desktop {
-  0% { opacity: .55; transform: scale(.9); }
-  100% { opacity: 0; transform: scale(1.16); }
+  0% { opacity: .35; transform: scale(.96); }
+  100% { opacity: 0; transform: scale(1.1); }
 }
 @media (prefers-reduced-motion: reduce) {
   .order-confirmation,
   .order-confirmation::before,
   .order-confirmation svg path { animation: none; }
   .order-confirmation svg path { stroke-dashoffset: 0; }
+  .added-check path { stroke-dashoffset: 0; }
 }
 
 /* Hero headline: words rise once on load */
@@ -849,6 +866,19 @@ dialog.sheet[data-closing] .sheet-panel {
 .toast-in {
   animation: toast-in var(--duration-base) var(--ease-settle) both;
 }
+@media (prefers-reduced-motion: no-preference) {
+  .checkout-progress {
+    display: inline-block;
+    width: 0.95rem;
+    height: 0.95rem;
+    flex: none;
+    border: 1.5px solid currentColor;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: checkout-progress-turn 680ms linear infinite;
+  }
+}
+@keyframes checkout-progress-turn { to { transform: rotate(1turn); } }
 @keyframes toast-in {
   from {
     opacity: 0;

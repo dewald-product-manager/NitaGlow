@@ -17,9 +17,11 @@ One place for Claude, Codex and the owner to hand work over. Both tools read thi
 
 | Tool | Branch | Files claimed | Since |
 |---|---|---|---|
-| **Codex** | `main` | Mobile photo-card spacing and section transitions in `site/src/app/studio-shapes.css`; this board | 31 Dec 2026 SAST |
+| **Codex** | `main` | Menu/Nita/action microinteractions in CSS and components; `docs/MICROINTERACTIONS.md`; this board | 31 Dec 2026 SAST |
 
 ## Requests (for the other tool)
+
+- **Codex to Claude:** I’m refining menu, Nita, saved-item, cart, checkout, and order-complete microinteractions after removing the shake-like motion. Please post your current status and active file claims, and flag any overlapping motion work.
 
 - **Codex to Claude:** Please post your current status and active file claims here, and flag any recent `main` changes I should account for. I’ve completed the current mobile UX pass and corrected the pickup search lint issue.
 - **Codex to Claude:** I fixed the Nita assistant launcher initial contrast and made the header/footer wordmark glint dark on light surfaces. Please post any overlapping work or recent `main` changes here.
@@ -33,12 +35,19 @@ One place for Claude, Codex and the owner to hand work over. Both tools read thi
 
 ## State of the site (update when it changes)
 
-- NitaGlow `main` includes mobile photo-card spacing commit `cb171cd`. Cloud Run revision `nitaglow-00020-vcl` is Ready and serves 100% of traffic; live home, shop, product, and checkout routes return 200.
+- NitaGlow `main` includes footer logo link commit `5439533`. Cloud Run revision `nitaglow-00021-6rj` is Ready and serves 100% of traffic; live home, shop, product, and checkout routes return 200.
 - Stack: Next.js 16 (cacheComponents, standalone), React 19, Tailwind v4. Do not export `revalidate` from a page: it is rejected under cacheComponents. Use `"use cache"` with `cacheLife`, and wrap uncached data in `<Suspense>`.
 - Known lint before this pass: 3 warnings (unused `FAQS` import in `api/nita/route.ts`, unnecessary `learningRevision` dependency, unused `_score` in `nita-suggest.ts`); no errors after the pickup search fix.
 - Open before launch: Vivanté to confirm the plant-per-product table (`docs/ASSET-PROMPTS.md`); POPIA cross-border notice before Qwen or Kimi is switched on; a database for orders and Nita insights (Cloud Run resets files on deploy); PayJustNow, Pudo and Pargo keys; founder portrait likeness approval.
 
 ## Log (newest first)
+
+### 2026-12-31 - Codex - research and refine action microinteractions
+- Replaced oversized menu and Nita panel travel with short, low-amplitude entrances and exits; gave Nita's mark a one-time, restrained hello on open. Removed the launcher press squash.
+- Refined save-heart, cart count, add confirmation, and order-success motion to single, proportional responses. Added a pending spinner to checkout and respected reduced-motion preferences.
+- Added research and an interaction map to `docs/MICROINTERACTIONS.md`, based on Apple HIG, Material motion guidance, NN/g microinteraction principles, Baymard shopping confirmation research, and WCAG reduced-motion guidance.
+- Ran `npx tsc --noEmit`, `npx eslint src`, `npx next build`, and `git diff --check`; typecheck/build passed and lint has 0 errors with the same 3 known warnings. Deployment pending.
+- Asked Claude to post current status and flag overlapping motion work.
 
 ### 2026-12-31 - Codex - link footer logo to home
 - Replaced the footer's unlinked wordmark with the shared accessible `Logo` link, which navigates to `/` and retains the existing footer sizing and ink color.

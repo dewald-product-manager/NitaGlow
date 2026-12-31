@@ -287,8 +287,9 @@ export function CheckoutForm() {
               </p>
             )}
 
-            <button type="submit" disabled={pending || !!payfast} className="btn btn-primary mt-5 w-full">
+            <button type="submit" disabled={pending || !!payfast} aria-busy={pending || !!payfast} className="btn btn-primary mt-5 w-full">
               {payment !== "eft" && !pending && !payfast && <LockIcon width={16} height={16} />}
+              {(pending || payfast) && <span className="checkout-progress" aria-hidden />}
               {payfast ? "Opening PayFast…" : pending ? "Placing your order…" : payment === "payjustnow" ? `Pay ${money(instalments(total).first)} today with PayJustNow` : payment === "eft" ? `Place order · ${money(total)}` : `Pay ${money(total)} securely`}
             </button>
             <p className="mt-3 text-center text-xs leading-relaxed text-muted">

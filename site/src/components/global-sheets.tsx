@@ -24,7 +24,7 @@ export function GlobalSheets() {
   const sheet = useSheet();
   return (
     <>
-      <Sheet open={sheet.kind === "menu"} onClose={closeSheet} label="Shop" title={<span className="display text-2xl">Shop</span>}>
+      <Sheet open={sheet.kind === "menu"} onClose={closeSheet} label="Shop" title={<span className="display text-2xl">Shop</span>} className="shop-menu">
         <ShopDirectory />
       </Sheet>
       <Sheet open={sheet.kind === "search"} onClose={closeSheet} label="Search" variant="full" title={<span className="display text-2xl">Search</span>}>
