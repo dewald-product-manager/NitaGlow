@@ -15,6 +15,7 @@
   --seam-618: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201440%20100%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%20100%20Q720%20-61.812%201440%2038.208%20V100%20H0%20Z%22%20fill%3D%22black%22%2F%3E%3C%2Fsvg%3E");
   --seam-315: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201440%20100%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%2021.182%20Q720%20-46.024%201440%20100%20V100%20H0%20Z%22%20fill%3D%22black%22%2F%3E%3C%2Fsvg%3E");
   --seam-500: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201440%20100%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%2061.8%20Q720%20-61.8%201440%2061.8%20V100%20H0%20Z%22%20fill%3D%22black%22%2F%3E%3C%2Fsvg%3E");
+  --ritual-seam: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201440%20100%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%2048%20Q720%20-12%201440%2048%20V100%20H0%20Z%22%20fill%3D%22black%22%2F%3E%3C%2Fsvg%3E");
   --feather-portrait-m: linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.008) 2.4%, rgba(0, 0, 0, 0.06) 4.8%, rgba(0, 0, 0, 0.165) 7.2%, rgba(0, 0, 0, 0.318) 9.6%, rgba(0, 0, 0, 0.5) 12%, rgba(0, 0, 0, 0.682) 14.4%, rgba(0, 0, 0, 0.835) 16.8%, rgba(0, 0, 0, 0.94) 19.2%, rgba(0, 0, 0, 0.992) 21.6%, rgb(0, 0, 0) 24%, rgb(0, 0, 0) 77%, rgba(0, 0, 0, 0.992) 79.3%, rgba(0, 0, 0, 0.94) 81.6%, rgba(0, 0, 0, 0.835) 83.9%, rgba(0, 0, 0, 0.682) 86.2%, rgba(0, 0, 0, 0.5) 88.5%, rgba(0, 0, 0, 0.318) 90.8%, rgba(0, 0, 0, 0.165) 93.1%, rgba(0, 0, 0, 0.06) 95.4%, rgba(0, 0, 0, 0.008) 97.7%, rgba(0, 0, 0, 0) 100%), linear-gradient(rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.06) 2.5%, rgba(0, 0, 0, 0.22) 5%, rgba(0, 0, 0, 0.45) 7.5%, rgba(0, 0, 0, 0.68) 10%, rgba(0, 0, 0, 0.86) 12.5%, rgba(0, 0, 0, 0.96) 15%, rgb(0, 0, 0) 17.5%, rgb(0, 0, 0) 100%);
   --feather-portrait: linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.008) 2.9%, rgba(0, 0, 0, 0.06) 5.8%, rgba(0, 0, 0, 0.165) 8.7%, rgba(0, 0, 0, 0.318) 11.6%, rgba(0, 0, 0, 0.5) 14.5%, rgba(0, 0, 0, 0.682) 17.4%, rgba(0, 0, 0, 0.835) 20.3%, rgba(0, 0, 0, 0.94) 23.2%, rgba(0, 0, 0, 0.992) 26.1%, rgb(0, 0, 0) 29%, rgb(0, 0, 0) 74%, rgba(0, 0, 0, 0.992) 76.6%, rgba(0, 0, 0, 0.94) 79.2%, rgba(0, 0, 0, 0.835) 81.8%, rgba(0, 0, 0, 0.682) 84.4%, rgba(0, 0, 0, 0.5) 87%, rgba(0, 0, 0, 0.318) 89.6%, rgba(0, 0, 0, 0.165) 92.2%, rgba(0, 0, 0, 0.06) 94.8%, rgba(0, 0, 0, 0.008) 97.4%, rgba(0, 0, 0, 0) 100%), linear-gradient(rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.06) 2.5%, rgba(0, 0, 0, 0.22) 5%, rgba(0, 0, 0, 0.45) 7.5%, rgba(0, 0, 0, 0.68) 10%, rgba(0, 0, 0, 0.86) 12.5%, rgba(0, 0, 0, 0.96) 15%, rgb(0, 0, 0) 17.5%, rgb(0, 0, 0) 100%);
 }
@@ -48,6 +49,7 @@
 .seam-618 { --c: var(--seam-618); }
 .seam-315 { --c: var(--seam-315); }
 .seam-500 { --c: var(--seam-500); }
+.ritual-join { --c: var(--ritual-seam); }
 .contour-swell { --c: var(--contour-swell); }
 .contour-rise { --c: var(--contour-rise); }
 .contour-fall { --c: var(--contour-fall); }

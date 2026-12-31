@@ -250,7 +250,7 @@ function MirrorRitual() {
 
 function CleanseRitual() {
   return (
-    <section aria-labelledby="cleanse" className="contour seam-382 z-[1] overflow-x-clip bg-[linear-gradient(120deg,#efe5d2,#f8f3e9_68%,#fbf9f5)] md:grid md:grid-cols-[61.8%_1fr]">
+    <section aria-labelledby="cleanse" className="contour ritual-join z-[1] overflow-x-clip bg-[linear-gradient(120deg,#efe5d2,#f8f3e9_68%,#fbf9f5)] md:grid md:grid-cols-[61.8%_1fr]">
       <Image
         src="/studio/human/fresh-start.webp"
         alt="Profiles of a young woman and an older woman with clear, calm skin, looking the same way"
