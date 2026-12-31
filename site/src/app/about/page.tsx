@@ -37,7 +37,6 @@ export default function AboutPage() {
             <p>Everyday skincare should feel familiar, considered and personal. Nita Glow makes it easier to explore Vivanté and find the essentials that fit your routine.</p>
             <p>Based in South Africa, Nita Glow distributes Vivanté skincare and Vitality supplements. We&rsquo;re here to help you understand the range and find your favourites again when it&rsquo;s time to replenish.</p>
           </div>
-          <p className="mt-5 max-w-[30ch] text-xs text-muted">Portrait concept · likeness approval before publication</p>
           <Link href="/shop" className="btn btn-primary mt-6 self-start">
             Explore the collection <ArrowIcon width={18} height={18} />
           </Link>
@@ -50,7 +49,6 @@ export default function AboutPage() {
           <span className="niche-a absolute inset-0 overflow-hidden bg-[radial-gradient(at_70%_15%,#f8f1e4,#e9dcc4_95%)]">
             <Image src={FOUNDER.image} alt={`Portrait of ${FOUNDER.name}`} fill sizes="(min-width: 768px) 36rem, 100vw" className="object-cover object-[50%_18%]" />
           </span>
-          <p className="absolute bottom-[6%] right-[8%] rounded-full bg-porcelain/85 px-3 py-1 text-[0.6875rem] text-muted backdrop-blur">Portrait concept · likeness approval before publication</p>
         </div>
         <div className="container-x pb-[calc(var(--contour)+2.5rem)] pt-7 md:order-1 md:py-24 md:pl-[max(var(--gutter),5.5vw)]">
           <p className="eyebrow">Behind Vivanté</p>

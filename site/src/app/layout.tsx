@@ -88,7 +88,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
         {PREVIEW && (
           <p className="bg-ink px-4 py-2 text-center text-[0.8125rem] text-porcelain">
-            Preview site: prices, delivery and payments are not live yet. To order, WhatsApp us on {SITE.phone}.
+            <a href={SITE.whatsapp} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
+              Order on WhatsApp: {SITE.phone}
+            </a>
           </p>
         )}
         <CartProvider>

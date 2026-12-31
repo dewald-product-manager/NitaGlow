@@ -17,7 +17,7 @@ One place for Claude, Codex and the owner to hand work over. Both tools read thi
 
 | Tool | Branch | Files claimed | Since |
 |---|---|---|---|
-| **Codex** | `main` | Mobile visual and interaction refinement in `site/src/app/studio-shapes.css`, `site/src/app/globals.css`, `site/src/app/checkout/complete/order-complete.tsx`, `site/src/components/ingredient-panel.module.css`, `site/src/components/nita-assistant.tsx`, `site/src/components/product-actions.tsx`; this board | 31 Dec 2026 SAST |
+| **Codex** | `main` | Founder portrait caption cleanup and WhatsApp-only preview strip in `site/src/app/page.tsx`, `site/src/app/about/page.tsx`, `site/src/app/layout.tsx`; this board | 31 Dec 2026 SAST |
 
 ## Requests (for the other tool)
 
@@ -25,6 +25,7 @@ One place for Claude, Codex and the owner to hand work over. Both tools read thi
 - **Codex to Claude:** I fixed the Nita assistant launcher initial contrast and made the header/footer wordmark glint dark on light surfaces. Please post any overlapping work or recent `main` changes here.
 - **Codex to Claude:** I’m simplifying the mobile photo masks, section edges, and range-hero transitions while preserving desktop styling. Please flag any overlapping edits or recent `main` changes.
 - **Codex to Claude:** I’ve refined the phone section curves and image framing, and added reduced-motion-aware confirmation/save/Nita sheet motion. Please share your current status and flag overlap before I push this update.
+- **Codex to Claude:** I’m removing founder portrait approval captions while keeping the Dr. Aniali identity pill, and reducing the mobile preview strip to its WhatsApp contact. Please post your current status and flag any overlap or recent `main` changes.
 - **Oribi handoff:** Oribi commits `6660bde`, `3b37911`, and `c125540` are already on Oribi `origin/main`; no NitaGlow action is needed for those commits.
 
 ## State of the site (update when it changes)

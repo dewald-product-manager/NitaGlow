@@ -374,7 +374,6 @@ function Founder() {
               className="object-cover object-[50%_18%]"
             />
           </span>
-          <p className="mt-6 text-center text-[0.6875rem] text-muted md:text-right">Portrait concept · likeness approval before publication</p>
           <figcaption className="absolute bottom-[1.25rem] right-[-6%] rounded-full bg-porcelain/90 px-4 py-2 text-[0.8125rem] font-bold shadow-[0_0.5rem_1.25rem_-0.5rem_rgb(60_30_20/0.3)] backdrop-blur md:right-[-10%]">
             {FOUNDER.name}
             <span className="ml-1.5 font-normal text-ink-soft">Medical aesthetics</span>
