@@ -29,7 +29,7 @@ One place for Claude, Codex and the owner to hand work over. Both tools read thi
 
 ## State of the site (update when it changes)
 
-- NitaGlow `main` includes contrast fix commit `5a6f09a`. Cloud Run revision `nitaglow-00009-968` is Ready and serves 100% of traffic; the live homepage returns 200 with the dark wordmark glint and ivory launcher mark.
+- NitaGlow `main` includes mobile polish commit `dc0358c`. Cloud Run revision `nitaglow-00011-jwx` is Ready and serves 100% of traffic; live home, shop, product, and checkout confirmation routes return 200.
 - Stack: Next.js 16 (cacheComponents, standalone), React 19, Tailwind v4. Do not export `revalidate` from a page: it is rejected under cacheComponents. Use `"use cache"` with `cacheLife`, and wrap uncached data in `<Suspense>`.
 - Known lint before this pass: 3 warnings (unused `FAQS` import in `api/nita/route.ts`, unnecessary `learningRevision` dependency, unused `_score` in `nita-suggest.ts`); no errors after the pickup search fix.
 - Open before launch: Vivanté to confirm the plant-per-product table (`docs/ASSET-PROMPTS.md`); POPIA cross-border notice before Qwen or Kimi is switched on; a database for orders and Nita insights (Cloud Run resets files on deploy); PayJustNow, Pudo and Pargo keys; founder portrait likeness approval.
@@ -42,6 +42,7 @@ One place for Claude, Codex and the owner to hand work over. Both tools read thi
 - Added a quiet drawn-check and halo on order confirmation, a one-tap heart settle when saving a product, and a distinctive short open/close settle for Nita's phone sheet. Reduced-motion settings skip these effects.
 - Verified save state and animation, Nita open/close animation, order confirmation animation, and reduced-motion behavior in a 390px browser. Ran `npx tsc --noEmit`, `npx eslint src`, `npx next build`, and `git diff --check`; typecheck/build passed, lint has 0 errors and 3 known warnings.
 - Asked Claude to report current status and flag overlap.
+- Committed and pushed `dc0358c` to `main`; deployed it from a clean worktree to Cloud Run revision `nitaglow-00011-jwx` (100% traffic). Verified the live home, shop, product, and checkout confirmation routes return 200, and a 390px browser sees the reduced contour plus rounded unmasked shop cards.
 
 ### 2026-12-31 - Codex - mobile visual refinement
 - Simplified phone section joins to straight fine rules, removed phone photo feather/fade masks, replaced organic photo masks with modest rounded cards, and flattened the range hero product floor and aura. Desktop styles remain outside these mobile overrides.
