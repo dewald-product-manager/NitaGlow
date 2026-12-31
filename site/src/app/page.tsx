@@ -250,7 +250,7 @@ function MirrorRitual() {
 
 function CleanseRitual() {
   return (
-    <section aria-labelledby="cleanse" className="contour balanced-join z-[1] overflow-x-clip bg-[linear-gradient(120deg,#efe5d2,#f8f3e9_68%,#fbf9f5)] md:grid md:grid-cols-[61.8%_1fr]">
+    <section aria-labelledby="cleanse" className="contour balanced-join join-from-sand z-[1] overflow-x-clip bg-[linear-gradient(120deg,#efe5d2,#f8f3e9_68%,#fbf9f5)] md:grid md:grid-cols-[61.8%_1fr]">
       <Image
         src="/studio/human/fresh-start.webp"
         alt="Profiles of a young woman and an older woman with clear, calm skin, looking the same way"
@@ -300,7 +300,7 @@ function RangeSlide({ slug, products }: { slug: string; products: string[] }) {
 
 function Sunlight() {
   return (
-    <section aria-labelledby="spf" className="contour balanced-join z-[1] overflow-x-clip bg-[linear-gradient(135deg,#f7e0df,#f8f3e9)] md:grid md:min-h-[clamp(30rem,39vw,38rem)] md:grid-cols-[51%_1fr]">
+    <section aria-labelledby="spf" className="contour balanced-join join-from-cleanser z-[1] overflow-x-clip bg-[linear-gradient(135deg,#f7e0df,#f8f3e9)] md:grid md:min-h-[clamp(30rem,39vw,38rem)] md:grid-cols-[51%_1fr]">
       <div className="mobile-photo-panel md-fade-r md-arc-r relative h-[19.25rem] overflow-hidden md:mx-0 md:w-auto md:rounded-none md:h-auto">
         <Image src="/studio/human/sunshine.webp" alt="A smiling woman with glowing skin against a bright pink background" fill sizes="(min-width: 768px) 52vw, 100vw" className="photo-tone scale-[1.08] object-cover object-[48%_40%]" />
       </div>

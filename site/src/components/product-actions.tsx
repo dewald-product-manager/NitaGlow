@@ -21,7 +21,7 @@ export function SaveButton({ slug, name, className = "", size = 18 }: { slug: st
       onClick={() => {
         const now = toggle(slug);
         setJustSaved(now);
-        showToast(now ? "Saved for later" : "Removed from saved", now ? { label: "View saved", run: () => router.push("/saved") } : undefined, 2400);
+        showToast(now ? "Saved for later" : "Removed from saved", now ? { label: "View saved", run: () => router.push("/saved") } : undefined, 2400, now ? "nita" : undefined);
       }}
       className={`icon-btn ${on ? "text-ink" : ""} ${className}`}
     >

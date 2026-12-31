@@ -31,25 +31,31 @@ export function useSheet(): Sheet {
 }
 
 /* Toasts: short confirmations with one optional action, announced politely. */
-export type Toast = { id: number; text: string; action?: { label: string; run: () => void } };
+export type Toast = { id: number; text: string; action?: { label: string; run: () => void }; origin?: "nita"; closing?: boolean };
 let toast: Toast | null = null;
 let toastTimer: ReturnType<typeof setTimeout> | null = null;
+let toastExitTimer: ReturnType<typeof setTimeout> | null = null;
 const toastListeners = new Set<() => void>();
 const emitToast = () => toastListeners.forEach((l) => l());
 
-export function showToast(text: string, action?: Toast["action"], ms = 3200) {
-  toast = { id: Date.now(), text, action };
-  emitToast();
+export function showToast(text: string, action?: Toast["action"], ms = 3200, origin?: Toast["origin"]) {
   if (toastTimer) clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => {
-    toast = null;
-    emitToast();
-  }, ms);
+  if (toastExitTimer) clearTimeout(toastExitTimer);
+  toast = { id: Date.now(), text, action, origin };
+  emitToast();
+  toastTimer = setTimeout(dismissToast, ms);
 }
 
 export function dismissToast() {
-  toast = null;
+  if (!toast || toast.closing) return;
+  if (toastTimer) clearTimeout(toastTimer);
+  toast = { ...toast, closing: true };
   emitToast();
+  toastExitTimer = setTimeout(() => {
+    toast = null;
+    toastExitTimer = null;
+    emitToast();
+  }, toast.origin === "nita" ? 220 : 160);
 }
 
 export function useToast(): Toast | null {

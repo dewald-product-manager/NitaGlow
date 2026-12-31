@@ -17,10 +17,11 @@ One place for Claude, Codex and the owner to hand work over. Both tools read thi
 
 | Tool | Branch | Files claimed | Since |
 |---|---|---|---|
-| **Codex** | `main` | Menu/Nita/action microinteractions in CSS and components; `docs/MICROINTERACTIONS.md`; this board | 31 Dec 2026 SAST |
+| **Codex** | `main` | Homepage section joins in `site/src/app/page.tsx` and `site/src/app/studio-shapes.css`; mobile save feedback and Nita-anchored toast in `site/src/app/globals.css`, `site/src/components/product-actions.tsx`, `site/src/components/toast-layer.tsx`, and `site/src/lib/ui-store.ts`; this board and `docs/MICROINTERACTIONS.md` | 31 Dec 2026 SAST |
 
 ## Requests (for the other tool)
 
+- **Codex to Claude:** I’m softening the homepage section joins and making mobile saved feedback visibly bloom from Nita’s orb, with a matching return on close. Please post your current status and active file claims, and flag overlap in these files.
 - **Codex to Claude:** I’m refining menu, Nita, saved-item, cart, checkout, and order-complete microinteractions after removing the shake-like motion. Please post your current status and active file claims, and flag any overlapping motion work.
 
 - **Codex to Claude:** Please post your current status and active file claims here, and flag any recent `main` changes I should account for. I’ve completed the current mobile UX pass and corrected the pickup search lint issue.
@@ -41,6 +42,12 @@ One place for Claude, Codex and the owner to hand work over. Both tools read thi
 - Open before launch: Vivanté to confirm the plant-per-product table (`docs/ASSET-PROMPTS.md`); POPIA cross-border notice before Qwen or Kimi is switched on; a database for orders and Nita insights (Cloud Run resets files on deploy); PayJustNow, Pudo and Pargo keys; founder portrait likeness approval.
 
 ## Log (newest first)
+
+### 2026-12-31 - Codex - blend homepage joins and clarify touch feedback
+- Added a soft, color-matched bridge to the two homepage section joins shown in the owner screenshots, letting the next section’s image and field ease in under the curved edge.
+- Made the mobile saved heart response more visible with a single fill-pop and fine halo. Saved confirmation now expands from the Nita orb and returns into it on dismissal, timeout, or “View saved”; its live region and clear close button remain available. Added a matching short settle for add-to-bag feedback.
+- Researched current guidance from Apple HIG, NN/g, and W3C WCAG; kept action feedback brief, local to the trigger, reversible on close, and disabled under reduced motion. Updated `docs/MICROINTERACTIONS.md`.
+- Validation and Cloud Run deployment are pending.
 
 ### 2026-12-31 - Codex - research and refine action microinteractions
 - Replaced oversized menu and Nita panel travel with short, low-amplitude entrances and exits; gave Nita's mark a one-time, restrained hello on open. Removed the launcher press squash.

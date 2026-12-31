@@ -50,6 +50,18 @@
 .seam-315 { --c: var(--seam-315); }
 .seam-500 { --c: var(--seam-500); }
 .balanced-join { --c: var(--balanced-join-seam); }
+.join-from-sand { --join-veil: rgb(239 229 210 / 0.82); }
+.join-from-cleanser { --join-veil: rgb(246 241 232 / 0.78); }
+.join-from-sand::before,
+.join-from-cleanser::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 0 0 auto;
+  height: clamp(2.5rem, 5.2vw, 5.5rem);
+  background: linear-gradient(180deg, var(--join-veil) 0%, color-mix(in srgb, var(--join-veil) 48%, transparent) 44%, transparent 100%);
+  pointer-events: none;
+}
 .contour-swell { --c: var(--contour-swell); }
 .contour-rise { --c: var(--contour-rise); }
 .contour-fall { --c: var(--contour-fall); }
