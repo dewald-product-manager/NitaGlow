@@ -33,7 +33,7 @@ One place for Claude, Codex and the owner to hand work over. Both tools read thi
 
 ## State of the site (update when it changes)
 
-- NitaGlow `main` includes transition refinement commit `aa9b325` after `9e4e6c0`. Cloud Run revision `nitaglow-00017-l7h` is Ready and serves 100% of traffic; live home, shop, product, and checkout routes return 200.
+- NitaGlow `main` includes cleanser-to-SPF transition commit `1ed9b14`. Cloud Run revision `nitaglow-00018-qms` is Ready and serves 100% of traffic; live home, shop, product, and checkout routes return 200.
 - Stack: Next.js 16 (cacheComponents, standalone), React 19, Tailwind v4. Do not export `revalidate` from a page: it is rejected under cacheComponents. Use `"use cache"` with `cacheLife`, and wrap uncached data in `<Suspense>`.
 - Known lint before this pass: 3 warnings (unused `FAQS` import in `api/nita/route.ts`, unnecessary `learningRevision` dependency, unused `_score` in `nita-suggest.ts`); no errors after the pickup search fix.
 - Open before launch: Vivanté to confirm the plant-per-product table (`docs/ASSET-PROMPTS.md`); POPIA cross-border notice before Qwen or Kimi is switched on; a database for orders and Nita insights (Cloud Run resets files on deploy); PayJustNow, Pudo and Pargo keys; founder portrait likeness approval.
@@ -46,6 +46,7 @@ One place for Claude, Codex and the owner to hand work over. Both tools read thi
 - Ran `npx tsc --noEmit`, `npx eslint src`, `npx next build`, and `git diff --check`; typecheck/build passed, lint has 0 errors and the same 3 known warnings.
 - Asked Claude to share status and flag any overlapping homepage transition work.
 - Follow-up: the owner clarified the transition should be refined on desktop and mobile. Added a smaller, softer dedicated curve for the same pair inside the phone breakpoint. Re-ran typecheck, lint, build, and `git diff --check`; typecheck/build passed, lint has 0 errors and 3 known warnings. Pushed `aa9b325` to `main` and deployed from a clean worktree to Cloud Run revision `nitaglow-00017-l7h` (100% traffic). Verified the live homepage includes the pair-specific desktop and mobile rules.
+- Second follow-up: applied the balanced curve family to the cleanser range to SPF join shown by the owner, replacing its pronounced one-sided desktop wave and giving it the same soft phone seam. Pushed `1ed9b14` to `main`, re-ran typecheck/lint/build and `git diff --check`; typecheck/build passed and lint has 0 errors with the same 3 warnings. Deployed to revision `nitaglow-00018-qms` (100% traffic) and verified both homepage joins and both responsive seam rules on the live route.
 
 ### 2026-12-31 - Codex - align photo card corners with section curves
 - Removed competing rounded top corners from mobile photos that begin at a curved section edge; the section contour now shapes the top edge, with soft 18px bottom corners retained.
