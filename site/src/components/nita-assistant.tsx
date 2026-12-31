@@ -67,7 +67,7 @@ export function NitaAssistant({ initialOpen = false, showLauncher = true, onRead
   const [open, setOpen] = useState(initialOpen);
   const fab = useRef<HTMLButtonElement>(null);
 
-  // The intro plays after a 1.1s delay, so a returning visitor's button is made static before it starts.
+  // Keep the short label introduction, but render the monogram fully from first paint.
   useEffect(() => {
     if (!showLauncher) return;
     try {

@@ -30,13 +30,13 @@ export function MonogramPaths({ n = "currentColor", glint = PEACH, nClass, glint
   );
 }
 
-/** The "nita glow" wordmark, stacked by default. Plum parts follow the text colour (ivory on plum); the glint stays peach. */
+/** The "nita glow" wordmark, stacked by default. The glint follows the mark colour on light surfaces. */
 export function Wordmark({ className = "", stacked = true }: { className?: string; stacked?: boolean }) {
   // Stacked is the default: "nita" over "glow". Horizontal: one line.
   return (
     <svg viewBox={stacked ? "-10 -13 296.8 210" : "-10 -13 536.192 110"} className={className} aria-hidden focusable="false">
       <path d="M0 7.4 C11.8 5.2 22.1 7.4 27.5 13.1 C30.9 16.7 31.8 21.0 31.8 26.2 L31.8 34.3 C38.5 23.0 48.8 16.0 58.7 16.0 C74.0 16.0 80.3 27.4 80.3 42.1 L80.3 56.8 C80.3 66.7 84.4 73.4 90.5 73.4 C94.1 73.4 97.2 71.0 99.35 67.95 L100 68.25 C96.5 77.2 88.0 81.6 78.4 81.6 C67.9 81.6 61.0 75.4 61.0 65.5 L61.0 43.7 C61.0 31.6 56.1 25.2 48.2 25.2 C38.2 25.2 30.45 35.1 30.45 45.8 L30.45 69.0 C30.45 76.1 32.75 78.0 38.25 78.8 L38.25 80.0 L4.8 80.0 L4.8 78.8 C10.6 78.0 12.4 76.0 12.4 69.0 L12.4 29.5 C12.4 19.6 8.4 11.2 0 8.3 Z" fill="currentColor" fillRule="evenodd" />
-      <path d="M9 34C8.5 40 7 43 4 43.7C7 44.5 8.5 47 9 53C9.6 47 11 44.5 14 43.7C11 43 9.6 40 9 34Z" fill={PEACH} fillRule="evenodd" transform="translate(73.5 -40.8) scale(1.2)" />
+      <path d="M9 34C8.5 40 7 43 4 43.7C7 44.5 8.5 47 9 53C9.6 47 11 44.5 14 43.7C11 43 9.6 40 9 34Z" fill="currentColor" fillRule="evenodd" transform="translate(73.5 -40.8) scale(1.2)" />
       <path d="M0 16.2 C10.8 14.6 20.6 16.4 25.6 22 C28.7 25.5 29.4 30 29.4 35.1 L29.4 69 C29.4 76.1 31.7 78 37.2 78.8 L37.2 80 L3.8 80 L3.8 78.8 C9.6 78 11.4 76 11.4 69 L11.4 36.5 C11.4 27.7 7.8 20.4 0 17.1 Z" fill="currentColor" transform="translate(105 0)" />
       <circle cx="125" cy="2.3" r="7.15" fill="currentColor" />
       <path d="M0 26 C10.4 21.9 18 13.8 21.7 0 L23.7 0 L23.7 21.8 L44.2 21.8 L44.2 25.6 L23.7 25.6 L23.7 58.7 C23.7 67.8 26.9 73.8 33.5 73.8 C38.2 73.8 42.3 71 46 66.6 L47 67.2 C43.4 75.8 36 81.4 26.2 81.4 C13.1 81.4 5.1 74.7 5.1 60.2 L5.1 25.6 L0 25.6 Z" fill="currentColor" transform="translate(145 0)" />
@@ -56,7 +56,7 @@ export function NitaWord({ className = "", label }: { className?: string; label?
   return (
     <svg viewBox="-3 -12 286 96" className={className} role={label ? "img" : undefined} aria-label={label} aria-hidden={label ? undefined : true} focusable="false">
       <path d="M0 7.4 C11.8 5.2 22.1 7.4 27.5 13.1 C30.9 16.7 31.8 21.0 31.8 26.2 L31.8 34.3 C38.5 23.0 48.8 16.0 58.7 16.0 C74.0 16.0 80.3 27.4 80.3 42.1 L80.3 56.8 C80.3 66.7 84.4 73.4 90.5 73.4 C94.1 73.4 97.2 71.0 99.35 67.95 L100 68.25 C96.5 77.2 88.0 81.6 78.4 81.6 C67.9 81.6 61.0 75.4 61.0 65.5 L61.0 43.7 C61.0 31.6 56.1 25.2 48.2 25.2 C38.2 25.2 30.45 35.1 30.45 45.8 L30.45 69.0 C30.45 76.1 32.75 78.0 38.25 78.8 L38.25 80.0 L4.8 80.0 L4.8 78.8 C10.6 78.0 12.4 76.0 12.4 69.0 L12.4 29.5 C12.4 19.6 8.4 11.2 0 8.3 Z" fill="currentColor" fillRule="evenodd" />
-      <path d="M9 34C8.5 40 7 43 4 43.7C7 44.5 8.5 47 9 53C9.6 47 11 44.5 14 43.7C11 43 9.6 40 9 34Z" fill={PEACH} fillRule="evenodd" transform="translate(73.5 -40.8) scale(1.2)" />
+      <path d="M9 34C8.5 40 7 43 4 43.7C7 44.5 8.5 47 9 53C9.6 47 11 44.5 14 43.7C11 43 9.6 40 9 34Z" fill="currentColor" fillRule="evenodd" transform="translate(73.5 -40.8) scale(1.2)" />
       <path d="M0 16.2 C10.8 14.6 20.6 16.4 25.6 22 C28.7 25.5 29.4 30 29.4 35.1 L29.4 69 C29.4 76.1 31.7 78 37.2 78.8 L37.2 80 L3.8 80 L3.8 78.8 C9.6 78 11.4 76 11.4 69 L11.4 36.5 C11.4 27.7 7.8 20.4 0 17.1 Z" fill="currentColor" transform="translate(105 0)" />
       <circle cx="125" cy="2.3" r="7.15" fill="currentColor" />
       <path d="M0 26 C10.4 21.9 18 13.8 21.7 0 L23.7 0 L23.7 21.8 L44.2 21.8 L44.2 25.6 L23.7 25.6 L23.7 58.7 C23.7 67.8 26.9 73.8 33.5 73.8 C38.2 73.8 42.3 71 46 66.6 L47 67.2 C43.4 75.8 36 81.4 26.2 81.4 C13.1 81.4 5.1 74.7 5.1 60.2 L5.1 25.6 L0 25.6 Z" fill="currentColor" transform="translate(145 0)" />
