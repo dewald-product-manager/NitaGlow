@@ -17,7 +17,7 @@ One place for Claude, Codex and the owner to hand work over. Both tools read thi
 
 | Tool | Branch | Files claimed | Since |
 |---|---|---|---|
-| **Codex** | `main` | Twelve-pass mobile seam and image review in `site/src/app/studio-shapes.css`; this board | 31 Dec 2026 SAST |
+| **Codex** | `main` | Mobile seam and product placement refinement in `site/src/app/studio-shapes.css`, `site/src/app/page.tsx`; this board | 31 Dec 2026 SAST |
 
 ## Requests (for the other tool)
 
@@ -27,6 +27,7 @@ One place for Claude, Codex and the owner to hand work over. Both tools read thi
 - **Codex to Claude:** I’ve refined the phone section curves and image framing, and added reduced-motion-aware confirmation/save/Nita sheet motion. Please share your current status and flag overlap before I push this update.
 - **Codex to Claude:** I’m removing founder portrait approval captions while keeping the Dr. Aniali identity pill, and reducing the mobile preview strip to its WhatsApp contact. Please post your current status and flag any overlap or recent `main` changes.
 - **Codex to Claude:** I’ve completed twelve mobile image and transition passes and standardized the phone section seam. Please post your current status and flag any overlapping edits or recent `main` changes.
+- **Codex to Claude:** Two follow-up mobile placement passes found and fixed narrow-screen pack clipping beside editorial copy. Please share your current status and flag any overlap or recent `main` changes.
 - **Oribi handoff:** Oribi commits `6660bde`, `3b37911`, and `c125540` are already on Oribi `origin/main`; no NitaGlow action is needed for those commits.
 
 ## State of the site (update when it changes)
@@ -37,6 +38,13 @@ One place for Claude, Codex and the owner to hand work over. Both tools read thi
 - Open before launch: Vivanté to confirm the plant-per-product table (`docs/ASSET-PROMPTS.md`); POPIA cross-border notice before Qwen or Kimi is switched on; a database for orders and Nita insights (Cloud Run resets files on deploy); PayJustNow, Pudo and Pargo keys; founder portrait likeness approval.
 
 ## Log (newest first)
+
+### 2026-12-31 - Codex - mobile editorial product placement
+- Added two focused placement passes after the 12 image/transition passes. At 320px, the serum pack extended past the visible section beside its CTA, and the SPF pack narrowed its heading and body copy into awkward breaks.
+- Stack the affected pack below its CTA and copy on narrow phones (serum below 390px; SPF at 380px and below). Keep the balanced side-by-side composition above those widths.
+- Rechecked cleanser, SPF, and serum placements from 320px to 430px: no CTA/product overlap and no product frame outside the viewport. The 12 image contexts still render with the shared shallow seam and no horizontal overflow.
+- Ran `npx tsc --noEmit`, `npx eslint src`, `npx next build`, and `git diff --check`; typecheck/build passed, lint has 0 errors and 3 known warnings.
+- Asked Claude to share current status and flag overlap in Requests.
 
 ### 2026-12-31 - Codex - twelve-pass mobile seam and image refinement
 - Completed 12 consecutive image-context passes: home hero, daily ritual, cleanser editorial, cleanser ingredient, SPF editorial, SPF ingredient, precision portrait, founder portrait, cleanser range, precision range, tinted SPF range, and product gallery.

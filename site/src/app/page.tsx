@@ -304,8 +304,8 @@ function Sunlight() {
       <div className="mobile-photo-panel md-fade-r md-arc-r relative h-[19.25rem] overflow-hidden md:mx-0 md:w-auto md:rounded-none md:h-auto">
         <Image src="/studio/human/sunshine.webp" alt="A smiling woman with glowing skin against a bright pink background" fill sizes="(min-width: 768px) 52vw, 100vw" className="photo-tone scale-[1.08] object-cover object-[48%_40%]" />
       </div>
-      <div className="container-x flex items-center gap-3 py-5 pb-[calc(var(--contour)+1.5rem)] md:gap-8 md:px-[clamp(1.5rem,4vw,3.5rem)] md:py-14">
-        <div className="min-w-0 flex-1">
+      <div className="container-x flex items-center gap-3 py-5 pb-[calc(var(--contour)+1.5rem)] max-[380px]:flex-col max-[380px]:items-center max-[380px]:gap-3 md:gap-8 md:px-[clamp(1.5rem,4vw,3.5rem)] md:py-14">
+        <div className="min-w-0 flex-1 max-[380px]:w-full">
           <Kicker>Tinted SPF 50</Kicker>
           <Display id="spf" a="Your shade." b="Daily SPF." className="mt-3 text-[clamp(2.1rem,9vw,4.3rem)]" />
           <p className="mt-3 max-w-[30ch] text-[0.9375rem] text-ink-soft md:text-base">Seven shades. Find yours by the name on your bottle, or ask for help choosing.</p>
@@ -335,8 +335,8 @@ function SerumEditorial() {
         sizes="(min-width: 768px) 62vw, 100vw"
         className="photo-tone fade-b-long md-fade-r-long block h-[18.3rem] w-full object-cover object-[50%_0%] md:absolute md:inset-y-0 md:left-0 md:h-full md:w-[61.8%]"
       />
-      <div className="container-x relative flex items-end justify-between gap-4 pt-2 md:col-start-2 md:items-center md:px-[clamp(1.5rem,5vw,4.5rem)] md:py-16">
-        <div>
+      <div className="container-x relative flex items-end justify-between gap-4 pt-2 max-[389px]:flex-col max-[389px]:items-center max-[389px]:gap-3 md:col-start-2 md:items-center md:px-[clamp(1.5rem,5vw,4.5rem)] md:py-16">
+        <div className="max-[389px]:w-full">
           <Kicker>Vivanté Precision</Kicker>
           <Display id="ha" a="Hyaluronic" b="Acid Serum" className="mt-3 text-[clamp(2.2rem,9vw,4.1rem)]" />
           <Link href={`/product/${HA.slug}`} className="btn btn-primary mt-6 whitespace-nowrap max-[380px]:px-5">
