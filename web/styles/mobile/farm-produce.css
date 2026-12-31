@@ -2,6 +2,7 @@
 
 /* the fold's summary exists for phones only; on a wide screen the passage is simply open */
 .rg-fold > summary { display: none; }
+.rg-nav { display: none; }
 
 @media (max-width: 860px) {
   /* ---- one card shape for every deck on the farm page: flat, a hairline, 16px radius, 16px padding */
@@ -181,6 +182,12 @@
   /* what we grow: five lines, one card each; the pack pictures are a short wrapping grid inside the card */
   html body main#main#main .lines-garden { padding-block: 44px !important; }
   html body main#main#main .lines-garden h2 { margin-bottom: 0 !important; }
+  html body main#main#main .lines-garden .rg-nav { display: flex; gap: 8px; overflow-x: auto; margin: 16px 0 0; padding: 2px 0 8px; scrollbar-width: none; overscroll-behavior-x: contain; scroll-snap-type: x proximity; }
+  html body main#main#main .lines-garden .rg-nav::-webkit-scrollbar { display: none; }
+  html body main#main#main .lines-garden .rg-nav a { display: inline-flex; align-items: center; justify-content: center; flex: none; min-height: 44px; padding: 0 14px; border: 1px solid rgba(14, 14, 14, 0.16); border-radius: 999px; background: #fff; color: #131313; text-decoration: none; font: 500 14px/20px var(--font); scroll-snap-align: start; -webkit-tap-highlight-color: transparent; transition: background-color .18s ease, border-color .18s ease, color .18s ease, scale .18s ease; }
+  html body main#main#main .lines-garden .rg-nav a[aria-current="location"] { border-color: #131313; background: #131313; color: #fff; }
+  html body main#main#main .lines-garden .rg-nav a:active { scale: .97; }
+  html body main#main#main .lines-garden .rg-nav a:focus-visible { outline: 3px solid #267b55; outline-offset: 2px; }
   html body main#main#main .lines-garden .rg-range { margin-top: 24px !important; }
   html body main#main#main .lines-garden .rg-range > .rg-row { display: grid !important; grid-template-columns: 40px minmax(0, 1fr) !important; grid-template-rows: auto auto auto 1fr auto auto; gap: 0 12px !important; align-content: stretch; padding: 16px !important; border: 1px solid rgba(14, 14, 14, 0.14) !important; border-radius: 16px !important; background: #f4ede1 !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; overflow: hidden; color: #0e0e0e; }
   html body main#main#main .lines-garden .rg-row > .rg-head { display: contents !important; }
@@ -204,15 +211,16 @@
   html body main#main#main .rg-fold > summary:focus-visible { outline: 2px solid #0e0e0e; outline-offset: -2px; border-radius: 8px; }
   html body main#main#main .lines-garden .rg-row .rg-fold .rg-why { margin: 0 0 12px !important; padding: 0 !important; border: 0 !important; font: 400 15px/22px var(--font) !important; color: rgba(14, 14, 14, 0.86) !important; }
 
-  /* the pictures take whatever height the card has left, so a line with two packs fills its card as well as one with eight */
-  html body main#main#main .lines-garden .rg-tiles { flex: 1 1 auto; display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; grid-auto-rows: minmax(52px, 1fr) auto; gap: 6px 8px !important; margin: 0 !important; padding: 0 !important; overflow: visible !important; -webkit-mask: none !important; mask: none !important; scroll-snap-type: none !important; }
+  /* Pack labels and silhouettes need room to read on a phone. Two columns preserve the full
+     package photograph; four tiny, cropped packs looked like texture rather than products. */
+  html body main#main#main .lines-garden .rg-tiles { flex: 1 1 auto; display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; grid-auto-rows: minmax(96px, 1fr) auto; gap: 8px 10px !important; margin: 0 !important; padding: 0 !important; overflow: visible !important; -webkit-mask: none !important; mask: none !important; scroll-snap-type: none !important; }
   html body main#main#main .lines-garden .rg-tiles:has(> :nth-child(-n+3):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
   html body main#main#main .lines-garden .rg-tiles > :first-child:nth-last-child(3), html body main#main#main .lines-garden .rg-tiles > :only-child { grid-column: 1 / -1; }
   html body main#main#main .lines-garden .rg-tiles ~ .rail-bar { display: none !important; }
   html body main#main#main .lines-garden .rg-tile { display: grid !important; grid-template-rows: subgrid; grid-row: span 2; flex: none !important; width: auto !important; min-width: 0; margin: 0 !important; overflow: visible !important; border-radius: 0 !important; }
-  html body main#main#main .lines-garden .rg-tile .rg-ph { position: relative; display: block; aspect-ratio: auto !important; height: auto !important; min-height: 52px; overflow: hidden; border-radius: 10px !important; background: #f4ede1; box-shadow: none !important; translate: none !important; }
-  html body main#main#main .lines-garden .rg-tile .rg-ph img { position: absolute; inset: 0; display: block; width: 100%; height: 100% !important; object-fit: cover; border-radius: 0 !important; transform: none !important; }
-  html body main#main#main .lines-garden .rg-tile figcaption { margin: 0 0 4px !important; font: 500 12px/16px var(--font) !important; letter-spacing: 0 !important; color: rgba(14, 14, 14, 0.78) !important; text-shadow: none !important; overflow-wrap: normal; hyphens: none; text-wrap: wrap; }
+  html body main#main#main .lines-garden .rg-tile .rg-ph { position: relative; display: block; aspect-ratio: 4 / 3 !important; height: auto !important; min-height: 96px; overflow: hidden; border-radius: 12px !important; background: #fff; box-shadow: none !important; translate: none !important; }
+  html body main#main#main .lines-garden .rg-tile .rg-ph img { position: absolute; inset: 0; display: block; width: 100%; height: 100% !important; padding: 4px; object-fit: contain; border-radius: 0 !important; transform: none !important; }
+  html body main#main#main .lines-garden .rg-tile figcaption { margin: 0 0 4px !important; font: 500 13px/18px var(--font) !important; letter-spacing: 0 !important; color: rgba(14, 14, 14, 0.86) !important; text-shadow: none !important; overflow-wrap: normal; hyphens: none; text-wrap: wrap; }
   html body main#main#main .lines-garden .rg-more { margin: 8px 0 0 !important; padding: 8px 0 0 !important; border-top: 1px solid rgba(14, 14, 14, 0.14) !important; }
   html body main#main#main .lines-garden .rg-more span { font: 600 12px/16px var(--font) !important; letter-spacing: 0.06em !important; text-transform: none !important; color: #0e0e0e !important; text-shadow: none !important; }
   html body main#main#main .lines-garden .rg-list { display: flex !important; flex-wrap: wrap; gap: 0 14px !important; margin: 4px 0 0 !important; padding: 0 !important; list-style: none; }
@@ -253,8 +261,8 @@
 }
 /* a small phone: the cards of What we grow are drawn tighter, so they come as close to one screen as their words allow */
 @media (max-width: 380px), (max-width: 860px) and (max-height: 700px) {
-  html body main#main#main .lines-garden .rg-tiles { grid-auto-rows: minmax(42px, 1fr) auto; }
-  html body main#main#main .lines-garden .rg-tile .rg-ph { min-height: 42px; }
+  html body main#main#main .lines-garden .rg-tiles { grid-auto-rows: minmax(80px, 1fr) auto; }
+  html body main#main#main .lines-garden .rg-tile .rg-ph { min-height: 80px; }
   html body main#main#main .lines-garden .rg-row .rg-pack { font-size: 12px !important; letter-spacing: -0.01em !important; }
   html body main#main#main .lines-garden .rg-row .rg-note { font: 400 14px/20px var(--font) !important; }
   html body main#main#main .lines-garden .rg-row .rg-body { margin-top: 10px; }

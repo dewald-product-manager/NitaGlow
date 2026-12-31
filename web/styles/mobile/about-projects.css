@@ -80,11 +80,12 @@
 
 
   /* ---------- The people (About 02 and Home): portraits to choose from, one steady card for the person chosen */
-  html body main#main#main#main .pp2-team { grid-auto-columns: 120px !important; gap: 12px !important; margin: 20px calc(var(--gutter) * -1) 0 !important; padding: 6px var(--gutter) 6px !important; scroll-padding-inline: var(--gutter); overflow-y: hidden !important; scroll-snap-type: x proximity !important; }
+  html body main#main#main#main .pp2-team { grid-auto-columns: 120px !important; gap: 12px !important; margin: 20px calc(var(--gutter) * -1) 0 !important; padding: 6px var(--gutter) 6px !important; scroll-padding-inline: var(--gutter); overflow-y: hidden !important; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity !important; }
   html body main#main#main#main .pp2-team li { scroll-snap-align: center; }
   html body main#main#main#main .pp2-pick { display: grid !important; grid-template-rows: auto auto 1fr; align-content: start; width: 100%; padding: 0 !important; border: 0 !important; -webkit-tap-highlight-color: transparent; }
   html body main#main#main#main .pp2-pick .pp2-pic { margin: 0 0 10px !important; border-radius: 10px !important; outline: 2px solid transparent; outline-offset: 2px; opacity: 0.7; transition: opacity .25s ease, outline-color .25s ease; }
   html body main#main#main#main .pp2-pick.on .pp2-pic { outline-color: #0e0e0e; opacity: 1; }
+  html body main#main#main#main .pp2-pick:focus-visible { outline: 2px solid #267b55; outline-offset: 5px; border-radius: 10px; }
   html body main#main#main#main .pp2-pick .pp2-pic img { width: 100% !important; margin: 0 !important; scale: none !important; border-radius: 0 !important; }
   html body main#main#main#main .pp2-pick .pp2-name { min-height: 20px; margin: 0 0 4px !important; font: 400 15px/20px var(--serif) !important; letter-spacing: -0.01em; color: #5c5c5c; white-space: nowrap; }
   html body main#main#main#main .pp2-pick.on .pp2-name { color: #131313; font-weight: 600; }
@@ -107,6 +108,7 @@
   html body main#main#main#main .pl { margin-top: 24px !important; }
   html body main#main#main#main .pl-tabs.pl-tabs-pic { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 10px !important; margin: 0 !important; border: 0 !important; overflow: visible !important; }
   html body main#main#main#main .pl-tabs-pic button { display: grid !important; grid-template-rows: auto auto 1fr; align-content: start; gap: 0 !important; min-height: 44px; padding: 0 !important; border: 0 !important; -webkit-tap-highlight-color: transparent; }
+  html body main#main#main#main .pl-tabs-pic button:focus-visible { outline: 2px solid #267b55; outline-offset: 4px; border-radius: 10px; }
   html body main#main#main#main .pl-tabs-pic button.on { padding: 0 !important; border: 0 !important; }
   html body main#main#main#main .pl-tabs-pic .pl-pic { aspect-ratio: 4 / 3 !important; margin: 0 0 8px !important; border-radius: 10px !important; outline: 2px solid transparent; outline-offset: 2px; opacity: 0.7; transition: opacity .25s ease, outline-color .25s ease; }
   html body main#main#main#main .pl-tabs-pic button.on .pl-pic { outline-color: #0e0e0e; opacity: 1; }

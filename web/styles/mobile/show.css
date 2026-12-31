@@ -162,6 +162,22 @@
   html body main :is(.btn, .mxo):active { scale: .975; }
 }
 
+/* Short phones and landscape: keep each proof panel inside the space between the fixed bars. */
+@media (max-width: 860px) and (max-height: 600px) {
+  html body main#main .mx-panels > li { min-height: 0; }
+  html body main#main .mxp-t { padding-top: 34px; padding-bottom: 18px; }
+  html body main#main .mxp-fig { font-size: clamp(52px, 18vw, 78px); }
+  html body main#main .mxp-d { margin-top: 6px; font-size: 15px; line-height: 21px; }
+  html body main#main .mxp-note { font-size: 12px; line-height: 16px; }
+}
+
+/* A reduced-motion preference also turns the scroll-stacked panels into a normal reading order. */
+@media (max-width: 860px) and (prefers-reduced-motion: reduce) {
+  html body main#main .mx-panels > li { position: relative; top: auto; height: auto; min-height: 0; margin-bottom: 16px; border-radius: 18px; }
+  html body main#main .mxp-ph { flex: none; aspect-ratio: 16 / 9; }
+  html body main#main#main .mx-stack > .proj-card { position: static !important; top: auto !important; }
+}
+
 /* a tall enough phone holds a whole project card, so there the cards pile up */
 @media (max-width: 860px) and (min-height: 690px) {
   html body main#main#main #projects { overflow: visible !important; }

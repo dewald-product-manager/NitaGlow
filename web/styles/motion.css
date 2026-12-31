@@ -112,3 +112,8 @@
   html { scroll-behavior: auto !important; }
   .js .reveal, .js :is(h1, h2).reveal { opacity: 1 !important; translate: none !important; filter: none !important; transition: none !important; }
 }
+
+@media (max-width: 860px) and (prefers-reduced-motion: reduce) {
+  html body main :is(.btn, .mxo, .rg-nav a):active { scale: 1 !important; }
+  html body main :is(.rg-nav a, .pp2-pick, .pl-tabs-pic button) { transition: none !important; }
+}

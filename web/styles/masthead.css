@@ -50,7 +50,10 @@
   .masthead { padding: calc(var(--header) + env(safe-area-inset-top) + 16px) 0 48px; }
   .mh-grid, .masthead-plain .mh-grid { grid-template-columns: minmax(0, 1fr); row-gap: 28px; }
   .mh-copy { gap: 18px; }
-  .mh-photo { order: -1; }
+  /* Give visitors the page's subject and next action before the supporting photograph. This
+     matches the home hero and keeps the first useful choice above a tall mobile image. */
+  .mh-photo { order: 1; }
+  .mh-stats { order: 2; }
   .mh-photo::before { padding-top: 66.667%; }
   .masthead .mh-label { margin: 0 0 14px; }
   .masthead h1 { font-size: clamp(2.1rem, 9.6vw, 3rem); line-height: 1.08; }
@@ -104,4 +107,12 @@
   .masthead-home .mh-lede { margin-top: 16px; }
   .masthead-home .mh-actions { display: inline-grid; margin-top: 24px; }
   .hh-farm { margin-top: -22px; }
+}
+
+/* The phone hero is already in the first viewport. Keep its image still and let the copy arrive
+   quickly, so the useful information and action don't wait behind a long reveal. */
+@media (max-width: 860px) and (prefers-reduced-motion: no-preference) {
+  .mh-head > *, .mh-foot > *, .mh-stats,
+  .hh-words > * { animation-duration: 520ms !important; }
+  .mh-photo img, .hh-farm img { animation: none !important; scale: 1 !important; }
 }

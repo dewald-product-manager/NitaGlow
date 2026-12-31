@@ -15,6 +15,8 @@
 @media (max-width: 1040px) {
   :root { --header: 56px; --tabbar: 60px; --bar-line: rgba(19, 19, 19, 0.1); --tab-b: calc(var(--tabbar) + env(safe-area-inset-bottom)); }
   html { scroll-padding-top: calc(var(--header) + env(safe-area-inset-top) + 12px) !important; scroll-padding-bottom: var(--tab-b); }
+  /* Long-page anchors must clear both fixed bars, not land beneath the section tabs. */
+  html:has(main .subnav) { scroll-padding-top: calc(var(--header) + env(safe-area-inset-top) + 56px) !important; }
   html body .progress { display: none !important; }
   html body :is(.float-cta, .to-top) { display: none !important; }
 
@@ -28,7 +30,7 @@
   html body .hd-back { display: grid; place-items: center; flex: none; width: 44px; height: 44px; margin: 0 -8px 0 -12px; border-radius: 10px; color: #131313; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
   html body .hd-back:active { background: #f4ede1; }
   html body .hd-back:focus-visible { outline: 2px solid #0e0e0e; outline-offset: -2px; }
-  html body .hd-cta { display: inline-flex; align-items: center; flex: none; margin-left: auto; height: 36px; padding: 0 14px; border-radius: 10px; background: #0e0e0e; color: #fff; font: 500 14px/1 var(--font); text-decoration: none; white-space: nowrap; position: relative; -webkit-tap-highlight-color: transparent; transition: background-color .2s ease, scale .2s ease; }
+  html body .hd-cta { display: inline-flex; align-items: center; flex: none; margin-left: auto; height: 44px; padding: 0 14px; border-radius: 12px; background: #0e0e0e; color: #fff; font: 500 14px/1 var(--font); text-decoration: none; white-space: nowrap; position: relative; -webkit-tap-highlight-color: transparent; touch-action: manipulation; transition: background-color .2s ease, scale .2s ease; }
   html body .hd-cta::after { content: ""; position: absolute; inset: -6px -4px; }
   html body .hd-cta:active { scale: .97; background: #0e0e0e; }
   html body .hd-cta:focus-visible { outline: 2px solid #0e0e0e; outline-offset: 3px; }
@@ -59,7 +61,7 @@
   html body .tabbar.tabbar button[aria-expanded="true"] .tab-x { opacity: 1; rotate: 0deg; }
   @media (prefers-reduced-motion: reduce) { html body .tabbar.tabbar .tab-ico, html body .tabbar.tabbar .tab-ico * { transition: none !important; animation: none !important; } }
   /* out of the way of the keyboard while a field is being filled in */
-  html:has(main :is(input:not([type="checkbox"], [type="radio"]), textarea):focus) .tabbar.tabbar.tabbar { visibility: hidden; }
+  html:has(main :is(input:not([type="checkbox"], [type="radio"]), select, textarea):focus) .tabbar.tabbar.tabbar { visibility: hidden; }
 
   /* the page ends above the bar */
   html body .site-footer.ft.ft { padding-bottom: calc(var(--tab-b) + 24px) !important; }
@@ -124,13 +126,30 @@
   html body main .p-head { margin-bottom: 20px !important; }
   html body main :is(h1, h2, h3) { text-wrap: balance; overflow-wrap: break-word; hyphens: none; }
   html body main :is(p, li) { text-wrap: pretty; overflow-wrap: break-word; }
-  html body main .btn { white-space: nowrap; }
+  html body main .btn { min-height: 48px !important; white-space: nowrap; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+
+  /* Enquiry fields stay easy to read and tap, with enough room for the software keyboard. */
+  html body main form.form { gap: 16px !important; padding: 20px !important; scroll-margin-top: calc(var(--header) + env(safe-area-inset-top) + 16px); }
+  html body main form.form .ef-intro { gap: 8px; }
+  html body main form.form label { margin-bottom: 7px; font-size: 13px; line-height: 18px; letter-spacing: 0; }
+  html body main form.form :is(input:not([type="checkbox"], [type="radio"]), select, textarea) { min-height: 52px; padding: 14px 14px; border-radius: 12px; font-size: 16px; line-height: 22px; }
+  html body main form.form select { padding-right: 42px; }
+  html body main form.form textarea { min-height: 144px; }
+  html body main form.form :is(input, select, textarea):focus-visible { outline: 2px solid #267b55; outline-offset: 2px; }
+  html body main form.form [aria-invalid="true"] { border-color: #9b2c2c !important; background-color: #fff8f7 !important; }
+  html body main form.form .err:not(:empty) { margin-top: 6px; font-weight: 500; }
+  html body main form.form .btn { width: 100%; min-height: 52px !important; justify-content: center; }
+  html body main form.form .btn:disabled { opacity: 0.7; cursor: wait; }
+  html body main form.form .err { font-size: 14px; line-height: 20px; }
+  html body main form.form .ok { font-size: 15px; line-height: 22px; }
 
   /* the bar of sections on the long pages: solid, flush under the top bar */
   html body main .subnav.subnav { top: calc(var(--header) + env(safe-area-inset-top)) !important; background: #fff !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; box-shadow: 0 1px 0 var(--bar-line) !important; }
   html body main .subnav.subnav .wrap { padding-inline: 12px !important; gap: 2px !important; scroll-padding-inline: 12px; }
   html body main .subnav.subnav a { min-height: 44px !important; margin: 0 !important; padding: 0 12px !important; border-radius: 0 !important; background: none !important; font: 500 14px/20px var(--font) !important; color: #5c5c5c !important; }
   html body main .subnav.subnav a.on { color: #0e0e0e !important; box-shadow: inset 0 -2px 0 #0e0e0e; }
+  html body main .subnav.subnav a:focus-visible { outline: 2px solid #267b55; outline-offset: -3px; }
+  html body .nav.nav > a:not(.btn):focus-visible { outline: 2px solid #267b55; outline-offset: 2px; }
 
   /* ---- press: one row */
   html body main#main .prl[data-deck] { border: 0 !important; }
@@ -176,7 +195,8 @@
   html body [data-deck] { --deck-w: calc(50% - 22px); }
 }
 @media (prefers-reduced-motion: reduce) {
-  html body .tabbar.tabbar.tabbar *, html body .deck-ui * { transition: none !important; }
+  html body .tabbar.tabbar.tabbar *, html body .deck-ui *, html body main .rg-nav a,
+  html body main .pp2-pick, html body main .pl-tabs-pic button { transition: none !important; }
 }
 
 /* Scrolling on a phone stays with the finger: the photographs no longer open and zoom in step with the scroll (that

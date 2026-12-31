@@ -70,7 +70,7 @@
   html body main#main#main .il-axis { margin-top: 6px !important; }
   html body main#main#main .ind-t { margin: 0 0 12px !important; font: 400 15px/22px var(--font) !important; color: #3a3a3a !important; }
   html body main#main#main .ind-src { margin-top: auto !important; padding-top: 10px !important; font: 400 13px/20px var(--font) !important; }
-  html body main#main#main .ind-src a { display: inline-block; padding: 2px 0 !important; }
+  html body main#main#main .ind-src a { display: inline-flex; align-items: center; min-height: 44px; margin: 0 !important; padding: 4px 0 !important; }
 
   /* ---- 04 How a conversation works: four steps, a card each */
   html body main#main#main .pl-steps.pl-plain[data-deck] { --deck-pad: 20px; margin-top: 24px !important; border: 0 !important; }
@@ -156,6 +156,7 @@
   html body main#main#main .contact-direct .loc p { margin: 0 0 8px !important; font: 400 15px/22px var(--font) !important; color: #3a3a3a !important; }
   html body main#main#main .contact-direct .loc p:has(.clink) { margin: 0 0 10px !important; }
   html body main#main#main .contact-direct .loc .clink { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; margin: 0 !important; padding: 0 16px !important; border: 1px solid #0e0e0e !important; border-radius: 10px; background: #fff; font: 500 15px/20px var(--font) !important; color: #0e0e0e !important; white-space: nowrap; }
+  html body main#main#main .contact-direct .loc .clink:focus-visible { outline: 2px solid #267b55; outline-offset: 3px; }
   html body main#main#main .contact-direct .loc .clink:active { background: #f4ede1; }
   html body main#main#main .contact-direct .loc .meta { display: block; margin-top: auto; padding-top: 4px; font: 400 13px/18px var(--font) !important; letter-spacing: 0 !important; text-transform: none !important; color: #0e0e0e !important; }
 }

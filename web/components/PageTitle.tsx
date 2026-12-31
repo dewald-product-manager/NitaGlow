@@ -34,6 +34,8 @@ export function BackLink() {
     contact form with "I am" already filled in where the page makes it clear. */
 export function HeaderCta() {
   const path = useRoute();
-  const href = /^\/(produce|supply)/.test(path) ? '/contact?as=off-taker#enquiry' : '/contact#enquiry';
-  return <Link className="hd-cta" href={href}>Talk to us</Link>;
+  const buyer = /^\/(produce|supply)/.test(path);
+  const href = buyer ? '/contact?as=off-taker#enquiry' : '/contact#enquiry';
+  const label = buyer ? 'Supply enquiry' : path === '/contact' ? 'Enquire' : 'Talk to us';
+  return <Link className="hd-cta" href={href}>{label}</Link>;
 }

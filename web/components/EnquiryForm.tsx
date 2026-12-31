@@ -15,32 +15,34 @@ export function EnquiryForm() {
       </div>
       <div className="row">
         <div>
-          <label htmlFor="f-name">Name</label>
-          <input id="f-name" name="name" required autoComplete="name" placeholder="Your full name" />
-          <div className="err" aria-live="polite" />
+          <label htmlFor="f-name">Name <span className="ef-required">Required</span></label>
+          <input id="f-name" name="name" required autoComplete="name" autoCapitalize="words" enterKeyHint="next" aria-describedby="f-name-err" placeholder="Your full name" />
+          <div className="err" id="f-name-err" aria-live="polite" />
         </div>
         <div>
           <label htmlFor="f-org">Organisation <span className="ef-opt">Optional</span></label>
-          <input id="f-org" name="organisation" autoComplete="organization" placeholder="Company, fund or farm" />
+          <input id="f-org" name="organisation" autoComplete="organization" autoCapitalize="words" enterKeyHint="next" placeholder="Company, fund or farm" />
         </div>
       </div>
       <div>
-        <label htmlFor="f-email">Email</label>
-        <input id="f-email" name="email" type="email" required autoComplete="email" placeholder="name@company.com" />
-        <div className="err" aria-live="polite" />
+        <label htmlFor="f-email">Email <span className="ef-required">Required</span></label>
+        <input id="f-email" name="email" type="email" required autoComplete="email" autoCapitalize="none" enterKeyHint="send" aria-describedby="f-email-err" placeholder="name@company.com" />
+        <div className="err" id="f-email-err" aria-live="polite" />
       </div>
       <div className="row stack">
         <div>
-          <label htmlFor="f-type">I am</label>
-          <select id="f-type" name="type" defaultValue={types[0]}>
+          <label htmlFor="f-type">I am <span className="ef-opt">Optional</span></label>
+          <select id="f-type" name="type" defaultValue="">
+            <option value="">Choose one</option>
             {types.map((t) => (
               <option key={t}>{t}</option>
             ))}
           </select>
         </div>
         <div>
-          <label htmlFor="f-region">Interested in</label>
-          <select id="f-region" name="region" defaultValue={interests[0]}>
+          <label htmlFor="f-region">Interested in <span className="ef-opt">Optional</span></label>
+          <select id="f-region" name="region" defaultValue="">
+            <option value="">Choose one</option>
             {interests.map((r) => (
               <option key={r}>{r}</option>
             ))}
@@ -58,7 +60,7 @@ export function EnquiryForm() {
       </div>
       <div>
         <label htmlFor="f-msg">Your message <span className="ef-opt">Optional</span></label>
-        <textarea id="f-msg" name="message" placeholder="What would you like to discuss? For example, a project you are interested in, your timing, or a question for us." />
+        <textarea id="f-msg" name="message" autoCapitalize="sentences" enterKeyHint="enter" placeholder="What would you like to discuss? For example, a project you are interested in, your timing, or a question for us." />
       </div>
       <div className="hp" aria-hidden="true">
         <label htmlFor="f-web">Website</label>

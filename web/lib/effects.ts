@@ -495,12 +495,15 @@ export function initEffects(): Cleanup {
   const menuBtns = all<HTMLButtonElement>('.tab-menu');
   if (menuBtns.length && nav && header) {
     const closeBtn = nav.querySelector<HTMLButtonElement>('.nav-close');
+    const inertTargets = all<HTMLElement>('body > main, body > footer, body > .float-cta, body > .tabbar, .site-header .wrap > :not(.nav)');
+    const inertBefore = new Map(inertTargets.map((el) => [el, el.inert]));
     let opener: HTMLButtonElement | null = null;
     const setOpen = (open: boolean, restoreFocus = true) => {
       const wasOpen = nav.classList.contains('open');
       nav.classList.toggle('open', open);
       header.classList.toggle('menu-open', open);
       document.documentElement.classList.toggle('menu-lock', open);
+      inertTargets.forEach((el) => { el.inert = open ? true : (inertBefore.get(el) ?? false); });
       if (open) {
         nav.setAttribute('role', 'dialog');
         nav.setAttribute('aria-modal', 'true');

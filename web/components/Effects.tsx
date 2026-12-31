@@ -47,7 +47,15 @@ export function Effects() {
   }, [router]);
 
   /* the new page is in place: let the cross-fade run */
-  useLayoutEffect(() => { done.current?.(); done.current = null; }, [pathname]);
+  useLayoutEffect(() => {
+    done.current?.();
+    done.current = null;
+    if (first.current) return;
+    const heading = document.querySelector<HTMLElement>('#main h1');
+    if (!heading) return;
+    heading.tabIndex = -1;
+    heading.focus({ preventScroll: true });
+  }, [pathname]);
 
   /* a new page reached without a cross-fade (the back button, an older browser) arrives with a soft fade rather than a
      cut (not on the first load, which has its own opening) */

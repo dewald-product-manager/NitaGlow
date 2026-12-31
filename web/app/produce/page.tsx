@@ -117,8 +117,15 @@ export default function Page() {
           </div>
         </div>
         <div className="wrap">
+          <nav className="rg-nav" data-deck-nav="" aria-label="Jump to a product range">
+            <a href="#range-lettuce">Lettuce</a>
+            <a href="#range-spinach">Spinach</a>
+            <a href="#range-herbs">Herbs</a>
+            <a href="#range-greens">Greens</a>
+            <a href="#range-bowls">Salad bowls</a>
+          </nav>
           <div className="rg-range" data-deck="" data-deck-label="What we grow, line by line">
-            <section className="rg-row reveal" style={{ "--d": "0.00s" }}>
+            <section className="rg-row reveal" id="range-lettuce" style={{ "--d": "0.00s" }}>
               <header className="rg-head">
                 <span className="rg-ico"><Icon name="sprout" size={40} /></span>
                 <h3>Lettuce and salad mixes</h3><p className="rg-pack">Washed pillow packs · 130&nbsp;g and 200&nbsp;g</p><p className="rg-note">Ready to eat. Little Gem comes four heads to a pack; Green Butter and Cos are also sold as whole heads.</p>
@@ -130,7 +137,7 @@ export default function Page() {
                 <p className="rg-more"><span>Also in the range</span></p><ul className="lc-list rg-list"><li>Green Butter Lettuce</li><li>Green Oak Lettuce</li><li>Red Oak Lettuce</li><li>Crispy Crunch Salad Mix</li><li>Lettuce &amp; Herb Mix</li></ul>
               </div>
             </section>
-            <section className="rg-row reveal" style={{ "--d": "0.04s" }}>
+            <section className="rg-row reveal" id="range-spinach" style={{ "--d": "0.04s" }}>
               <header className="rg-head">
                 <span className="rg-ico"><Icon name="leaf" size={40} /></span>
                 <h3>Spinach</h3><p className="rg-pack">Washed pillow packs · 125&nbsp;g and 200&nbsp;g</p><p className="rg-note">Ready to eat, from the greenhouse beds.</p>
@@ -141,7 +148,7 @@ export default function Page() {
                 <div className="rg-tiles"><figure className="rg-tile"><span className="rg-ph"><img src={asset("/assets/img/pack-spinach.webp")} alt="Oribi spinach in its retail pack" loading="lazy" decoding="async" /></span><figcaption>Spinach</figcaption></figure><figure className="rg-tile"><span className="rg-ph"><img src={asset("/assets/img/pack-cut-spinach.webp")} alt="Oribi cut spinach in its retail pack" loading="lazy" decoding="async" /></span><figcaption>Cut Spinach</figcaption></figure><figure className="rg-tile"><span className="rg-ph"><img src={asset("/assets/img/pack-baby-spinach.webp")} alt="Oribi baby spinach in its retail pack" loading="lazy" decoding="async" /></span><figcaption>Baby Spinach</figcaption></figure></div>
               </div>
             </section>
-            <section className="rg-row reveal" style={{ "--d": "0.08s" }}>
+            <section className="rg-row reveal" id="range-herbs" style={{ "--d": "0.08s" }}>
               <header className="rg-head">
                 <span className="rg-ico"><Icon name="herb" size={40} /></span>
                 <h3>Herbs</h3><p className="rg-pack">Clamshell packs · 30&nbsp;g</p><p className="rg-note">Coriander is also packed at 20&nbsp;g and 40&nbsp;g.</p>
@@ -153,7 +160,7 @@ export default function Page() {
                 <p className="rg-more"><span>Grown to order</span></p><ul className="lc-list rg-list"><li>Thyme</li><li>Rosemary</li><li>Oregano</li><li>Lemongrass</li></ul>
               </div>
             </section>
-            <section className="rg-row reveal" style={{ "--d": "0.12s" }}>
+            <section className="rg-row reveal" id="range-greens" style={{ "--d": "0.12s" }}>
               <header className="rg-head">
                 <span className="rg-ico"><Icon name="net" size={40} /></span>
                 <h3>Greens</h3><p className="rg-pack">Sleeved bunches</p><p className="rg-note">Celery table bunch 300&nbsp;g, leek bunch 400&nbsp;g, spring onion 80&nbsp;g.</p>
@@ -165,7 +172,7 @@ export default function Page() {
                 <p className="rg-more"><span>Also in the range</span></p><ul className="lc-list rg-list"><li>Spring Onion</li></ul>
               </div>
             </section>
-            <section className="rg-row reveal" style={{ "--d": "0.16s" }}>
+            <section className="rg-row reveal" id="range-bowls" style={{ "--d": "0.16s" }}>
               <header className="rg-head">
                 <span className="rg-ico"><Icon name="bowl" size={40} /></span>
                 <h3>Salad bowls</h3><p className="rg-pack">Heat-sealed, prepared in our high-care facility</p><p className="rg-note">Single serve 170&nbsp;g, for two 340&nbsp;g, for four 680&nbsp;g.</p>

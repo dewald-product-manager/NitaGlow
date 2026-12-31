@@ -2637,6 +2637,7 @@ button.clink { font-weight: 500; }
 .form .ef-intro h3 { margin: 0; font-family: var(--serif, 'Newsreader', Georgia, serif); font-size: clamp(1.35rem, 1.6vw, 1.6rem); font-weight: 500; letter-spacing: -0.01em; line-height: 1.2; color: var(--navy, var(--ink)); }
 .form .ef-intro p { margin: 0; font-size: 0.95rem; line-height: 1.55; color: var(--ink-2); }
 .form .ef-opt { margin-left: 6px; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.02em; color: var(--ink-3, #787878); }
+.form .ef-required { margin-left: 6px; font-size: 0.72rem; font-weight: 600; letter-spacing: 0; color: var(--ink-2, #5c5c5c); }
 .form input::placeholder, .form textarea::placeholder { color: #959595; opacity: 1; }
 .form textarea::placeholder { line-height: 1.5; }
 /* the two dropdowns sit one under the other so the longest options ("Development finance institution") are never cut off */
@@ -2724,6 +2725,7 @@ button.clink { font-weight: 500; }
 }
 @media (prefers-reduced-motion: reduce) {
   .nav, .nav.open, .tabbar { transition: none; }
+  .nav a:not(.btn), .nav p.nav-foot { transition: none !important; transform: none !important; opacity: 1 !important; }
 }
 @media (min-width: 621px) and (max-width: 860px) {
   .rail {

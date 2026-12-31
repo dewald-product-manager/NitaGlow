@@ -130,6 +130,7 @@ export function initEnquiryForm(): () => void {
         const body = (await res.json()) as { errors?: Record<string, string> };
         Object.entries(body.errors ?? {}).forEach(([k, v]) => fieldError(k, v));
         show('Please check the highlighted fields.', 'bad');
+        form.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
       } else if (res.status === 429) {
         show('We have received several enquiries from this connection. Please try again shortly.', 'bad');
       } else {
