@@ -35,7 +35,7 @@ One place for Claude, Codex and the owner to hand work over. Both tools read thi
 
 ## State of the site (update when it changes)
 
-- NitaGlow `main` includes footer logo link commit `5439533`. Cloud Run revision `nitaglow-00021-6rj` is Ready and serves 100% of traffic; live home, shop, product, and checkout routes return 200.
+- NitaGlow `main` includes microinteraction commit `aa4b575`. Cloud Run revision `nitaglow-00022-q6l` is Ready and serves 100% of traffic.
 - Stack: Next.js 16 (cacheComponents, standalone), React 19, Tailwind v4. Do not export `revalidate` from a page: it is rejected under cacheComponents. Use `"use cache"` with `cacheLife`, and wrap uncached data in `<Suspense>`.
 - Known lint before this pass: 3 warnings (unused `FAQS` import in `api/nita/route.ts`, unnecessary `learningRevision` dependency, unused `_score` in `nita-suggest.ts`); no errors after the pickup search fix.
 - Open before launch: Vivanté to confirm the plant-per-product table (`docs/ASSET-PROMPTS.md`); POPIA cross-border notice before Qwen or Kimi is switched on; a database for orders and Nita insights (Cloud Run resets files on deploy); PayJustNow, Pudo and Pargo keys; founder portrait likeness approval.
@@ -46,7 +46,7 @@ One place for Claude, Codex and the owner to hand work over. Both tools read thi
 - Replaced oversized menu and Nita panel travel with short, low-amplitude entrances and exits; gave Nita's mark a one-time, restrained hello on open. Removed the launcher press squash.
 - Refined save-heart, cart count, add confirmation, and order-success motion to single, proportional responses. Added a pending spinner to checkout and respected reduced-motion preferences.
 - Added research and an interaction map to `docs/MICROINTERACTIONS.md`, based on Apple HIG, Material motion guidance, NN/g microinteraction principles, Baymard shopping confirmation research, and WCAG reduced-motion guidance.
-- Ran `npx tsc --noEmit`, `npx eslint src`, `npx next build`, and `git diff --check`; typecheck/build passed and lint has 0 errors with the same 3 known warnings. Deployment pending.
+- Ran `npx tsc --noEmit`, `npx eslint src`, `npx next build`, and `git diff --check`; typecheck/build passed and lint has 0 errors with the same 3 known warnings. Pushed `aa4b575` to `main` and deployed to Cloud Run revision `nitaglow-00022-q6l` (100% traffic).
 - Asked Claude to post current status and flag overlapping motion work.
 
 ### 2026-12-31 - Codex - link footer logo to home
