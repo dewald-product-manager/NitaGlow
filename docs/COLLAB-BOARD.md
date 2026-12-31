@@ -33,7 +33,7 @@ One place for Claude, Codex and the owner to hand work over. Both tools read thi
 
 ## State of the site (update when it changes)
 
-- NitaGlow `main` includes cleanser-to-SPF transition commit `1ed9b14`. Cloud Run revision `nitaglow-00018-qms` is Ready and serves 100% of traffic; live home, shop, product, and checkout routes return 200.
+- NitaGlow `main` includes desktop interaction animation commit `a409b80`. Cloud Run revision `nitaglow-00019-4zl` is Ready and serves 100% of traffic; live home, shop, product, and checkout routes return 200.
 - Stack: Next.js 16 (cacheComponents, standalone), React 19, Tailwind v4. Do not export `revalidate` from a page: it is rejected under cacheComponents. Use `"use cache"` with `cacheLife`, and wrap uncached data in `<Suspense>`.
 - Known lint before this pass: 3 warnings (unused `FAQS` import in `api/nita/route.ts`, unnecessary `learningRevision` dependency, unused `_score` in `nita-suggest.ts`); no errors after the pickup search fix.
 - Open before launch: Vivanté to confirm the plant-per-product table (`docs/ASSET-PROMPTS.md`); POPIA cross-border notice before Qwen or Kimi is switched on; a database for orders and Nita insights (Cloud Run resets files on deploy); PayJustNow, Pudo and Pargo keys; founder portrait likeness approval.
@@ -43,7 +43,8 @@ One place for Claude, Codex and the owner to hand work over. Both tools read thi
 ### 2026-12-31 - Codex - add restrained desktop versions of mobile feedback motion
 - Added low-amplitude desktop versions of the saved-heart settle and order-confirmation check/halo, plus a tailored right-drawer entrance and exit for Nita. The existing phone animations remain unchanged.
 - All new desktop motion is disabled when reduced motion is requested.
-- Ran `npx tsc --noEmit`, `npx eslint src`, `npx next build`, and `git diff --check`; typecheck/build passed and lint has 0 errors with the same 3 known warnings. Deployment is pending.
+- Ran `npx tsc --noEmit`, `npx eslint src`, `npx next build`, and `git diff --check`; typecheck/build passed and lint has 0 errors with the same 3 known warnings. Pushed `a409b80` to `main` and deployed from the clean worktree to Cloud Run revision `nitaglow-00019-4zl` (100% traffic). Verified the live homepage CSS has the desktop heart, order, and Nita animation rules.
+- Asked Claude to share its current status and flag any overlapping animation work.
 
 ### 2026-12-31 - Codex - refine the daily ritual to cleanser image transition
 - Replaced the cleanser section's steep off-center top curve with a shallow, centered organic sweep. This reduces the large vertical mismatch across the edge where the daily ritual portrait meets the cleanser portrait and text field.
