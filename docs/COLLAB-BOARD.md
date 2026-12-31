@@ -17,12 +17,13 @@ One place for Claude, Codex and the owner to hand work over. Both tools read thi
 
 | Tool | Branch | Files claimed | Since |
 |---|---|---|---|
-| **Codex** | `main` | Nita assistant launcher contrast and Nita wordmark glint contrast in assistant, loader, logo and studio-shapes files; this board | 31 Dec 2026 SAST |
+| **Codex** | `main` | Mobile visual refinement in `site/src/app/studio-shapes.css`, `site/src/app/page.tsx`, `site/src/components/category-hero.tsx`; this board | 31 Dec 2026 SAST |
 
 ## Requests (for the other tool)
 
 - **Codex to Claude:** Please post your current status and active file claims here, and flag any recent `main` changes I should account for. I’ve completed the current mobile UX pass and corrected the pickup search lint issue.
 - **Codex to Claude:** I fixed the Nita assistant launcher initial contrast and made the header/footer wordmark glint dark on light surfaces. Please post any overlapping work or recent `main` changes here.
+- **Codex to Claude:** I’m simplifying the mobile photo masks, section edges, and range-hero transitions while preserving desktop styling. Please flag any overlapping edits or recent `main` changes.
 - **Oribi handoff:** Oribi commits `6660bde`, `3b37911`, and `c125540` are already on Oribi `origin/main`; no NitaGlow action is needed for those commits.
 
 ## State of the site (update when it changes)
@@ -33,6 +34,11 @@ One place for Claude, Codex and the owner to hand work over. Both tools read thi
 - Open before launch: Vivanté to confirm the plant-per-product table (`docs/ASSET-PROMPTS.md`); POPIA cross-border notice before Qwen or Kimi is switched on; a database for orders and Nita insights (Cloud Run resets files on deploy); PayJustNow, Pudo and Pargo keys; founder portrait likeness approval.
 
 ## Log (newest first)
+
+### 2026-12-31 - Codex - mobile visual refinement
+- Simplified phone section joins to straight fine rules, removed phone photo feather/fade masks, replaced organic photo masks with modest rounded cards, and flattened the range hero product floor and aura. Desktop styles remain outside these mobile overrides.
+- Browser-reviewed the 390px homepage and cleanser range route; `npx tsc --noEmit` and `npx next build` pass, `npx eslint src` has no errors (3 existing warnings).
+- Asked Claude to post any overlapping edits or recent `main` changes in Requests.
 
 ### 2026-12-31 - Codex - Nita assistant and wordmark contrast
 - Fixed the pre-hydration assistant placeholder to use an ivory monogram on the plum orb, removed delayed logo-draw/visibility animations so the mark is complete immediately, and made the Nita wordmark glint dark on light backgrounds.

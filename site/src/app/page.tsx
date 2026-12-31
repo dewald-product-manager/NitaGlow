@@ -257,7 +257,7 @@ function CleanseRitual() {
         width={3200}
         height={2133}
         sizes="(min-width: 768px) 62vw, 100vw"
-        className="photo-tone md-fade-r md-arc-r block h-[20rem] w-full rounded-[0_0_28%_12%/0_0_13%_7%] object-cover object-[30%_40%] md:h-full md:min-h-[clamp(40rem,71vw,64rem)] md:object-[28%_40%]"
+        className="photo-tone md-fade-r md-arc-r block h-[20rem] w-full object-cover object-[30%_40%] md:h-full md:min-h-[clamp(40rem,71vw,64rem)] md:object-[28%_40%]"
       />
       <div className="container-x py-9 pb-[calc(var(--contour)+3rem)] md:flex md:flex-col md:justify-center md:pl-[clamp(2rem,6.4vw,5.75rem)] md:pr-[clamp(1.5rem,4vw,4rem)] md:py-24">
         <Kicker>Find your cleanser</Kicker>
@@ -301,7 +301,7 @@ function RangeSlide({ slug, products }: { slug: string; products: string[] }) {
 function Sunlight() {
   return (
     <section aria-labelledby="spf" className="contour seam-315 z-[1] overflow-x-clip bg-[linear-gradient(135deg,#f7e0df,#f8f3e9)] md:grid md:min-h-[clamp(30rem,39vw,38rem)] md:grid-cols-[51%_1fr]">
-      <div className="md-fade-r md-arc-r relative h-[19.25rem] overflow-hidden rounded-[0_0_35%_13%/0_0_13%_7%] md:h-auto">
+      <div className="mobile-photo-panel md-fade-r md-arc-r relative h-[19.25rem] overflow-hidden md:mx-0 md:w-auto md:rounded-none md:h-auto">
         <Image src="/studio/human/sunshine.webp" alt="A smiling woman with glowing skin against a bright pink background" fill sizes="(min-width: 768px) 52vw, 100vw" className="photo-tone scale-[1.08] object-cover object-[48%_40%]" />
       </div>
       <div className="container-x flex items-center gap-3 py-5 pb-[calc(var(--contour)+1.5rem)] md:gap-8 md:px-[clamp(1.5rem,4vw,3.5rem)] md:py-14">
