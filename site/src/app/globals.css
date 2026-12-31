@@ -575,6 +575,58 @@
   }
 }
 
+/* Saving a product gets one small, tactile heart settle on the tap itself. */
+.icon-btn[data-save-pop="true"] svg {
+  transform-origin: 50% 58%;
+  animation: saved-heart-land 360ms var(--ease-settle) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .icon-btn[data-save-pop="true"] svg { animation: none; }
+}
+@keyframes saved-heart-land {
+  0% { transform: scale(.78) rotate(-7deg); }
+  58% { transform: scale(1.16) rotate(3deg); }
+  82% { transform: scale(.97) rotate(-1deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+
+/* Order confirmation: a quiet halo and a drawn check, without confetti. */
+.order-confirmation {
+  position: relative;
+  isolation: isolate;
+  animation: order-confirmation-settle 520ms var(--ease-settle) both;
+}
+.order-confirmation::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -0.35rem;
+  border: 1px solid color-mix(in srgb, var(--color-ok) 32%, transparent);
+  border-radius: 999px;
+  animation: order-confirmation-halo 760ms var(--ease-settle) both;
+}
+.order-confirmation svg path {
+  stroke-dasharray: 30;
+  stroke-dashoffset: 30;
+  animation: order-check-draw 440ms 100ms var(--ease-settle) both;
+}
+@keyframes order-confirmation-settle {
+  0% { opacity: 0; transform: scale(.82); }
+  68% { opacity: 1; transform: scale(1.06); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes order-confirmation-halo {
+  0% { opacity: .8; transform: scale(.82); }
+  100% { opacity: 0; transform: scale(1.28); }
+}
+@keyframes order-check-draw { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .order-confirmation,
+  .order-confirmation::before,
+  .order-confirmation svg path { animation: none; }
+  .order-confirmation svg path { stroke-dashoffset: 0; }
+}
+
 /* Hero headline: words rise once on load */
 .rise-word {
   display: inline-block;

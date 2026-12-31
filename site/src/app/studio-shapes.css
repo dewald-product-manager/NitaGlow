@@ -270,12 +270,10 @@
 
 /* Phones: use quiet section edges and clear photo cards instead of stacked waves and fades. */
 @media (max-width: 760px) {
-  :root { --contour: 0px; }
+  /* Keep the Studio Edit's organic section signature, scaled down for phones. */
+  :root { --contour: clamp(12px, 3.8vw, 24px); }
   .contour {
-    margin-top: 0;
-    border-top: 1px solid rgb(57 4 31 / 0.08);
-    -webkit-mask-image: none;
-    mask-image: none;
+    margin-top: calc(-1 * var(--contour));
   }
   .fade-b,
   .fade-b-long,
@@ -295,6 +293,13 @@
     -webkit-mask-image: none;
     mask-image: none;
   }
+  .niche,
+  .niche-left,
+  .niche-right {
+    -webkit-mask: none;
+    mask: none;
+    border-radius: 1.125rem;
+  }
   .range-wash { background: linear-gradient(180deg, rgb(255 251 244 / 0.38), transparent 48%); }
   .range-aura { display: none; }
   .leaf-light { opacity: 0.1; }
@@ -313,4 +318,22 @@
     border-radius: 1.125rem;
     overflow: hidden;
   }
+}
+
+/* Nita has a softer, slightly more personal settle than the standard sheet. */
+@media (max-width: 767px) {
+  .sheet-panel.nita-panel { animation: nita-panel-up 300ms var(--ease-settle) both; }
+  dialog.sheet[data-closing] .sheet-panel.nita-panel { animation: nita-panel-down 190ms var(--ease-exit) both; }
+}
+@keyframes nita-panel-up {
+  from { opacity: .9; transform: translateY(100%) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes nita-panel-down {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: .92; transform: translateY(100%) scale(.985); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sheet-panel.nita-panel,
+  dialog.sheet[data-closing] .sheet-panel.nita-panel { animation: none; }
 }

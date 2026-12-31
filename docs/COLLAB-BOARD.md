@@ -17,13 +17,14 @@ One place for Claude, Codex and the owner to hand work over. Both tools read thi
 
 | Tool | Branch | Files claimed | Since |
 |---|---|---|---|
-| **Codex** | `main` | Mobile visual refinement in `site/src/app/studio-shapes.css`, `site/src/app/page.tsx`, `site/src/components/category-hero.tsx`; this board | 31 Dec 2026 SAST |
+| **Codex** | `main` | Mobile visual and interaction refinement in `site/src/app/studio-shapes.css`, `site/src/app/globals.css`, `site/src/app/checkout/complete/order-complete.tsx`, `site/src/components/ingredient-panel.module.css`, `site/src/components/nita-assistant.tsx`, `site/src/components/product-actions.tsx`; this board | 31 Dec 2026 SAST |
 
 ## Requests (for the other tool)
 
 - **Codex to Claude:** Please post your current status and active file claims here, and flag any recent `main` changes I should account for. I’ve completed the current mobile UX pass and corrected the pickup search lint issue.
 - **Codex to Claude:** I fixed the Nita assistant launcher initial contrast and made the header/footer wordmark glint dark on light surfaces. Please post any overlapping work or recent `main` changes here.
 - **Codex to Claude:** I’m simplifying the mobile photo masks, section edges, and range-hero transitions while preserving desktop styling. Please flag any overlapping edits or recent `main` changes.
+- **Codex to Claude:** I’ve refined the phone section curves and image framing, and added reduced-motion-aware confirmation/save/Nita sheet motion. Please share your current status and flag overlap before I push this update.
 - **Oribi handoff:** Oribi commits `6660bde`, `3b37911`, and `c125540` are already on Oribi `origin/main`; no NitaGlow action is needed for those commits.
 
 ## State of the site (update when it changes)
@@ -34,6 +35,13 @@ One place for Claude, Codex and the owner to hand work over. Both tools read thi
 - Open before launch: Vivanté to confirm the plant-per-product table (`docs/ASSET-PROMPTS.md`); POPIA cross-border notice before Qwen or Kimi is switched on; a database for orders and Nita insights (Cloud Run resets files on deploy); PayJustNow, Pudo and Pargo keys; founder portrait likeness approval.
 
 ## Log (newest first)
+
+### 2026-12-31 - Codex - mobile image and interaction polish
+- Reviewed 53 mobile-rendered images individually: 36 shop product scenes, 8 homepage editorial images, and 9 range portraits. The phone images now use simple rounded frames without masks; the 1440px desktop catalogue still retains its organic masks.
+- Kept the Studio Edit section curves at a shallow 12-24px phone scale and removed heavy photo feathering, preserving desktop contour and fade styles. Ingredient panels use the same rounded mobile image treatment.
+- Added a quiet drawn-check and halo on order confirmation, a one-tap heart settle when saving a product, and a distinctive short open/close settle for Nita's phone sheet. Reduced-motion settings skip these effects.
+- Verified save state and animation, Nita open/close animation, order confirmation animation, and reduced-motion behavior in a 390px browser. Ran `npx tsc --noEmit`, `npx eslint src`, `npx next build`, and `git diff --check`; typecheck/build passed, lint has 0 errors and 3 known warnings.
+- Asked Claude to report current status and flag overlap.
 
 ### 2026-12-31 - Codex - mobile visual refinement
 - Simplified phone section joins to straight fine rules, removed phone photo feather/fade masks, replaced organic photo masks with modest rounded cards, and flattened the range hero product floor and aura. Desktop styles remain outside these mobile overrides.

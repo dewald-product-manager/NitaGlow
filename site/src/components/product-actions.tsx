@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useRecentlyViewed, useSaved } from "@/lib/local-list";
 import { openSheet, showToast } from "@/lib/ui-store";
 import { EyeIcon, HeartIcon } from "./icons";
@@ -10,19 +10,22 @@ import { EyeIcon, HeartIcon } from "./icons";
 export function SaveButton({ slug, name, className = "", size = 18 }: { slug: string; name: string; className?: string; size?: number }) {
   const { isSaved, toggle } = useSaved();
   const router = useRouter();
+  const [justSaved, setJustSaved] = useState(false);
   const on = isSaved(slug);
   return (
     <button
       type="button"
       aria-pressed={on}
       aria-label={on ? `Remove ${name} from saved` : `Save ${name}`}
+      data-save-pop={justSaved ? "true" : undefined}
       onClick={() => {
         const now = toggle(slug);
+        setJustSaved(now);
         showToast(now ? "Saved for later" : "Removed from saved", now ? { label: "View saved", run: () => router.push("/saved") } : undefined, 2400);
       }}
       className={`icon-btn ${on ? "text-ink" : ""} ${className}`}
     >
-      <HeartIcon width={size} height={size} filled={on} className={on ? "badge-pop" : ""} />
+      <HeartIcon width={size} height={size} filled={on} />
     </button>
   );
 }

@@ -255,6 +255,10 @@
   }
   .inner { grid-template-columns: minmax(0, 1fr); gap: 1.7rem; }
   .figure { width: min(100%, 34rem); margin-inline: auto; }
+  .photo {
+    border-radius: 1.125rem;
+    background-color: var(--inside-surface);
+  }
   .content { width: 100%; max-width: 34rem; margin-inline: auto; padding-block: 0; }
   .title { font-size: clamp(2.25rem, 7.6vw, 3.25rem); text-wrap: initial; }
   .section[data-ingredient-layout="detail"] .title { font-size: clamp(2.125rem, 7vw, 3.125rem); }

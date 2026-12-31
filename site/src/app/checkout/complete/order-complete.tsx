@@ -43,7 +43,7 @@ export function OrderComplete() {
 
   return (
     <div>
-      <span className="grid size-14 place-items-center rounded-full bg-ok text-white">
+      <span className="order-confirmation grid size-14 place-items-center rounded-full bg-ok text-white">
         <CheckIcon width={28} height={28} />
       </span>
       <h1 className="display mt-6 text-[clamp(2.5rem,5vw,4rem)]">

@@ -105,6 +105,7 @@ export function NitaAssistant({ initialOpen = false, showLauncher = true, onRead
         open={open}
         onClose={() => setOpen(false)}
         label="Nita, your skincare guide"
+        className="nita-panel"
         title={
           <span className="flex items-center gap-2.5">
             <span className="grid size-10 place-items-center rounded-full bg-[radial-gradient(at_32%_24%,#5a1438,#39041f_70%)]">
