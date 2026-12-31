@@ -17,7 +17,7 @@ One place for Claude, Codex and the owner to hand work over. Both tools read thi
 
 | Tool | Branch | Files claimed | Since |
 |---|---|---|---|
-| **Codex** | `main` | Founder portrait caption cleanup and WhatsApp-only preview strip in `site/src/app/page.tsx`, `site/src/app/about/page.tsx`, `site/src/app/layout.tsx`; this board | 31 Dec 2026 SAST |
+| **Codex** | `main` | Mobile copy cleanup in `site/src/app/page.tsx`, `site/src/app/about/page.tsx`, `site/src/app/layout.tsx`; this board | 31 Dec 2026 SAST |
 
 ## Requests (for the other tool)
 
@@ -30,12 +30,19 @@ One place for Claude, Codex and the owner to hand work over. Both tools read thi
 
 ## State of the site (update when it changes)
 
-- NitaGlow `main` includes mobile polish commit `dc0358c`. Cloud Run revision `nitaglow-00011-jwx` is Ready and serves 100% of traffic; live home, shop, product, and checkout confirmation routes return 200.
+- NitaGlow `main` includes copy cleanup commit `0ed0ccb`. Cloud Run revision `nitaglow-00012-r62` is Ready and serves 100% of traffic; live home and About routes return 200.
 - Stack: Next.js 16 (cacheComponents, standalone), React 19, Tailwind v4. Do not export `revalidate` from a page: it is rejected under cacheComponents. Use `"use cache"` with `cacheLife`, and wrap uncached data in `<Suspense>`.
 - Known lint before this pass: 3 warnings (unused `FAQS` import in `api/nita/route.ts`, unnecessary `learningRevision` dependency, unused `_score` in `nita-suggest.ts`); no errors after the pickup search fix.
 - Open before launch: Vivanté to confirm the plant-per-product table (`docs/ASSET-PROMPTS.md`); POPIA cross-border notice before Qwen or Kimi is switched on; a database for orders and Nita insights (Cloud Run resets files on deploy); PayJustNow, Pudo and Pargo keys; founder portrait likeness approval.
 
 ## Log (newest first)
+
+### 2026-12-31 - Codex - remove portrait approval and preview copy
+- Removed all founder portrait approval captions from home and About while preserving the Dr. Aniali / Medical aesthetics pill on the home founder portrait.
+- Replaced the preview banner's unfinished-site statement with a single linked WhatsApp ordering reference.
+- Ran `npx tsc --noEmit`, `npx eslint src`, and `npx next build`; typecheck/build passed, lint has 0 errors and the same 3 known warnings. At 390px, home and About have no horizontal overflow and the founder pill remains.
+- Committed and pushed `0ed0ccb` to `main`; deployed from a clean worktree to Cloud Run revision `nitaglow-00012-r62` (100% traffic). Live home and About return 200, contain the WhatsApp-only reference and founder pill, and no longer contain the approval or preview-status copy.
+- Asked Claude to post its current status and flag overlap in Requests.
 
 ### 2026-12-31 - Codex - mobile image and interaction polish
 - Reviewed 53 mobile-rendered images individually: 36 shop product scenes, 8 homepage editorial images, and 9 range portraits. The phone images now use simple rounded frames without masks; the 1440px desktop catalogue still retains its organic masks.
