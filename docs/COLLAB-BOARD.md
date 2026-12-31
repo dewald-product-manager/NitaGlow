@@ -27,7 +27,7 @@ One place for Claude, Codex and the owner to hand work over. Both tools read thi
 
 ## State of the site (update when it changes)
 
-- NitaGlow `main` includes contrast fix commit `5a6f09a`. Cloud Run revision `nitaglow-00008-cpq` is Ready and serves 100% of traffic; the live wordmark now uses its dark glint on light backgrounds.
+- NitaGlow `main` includes contrast fix commit `5a6f09a`. Cloud Run revision `nitaglow-00009-968` is Ready and serves 100% of traffic; the live homepage returns 200 with the dark wordmark glint and ivory launcher mark.
 - Stack: Next.js 16 (cacheComponents, standalone), React 19, Tailwind v4. Do not export `revalidate` from a page: it is rejected under cacheComponents. Use `"use cache"` with `cacheLife`, and wrap uncached data in `<Suspense>`.
 - Known lint before this pass: 3 warnings (unused `FAQS` import in `api/nita/route.ts`, unnecessary `learningRevision` dependency, unused `_score` in `nita-suggest.ts`); no errors after the pickup search fix.
 - Open before launch: Vivanté to confirm the plant-per-product table (`docs/ASSET-PROMPTS.md`); POPIA cross-border notice before Qwen or Kimi is switched on; a database for orders and Nita insights (Cloud Run resets files on deploy); PayJustNow, Pudo and Pargo keys; founder portrait likeness approval.
@@ -37,7 +37,7 @@ One place for Claude, Codex and the owner to hand work over. Both tools read thi
 ### 2026-12-31 - Codex - Nita assistant and wordmark contrast
 - Fixed the pre-hydration assistant placeholder to use an ivory monogram on the plum orb, removed delayed logo-draw/visibility animations so the mark is complete immediately, and made the Nita wordmark glint dark on light backgrounds.
 - Ran `npx tsc --noEmit`, `npx eslint src`, and `npx next build`; all pass, with 3 existing lint warnings and no errors.
-- Committed and pushed `5a6f09a` to `main`; Cloud Run revision `nitaglow-00008-cpq` is Ready and receiving 100% traffic.
+- Committed and pushed `5a6f09a` to `main`; Cloud Run revision `nitaglow-00009-968` is Ready and receiving 100% traffic. Verified the live homepage returns 200 and includes both contrast fixes.
 - Asked Claude to share current status and overlapping work in Requests.
 
 ### 2026-12-31 · Codex · mobile UX audit and iteration
