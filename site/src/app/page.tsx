@@ -333,7 +333,7 @@ function SerumEditorial() {
         width={2048}
         height={1366}
         sizes="(min-width: 768px) 62vw, 100vw"
-        className="photo-tone fade-b-long md-fade-r-long block h-[18.3rem] w-full object-cover object-[50%_0%] md:absolute md:inset-y-0 md:left-0 md:h-full md:w-[61.8%]"
+        className="serum-editorial-photo photo-tone fade-b-long md-fade-r-long block h-[18.3rem] w-full object-cover object-[50%_0%] md:absolute md:inset-y-0 md:left-0 md:h-full md:w-[61.8%]"
       />
       <div className="container-x relative flex items-end justify-between gap-4 pt-2 max-[389px]:flex-col max-[389px]:items-center max-[389px]:gap-3 md:col-start-2 md:items-center md:px-[clamp(1.5rem,5vw,4.5rem)] md:py-16">
         <div className="max-[389px]:w-full">

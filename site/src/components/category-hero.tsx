@@ -59,7 +59,7 @@ export function CategoryHero({ family, edge, portrait, slug, plate = "neutral", 
         )}
         {children}
       </div>
-      <div className="stage-band relative isolate mt-1 md:mt-0 md:h-auto md:min-h-[var(--stage-h)]">
+      <div className="stage-band relative isolate mt-4 md:mt-0 md:h-auto md:min-h-[var(--stage-h)]">
         {/* Aura in the portrait’s own edge tones: the feathered photo fades into its own colour, not into a box. */}
         <span
           aria-hidden
@@ -79,7 +79,7 @@ export function CategoryHero({ family, edge, portrait, slug, plate = "neutral", 
           className="drift photo-tone feather relative z-[1] mx-auto block aspect-square w-[min(88%,24rem)] bg-[var(--surface-2)] md:absolute md:bottom-[calc(-1*var(--contour))] md:left-[-13%] md:z-[2] md:mx-0 md:h-[var(--portrait)] md:w-auto"
         />
         {products.length > 0 && (
-          <div className="pack-stage relative z-[3] -mt-6 px-[var(--gutter,1.25rem)] pb-10 md:absolute md:inset-y-0 md:right-[2%] md:mt-0 md:flex md:w-[52%] md:flex-col md:justify-center md:p-0 lg:w-[48%]">
+          <div className="pack-stage relative z-[3] -mt-4 px-[var(--gutter,1.25rem)] pb-7 md:absolute md:inset-y-0 md:right-[2%] md:mt-0 md:flex md:w-[52%] md:flex-col md:justify-center md:p-0 lg:w-[48%]">
             {/* One empty studio photograph behind all packs, blended into the hero: no boxed plate. */}
             <Image
               src={plate === "water" ? "/studio/range-scenes/water-studio.webp" : "/studio/range-scenes/neutral-studio.webp"}

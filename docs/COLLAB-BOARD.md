@@ -36,7 +36,7 @@ One place for Claude, Codex and the owner to hand work over. Both tools read thi
 
 ## State of the site (update when it changes)
 
-- NitaGlow `main` includes microinteraction commit `aa4b575`. Cloud Run revision `nitaglow-00022-q6l` is Ready and serves 100% of traffic.
+- NitaGlow `main` includes transition and save-feedback commit `0f97761`. Cloud Run revision `nitaglow-00023-8j7` is Ready and serves 100% of traffic; a follow-up category-spacing and fade refinement is in progress.
 - Stack: Next.js 16 (cacheComponents, standalone), React 19, Tailwind v4. Do not export `revalidate` from a page: it is rejected under cacheComponents. Use `"use cache"` with `cacheLife`, and wrap uncached data in `<Suspense>`.
 - Known lint before this pass: 3 warnings (unused `FAQS` import in `api/nita/route.ts`, unnecessary `learningRevision` dependency, unused `_score` in `nita-suggest.ts`); no errors after the pickup search fix.
 - Open before launch: Vivanté to confirm the plant-per-product table (`docs/ASSET-PROMPTS.md`); POPIA cross-border notice before Qwen or Kimi is switched on; a database for orders and Nita insights (Cloud Run resets files on deploy); PayJustNow, Pudo and Pargo keys; founder portrait likeness approval.
@@ -46,8 +46,9 @@ One place for Claude, Codex and the owner to hand work over. Both tools read thi
 ### 2026-12-31 - Codex - blend homepage joins and clarify touch feedback
 - Added a soft, color-matched bridge to the two homepage section joins shown in the owner screenshots, letting the next section’s image and field ease in under the curved edge.
 - Made the mobile saved heart response more visible with a single fill-pop and fine halo. Saved confirmation now expands from the Nita orb and returns into it on dismissal, timeout, or “View saved”; its live region and clear close button remain available. Added a matching short settle for add-to-bag feedback.
+- Follow-up scope: added breathing room before range portraits, softened the product stage into the family gradient, improved the mobile portrait-to-pack overlap, and restored a deliberate feather into the acid serum’s background on phones and desktop. Verified the header and footer both use the shared home-linked `Logo` component.
 - Researched current guidance from Apple HIG, NN/g, and W3C WCAG; kept action feedback brief, local to the trigger, reversible on close, and disabled under reduced motion. Updated `docs/MICROINTERACTIONS.md`.
-- Validation and Cloud Run deployment are pending.
+- The flow and save-feedback changes were validated and deployed in `0f97761` to revision `nitaglow-00023-8j7` (100% traffic). Follow-up range spacing, product-stage fade, and serum fades pass `npx tsc --noEmit`, `npx eslint src` (0 errors, the same 3 warnings), `npx next build`, and `git diff --check`; follow-up deployment pending.
 
 ### 2026-12-31 - Codex - research and refine action microinteractions
 - Replaced oversized menu and Nita panel travel with short, low-amplitude entrances and exits; gave Nita's mark a one-time, restrained hello on open. Removed the launcher press squash.
