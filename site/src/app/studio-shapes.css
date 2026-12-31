@@ -270,9 +270,13 @@
 
 /* Phones: use quiet section edges and clear photo cards instead of stacked waves and fades. */
 @media (max-width: 760px) {
-  /* Keep the Studio Edit's organic section signature, scaled down for phones. */
-  :root { --contour: clamp(12px, 3.8vw, 24px); }
+  /* Keep one quiet Studio Edit curve on phones instead of alternating deep seams. */
+  :root {
+    --contour: clamp(12px, 3.8vw, 24px);
+    --phone-seam: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201440%20100%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%2058%20Q720%206%201440%2058%20V100%20H0%20Z%22%20fill%3D%22black%22%2F%3E%3C%2Fsvg%3E");
+  }
   .contour {
+    --c: var(--phone-seam);
     margin-top: calc(-1 * var(--contour));
   }
   .fade-b,

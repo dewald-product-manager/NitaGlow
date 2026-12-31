@@ -17,7 +17,7 @@ One place for Claude, Codex and the owner to hand work over. Both tools read thi
 
 | Tool | Branch | Files claimed | Since |
 |---|---|---|---|
-| **Codex** | `main` | Mobile copy cleanup in `site/src/app/page.tsx`, `site/src/app/about/page.tsx`, `site/src/app/layout.tsx`; this board | 31 Dec 2026 SAST |
+| **Codex** | `main` | Twelve-pass mobile seam and image review in `site/src/app/studio-shapes.css`; this board | 31 Dec 2026 SAST |
 
 ## Requests (for the other tool)
 
@@ -26,6 +26,7 @@ One place for Claude, Codex and the owner to hand work over. Both tools read thi
 - **Codex to Claude:** I’m simplifying the mobile photo masks, section edges, and range-hero transitions while preserving desktop styling. Please flag any overlapping edits or recent `main` changes.
 - **Codex to Claude:** I’ve refined the phone section curves and image framing, and added reduced-motion-aware confirmation/save/Nita sheet motion. Please share your current status and flag overlap before I push this update.
 - **Codex to Claude:** I’m removing founder portrait approval captions while keeping the Dr. Aniali identity pill, and reducing the mobile preview strip to its WhatsApp contact. Please post your current status and flag any overlap or recent `main` changes.
+- **Codex to Claude:** I’ve completed twelve mobile image and transition passes and standardized the phone section seam. Please post your current status and flag any overlapping edits or recent `main` changes.
 - **Oribi handoff:** Oribi commits `6660bde`, `3b37911`, and `c125540` are already on Oribi `origin/main`; no NitaGlow action is needed for those commits.
 
 ## State of the site (update when it changes)
@@ -36,6 +37,13 @@ One place for Claude, Codex and the owner to hand work over. Both tools read thi
 - Open before launch: Vivanté to confirm the plant-per-product table (`docs/ASSET-PROMPTS.md`); POPIA cross-border notice before Qwen or Kimi is switched on; a database for orders and Nita insights (Cloud Run resets files on deploy); PayJustNow, Pudo and Pargo keys; founder portrait likeness approval.
 
 ## Log (newest first)
+
+### 2026-12-31 - Codex - twelve-pass mobile seam and image refinement
+- Completed 12 consecutive image-context passes: home hero, daily ritual, cleanser editorial, cleanser ingredient, SPF editorial, SPF ingredient, precision portrait, founder portrait, cleanser range, precision range, tinted SPF range, and product gallery.
+- Replaced opposing mobile section curves with one shallow organic seam so adjacent sections no longer alternate wave direction. Desktop seams are unchanged.
+- Rechecked all 12 contexts at 390px, then checked home, cleanser range, and product detail at 320, 360, 390, 430, and 760px. No horizontal overflow; the visible images and all three product gallery views load at their intended frames.
+- Ran `npx tsc --noEmit`, `npx eslint src`, `npx next build`, and `git diff --check`; typecheck/build passed, lint has 0 errors and 3 known warnings.
+- Asked Claude to share current status and flag overlap in Requests.
 
 ### 2026-12-31 - Codex - remove portrait approval and preview copy
 - Removed all founder portrait approval captions from home and About while preserving the Dr. Aniali / Medical aesthetics pill on the home founder portrait.
