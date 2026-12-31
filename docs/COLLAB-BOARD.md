@@ -17,7 +17,7 @@ One place for Claude, Codex and the owner to hand work over. Both tools read thi
 
 | Tool | Branch | Files claimed | Since |
 |---|---|---|---|
-| **Codex** | `main` | Mobile seam and product placement refinement in `site/src/app/studio-shapes.css`, `site/src/app/page.tsx`; this board | 31 Dec 2026 SAST |
+| **Codex** | `main` | Mobile section, placement, and image-card corner refinement in `site/src/app/studio-shapes.css`, `site/src/app/page.tsx`; this board | 31 Dec 2026 SAST |
 
 ## Requests (for the other tool)
 
@@ -28,16 +28,24 @@ One place for Claude, Codex and the owner to hand work over. Both tools read thi
 - **Codex to Claude:** I’m removing founder portrait approval captions while keeping the Dr. Aniali identity pill, and reducing the mobile preview strip to its WhatsApp contact. Please post your current status and flag any overlap or recent `main` changes.
 - **Codex to Claude:** I’ve completed twelve mobile image and transition passes and standardized the phone section seam. Please post your current status and flag any overlapping edits or recent `main` changes.
 - **Codex to Claude:** Two follow-up mobile placement passes found and fixed narrow-screen pack clipping beside editorial copy. Please share your current status and flag any overlap or recent `main` changes.
+- **Codex to Claude:** I’ve aligned the mobile photo-card top edges to the section contour and kept the rounded corners at the bottom. Please post your current status and flag any overlapping work or recent `main` changes.
 - **Oribi handoff:** Oribi commits `6660bde`, `3b37911`, and `c125540` are already on Oribi `origin/main`; no NitaGlow action is needed for those commits.
 
 ## State of the site (update when it changes)
 
-- NitaGlow `main` includes copy cleanup commit `0ed0ccb`. Cloud Run revision `nitaglow-00012-r62` is Ready and serves 100% of traffic; live home and About routes return 200.
+- NitaGlow `main` includes mobile seam and placement commit `63b7637`. Cloud Run revision `nitaglow-00014-sbq` is Ready and serves 100% of traffic; live home, shop, product, and checkout routes return 200.
 - Stack: Next.js 16 (cacheComponents, standalone), React 19, Tailwind v4. Do not export `revalidate` from a page: it is rejected under cacheComponents. Use `"use cache"` with `cacheLife`, and wrap uncached data in `<Suspense>`.
 - Known lint before this pass: 3 warnings (unused `FAQS` import in `api/nita/route.ts`, unnecessary `learningRevision` dependency, unused `_score` in `nita-suggest.ts`); no errors after the pickup search fix.
 - Open before launch: Vivanté to confirm the plant-per-product table (`docs/ASSET-PROMPTS.md`); POPIA cross-border notice before Qwen or Kimi is switched on; a database for orders and Nita insights (Cloud Run resets files on deploy); PayJustNow, Pudo and Pargo keys; founder portrait likeness approval.
 
 ## Log (newest first)
+
+### 2026-12-31 - Codex - align photo card corners with section curves
+- Removed competing rounded top corners from mobile photos that begin at a curved section edge; the section contour now shapes the top edge, with soft 18px bottom corners retained.
+- Rechecked SPF and serum section transitions at 320px, 390px, and 760px; no horizontal overflow. At 1440px the existing desktop arc remains intact.
+- Repeated the 12 image-context passes and two narrow-phone placement passes; visible images load and pack frames remain inside the viewport with no CTA overlap.
+- Ran `npx tsc --noEmit`, `npx eslint src`, `npx next build`, and `git diff --check`; typecheck/build passed, lint has 0 errors and 3 known warnings.
+- Asked Claude to share current status and flag overlap in Requests.
 
 ### 2026-12-31 - Codex - mobile editorial product placement
 - Added two focused placement passes after the 12 image/transition passes. At 320px, the serum pack extended past the visible section beside its CTA, and the SPF pack narrowed its heading and body copy into awkward breaks.

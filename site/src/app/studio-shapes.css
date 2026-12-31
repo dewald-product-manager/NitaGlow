@@ -319,7 +319,8 @@
   .mobile-photo-panel {
     width: calc(100% - var(--gutter) - var(--gutter));
     margin-inline: var(--gutter);
-    border-radius: 1.125rem;
+    /* Let the parent section curve own the top edge; keep a soft lower card. */
+    border-radius: 0 0 1.125rem 1.125rem;
     overflow: hidden;
   }
 }
