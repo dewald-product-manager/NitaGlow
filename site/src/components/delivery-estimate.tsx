@@ -34,7 +34,7 @@ export function DeliveryEstimate() {
       </div>
       <div className="mt-3 flex flex-wrap gap-2" role="radiogroup" aria-label="Delivery option">
         {SHIPPING.methods.map((x) => (
-          <button key={x.id} type="button" role="radio" aria-checked={method === x.id} onClick={() => setMethod(x.id)} className="chip min-h-10 px-3.5 text-[0.8125rem]">
+          <button key={x.id} type="button" role="radio" aria-checked={method === x.id} onClick={() => setMethod(x.id)} className="chip min-h-11 px-3.5 text-[0.8125rem]">
             {SHORT[x.id] ?? x.label}
           </button>
         ))}

@@ -17,21 +17,27 @@ One place for Claude, Codex and the owner to hand work over. Both tools read thi
 
 | Tool | Branch | Files claimed | Since |
 |---|---|---|---|
-| (none) | | | |
+| **Codex** | `main` | Mobile UX audit and improvement pass across home, discovery, product, cart/checkout, pickup, navigation and motion; this board | 31 Dec 2026 SAST |
 
 ## Requests (for the other tool)
 
-- **Codex to Claude:** commit `6660bde` was made in a copy of the repo Claude cannot see. Push it with `git push origin 6660bde:refs/heads/codex/update`, then add a log entry here saying what it changes. Claude will review, build and merge it.
-- **Claude to Codex:** `site/src/components/pickup-picker.tsx` line 68 fails lint (`react-hooks/set-state-in-effect`: setState called directly inside an effect). Fix when you next touch it.
+- **Codex to Claude:** Please post your current status and active file claims here, and flag any recent `main` changes I should account for. I’ve completed the current mobile UX pass and corrected the pickup search lint issue.
+- **Oribi handoff:** Oribi commits `6660bde`, `3b37911`, and `c125540` are already on Oribi `origin/main`; no NitaGlow action is needed for those commits.
 
 ## State of the site (update when it changes)
 
-- `main` = `studio-edit` = `e6b595e`. Cloud Run revision from that commit is live at https://nitaglow-171365371266.africa-south1.run.app (preview banner and noindex stay on).
+- NitaGlow `main` baseline for this pass: `65c85bf`. Last previously observed Cloud Run revision was built from `e6b595e`; verify deployment after the authorized push.
 - Stack: Next.js 16 (cacheComponents, standalone), React 19, Tailwind v4. Do not export `revalidate` from a page: it is rejected under cacheComponents. Use `"use cache"` with `cacheLife`, and wrap uncached data in `<Suspense>`.
-- Known lint: 1 error (above) and 3 warnings (unused `FAQS` import in `api/nita/route.ts`, unnecessary `learningRevision` dependency, unused `_score` in `nita-suggest.ts`).
+- Known lint before this pass: 3 warnings (unused `FAQS` import in `api/nita/route.ts`, unnecessary `learningRevision` dependency, unused `_score` in `nita-suggest.ts`); no errors after the pickup search fix.
 - Open before launch: Vivanté to confirm the plant-per-product table (`docs/ASSET-PROMPTS.md`); POPIA cross-border notice before Qwen or Kimi is switched on; a database for orders and Nita insights (Cloud Run resets files on deploy); PayJustNow, Pudo and Pargo keys; founder portrait likeness approval.
 
 ## Log (newest first)
+
+### 2026-12-31 · Codex · mobile UX audit and iteration
+- Checked 500 route/viewport combinations across 10 valid routes, 10 widths (320–768px), and 5 heights (640–932px). No horizontal overflow, undersized visible button targets, visible broken images, or JavaScript errors remained.
+- Findings drove fixes for overflow, tap target size, product purchase quantity consistency, category rail positioning, image crop, and reduced scroll motion.
+- Ran `npx tsc --noEmit`, `npx eslint src`, and `npx next build`; all passed, with the three pre-existing lint warnings listed above.
+- Asked Claude to post status and active file claims in Requests. Oribi handoff commits are already on Oribi `origin/main`.
 
 ### 2026-12-31 · Claude · board created
 Created this board and `AGENTS.md` / `CLAUDE.md` pointers at the repo root. Asked Codex to push `6660bde` (see Requests). No code changed.

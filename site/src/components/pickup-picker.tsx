@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import type { PickupPoint } from "@/lib/orders";
 import { PinIcon } from "./icons";
+import { Sheet } from "./sheet";
 
 type Locker = { code: string; name: string; address: string };
 
@@ -64,11 +65,7 @@ function PudoList({ near, onChange }: { near: string; onChange: (p: PickupPoint)
   const [q, setQ] = useState(near);
   useEffect(() => {
     const query = q.trim();
-    if (query.length < 2) {
-      setHits([]);
-      setLoading(false);
-      return;
-    }
+    if (query.length < 2) return;
     const controller = new AbortController();
     const timer = window.setTimeout(() => {
       setLoading(true);
@@ -95,8 +92,8 @@ function PudoList({ near, onChange }: { near: string; onChange: (p: PickupPoint)
   return (
     <div className="mb-4">
       <label htmlFor="pudo-search" className="mb-1.5 block text-sm font-medium">Find a locker near you</label>
-      <input id="pudo-search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Suburb, town or mall" className="field" enterKeyHint="search" autoComplete="off" />
-      {hits.length > 0 && (
+      <input id="pudo-search" type="search" inputMode="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Suburb, town or mall" className="field" enterKeyHint="search" autoComplete="address-level2" />
+      {q.trim().length >= 2 && hits.length > 0 && (
         <ul className="mt-2 grid gap-2">
           {hits.map((l) => (
             <li key={l.code}>
@@ -111,8 +108,8 @@ function PudoList({ near, onChange }: { near: string; onChange: (p: PickupPoint)
           ))}
         </ul>
       )}
-      {loading && <p className="mt-2 text-xs text-muted" role="status">Looking for nearby lockers…</p>}
-      {!loading && available && q.trim().length >= 2 && hits.length === 0 && <p className="mt-2 text-xs text-muted">No nearby lockers found for that search.</p>}
+      {q.trim().length >= 2 && loading && <p className="mt-2 text-xs text-muted" role="status">Looking for nearby lockers…</p>}
+      {q.trim().length >= 2 && !loading && available && hits.length === 0 && <p className="mt-2 text-xs text-muted">No nearby lockers found for that search.</p>}
       <p className="mt-3 text-xs text-muted">Can&apos;t find it? Type the locker name below.</p>
     </div>
   );
@@ -139,17 +136,15 @@ function PargoMap({ near, onChange }: { near: string; onChange: (p: PickupPoint)
       <button type="button" onClick={() => setOpen(true)} className="btn btn-secondary w-full">
         <PinIcon width={18} height={18} /> Choose a Pargo point on the map
       </button>
-      {open && (
-        <div role="dialog" aria-modal="true" aria-label="Choose a Pargo point" className="fixed inset-0 z-[60] grid bg-ink/40 p-3 md:place-items-center md:p-8">
-          <div className="flex h-full w-full flex-col overflow-hidden rounded-tile bg-porcelain md:h-[80vh] md:max-w-4xl">
-            <div className="flex items-center justify-between px-4 py-3">
-              <span className="font-bold">Choose a Pargo point</span>
-              <button type="button" onClick={() => setOpen(false)} className="link text-sm">Close</button>
-            </div>
-            <iframe title="Pargo pickup points" src={src} className="min-h-0 w-full flex-1 border-0" allow="geolocation" />
-          </div>
-        </div>
-      )}
+      <Sheet
+        open={open}
+        onClose={() => setOpen(false)}
+        label="Choose a Pargo point"
+        title={<span className="font-bold">Choose a Pargo point</span>}
+        variant="full"
+      >
+        <iframe title="Pargo pickup points" src={src} className="-mx-5 h-[70dvh] w-[calc(100%+2.5rem)] border-0 md:h-[calc(80vh-5rem)]" allow="geolocation" />
+      </Sheet>
     </>
   );
 }

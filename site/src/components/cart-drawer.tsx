@@ -167,7 +167,7 @@ export function CartDrawer() {
                       <QuantityStepper size="sm" value={i.qty} onChange={(n) => setQty(i.slug, n)} label={`Quantity of ${i.product.name}`} />
                       <span className="text-sm font-bold tabular-nums">{money(i.lineTotal)}</span>
                     </div>
-                    <button type="button" onClick={() => removeWithUndo(i.slug, i.qty, name)} className="mt-1 min-h-9 self-start text-xs text-muted underline-offset-2 hover:text-ink hover:underline">
+                    <button type="button" onClick={() => removeWithUndo(i.slug, i.qty, name)} className="mt-1 min-h-11 self-start text-xs text-muted underline-offset-2 hover:text-ink hover:underline">
                       Remove
                     </button>
                   </div>

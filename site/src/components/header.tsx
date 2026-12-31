@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useCart } from "@/lib/cart";
 import { useSaved } from "@/lib/local-list";
 import { openSheet } from "@/lib/ui-store";
@@ -46,6 +46,7 @@ function useHideOnScroll() {
 
 export function Header() {
   const pathname = usePathname();
+  const categoryRail = useRef<HTMLUListElement>(null);
   const { count, ready, openDrawer } = useCart();
   const { saved } = useSaved();
   const hidden = useHideOnScroll();
@@ -56,6 +57,20 @@ export function Header() {
   }, [hidden, inCheckout]);
   const isActive = (href: string) => pathname === href || pathname.startsWith(href + "/");
   const bagLabel = `Bag, ${ready ? count : 0} ${count === 1 ? "item" : "items"}`;
+
+  useEffect(() => {
+    const rail = categoryRail.current;
+    const active = rail?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (!rail || !active) return;
+    const railBox = rail.getBoundingClientRect();
+    const activeBox = active.getBoundingClientRect();
+    if (activeBox.left >= railBox.left && activeBox.right <= railBox.right) return;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    rail.scrollTo({
+      left: rail.scrollLeft + activeBox.left - railBox.left - (rail.clientWidth - activeBox.width) / 2,
+      behavior: reduceMotion ? "auto" : "smooth",
+    });
+  }, [pathname]);
 
   return (
     <>
@@ -128,7 +143,7 @@ export function Header() {
       {/* Phones: category shortcuts under the bar, scrolling away with the page */}
       {!inCheckout && (
         <nav aria-label="Categories" className="border-b border-ink/[0.07] lg:hidden">
-          <ul className="rail container-x gap-1 py-1">
+          <ul ref={categoryRail} className="rail container-x gap-1 py-1">
             {SHORTNAV.map((l) => (
               <li key={l.href}>
                 <Link

@@ -124,7 +124,7 @@ export function ShopBrowser({
                 type="button"
                 aria-pressed={type === t.id}
                 onClick={() => set({ type: t.id || null })}
-                className="relative h-12 shrink-0 select-none px-3 text-[0.9375rem] text-ink-soft aria-pressed:font-bold aria-pressed:text-ink after:absolute after:inset-x-2 after:bottom-0 after:h-0.5 after:scale-x-0 after:bg-ink after:transition-transform aria-pressed:after:scale-x-100"
+                className="relative h-12 shrink-0 select-none px-3.5 text-[0.9375rem] text-ink-soft aria-pressed:font-bold aria-pressed:text-ink after:absolute after:inset-x-2 after:bottom-0 after:h-0.5 after:scale-x-0 after:bg-ink after:transition-transform aria-pressed:after:scale-x-100"
               >
                 {t.label}
               </button>
@@ -178,7 +178,7 @@ export function ShopBrowser({
           <ul className="grid grid-cols-2 gap-x-3 gap-y-9 pt-6 sm:gap-x-5 md:grid-cols-3 xl:grid-cols-4">
             {cards.map(({ p, shades }, i) => (
               <li key={p.slug} className="min-w-0">
-                <ProductCard product={p} index={i} preload={i < 2} shades={shades} title={shades ? "Tinted SPF 50" : undefined} />
+                <ProductCard product={p} index={i} preload={i === 0} shades={shades} title={shades ? "Tinted SPF 50" : undefined} />
               </li>
             ))}
           </ul>

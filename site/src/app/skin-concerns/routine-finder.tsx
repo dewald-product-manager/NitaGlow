@@ -361,7 +361,7 @@ function StepRow({ step }: { step: Step }) {
               flash();
             }}
             data-state={added ? "success" : undefined}
-            className="flex h-9 items-center gap-1 rounded-full border border-line px-3.5 text-xs font-semibold transition-colors hover:border-ink active:scale-[0.97] data-[state=success]:border-ink data-[state=success]:bg-ink data-[state=success]:text-white"
+            className="flex min-h-11 items-center gap-1 rounded-full border border-line px-3.5 text-xs font-semibold transition-colors hover:border-ink active:scale-[0.97] data-[state=success]:border-ink data-[state=success]:bg-ink data-[state=success]:text-white"
             aria-label={added ? `${p.name} added to cart` : `Add ${p.name} to cart`}
           >
             {added ? <CheckIcon width={14} height={14} /> : <PlusIcon width={14} height={14} />} {added ? "Added" : "Add"}
@@ -369,7 +369,7 @@ function StepRow({ step }: { step: Step }) {
         </div>
       )}
       {!p && step.range && (
-        <Link href={`/${step.range}`} className="col-start-2 mt-2.5 flex h-9 w-fit items-center rounded-full border border-line px-3.5 text-xs font-semibold hover:border-ink sm:col-start-3 sm:mt-0">
+        <Link href={`/${step.range}`} className="col-start-2 mt-2.5 flex min-h-11 w-fit items-center rounded-full border border-line px-3.5 text-xs font-semibold hover:border-ink sm:col-start-3 sm:mt-0">
           Choose shade
         </Link>
       )}

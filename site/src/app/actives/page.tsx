@@ -57,8 +57,8 @@ export default function ActivesPage() {
         const products = a.products.map(getProduct).filter(Boolean) as Product[];
         return (
           <section key={a.slug} id={a.slug} aria-labelledby={`${a.slug}-h`} className={`border-t border-line ${idx % 2 ? "bg-porcelain" : "bg-paper"}`}>
-            <div className="container-x grid gap-10 py-14 lg:grid-cols-12 lg:py-20">
-              <div className="lg:col-span-5">
+            <div className="container-x grid min-w-0 gap-10 py-14 lg:grid-cols-12 lg:py-20">
+              <div className="min-w-0 lg:col-span-5">
                 <h2 id={`${a.slug}-h`} className="display text-[clamp(2rem,4vw,3.25rem)]">
                   {a.name}
                 </h2>
@@ -70,7 +70,7 @@ export default function ActivesPage() {
                   </div>
                 )}
               </div>
-              <div className="lg:col-span-6 lg:col-start-7">
+              <div className="min-w-0 lg:col-span-6 lg:col-start-7">
                 <dl className="grid gap-6 text-[0.98rem]">
                   <div>
                     <dt className="font-semibold">What it does</dt>
@@ -102,7 +102,7 @@ export default function ActivesPage() {
                 {products.length > 0 && (
                   <>
                     <h3 className="mt-10 font-semibold">In Vivanté</h3>
-                    <ul className="-mx-5 mt-4 flex snap-x gap-4 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:px-0">
+                    <ul className="-mx-[var(--gutter)] mt-4 flex snap-x gap-4 overflow-x-auto px-[var(--gutter)] pb-2 [scrollbar-width:none] sm:mx-0 sm:px-0">
                       {products.slice(0, 4).map((p) => (
                         <li key={p.slug} className="w-44 shrink-0 snap-start">
                           <ProductCard product={p} />

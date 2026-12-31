@@ -22,7 +22,7 @@ export function TabBar() {
     pathname === "/shop" || pathname.startsWith("/vivante-") || pathname === "/supplements" || pathname.startsWith("/product/");
   const searching = sheet.kind === "search";
   const item =
-    "relative flex flex-1 flex-col items-center justify-center gap-1 pt-2 pb-1.5 text-[0.6875rem] leading-none select-none transition-[color,transform] duration-150 active:scale-[0.92]";
+    "relative flex flex-1 flex-col items-center justify-center gap-1 pt-2 pb-1.5 text-xs leading-none select-none transition-[color,transform] duration-150 active:scale-[0.92]";
   const tone = (on: boolean) => (on ? "font-bold text-ink" : "text-ink-soft");
 
   return (

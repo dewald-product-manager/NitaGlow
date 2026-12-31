@@ -6,7 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import { BuyBox, StickyBuyBar } from "@/components/add-to-cart";
+import { ProductPurchase } from "@/components/add-to-cart";
 import { JsonLd } from "@/components/json-ld";
 import { ProductCard } from "@/components/product-card";
 import { ProductGallery } from "@/components/product-gallery";
@@ -238,7 +238,7 @@ async function ProductView({ params }: { params: PageProps<"/product/[slug]">["p
           )}
 
           <div className="mt-6">
-            <BuyBox slug={p.slug} inStock={p.inStock} priceLabel={money(p.price)} />
+            <ProductPurchase slug={p.slug} name={name} price={money(p.price)} inStock={p.inStock} />
           </div>
 
           <div className="mt-2 flex flex-wrap items-center gap-x-6">
@@ -440,7 +440,6 @@ async function ProductView({ params }: { params: PageProps<"/product/[slug]">["p
           </div>
         </section>
       )}
-      <StickyBuyBar slug={p.slug} name={name} price={money(p.price)} inStock={p.inStock} />
     </div>
   );
 }

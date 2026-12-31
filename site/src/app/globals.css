@@ -116,6 +116,10 @@
     font-size: var(--text-base);
     line-height: var(--text-base--line-height);
   }
+  main {
+    min-width: 0;
+    overflow-x: clip;
+  }
   ::selection {
     background: var(--color-cobalt);
     color: white;
@@ -527,6 +531,17 @@
 .reveal-ready [data-reveal].is-visible {
   opacity: 1;
   transform: none;
+}
+
+/* Phones benefit from short, low-travel reveals that keep scrolling in charge. */
+@media (max-width: 767px) {
+  :root {
+    --duration-reveal: 360ms;
+  }
+  .reveal-ready [data-reveal] {
+    transform: translateY(5px);
+    transition-delay: 0ms;
+  }
 }
 
 /* Sheets entering: backdrop fades, panel settles in from its edge */

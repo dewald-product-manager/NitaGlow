@@ -87,8 +87,8 @@ export function QuantityStepper({
   label: string;
   size?: "sm" | "md";
 }) {
-  const h = size === "sm" ? "h-9" : "h-12";
-  const w = size === "sm" ? "w-9" : "w-11";
+  const h = size === "sm" ? "h-11" : "h-12";
+  const w = "w-11";
   return (
     <div className={`inline-flex ${h} items-center rounded-[var(--radius-control)] border border-line bg-paper`} role="group" aria-label={label}>
       <button type="button" className={`grid ${h} ${w} place-items-center rounded-[var(--radius-control)] hover:bg-mist active:bg-line`} aria-label="Decrease quantity" onClick={() => onChange(value - 1)}>
@@ -125,6 +125,42 @@ export function BuyBox({ slug, inStock, priceLabel }: { slug: string; inStock: b
         {added ? <AddedLabel /> : <>Add to bag{priceLabel && <span className="font-normal opacity-85">· {priceLabel}</span>}</>}
       </button>
     </div>
+  );
+}
+
+/** Inline and docked actions share quantity and confirmation state. */
+export function ProductPurchase({ slug, name, price, inStock }: { slug: string; name: string; price: string; inStock: boolean }) {
+  const { add } = useCart();
+  const [qty, setQty] = useState(1);
+  const [added, flash] = useAddedFlash();
+  const show = useScrolledPast("buy-box");
+  if (!inStock) return <AddToCartButton slug={slug} inStock={false} className="w-full" />;
+
+  const addSelectedQuantity = () => {
+    add(slug, qty);
+    flash();
+  };
+
+  return (
+    <>
+      <div className="flex gap-3" id="buy-box">
+        <QuantityStepper value={qty} onChange={(n) => setQty(Math.max(1, Math.min(20, n)))} label="Quantity" />
+        <button type="button" className="btn btn-primary flex-1" data-state={added ? "success" : undefined} onClick={addSelectedQuantity}>
+          {added ? <AddedLabel /> : "Add to bag"}
+        </button>
+      </div>
+      <DockedBar show={show}>
+        <div className="flex items-center gap-3">
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-sm font-semibold">{name}</p>
+            <p className="text-sm tabular-nums text-ink-soft">{price} · Qty {qty}</p>
+          </div>
+          <button type="button" className="btn btn-primary shrink-0" data-state={added ? "success" : undefined} onClick={addSelectedQuantity}>
+            {added ? <AddedLabel /> : "Add to bag"}
+          </button>
+        </div>
+      </DockedBar>
+    </>
   );
 }
 

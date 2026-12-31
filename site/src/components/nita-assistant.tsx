@@ -470,7 +470,7 @@ function NitaPanel({ pathname, onDone }: { pathname: string; onDone: () => void 
               const f = FAQ_BY_ID.get(id)!;
               return (
                 <li key={id}>
-                  <button type="button" onClick={() => pick(f)} className="chip min-h-10 px-3.5 text-left text-[0.8125rem]">
+                  <button type="button" onClick={() => pick(f)} className="chip min-h-11 px-3.5 text-left text-[0.8125rem]">
                     {f.q}
                   </button>
                 </li>
@@ -513,7 +513,7 @@ function NitaPanel({ pathname, onDone }: { pathname: string; onDone: () => void 
                   <div className="grid gap-2">
                     <p className="text-xs font-bold text-ink-soft">Or did you mean</p>
                     {m.others.map((f) => (
-                      <button key={f.id} type="button" onClick={() => pick(f)} className="chip min-h-10 justify-start px-3.5 text-left text-[0.8125rem]">{f.q}</button>
+                      <button key={f.id} type="button" onClick={() => pick(f)} className="chip min-h-11 justify-start px-3.5 text-left text-[0.8125rem]">{f.q}</button>
                     ))}
                     <button type="button" onClick={() => void shop(m.asked)} className="link justify-self-start text-sm">None of these: show me products</button>
                   </div>
@@ -562,7 +562,7 @@ function NitaPanel({ pathname, onDone }: { pathname: string; onDone: () => void 
                   <div className="grid gap-2">
                     <p className="text-xs font-bold text-ink-soft">Related questions</p>
                     {m.related.map((f) => (
-                      <button key={f.id} type="button" onClick={() => pick(f)} className="chip min-h-10 justify-start px-3.5 text-left text-[0.8125rem]">{f.q}</button>
+                      <button key={f.id} type="button" onClick={() => pick(f)} className="chip min-h-11 justify-start px-3.5 text-left text-[0.8125rem]">{f.q}</button>
                     ))}
                   </div>
                 )}
@@ -580,7 +580,7 @@ function NitaPanel({ pathname, onDone }: { pathname: string; onDone: () => void 
                 <div className="grid gap-1.5">
                   <p className="text-xs font-bold text-ink-soft">Try one of these</p>
                   <div className="flex flex-wrap gap-2">
-                    {m.followUps.map((followUp) => <button key={followUp} type="button" onClick={() => ask(followUp)} disabled={busy} className="chip min-h-10 px-3.5 text-left text-[0.8125rem] disabled:opacity-50">{followUp}</button>)}
+                    {m.followUps.map((followUp) => <button key={followUp} type="button" onClick={() => ask(followUp)} disabled={busy} className="chip min-h-11 px-3.5 text-left text-[0.8125rem] disabled:opacity-50">{followUp}</button>)}
                   </div>
                 </div>
               )}
@@ -597,7 +597,7 @@ function NitaPanel({ pathname, onDone }: { pathname: string; onDone: () => void 
           <div id={suggestionListId} className="grid gap-1.5" role="listbox" aria-label="Suggested questions and answers">
             <p className="text-xs font-bold text-ink-soft">Suggested for you</p>
             {suggestions.map((s) => (
-              <div key={s.id} id={`nita-option-${s.id}`} role="option" aria-selected={suggestions[activeSuggestion]?.id === s.id} onMouseDown={(e) => e.preventDefault()} onClick={() => chooseSuggestion(s)} className="flex min-h-10 cursor-pointer items-center justify-between gap-3 rounded-[0.875rem] border border-ink/10 bg-paper px-3.5 py-2 text-left text-[0.8125rem] active:bg-[#f3ebdd] [@media(hover:hover)]:hover:border-ink/25">
+              <div key={s.id} id={`nita-option-${s.id}`} role="option" aria-selected={suggestions[activeSuggestion]?.id === s.id} onMouseDown={(e) => e.preventDefault()} onClick={() => chooseSuggestion(s)} className="flex min-h-11 cursor-pointer items-center justify-between gap-3 rounded-[0.875rem] border border-ink/10 bg-paper px-3.5 py-2 text-left text-[0.8125rem] active:bg-[#f3ebdd] [@media(hover:hover)]:hover:border-ink/25">
                 <span>{s.label}</span>
                 <ArrowIcon width={14} height={14} className="shrink-0 text-ink-soft" />
               </div>
@@ -653,7 +653,7 @@ function ProductRow({ slugs }: { slugs: string[] }) {
                 showToast(`${shortName(p.name)} added to your bag`);
               }}
               aria-label={`Add ${shortName(p.name)} to bag`}
-              className={`btn min-h-10 shrink-0 px-3 text-xs ${inBag ? "btn-secondary" : "btn-primary"}`}
+              className={`btn min-h-11 shrink-0 px-3 text-xs ${inBag ? "btn-secondary" : "btn-primary"}`}
             >
               {inBag ? <CheckIcon width={14} height={14} /> : <BagIcon width={14} height={14} />}
               {inBag ? "In bag" : "Add"}
