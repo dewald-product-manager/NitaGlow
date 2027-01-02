@@ -77,7 +77,7 @@ export function ProductGallery({ slug, alt, views }: { slug: string; alt: string
             type="button"
             aria-pressed={active === i}
             onClick={() => go(i)}
-            className="relative h-11 select-none px-3 text-sm text-ink-soft aria-pressed:font-bold aria-pressed:text-ink after:absolute after:inset-x-3 after:bottom-1.5 after:h-0.5 after:scale-x-0 after:bg-ink after:transition-transform aria-pressed:after:scale-x-100"
+            className="relative h-12 select-none px-3 text-sm text-ink-soft aria-pressed:text-ink after:absolute after:inset-x-3 after:bottom-1.5 after:h-0.5 after:scale-x-0 after:bg-ink after:transition-transform aria-pressed:after:scale-x-100"
           >
             {view.label}
           </button>

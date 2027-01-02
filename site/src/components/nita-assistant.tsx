@@ -33,8 +33,6 @@ import { ArrowIcon, BagIcon, CheckIcon, DropIcon, WhatsAppIcon } from "./icons";
 import { Sheet } from "./sheet";
 import { GLINT_PATH, N_PATH, NitaWord, PEACH } from "./logo";
 
-const SEEN = "nita-intro";
-
 /**
  * The Nita Glow monogram, reversed for the plum button: ivory n, peach glint.
  * The n and the glint are separate layers so the intro can write the n and
@@ -54,73 +52,34 @@ function NitaMark({ className = "" }: { className?: string }) {
 }
 
 /**
- * Nita, the store's shopping guide. A quiet button that introduces itself once
- * per visit (the n is written in, the dot lands, "Ask Nita" slides out and
- * tucks away), then opens a sheet with the most useful starting points.
+ * Nita, the store’s shopping guide.
  * Questions are matched to the answer bank (src/data/faq.ts): Nita asks
  * "Did you mean…?" and opens the answer once confirmed. Shopping questions
  * get products with Add to bag. With NEXT_PUBLIC_NITA_AI=1 and a Qwen or Kimi
  * key on the server (/api/nita), unmatched questions get an AI answer.
  */
-export function NitaAssistant({ initialOpen = false, showLauncher = true, onReady }: { initialOpen?: boolean; showLauncher?: boolean; onReady?: () => void } = {}) {
+export function NitaAssistant({ open, onClose }: { open: boolean; onClose: () => void }) {
   const pathname = usePathname();
-  const [open, setOpen] = useState(initialOpen);
-  const fab = useRef<HTMLButtonElement>(null);
-
-  // Keep the short label introduction, but render the monogram fully from first paint.
-  useEffect(() => {
-    if (!showLauncher) return;
-    try {
-      if (sessionStorage.getItem(SEEN)) fab.current?.removeAttribute("data-intro");
-      else sessionStorage.setItem(SEEN, "1");
-    } catch {
-      /* private mode: just play it */
-    }
-  }, [showLauncher]);
-  useEffect(() => { onReady?.(); }, [onReady]);
-
-  if (pathname.startsWith("/checkout")) return null;
-
   return (
-    <>
-      {showLauncher && <button
-        type="button"
-        aria-haspopup="dialog"
-        aria-expanded={open}
-        aria-label="Ask Nita, your skincare guide"
-        onClick={() => setOpen(true)}
-        ref={fab}
-        data-intro=""
-        className="nita-fab group fixed right-4 z-[35] flex items-center bottom-[calc(3.75rem+env(safe-area-inset-bottom,0px)+0.875rem)] [html[data-docked]_&]:bottom-[calc(3.75rem+env(safe-area-inset-bottom,0px)+5.25rem)] lg:bottom-6 lg:right-6"
-      >
-        <span className="nita-label pointer-events-none absolute right-[calc(100%+0.5rem)] whitespace-nowrap rounded-full bg-ink px-3.5 py-2 text-[0.8125rem] font-bold text-porcelain shadow-[0_0.5rem_1.25rem_-0.5rem_rgb(57_4_31/0.5)]">
-          Ask Nita
-        </span>
-        <span className="nita-orb grid size-14 place-items-center rounded-full bg-[radial-gradient(at_32%_24%,#5a1438,#39041f_70%)] shadow-[0_0.875rem_1.75rem_-0.75rem_rgb(57_4_31/0.6),0_0_0_1px_rgb(251_248_242/0.5),inset_0_1px_0_rgb(255_255_255/0.12)] transition-transform duration-200 active:scale-[0.98] lg:size-[3.75rem] [@media(hover:hover)]:group-hover:scale-105">
-          <NitaMark className="w-[1.9rem] translate-x-[0.06rem] lg:w-[2.05rem]" />
-        </span>
-      </button>}
-
-      <Sheet
-        open={open}
-        onClose={() => setOpen(false)}
-        label="Nita, your skincare guide"
-        className="nita-panel"
-        title={
-          <span className="flex items-center gap-2.5">
-            <span className="nita-intro-mark relative grid size-10 place-items-center rounded-full bg-[radial-gradient(at_32%_24%,#5a1438,#39041f_70%)]">
-              <NitaMark className="w-[1.4rem]" />
-            </span>
-            <span className="leading-tight">
-              <NitaWord label="Nita" className="block h-[1.45rem] w-auto text-ink" />
-              <span className="block text-xs text-ink-soft">Your skincare guide</span>
-            </span>
+    <Sheet
+      open={open}
+      onClose={onClose}
+      label="Nita, your skincare guide"
+      className="nita-panel"
+      title={
+        <span className="flex items-center gap-2.5">
+          <span className="nita-intro-mark relative grid size-10 place-items-center rounded-full bg-[radial-gradient(at_32%_24%,#5a1438,#39041f_70%)]">
+            <NitaMark className="w-[1.4rem]" />
           </span>
-        }
-      >
-        <NitaPanel pathname={pathname} onDone={() => setOpen(false)} />
-      </Sheet>
-    </>
+          <span className="leading-tight">
+            <NitaWord label="Nita" className="block h-[1.45rem] w-auto text-ink" />
+            <span className="block text-xs text-ink-soft">Your skincare guide</span>
+          </span>
+        </span>
+      }
+    >
+      <NitaPanel pathname={pathname} onDone={onClose} />
+    </Sheet>
   );
 }
 

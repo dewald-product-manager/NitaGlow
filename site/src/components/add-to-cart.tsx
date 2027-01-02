@@ -180,7 +180,9 @@ export function useScrolledPast(id: string) {
     let frame = 0;
     const check = () => {
       frame = 0;
-      const el = document.getElementById(id);
+      // Cached route segments can still contain a hidden copy of this id.
+      const el = Array.from(document.querySelectorAll<HTMLElement>("#" + CSS.escape(id)))
+        .find((node) => node.getClientRects().length > 0);
       setPast(el ? el.getBoundingClientRect().bottom < 0 : false);
     };
     const onScroll = () => {
@@ -198,18 +200,26 @@ export function useScrolledPast(id: string) {
 
 /** Mobile bar that docks above the tab bar. */
 export function DockedBar({ show, children }: { show: boolean; children: React.ReactNode }) {
-  // Lets other floating controls (Nita) step up above the bar while it shows.
+  const dock = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const html = document.documentElement;
-    if (show) html.dataset.docked = "";
-    else delete html.dataset.docked;
-    return () => void delete html.dataset.docked;
+    const el = dock.current;
+    if (!show || !el) return;
+    const measure = () => html.style.setProperty("--ng-dock-height", el.offsetHeight + "px");
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      html.style.removeProperty("--ng-dock-height");
+    };
   }, [show]);
   return (
     <div
+      ref={dock}
       aria-hidden={!show}
       inert={!show}
-      className={`fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom,0px))] z-30 border-t border-line bg-porcelain/95 px-4 py-3 backdrop-blur-md transition-[transform,opacity] duration-[var(--duration-drawer)] ease-[var(--ease-settle)] lg:hidden ${
+      className={`fixed inset-x-0 bottom-[calc(var(--ng-tab-height,0px)+env(safe-area-inset-bottom,0px))] z-30 border-t border-line bg-porcelain/95 px-4 py-3 backdrop-blur-md transition-[transform,opacity] duration-[var(--duration-drawer)] ease-[var(--ease-settle)] lg:hidden ${
         show ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-[calc(100%+5rem)] opacity-0"
       }`}
     >

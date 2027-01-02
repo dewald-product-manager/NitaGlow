@@ -16,7 +16,7 @@ export function RangeGrid({ className = "" }: { className?: string }) {
         const name = r.slug === "supplements" ? "Vitality" : r.name;
         const pack = RANGE_ICON[r.slug];
         return (
-          <li key={r.slug} className={`reveal ${famClass(r.slug)}`}>
+          <li key={r.slug} className={`${famClass(r.slug)}`}>
             <Link href={`/${r.slug}`} className="group block">
               <span className={`tile-field tile-glow ${NICHES[i % 3]} relative block aspect-[6/7] overflow-hidden`}>
                 {pack && (

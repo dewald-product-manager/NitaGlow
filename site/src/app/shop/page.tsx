@@ -14,7 +14,7 @@ const HERO_PICKS = ["vivante-hydrating-cleanse", "precision-vitamin-c-20-serum",
 
 export const metadata: Metadata = {
   title: "Shop Vivanté skincare and supplements",
-  description: "All 42 Vivanté cosmeceutical skincare products and Vitality supplements. Filter by skin goal or budget. Prices in rand, delivered across South Africa.",
+  description: `All ${LITE_PRODUCTS.length} Vivanté cosmeceutical skincare products and Vitality supplements. Filter by skin goal or budget. Prices in rand, delivered across South Africa.`,
   alternates: { canonical: "/shop" },
 };
 
@@ -31,13 +31,13 @@ export default function ShopPage() {
         slug="shop"
         portrait={PORTRAIT}
         priority
-        eyebrow={`Vivanté · ${LITE_PRODUCTS.length} products`}
+        eyebrow={`Vivanté · ${LITE_PRODUCTS.length} products including shade variants`}
         title={<>Shop <em className="italic">everything.</em></>}
         line={<p>Cleansers, serums, moisturisers, eye care, tinted SPF and Vitality supplements. Filter by your skin goal or budget.</p>}
         products={heroPicks}
-        cta={{ href: "#products", label: `Shop ${LITE_PRODUCTS.length} products` }}
+        cta={{ href: "#products", label: "Shop all products" }}
       />
-      <div id="products" className="contour seam-618 z-[3] scroll-mt-28 bg-porcelain pt-[calc(var(--contour)+0.75rem)]">
+      <div id="products" className="relative z-[3] bg-porcelain pt-3">
         <Suspense fallback={<BrowserFallback products={LITE_PRODUCTS} />}>
           <ShopBrowser products={LITE_PRODUCTS} searchIndex={SEARCH_INDEX} ranges={RANGES.map(({ slug, name }) => ({ slug, name }))} heading="All products" />
         </Suspense>

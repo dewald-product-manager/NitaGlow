@@ -10,7 +10,7 @@
   --inside-surface: var(--color-porcelain, #fbf9f5);
   --inside-wash: rgba(220, 230, 221, .58);
   --inside-bloom: rgba(239, 227, 209, .24);
-  --inside-gutter: clamp(1.125rem, 4.5vw, 5rem);
+  --inside-gutter: var(--gutter);
   --inside-arch: 45% 45% 17% 17% / 36% 36% 16% 16%;
   position: relative;
   color: var(--inside-ink);
@@ -18,7 +18,7 @@
   background-image:
     radial-gradient(ellipse 52% 47% at 28% 50%, var(--inside-wash) 0%, transparent 99%),
     radial-gradient(ellipse 40% 47% at 78% 50%, var(--inside-bloom) 0%, transparent 99%);
-  padding-block: clamp(2.75rem, 5.1vw, 5.25rem);
+  padding-block: var(--ng-space-standard);
   isolation: isolate;
 }
 .section[data-ingredient-side="right"] {
@@ -44,7 +44,7 @@
 }
 
 .inner {
-  width: min(100%, 86rem);
+  width: min(100%, 88rem);
   margin-inline: auto;
   padding-inline: var(--inside-gutter);
   box-sizing: border-box;
@@ -161,9 +161,9 @@
   flex: none;
   transition: transform 240ms cubic-bezier(.22, .61, .36, 1);
 }
-@media (hover:hover) {
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion: no-preference) {
   .productLink:hover > span { text-decoration-color: currentColor; }
-  .productLink:hover .arrow { transform: translateX(4px); }
+  .productLink:hover .arrow { transform: translateX(3px); }
 }
 .productLink:focus-visible, .summary:focus-visible {
   outline: 2px solid var(--inside-ink);

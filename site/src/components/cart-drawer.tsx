@@ -32,7 +32,7 @@ const STARTERS = ["precision-hyaluronic-acid-serum", "vivante-hydrating-cleanse"
   .filter((p): p is LiteProduct => Boolean(p));
 
 /** The bag: a bottom sheet on phones, a side panel on larger screens. */
-export function CartDrawer() {
+export function CartDrawer({ onClosed }: { onClosed: () => void }) {
   const { items, subtotal, count, drawerOpen, closeDrawer, setQty, remove, add, lastAdded } = useCart();
   const added = lastAdded ? items.find((i) => i.slug === lastAdded) : null;
   const minute = useBrowserValue(() => Math.floor(Date.now() / 60000), 0);
@@ -62,6 +62,7 @@ export function CartDrawer() {
     <Sheet
       open={drawerOpen}
       onClose={closeDrawer}
+      onClosed={onClosed}
       label="Your bag"
       title={
         <span className="display text-2xl">

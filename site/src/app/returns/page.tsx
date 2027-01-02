@@ -57,7 +57,7 @@ export default function ReturnsPage() {
         </div>
       </PhotoHero>
 
-      <section aria-labelledby="how" className="contour seam-382 bg-porcelain pb-16 pt-[calc(var(--contour)+2rem)] md:pb-24 md:pt-[calc(var(--contour)+3.5rem)]">
+      <section aria-labelledby="how" data-ng-section="standard" className="bg-porcelain">
         <div className="container-x">
           <h2 id="how" className="display text-[clamp(1.9rem,6vw,3rem)] leading-tight">
             How a return <em className="italic">works</em>
@@ -65,7 +65,7 @@ export default function ReturnsPage() {
           <ol className="relative mt-9 grid gap-7 md:grid-cols-3 md:gap-8">
             <span aria-hidden className="absolute bottom-6 left-[1.375rem] top-6 w-px bg-[repeating-linear-gradient(180deg,rgb(57_4_31/0.25)_0_4px,transparent_4px_9px)] md:bottom-auto md:left-[2.75rem] md:right-[calc(33.3%-2.75rem)] md:top-[1.375rem] md:h-px md:w-auto md:bg-[repeating-linear-gradient(90deg,rgb(57_4_31/0.25)_0_4px,transparent_4px_9px)]" />
             {STEPS.map((s, i) => (
-              <li key={s.title} className="reveal relative grid grid-cols-[2.75rem_minmax(0,1fr)] gap-4 md:block">
+              <li key={s.title} className="relative grid grid-cols-[2.75rem_minmax(0,1fr)] gap-4 md:block">
                 <span className={`relative z-[1] grid size-11 place-items-center rounded-full shadow-[0_0.5rem_1rem_-0.5rem_rgb(74_32_18/0.35)] ${i === 2 ? "bg-ink text-porcelain" : "bg-[#f3e7d6] text-ink"}`}>{s.icon}</span>
                 <div className="md:mt-5">
                   <p className="text-xs font-bold text-muted">Step {i + 1}</p>
@@ -81,7 +81,7 @@ export default function ReturnsPage() {
           </h2>
           <ul className="mt-6 grid gap-3 md:grid-cols-3 md:gap-4">
             {CASES.map((c) => (
-              <li key={c.title} className="reveal rounded-[1.5rem] border border-ink/10 bg-[linear-gradient(160deg,#fffdf9,#f5ecdf)] p-5 shadow-[0_1.25rem_2rem_-1.75rem_rgb(74_32_18/0.4)] md:p-6">
+              <li key={c.title} className="rounded-[1.5rem] border border-ink/10 bg-[linear-gradient(160deg,#fffdf9,#f5ecdf)] p-5 shadow-[0_1.25rem_2rem_-1.75rem_rgb(74_32_18/0.4)] md:p-6">
                 <span className="grid size-10 place-items-center rounded-full bg-[#f3e7d6] text-ink">{c.icon}</span>
                 <h3 className="mt-4 font-bold">{c.title}</h3>
                 <p className="mt-1.5 text-sm text-ink-soft">{c.body}</p>

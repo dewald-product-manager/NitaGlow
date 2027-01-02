@@ -45,7 +45,7 @@ export default function ShippingDetailsPage() {
         <TrackForm />
       </PhotoHero>
 
-      <section aria-labelledby="steps" className="contour seam-382 bg-porcelain pb-16 pt-[calc(var(--contour)+2rem)] md:pb-24 md:pt-[calc(var(--contour)+3.5rem)]">
+      <section aria-labelledby="steps" data-ng-section="standard" className="bg-porcelain">
         <div className="container-x">
           <p className="eyebrow">From our shelf to you</p>
           <h2 id="steps" className="display mt-3 text-[clamp(1.9rem,6vw,3rem)] leading-tight">
@@ -56,7 +56,7 @@ export default function ShippingDetailsPage() {
           <ol className="relative mt-9 grid gap-7 md:grid-cols-3 md:gap-8">
             <span aria-hidden className="absolute bottom-6 left-[1.375rem] top-6 w-px bg-[repeating-linear-gradient(180deg,rgb(57_4_31/0.25)_0_4px,transparent_4px_9px)] md:bottom-auto md:left-[2.75rem] md:right-[calc(33.3%-2.75rem)] md:top-[1.375rem] md:h-px md:w-auto md:bg-[repeating-linear-gradient(90deg,rgb(57_4_31/0.25)_0_4px,transparent_4px_9px)]" />
             {STEPS.map((s, i) => (
-              <li key={s.title} className="reveal relative grid grid-cols-[2.75rem_minmax(0,1fr)] gap-4 md:block">
+              <li key={s.title} className="relative grid grid-cols-[2.75rem_minmax(0,1fr)] gap-4 md:block">
                 <span className={`relative z-[1] grid size-11 place-items-center rounded-full shadow-[0_0.5rem_1rem_-0.5rem_rgb(74_32_18/0.35)] ${i === 2 ? "bg-ink text-porcelain" : "bg-[#f3e7d6] text-ink"}`}>
                   {s.icon}
                 </span>
@@ -75,7 +75,7 @@ export default function ShippingDetailsPage() {
           </div>
           <ul className="mt-6 grid gap-3 sm:grid-cols-2 md:gap-4 lg:grid-cols-4">
             {SHIPPING.methods.map((m) => (
-              <li key={m.id} className="reveal flex flex-col rounded-[1.5rem] border border-ink/10 bg-[linear-gradient(160deg,#fffdf9,#f5ecdf)] p-5 shadow-[0_1.25rem_2rem_-1.75rem_rgb(74_32_18/0.4)] md:p-6">
+              <li key={m.id} className="flex flex-col rounded-[1.5rem] border border-ink/10 bg-[linear-gradient(160deg,#fffdf9,#f5ecdf)] p-5 shadow-[0_1.25rem_2rem_-1.75rem_rgb(74_32_18/0.4)] md:p-6">
                 <span className="flex items-center justify-between gap-3">
                   <span className="grid size-10 place-items-center rounded-full bg-[#f3e7d6] text-ink">
                     {m.kind === "point" ? <PinIcon width={20} height={20} /> : m.id === "express" ? <ClockIcon width={20} height={20} /> : <TruckIcon width={20} height={20} />}

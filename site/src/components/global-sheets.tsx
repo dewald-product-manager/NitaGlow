@@ -14,26 +14,36 @@ import { useRecentlyViewed, useRecentSearches } from "@/lib/local-list";
 import { money } from "@/lib/money";
 import { concernFor, score } from "@/lib/search";
 import { assetsOf, cardNote, famClass, PRODUCT_TYPES, RANGE_ART, RANGE_ICON, studioOf, typeHref } from "@/lib/studio";
-import { closeSheet, useSheet } from "@/lib/ui-store";
+import { closeSheet, type Sheet as SheetState } from "@/lib/ui-store";
 import { ArrowIcon, CloseIcon, SearchIcon, WhatsAppIcon } from "./icons";
 import { Sheet } from "./sheet";
 import { SaveButton } from "./product-actions";
 import { useAddedFlash } from "./add-to-cart";
 
-export function GlobalSheets() {
-  const sheet = useSheet();
+export function GlobalSheets({ sheet, open, onClosed }: {
+  sheet: Exclude<SheetState, { kind: "none" }>;
+  open: boolean;
+  onClosed: () => void;
+}) {
+  const props = { open, onClose: closeSheet, onClosed };
+  if (sheet.kind === "search") {
+    return (
+      <Sheet {...props} label="Search" variant="search" title={<span className="display text-2xl">Search</span>}>
+        <SearchPanel initial={sheet.query ?? ""} />
+      </Sheet>
+    );
+  }
+  if (sheet.kind === "quick") {
+    return (
+      <Sheet {...props} label="Quick look" variant="center" title={<span className="text-sm font-bold">Quick look</span>}>
+        <QuickLook slug={sheet.slug} />
+      </Sheet>
+    );
+  }
   return (
-    <>
-      <Sheet open={sheet.kind === "menu"} onClose={closeSheet} label="Shop" title={<span className="display text-2xl">Shop</span>} className="shop-menu">
-        <ShopDirectory />
-      </Sheet>
-      <Sheet open={sheet.kind === "search"} onClose={closeSheet} label="Search" variant="full" title={<span className="display text-2xl">Search</span>}>
-        {sheet.kind === "search" && <SearchPanel initial={sheet.query ?? ""} />}
-      </Sheet>
-      <Sheet open={sheet.kind === "quick"} onClose={closeSheet} label="Quick look" variant="center" title={<span className="text-sm font-bold">Quick look</span>}>
-        {sheet.kind === "quick" && <QuickLook slug={sheet.slug} />}
-      </Sheet>
-    </>
+    <Sheet {...props} label="Shop" title={<span className="display text-2xl">Shop</span>}>
+      <ShopDirectory />
+    </Sheet>
   );
 }
 
@@ -214,7 +224,7 @@ function SearchPanel({ initial }: { initial: string }) {
             className="field h-13 rounded-full pl-12 pr-12 text-base"
           />
           {query && (
-            <button type="button" onClick={() => (setQuery(""), input.current?.focus())} className="absolute right-1.5 top-1/2 grid size-10 -translate-y-1/2 place-items-center rounded-full" aria-label="Clear search">
+            <button type="button" onClick={() => (setQuery(""), input.current?.focus())} className="absolute right-1.5 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full" aria-label="Clear search">
               <CloseIcon width={18} height={18} />
             </button>
           )}
@@ -284,12 +294,12 @@ function SearchPanel({ initial }: { initial: string }) {
 
       {q && index && (
         <section aria-label="Product results">
-          <div className="flex items-baseline justify-between">
+          <div className="flex min-h-11 items-center justify-between">
             <h3 className="eyebrow">
               {results.length} {results.length === 1 ? "product" : "products"}
             </h3>
             {results.length > 6 && (
-              <button type="button" onClick={() => go(`/shop?q=${encodeURIComponent(q)}`)} className="link text-sm">
+              <button type="button" onClick={() => go(`/shop?q=${encodeURIComponent(q)}`)} className="link min-h-11 text-sm">
                 See all
               </button>
             )}
@@ -307,7 +317,7 @@ function SearchPanel({ initial }: { initial: string }) {
           )}
         </section>
       )}
-      {q && !index && <p className="text-sm text-muted">Loading the range…</p>}
+      {q && !index && <p role="status" className="text-sm text-muted">Loading the range…</p>}
 
       {pages.length > 0 && (
         <section aria-label="Pages">
@@ -338,7 +348,7 @@ function ResultList({ slugs, onPick }: { slugs: string[]; onPick: (slug: string)
         return (
           <li key={slug} className={famClass(p.range)}>
             <button type="button" onClick={() => onPick(slug)} className="flex w-full items-center gap-3 py-2.5 text-left">
-              <span className="niche relative size-16 shrink-0">
+              <span data-ng-thumb className="niche relative size-16 shrink-0">
                 <Image src={assetsOf(slug).cutout} alt="" fill sizes="64px" className="object-contain" />
               </span>
               <span className="min-w-0 flex-1">

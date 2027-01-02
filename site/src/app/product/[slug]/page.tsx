@@ -40,28 +40,6 @@ export async function generateMetadata({ params }: PageProps<"/product/[slug]">)
   };
 }
 
-export default function ProductPage({ params }: PageProps<"/product/[slug]">) {
-  return (
-    <Suspense fallback={<ProductSkeleton />}>
-      <ProductView params={params} />
-    </Suspense>
-  );
-}
-
-function ProductSkeleton() {
-  return (
-    <div className="container-x grid animate-pulse gap-8 pb-16 pt-4 lg:grid-cols-2 lg:gap-16" aria-busy="true" aria-label="Loading product">
-      <div className="aspect-[6/7] rounded-tile bg-paper" />
-      <div className="space-y-4">
-        <div className="h-4 w-32 rounded bg-mist" />
-        <div className="h-14 w-4/5 rounded bg-mist" />
-        <div className="h-8 w-28 rounded bg-mist" />
-        <div className="h-13 w-full rounded bg-mist" />
-      </div>
-    </div>
-  );
-}
-
 function Accordion({ title, children, open = false }: { title: string; children: React.ReactNode; open?: boolean }) {
   return (
     <details className="group border-b border-ink/10" open={open}>
@@ -77,7 +55,9 @@ function Accordion({ title, children, open = false }: { title: string; children:
   );
 }
 
-async function ProductView({ params }: { params: PageProps<"/product/[slug]">["params"] }) {
+export default async function ProductPage({ params }: PageProps<"/product/[slug]">) {
+  // The catalogue is static. Stream only the interactive gallery so that
+  // price, copy and buying controls are always in the initial HTML.
   const { slug } = await params;
   const p = getProduct(slug);
   if (!p) notFound();
@@ -155,15 +135,29 @@ async function ProductView({ params }: { params: PageProps<"/product/[slug]">["p
       <div className="container-x grid gap-6 pb-14 lg:grid-cols-2 lg:gap-16 lg:pb-24 lg:pt-8">
         <div>
           <div className="lg:sticky lg:top-24">
-            <ProductGallery
-              slug={p.slug}
-              alt={p.imageAlt}
-              views={[
-                { id: "scene", label: "Editorial", src: art.scene, w: 960, h: 1120 },
-                { id: "studio", label: "Studio", src: art.studio, w: 960, h: 1120 },
-                { id: "label", label: "Label", src: art.label, w: 647, h: 1998, contain: true },
-              ]}
-            />
+            <Suspense fallback={
+              <div aria-busy="true" aria-label="Loading product images">
+                <Image
+                  src={art.scene}
+                  alt={p.imageAlt}
+                  width={960}
+                  height={1120}
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  className="aspect-[6/7] w-full bg-mist max-lg:-mx-[var(--gutter)] max-lg:w-screen max-lg:max-w-none lg:rounded-[2rem_2rem_0.875rem_0.875rem]"
+                />
+                <div className="mx-auto mt-3 h-12 w-2/3 rounded bg-mist" />
+              </div>
+            }>
+              <ProductGallery
+                slug={p.slug}
+                alt={p.imageAlt}
+                views={[
+                  { id: "scene", label: "Editorial", src: art.scene, w: 960, h: 1120 },
+                  { id: "studio", label: "Studio", src: art.studio, w: 960, h: 1120 },
+                  { id: "label", label: "Label", src: art.label, w: 647, h: 1998, contain: true },
+                ]}
+              />
+            </Suspense>
           </div>
         </div>
 

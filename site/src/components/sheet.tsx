@@ -11,6 +11,7 @@ import { CloseIcon } from "./icons";
 export function Sheet({
   open,
   onClose,
+  onClosed,
   label,
   title,
   children,
@@ -20,6 +21,8 @@ export function Sheet({
 }: {
   open: boolean;
   onClose: () => void;
+  /** Release lazy content after the native dialog restores focus. */
+  onClosed?: () => void;
   label: string;
   /** Visible heading in the sheet bar. */
   title?: ReactNode;
@@ -27,33 +30,33 @@ export function Sheet({
   /** Pinned under the scrolling content (primary action). */
   footer?: ReactNode;
   /** panel: bottom sheet → right panel. full: full-height on phones (search). center: centred card on desktop. */
-  variant?: "panel" | "full" | "center";
+  variant?: "panel" | "full" | "center" | "search";
   className?: string;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   const panel = useRef<HTMLDivElement>(null);
-  const closing = useRef(false);
 
   useEffect(() => {
     const d = ref.current;
     if (!d) return;
-    if (open && !d.open) {
-      closing.current = false;
+    if (open) {
       d.removeAttribute("data-closing");
-      d.showModal();
-    } else if (!open && d.open && !closing.current) {
-      closing.current = true;
-      d.setAttribute("data-closing", "");
-      const done = () => {
-        d.close();
-        d.removeAttribute("data-closing");
-        closing.current = false;
-        if (panel.current) panel.current.style.transform = "";
-      };
-      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (reduce) done();
-      else setTimeout(done, 220);
+      if (panel.current) panel.current.style.transform = "";
+      if (!d.open) d.showModal();
+      return;
     }
+    if (!d.open) return;
+    d.setAttribute("data-closing", "");
+    const done = () => {
+      d.close();
+      d.removeAttribute("data-closing");
+    };
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      done();
+      return;
+    }
+    const timer = window.setTimeout(done, 220);
+    return () => window.clearTimeout(timer);
   }, [open]);
 
   // Drag to dismiss (phones). The handle and title bar own the gesture.
@@ -91,7 +94,9 @@ export function Sheet({
     <dialog
       ref={ref}
       aria-label={label}
-      data-variant={variant}
+      data-ng-backdrop
+      data-variant={variant === "search" ? "full" : variant}
+      onClose={() => { if (!open) onClosed?.(); }}
       className="sheet"
       onCancel={(e) => {
         e.preventDefault();
@@ -101,7 +106,7 @@ export function Sheet({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div ref={panel} className={`sheet-panel ${className}`}>
+      <div ref={panel} data-ng-surface={variant === "panel" ? "drawer" : variant} className={`sheet-panel ${className}`}>
         <div className="sheet-bar" onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerUp}>
           <span aria-hidden className="sheet-handle" />
           <div className="flex min-h-14 items-center justify-between gap-3 px-5">

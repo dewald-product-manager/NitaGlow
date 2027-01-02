@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useCart } from "@/lib/cart";
 import { useSaved } from "@/lib/local-list";
+import { scrollRangeTo } from "@/lib/motion.mjs";
 import { openSheet } from "@/lib/ui-store";
 import { Logo } from "./logo";
 import { BagIcon, ChevronIcon, HeartIcon, MenuIcon, SearchIcon } from "./icons";
@@ -46,6 +47,7 @@ function useHideOnScroll() {
 
 export function Header() {
   const pathname = usePathname();
+  const header = useRef<HTMLElement>(null);
   const categoryRail = useRef<HTMLUListElement>(null);
   const { count, ready, openDrawer } = useCart();
   const { saved } = useSaved();
@@ -61,20 +63,28 @@ export function Header() {
   useEffect(() => {
     const rail = categoryRail.current;
     const active = rail?.querySelector<HTMLElement>('[aria-current="page"]');
-    if (!rail || !active) return;
-    const railBox = rail.getBoundingClientRect();
-    const activeBox = active.getBoundingClientRect();
-    if (activeBox.left >= railBox.left && activeBox.right <= railBox.right) return;
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    rail.scrollTo({
-      left: rail.scrollLeft + activeBox.left - railBox.left - (rail.clientWidth - activeBox.width) / 2,
-      behavior: reduceMotion ? "auto" : "smooth",
-    });
+    scrollRangeTo(rail, active ?? null);
   }, [pathname]);
+
+  useEffect(() => {
+    const bar = header.current;
+    if (!bar) return;
+    const root = document.documentElement;
+    const measure = () => root.style.setProperty("--ng-header-height", bar.offsetHeight + "px");
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(bar);
+    return () => {
+      observer.disconnect();
+      root.style.removeProperty("--ng-header-height");
+    };
+  }, []);
 
   return (
     <>
       <header
+        ref={header}
+        data-ng-header
         className={`sticky top-0 z-40 border-b border-ink/[0.07] bg-porcelain/95 pt-[env(safe-area-inset-top)] backdrop-blur-md transition-transform duration-[var(--duration-drawer)] ease-[var(--ease-settle)] max-lg:data-[hidden=true]:-translate-y-full`}
         data-hidden={hidden && !inCheckout}
       >
@@ -86,7 +96,7 @@ export function Header() {
           <div className="flex items-center gap-1">
             {!inCheckout && (
               <>
-                <button type="button" className="icon-btn -ml-2 bg-transparent lg:hidden" aria-label="Shop menu" aria-haspopup="dialog" onClick={() => openSheet({ kind: "menu" })}>
+                <button type="button" data-ng-icon className="icon-btn -ml-2 bg-transparent lg:hidden" aria-label="Shop menu" aria-haspopup="dialog" onClick={() => openSheet({ kind: "menu" })}>
                   <MenuIcon />
                 </button>
                 <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
@@ -118,16 +128,16 @@ export function Header() {
                 <Link href="/shipping-details" className="hidden h-11 items-center rounded-full px-3 text-sm hover:bg-mist xl:flex">
                   Delivery
                 </Link>
-                <button type="button" onClick={() => openSheet({ kind: "search" })} className="icon-btn bg-transparent lg:flex lg:w-auto lg:gap-2 lg:rounded-full lg:px-3 lg:text-sm lg:hover:bg-mist" aria-label="Search" aria-haspopup="dialog">
+                <button type="button" onClick={() => openSheet({ kind: "search" })} data-ng-icon className="icon-btn bg-transparent lg:flex lg:w-auto lg:gap-2 lg:rounded-full lg:px-3 lg:text-sm lg:hover:bg-mist" aria-label="Search" aria-haspopup="dialog">
                   <SearchIcon />
                   <span className="hidden lg:inline">Search</span>
                 </button>
-                <Link href="/saved" className="icon-btn relative hidden bg-transparent hover:bg-mist lg:grid" aria-label={`Saved, ${saved.length} ${saved.length === 1 ? "product" : "products"}`}>
+                <Link href="/saved" data-ng-icon className="icon-btn relative hidden bg-transparent hover:bg-mist lg:grid" aria-label={`Saved, ${saved.length} ${saved.length === 1 ? "product" : "products"}`}>
                   <HeartIcon filled={saved.length > 0} />
                 </Link>
               </>
             )}
-            <button type="button" onClick={openDrawer} className="icon-btn relative -mr-2 bg-transparent lg:mr-0 lg:flex lg:w-auto lg:gap-2 lg:rounded-full lg:px-3 lg:text-sm lg:hover:bg-mist" aria-label={bagLabel}>
+            <button type="button" onClick={openDrawer} data-ng-icon className="icon-btn relative -mr-2 bg-transparent lg:mr-0 lg:flex lg:w-auto lg:gap-2 lg:rounded-full lg:px-3 lg:text-sm lg:hover:bg-mist" aria-label={bagLabel}>
               <BagIcon />
               <span className="hidden lg:inline">Bag ({ready ? count : 0})</span>
               {ready && count > 0 && (
@@ -143,7 +153,7 @@ export function Header() {
       {/* Phones: category shortcuts under the bar, scrolling away with the page */}
       {!inCheckout && (
         <nav aria-label="Categories" className="border-b border-ink/[0.07] lg:hidden">
-          <ul ref={categoryRail} className="rail container-x gap-1 py-1">
+          <ul ref={categoryRail} className="rail container-x gap-1 py-1 [scroll-snap-type:none]">
             {SHORTNAV.map((l) => (
               <li key={l.href}>
                 <Link

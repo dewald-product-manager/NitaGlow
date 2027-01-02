@@ -11,6 +11,7 @@ import type { LiteProduct } from "@/lib/catalog-lite";
 import { money } from "@/lib/money";
 import { concernFor, score } from "@/lib/search";
 import { BUDGETS, GOALS, PRODUCT_TYPES, typeOf } from "@/lib/studio";
+import { scrollRangeTo } from "@/lib/motion.mjs";
 import { openSheet } from "@/lib/ui-store";
 
 type Sort = "featured" | "price-asc" | "price-desc" | "name";
@@ -103,6 +104,9 @@ export function ShopBrowser({
     return out;
   }, [shown, collapse]);
 
+  const countLabel = cards.length === shown.length
+    ? (cards.length === 1 ? "product" : "products")
+    : (cards.length === 1 ? "listing" : "listings");
   const concern = concernFor(query);
   const applied = [
     query && { key: "q", label: `“${query}”` },
@@ -117,30 +121,33 @@ export function ShopBrowser({
     <section aria-label={heading} className="pb-20">
       <div className="under-header z-30 border-b border-ink/[0.08] bg-porcelain/95 backdrop-blur-md">
         {showTypes && types.length > 1 && (
-          <div className="rail container-x gap-1" role="group" aria-label="Product type">
+          <div data-ng-tablist className="rail container-x" role="group" aria-label="Product type">
             {[{ id: "", label: "All" }, ...types].map((t) => (
               <button
                 key={t.id}
                 type="button"
                 aria-pressed={type === t.id}
-                onClick={() => set({ type: t.id || null })}
-                className="relative h-12 shrink-0 select-none px-3.5 text-[0.9375rem] text-ink-soft aria-pressed:font-bold aria-pressed:text-ink after:absolute after:inset-x-2 after:bottom-0 after:h-0.5 after:scale-x-0 after:bg-ink after:transition-transform aria-pressed:after:scale-x-100"
+                data-ng-tab
+                onClick={({ currentTarget }) => {
+                  set({ type: t.id || null });
+                  scrollRangeTo(currentTarget.parentElement, currentTarget);
+                }}
               >
                 {t.label}
               </button>
             ))}
           </div>
         )}
-        <div className="container-x flex h-14 items-center gap-2">
+        <div className="container-x flex min-h-14 flex-wrap items-center gap-2 py-1 max-sm:[&_.chip]:px-3">
           <button type="button" onClick={() => setSheet("filter")} className="chip gap-2" aria-haspopup="dialog">
             <FilterIcon width={16} height={16} /> Filter
             {filterCount > 0 && <span className="grid size-5 place-items-center rounded-full bg-ink text-[0.6875rem] font-bold text-porcelain">{filterCount}</span>}
           </button>
-          <button type="button" onClick={() => setSheet("sort")} className="chip" aria-haspopup="dialog">
-            Sort: {SORTS.find((s) => s.id === sort)?.label}
+          <button type="button" onClick={() => setSheet("sort")} className="chip min-w-0 max-sm:max-w-[42%]" aria-haspopup="dialog">
+            <span className="truncate">Sort: {SORTS.find((s) => s.id === sort)?.label}</span>
           </button>
           <p className="ml-auto text-sm tabular-nums text-muted" aria-live="polite">
-            {cards.length} {cards.length === 1 ? "product" : "products"}
+            {cards.length} {countLabel}
           </p>
         </div>
       </div>
@@ -209,7 +216,7 @@ export function ShopBrowser({
               Clear
             </button>
             <button type="button" className="btn btn-primary flex-[2]" onClick={() => setSheet("none")}>
-              Show {cards.length} {cards.length === 1 ? "product" : "products"}
+              Show {cards.length} {countLabel}
             </button>
           </div>
         }

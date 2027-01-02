@@ -42,7 +42,7 @@ const PROMISES = [
 
 export function Footer() {
   return (
-    <footer className="relative isolate mt-auto overflow-hidden border-t border-ink/10 bg-[linear-gradient(160deg,#f3e9d8_0%,#ecdfc8_55%,#e5d5ba_100%)] pt-10 md:pt-16">
+    <footer data-ng-footer className="relative isolate mt-auto border-t border-ink/10 bg-[#ecdfc8] pt-10 md:pt-16">
 
       <div className="container-x">
         {/* Brand + newsletter */}
@@ -76,7 +76,7 @@ export function Footer() {
         </ul>
 
         {/* Links */}
-        <div className="grid grid-cols-2 gap-x-6 gap-y-8 py-10 md:grid-cols-[repeat(3,minmax(0,1fr))_minmax(0,1.3fr)] md:py-14">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-8 py-10 lg:gap-x-10 md:grid-cols-[repeat(3,minmax(0,1fr))_minmax(0,1.3fr)] md:py-14">
           {COLUMNS.map((c) => (
             <nav key={c.title} aria-label={c.title}>
               <p className="eyebrow">{c.title}</p>
@@ -105,14 +105,14 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-ink/10 bg-[rgb(58_10_36/0.03)]">
+      <div className="border-t border-ink/10">
         <div className="container-x py-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] text-xs leading-relaxed text-ink-soft">
           <p className="max-w-4xl">{VITALITY_DISCLAIMER}</p>
           <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:justify-between">
             <p>© Nita Glow · South Africa · Prices in rand, VAT included</p>
             <ul className="flex flex-wrap gap-x-5 gap-y-1">
               <li>
-                <Link href="/returns" className="underline-offset-4 hover:underline">Shopping terms</Link>
+                <Link href="/returns" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Shopping terms</Link>
               </li>
               <li>Payments secured by PayFast</li>
             </ul>

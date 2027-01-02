@@ -13,6 +13,7 @@ import { JsonLd } from "@/components/json-ld";
 import { BRAND, SITE } from "@/data/site";
 import "./globals.css";
 import "./studio-shapes.css";
+import "./refinement.css";
 
 const bodoni = localFont({
   src: [

@@ -45,7 +45,7 @@ export function IngredientPanelSection({
       className={`${styles.section} ${className}`}
     >
       <div className={styles.inner}>
-        <figure className={styles.figure}>
+        <figure data-ng-reveal className={styles.figure}>
           <div className={styles.photo}>
             <Image
               src={panel.image}
@@ -68,7 +68,7 @@ export function IngredientPanelSection({
             <span className={styles.title}>{panel.title}</span>
           </h2>
           <p className={styles.description}>
-            {panel.plants}.{panel.note ? ` ${panel.note}` : ""}
+            {panel.plants.trimEnd()}.{panel.note ? ` ${panel.note}` : ""}
           </p>
 
           <div className={styles.productGroup}>

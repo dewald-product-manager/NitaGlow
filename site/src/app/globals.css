@@ -72,16 +72,16 @@
   --radius-tile: 0.875rem;
   --radius-control: 0.4375rem;
 
-  /* Motion: the Studio Edit curve, 150ms presses, 250ms swaps */
-  --ease-out-soft: cubic-bezier(0.2, 0.75, 0.25, 1);
-  --ease-settle: cubic-bezier(0.2, 0.75, 0.25, 1);
+  /* Feedback, overlays, settling and optional decorative entrances. */
+  --ease-out-soft: cubic-bezier(.22, .75, .24, 1);
+  --ease-settle: cubic-bezier(.22, .75, .24, 1);
   --ease-exit: cubic-bezier(0.4, 0, 1, 1);
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --duration-instant: 90ms;
-  --duration-fast: 150ms;
+  --duration-fast: 160ms;
   --duration-base: 250ms;
   --duration-drawer: 320ms;
-  --duration-reveal: 560ms;
+  --duration-reveal: 420ms;
 }
 
 @layer base {
@@ -92,7 +92,8 @@
     -webkit-text-size-adjust: 100%;
     /* No grey flash on tap: every control has its own :active state instead */
     -webkit-tap-highlight-color: transparent;
-    scroll-padding-top: 6rem;
+    scroll-padding-top: calc(var(--ng-header-height, 4.5rem) + 8px);
+    scroll-padding-bottom: calc(var(--ng-sticky-bottom, 0px) + env(safe-area-inset-bottom, 0px) + 1rem);
   }
   /* Fire taps immediately (no double-tap-zoom wait) */
   a,
@@ -156,7 +157,7 @@
     font-weight: 400;
     font-optical-sizing: auto;
     line-height: 1.04;
-    letter-spacing: -0.018em;
+    letter-spacing: -0.028em;
     text-wrap: balance;
   }
   .display em,
@@ -213,15 +214,6 @@
     background: var(--color-ink);
     color: var(--color-porcelain);
   }
-  /* A thin highlight that passes over the button once on hover */
-  .btn-primary::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.16) 50%, transparent 70%);
-    transform: translateX(-110%);
-  }
   .btn[data-state="success"] {
     background: var(--color-ink);
     color: white;
@@ -234,13 +226,9 @@
     background: white;
     color: var(--color-ink);
   }
-  @media (hover: hover) {
+  @media (hover: hover) and (pointer: fine) {
     .btn-primary:hover:not(:disabled) {
       background: var(--color-cobalt-deep);
-    }
-    .btn-primary:hover:not(:disabled)::after {
-      transform: translateX(110%);
-      transition: transform 700ms var(--ease-settle);
     }
     .btn-secondary:hover:not(:disabled) {
       background: color-mix(in srgb, var(--color-ink) 6%, transparent);
@@ -260,7 +248,7 @@
     text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
     transition: text-decoration-color var(--duration-fast) var(--ease-standard), color var(--duration-fast);
   }
-  @media (hover: hover) {
+  @media (hover: hover) and (pointer: fine) {
     .link:hover,
     .policy a:hover {
       text-decoration-color: currentColor;
@@ -353,11 +341,7 @@
     font-weight: 600;
   }
 
-  /* Height of the mobile tab bar, including the home-indicator inset */
-  .pb-tabbar {
-    padding-bottom: calc(4rem + env(safe-area-inset-bottom, 0px));
-  }
-  /* No tab bar (checkout): no reserved space. */
+  /* Checkout uses a separate footer without the tab bar. */
   .pb-tabbar:not(:has([data-tabbar])) {
     padding-bottom: env(safe-area-inset-bottom, 0px);
   }
@@ -519,49 +503,11 @@
   }
 }
 
-/* Scroll reveal: only armed once JS has run, so content never hides without it */
-.reveal-ready [data-reveal] {
-  opacity: 0;
-  transform: translateY(12px);
-  transition:
-    opacity var(--duration-reveal) var(--ease-settle),
-    transform var(--duration-reveal) var(--ease-settle);
-  transition-delay: calc(var(--i, 0) * 60ms);
-}
-.reveal-ready [data-reveal].is-visible {
-  opacity: 1;
-  transform: none;
-}
-
-/* Phones benefit from short, low-travel reveals that keep scrolling in charge. */
-@media (max-width: 767px) {
-  :root {
-    --duration-reveal: 360ms;
-  }
-  .reveal-ready [data-reveal] {
-    transform: translateY(5px);
-    transition-delay: 0ms;
-  }
-}
-
-/* Sheets entering: backdrop fades, panel settles in from its edge */
-.sheet-fade {
-  animation: fade-only var(--duration-base) var(--ease-standard) both;
-}
-.sheet-left {
-  animation: sheet-left var(--duration-drawer) var(--ease-settle) both;
-}
 @keyframes fade-only {
   from {
     opacity: 0;
   }
 }
-@keyframes sheet-left {
-  from {
-    transform: translateX(-100%);
-  }
-}
-
 /* Cart count badge: a small pop when the number changes */
 .badge-pop {
   animation: badge-pop 240ms var(--ease-settle) both;
@@ -697,32 +643,7 @@
   .added-check path { stroke-dashoffset: 0; }
 }
 
-/* Hero headline: words rise once on load */
-.rise-word {
-  display: inline-block;
-  animation: rise 900ms var(--ease-settle) both;
-  animation-delay: calc(var(--w, 0) * 45ms + 80ms);
-}
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(0.45em);
-  }
-}
-.fade-in {
-  animation: fade 1100ms var(--ease-settle) both 200ms;
-}
-@keyframes fade {
-  from {
-    opacity: 0;
-    transform: scale(1.03);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .reveal-ready [data-reveal] {
-    transform: none;
-  }
   *,
   *::before,
   *::after {
@@ -768,8 +689,8 @@ dialog.sheet {
   overflow: hidden;
   overscroll-behavior: contain;
 }
-dialog.sheet::backdrop {
-  background: rgb(57 4 31 / 0.32);
+dialog[data-ng-backdrop]::backdrop {
+  background: rgb(41 15 30 / 0.32);
   animation: fade-only var(--duration-base) var(--ease-standard) both;
 }
 dialog.sheet[data-closing]::backdrop {
@@ -785,8 +706,7 @@ dialog.sheet[data-closing]::backdrop {
   border-radius: 1.25rem 1.25rem 0 0;
   box-shadow: 0 -18px 50px -20px rgb(57 4 31 / 0.35);
   transition: transform var(--duration-drawer) var(--ease-settle);
-  animation: sheet-up var(--duration-drawer) var(--ease-settle) both;
-  will-change: transform;
+  animation: sheet-up var(--duration-base) var(--ease-settle);
 }
 dialog.sheet[data-variant="full"] .sheet-panel {
   height: calc(100dvh - env(safe-area-inset-top, 0px) - 0.75rem);
@@ -854,10 +774,13 @@ dialog.sheet[data-closing] .sheet-panel {
     width: min(56rem, calc(100vw - 4rem));
     max-height: min(46rem, 90dvh);
     border-radius: 1.25rem;
-    animation-name: fade-only;
+    animation-name: sheet-in-top;
   }
   dialog.sheet[data-closing] .sheet-panel {
-    animation: fade-out 200ms var(--ease-exit) both;
+    animation: sheet-out-right 220ms var(--ease-exit) both;
+  }
+  dialog.sheet[data-closing]:is([data-variant="center"], [data-variant="full"]) .sheet-panel {
+    animation-name: sheet-out-top;
   }
 }
 @keyframes sheet-up {
@@ -875,11 +798,14 @@ dialog.sheet[data-closing] .sheet-panel {
     transform: translateX(100%);
   }
 }
+@keyframes sheet-out-right {
+  to { transform: translateX(100%); }
+}
 @keyframes sheet-in-top {
-  from {
-    transform: translateY(-1.5rem);
-    opacity: 0;
-  }
+  from { transform: translateY(-12px); }
+}
+@keyframes sheet-out-top {
+  to { transform: translateY(-12px); }
 }
 @keyframes fade-out {
   to {
@@ -924,8 +850,8 @@ dialog.sheet[data-closing] .sheet-panel {
 }
 .toast-layer-nita {
   inset-inline: auto;
-  right: 1rem;
-  bottom: calc(3.75rem + env(safe-area-inset-bottom, 0px) + .875rem + 3.5rem + .625rem);
+  right: calc(env(safe-area-inset-right, 0px) + 1rem);
+  bottom: calc(var(--ng-sticky-bottom, 0px) + env(safe-area-inset-bottom, 0px) + 5.5rem);
   width: min(calc(100vw - 2rem), 23rem);
   padding: 0;
   justify-content: flex-end;
@@ -941,14 +867,6 @@ dialog.sheet[data-closing] .sheet-panel {
 .toast-dismiss { transition: background-color 140ms ease, color 140ms ease, transform 140ms ease; }
 .toast-dismiss:active { transform: scale(.92); background-color: rgb(255 255 255 / .14); }
 .toast-out { animation: toast-out 160ms var(--ease-exit) both; }
-@media (min-width: 768px) {
-  .toast-layer-nita { right: 1.5rem; bottom: calc(1.5rem + 3.75rem + .75rem); }
-}
-@media (max-width: 767px) {
-  html[data-docked] .toast-layer-nita {
-    bottom: calc(3.75rem + env(safe-area-inset-bottom, 0px) + 5.25rem + 3.5rem + .625rem);
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   .toast-from-nita,
   .toast-from-nita-out,
@@ -959,7 +877,7 @@ dialog.sheet[data-closing] .sheet-panel {
 /* Toolbars that stick under the header and follow it when it tucks away (phones) */
 .under-header {
   position: sticky;
-  top: calc(3.5rem + env(safe-area-inset-top, 0px));
+  top: var(--ng-header-height, 3.5rem);
   transition: top var(--duration-drawer) var(--ease-settle);
 }
 @media (max-width: 1023.98px) {
@@ -967,12 +885,6 @@ dialog.sheet[data-closing] .sheet-panel {
     top: env(safe-area-inset-top, 0px);
   }
 }
-@media (min-width: 1024px) {
-  .under-header {
-    top: 4.25rem;
-  }
-}
-
 /* Our own clear button replaces the browser's on search fields */
 input[type="search"]::-webkit-search-cancel-button,
 input[type="search"]::-webkit-search-decoration {
@@ -986,7 +898,7 @@ input[type="search"]::-webkit-search-decoration {
 }
 @media (min-width: 768px) {
   .pack-stage {
-    --row: clamp(12.5rem, 17vw, 17.5rem);
+    --row: clamp(8rem, 17vw, 17.5rem);
   }
 }
 .pack-plate {
@@ -999,7 +911,7 @@ input[type="search"]::-webkit-search-decoration {
 }
 .pack-img {
   height: calc(var(--row) * var(--rel, 1));
-  transition: transform 480ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  transition: transform var(--duration-reveal) var(--ease-settle);
   transform-origin: 50% 100%;
 }
 /* Contact shadow tight at the base, plus a soft diffuse falloff to the left. Never behind the cap. */
@@ -1014,14 +926,14 @@ input[type="search"]::-webkit-search-decoration {
     radial-gradient(closest-side, rgb(57 4 31 / 0.34), rgb(57 4 31 / 0.12) 55%, transparent),
     radial-gradient(50% 50% at 38% 60%, rgb(57 4 31 / 0.1), transparent 70%);
   filter: blur(1.5px);
-  transition: opacity 480ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  transition: opacity var(--duration-reveal) var(--ease-settle);
 }
 .pack-tile:focus-visible {
   outline: 2px solid var(--color-ink, #39041f);
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .pack-tile:hover .pack-img {
-    transform: translateY(-3px) scale(1.018);
+    transform: translateY(-3px) scale(1.025);
   }
   .pack-tile:hover .pack-shadow {
     opacity: 0.85;

@@ -36,7 +36,7 @@ export function ProductCard({
   const range = RANGE_BY_SLUG[product.range];
   const img = assetsOf(product.slug);
   return (
-    <article className={`reveal group relative flex min-w-0 flex-col ${famClass(product.range)}`}>
+    <article className={`group relative flex w-full min-w-0 flex-col ${famClass(product.range)}`}>
       <div className="relative">
         <div className={`niche tile-glow ${NICHES[index % 3]} relative aspect-[6/7]`}>
           <ViewTransition name={`product-${product.slug}`} share="morph" default="none">
@@ -46,7 +46,7 @@ export function ProductCard({
               fill
               preload={preload}
               sizes="(min-width: 1280px) 22vw, (min-width: 768px) 30vw, 46vw"
-              className="object-cover transition-transform duration-500 ease-[var(--ease-settle)] [@media(hover:hover)]:group-hover:scale-[1.035]"
+              className="object-cover"
             />
           </ViewTransition>
         </div>

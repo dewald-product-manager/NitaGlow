@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCart } from "@/lib/cart";
@@ -16,7 +17,26 @@ export function TabBar() {
   const { count, ready, openDrawer } = useCart();
   const { saved } = useSaved();
   const sheet = useSheet();
-  if (pathname.startsWith("/checkout")) return null;
+  const bar = useRef<HTMLElement>(null);
+  const inCheckout = pathname.startsWith("/checkout");
+  useEffect(() => {
+    const el = bar.current;
+    if (!el) return;
+    const root = document.documentElement;
+    // Safe-area padding is counted separately by every floating control.
+    const measure = () => {
+      const height = el.offsetHeight - parseFloat(getComputedStyle(el).paddingBottom);
+      root.style.setProperty("--ng-tab-height", Math.max(0, height) + "px");
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      root.style.removeProperty("--ng-tab-height");
+    };
+  }, [inCheckout]);
+  if (inCheckout) return null;
 
   const isShop =
     pathname === "/shop" || pathname.startsWith("/vivante-") || pathname === "/supplements" || pathname.startsWith("/product/");
@@ -27,6 +47,7 @@ export function TabBar() {
 
   return (
     <nav
+      ref={bar}
       data-tabbar
       aria-label="Quick"
       className="fixed inset-x-0 bottom-0 z-40 border-t border-ink/[0.08] bg-porcelain/94 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl lg:hidden"

@@ -1,0 +1,159 @@
+/* R7 uses the storefront's porcelain, ink, responsive gutter and motion tokens. */
+:root {
+  --ng-space-compact: clamp(2.25rem, 4.1vw, 4.75rem);
+  --ng-space-standard: clamp(3rem, 5.5vw, 6.25rem);
+  --ng-space-story: clamp(3.5rem, 6.2vw, 7rem);
+  --cleanser-surface: linear-gradient(90deg, #b1b5bd, #bdc1c6 29%, #b6bac1 41.4%, transparent 59.2%);
+  --ng-sticky-bottom: calc(var(--ng-tab-height, 0px) + var(--ng-dock-height, 0px));
+}
+
+[data-ng-section] { position: relative; isolation: isolate; }
+[data-ng-section="compact"] { padding-block: var(--ng-space-compact); }
+[data-ng-section="standard"] { padding-block: var(--ng-space-standard); }
+[data-ng-section="story"] { padding-block: var(--ng-space-story); }
+[data-ng-heading] { line-height: 1.04; text-wrap: balance; }
+[data-ng-prose] { max-inline-size: 62ch; line-height: 1.65; text-wrap: pretty; }
+
+/* A single outgoing edge. The following section starts at the same solid colour. */
+[data-ng-join="curve"] { position: relative; overflow: clip; }
+[data-ng-join="curve"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: -1px;
+  height: var(--contour);
+  background: var(--ng-next-surface, var(--color-porcelain));
+  clip-path: ellipse(56% 100% at 50% 100%);
+  pointer-events: none;
+}
+[aria-labelledby="moment"] { --ng-next-surface: var(--color-sand-100); }
+
+[data-ng-cleanser] {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  align-items: center;
+  background: var(--color-sand-100);
+  background-image: linear-gradient(180deg, transparent, var(--color-sand-50) 65%, var(--color-porcelain));
+}
+[data-ng-cleanser-photo] { min-inline-size: 0; }
+[data-ng-cleanser-photo] img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  max-block-size: 45rem;
+  object-fit: contain;
+}
+[data-ng-cleanser-copy] { min-width: 0; padding: 2rem var(--gutter); }
+
+@media (min-width: 768px) {
+  [aria-labelledby="moment"] {
+    --ng-next-surface: var(--cleanser-surface), var(--color-sand-100);
+  }
+  [aria-labelledby="moment"] img {
+    mask-image: linear-gradient(90deg, black 80%, transparent);
+  }
+  [data-ng-cleanser] {
+    min-height: clamp(30rem, 43vw, 45rem);
+    background-image: var(--cleanser-surface), linear-gradient(180deg, transparent, var(--color-porcelain));
+  }
+  [data-ng-cleanser-photo] {
+    align-self: stretch;
+    display: flex;
+    align-items: end;
+    justify-content: end;
+  }
+  [data-ng-cleanser-photo] img {
+    max-width: 67.5rem;
+    mask-image: linear-gradient(90deg, black 70%, transparent), linear-gradient(transparent, black 3.5%);
+    mask-composite: intersect;
+  }
+}
+@media (max-width: 767px) {
+  [aria-labelledby="moment"], [aria-labelledby="spf"], [aria-labelledby="ha"] {
+    padding-top: var(--gutter);
+  }
+  [data-ng-cleanser] { grid-template-columns: minmax(0, 1fr); padding-top: var(--gutter); }
+  [data-ng-cleanser-photo] { margin-inline: var(--gutter); border-radius: 1.125rem; overflow: hidden; }
+  [data-ng-cleanser-copy] { padding: var(--gutter); }
+}
+
+[data-ng-icon] { min-inline-size: 44px; min-block-size: 44px; }
+[data-ng-icon] svg { stroke-width: 1.65; }
+[data-ng-header]:has(:focus-visible) { translate: none; }
+@media (min-width: 1024px) and (max-width: 1199px) {
+  [data-ng-header] nav > * { padding-inline: .5rem; white-space: nowrap; }
+}
+[data-ng-footer] { padding-bottom: calc(var(--ng-sticky-bottom) + env(safe-area-inset-bottom, 0px) + 1rem); }
+[data-ng-footer] a:focus-visible { outline-offset: 2px; }
+[data-ng-action]:active { transform: translateY(1px); }
+[data-ng-card-media] { position: relative; isolation: isolate; }
+[data-ng-card-image] {
+  transform-origin: center 82%;
+  transition: transform var(--duration-reveal) var(--ease-settle);
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  [data-ng-action]:hover { transform: translateY(-1px); }
+  [data-ng-card-link]:is(:hover, :focus-visible) [data-ng-card-image] {
+    transform: translateY(-3px) scale(1.025);
+  }
+}
+
+[data-ng-tablist] {
+  display: flex;
+  gap: clamp(.2rem, 1vw, 1rem);
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: none;
+  scroll-padding-inline: 1rem;
+}
+[data-ng-tab] {
+  flex: 0 0 auto;
+  position: relative;
+  min-block-size: 48px;
+  min-inline-size: 48px;
+  padding-inline: clamp(.65rem, 1.1vw, 1.35rem);
+  white-space: nowrap;
+  font-size: .9375rem;
+  color: var(--color-ink-soft);
+  transition: color var(--duration-fast);
+}
+[data-ng-tab]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 15%;
+  bottom: 2px;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transition: transform var(--duration-drawer) var(--ease-settle);
+}
+[data-ng-tab]:is([aria-current="true"], [aria-selected="true"], [aria-pressed="true"]) {
+  color: var(--color-ink);
+}
+[data-ng-tab]:is([aria-current="true"], [aria-selected="true"], [aria-pressed="true"])::after {
+  transform: scaleX(1);
+}
+.rail :focus-visible, [data-ng-stage] :focus-visible { outline-offset: -3px; }
+[data-ng-surface] { background: var(--color-porcelain); color: var(--color-ink); }
+[data-ng-surface="search"] .sheet-body { scroll-padding-top: 4.5rem; scrollbar-gutter: stable; }
+[data-ng-thumb] { aspect-ratio: 1; object-fit: contain; }
+@media (min-width: 768px) {
+  dialog.sheet[data-variant="full"] [data-ng-surface="search"] {
+    width: min(calc(100% - 2.5rem), 64rem);
+    margin-inline: auto;
+  }
+}
+[data-ng-fab] {
+  bottom: calc(var(--ng-sticky-bottom) + env(safe-area-inset-bottom, 0px) + 1rem);
+  right: calc(env(safe-area-inset-right, 0px) + 1rem);
+}
+html:has(dialog[open]) [data-ng-fab] { opacity: 0; }
+[data-ng-fab][data-obstructing]:not(:focus-visible) { opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) {
+  [data-ng-action], [data-ng-card-image], [data-ng-tab]::after, [data-ng-surface],
+  dialog[data-ng-backdrop]::backdrop {
+    animation: none !important;
+    transition: none !important;
+  }
+  [data-ng-action]:active { transform: none; }
+}

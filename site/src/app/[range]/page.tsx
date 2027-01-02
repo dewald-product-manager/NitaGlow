@@ -43,21 +43,7 @@ export async function generateMetadata({ params }: PageProps<"/[range]">): Promi
   };
 }
 
-export default function RangePage({ params }: PageProps<"/[range]">) {
-  return (
-    <Suspense
-      fallback={
-        <div className="container-x animate-pulse py-20" aria-busy="true" aria-label="Loading range">
-          <div className="h-24 w-2/3 max-w-xl rounded bg-mist" />
-        </div>
-      }
-    >
-      <RangeView params={params} />
-    </Suspense>
-  );
-}
-
-async function RangeView({ params }: { params: PageProps<"/[range]">["params"] }) {
+export default async function RangePage({ params }: PageProps<"/[range]">) {
   const { range: slug } = await params;
   const range = RANGE_BY_SLUG[slug];
   if (!range) notFound();
@@ -98,7 +84,7 @@ async function RangeView({ params }: { params: PageProps<"/[range]">["params"] }
         cta={{ href: "#products", label: `Shop ${products.length} ${products.length === 1 ? "product" : "products"}` }}
       />
 
-      <div id="products" className="contour seam-618 z-[3] scroll-mt-28 bg-porcelain pt-[calc(var(--contour)+0.75rem)]">
+      <div id="products" className="relative z-[3] bg-porcelain pt-3">
         <Suspense fallback={<BrowserFallback products={products} />}>
           <ShopBrowser products={products} searchIndex={SEARCH_INDEX} heading={`${title} products`} />
         </Suspense>

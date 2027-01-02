@@ -4,7 +4,6 @@ import Image, { getImageProps } from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import { ProductCard } from "@/components/product-card";
-import { Seam } from "@/components/seam";
 import { CarouselNav, SnapCarousel, Tabs } from "@/components/snap-tabs";
 import { CategoryHero } from "@/components/category-hero";
 import { ArrowIcon } from "@/components/icons";
@@ -56,7 +55,7 @@ function Kicker({ children }: { children: React.ReactNode }) {
 /** Display heading with its second line in italic, as in the Studio Edit. */
 function Display({ id, a, b, className = "" }: { id?: string; a: string; b: string; className?: string }) {
   return (
-    <h2 id={id} className={`reveal display leading-[0.98] ${className}`}>
+    <h2 id={id} data-ng-heading className={`display ${className}`}>
       {a}
       <br />
       <em className="italic">{b}</em>
@@ -69,13 +68,13 @@ function Hero() {
     props: { srcSet, ...rest },
   } = getImageProps({ alt: "", src: "/studio/portraits/owner-screen.webp", width: 3840, height: 1665, sizes: "100vw", quality: 75, fetchPriority: "high" });
   return (
-    <section className="relative isolate overflow-hidden bg-[linear-gradient(175deg,#c8e6d9_34%,#e4f2df_66%,#f4f5e5)] md:bg-[#cce8dd]">
+    <section data-ng-join="curve" className="relative isolate overflow-hidden bg-[linear-gradient(175deg,#c8e6d9_34%,#e4f2df_66%,#f4f5e5)] md:bg-[#cce8dd]">
       <picture>
         <source srcSet={srcSet} />
         {/* eslint-disable-next-line jsx-a11y/alt-text */}
         <img {...rest} className="photo-tone fade-b block aspect-[4/3] w-full object-cover object-[68%_48%] md:absolute md:inset-0 md:-z-10 md:aspect-auto md:h-full md:object-[56%_46%] md:[mask-image:none]" />
       </picture>
-      <div className="rise container-x relative pb-[calc(var(--contour)+3rem)] pt-2 text-center md:flex md:min-h-[clamp(34rem,48vw,46rem)] md:flex-col md:justify-center md:pb-24 md:pl-[max(var(--gutter),8.5vw)] md:pt-10 md:text-left">
+      <div className="container-x relative pb-[calc(var(--contour)+3rem)] pt-2 text-center md:flex md:min-h-[clamp(34rem,48vw,46rem)] md:flex-col md:justify-center md:pb-24 md:pl-[max(var(--gutter),8.5vw)] md:pt-10 md:text-left">
         <span aria-hidden className="pointer-events-none absolute -inset-x-[14%] -bottom-[15%] -top-[24%] -z-10 bg-[radial-gradient(at_44%_50%,rgb(229_244_220/0.667)_0%,rgb(229_244_220/0.333)_49%,transparent_75%)] md:inset-y-[-15%] md:left-[-2%] md:right-auto md:w-[50rem]" />
         <Kicker>Vivanté skincare · South Africa</Kicker>
         <h1 className="display mt-3 text-[clamp(2.3rem,10.4vw,2.75rem)] leading-[1] md:mt-5 md:max-w-[34rem] md:text-[clamp(4rem,7.6vw,7.4rem)] md:leading-[0.93]">
@@ -90,19 +89,18 @@ function Hero() {
           <Link href="/shop" className="btn btn-primary">
             Shop skincare <ArrowIcon width={18} height={18} />
           </Link>
-          <Link href="/skin-concerns" className="link text-sm font-bold">
+          <Link href="/skin-concerns" className="link inline-flex min-h-11 items-center text-sm font-bold">
             Help me choose
           </Link>
         </div>
       </div>
-      <Seam shape="c382" color="var(--color-porcelain)" className="absolute inset-x-0 bottom-[-1px] !h-[calc(var(--contour)+2px)]" />
     </section>
   );
 }
 
 function Directory() {
   return (
-    <section aria-labelledby="types" className="container-x pb-4 pt-6 md:pt-10">
+    <section aria-labelledby="types" className="container-x pt-6 md:pt-10">
       <h2 id="types" className="sr-only">
         Shop by product type
       </h2>
@@ -111,18 +109,19 @@ function Directory() {
           const p = getLiteProduct(t.cutout)!;
           return (
             <li key={t.id} className={`fam-${RANGE_ART[p.range]?.family ?? "sand"}`}>
-              <Link href={typeHref(t.id)} className="group block text-center transition-transform duration-150 active:scale-[0.97]">
-                <span className="relative block aspect-[110/103] md:aspect-[198/175]">
+              <Link href={typeHref(t.id)} data-ng-card-link className="block h-full text-center">
+                <span data-ng-card-media className="block aspect-[110/103] md:aspect-[198/175]">
                   <span aria-hidden className={`tile-field ${NICHE[i % 3]} absolute inset-0`} />
                   <Image
                     src={assetsOf(t.cutout).cutout}
                     alt=""
                     fill
                     sizes="(min-width: 768px) 14vw, 30vw"
-                    className="scale-[1.02] object-contain transition-transform duration-[var(--duration-base)] [@media(hover:hover)]:group-hover:scale-[1.06]"
+                    data-ng-card-image
+                    className="object-contain"
                   />
                 </span>
-                <span className="display mt-2 inline-flex items-center gap-1 text-[1.0625rem] leading-tight md:mt-3 md:text-xl">
+                <span className="display mt-2 inline-flex items-center gap-1 text-[clamp(0.85rem,4.2vw,1.0625rem)] leading-tight md:mt-3 md:text-[clamp(1rem,1.8vw,1.375rem)]">
                   {t.label}
                   <ArrowIcon width={14} height={14} className="hidden md:inline" />
                 </span>
@@ -151,12 +150,12 @@ function Directory() {
 
 function SectionHead({ id, a, b, href, cta }: { id: string; a: string; b: string; href: string; cta: string }) {
   return (
-    <div className="reveal flex items-end justify-between gap-4">
+    <div className="flex items-end justify-between gap-4">
       <h2 id={id} className="display text-[clamp(2.05rem,8vw,3.25rem)] leading-[1.02]">
         {a} <br className="md:hidden" />
         <em className="italic">{b}</em>
       </h2>
-      <Link href={href} className="link mb-1.5 inline-flex shrink-0 items-center gap-1.5 text-sm font-bold">
+      <Link href={href} className="link mb-1.5 inline-flex min-h-11 shrink-0 items-center gap-1.5 text-sm font-bold">
         {cta} <ArrowIcon width={16} height={16} />
       </Link>
     </div>
@@ -167,7 +166,7 @@ function Shelf({ products }: { products: LiteProduct[] }) {
   return (
     <ul className="grid grid-cols-2 gap-x-3.5 gap-y-9 sm:gap-x-6 lg:grid-cols-4">
       {products.map((p, i) => (
-        <li key={p.slug} className="min-w-0">
+        <li key={p.slug} className="flex min-w-0">
           <ProductCard product={p} index={i} />
         </li>
       ))}
@@ -179,30 +178,13 @@ async function TrendingSection() {
   "use cache";
   cacheLife("minutes");
   cacheTag("trending-products");
-  const trending = await trendingProducts(4);
+  const trending = await trendingProducts(4).catch(() => []);
+  if (!trending.length) return null;
   return (
-    <section aria-labelledby="trending" className="container-x pb-[calc(var(--contour)+2.25rem)] pt-7 md:pb-[calc(var(--contour)+3.5rem)] md:pt-12">
+    <section aria-labelledby="trending" className="container-x pt-7 md:pt-12">
       <SectionHead id="trending" a="Trending" b="items." href="/shop" cta="Shop all" />
-      {trending.length ? (
-        <>
-          <p className="mt-2 text-sm text-ink-soft">Most purchased, based on confirmed orders.</p>
-          <div className="mt-6"><Shelf products={trending} /></div>
-        </>
-      ) : (
-        <div className="mt-5 rounded-tile border border-ink/10 bg-paper px-5 py-4 text-sm text-ink-soft">
-          <p>Customer favourites will appear here as confirmed sales are recorded.</p>
-        </div>
-      )}
-    </section>
-  );
-}
-
-function TrendingFallback() {
-  return (
-    <section aria-labelledby="trending" className="container-x pb-[calc(var(--contour)+2.25rem)] pt-7 md:pb-[calc(var(--contour)+3.5rem)] md:pt-12">
-      <SectionHead id="trending" a="Trending" b="items." href="/shop" cta="Shop all" />
-      <div aria-hidden className="mt-5 h-16 animate-pulse rounded-tile bg-mist motion-reduce:animate-none" />
-      <span className="sr-only">Loading customer favourites</span>
+      <p className="mt-2 text-sm text-ink-soft">Most purchased, based on confirmed orders.</p>
+      <div className="mt-6"><Shelf products={trending} /></div>
     </section>
   );
 }
@@ -227,19 +209,19 @@ function PackObject({
 
 function MirrorRitual() {
   return (
-    <section aria-labelledby="moment" className="contour seam-618 isolate z-0 bg-[#efe5d2] md:min-h-[clamp(30rem,42vw,40rem)]">
+    <section aria-labelledby="moment" data-ng-join="curve" className="isolate z-0 bg-[#efe5d2] md:min-h-[clamp(30rem,42vw,40rem)]">
       <Image
         src="/studio/human/mirror-ritual.webp"
         alt="A woman with her eyes closed and a quiet smile, her skin soft and glowing"
         width={2000}
         height={3000}
         sizes="(min-width: 768px) 56vw, 100vw"
-        className="photo-tone md-fade-r block aspect-[390/340] w-full object-cover object-[50%_30%] md:absolute md:inset-y-0 md:left-0 md:-z-20 md:aspect-auto md:h-full md:w-[56%] md:object-[50%_28%]"
+        className="mobile-photo-panel block aspect-[1/1] w-full object-cover object-[50%_25%] md:absolute md:inset-y-0 md:left-0 md:-z-20 md:aspect-auto md:h-full md:w-[56%] md:object-[50%_23%]"
       />
       <div className="container-x relative py-7 pb-[calc(var(--contour)+2.25rem)] md:ml-[55%] md:flex md:min-h-[inherit] md:w-[37.5rem] md:max-w-[45%] md:flex-col md:justify-center md:px-6 md:py-16">
         <Kicker>Your daily ritual</Kicker>
-        <Display id="moment" a="A moment" b="for yourself." className="mt-3 text-[clamp(2.6rem,11vw,5.4rem)]" />
-        <p className="mt-3 text-ink-soft">Make a little time for skin care, every day.</p>
+        <Display id="moment" a="A moment" b="for yourself." className="mt-3 text-[clamp(2.6rem,11vw,5.4rem)] md:text-[clamp(2.5rem,5.8vw,5.4rem)]" />
+        <p data-ng-prose className="mt-3 text-ink-soft">Make a little time for skin care, every day.</p>
         <Link href="/shop" className="btn btn-primary mt-6 self-start">
           Explore skincare <ArrowIcon width={18} height={18} />
         </Link>
@@ -250,24 +232,25 @@ function MirrorRitual() {
 
 function CleanseRitual() {
   return (
-    <section aria-labelledby="cleanse" className="contour balanced-join join-from-sand z-[1] overflow-x-clip bg-[linear-gradient(120deg,#efe5d2,#f8f3e9_68%,#fbf9f5)] md:grid md:grid-cols-[61.8%_1fr]">
-      <Image
-        src="/studio/human/fresh-start.webp"
-        alt="Profiles of a young woman and an older woman with clear, calm skin, looking the same way"
-        width={3200}
-        height={2133}
-        sizes="(min-width: 768px) 62vw, 100vw"
-        className="photo-tone md-fade-r md-arc-r block h-[20rem] w-full object-cover object-[30%_40%] md:h-full md:min-h-[clamp(40rem,71vw,64rem)] md:object-[28%_40%]"
-      />
-      <div className="container-x py-9 pb-[calc(var(--contour)+3rem)] md:flex md:flex-col md:justify-center md:pl-[clamp(2rem,6.4vw,5.75rem)] md:pr-[clamp(1.5rem,4vw,4rem)] md:py-24">
+    <section aria-labelledby="cleanse" data-ng-cleanser>
+      <div data-ng-cleanser-photo>
+        <Image
+          src="/studio/human/fresh-start.webp"
+          alt="Profiles of a young woman and an older woman with clear, calm skin, looking the same way"
+          width={3200}
+          height={2133}
+          sizes="(min-width: 768px) 60vw, 100vw"
+        />
+      </div>
+      <div data-ng-cleanser-copy>
         <Kicker>Find your cleanser</Kicker>
         <Display id="cleanse" a="A fresh start" b="for your skin." className="mt-3 text-[clamp(2.6rem,11vw,4.6rem)] md:text-[clamp(2.4rem,4.3vw,4.2rem)]" />
         <p className="mt-4 max-w-[30ch] text-ink-soft">Find your cleanser by skin type, formula and price.</p>
-        <div className="mt-7 flex flex-col items-start gap-6">
-          <Link href="/vivante-cleansers" className="btn btn-primary">
+        <div className="mt-6 flex flex-col items-start gap-3">
+          <Link data-ng-action href="/vivante-cleansers" className="btn btn-primary">
             Compare cleansers <ArrowIcon width={18} height={18} />
           </Link>
-          <PackObject product={CLEANSER} className="aspect-[216/245] w-[12.5rem] md:ml-[4%] md:w-[min(78%,21rem)]" sizes="(min-width: 768px) 368px, 200px" />
+          <PackObject product={CLEANSER} className="aspect-[216/245] w-36 self-center md:w-[clamp(8rem,13vw,12rem)] md:self-start" sizes="(min-width: 768px) 13vw, 144px" />
         </div>
       </div>
     </section>
@@ -291,7 +274,6 @@ function RangeSlide({ slug, products }: { slug: string; products: string[] }) {
       line={art.line}
       products={pick(products)}
       cta={{ href: `/${slug}`, label: `Shop ${range.name}` }}
-      className="[--lead:var(--contour)]"
     >
       <CarouselNav className="mt-3 self-start" />
     </CategoryHero>
@@ -300,14 +282,14 @@ function RangeSlide({ slug, products }: { slug: string; products: string[] }) {
 
 function Sunlight() {
   return (
-    <section aria-labelledby="spf" className="contour balanced-join join-from-cleanser z-[1] overflow-x-clip bg-[linear-gradient(135deg,#f7e0df,#f8f3e9)] md:grid md:min-h-[clamp(30rem,39vw,38rem)] md:grid-cols-[51%_1fr]">
-      <div className="mobile-photo-panel md-fade-r md-arc-r relative h-[19.25rem] overflow-hidden md:mx-0 md:w-auto md:rounded-none md:h-auto">
-        <Image src="/studio/human/sunshine.webp" alt="A smiling woman with glowing skin against a bright pink background" fill sizes="(min-width: 768px) 52vw, 100vw" className="photo-tone scale-[1.08] object-cover object-[48%_40%]" />
+    <section aria-labelledby="spf" className="relative z-[1] overflow-x-clip bg-[linear-gradient(135deg,#f7e0df,#f8f3e9)] md:grid md:min-h-[clamp(25rem,39vw,38rem)] md:grid-cols-[51%_1fr]">
+      <div className="mobile-photo-panel md-fade-r relative aspect-[1.2] md:aspect-auto overflow-hidden md:mx-0 md:w-auto md:rounded-none md:h-auto">
+        <Image src="/studio/human/sunshine.webp" alt="A smiling woman with glowing skin against a bright pink background" fill sizes="(min-width: 768px) 52vw, 100vw" className="photo-tone object-cover object-[48%_0%]" />
       </div>
-      <div className="container-x flex items-center gap-3 py-5 pb-[calc(var(--contour)+1.5rem)] max-[380px]:flex-col max-[380px]:items-center max-[380px]:gap-3 md:gap-8 md:px-[clamp(1.5rem,4vw,3.5rem)] md:py-14">
+      <div className="container-x flex items-center gap-3 py-5 pb-[calc(var(--contour)+1.5rem)] max-[380px]:flex-col max-[380px]:items-center max-[380px]:gap-3 md:gap-3 md:px-[clamp(1.5rem,3vw,3.5rem)] md:py-14">
         <div className="min-w-0 flex-1 max-[380px]:w-full">
           <Kicker>Tinted SPF 50</Kicker>
-          <Display id="spf" a="Your shade." b="Daily SPF." className="mt-3 text-[clamp(2.1rem,9vw,4.3rem)]" />
+          <Display id="spf" a="Your shade." b="Daily SPF." className="mt-3 text-[clamp(2.1rem,9vw,4.3rem)] md:text-[clamp(2rem,4.3vw,4.3rem)]" />
           <p className="mt-3 max-w-[30ch] text-[0.9375rem] text-ink-soft md:text-base">Seven shades. Find yours by the name on your bottle, or ask for help choosing.</p>
           <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
             <Link href="/vivante-tinted-spf" className="btn btn-primary">
@@ -315,7 +297,7 @@ function Sunlight() {
             </Link>
           </div>
         </div>
-        <PackObject product={SPF} className="aspect-[108/190] w-[8.25rem] md:aspect-[205/330] md:w-[min(42%,18rem)]" sizes="(min-width: 768px) 288px, 132px" />
+        <PackObject product={SPF} className="aspect-[108/190] w-[8.25rem] md:aspect-[205/330] md:w-[min(33%,18rem)]" sizes="(min-width: 768px) 288px, 132px" />
       </div>
     </section>
   );
@@ -325,7 +307,7 @@ function SerumEditorial() {
   return (
     <section
       aria-labelledby="ha"
-      className="contour seam-618 overflow-x-clip bg-[linear-gradient(#4b6067_0%,#7b9195_33%,#cfdcdd_49%,#dee5e4_62%)] pb-[var(--contour)] md:grid md:min-h-[clamp(28rem,37vw,36rem)] md:grid-cols-[50%_50%] md:bg-[linear-gradient(90deg,#4b6067_0%,#5c7178_18%,#748a90_32%,#92a7aa_41%,#b1c1c3_49%,#cbd7d7_57%,#dee5e4_68%,#dee5e4_100%)]"
+      className="relative overflow-x-clip bg-[linear-gradient(#4b6067_0%,#7b9195_33%,#cfdcdd_49%,#dee5e4_62%)] pb-[var(--contour)] md:grid md:min-h-[clamp(24rem,37vw,36rem)] md:grid-cols-[50%_50%] md:bg-[linear-gradient(90deg,#4b6067_0%,#5c7178_18%,#748a90_32%,#92a7aa_41%,#b1c1c3_49%,#cbd7d7_57%,#dee5e4_68%,#dee5e4_100%)]"
     >
       <Image
         src="/studio/human/evening.webp"
@@ -333,17 +315,17 @@ function SerumEditorial() {
         width={2048}
         height={1366}
         sizes="(min-width: 768px) 62vw, 100vw"
-        className="serum-editorial-photo photo-tone fade-b-long md-fade-r-long block h-[18.3rem] w-full object-cover object-[50%_0%] md:absolute md:inset-y-0 md:left-0 md:h-full md:w-[61.8%]"
+        className="mobile-photo-panel serum-editorial-photo photo-tone fade-b-long md-fade-r-long block aspect-[1.2] md:aspect-auto w-full object-cover object-[50%_0%] md:absolute md:inset-y-0 md:left-0 md:h-full md:w-[61.8%]"
       />
-      <div className="container-x relative flex items-end justify-between gap-4 pt-2 max-[389px]:flex-col max-[389px]:items-center max-[389px]:gap-3 md:col-start-2 md:items-center md:px-[clamp(1.5rem,5vw,4.5rem)] md:py-16">
+      <div className="container-x relative flex items-end justify-between gap-4 pt-2 max-[389px]:flex-col max-[389px]:items-center max-[389px]:gap-3 md:col-start-2 md:items-center md:gap-2 md:px-[clamp(1.5rem,3vw,4.5rem)] md:py-16">
         <div className="max-[389px]:w-full">
           <Kicker>Vivanté Precision</Kicker>
-          <Display id="ha" a="Hyaluronic" b="Acid Serum" className="mt-3 text-[clamp(2.2rem,9vw,4.1rem)]" />
-          <Link href={`/product/${HA.slug}`} className="btn btn-primary mt-6 whitespace-nowrap max-[380px]:px-5">
+          <Display id="ha" a="Hyaluronic" b="Acid Serum" className="mt-3 text-[clamp(2.2rem,9vw,4.1rem)] md:text-[clamp(2rem,4.3vw,4.1rem)]" />
+          <Link href={`/product/${HA.slug}`} className="btn btn-primary mt-6 whitespace-nowrap max-[380px]:px-5 md:max-lg:px-4">
             View serum · {money(HA.price)} <ArrowIcon width={18} height={18} />
           </Link>
         </div>
-        <PackObject product={HA} className="aspect-[164/265] w-[7.75rem] md:aspect-[259/360] md:w-[min(44%,22rem)]" sizes="(min-width: 768px) 352px, 124px" />
+        <PackObject product={HA} className="aspect-[164/265] w-[7.75rem] md:aspect-[259/360] md:w-[min(32%,22rem)]" sizes="(min-width: 768px) 352px, 124px" />
       </div>
     </section>
   );
@@ -359,11 +341,12 @@ function Founder() {
   return (
     <section
       aria-labelledby="founder"
-      className="contour seam-382 relative isolate overflow-hidden bg-[linear-gradient(172deg,#fbf8f2_0%,#f1e5d1_55%,#f8f3e9_100%)] pb-14 pt-[calc(var(--contour)+2.25rem)] md:pb-20 md:pt-[calc(var(--contour)+3.5rem)]"
+      data-ng-section="story"
+      className="overflow-hidden bg-[linear-gradient(172deg,var(--color-porcelain),#f1e5d1_55%,#f8f3e9_100%)]"
     >
       <span aria-hidden className="leaf-light leaf-right inset-0 -z-10" />
       <div className="container-x grid items-center gap-8 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] md:gap-[clamp(2.5rem,6vw,6rem)] lg:max-w-[76rem]">
-        <figure className="reveal relative mx-auto w-[min(78%,19rem)] md:mx-0 md:ml-auto md:w-[min(100%,23rem)]">
+        <figure data-ng-reveal className="relative mx-auto w-[min(78%,19rem)] md:mx-0 md:ml-auto md:w-[min(100%,23rem)]">
           <span className="niche-a relative block aspect-[4/5] overflow-hidden bg-[#efe4d3] shadow-[0_2rem_3rem_-1.75rem_rgb(92_58_30/0.35)]">
             <Image
               src={FOUNDER.image}
@@ -379,7 +362,7 @@ function Founder() {
             <span className="ml-1.5 font-normal text-ink-soft">Medical aesthetics</span>
           </figcaption>
         </figure>
-        <div className="reveal">
+        <div>
           <Kicker>{FOUNDER.title}</Kicker>
           <Display id="founder" a="Every formula," b="chosen by a doctor." className="mt-3 text-[clamp(2.2rem,8vw,3.75rem)]" />
           <p className="mt-5 max-w-[46ch] text-[0.9375rem] text-ink-soft md:text-[1.0625rem]">{FOUNDER.paragraphs[1]}</p>
@@ -405,9 +388,9 @@ export default function Home() {
     <>
       <Hero />
       <Directory />
-      <Suspense fallback={<TrendingFallback />}><TrendingSection /></Suspense>
+      <Suspense fallback={null}><TrendingSection /></Suspense>
 
-      <section aria-labelledby="essentials" className="pb-[calc(var(--contour)+2.5rem)] pt-8 md:pb-[calc(var(--contour)+4.5rem)] md:pt-16">
+      <section aria-labelledby="essentials" data-ng-section="compact">
         <div className="container-x">
           <SectionHead id="essentials" a="Find your" b="everyday essentials." href="/shop" cta="Shop all" />
           <Tabs className="mt-5" label="Essentials" labels={ESSENTIALS.map(([l]) => l)} panels={ESSENTIALS.map(([l, ps]) => <Shelf key={l} products={ps} />)} />
@@ -424,8 +407,7 @@ export default function Home() {
         </div>
         <SnapCarousel
           label="Vivanté ranges"
-          railClassName="mb-[calc(var(--contour)+0.5rem)] [mask-image:linear-gradient(90deg,transparent,#000_3%,#000_94%,transparent)]"
-          trackClassName="contour seam-618"
+          railClassName="mb-3"
           labels={RANGE_TOUR.map((r) => RANGE_BY_SLUG[r.slug].name)}
           slides={RANGE_TOUR.map((r) => (
             <RangeSlide key={r.slug} {...r} />
@@ -436,7 +418,7 @@ export default function Home() {
       <Sunlight />
       <IngredientPanelSection panel={PANELS["spf-sunflower"]} only={["tinted-spf-honey"]} side="right" />
 
-      <section aria-labelledby="vitality" className="pb-[calc(var(--contour)+2.5rem)] pt-9 md:pb-[calc(var(--contour)+4.5rem)] md:pt-16">
+      <section aria-labelledby="vitality" data-ng-section="standard">
         <div className="container-x">
           <SectionHead id="vitality" a="Vitality" b="supplements" href="/supplements" cta="View all" />
           <div className="mt-7">
@@ -446,11 +428,11 @@ export default function Home() {
       </section>
 
       <SerumEditorial />
-      <IngredientPanelSection panel={PANELS["precision-citrus"]} only={["precision-hyaluronic-acid-serum"]} className="pb-[calc(var(--contour)+2.5rem)] md:pb-[calc(var(--contour)+4rem)]" />
+      <IngredientPanelSection panel={PANELS["precision-citrus"]} only={["precision-hyaluronic-acid-serum"]} />
 
       <Founder />
 
-      <section aria-labelledby="help" className="bg-[linear-gradient(120deg,#f8f3e9,#fbf9f5)]">
+      <section aria-labelledby="help" className="bg-[linear-gradient(120deg,#f8f3e9,var(--color-porcelain))]">
         <div className="container-x flex flex-col gap-6 py-12 md:flex-row md:items-end md:justify-between md:py-[4.5rem]">
           <div>
             <Kicker>Nita Glow · South Africa</Kicker>
