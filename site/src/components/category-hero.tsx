@@ -67,9 +67,9 @@ export function CategoryHero({ family, edge, portrait, slug, plate = "neutral", 
       style={style}
       className={`fam-${family} relative isolate overflow-hidden [--stage-h:clamp(22rem,37vw,36rem)] [--portrait:min(43vw,calc(var(--stage-h)+var(--contour)))] bg-[var(--surface)] bg-[linear-gradient(155deg,var(--surface)_0%,color-mix(in_oklab,var(--surface-2),var(--surface-3))_33%,var(--surface-2)_88%)] grid grid-rows-[1fr_auto] pb-[var(--contour)] md:grid-cols-[36%_1fr] md:grid-rows-1 md:bg-[linear-gradient(105deg,var(--surface)_0%,var(--surface)_21%,color-mix(in_oklab,var(--surface),var(--edge-l))_32%,var(--edge-l)_45%,var(--edge-r)_58%,color-mix(in_oklab,var(--edge-r),var(--surface-2))_74%,var(--surface-2)_100%)] ${className}`}
     >
-      <span aria-hidden className="range-wash absolute inset-0 -z-10 bg-[linear-gradient(rgb(255_251_244/0.93),rgb(255_251_244/0.69)_27%,rgb(255_251_244/0.17)_50%,transparent_72%)] md:bg-[linear-gradient(90deg,rgb(255_250_244/0.91),rgb(255_250_244/0.69)_27%,rgb(255_250_244/0.29)_46%,transparent_65%)]" />
+      <span aria-hidden className="range-wash pointer-events-none absolute inset-0 -z-10 md:z-[1]" />
       <LeafLight light={light} eager={priority} className="-z-[5]" />
-      <div className="container-x relative z-[2] flex min-w-0 flex-col pt-7 md:justify-center md:py-12 md:pl-[max(var(--gutter),calc((100vw-88rem)/2+var(--gutter)))] md:pr-3">
+      <div className="container-x relative z-[3] flex min-w-0 flex-col pt-7 md:justify-center md:py-12 md:pl-[max(var(--gutter),calc((100vw-88rem)/2+var(--gutter)))] md:pr-3">
         <p className="eyebrow">{eyebrow}</p>
         <H data-ng-heading className="display mt-2 text-[clamp(2.4rem,10.5vw,4rem)] md:text-[clamp(2rem,4.6vw,4rem)]">{title}</H>
         <div className="mt-2.5 max-w-[42ch] text-[0.9375rem] text-ink-soft md:text-base">{line}</div>

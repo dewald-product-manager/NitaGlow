@@ -3,7 +3,9 @@
   --ng-space-compact: clamp(2.25rem, 4.1vw, 4.75rem);
   --ng-space-standard: clamp(3rem, 5.5vw, 6.25rem);
   --ng-space-story: clamp(3.5rem, 6.2vw, 7rem);
-  --cleanser-surface: linear-gradient(90deg, #b1b5bd, #bdc1c6 29%, #b6bac1 41.4%, transparent 59.2%);
+  --cleanser-surface: linear-gradient(90deg, #b6babf, #bdc1c6 29%, #b9bdc3 38%,
+    rgb(181 185 191 / .97) 43%, rgb(182 186 192 / .8) 48%,
+    rgb(190 194 201 / .41) 54%, rgb(195 201 205 / .09) 60%, transparent 66%);
   --ng-sticky-bottom: calc(var(--ng-tab-height, 0px) + var(--ng-dock-height, 0px));
 }
 
@@ -14,21 +16,23 @@
 [data-ng-heading] { line-height: 1.04; text-wrap: balance; }
 [data-ng-prose] { max-inline-size: 62ch; line-height: 1.65; text-wrap: pretty; }
 
-/* A single outgoing edge. The following section starts at the same solid colour. */
-[data-ng-join="curve"] { position: relative; overflow: clip; }
-[data-ng-join="curve"]::after {
+/* Match each outgoing edge to the surface of the following section. */
+[data-ng-join] { position: relative; overflow: clip; }
+[data-ng-join]::after {
   content: "";
   position: absolute;
   inset-inline: 0;
   bottom: -1px;
-  height: var(--contour);
-  background: var(--ng-next-surface, var(--color-porcelain));
-  clip-path: ellipse(56% 100% at 50% 100%);
   pointer-events: none;
 }
-[aria-labelledby="moment"] { --ng-next-surface: var(--color-sand-100); }
+[data-ng-join="curve"]::after {
+  height: var(--contour);
+  background: var(--color-porcelain);
+  clip-path: ellipse(56% 100% at 50% 100%);
+}
 
 [data-ng-cleanser] {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
   align-items: center;
@@ -43,33 +47,44 @@
   max-block-size: 45rem;
   object-fit: contain;
 }
-[data-ng-cleanser-copy] { min-width: 0; padding: 2rem var(--gutter); }
+[data-ng-cleanser-copy] { min-width: 0; padding: clamp(1.25rem, 2vw, 2rem) var(--gutter); }
 
 @media (min-width: 768px) {
-  [aria-labelledby="moment"] {
-    --ng-next-surface: var(--cleanser-surface), var(--color-sand-100);
-  }
-  [aria-labelledby="moment"] img {
-    mask-image: linear-gradient(90deg, black 80%, transparent);
+  [data-ng-join="fade"]::after {
+    height: min(9vw, 18%);
+    background: var(--cleanser-surface), var(--color-sand-100);
+    -webkit-mask-image: linear-gradient(var(--porcelain-edge));
+    mask-image: linear-gradient(var(--porcelain-edge));
   }
   [data-ng-cleanser] {
-    min-height: clamp(30rem, 43vw, 45rem);
+    min-height: min(41vw, 52rem);
     background-image: var(--cleanser-surface), linear-gradient(180deg, transparent, var(--color-porcelain));
   }
   [data-ng-cleanser-photo] {
+    position: relative;
     align-self: stretch;
-    display: flex;
-    align-items: end;
-    justify-content: end;
+    --photo-mask: linear-gradient(90deg, #000 64%, rgb(0 0 0 / .95) 71%,
+      rgb(0 0 0 / .62) 80%, rgb(0 0 0 / .16) 90%, transparent 99%);
   }
   [data-ng-cleanser-photo] img {
-    max-width: 67.5rem;
-    mask-image: linear-gradient(90deg, black 70%, transparent), linear-gradient(transparent, black 3.5%);
-    mask-composite: intersect;
+    position: absolute;
+    bottom: 0;
+    block-size: 100%;
+    max-block-size: 47vw;
+    object-fit: cover;
+    object-position: 39% 5%;
+    -webkit-mask-image: linear-gradient(transparent, #000 5%);
+    mask-image: linear-gradient(transparent, #000 5%);
+  }
+  [data-ng-cleanser]::after {
+    height: clamp(4rem, 8vw, 9rem);
+    max-width: 69%;
+    -webkit-mask-image: linear-gradient(90deg, #000 79%, transparent);
+    mask-image: linear-gradient(90deg, #000 79%, transparent);
   }
 }
 @media (max-width: 767px) {
-  [aria-labelledby="moment"], [aria-labelledby="spf"], [aria-labelledby="ha"] {
+  .ritual-editorial, .spf-editorial, .serum-editorial {
     padding-top: var(--gutter);
   }
   [data-ng-cleanser] { grid-template-columns: minmax(0, 1fr); padding-top: var(--gutter); }

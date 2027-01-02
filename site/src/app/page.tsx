@@ -74,10 +74,10 @@ function Hero() {
         sizes="100vw"
         preload
         fetchPriority="high"
-        className="photo-tone fade-b block aspect-[4/3] w-full object-cover object-[68%_48%] md:absolute md:inset-0 md:-z-10 md:aspect-auto md:h-full md:object-[56%_46%] md:[mask-image:none]"
+        className="photo-tone hero-photo block aspect-[4/3] w-full object-cover object-[68%_48%] md:absolute md:inset-0 md:-z-10 md:aspect-auto md:h-full md:object-[56%_46%]"
       />
       <div className="container-x relative pb-[calc(var(--contour)+3rem)] pt-2 text-center md:flex md:min-h-[clamp(34rem,48vw,46rem)] md:flex-col md:justify-center md:pb-24 md:pl-[max(var(--gutter),8.5vw)] md:pt-10 md:text-left">
-        <span aria-hidden className="pointer-events-none absolute -inset-x-[14%] -bottom-[15%] -top-[24%] -z-10 bg-[radial-gradient(at_44%_50%,rgb(229_244_220/0.667)_0%,rgb(229_244_220/0.333)_49%,transparent_75%)] md:inset-y-[-15%] md:left-[-2%] md:right-auto md:w-[50rem]" />
+        <span aria-hidden className="hero-wash pointer-events-none absolute -inset-x-[14%] -bottom-[15%] -top-[24%] -z-10 bg-[radial-gradient(at_44%_50%,rgb(229_244_220/0.667)_0%,rgb(229_244_220/0.333)_49%,transparent_75%)] md:inset-y-[-15%] md:left-[-2%] md:right-auto md:w-[min(70%,50rem)]" />
         <Kicker>Vivanté skincare · South Africa</Kicker>
         <h1 className="display mt-3 text-[clamp(2.3rem,10.4vw,2.75rem)] leading-[1] md:mt-5 md:max-w-[34rem] md:text-[clamp(4rem,7.6vw,7.4rem)] md:leading-[0.93]">
           Skincare <br className="hidden md:block" />
@@ -211,14 +211,14 @@ function PackObject({
 
 function MirrorRitual() {
   return (
-    <section aria-labelledby="moment" data-ng-join="curve" className="isolate z-0 bg-[#efe5d2] md:min-h-[clamp(30rem,42vw,40rem)]">
+    <section aria-labelledby="moment" data-ng-join="fade" className="ritual-editorial isolate z-0 md:min-h-[clamp(30rem,42vw,40rem)]">
       <Image
         src="/studio/human/mirror-ritual.webp"
         alt="A woman with her eyes closed and a quiet smile, her skin soft and glowing"
         width={2000}
         height={3000}
         sizes="auto, (min-width: 768px) 56vw, 92vw"
-        className="mobile-photo-panel block aspect-[1/1] w-full object-cover object-[50%_25%] md:absolute md:inset-y-0 md:left-0 md:-z-20 md:aspect-auto md:h-full md:w-[56%] md:object-[50%_23%]"
+        className="mobile-photo-panel editorial-photo block aspect-[1/1] w-full object-cover object-[50%_25%] md:absolute md:inset-y-0 md:left-0 md:-z-20 md:aspect-auto md:h-full md:w-[56%] md:object-[50%_23%] 2xl:object-[50%_28%]"
       />
       <div className="container-x relative py-7 pb-[calc(var(--contour)+2.25rem)] md:ml-[55%] md:flex md:min-h-[inherit] md:w-[37.5rem] md:max-w-[45%] md:flex-col md:justify-center md:px-6 md:py-16">
         <Kicker>Your daily ritual</Kicker>
@@ -235,7 +235,7 @@ function MirrorRitual() {
 function CleanseRitual() {
   return (
     <section aria-labelledby="cleanse" data-ng-cleanser>
-      <div data-ng-cleanser-photo>
+      <div data-ng-cleanser-photo className="editorial-photo">
         <Image
           src="/studio/human/fresh-start.webp"
           alt="Profiles of a young woman and an older woman with clear, calm skin, looking the same way"
@@ -252,7 +252,7 @@ function CleanseRitual() {
           <Link data-ng-action href="/vivante-cleansers" className="btn btn-primary">
             Compare cleansers <ArrowIcon width={18} height={18} />
           </Link>
-          <PackObject product={CLEANSER} className="aspect-[216/245] w-36 self-center md:w-[clamp(8rem,13vw,12rem)] md:self-start" sizes="(min-width: 768px) 13vw, 144px" />
+          <PackObject product={CLEANSER} className="aspect-[216/245] w-36 self-center md:w-[clamp(5.5rem,12vw,12rem)] md:self-start" sizes="(min-width: 768px) min(12vw, 192px), 144px" />
         </div>
       </div>
     </section>
@@ -285,7 +285,7 @@ function RangeSlide({ slug, products }: { slug: string; products: string[] }) {
 function Sunlight() {
   return (
     <section aria-labelledby="spf" className="spf-editorial relative z-[1] overflow-x-clip md:grid md:min-h-[clamp(25rem,39vw,38rem)] md:grid-cols-[51%_1fr]">
-      <div className="mobile-photo-panel relative aspect-[1.2] md:aspect-auto overflow-hidden md:mx-0 md:w-auto md:rounded-none md:h-auto">
+      <div className="mobile-photo-panel editorial-photo relative aspect-[1.2] md:aspect-auto overflow-hidden md:mx-0 md:w-auto md:rounded-none md:h-auto">
         <Image src="/studio/human/sunshine.webp" alt="A smiling woman with glowing skin against a bright pink background" fill sizes="(min-width: 768px) 52vw, 100vw" className="photo-tone object-cover object-[48%_0%]" />
       </div>
       <div className="container-x flex items-center gap-3 py-5 pb-[calc(var(--contour)+1.5rem)] max-[380px]:flex-col max-[380px]:items-center max-[380px]:gap-3 md:gap-3 md:px-[clamp(1.5rem,3vw,3.5rem)] md:py-14">
@@ -309,7 +309,7 @@ function SerumEditorial() {
   return (
     <section
       aria-labelledby="ha"
-      className="relative overflow-x-clip bg-[linear-gradient(#4b6067_0%,#7b9195_33%,#cfdcdd_49%,#dee5e4_62%)] pb-[var(--contour)] md:grid md:min-h-[clamp(24rem,37vw,36rem)] md:grid-cols-[50%_50%] md:bg-[linear-gradient(90deg,#4b6067_0%,#5c7178_18%,#748a90_32%,#92a7aa_41%,#b1c1c3_49%,#cbd7d7_57%,#dee5e4_68%,#dee5e4_100%)]"
+      className="serum-editorial relative overflow-x-clip pb-[var(--contour)] md:grid md:min-h-[clamp(24rem,37vw,36rem)] md:grid-cols-[50%_50%]"
     >
       <Image
         src="/studio/human/evening.webp"
@@ -317,7 +317,7 @@ function SerumEditorial() {
         width={2048}
         height={1366}
         sizes="(min-width: 768px) 62vw, 100vw"
-        className="mobile-photo-panel serum-editorial-photo photo-tone fade-b-long md-fade-r-long block aspect-[1.2] md:aspect-auto w-full object-cover object-[50%_0%] md:absolute md:inset-y-0 md:left-0 md:h-full md:w-[61.8%]"
+        className="mobile-photo-panel editorial-photo photo-tone block aspect-[1.2] md:aspect-auto w-full object-cover object-[50%_0%] md:absolute md:inset-y-0 md:left-0 md:h-full md:w-[61.8%]"
       />
       <div className="container-x relative flex items-end justify-between gap-4 pt-2 max-[389px]:flex-col max-[389px]:items-center max-[389px]:gap-3 md:col-start-2 md:items-center md:gap-2 md:px-[clamp(1.5rem,3vw,4.5rem)] md:py-16">
         <div className="max-[389px]:w-full">

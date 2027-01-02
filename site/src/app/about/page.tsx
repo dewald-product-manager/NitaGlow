@@ -15,8 +15,8 @@ export default function AboutPage() {
   return (
     <>
       {/* The face behind Nita Glow */}
-      <section aria-labelledby="story" className="bg-[linear-gradient(125deg,#f8f3e9,#fbf9f5)] pb-[calc(var(--contour)+2rem)] md:grid md:min-h-[clamp(40rem,70vw,64rem)] md:grid-cols-[61.8%_1fr] md:pb-0">
-        <div className="relative aspect-[390/360] md:aspect-auto">
+      <section aria-labelledby="story" className="story-editorial pb-[calc(var(--contour)+2rem)] md:grid md:min-h-[clamp(40rem,70vw,64rem)] md:grid-cols-[61.8%_1fr] md:pb-0">
+        <div className="editorial-photo relative aspect-[390/360] md:aspect-auto">
           <Image
             src="/studio/portraits/owner-story.webp"
             alt="Portrait of the face behind Nita Glow"

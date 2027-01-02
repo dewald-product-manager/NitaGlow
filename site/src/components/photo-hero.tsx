@@ -20,7 +20,6 @@ type Props = {
  * Hero with an editorial photograph. Desktop: the photo fills the section and its
  * quiet left side carries the text. Phones: the text first, then the photo, faded
  * into the same wall tone so there's no box edge. The text stays live HTML.
- * The next section overlaps it with `.contour`, so it pads its own bottom.
  */
 export function PhotoHero({ photo, mobile, mobilePosition = "center", wall, labelledBy, children }: Props) {
   const common = { alt: "", sizes: "100vw", loading: "eager" as const };
@@ -28,7 +27,7 @@ export function PhotoHero({ photo, mobile, mobilePosition = "center", wall, labe
   const phone = getImageProps({ ...common, fetchPriority: "high", ...(mobile ? { src: mobile.src, width: mobile.w, height: mobile.h } : { src: photo.src, width: photo.w, height: photo.h }) }).props;
   const style = { "--wall": wall, "--crop": mobilePosition } as CSSProperties;
   return (
-    <section aria-labelledby={labelledBy} style={style} className="relative isolate overflow-hidden bg-[var(--wall)] pb-[var(--contour)] md:min-h-[clamp(34rem,50vw,46rem)] md:pb-[calc(var(--contour)+3rem)]">
+    <section aria-labelledby={labelledBy} style={style} className="photo-hero relative isolate overflow-hidden bg-[var(--wall)] md:min-h-[clamp(34rem,50vw,46rem)] md:pb-[calc(var(--contour)+3rem)]">
       <div className="container-x relative z-[2] pt-8 md:flex md:min-h-[inherit] md:flex-col md:justify-center md:pb-0 md:pt-12">
         <div className="md:max-w-[min(34rem,46%)]">{children}</div>
       </div>
@@ -37,11 +36,11 @@ export function PhotoHero({ photo, mobile, mobilePosition = "center", wall, labe
         <img
           {...phone}
           alt=""
-          className="size-full object-cover [object-position:var(--crop)] [mask-image:linear-gradient(transparent,#000_22%)] md:object-[72%_35%] md:[mask-image:none]"
+          className="size-full object-cover [object-position:var(--crop)] md:object-[72%_35%]"
         />
       </picture>
       {/* Desktop: the wall tone deepens behind the text, then clears to the photo. */}
-      <span aria-hidden className="absolute inset-0 -z-[1] hidden bg-[linear-gradient(90deg,var(--wall)_0%,color-mix(in_oklab,var(--wall),transparent_15%)_30%,transparent_58%)] md:block" />
+      <span aria-hidden className="photo-hero-wash absolute inset-0 -z-[1] hidden md:block" />
     </section>
   );
 }
