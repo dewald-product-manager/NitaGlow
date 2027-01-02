@@ -42,6 +42,12 @@ One place for Claude, Codex and the owner to hand work over. Both tools read thi
 
 ## Log (newest first)
 
+### 2027-01-02 - Codex - Smoother gradients and portrait fades
+- Worked from `main` at `6d9dd77` on `codex/smoother-photo-fades`. Storefront commit `33f91dc`. No merge or deployment.
+- Kept the desktop Hyaluronic Acid Serum fade as the reference. Extended the pink Tinted SPF background past the portrait and matched its top edge to the range carousel. Softened the other photo edges, section joins and linear and radial gradients on desktop and phones. The product labels, card shapes, photos and interaction timings are unchanged.
+- Verified `npx tsc --noEmit`, `npx eslint src` (zero errors, three existing warnings), `npx next build` (80 pages), `node --test review/motion.test.mjs review/performance.test.mjs` (15 passed) and `git diff --check`.
+- Checked 120 route and width combinations in Chromium from 320 to 1920px and 24 in WebKit from 390 to 1440px. Tested all nine carousel slides, photo masks, image loading, overflow and product label clearance. Checked the bag, Nita and product ingredients on both browsers at 390px and 1440px. The before-and-after preview and screenshots stayed local.
+
 ### 2027-01-02 - Codex - Owner-approved storefront merge into main
 - Fast-forwarded `main` from `9a2b070` with `codex/storefront-performance`, including the R7 base, storefront photo transitions, responsive images, smaller fonts and scroll and shopping improvements. No deployment.
 - Verified the branch with `npx tsc --noEmit`, `npx eslint src` (zero errors, three existing warnings), `npx next build` (80 pages), `node --test review/motion.test.mjs review/performance.test.mjs` (15 passed) and `git diff --check`.
