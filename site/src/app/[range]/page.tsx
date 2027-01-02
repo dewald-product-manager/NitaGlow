@@ -49,6 +49,7 @@ export default async function RangePage({ params }: PageProps<"/[range]">) {
   if (!range) notFound();
   const art = RANGE_ART[slug];
   const products = LITE_PRODUCTS.filter((p) => p.range === slug);
+  const searchIndex = Object.fromEntries(products.map(({ slug }) => [slug, SEARCH_INDEX[slug]]));
   const idx = RANGES.indexOf(range);
   const next = RANGES[(idx + 1) % RANGES.length];
   const isVitality = slug === "supplements";
@@ -86,7 +87,7 @@ export default async function RangePage({ params }: PageProps<"/[range]">) {
 
       <div id="products" className="relative z-[3] bg-porcelain pt-3">
         <Suspense fallback={<BrowserFallback products={products} />}>
-          <ShopBrowser products={products} searchIndex={SEARCH_INDEX} heading={`${title} products`} />
+          <ShopBrowser products={products} searchIndex={searchIndex} heading={`${title} products`} />
         </Suspense>
       </div>
 

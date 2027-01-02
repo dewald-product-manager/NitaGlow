@@ -12,7 +12,7 @@ type View = { id: string; label: string; src: string; w: number; h: number; cont
  * and the label up close. Swipe on phones (native scroll-snap), tabs on every
  * screen, and a zoom view where pinch works as it does on any photo.
  */
-export function ProductGallery({ slug, alt, views }: { slug: string; alt: string; views: View[] }) {
+export function ProductGallery({ slug, alt, sizes, views }: { slug: string; alt: string; sizes: string; views: View[] }) {
   const track = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const [zoom, setZoom] = useState(false);
@@ -56,9 +56,9 @@ export function ProductGallery({ slug, alt, views }: { slug: string; alt: string
                   alt={i === 0 ? alt : `${alt}: ${view.label.toLowerCase()} view`}
                   fill
                   preload={i === 0}
-                  fetchPriority={i === 0 ? "high" : undefined}
+                  fetchPriority={i === 0 ? "high" : "low"}
                   quality={75}
-                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  sizes={sizes}
                   className={view.contain ? "object-contain py-[6%]" : "object-cover"}
                 />
               </div>

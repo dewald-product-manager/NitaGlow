@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { cacheLife, cacheTag } from "next/cache";
-import Image, { getImageProps } from "next/image";
+import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import { ProductCard } from "@/components/product-card";
 import { CarouselNav, SnapCarousel, Tabs } from "@/components/snap-tabs";
-import { CategoryHero } from "@/components/category-hero";
+import { CategoryHero, LeafLight } from "@/components/category-hero";
 import { ArrowIcon } from "@/components/icons";
 import { getLiteProduct, type LiteProduct } from "@/lib/catalog-lite";
 import { assetsOf, PORTRAIT_EDGE, PRODUCT_TYPES, RANGE_ART, RANGE_LIGHT, RANGE_PLATE, studioOf, typeHref } from "@/lib/studio";
@@ -64,16 +64,18 @@ function Display({ id, a, b, className = "" }: { id?: string; a: string; b: stri
 }
 
 function Hero() {
-  const {
-    props: { srcSet, ...rest },
-  } = getImageProps({ alt: "", src: "/studio/portraits/owner-screen.webp", width: 3840, height: 1665, sizes: "100vw", quality: 75, fetchPriority: "high" });
   return (
     <section data-ng-join="curve" className="relative isolate overflow-hidden bg-[linear-gradient(175deg,#c8e6d9_34%,#e4f2df_66%,#f4f5e5)] md:bg-[#cce8dd]">
-      <picture>
-        <source srcSet={srcSet} />
-        {/* eslint-disable-next-line jsx-a11y/alt-text */}
-        <img {...rest} className="photo-tone fade-b block aspect-[4/3] w-full object-cover object-[68%_48%] md:absolute md:inset-0 md:-z-10 md:aspect-auto md:h-full md:object-[56%_46%] md:[mask-image:none]" />
-      </picture>
+      <Image
+        src="/studio/portraits/owner-screen.webp"
+        alt=""
+        width={3840}
+        height={1665}
+        sizes="100vw"
+        preload
+        fetchPriority="high"
+        className="photo-tone fade-b block aspect-[4/3] w-full object-cover object-[68%_48%] md:absolute md:inset-0 md:-z-10 md:aspect-auto md:h-full md:object-[56%_46%] md:[mask-image:none]"
+      />
       <div className="container-x relative pb-[calc(var(--contour)+3rem)] pt-2 text-center md:flex md:min-h-[clamp(34rem,48vw,46rem)] md:flex-col md:justify-center md:pb-24 md:pl-[max(var(--gutter),8.5vw)] md:pt-10 md:text-left">
         <span aria-hidden className="pointer-events-none absolute -inset-x-[14%] -bottom-[15%] -top-[24%] -z-10 bg-[radial-gradient(at_44%_50%,rgb(229_244_220/0.667)_0%,rgb(229_244_220/0.333)_49%,transparent_75%)] md:inset-y-[-15%] md:left-[-2%] md:right-auto md:w-[50rem]" />
         <Kicker>Vivanté skincare · South Africa</Kicker>
@@ -215,7 +217,7 @@ function MirrorRitual() {
         alt="A woman with her eyes closed and a quiet smile, her skin soft and glowing"
         width={2000}
         height={3000}
-        sizes="(min-width: 768px) 56vw, 100vw"
+        sizes="auto, (min-width: 768px) 56vw, 92vw"
         className="mobile-photo-panel block aspect-[1/1] w-full object-cover object-[50%_25%] md:absolute md:inset-y-0 md:left-0 md:-z-20 md:aspect-auto md:h-full md:w-[56%] md:object-[50%_23%]"
       />
       <div className="container-x relative py-7 pb-[calc(var(--contour)+2.25rem)] md:ml-[55%] md:flex md:min-h-[inherit] md:w-[37.5rem] md:max-w-[45%] md:flex-col md:justify-center md:px-6 md:py-16">
@@ -239,7 +241,7 @@ function CleanseRitual() {
           alt="Profiles of a young woman and an older woman with clear, calm skin, looking the same way"
           width={3200}
           height={2133}
-          sizes="(min-width: 768px) 60vw, 100vw"
+          sizes="auto, (min-width: 768px) 60vw, 92vw"
         />
       </div>
       <div data-ng-cleanser-copy>
@@ -282,8 +284,8 @@ function RangeSlide({ slug, products }: { slug: string; products: string[] }) {
 
 function Sunlight() {
   return (
-    <section aria-labelledby="spf" className="relative z-[1] overflow-x-clip bg-[linear-gradient(135deg,#f7e0df,#f8f3e9)] md:grid md:min-h-[clamp(25rem,39vw,38rem)] md:grid-cols-[51%_1fr]">
-      <div className="mobile-photo-panel md-fade-r relative aspect-[1.2] md:aspect-auto overflow-hidden md:mx-0 md:w-auto md:rounded-none md:h-auto">
+    <section aria-labelledby="spf" className="spf-editorial relative z-[1] overflow-x-clip md:grid md:min-h-[clamp(25rem,39vw,38rem)] md:grid-cols-[51%_1fr]">
+      <div className="mobile-photo-panel relative aspect-[1.2] md:aspect-auto overflow-hidden md:mx-0 md:w-auto md:rounded-none md:h-auto">
         <Image src="/studio/human/sunshine.webp" alt="A smiling woman with glowing skin against a bright pink background" fill sizes="(min-width: 768px) 52vw, 100vw" className="photo-tone object-cover object-[48%_0%]" />
       </div>
       <div className="container-x flex items-center gap-3 py-5 pb-[calc(var(--contour)+1.5rem)] max-[380px]:flex-col max-[380px]:items-center max-[380px]:gap-3 md:gap-3 md:px-[clamp(1.5rem,3vw,3.5rem)] md:py-14">
@@ -344,7 +346,7 @@ function Founder() {
       data-ng-section="story"
       className="overflow-hidden bg-[linear-gradient(172deg,var(--color-porcelain),#f1e5d1_55%,#f8f3e9_100%)]"
     >
-      <span aria-hidden className="leaf-light leaf-right inset-0 -z-10" />
+      <LeafLight light="right" className="-z-10" />
       <div className="container-x grid items-center gap-8 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] md:gap-[clamp(2.5rem,6vw,6rem)] lg:max-w-[76rem]">
         <figure data-ng-reveal className="relative mx-auto w-[min(78%,19rem)] md:mx-0 md:ml-auto md:w-[min(100%,23rem)]">
           <span className="niche-a relative block aspect-[4/5] overflow-hidden bg-[#efe4d3] shadow-[0_2rem_3rem_-1.75rem_rgb(92_58_30/0.35)]">

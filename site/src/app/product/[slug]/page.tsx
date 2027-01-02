@@ -23,6 +23,10 @@ import { goodFor, pricePer10ml, rampFor, stepUpNote } from "@/lib/product-guidan
 import { SHIPPING, SITE, VITALITY_DISCLAIMER } from "@/data/site";
 import { ACTIVES } from "@/data/actives";
 
+// The gallery is full bleed on phones. At desktop widths it shares an 88rem
+// container with the product details, two gutters and a 4rem column gap.
+const GALLERY_SIZES = "(min-width: 1408px) 624px, (min-width: 1024px) calc(50vw - 4rem), 100vw";
+
 export function generateStaticParams() {
   return PRODUCTS.map((p) => ({ slug: p.slug }));
 }
@@ -142,7 +146,9 @@ export default async function ProductPage({ params }: PageProps<"/product/[slug]
                   alt={p.imageAlt}
                   width={960}
                   height={1120}
-                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  sizes={GALLERY_SIZES}
+                  loading="eager"
+                  fetchPriority="high"
                   className="aspect-[6/7] w-full bg-mist max-lg:-mx-[var(--gutter)] max-lg:w-screen max-lg:max-w-none lg:rounded-[2rem_2rem_0.875rem_0.875rem]"
                 />
                 <div className="mx-auto mt-3 h-12 w-2/3 rounded bg-mist" />
@@ -150,6 +156,7 @@ export default async function ProductPage({ params }: PageProps<"/product/[slug]
             }>
               <ProductGallery
                 slug={p.slug}
+                sizes={GALLERY_SIZES}
                 alt={p.imageAlt}
                 views={[
                   { id: "scene", label: "Editorial", src: art.scene, w: 960, h: 1120 },

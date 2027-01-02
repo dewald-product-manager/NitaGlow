@@ -10,6 +10,7 @@ import { AddToCartButton } from "./add-to-cart";
 import { QuickLookButton, SaveButton } from "./product-actions";
 
 const NICHES = ["", "niche-left", "niche-right"] as const;
+const CARD_SIZES = "(min-width: 1408px) 312px, (min-width: 1280px) 22vw, (min-width: 768px) 30vw, 46vw";
 
 /**
  * Studio tile: the grounded pack shot in its range's colour niche.
@@ -45,7 +46,7 @@ export function ProductCard({
               alt=""
               fill
               preload={preload}
-              sizes="(min-width: 1280px) 22vw, (min-width: 768px) 30vw, 46vw"
+              sizes={preload ? CARD_SIZES : `auto, ${CARD_SIZES}`}
               className="object-cover"
             />
           </ViewTransition>

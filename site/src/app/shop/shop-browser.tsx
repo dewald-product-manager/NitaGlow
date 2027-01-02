@@ -185,7 +185,7 @@ export function ShopBrowser({
           <ul className="grid grid-cols-2 gap-x-3 gap-y-9 pt-6 sm:gap-x-5 md:grid-cols-3 xl:grid-cols-4">
             {cards.map(({ p, shades }, i) => (
               <li key={p.slug} className="min-w-0">
-                <ProductCard product={p} index={i} preload={i === 0} shades={shades} title={shades ? "Tinted SPF 50" : undefined} />
+                <ProductCard product={p} index={i} shades={shades} title={shades ? "Tinted SPF 50" : undefined} />
               </li>
             ))}
           </ul>

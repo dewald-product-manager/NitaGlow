@@ -64,22 +64,19 @@
 .niche-b { -webkit-mask-image: var(--niche-b); mask-image: var(--niche-b); }
 .niche-c { -webkit-mask-image: var(--niche-c); mask-image: var(--niche-c); }
 
-/* Sunlight through leaves: a soft, generated olive-sprig shadow, multiplied onto the field. */
 /* Photographic leaf light: muted, behind figures and packs, fading out downwards. */
 .leaf-light {
-  --leaf-img: url("/studio/texture/leaf-light-crown.webp");
-  --leaf-pos: 50% 0%;
-  position: absolute;
   pointer-events: none;
-  background: var(--leaf-img) var(--leaf-pos) / cover no-repeat;
+  object-fit: cover;
+  object-position: center top;
   filter: saturate(0.3);
   mix-blend-mode: multiply;
   opacity: 0.22;
   -webkit-mask-image: linear-gradient(180deg, #000, rgb(0 0 0 / 0.6) 23%, transparent 54%);
   mask-image: linear-gradient(180deg, #000, rgb(0 0 0 / 0.6) 23%, transparent 54%);
 }
-.leaf-left { --leaf-img: url("/studio/texture/leaf-light-left.webp"); --leaf-pos: 0% 0%; }
-.leaf-right { --leaf-img: url("/studio/texture/leaf-light-right.webp"); --leaf-pos: 100% 0%; }
+.leaf-left { object-position: left top; }
+.leaf-right { object-position: right top; }
 @media (min-width: 768px) {
   .leaf-light {
     opacity: 0.36;
@@ -103,10 +100,31 @@
   mask-image: linear-gradient(#000 0%, #000 73%, rgb(0 0 0 / 0.933) 80%, rgb(0 0 0 / 0.733) 87%, rgb(0 0 0 / 0.333) 94%, transparent 100%);
 }
 .feather { -webkit-mask-image: var(--feather-portrait-m); mask-image: var(--feather-portrait-m); -webkit-mask-composite: source-in; mask-composite: intersect; }
+
+/* Tinted SPF stacks on phones. Fade toward the copy and ease out before the photo edge. */
+.spf-editorial {
+  --spf-surface: linear-gradient(135deg, #f7e0df, #f8f3e9);
+  --spf-fade: linear-gradient(
+    #000 67%, rgb(0 0 0 / .96) 73%, rgb(0 0 0 / .8) 80%, rgb(0 0 0 / .5) 86%,
+    rgb(0 0 0 / .17) 93%, rgb(0 0 0 / .03) 97%, transparent
+  );
+  background: var(--spf-surface);
+}
+.spf-editorial .mobile-photo-panel {
+  -webkit-mask-image: var(--spf-fade);
+  mask-image: var(--spf-fade);
+}
 @media (min-width: 768px) {
-  .md-fade-r {
-    -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 74%, rgb(0 0 0 / 0.933) 80%, rgb(0 0 0 / 0.733) 86%, rgb(0 0 0 / 0.467) 92%, rgb(0 0 0 / 0.2) 97%, transparent);
-    mask-image: linear-gradient(90deg, #000 0%, #000 74%, rgb(0 0 0 / 0.933) 80%, rgb(0 0 0 / 0.733) 86%, rgb(0 0 0 / 0.467) 92%, rgb(0 0 0 / 0.2) 97%, transparent);
+  .spf-editorial {
+    /* Continue the pink beyond the image's grid column so the blend has no vertical seam. */
+    background:
+      radial-gradient(ellipse 68% 180% at 0 23%, #ff8fab 52%, #ffb5c4 63%,
+        rgb(250 208 213 / .92) 74%, rgb(249 217 218 / .42) 86%, transparent),
+      var(--spf-surface);
+    --spf-fade: radial-gradient(
+      ellipse 100% 200% at 0 44%, #000 63%, rgb(0 0 0 / .96) 71%, rgb(0 0 0 / .82) 77%,
+      rgb(0 0 0 / .59) 83%, rgb(0 0 0 / .34) 88%, rgb(0 0 0 / .13) 93%, rgb(0 0 0 / .025) 97%, transparent
+    );
   }
   .md-fade-r-long {
     -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 61%, rgb(0 0 0 / 0.933) 67%, rgb(0 0 0 / 0.8) 73%, rgb(0 0 0 / 0.6) 81%, rgb(0 0 0 / 0.333) 88%, rgb(0 0 0 / 0.133) 95%, transparent 100%);

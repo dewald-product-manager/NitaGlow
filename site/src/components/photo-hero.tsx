@@ -23,7 +23,7 @@ type Props = {
  * The next section overlaps it with `.contour`, so it pads its own bottom.
  */
 export function PhotoHero({ photo, mobile, mobilePosition = "center", wall, labelledBy, children }: Props) {
-  const common = { alt: "", sizes: "100vw" };
+  const common = { alt: "", sizes: "100vw", loading: "eager" as const };
   const desktop = getImageProps({ ...common, src: photo.src, width: photo.w, height: photo.h }).props;
   const phone = getImageProps({ ...common, fetchPriority: "high", ...(mobile ? { src: mobile.src, width: mobile.w, height: mobile.h } : { src: photo.src, width: photo.w, height: photo.h }) }).props;
   const style = { "--wall": wall, "--crop": mobilePosition } as CSSProperties;
