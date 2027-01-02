@@ -42,6 +42,13 @@ One place for Claude, Codex and the owner to hand work over. Both tools read thi
 
 ## Log (newest first)
 
+### 2027-01-02 - Codex - Storefront loading and Tinted SPF transition
+- Pushed `7fb2faf` on `codex/storefront-performance` based on R7 (`2b292f5`) after pulling main. No merge or deployment. The running revision is unchanged.
+- The homepage now preloads the responsive hero. Smaller leaf shadows load lazily below the fold. Shop and range pages prioritize the portrait, keep the initial grid in the HTML and avoid serializing every card twice. Each range sends only its own search entries. Product images and the gallery request sizes closer to their rendered dimensions.
+- Blended the pink Tinted SPF portrait into the cream background with a wider feather and a soft pink gradient that continues across the column edge. The photo fades downward on phones. Reviewed the section at 320, 390, 768, 1024, 1440 and 1920px.
+- Compared local production builds in Chromium at 390px, DPR 3, with a fresh browser context, 3 Mbps download, 100ms latency and 4× CPU slowdown. Median Largest Contentful Paint over three runs fell from 2.52s to 1.87s on home, 2.14s to 1.31s on shop and 2.08s to 1.18s on Precision. Homepage First Contentful Paint rose from 1.35s to 1.40s. In a separate unthrottled 390px check, initial homepage WebP transfers fell from 590 KB to 355 KB. These are local measurements.
+- Ran `npm run images`, `npx tsc --noEmit`, `npx eslint src` (0 errors, three existing warnings), `npx next build` (80 pages), `node --test review/motion.test.mjs review/performance.test.mjs` (13/13) and `git diff --check`. Checked 1,704 distinct generated image paths across 56 pages. Chromium and WebKit checks at 390px and 1440px covered all nine carousel ranges, shade navigation, filters, sorting, range search, gallery views, zoom, shipping and returns. WebKit ignores the existing interactive-widget viewport option. Desktop WebKit passed after letting prefetches finish between navigations.
+
 ### 2027-01-02 - Codex - R7 storefront refinement
 - Pushed `c643abb` on `codex/refinement-r7` from `9a2b070`. The branch contains the storefront changes and seven motion tests. No merge to main. The ZIP, preview assets, screenshots, customer data and credentials stay out of Git.
 - Kept the approved imagery and catalogue. Empty Trending now takes no space. Confirmed items still use the server-side ranking. The shop explains shade variants and counts grouped listings dynamically. Range and product content render directly in the initial HTML.
