@@ -35,12 +35,16 @@ One place for Claude, Codex and the owner to hand work over. Both tools read thi
 
 ## State of the site (update when it changes)
 
-- Cloud Run serves R7 from `codex/refinement-r7` commit `c643abb` at revision `nitaglow-00025-5np` (Ready, 100% traffic). Main remains at `9a2b070`. A deployment from main would revert R7 until it is merged.
+- Main includes R7, the photo transitions and the storefront performance changes through `4a91d45`. The last recorded Cloud Run deployment is R7 commit `c643abb` at revision `nitaglow-00025-5np`.
 - Stack: Next.js 16 (cacheComponents, standalone), React 19, Tailwind v4. Do not export `revalidate` from a page: it is rejected under cacheComponents. Use `"use cache"` with `cacheLife`, and wrap uncached data in `<Suspense>`.
 - Known lint before this pass: 3 warnings (unused `FAQS` import in `api/nita/route.ts`, unnecessary `learningRevision` dependency, unused `_score` in `nita-suggest.ts`); no errors after the pickup search fix.
 - Open before launch: Vivanté to confirm the plant-per-product table (`docs/ASSET-PROMPTS.md`); POPIA cross-border notice before Qwen or Kimi is switched on; a database for orders and Nita insights (Cloud Run resets files on deploy); PayJustNow, Pudo and Pargo keys; founder portrait likeness approval.
 
 ## Log (newest first)
+
+### 2027-01-02 - Codex - Owner-approved storefront merge into main
+- Fast-forwarded `main` from `9a2b070` with `codex/storefront-performance`, including the R7 base, storefront photo transitions, responsive images, smaller fonts and scroll and shopping improvements. No deployment.
+- Verified the branch with `npx tsc --noEmit`, `npx eslint src` (zero errors, three existing warnings), `npx next build` (80 pages), `node --test review/motion.test.mjs review/performance.test.mjs` (15 passed) and `git diff --check`.
 
 ### 2027-01-02 - Codex - Storefront loading, shopping controls and scrolling
 - Pushed `4a91d45` on `codex/storefront-performance` after pulling main. No merge or deployment.
