@@ -42,6 +42,14 @@ One place for Claude, Codex and the owner to hand work over. Both tools read thi
 
 ## Log (newest first)
 
+### 2027-01-02 - Codex - Storefront loading, shopping controls and scrolling
+- Pushed `4a91d45` on `codex/storefront-performance` after pulling main. No merge or deployment.
+- Reduced the four preloaded fonts from 97,068 to 54,136 bytes, with the original character sets available on demand. The checked-in subsets can be regenerated with `python scripts/subset-fonts.py` in `site/`. The normal build still uses Node only. The image generator and loader share versioned portrait paths. Product routes warm on hover, focus or touch.
+- Removed live backdrop blur on sticky bars, bounded the assistant's hit testing, and replaced per-frame purchase and routine measurements with an intersection observer. Grid hearts and add buttons no longer subscribe to unrelated list and cart changes.
+- Compared local production builds against `4da89f9` using three paired cold Chromium runs per route. Median Largest Contentful Paint on a 390px screen at DPR 3, 3 Mbps, 100ms latency and 4× CPU slowdown fell from 1384 to 1024ms on home, 900 to 844ms on Shop, 960 to 864ms on Precision and 880 to 748ms on the hyaluronic acid serum page. At 1440px, 10 Mbps and 45ms latency, the same comparisons were 568 to 436ms, 384 to 336ms, 396 to 364ms and 356 to 320ms.
+- Over 96 scripted scroll frames at 390px, DPR 2 and 4× CPU slowdown, median JavaScript time fell by 49% on home and Shop and 79% on the serum page. The 95th percentile frame interval held at 33ms on home and Shop and improved from 33 to 17ms on the serum page. Synthetic save clicks reached the next animation frame in 37.5ms vs 46.5ms. Quick add and filter timing changed little. Live performance may vary.
+- Ran `npx tsc --noEmit`, `npx eslint src` (zero errors, three existing warnings), `npm run images`, `npx next build`, `npm run build` (80 pages), `node --test review/motion.test.mjs review/performance.test.mjs` (15 passed, 1,737 distinct image paths) and `git diff --check`. Chromium checked 66 storefront routes at 390px and 1440px. Chromium and WebKit covered the carousel, filters, sort, range search, product links, saved items, cart, quantity, mobile dock, gallery, zoom, assistant launcher and font fallback. Tablet checks ran at 768px in Chromium.
+
 ### 2027-01-02 - Codex - Storefront photo transitions
 - Pushed `271467b` on `codex/storefront-performance` after pulling main. No merge or deployment.
 - Smoothed the portrait edges and colour changes on home, Shop, the ten ranges, About, Shipping and Returns. Shared CSS fades follow the copy on wide screens and the stacked layout on phones. The homepage ritual and cleanser photos now meet on the same background. Framed images and product details retain their sharp edges.
