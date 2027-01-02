@@ -3,9 +3,9 @@
   --ng-space-compact: clamp(2.25rem, 4.1vw, 4.75rem);
   --ng-space-standard: clamp(3rem, 5.5vw, 6.25rem);
   --ng-space-story: clamp(3.5rem, 6.2vw, 7rem);
-  --cleanser-surface: linear-gradient(90deg, #b6babf, #bdc1c6 29%, #b9bdc3 38%,
-    rgb(181 185 191 / .97) 43%, rgb(182 186 192 / .8) 48%,
-    rgb(190 194 201 / .41) 54%, rgb(195 201 205 / .09) 60%, transparent 66%);
+  --cleanser-surface: linear-gradient(90deg, #b6babf, #bdc1c6 28%, #b9bdc3 35%,
+    rgb(181 185 191 / .9) 41%, rgb(182 186 192 / .67) 48%,
+    rgb(190 194 201 / .33) 56%, rgb(195 201 205 / .08) 64%, transparent 72%);
   --ng-sticky-bottom: calc(var(--ng-tab-height, 0px) + var(--ng-dock-height, 0px));
 }
 
@@ -37,7 +37,8 @@
   grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
   align-items: center;
   background: var(--color-sand-100);
-  background-image: linear-gradient(180deg, transparent, var(--color-sand-50) 65%, var(--color-porcelain));
+  background-image: linear-gradient(var(--color-sand-100), #f1e8d7 20%, var(--color-sand-50) 65%,
+    #faf8f3 88%, var(--color-porcelain));
 }
 [data-ng-cleanser-photo] { min-inline-size: 0; }
 [data-ng-cleanser-photo] img {
@@ -51,20 +52,20 @@
 
 @media (min-width: 768px) {
   [data-ng-join="fade"]::after {
-    height: min(9vw, 18%);
+    height: min(12vw, 20%);
     background: var(--cleanser-surface), var(--color-sand-100);
-    -webkit-mask-image: linear-gradient(var(--porcelain-edge));
-    mask-image: linear-gradient(var(--porcelain-edge));
+    -webkit-mask-image: linear-gradient(transparent, var(--fade-in-stops), #000 98%);
+    mask-image: linear-gradient(transparent, var(--fade-in-stops), #000 98%);
   }
   [data-ng-cleanser] {
     min-height: min(41vw, 52rem);
-    background-image: var(--cleanser-surface), linear-gradient(180deg, transparent, var(--color-porcelain));
+    background-image: var(--cleanser-surface), linear-gradient(var(--color-sand-100),
+      #f1e8d7 20%, #f9f6f0 80%, var(--color-porcelain));
   }
   [data-ng-cleanser-photo] {
     position: relative;
     align-self: stretch;
-    --photo-mask: linear-gradient(90deg, #000 64%, rgb(0 0 0 / .95) 71%,
-      rgb(0 0 0 / .62) 80%, rgb(0 0 0 / .16) 90%, transparent 99%);
+    --photo-mask: linear-gradient(90deg, #000 61%, var(--fade-out-stops), transparent);
   }
   [data-ng-cleanser-photo] img {
     position: absolute;
@@ -73,17 +74,14 @@
     max-block-size: 47vw;
     object-fit: cover;
     object-position: 39% 5%;
-    -webkit-mask-image: linear-gradient(transparent, #000 5%);
-    mask-image: linear-gradient(transparent, #000 5%);
+    -webkit-mask-image: linear-gradient(transparent, var(--fade-in-stops), #000 9%);
+    mask-image: linear-gradient(transparent, var(--fade-in-stops), #000 9%);
   }
-  [data-ng-cleanser]::after {
-    height: clamp(4rem, 8vw, 9rem);
-    max-width: 69%;
-    -webkit-mask-image: linear-gradient(90deg, #000 79%, transparent);
-    mask-image: linear-gradient(90deg, #000 79%, transparent);
-  }
+  /* Blend the full backdrop while keeping the pack and copy above it. */
+  [data-ng-cleanser]::after { height: clamp(5rem, 10vw, 10rem); }
+  [data-ng-cleanser-copy] { z-index: 2; }
 }
-@media (max-width: 767px) {
+@media (width < 768px) {
   .ritual-editorial, .spf-editorial, .serum-editorial {
     padding-top: var(--gutter);
   }

@@ -69,44 +69,80 @@
   filter: saturate(0.3);
   mix-blend-mode: multiply;
   opacity: 0.22;
-  -webkit-mask-image: linear-gradient(180deg, #000, rgb(0 0 0 / 0.6) 23%, transparent 54%);
-  mask-image: linear-gradient(180deg, #000, rgb(0 0 0 / 0.6) 23%, transparent 54%);
+  --leaf-mask: linear-gradient(#000, var(--fade-out-stops), transparent 62%);
+  -webkit-mask-image: var(--leaf-mask);
+  mask-image: var(--leaf-mask);
 }
 .leaf-left { object-position: left top; }
 .leaf-right { object-position: right top; }
 @media (min-width: 768px) {
   .leaf-light {
     opacity: 0.36;
-    -webkit-mask-image: linear-gradient(180deg, #000, #000 25%, rgb(0 0 0 / 0.6) 56%, transparent 92%);
-    mask-image: linear-gradient(180deg, #000, #000 25%, rgb(0 0 0 / 0.6) 56%, transparent 92%);
+    --leaf-mask: linear-gradient(#000 16%, var(--fade-out-stops), transparent);
   }
 }
 @media (forced-colors: active), print { .leaf-light { display: none; } }
 
-/* Product field: the family colour, lit from the upper right */
-.tile-field { background: radial-gradient(at 76% 13%, var(--surface, #f8f3e9), var(--surface-3, #e4d4b6) 94%); }
+/* Keep the light and dark ends of the same material consistent across pages. */
+.sand-gradient {
+  background: linear-gradient(135deg, var(--color-sand-50), #f7f1e6 22%, #f4ecde 50%, #f0e7d5 78%, var(--color-sand-100));
+}
+.paper-gradient {
+  background: linear-gradient(160deg, var(--color-paper), #fefbf6 22%, #faf5ec 50%, #f6eee2 78%, #f5ecdf);
+}
+.nita-orb, .nita-intro-mark {
+  background: radial-gradient(at 32% 24%, #5a1438, #551234 18%, #490c2b 42%, #3c0622 69%, var(--color-ink) 90%);
+}
+
+.home-hero {
+  background: linear-gradient(175deg, #c8e6d9 22%, #cbe8da 34%, #d7eedd 50%,
+    #e5f2e0 67%, #f0f5e4 86%, #f4f5e5);
+}
+.hero-wash {
+  background: radial-gradient(ellipse 58% 54% at 44% 50%, rgb(229 244 220 / .67),
+    rgb(229 244 220 / .61) 28%, rgb(229 244 220 / .38) 55%,
+    rgb(229 244 220 / .12) 78%, rgb(229 244 220 / .02) 93%, transparent);
+}
+.founder-editorial {
+  background: linear-gradient(var(--color-porcelain), #faf7f1 11%, #f5eddf 34%, #f1e5d1 56%,
+    #f3e9d8 74%, #f7f2e7 92%, var(--color-sand-50));
+}
+.help-editorial {
+  background: linear-gradient(var(--color-sand-50), #f8f4eb 25%, #faf8f3 75%, var(--color-porcelain));
+}
 
 /* Photograph treatments */
 .photo-tone { filter: brightness(1.032) saturate(1.018) contrast(1.008); }
-/* Stacked photos fade down into the copy. The full-width heroes need a
-   shorter fade to keep the subjects clear near the bottom of the crop. */
+/* Smoothstep sampled at tenths. Leave the intermediate stops unpositioned
+   so each crop can set its own start and end without changing the curve. */
 :root {
-  --photo-tail: #000 67%, rgb(0 0 0 / .96) 73%, rgb(0 0 0 / .8) 80%, rgb(0 0 0 / .5) 86%,
-    rgb(0 0 0 / .17) 93%, rgb(0 0 0 / .03) 97%, transparent;
-  --short-tail: #000 81%, rgb(0 0 0 / .93) 85%, rgb(0 0 0 / .68) 89%,
-    rgb(0 0 0 / .28) 94%, rgb(0 0 0 / .055) 97%, transparent;
+  --fade-out-stops: rgb(0 0 0 / .972), rgb(0 0 0 / .896), rgb(0 0 0 / .784),
+    rgb(0 0 0 / .648), rgb(0 0 0 / .5), rgb(0 0 0 / .352), rgb(0 0 0 / .216),
+    rgb(0 0 0 / .104), rgb(0 0 0 / .028);
+  --fade-in-stops: rgb(0 0 0 / .028), rgb(0 0 0 / .104), rgb(0 0 0 / .216),
+    rgb(0 0 0 / .352), rgb(0 0 0 / .5), rgb(0 0 0 / .648), rgb(0 0 0 / .784),
+    rgb(0 0 0 / .896), rgb(0 0 0 / .972);
   --porcelain-edge: transparent, rgb(251 249 245 / .08) 20%, rgb(251 249 245 / .48) 50%,
     rgb(251 249 245 / .91) 81%, var(--color-porcelain) 98%;
 }
+/* On phones the copy sits below the photo. */
 .editorial-photo {
-  -webkit-mask-image: var(--photo-mask, linear-gradient(var(--photo-tail)));
-  mask-image: var(--photo-mask, linear-gradient(var(--photo-tail)));
+  --stacked-mask: linear-gradient(#000 60%, var(--fade-out-stops), transparent);
+  -webkit-mask-image: var(--photo-mask, var(--stacked-mask));
+  mask-image: var(--photo-mask, var(--stacked-mask));
 }
-.story-editorial { background: linear-gradient(135deg, var(--color-sand-100), var(--color-porcelain)); }
-.ritual-editorial { background: linear-gradient(var(--color-porcelain), var(--color-sand-100) 50%); }
-.serum-editorial { background: linear-gradient(var(--color-porcelain), #cbdadc 34%, #dee5e4 64%, var(--color-porcelain)); }
+.story-editorial {
+  background: linear-gradient(var(--color-sand-100), #f1e8d7 24%, #f9f6f0 76%, var(--color-porcelain));
+}
+.ritual-editorial {
+  background: linear-gradient(var(--color-porcelain), #f9f6f0 14%, #f1e8d7 45%, var(--color-sand-100) 60%);
+}
+.serum-editorial {
+  background: linear-gradient(var(--color-porcelain), #e9eeee 11%, #d1dfe0 25%, #cbdadc 35%,
+    #d2dede 50%, #dee5e4 64%, #f4f4ef 88%, var(--color-porcelain));
+}
 .spf-editorial {
-  --spf-surface: linear-gradient(135deg, #f7e0df, #f8f3e9);
+  --spf-surface: linear-gradient(135deg, #f7e0df, #f7e2e0 24%, #f8f1e8 76%, var(--color-sand-50));
   background: var(--spf-surface);
 }
 
@@ -122,30 +158,40 @@
   inset: auto 0 -1px;
   z-index: 1;
   height: clamp(2.4rem, 4vw, 5rem);
-  background: linear-gradient(var(--porcelain-edge));
+}
+.serum-editorial::after { background: linear-gradient(var(--porcelain-edge)); }
+[data-range-hero]::after, .photo-hero::after, .spf-editorial::after,
+[data-ng-cleanser]::after, .spf-editorial::before, .ritual-editorial::before {
+  --join-mask: linear-gradient(var(--join-direction, to bottom), transparent, var(--fade-in-stops), #000 98%);
+  background: var(--color-porcelain);
+  -webkit-mask-image: var(--join-mask);
+  mask-image: var(--join-mask);
 }
 [data-range-hero]::after { z-index: 2; }
-.photo-hero::after { height: clamp(2.25rem, 6vw, 4rem); }
+.photo-hero::after { height: clamp(4rem, 8vw, 7rem); }
 .photo-hero-wash {
-  background: linear-gradient(90deg, var(--wall) 4%,
-    color-mix(in srgb, var(--wall) 96%, transparent) 27%,
-    color-mix(in srgb, var(--wall) 82%, transparent) 39%,
-    color-mix(in srgb, var(--wall) 27%, transparent) 51%, transparent 61%);
+  background: var(--wall);
+  -webkit-mask-image: linear-gradient(90deg, #000 24%, var(--fade-out-stops), transparent 66%);
+  mask-image: linear-gradient(90deg, #000 24%, var(--fade-out-stops), transparent 66%);
 }
 
 @media (min-width: 768px) and (max-width: 1023px) {
+  /* These tighter crops bring the face closer to the right edge. */
+  .spf-editorial, .story-editorial { --portrait-start: 66%; }
   .hero-wash {
-    background: linear-gradient(90deg, rgb(219 243 225 / .88), rgb(219 243 225 / .72) 48%,
-      rgb(219 243 225 / .3) 75%, transparent);
+    background: linear-gradient(90deg, rgb(219 243 225 / .88), rgb(219 243 225 / .82) 34%,
+      rgb(219 243 225 / .65) 56%, rgb(219 243 225 / .28) 76%, rgb(219 243 225 / .05) 92%, transparent);
   }
 }
 @media (min-width: 768px) {
-  /* Continue each photo's edge colours beyond its column. */
-  .story-editorial, .ritual-editorial {
-    --photo-mask: radial-gradient(ellipse 100% 190% at 0 46%, var(--photo-tail));
+  /* Follow the serum portrait's shallow curve. Let the colour keep changing
+     behind the copy after the photograph itself has disappeared. */
+  .story-editorial, .ritual-editorial, .spf-editorial {
+    --photo-mask: radial-gradient(ellipse 100% 200% at 0 48%,
+      #000 var(--portrait-start, 60%), var(--fade-out-stops), transparent);
   }
-  .story-editorial { background: linear-gradient(110deg, #e6dac5 26%, #ede4d5 48%, #f8f4ec 68%, var(--color-porcelain)); }
-  .ritual-editorial { background: linear-gradient(90deg, #e3ecf0 25%, #e2e9e7 37%, #ede5d7 54%, var(--color-sand-100) 64%); }
+  .story-editorial { background: linear-gradient(105deg, #e6dac5 24%, #eae0cf 39%, #f1eadd 54%, #f9f5ee 73%, var(--color-porcelain)); }
+  .ritual-editorial { background: linear-gradient(90deg, #e3ecf0 26%, #e5eaeb 38%, #eae7df 50%, #eee6d5 62%, var(--color-sand-100) 72%); }
   .serum-editorial {
     background: linear-gradient(90deg, #526871, #72888f 28%, #99adb1 40%, #cddada 52%, #dee5e4 64%);
     --photo-mask: radial-gradient(ellipse 96% 200% at 0 48%, #000 58%, rgb(0 0 0 / .92) 68%,
@@ -153,13 +199,9 @@
   }
   .spf-editorial {
     background:
-      radial-gradient(ellipse 68% 180% at 0 23%, #ff8fab 52%, #ffb5c4 63%,
-        rgb(250 208 213 / .92) 74%, rgb(249 217 218 / .42) 86%, transparent),
+      linear-gradient(90deg, #ff7199 24%, #ff85a6 34%, #ff9ab7 41%, #ffbccc 51%,
+        #fdd2d9 57%, rgb(251 220 221 / .68) 62%, rgb(250 224 221 / .22) 69%, transparent 78%),
       var(--spf-surface);
-    --photo-mask: radial-gradient(
-      ellipse 100% 200% at 0 44%, #000 63%, rgb(0 0 0 / .96) 71%, rgb(0 0 0 / .82) 77%,
-      rgb(0 0 0 / .59) 83%, rgb(0 0 0 / .34) 88%, rgb(0 0 0 / .13) 93%, rgb(0 0 0 / .025) 97%, transparent
-    );
   }
   .spf-editorial::before, .serum-editorial::before, .ritual-editorial::before {
     content: "";
@@ -167,38 +209,62 @@
     pointer-events: none;
     inset: -1px 0 auto;
     z-index: 1;
+    height: clamp(3rem, 5vw, 5rem);
+  }
+  .serum-editorial::before {
     height: clamp(1.75rem, 3.5vw, 3.5rem);
     background: linear-gradient(to top, var(--porcelain-edge));
   }
-  .spf-editorial::after { height: clamp(3rem, 6vw, 6rem); }
+  .spf-editorial::before, .ritual-editorial::before { --join-direction: to top; }
+  /* The bottom of every carousel slide meets the same blush at the top of SPF. */
+  [data-ng-stage] [data-range-hero]::after, .spf-editorial::before {
+    background: linear-gradient(90deg, #ffc4d2 16%, #fecad6 28%, #fbdee2 46%,
+      #fbf4f2 65%, var(--color-porcelain) 80%);
+  }
+  .spf-editorial > .container-x { z-index: 2; }
+  .spf-editorial::after { height: clamp(4.5rem, 9vw, 9rem); }
   .serum-editorial::after { height: clamp(4rem, 8vw, 8rem); }
   .md-arc-r { border-radius: 0 38.1966% 38.1966% 0 / 0 50% 50% 0; }
 
   /* The range portraits and the product backdrop blend independently. */
-  [data-range-hero]::after { height: clamp(3.5rem, 6vw, 6rem); }
+  [data-range-hero]::after { height: clamp(4rem, 7.5vw, 7.5rem); }
+  .range-hero {
+    background: linear-gradient(105deg, var(--surface) 12%,
+      color-mix(in oklab, var(--surface) 90%, var(--edge-l)) 21%,
+      color-mix(in oklab, var(--surface) 50%, var(--edge-l)) 30%,
+      color-mix(in oklab, var(--surface) 10%, var(--edge-l)) 40%,
+      var(--edge-l) 48%, var(--edge-r) 55%,
+      color-mix(in oklab, var(--edge-r) 88%, var(--surface-2)) 62%,
+      color-mix(in oklab, var(--edge-r) 45%, var(--surface-2)) 77%,
+      color-mix(in oklab, var(--edge-r) 8%, var(--surface-2)) 92%, var(--surface-2));
+  }
+  .range-aura {
+    background: linear-gradient(90deg, var(--edge-l) 16%, var(--edge-r) 84%);
+    -webkit-mask-image: radial-gradient(closest-side, #000 32%, var(--fade-out-stops), transparent);
+    mask-image: radial-gradient(closest-side, #000 32%, var(--fade-out-stops), transparent);
+  }
   .range-wash {
-    background: linear-gradient(90deg, rgb(255 250 244 / .65), rgb(255 250 244 / .68) 27%,
-      rgb(255 250 244 / .6) 32%, transparent 42%);
+    background: rgb(255 250 244 / .68);
+    -webkit-mask-image: linear-gradient(90deg, #000 23%, var(--fade-out-stops), transparent 46%);
+    mask-image: linear-gradient(90deg, #000 23%, var(--fade-out-stops), transparent 46%);
   }
   .feather {
     /* Exclude partially covered pixels at fractional portrait widths. */
     clip-path: inset(1px 2px 0);
     --range-mask:
-      linear-gradient(90deg, transparent 1%, rgb(0 0 0 / .06) 7%, rgb(0 0 0 / .5) 16%,
-        rgb(0 0 0 / .94) 24%, #000 29%, #000 72%, rgb(0 0 0 / .94) 76%,
-        rgb(0 0 0 / .5) 84%, rgb(0 0 0 / .06) 93%, transparent 99%),
-      linear-gradient(transparent, rgb(0 0 0 / .09) 3%, rgb(0 0 0 / .52) 7%, rgb(0 0 0 / .94) 11%, #000 14%);
+      linear-gradient(90deg, transparent 1%, var(--fade-in-stops), #000 31%, #000 69%, var(--fade-out-stops), transparent 99%),
+      linear-gradient(transparent, var(--fade-in-stops), #000 17%);
   }
   .stage-band::before {
     content: "";
     position: absolute;
     z-index: 1;
     inset: 52% 0 calc(-1 * var(--contour)) -10%;
-    background: linear-gradient(90deg, var(--band-a), var(--band-b) 55%, var(--band-c));
+    background: linear-gradient(90deg, var(--band-a), var(--band-b) 55%,
+      color-mix(in oklab, var(--band-b) 14%, var(--band-c)) 83%, var(--band-c));
     --range-mask:
-      radial-gradient(ellipse 110% 100% at 72% 100%, #000 48%, rgb(0 0 0 / .88) 60%,
-        rgb(0 0 0 / .45) 76%, rgb(0 0 0 / .08) 90%, transparent),
-      linear-gradient(90deg, transparent 6%, rgb(0 0 0 / .12) 18%, #000 51%);
+      radial-gradient(ellipse 110% 100% at 72% 100%, #000 38%, var(--fade-out-stops), transparent),
+      linear-gradient(90deg, transparent 4%, var(--fade-in-stops), #000 60%);
   }
   .feather, .stage-band::before {
     -webkit-mask-image: var(--range-mask);
@@ -225,7 +291,8 @@
   inset: 4% 0 6%;
   z-index: -1;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgb(255 252 244 / 0.95), rgb(255 248 236 / 0.55) 48%, rgb(255 246 232 / 0.18) 72%, transparent);
+  background: radial-gradient(closest-side, rgb(255 252 244 / .95), rgb(255 251 241 / .87) 20%,
+    rgb(255 248 236 / .51) 49%, rgb(255 246 232 / .16) 74%, rgb(255 246 232 / .025) 91%, transparent);
   opacity: 0.55;
   transform: scale(0.94);
   transition: opacity 0.6s var(--ease-settle, ease), transform 0.8s var(--ease-settle, ease);
@@ -256,7 +323,8 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(60% 50% at 50% 42%, rgb(255 251 242 / 0.55), rgb(255 249 238 / 0.18) 55%, transparent 75%);
+  background: radial-gradient(60% 50% at 50% 42%, rgb(255 251 242 / .55), rgb(255 250 240 / .47) 24%,
+    rgb(255 249 238 / .18) 55%, rgb(255 249 238 / .035) 76%, transparent 90%);
   mix-blend-mode: soft-light;
   opacity: 0;
   transition: opacity 0.5s var(--ease-settle, ease);
@@ -277,8 +345,8 @@
 }
 .nita-fab:focus-visible .nita-label { opacity: 1; transform: none; }
 
-/* Phones: use quiet section edges and clear photo cards instead of stacked waves and fades. */
-@media (max-width: 767px) {
+/* Phones: keep the card corners above the fade. */
+@media (width < 768px) {
   /* Keep one quiet Studio Edit curve on phones instead of alternating deep seams. */
   :root {
     --phone-photo-gap: clamp(0.5rem, 2.4vw, 1rem);
@@ -293,17 +361,20 @@
     padding-top: calc(var(--contour) + var(--phone-photo-gap));
   }
   .hero-photo, .feather {
-    -webkit-mask-image: linear-gradient(var(--short-tail));
-    mask-image: linear-gradient(var(--short-tail));
+    -webkit-mask-image: linear-gradient(#000 var(--fade-start, 69%), var(--fade-out-stops), transparent);
+    mask-image: linear-gradient(#000 var(--fade-start, 69%), var(--fade-out-stops), transparent);
   }
+  .hero-photo { --fade-start: 76%; }
   .photo-hero picture {
-    --photo-start: linear-gradient(transparent, rgb(0 0 0 / .04) 3%, rgb(0 0 0 / .24) 7%,
-      rgb(0 0 0 / .7) 13%, rgb(0 0 0 / .95) 18%, #000 23%);
+    --photo-start: linear-gradient(transparent, var(--fade-in-stops), #000 30%);
     -webkit-mask-image: var(--photo-start);
     mask-image: var(--photo-start);
   }
-  .photo-hero::after { height: clamp(1.2rem, 5vw, 2.5rem); }
-  .spf-editorial { background: linear-gradient(var(--color-porcelain), transparent 16%), var(--spf-surface); }
+  .photo-hero::after { height: clamp(2rem, 9vw, 4rem); }
+  .spf-editorial {
+    background: linear-gradient(var(--color-porcelain), rgb(251 249 245 / .8) 6%,
+      rgb(251 249 245 / .17) 16%, transparent 23%), var(--spf-surface);
+  }
   .serum-editorial::after, [data-ng-cleanser]::after { content: none; }
   .feather { overflow: hidden; border-radius: 1.125rem; }
   .niche-a,
@@ -322,7 +393,17 @@
     mask: none;
     border-radius: 1.125rem;
   }
-  .range-wash { background: linear-gradient(180deg, rgb(255 251 244 / 0.38), transparent 48%); }
+  .range-hero {
+    background: linear-gradient(155deg, var(--surface),
+      color-mix(in oklab, var(--surface), var(--surface-2)) 15%,
+      color-mix(in oklab, var(--surface-2) 60%, var(--surface-3)) 39%,
+      color-mix(in oklab, var(--surface-2) 75%, var(--surface-3)) 60%, var(--surface-2) 95%);
+  }
+  .range-wash {
+    background: rgb(255 251 244 / .38);
+    -webkit-mask-image: linear-gradient(#000, var(--fade-out-stops), transparent 54%);
+    mask-image: linear-gradient(#000, var(--fade-out-stops), transparent 54%);
+  }
   .range-aura { display: none; }
   .leaf-light { opacity: 0.1; }
   .stage-band::before {
@@ -330,13 +411,11 @@
     position: absolute;
     z-index: 0;
     inset: 52% 0 0;
-    background: linear-gradient(
-      180deg,
-      transparent 0%,
-      color-mix(in srgb, var(--band-b) 28%, transparent) 18%,
-      color-mix(in srgb, var(--band-b) 76%, var(--band-c)) 58%,
-      var(--band-c) 100%
-    );
+    background: linear-gradient(var(--band-b) 29%,
+      color-mix(in oklab, var(--band-b) 75%, var(--band-c)) 54%,
+      color-mix(in oklab, var(--band-b) 15%, var(--band-c)) 83%, var(--band-c));
+    -webkit-mask-image: linear-gradient(transparent, var(--fade-in-stops), #000 74%);
+    mask-image: linear-gradient(transparent, var(--fade-in-stops), #000 74%);
   }
   .contour > img.photo-tone,
   .mobile-photo-panel {

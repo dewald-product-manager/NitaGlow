@@ -81,7 +81,7 @@ export default function ReturnsPage() {
           </h2>
           <ul className="mt-6 grid gap-3 md:grid-cols-3 md:gap-4">
             {CASES.map((c) => (
-              <li key={c.title} className="rounded-[1.5rem] border border-ink/10 bg-[linear-gradient(160deg,#fffdf9,#f5ecdf)] p-5 shadow-[0_1.25rem_2rem_-1.75rem_rgb(74_32_18/0.4)] md:p-6">
+              <li key={c.title} className="rounded-[1.5rem] border border-ink/10 paper-gradient p-5 shadow-[0_1.25rem_2rem_-1.75rem_rgb(74_32_18/0.4)] md:p-6">
                 <span className="grid size-10 place-items-center rounded-full bg-[#f3e7d6] text-ink">{c.icon}</span>
                 <h3 className="mt-4 font-bold">{c.title}</h3>
                 <p className="mt-1.5 text-sm text-ink-soft">{c.body}</p>
@@ -95,7 +95,7 @@ export default function ReturnsPage() {
           </div>
 
           <div className="mt-14 grid gap-6 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:gap-12">
-            <div className="rounded-[1.75rem] bg-[linear-gradient(135deg,#f8f3e9,#efe5d2)] p-6 md:p-8">
+            <div className="rounded-[1.75rem] sand-gradient p-6 md:p-8">
               <h2 className="display text-2xl">Delivery at a glance</h2>
               <ul className="mt-4 divide-y divide-ink/10">
                 {SHIPPING.methods.map((m) => (

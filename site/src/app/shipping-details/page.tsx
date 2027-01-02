@@ -75,7 +75,7 @@ export default function ShippingDetailsPage() {
           </div>
           <ul className="mt-6 grid gap-3 sm:grid-cols-2 md:gap-4 lg:grid-cols-4">
             {SHIPPING.methods.map((m) => (
-              <li key={m.id} className="flex flex-col rounded-[1.5rem] border border-ink/10 bg-[linear-gradient(160deg,#fffdf9,#f5ecdf)] p-5 shadow-[0_1.25rem_2rem_-1.75rem_rgb(74_32_18/0.4)] md:p-6">
+              <li key={m.id} className="flex flex-col rounded-[1.5rem] border border-ink/10 paper-gradient p-5 shadow-[0_1.25rem_2rem_-1.75rem_rgb(74_32_18/0.4)] md:p-6">
                 <span className="flex items-center justify-between gap-3">
                   <span className="grid size-10 place-items-center rounded-full bg-[#f3e7d6] text-ink">
                     {m.kind === "point" ? <PinIcon width={20} height={20} /> : m.id === "express" ? <ClockIcon width={20} height={20} /> : <TruckIcon width={20} height={20} />}

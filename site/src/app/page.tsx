@@ -65,7 +65,7 @@ function Display({ id, a, b, className = "" }: { id?: string; a: string; b: stri
 
 function Hero() {
   return (
-    <section data-ng-join="curve" className="relative isolate overflow-hidden bg-[linear-gradient(175deg,#c8e6d9_34%,#e4f2df_66%,#f4f5e5)] md:bg-[#cce8dd]">
+    <section data-ng-join="curve" className="relative isolate overflow-hidden home-hero">
       <Image
         src="/studio/portraits/owner-screen.webp"
         alt=""
@@ -77,7 +77,7 @@ function Hero() {
         className="photo-tone hero-photo block aspect-[4/3] w-full object-cover object-[68%_48%] md:absolute md:inset-0 md:-z-10 md:aspect-auto md:h-full md:object-[56%_46%]"
       />
       <div className="container-x relative pb-[calc(var(--contour)+3rem)] pt-2 text-center md:flex md:min-h-[clamp(34rem,48vw,46rem)] md:flex-col md:justify-center md:pb-24 md:pl-[max(var(--gutter),8.5vw)] md:pt-10 md:text-left">
-        <span aria-hidden className="hero-wash pointer-events-none absolute -inset-x-[14%] -bottom-[15%] -top-[24%] -z-10 bg-[radial-gradient(at_44%_50%,rgb(229_244_220/0.667)_0%,rgb(229_244_220/0.333)_49%,transparent_75%)] md:inset-y-[-15%] md:left-[-2%] md:right-auto md:w-[min(70%,50rem)]" />
+        <span aria-hidden className="hero-wash pointer-events-none absolute -inset-x-[14%] -bottom-[15%] -top-[24%] -z-10 md:inset-y-[-15%] md:left-[-2%] md:right-auto md:w-[min(70%,50rem)]" />
         <Kicker>Vivanté skincare · South Africa</Kicker>
         <h1 className="display mt-3 text-[clamp(2.3rem,10.4vw,2.75rem)] leading-[1] md:mt-5 md:max-w-[34rem] md:text-[clamp(4rem,7.6vw,7.4rem)] md:leading-[0.93]">
           Skincare <br className="hidden md:block" />
@@ -344,7 +344,7 @@ function Founder() {
     <section
       aria-labelledby="founder"
       data-ng-section="story"
-      className="overflow-hidden bg-[linear-gradient(172deg,var(--color-porcelain),#f1e5d1_55%,#f8f3e9_100%)]"
+      className="overflow-hidden founder-editorial"
     >
       <LeafLight light="right" className="-z-10" />
       <div className="container-x grid items-center gap-8 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] md:gap-[clamp(2.5rem,6vw,6rem)] lg:max-w-[76rem]">
@@ -434,7 +434,7 @@ export default function Home() {
 
       <Founder />
 
-      <section aria-labelledby="help" className="bg-[linear-gradient(120deg,#f8f3e9,var(--color-porcelain))]">
+      <section aria-labelledby="help" className="help-editorial">
         <div className="container-x flex flex-col gap-6 py-12 md:flex-row md:items-end md:justify-between md:py-[4.5rem]">
           <div>
             <Kicker>Nita Glow · South Africa</Kicker>

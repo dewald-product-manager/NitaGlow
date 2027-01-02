@@ -44,9 +44,9 @@ export default function AboutPage() {
       </section>
 
       {/* Behind Vivanté */}
-      <section aria-labelledby="dr" className="contour seam-618 bg-[linear-gradient(125deg,#fbf9f5,#efe5d2)] pt-[calc(var(--contour)+1.25rem)] md:grid md:grid-cols-[38.2%_1fr] md:items-center md:pt-[calc(var(--contour)+2.75rem)]">
+      <section aria-labelledby="dr" className="contour seam-618 founder-editorial pt-[calc(var(--contour)+1.25rem)] md:grid md:grid-cols-[38.2%_1fr] md:items-center md:pt-[calc(var(--contour)+2.75rem)]">
         <div className="relative mx-auto aspect-square w-full max-w-[34rem] md:order-2 md:mr-[4%] md:aspect-[890/979] md:max-w-[36rem]">
-          <span className="niche-a absolute inset-0 overflow-hidden bg-[radial-gradient(at_70%_15%,#f8f1e4,#e9dcc4_95%)]">
+          <span className="niche-a absolute inset-0 overflow-hidden tile-field">
             <Image src={FOUNDER.image} alt={`Portrait of ${FOUNDER.name}`} fill sizes="(min-width: 768px) 36rem, 100vw" className="object-cover object-[50%_18%]" />
           </span>
         </div>

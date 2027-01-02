@@ -66,7 +66,7 @@ export function CategoryHero({ family, edge, portrait, slug, plate = "neutral", 
     <div
       data-range-hero={slug}
       style={style}
-      className={`fam-${family} relative isolate overflow-hidden [--stage-h:clamp(22rem,37vw,36rem)] [--portrait:min(43vw,calc(var(--stage-h)+var(--contour)))] bg-[var(--surface)] bg-[linear-gradient(155deg,var(--surface)_0%,color-mix(in_oklab,var(--surface-2),var(--surface-3))_33%,var(--surface-2)_88%)] grid grid-rows-[1fr_auto] pb-[var(--contour)] md:grid-cols-[36%_1fr] md:grid-rows-1 md:bg-[linear-gradient(105deg,var(--surface)_0%,var(--surface)_21%,color-mix(in_oklab,var(--surface),var(--edge-l))_32%,var(--edge-l)_45%,var(--edge-r)_58%,color-mix(in_oklab,var(--edge-r),var(--surface-2))_74%,var(--surface-2)_100%)] ${className}`}
+      className={`fam-${family} relative isolate overflow-hidden [--stage-h:clamp(22rem,37vw,36rem)] [--portrait:min(43vw,calc(var(--stage-h)+var(--contour)))] range-hero grid grid-rows-[1fr_auto] pb-[var(--contour)] md:grid-cols-[36%_1fr] md:grid-rows-1 ${className}`}
     >
       <span aria-hidden className="range-wash pointer-events-none absolute inset-0 -z-10 md:z-[1]" />
       <LeafLight light={light} eager={priority} className="-z-[5]" />
@@ -85,7 +85,7 @@ export function CategoryHero({ family, edge, portrait, slug, plate = "neutral", 
         {/* Aura in the portrait’s own edge tones: the feathered photo fades into its own colour, not into a box. */}
         <span
           aria-hidden
-          className="range-aura absolute left-1/2 top-[2%] z-0 aspect-[5/4] w-[min(124%,40rem)] -translate-x-1/2 bg-[linear-gradient(90deg,var(--edge-l),var(--edge-r))] [mask-image:radial-gradient(closest-side,#000_46%,rgb(0_0_0/0.72)_62%,rgb(0_0_0/0.36)_78%,rgb(0_0_0/0.1)_91%,transparent)] md:bottom-[calc(-1*var(--contour))] md:left-[calc(-13%-0.3*var(--portrait))] md:top-auto md:aspect-auto md:h-[calc(1.1*var(--portrait))] md:w-[calc(1.6*var(--portrait))] md:translate-x-0"
+          className="range-aura absolute left-1/2 top-[2%] z-0 aspect-[5/4] w-[min(124%,40rem)] -translate-x-1/2 md:bottom-[calc(-1*var(--contour))] md:left-[calc(-13%-0.3*var(--portrait))] md:top-auto md:aspect-auto md:h-[calc(1.1*var(--portrait))] md:w-[calc(1.6*var(--portrait))] md:translate-x-0"
         />
         <div className="feather relative z-[1] mx-auto aspect-square w-[min(88%,24rem)] bg-[var(--surface-2)] bg-cover md:absolute md:bottom-[calc(-1*var(--contour))] md:left-[22%] md:z-[2] md:w-[var(--portrait)] md:-translate-x-1/2">
           <Image

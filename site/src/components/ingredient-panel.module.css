@@ -10,21 +10,27 @@
   --inside-surface: var(--color-porcelain, #fbf9f5);
   --inside-wash: rgba(220, 230, 221, .58);
   --inside-bloom: rgba(239, 227, 209, .24);
+  --wash-stops: var(--inside-wash), color-mix(in srgb, var(--inside-wash) 86%, transparent) 22%,
+    color-mix(in srgb, var(--inside-wash) 46%, transparent) 50%,
+    color-mix(in srgb, var(--inside-wash) 9%, transparent) 80%, transparent;
+  --bloom-stops: var(--inside-bloom), color-mix(in srgb, var(--inside-bloom) 82%, transparent) 25%,
+    color-mix(in srgb, var(--inside-bloom) 14%, transparent) 74%, transparent;
+  --wash-x: 28%;
+  --bloom-x: 78%;
   --inside-gutter: var(--gutter);
   --inside-arch: 45% 45% 17% 17% / 36% 36% 16% 16%;
   position: relative;
   color: var(--inside-ink);
   background-color: var(--inside-surface);
   background-image:
-    radial-gradient(ellipse 52% 47% at 28% 50%, var(--inside-wash) 0%, transparent 99%),
-    radial-gradient(ellipse 40% 47% at 78% 50%, var(--inside-bloom) 0%, transparent 99%);
+    radial-gradient(ellipse 57% 50% at var(--wash-x) 50%, var(--wash-stops)),
+    radial-gradient(ellipse 46% 50% at var(--bloom-x) 50%, var(--bloom-stops));
   padding-block: var(--ng-space-standard);
   isolation: isolate;
 }
 .section[data-ingredient-side="right"] {
-  background-image:
-    radial-gradient(ellipse 52% 47% at 72% 50%, var(--inside-wash) 0%, transparent 99%),
-    radial-gradient(ellipse 40% 47% at 22% 50%, var(--inside-bloom) 0%, transparent 99%);
+  --wash-x: 72%;
+  --bloom-x: 22%;
 }
 .section[data-ingredient-panel="precision-citrus"] {
   --inside-wash: rgba(227, 225, 239, .76);
@@ -248,10 +254,7 @@
 @media (max-width: 767px) {
   .section {
     padding-block: 2.35rem 2.9rem;
-    background-image: radial-gradient(ellipse 80% 29% at 50% 31%, var(--inside-wash) 0%, transparent 98%);
-  }
-  .section[data-ingredient-side="right"] {
-    background-image: radial-gradient(ellipse 80% 29% at 50% 31%, var(--inside-wash) 0%, transparent 98%);
+    background-image: radial-gradient(ellipse 88% 31% at 50% 31%, var(--wash-stops));
   }
   .inner { grid-template-columns: minmax(0, 1fr); gap: 1.7rem; }
   .figure { width: min(100%, 34rem); margin-inline: auto; }

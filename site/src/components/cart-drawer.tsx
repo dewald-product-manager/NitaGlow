@@ -192,7 +192,7 @@ export function CartDrawer({ onClosed }: { onClosed: () => void }) {
             </p>
           )}
           {missing.length > 0 && (
-            <section aria-labelledby="complete" className="mb-4 rounded-[1.5rem] bg-[linear-gradient(135deg,#f8f3e9,#efe5d2)] p-4">
+            <section aria-labelledby="complete" className="mb-4 rounded-[1.5rem] sand-gradient p-4">
               <h3 id="complete" className="text-sm font-bold">Complete your routine</h3>
               <p className="mt-0.5 text-xs text-ink-soft">A full routine is cleanse, treat, moisturise and protect.</p>
               <ul className="mt-3 grid gap-2">

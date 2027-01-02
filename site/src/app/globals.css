@@ -144,11 +144,12 @@
   /* Range still life: every edge dissolves into the hero wash, so the photo
      reads as part of the scene rather than a pasted rectangle */
   .scene-fade {
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent),
-      linear-gradient(180deg, transparent, #000 14%, #000 82%, transparent);
+    --scene-mask:
+      linear-gradient(90deg, transparent, var(--fade-in-stops), #000 24%, #000 76%, var(--fade-out-stops), transparent),
+      linear-gradient(transparent, var(--fade-in-stops), #000 22%, #000 74%, var(--fade-out-stops), transparent);
+    -webkit-mask-image: var(--scene-mask);
     -webkit-mask-composite: source-in;
-    mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent),
-      linear-gradient(180deg, transparent, #000 14%, #000 82%, transparent);
+    mask-image: var(--scene-mask);
     mask-composite: intersect;
   }
   /* Bodoni Moda at regular weight: high contrast, set tight, optically sized */
@@ -372,12 +373,18 @@
     mask: url("/studio/brand/glint.svg") center / contain no-repeat;
   }
 
-  /* Organic studio niche: three related Lamé/C² shapes, carried through tiles */
-  /* Organic niche (shapes in studio-shapes.css): default, left and right variants */
+  /* Shared studio light for product tiles and the three niche shapes. */
+  .tile-field, .niche {
+    --light: var(--surface, var(--color-sand-50));
+    --shade: var(--surface-3, var(--color-sand-200));
+    background: radial-gradient(at 76% 13%, var(--light),
+      color-mix(in oklab, var(--light) 88%, var(--shade)) 20%,
+      color-mix(in oklab, var(--light) 50%, var(--shade)) 50%,
+      color-mix(in oklab, var(--light) 12%, var(--shade)) 80%, var(--shade));
+  }
   .niche {
     position: relative;
     overflow: hidden;
-    background: radial-gradient(at 76% 13%, var(--surface, var(--color-sand-50)), var(--surface-3, var(--color-sand-200)) 94%);
     -webkit-mask: var(--niche-a) center / 100% 100% no-repeat;
     mask: var(--niche-a) center / 100% 100% no-repeat;
   }
@@ -903,8 +910,8 @@ input[type="search"]::-webkit-search-decoration {
 }
 .pack-plate {
   opacity: 0.22;
-  -webkit-mask-image: radial-gradient(closest-side, #000 35%, transparent 90%);
-  mask-image: radial-gradient(closest-side, #000 35%, transparent 90%);
+  -webkit-mask-image: radial-gradient(closest-side, #000 24%, var(--fade-out-stops), transparent);
+  mask-image: radial-gradient(closest-side, #000 24%, var(--fade-out-stops), transparent);
 }
 .pack-floor {
   height: var(--row);
@@ -923,8 +930,9 @@ input[type="search"]::-webkit-search-decoration {
   height: 0.9rem;
   translate: -58% 0;
   background:
-    radial-gradient(closest-side, rgb(57 4 31 / 0.34), rgb(57 4 31 / 0.12) 55%, transparent),
-    radial-gradient(50% 50% at 38% 60%, rgb(57 4 31 / 0.1), transparent 70%);
+    radial-gradient(closest-side, rgb(57 4 31 / .34), rgb(57 4 31 / .28) 24%,
+      rgb(57 4 31 / .12) 55%, rgb(57 4 31 / .025) 82%, transparent),
+    radial-gradient(50% 50% at 38% 60%, rgb(57 4 31 / .1), rgb(57 4 31 / .03) 52%, transparent 88%);
   filter: blur(1.5px);
   transition: opacity var(--duration-reveal) var(--ease-settle);
 }

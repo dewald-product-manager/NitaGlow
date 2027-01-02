@@ -68,7 +68,7 @@ export function NitaAssistant({ open, onClose }: { open: boolean; onClose: () =>
       className="nita-panel"
       title={
         <span className="flex items-center gap-2.5">
-          <span className="nita-intro-mark relative grid size-10 place-items-center rounded-full bg-[radial-gradient(at_32%_24%,#5a1438,#39041f_70%)]">
+          <span className="nita-intro-mark relative grid size-10 place-items-center rounded-full">
             <NitaMark className="w-[1.4rem]" />
           </span>
           <span className="leading-tight">
