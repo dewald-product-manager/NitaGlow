@@ -42,6 +42,10 @@ One place for Claude, Codex and the owner to hand work over. Both tools read thi
 
 ## Log (newest first)
 
+### 2027-01-02 - Codex - Storefront credit
+- Added the local berry Krafted wordmark and a direct link to the e-commerce design page in the storefront footer. The owner approved merging to main and updating the Cloud Run preview.
+- Generated route types, then ran npx tsc --noEmit, npx eslint src (three existing warnings, zero errors) and npx next build. All passed. Verified the footer at 320, 390, 768 and 1360 pixels in Chromium.
+
 ### 2027-01-02 - Codex - Owner-approved storefront merge into main
 - Fast-forwarded `main` from `9a2b070` with `codex/storefront-performance`, including the R7 base, storefront photo transitions, responsive images, smaller fonts and scroll and shopping improvements. No deployment.
 - Verified the branch with `npx tsc --noEmit`, `npx eslint src` (zero errors, three existing warnings), `npx next build` (80 pages), `node --test review/motion.test.mjs review/performance.test.mjs` (15 passed) and `git diff --check`.

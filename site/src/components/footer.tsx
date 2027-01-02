@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { BRAND, SITE, VITALITY_DISCLAIMER } from "@/data/site";
 import { ArrowIcon, LockIcon, TruckIcon, WhatsAppIcon } from "./icons";
@@ -108,14 +109,21 @@ export function Footer() {
       <div className="border-t border-ink/10">
         <div className="container-x py-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] text-xs leading-relaxed text-ink-soft">
           <p className="max-w-4xl">{VITALITY_DISCLAIMER}</p>
-          <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:justify-between">
+          <div className="mt-4 flex flex-col gap-x-6 gap-y-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
             <p>© Nita Glow · South Africa · Prices in rand, VAT included</p>
-            <ul className="flex flex-wrap gap-x-5 gap-y-1">
+            <ul className="flex flex-wrap items-center gap-x-5 gap-y-1">
               <li>
                 <Link href="/returns" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Shopping terms</Link>
               </li>
               <li>Payments secured by PayFast</li>
             </ul>
+            <a
+              className="inline-flex min-h-11 w-fit items-center gap-2.5 font-display text-base hover:text-ink"
+              href="https://krafted.solutions/ecommerce-website-design-south-africa" target="_blank" rel="noopener noreferrer nofollow" aria-label="Store by Krafted, e-commerce website design (opens in a new tab)"
+            >
+              Store by
+              <Image src="/krafted.svg" width={90} height={19} alt="Krafted" unoptimized />
+            </a>
           </div>
         </div>
       </div>
