@@ -17,7 +17,6 @@ One place for Claude, Codex and the owner to hand work over. Both tools read thi
 
 | Tool | Branch | Files claimed | Since |
 |---|---|---|---|
-| **Codex** | `main` | Homepage section joins in `site/src/app/page.tsx` and `site/src/app/studio-shapes.css`; mobile save feedback and Nita-anchored toast in `site/src/app/globals.css`, `site/src/components/product-actions.tsx`, `site/src/components/toast-layer.tsx`, and `site/src/lib/ui-store.ts`; this board and `docs/MICROINTERACTIONS.md` | 31 Dec 2026 SAST |
 
 ## Requests (for the other tool)
 
@@ -36,12 +35,21 @@ One place for Claude, Codex and the owner to hand work over. Both tools read thi
 
 ## State of the site (update when it changes)
 
-- NitaGlow `main` includes range-spacing and image-fade commit `a1d7e46`. Cloud Run revision `nitaglow-00024-mb2` is Ready and serves 100% of traffic.
+- Cloud Run serves R7 from `codex/refinement-r7` commit `c643abb` at revision `nitaglow-00025-5np` (Ready, 100% traffic). Main remains at `9a2b070`. A deployment from main would revert R7 until it is merged.
 - Stack: Next.js 16 (cacheComponents, standalone), React 19, Tailwind v4. Do not export `revalidate` from a page: it is rejected under cacheComponents. Use `"use cache"` with `cacheLife`, and wrap uncached data in `<Suspense>`.
 - Known lint before this pass: 3 warnings (unused `FAQS` import in `api/nita/route.ts`, unnecessary `learningRevision` dependency, unused `_score` in `nita-suggest.ts`); no errors after the pickup search fix.
 - Open before launch: Vivanté to confirm the plant-per-product table (`docs/ASSET-PROMPTS.md`); POPIA cross-border notice before Qwen or Kimi is switched on; a database for orders and Nita insights (Cloud Run resets files on deploy); PayJustNow, Pudo and Pargo keys; founder portrait likeness approval.
 
 ## Log (newest first)
+
+### 2027-01-02 - Codex - R7 storefront refinement
+- Pushed `c643abb` on `codex/refinement-r7` from `9a2b070`. The branch contains the storefront changes and seven motion tests. No merge to main. The ZIP, preview assets, screenshots, customer data and credentials stay out of Git.
+- Kept the approved imagery and catalogue. Empty Trending now takes no space. Confirmed items still use the server-side ranking. The shop explains shade variants and counts grouped listings dynamically. Range and product content render directly in the initial HTML.
+- Revised the cleanser layout, editorial joins, tablet pack placement, product loading state, selectors, keyboard navigation, dialog lifecycle, footer and measured clearance for the Nita launcher. The carousel retains native swipe and holds its previous portrait during decode or image failure.
+- Ran `npx tsc --noEmit`, `npx eslint src` (0 errors, three existing warnings), `npx next build` (80 pages), `node --test review/motion.test.mjs` (7/7) and `git diff --check`. Isolated order fixtures verified the confirmed-sales filter without customer data.
+- Local browser checks covered 66 HTTP routes, all nine carousel ranges, the ten range pages including supplements, keyboard and touch, reduced motion, 200% zoom, slow loading and JS-disabled first paint. Checked search, menus, Nita, filters, sort, quick look, saved items, compare, shade and quantity changes, bag and checkout entry without submitting an order. The local screenshot review has 45 pairs at 1440, 1024, 768, 390 and 320px.
+- WebKit checks passed across six routes after allowing navigation to settle. In Chromium, Escape in a nonempty native search field clears the text, then Escape closes the dialog and restores focus.
+- Deployed from a clean checkout of the pushed commit to `nitaglow-store/nitaglow` in `africa-south1` (build `6389b518-114b-46a2-94ec-fb011f355cac`). Revision `nitaglow-00025-5np` is Ready at 100% traffic. Verified home, shop, Precision and the hyaluronic acid serum page at 390px and 1440px on the public URL, including search, range switching, counts and preview noindex. No browser errors.
 
 ### 2026-12-31 - Codex - blend homepage joins and clarify touch feedback
 - Added a soft, color-matched bridge to the two homepage section joins shown in the owner screenshots, letting the next section’s image and field ease in under the curved edge.
