@@ -4,9 +4,10 @@
 // missing or outdated sizes are written. Runs before every build (prebuild).
 import sharp from "sharp";
 import { readdir, stat, mkdir } from "node:fs/promises";
-import { join, relative, dirname, extname } from "node:path";
+import { join, relative, dirname } from "node:path";
+import { imageVariant, WIDTHS } from "../src/lib/image-variants.mjs";
 
-export const WIDTHS = [128, 256, 384, 640, 828, 1080, 1440, 1920];
+export { WIDTHS };
 const PUBLIC = new URL("../public/", import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1");
 const OUT = join(PUBLIC, "_img");
 
@@ -22,14 +23,12 @@ async function* walk(dir) {
 const jobs = [];
 for await (const src of walk(PUBLIC)) {
   const rel = relative(PUBLIC, src).replace(/\\/g, "/");
-  const base = rel.slice(0, -extname(rel).length);
-  // Faces get a little more quality; everything else stays light.
-  const quality = rel.startsWith("studio/human/") || rel.startsWith("studio/portraits/") ? 88 : rel.startsWith("studio/range-packs/") ? 86 : 76;
+  const { base, quality, portrait } = imageVariant(`/${rel}`);
   const srcTime = (await stat(src)).mtimeMs;
   const checks = await Promise.all(WIDTHS.map(async (w) => {
     const out = join(OUT, `${base}-${w}.webp`);
     const fresh = await stat(out).then((s) => s.mtimeMs >= srcTime, () => false);
-    return fresh ? null : { src, out, w, quality };
+    return fresh ? null : { src, out, w, quality, portrait };
   }));
   for (const job of checks) if (job) jobs.push(job);
 }
@@ -41,7 +40,9 @@ async function worker() {
   while (nextJob < jobs.length) {
     const j = jobs[nextJob++];
     await mkdir(dirname(j.out), { recursive: true });
-    await sharp(j.src).resize({ width: j.w, withoutEnlargement: true }).webp({ quality: j.quality, alphaQuality: 90, effort: 4 }).toFile(j.out);
+    await sharp(j.src).resize({ width: j.w, withoutEnlargement: true }).webp({
+      quality: j.quality, alphaQuality: 90, effort: j.portrait ? 5 : 4, smartSubsample: j.portrait,
+    }).toFile(j.out);
     if (++done % 250 === 0) console.log(`${done} written`);
   }
 }

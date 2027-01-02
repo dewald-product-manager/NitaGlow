@@ -50,7 +50,7 @@ export function TabBar() {
       ref={bar}
       data-tabbar
       aria-label="Quick"
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-ink/[0.08] bg-porcelain/94 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl lg:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-ink/[0.08] bg-porcelain pb-[env(safe-area-inset-bottom)] lg:hidden"
     >
       <ul className="mx-auto flex h-[3.75rem] max-w-lg items-stretch">
         <li className="flex flex-1">

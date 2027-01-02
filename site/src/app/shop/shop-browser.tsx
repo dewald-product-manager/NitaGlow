@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
-import { useMemo, useState } from "react";
+import { memo, useMemo, useState } from "react";
 import { ProductCard } from "@/components/product-card";
 import { Sheet } from "@/components/sheet";
 import { CloseIcon, FilterIcon, SearchIcon } from "@/components/icons";
@@ -22,6 +22,8 @@ const SORTS: { id: Sort; label: string }[] = [
   { id: "name", label: "Name, A to Z" },
 ];
 const SPF = "vivante-tinted-spf";
+// Opening a filter or sort sheet leaves the product list unchanged.
+const ShopCard = memo(ProductCard);
 
 type RangeLite = { slug: string; name: string };
 
@@ -119,7 +121,7 @@ export function ShopBrowser({
 
   return (
     <section aria-label={heading} className="pb-20">
-      <div className="under-header z-30 border-b border-ink/[0.08] bg-porcelain/95 backdrop-blur-md">
+      <div className="under-header z-30 border-b border-ink/[0.08] bg-porcelain">
         {showTypes && types.length > 1 && (
           <div data-ng-tablist className="rail container-x" role="group" aria-label="Product type">
             {[{ id: "", label: "All" }, ...types].map((t) => (
@@ -185,7 +187,7 @@ export function ShopBrowser({
           <ul className="grid grid-cols-2 gap-x-3 gap-y-9 pt-6 sm:gap-x-5 md:grid-cols-3 xl:grid-cols-4">
             {cards.map(({ p, shades }, i) => (
               <li key={p.slug} className="min-w-0">
-                <ProductCard product={p} index={i} shades={shades} title={shades ? "Tinted SPF 50" : undefined} />
+                <ShopCard product={p} index={i} shades={shades} title={shades ? "Tinted SPF 50" : undefined} />
               </li>
             ))}
           </ul>

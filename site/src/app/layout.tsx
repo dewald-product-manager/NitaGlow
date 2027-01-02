@@ -17,19 +17,44 @@ import "./refinement.css";
 
 const bodoni = localFont({
   src: [
-    { path: "./fonts/BodoniModa_400Regular.woff2", weight: "400", style: "normal" },
-    { path: "./fonts/BodoniModa_400Regular_Italic.woff2", weight: "400", style: "italic" },
+    { path: "./fonts/storefront/BodoniModa_400Regular.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/storefront/BodoniModa_400Regular_Italic.woff2", weight: "400", style: "italic" },
   ],
   variable: "--font-bodoni",
+  adjustFontFallback: false,
   display: "swap",
 });
 
 const dm = localFont({
   src: [
+    { path: "./fonts/storefront/DMSans_400Regular.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/storefront/DMSans_700Bold.woff2", weight: "700", style: "normal" },
+  ],
+  variable: "--font-dm",
+  adjustFontFallback: false,
+  display: "swap",
+});
+
+// Keep the full character sets available for names and user-entered text.
+const bodoniExtended = localFont({
+  src: [
+    { path: "./fonts/BodoniModa_400Regular.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/BodoniModa_400Regular_Italic.woff2", weight: "400", style: "italic" },
+  ],
+  variable: "--font-bodoni-extended",
+  declarations: [{ prop: "unicode-range", value: "U+0100-03FF,U+1E00-22FF,U+25CA,U+2761,U+F8E8-F8E9,U+FB01-FB02" }],
+  preload: false,
+  display: "swap",
+});
+
+const dmExtended = localFont({
+  src: [
     { path: "./fonts/DMSans_400Regular.woff2", weight: "400", style: "normal" },
     { path: "./fonts/DMSans_700Bold.woff2", weight: "700", style: "normal" },
   ],
-  variable: "--font-dm",
+  variable: "--font-dm-extended",
+  declarations: [{ prop: "unicode-range", value: "U+0100-03FF,U+1E00-22FF,U+25CA,U+FB01-FB02" }],
+  preload: false,
   display: "swap",
 });
 
@@ -64,7 +89,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-ZA" className={`${bodoni.variable} ${dm.variable} antialiased`}>
+    <html lang="en-ZA" className={`${bodoni.variable} ${dm.variable} ${bodoniExtended.variable} ${dmExtended.variable} antialiased`}>
       <body className="pb-tabbar flex min-h-dvh flex-col lg:pb-0">
         <JsonLd
           data={{

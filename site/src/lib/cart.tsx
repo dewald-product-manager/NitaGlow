@@ -65,6 +65,7 @@ type CartContext = {
 };
 
 const Ctx = createContext<CartContext | null>(null);
+const Actions = createContext<Pick<CartContext, "add" | "openDrawer"> | null>(null);
 
 export function CartProvider({ children }: { children: ReactNode }) {
   const lines = useSyncExternalStore(subscribe, read, () => EMPTY);
@@ -101,6 +102,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   const remove = useCallback((slug: string) => write(read().filter((l) => l.slug !== slug)), []);
   const clear = useCallback(() => write([]), []);
+  const actions = useMemo(() => ({ add, openDrawer: () => setDrawerOpen(true) }), [add]);
 
   const value = useMemo<CartContext>(() => {
     const items = lines.flatMap((l) => {
@@ -112,19 +114,25 @@ export function CartProvider({ children }: { children: ReactNode }) {
       count: items.reduce((n, i) => n + i.qty, 0),
       subtotal: items.reduce((n, i) => n + i.lineTotal, 0),
       ready,
-      add,
+      ...actions,
       addMany,
       setQty,
       remove,
       clear,
       drawerOpen,
-      openDrawer: () => setDrawerOpen(true),
       closeDrawer: () => setDrawerOpen(false),
       lastAdded,
     };
-  }, [lines, ready, add, addMany, setQty, remove, clear, drawerOpen, lastAdded]);
+  }, [lines, ready, actions, addMany, setQty, remove, clear, drawerOpen, lastAdded]);
 
-  return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
+  return <Ctx.Provider value={value}><Actions.Provider value={actions}>{children}</Actions.Provider></Ctx.Provider>;
+}
+
+// Product buttons dispatch actions without subscribing to every cart update.
+export function useCartActions() {
+  const actions = useContext(Actions);
+  if (!actions) throw new Error("useCartActions must be used inside <CartProvider>");
+  return actions;
 }
 
 export function useCart() {

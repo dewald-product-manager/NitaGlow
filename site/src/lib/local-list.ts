@@ -36,18 +36,17 @@ function storeFor(key: string, max: number, validate: (v: string) => boolean): S
     }
     listeners.forEach((l) => l());
   };
+  const onStorage = (e: StorageEvent) => {
+    if (e.key !== key && e.key !== null) return;
+    cache = null;
+    listeners.forEach((listener) => listener());
+  };
   const subscribe = (cb: () => void) => {
+    if (!listeners.size) window.addEventListener("storage", onStorage);
     listeners.add(cb);
-    const onStorage = (e: StorageEvent) => {
-      if (e.key === key) {
-        cache = null;
-        cb();
-      }
-    };
-    window.addEventListener("storage", onStorage);
     return () => {
       listeners.delete(cb);
-      window.removeEventListener("storage", onStorage);
+      if (!listeners.size) window.removeEventListener("storage", onStorage);
     };
   };
   const store = { read, write, subscribe };
@@ -63,20 +62,24 @@ function useList(key: string, max: number, validate: (v: string) => boolean) {
   return [list, store] as const;
 }
 
-/** Products the shopper has saved (the heart). */
+const savedStore = storeFor("nitaglow-saved-v1", 60, isProduct);
+
 export function useSaved() {
-  const [saved, store] = useList("nitaglow-saved-v1", 60, isProduct);
-  const toggle = useCallback(
-    (slug: string) => {
-      const cur = store.read();
-      const on = !cur.includes(slug);
-      store.write(on ? [slug, ...cur] : cur.filter((s) => s !== slug));
-      return on;
-    },
-    [store],
-  );
-  const clear = useCallback(() => store.write([]), [store]);
-  return { saved, isSaved: (slug: string) => saved.includes(slug), toggle, clear };
+  const saved = useSyncExternalStore(savedStore.subscribe, savedStore.read, () => EMPTY);
+  const clear = useCallback(() => savedStore.write([]), []);
+  return { saved, clear };
+}
+
+/** A grid heart only needs to re-render when its own product changes. */
+export function useSavedProduct(slug: string) {
+  const on = useSyncExternalStore(savedStore.subscribe, () => savedStore.read().includes(slug), () => false);
+  const toggle = () => {
+    const cur = savedStore.read();
+    const next = !cur.includes(slug);
+    savedStore.write(next ? [slug, ...cur] : cur.filter((s) => s !== slug));
+    return next;
+  };
+  return { on, toggle };
 }
 
 /** Most recent first, without duplicates. */

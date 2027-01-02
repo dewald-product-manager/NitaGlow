@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { ArrowIcon } from "@/components/icons";
+import { ProductLink } from "@/components/product-actions";
 import type { LiteProduct } from "@/lib/catalog-lite";
 import imageLoader from "@/lib/image-loader";
 import { packOf, type Pack } from "@/lib/packs";
@@ -119,7 +120,7 @@ export function CategoryHero({ family, edge, portrait, slug, plate = "neutral", 
                 const name = studioOf(p.slug)?.short ?? p.name;
                 return (
                   <li key={p.slug} className="min-w-0 flex-1 basis-0 md:max-w-[11rem]">
-                    <Link href={`/product/${p.slug}`} data-range-product={p.slug} className="pack-tile group flex flex-col items-center rounded-[0.75rem] outline-offset-4">
+                    <ProductLink href={`/product/${p.slug}`} data-range-product={p.slug} className="pack-tile group flex flex-col items-center rounded-[0.75rem] outline-offset-4">
                       <span className="pack-floor relative flex w-full items-end justify-center">
                         <span aria-hidden className="pack-shadow" />
                         {pack ? (
@@ -141,7 +142,7 @@ export function CategoryHero({ family, edge, portrait, slug, plate = "neutral", 
                         {name}
                         <ArrowIcon width={14} height={14} className="hidden shrink-0 transition-transform lg:block duration-500 [@media(hover:hover)]:group-hover:translate-x-0.5" />
                       </span>
-                    </Link>
+                    </ProductLink>
                   </li>
                 );
               })}

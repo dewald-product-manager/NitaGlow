@@ -18,8 +18,11 @@ export function NitaAssistantLoader() {
     const button = fab.current;
     if (!button) return;
     let frame = 0;
+    let timer = 0;
+    let lastCheck = 0;
     const check = () => {
       frame = 0;
+      lastCheck = performance.now();
       if (document.querySelector("dialog[open]")) return;
       const { x, y, width, height } = button.getBoundingClientRect();
       const overlaps = [[.5, .5], [.16, .16], [.84, .16], [.16, .84], [.84, .84]].some(([u, v]) =>
@@ -30,19 +33,32 @@ export function NitaAssistantLoader() {
       );
       button.toggleAttribute("data-obstructing", overlaps);
     };
-    const schedule = () => { if (!frame) frame = requestAnimationFrame(check); };
+    const schedule = () => {
+      window.clearTimeout(timer);
+      timer = 0;
+      if (!frame) frame = requestAnimationFrame(check);
+    };
+    // Hit testing also catches links with stretched pseudo-elements. Sample
+    // during a swipe and always check its final position, even on short scrolls.
+    const onScroll = () => {
+      if (timer || frame) return;
+      const delay = 80 - (performance.now() - lastCheck);
+      if (delay > 0) timer = window.setTimeout(schedule, delay);
+      else schedule();
+    };
     const observer = new ResizeObserver(schedule);
     observer.observe(document.body);
     const changes = new MutationObserver(schedule);
     changes.observe(document.documentElement, { attributes: true, attributeFilter: ["style"] });
-    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true, capture: true });
     window.addEventListener("resize", schedule);
     schedule();
     return () => {
       cancelAnimationFrame(frame);
+      window.clearTimeout(timer);
       observer.disconnect();
       changes.disconnect();
-      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("scroll", onScroll, true);
       window.removeEventListener("resize", schedule);
     };
   }, [pathname]);

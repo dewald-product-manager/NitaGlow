@@ -46,8 +46,8 @@
   --color-sand-200: #e4d4b6;
   --color-sand-400: #c0ad8a;
 
-  --font-display: var(--font-bodoni), "Didot", "Bodoni 72", Georgia, serif;
-  --font-sans: var(--font-dm), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bodoni), var(--font-bodoni-extended), "Didot", "Bodoni 72", Georgia, serif;
+  --font-sans: var(--font-dm), var(--font-dm-extended), ui-sans-serif, system-ui, sans-serif;
 
   /* Type scale: 16px base, ratio 1.272 (√φ) */
   --text-xs: 0.8125rem;

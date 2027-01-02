@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import { ViewTransition } from "react";
 import { money } from "@/lib/money";
 import { displayName } from "@/lib/catalog-lite";
@@ -7,7 +6,7 @@ import type { LiteProduct as Product } from "@/lib/catalog-lite";
 import { RANGE_BY_SLUG } from "@/data/ranges";
 import { assetsOf, cardNote, famClass, studioOf } from "@/lib/studio";
 import { AddToCartButton } from "./add-to-cart";
-import { QuickLookButton, SaveButton } from "./product-actions";
+import { ProductLink, QuickLookButton, SaveButton } from "./product-actions";
 
 const NICHES = ["", "niche-left", "niche-right"] as const;
 const CARD_SIZES = "(min-width: 1408px) 312px, (min-width: 1280px) 22vw, (min-width: 768px) 30vw, 46vw";
@@ -58,9 +57,9 @@ export function ProductCard({
       </div>
       <p className="mt-3 text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-ink-soft">{range?.name === "Vitality supplements" ? "Vitality" : range?.name}</p>
       <h3 className="mt-1 text-[0.98rem] leading-snug text-balance">
-        <Link href={`/product/${product.slug}`} className="after:absolute after:inset-x-0 after:top-0 after:aspect-[6/7] [@media(hover:hover)]:hover:underline [@media(hover:hover)]:hover:underline-offset-4">
+        <ProductLink href={`/product/${product.slug}`} className="after:absolute after:inset-x-0 after:top-0 after:aspect-[6/7] [@media(hover:hover)]:hover:underline [@media(hover:hover)]:hover:underline-offset-4">
           {name}
-        </Link>
+        </ProductLink>
       </h3>
       {shades ? (
         <p className="mt-1 flex items-center gap-1.5 text-xs text-muted">
@@ -77,9 +76,9 @@ export function ProductCard({
       <div className="mt-auto flex items-center justify-between gap-2 pt-3">
         <span className="whitespace-nowrap font-bold tabular-nums">{money(product.price)}</span>
         {shades ? (
-          <Link href={`/product/${product.slug}`} className="pill relative z-10">
+          <ProductLink href={`/product/${product.slug}`} className="pill relative z-10">
             Shades
-          </Link>
+          </ProductLink>
         ) : (
           <AddToCartButton slug={product.slug} inStock={product.inStock} compact label={`Add ${name} to bag`} className="relative z-10" />
         )}

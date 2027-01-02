@@ -19,29 +19,37 @@ const SHORTNAV = [
 ];
 
 /** Hides on scroll down, returns on scroll up (phones), like a native app bar. */
-function useHideOnScroll() {
+function useHideOnScroll(enabled: boolean) {
   const [hidden, setHidden] = useState(false);
   useEffect(() => {
+    if (!enabled) return;
+    const mobile = matchMedia("(width < 64rem)");
     let last = window.scrollY;
-    let frame = 0;
+    let tucked = false;
     const onScroll = () => {
-      if (frame) return;
-      frame = requestAnimationFrame(() => {
-        frame = 0;
-        const y = window.scrollY;
-        const dy = y - last;
-        if (Math.abs(dy) > 6) {
-          setHidden(dy > 0 && y > 140);
-          last = y;
-        }
-      });
+      const y = Math.max(0, window.scrollY);
+      const dy = y - last;
+      if (Math.abs(dy) <= 6 && y > 0) return;
+      last = y;
+      const next = dy > 0 && y > 140;
+      if (tucked === next) return;
+      tucked = next;
+      setHidden(next);
     };
-    window.addEventListener("scroll", onScroll, { passive: true });
+    const sync = () => {
+      last = window.scrollY;
+      tucked = false;
+      setHidden(false);
+      if (mobile.matches) window.addEventListener("scroll", onScroll, { passive: true });
+      else window.removeEventListener("scroll", onScroll);
+    };
+    sync();
+    mobile.addEventListener("change", sync);
     return () => {
+      mobile.removeEventListener("change", sync);
       window.removeEventListener("scroll", onScroll);
-      if (frame) cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [enabled]);
   return hidden;
 }
 
@@ -51,8 +59,8 @@ export function Header() {
   const categoryRail = useRef<HTMLUListElement>(null);
   const { count, ready, openDrawer } = useCart();
   const { saved } = useSaved();
-  const hidden = useHideOnScroll();
   const inCheckout = pathname.startsWith("/checkout");
+  const hidden = useHideOnScroll(!inCheckout);
   // Lets sticky toolbars below the header slide up when it tucks away.
   useEffect(() => {
     document.documentElement.dataset.header = hidden && !inCheckout ? "hidden" : "shown";
@@ -85,7 +93,7 @@ export function Header() {
       <header
         ref={header}
         data-ng-header
-        className={`sticky top-0 z-40 border-b border-ink/[0.07] bg-porcelain/95 pt-[env(safe-area-inset-top)] backdrop-blur-md transition-transform duration-[var(--duration-drawer)] ease-[var(--ease-settle)] max-lg:data-[hidden=true]:-translate-y-full`}
+        className="sticky top-0 z-40 border-b border-ink/[0.07] bg-porcelain pt-[env(safe-area-inset-top)] transition-transform duration-[var(--duration-drawer)] ease-[var(--ease-settle)] max-lg:data-[hidden=true]:-translate-y-full"
         data-hidden={hidden && !inCheckout}
       >
         <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded focus:bg-ink focus:px-4 focus:py-2 focus:text-porcelain">

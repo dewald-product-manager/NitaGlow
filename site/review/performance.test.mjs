@@ -1,12 +1,42 @@
 // Run after a production build with node --test review/performance.test.mjs.
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import test from "node:test";
 
 function markup(route) {
   const file = new URL(`../.next/server/app/${route}.html`, import.meta.url);
   return readFileSync(file, "utf8").replace(/<script\b[^>]*>.*?<\/script>/gs, "");
 }
+
+test("only the compact storefront fonts are preloaded", () => {
+  const { headers } = JSON.parse(readFileSync(new URL("../.next/server/app/index.meta", import.meta.url)));
+  const preloads = [...headers.link.matchAll(/<\/_next\/(static\/media\/[^>]+\.woff2)>/g)];
+  const fonts = new URL("../src/app/fonts/storefront/", import.meta.url);
+  const expected = readdirSync(fonts).filter(name => name.endsWith(".woff2"));
+  assert.equal(preloads.length, expected.length);
+  for (const [, path] of preloads) {
+    const font = new URL(path, new URL("../.next/", import.meta.url));
+    const name = expected.find(file => path.includes(file.replace(".woff2", ".")));
+    assert.ok(name, path);
+    assert.deepEqual(readFileSync(font), readFileSync(new URL(name, fonts)));
+    assert.ok(statSync(font).size < statSync(new URL("../" + name, fonts)).size);
+  }
+});
+
+test("every static storefront image candidate exists after prebuild", () => {
+  const pages = fileURLToPath(new URL("../.next/server/app/", import.meta.url));
+  const assets = new URL("../public/", import.meta.url);
+  const images = new Set();
+  for (const file of readdirSync(pages, { recursive: true })) {
+    if (!file.endsWith(".html")) continue;
+    const html = readFileSync(join(pages, file), "utf8");
+    for (const [path] of html.matchAll(/_img\/[\w./-]+\.webp/g)) images.add(path);
+  }
+  assert.ok(images.size > 0);
+  for (const path of images) assert.ok(existsSync(new URL(path, assets)), path);
+});
 
 for (const [route, hero] of [
   ["index", "owner-screen"],

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useCart } from "@/lib/cart";
+import { useCartActions } from "@/lib/cart";
 import { showToast } from "@/lib/ui-store";
 import { CheckIcon, MinusIcon, PlusIcon } from "./icons";
 
@@ -33,7 +33,7 @@ export function AddToCartButton({
   label?: string;
   className?: string;
 }) {
-  const { add, openDrawer } = useCart();
+  const { add, openDrawer } = useCartActions();
   const [added, flash] = useAddedFlash();
   const onAdd = () => {
     if (compact) {
@@ -106,7 +106,7 @@ export function QuantityStepper({
 
 /** Quantity picker + add button for the product page. */
 export function BuyBox({ slug, inStock, priceLabel }: { slug: string; inStock: boolean; priceLabel?: string }) {
-  const { add } = useCart();
+  const { add } = useCartActions();
   const [qty, setQty] = useState(1);
   const [added, flash] = useAddedFlash();
   if (!inStock) return <AddToCartButton slug={slug} inStock={false} className="w-full" />;
@@ -130,7 +130,7 @@ export function BuyBox({ slug, inStock, priceLabel }: { slug: string; inStock: b
 
 /** Inline and docked actions share quantity and confirmation state. */
 export function ProductPurchase({ slug, name, price, inStock }: { slug: string; name: string; price: string; inStock: boolean }) {
-  const { add } = useCart();
+  const { add } = useCartActions();
   const [qty, setQty] = useState(1);
   const [added, flash] = useAddedFlash();
   const show = useScrolledPast("buy-box");
@@ -172,28 +172,21 @@ function AddedLabel() {
   );
 }
 
-/** True once the element with this id has scrolled up out of view. Passive and rAF-throttled;
- *  looks the node up on each check so it survives re-renders that replace it. */
+/** Watch the top edge of the visible route's purchase or routine summary. */
 export function useScrolledPast(id: string) {
   const [past, setPast] = useState(false);
   useEffect(() => {
-    let frame = 0;
-    const check = () => {
-      frame = 0;
-      // Cached route segments can still contain a hidden copy of this id.
-      const el = Array.from(document.querySelectorAll<HTMLElement>("#" + CSS.escape(id)))
-        .find((node) => node.getClientRects().length > 0);
-      setPast(el ? el.getBoundingClientRect().bottom < 0 : false);
-    };
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(check);
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    check();
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      if (frame) cancelAnimationFrame(frame);
-    };
+    // A cached route can also contain this id. Its copy has no layout box.
+    const target = Array.from(document.querySelectorAll<HTMLElement>("#" + CSS.escape(id)))
+      .find((node) => node.getClientRects().length);
+    if (!target) return;
+    // Include everything below the viewport so a jump from above to below
+    // the target still crosses the observer boundary.
+    const observer = new IntersectionObserver(([entry]) => {
+      setPast(entry.boundingClientRect.bottom < 0);
+    }, { rootMargin: `0px 0px ${document.documentElement.scrollHeight}px 0px` });
+    observer.observe(target);
+    return () => observer.disconnect();
   }, [id]);
   return past;
 }
@@ -219,7 +212,7 @@ export function DockedBar({ show, children }: { show: boolean; children: React.R
       ref={dock}
       aria-hidden={!show}
       inert={!show}
-      className={`fixed inset-x-0 bottom-[calc(var(--ng-tab-height,0px)+env(safe-area-inset-bottom,0px))] z-30 border-t border-line bg-porcelain/95 px-4 py-3 backdrop-blur-md transition-[transform,opacity] duration-[var(--duration-drawer)] ease-[var(--ease-settle)] lg:hidden ${
+      className={`fixed inset-x-0 bottom-[calc(var(--ng-tab-height,0px)+env(safe-area-inset-bottom,0px))] z-30 border-t border-line bg-porcelain px-4 py-3 transition-[transform,opacity] duration-[var(--duration-drawer)] ease-[var(--ease-settle)] lg:hidden ${
         show ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-[calc(100%+5rem)] opacity-0"
       }`}
     >
