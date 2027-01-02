@@ -42,6 +42,12 @@ One place for Claude, Codex and the owner to hand work over. Both tools read thi
 
 ## Log (newest first)
 
+### 2027-01-02 - Codex - Storefront photo transitions
+- Pushed `271467b` on `codex/storefront-performance` after pulling main. No merge or deployment.
+- Smoothed the portrait edges and colour changes on home, Shop, the ten ranges, About, Shipping and Returns. Shared CSS fades follow the copy on wide screens and the stacked layout on phones. The homepage ritual and cleanser photos now meet on the same background. Framed images and product details retain their sharp edges.
+- Checked all 66 storefront routes in Chromium at 390px and 1440px. No overflow, broken image requests or overlap between the range fades and product labels. Reviewed all nine carousel slides and the affected sections at 390px, 768px and 1440px, with extra homepage checks at 320px and 1920px and WebKit spot checks at 390px and 1024px.
+- Ran `npx tsc --noEmit`, `npx eslint src` (three existing warnings, zero errors), `npx next build` (80 pages), `node --test review/motion.test.mjs review/performance.test.mjs` (13 passed) and `git diff --check`.
+
 ### 2027-01-02 - Codex - Storefront loading and Tinted SPF transition
 - Pushed `7fb2faf` on `codex/storefront-performance` based on R7 (`2b292f5`) after pulling main. No merge or deployment. The running revision is unchanged.
 - The homepage now preloads the responsive hero. Smaller leaf shadows load lazily below the fold. Shop and range pages prioritize the portrait, keep the initial grid in the HTML and avoid serializing every card twice. Each range sends only its own search entries. Product images and the gallery request sizes closer to their rendered dimensions.
